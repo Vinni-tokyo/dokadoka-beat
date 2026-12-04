@@ -84,7 +84,7 @@ button.sub{background:#2b3352;color:var(--fg)}
   <div id="langs"></div>
   <div id="legend"></div>
   <div id="songs"></div>
-  <p class="small">치기: 화면 아래 판 · 키보드 F(왼손 검지)·A·S·D<br>화면 읽는 법: 상자 높이 = 소리 높낮이 · 노란 테두리 = 칠 음절 · 빨간 빗금 = 그 음절에서 소리가 올라가거나 내려감 · 「-」 = 길게 끄는 소리 · 친 소리마다 그 음절의 높이 음이 납니다</p>
+  <p class="small">치기: 화면 아래 판 · 키보드 F(왼손 검지)·A·S·D<br>동그라미 화면(음 높이 없음): 위 상자 = 낱말 · 아래 동그라미 = 칠 박 — 큰 원이 줄어들어 닿을 때 쳐요<br>화면 읽는 법: 상자 높이 = 소리 높낮이 · 노란 테두리 = 칠 음절 · 빨간 빗금 = 그 음절에서 소리가 올라가거나 내려감 · 「-」 = 길게 끄는 소리 · 친 소리마다 그 음절의 높이 음이 납니다</p>
 </section>
 
 <section class="screen" id="play">
@@ -132,7 +132,8 @@ const JF='"Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans JP","No
 let SURF=null;
 const getChart=async n=>{if(CH[n])return CH[n];const c=await (await fetch(`out/${n}_${G?'g':'e'}.json?v=6`,{cache:'no-store'})).json();
   if(!SURF)SURF=await fetch('out/surface.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({}));
-  if(c.lang==='ja'){c.sylls.forEach(s=>{if(s.kana)s.ko=s.kana});(SURF[n]||[]).forEach((x,i)=>{const w=c.words[i];if(w){w[2]=x;w[3]=x+' '+w[3]}})}
+  if(c.lang==='ja'){c.sylls.forEach(s=>{if(s.kana)s.ko=s.kana});(SURF[n]||[]).forEach((x,i)=>{const w=c.words[i];if(w){w[4]=w[3];w[2]=x;w[3]=x+' '+w[3]}})}
+  c.words.forEach(w=>{if(w[4]===undefined)w[4]=w[3]});   // w[4] = 한국어 뜻만
   return CH[n]||(CH[n]=c)};
 noHum=!!LS.get('nohum',false);
 function showNoHum(){const b=$('nohum');b.classList.toggle('on',noHum);b.textContent=noHum?'🧠 흥얼 없이 · 켜짐':'🧠 흥얼 없이 · 꺼짐'}
@@ -254,7 +255,8 @@ function flash(j,x){
   const el=$('judge');el.textContent=j==='PERFECT'?'딱!':j==='GOOD'?'좋아':j==='BAD'?'아깝다':'놓침';
   el.style.color=j==='PERFECT'?'var(--acc)':j==='GOOD'?'var(--good)':'var(--miss)';
   el.style.transition='none';el.style.opacity=1;requestAnimationFrame(()=>{el.style.transition='opacity .4s';el.style.opacity=0});
-  if(x)x.flashT=performance.now();
+  if(x){x.flashT=performance.now();x.jt=j}
+  if(playFlat){el.style.transition='none';el.style.opacity=0;const p=x&&POS[x.k];if(p&&j!=='MISS')burst(p.x,p.y,j==='PERFECT'?'#ffd34d':j==='GOOD'?'#7ee08a':'#9aa0b8',j==='PERFECT'?14:8)}   // 동그라미 판: 판정 글은 동그라미 밑에 · 맞히면 조각이 튐
   if(j!=='MISS'&&navigator.vibrate)try{navigator.vibrate(12)}catch(e){}
 }
 const pad=$('pad');
@@ -306,7 +308,65 @@ function frame(){
   if(t>C.end+.5){finish();return}
   requestAnimationFrame(frame);
 }
+// ── 동그라미 판(12-04 사용자: 「쳐야 될 비트는 동그라미 · 단어는 박 상단에 일반 단어 상자로 · 큰 원이 작아지는 효과 · 제대로 치면 파티클」) ──
+// 눈은 낱말을 덩어리로, 귀·손은 리듬 박으로. 음 높이 없는 판(playFlat)의 화면.
+let parts=[],partT=0;const POS={};
+function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=70+Math.random()*160;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,l:.5,c,s:3+Math.random()*4})}}
+function drawDots(t,u){
+  const SF=C.lang==='zh'?'"Noto Sans SC",system-ui':C.lang==='ja'?JF:'system-ui';
+  g.clearRect(0,0,Wd,Ht);
+  const S=C.sylls,R=C.span,x0=16,x1=Wd-16,PU=C.pickup||0,NC=16+PU,cell=(x1-x0)/NC;
+  const rowH=Ht/R,rh=Math.min(rowH,210),oy=(Ht-R*rh)/2,sm=rh<150,row=s=>s<0?0:Math.floor(s/16),sx=s=>x0+cell*(PU+(s<0?s:s%16)+.5);
+  const WH=sm?44:56,wy=r=>oy+r*rh+8,ly=r=>wy(r)+WH+(sm?34:50),RX=sm?20:34;     // 낱말 상자 윗변 · 박 줄 가운데 · 줄어드는 원의 여유
+  const now=performance.now(),inUnit=u?t-u.t:-1,resp=!!u&&u.kind==='resp';
+  const pre=!!u&&u.kind==='call'&&inUnit>C.unit-Math.max(4,PU+2)*C.d16-1e-3;
+  const ut=!u?null:resp?u.t:u.t+C.unit;                                        // 부르기 마디에서는 다음 받기 마디의 칠 박을 미리(흐리게)
+  const live=ut!==null?notes.filter(x=>x.t>=ut-puT()-1e-3&&x.t<ut+C.unit-puT()):[];
+  // 박 줄 + 4분 눈금
+  for(let r=0;r<R;r++){g.strokeStyle='#262d4d';g.lineWidth=2;g.beginPath();g.moveTo(x0,ly(r));g.lineTo(x1,ly(r));g.stroke();
+    for(let s=0;s<=16;s+=4){const x=x0+cell*(PU+s);g.strokeStyle=s%16?'#2f3760':'#4a5590';g.lineWidth=s%16?2:3;g.beginPath();g.moveTo(x,ly(r)-(s%16?7:12));g.lineTo(x,ly(r)+(s%16?7:12));g.stroke()}}
+  // 낱말 상자(덩어리째): 원어민이 말하는 낱말 = 파랑 · 지금 칠 낱말 = 노랑 · 다 맞힌 낱말 = 초록 ✔
+  C.words.forEach((w,i)=>{const sl=S.slice(w[0],w[1]).map(q=>q.slot),r=row(sl[0]),inr=sl.filter(q=>row(q)===r),lo=Math.min(...inr),hi=Math.max(...inr);
+    let a=sx(lo)-cell*.95,b=sx(hi)+cell*.95;const pw=C.words[i-1],nw=C.words[i+1];
+    if(pw){const ps=S[pw[1]-1].slot;if(row(ps)===r)a=Math.max(a,(sx(ps)+sx(lo))/2+2)}
+    if(nw){const ns=S[nw[0]].slot;if(row(ns)===r)b=Math.min(b,(sx(hi)+sx(ns))/2-2)}
+    a=Math.max(2,a);b=Math.min(Wd-2,b);
+    const wn=live.filter(q=>q.k>=w[0]&&q.k<w[1]),done=resp&&wn.length>0&&wn.every(q=>q.res==='PERFECT'||q.res==='GOOD');
+    const c0=S[w[0]].tc,c1=nw?S[nw[0]].tc:S[w[1]-1].tc+.4,p0=S[w[0]].slot*C.d16,p1=nw?S[nw[0]].slot*C.d16:C.unit+1;
+    const act=!!u&&(resp?(inUnit>=p0-.06&&inUnit<p1-.06):(inUnit>=c0-.03&&inUnit<c1-.03));
+    g.fillStyle=done?'#1d3b2a':act?(resp?'#3a3a1c':'#1b3454'):'#171d33';rr(a,wy(r),b-a,WH,12);g.fill();
+    g.strokeStyle=done?'#7ee08a':act?(resp?'#ffd34d':'#58b7ff'):'#2f3760';g.lineWidth=done||act?3:2;rr(a,wy(r),b-a,WH,12);g.stroke();
+    const two=w[4]&&w[4]!==w[2],tx=(a+b)/2;g.textAlign='center';
+    let fs=sm?17:20;g.font=`700 ${fs}px ${SF}`;const tw=g.measureText(w[2]).width;if(tw>b-a-10)fs=Math.max(10,fs*(b-a-10)/tw);
+    g.font=`700 ${fs.toFixed(1)}px ${SF}`;g.fillStyle=done?'#b9f5c2':act?'#fff':'#dfe2ee';g.fillText((done?'✔ ':'')+w[2],tx,wy(r)+(two?(sm?20:25):WH/2+fs*.36));
+    if(two){let ms=sm?10.5:12;g.font=`600 ${ms}px system-ui`;const mw=g.measureText(w[4]).width;if(mw>b-a-8)ms=Math.max(8,ms*(b-a-8)/mw);
+      g.font=`600 ${ms.toFixed(1)}px system-ui`;g.fillStyle=done?'#7ee08a':'#8a90a8';g.fillText(w[4],tx,wy(r)+WH-(sm?8:11))}});
+  // 칠 박 = 동그라미. 큰 원이 줄어들어 딱 닿을 때 침
+  const sls=live.map(q=>S[q.k].slot).sort((p,q)=>p-q);let mg=2;for(let i=1;i<sls.length;i++)mg=Math.min(mg,sls[i]-sls[i-1]);
+  const R0=Math.max(7,Math.min(sm?12:14,mg*cell*.44)),lead=4*C.d16;
+  for(const nt of live){const s=S[nt.k],r=row(s.slot),x=sx(s.slot),y=ly(r);POS[nt.k]={x,y};
+    const hit=nt.res&&nt.res!=='MISS',age=nt.flashT?(now-nt.flashT)/1000:9,sc=1+.45*Math.max(0,1-age/.16);
+    g.globalAlpha=resp?1:pre?.8:.38;
+    g.fillStyle=hit?(nt.res==='PERFECT'?'#ffd34d':nt.res==='GOOD'?'#7ee08a':'#9aa0b8'):nt.res==='MISS'?'#3b3b48':'#232b4d';
+    g.beginPath();g.arc(x,y,R0*sc,0,6.2832);g.fill();
+    if(!nt.res){g.strokeStyle='#ffd34d';g.lineWidth=2.5;g.beginPath();g.arc(x,y,R0,0,6.2832);g.stroke()}
+    const dt=nt.t-t;
+    if(!nt.res&&dt<lead&&dt>0){const k=dt/lead;g.globalAlpha=.3+.7*(1-k);g.strokeStyle='#ffd34d';g.lineWidth=3;g.beginPath();g.arc(x,y,R0+RX*k,0,6.2832);g.stroke()}
+    if(dt<=0&&!nt.closed){nt.closed=true;ringLog.push({t:nt.t,tv:t,a:st()});const pd=$('pad');pd.classList.add('cue');setTimeout(()=>pd.classList.remove('cue'),110)}
+    if(nt.jt&&age<.45){g.globalAlpha=1-age/.45;g.font='800 13px system-ui';g.textAlign='center';
+      g.fillStyle=nt.jt==='PERFECT'?'#ffd34d':nt.jt==='GOOD'?'#7ee08a':'#9aa0b8';g.fillText(nt.jt==='PERFECT'?'딱!':nt.jt==='GOOD'?'좋아':nt.jt==='BAD'?'아깝다':'놓침',x,y+R0+17+age*10)}
+    g.globalAlpha=1}
+  // 재생 막대(박 줄 위만)
+  if(u){const sc=Math.min(R*16-.01,Math.max(0,inUnit/C.d16)),pr=row(sc),px=x0+cell*(PU+sc%16),pc=resp?'#ffd34d':'#58b7ff';
+    g.strokeStyle=pc;g.lineWidth=resp?3:2;g.beginPath();g.moveTo(px,ly(pr)-24);g.lineTo(px,ly(pr)+24);g.stroke();
+    g.fillStyle=pc;g.beginPath();g.moveTo(px-6,ly(pr)-30);g.lineTo(px+6,ly(pr)-30);g.lineTo(px,ly(pr)-22);g.closePath();g.fill()}
+  // 조각
+  const dp=Math.min(.05,(now-partT)/1000);partT=now;
+  for(const p of parts){p.x+=p.vx*dp;p.y+=p.vy*dp;p.vy+=420*dp;p.l-=dp;g.globalAlpha=Math.max(0,p.l/.5);g.fillStyle=p.c;g.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}
+  g.globalAlpha=1;parts=parts.filter(p=>p.l>0);
+}
 function draw(t,u){
+  if(playFlat)return drawDots(t,u);
   const SF=C.lang==='zh'?'"Noto Sans SC",system-ui':C.lang==='ja'?JF:'system-ui';   // 중국어 음절 글자 = 한자
   g.clearRect(0,0,Wd,Ht);
   const S=C.sylls,R=C.span,padX=LV.help.big>1?26:14,x0=padX,x1=Wd-padX,PU=C.pickup||0,NC=16+PU;   // 한 줄 = 앞붙음 칸 + 16칸
