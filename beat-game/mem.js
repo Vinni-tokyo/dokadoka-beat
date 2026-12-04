@@ -14,8 +14,13 @@
          mash = 빈 자리 탭이 음표 수의 50% 를 넘었나(st2 의 별 ★1 상한과 같은 잣대 · r.extra>.5*r.n) → 참이면 떠올림으로 안 침
          → {box, lit, up, review}  box 0~2 · lit = box≥2(할 수 있는 말) · up = 이번에 칸이 올랐나(등 켜짐 연출용) · review = 다시 들를 차례였던 곡인가
            (id 가 없으면 null)
+     DKMem.recall(id, ok)      [m2 · 2단계] 먼저 떠올리기 한 문제 결과(ok 1/0) — 다시 들를 곳에서 문제 하나마다 한 번.
+         맞힘 + 마지막으로 넘은 날(last)보다 뒤의 날 + 그 칸의 간격(칸1 1일 · 칸2 7일 · 칸3 30일)이 지남 → 칸 +1(최대 4) · due = 칸2 +7 · 칸3 +30 · 칸4 없음
+         맞힘인데 간격 전(점검에서 틀려 일찍 온 말 등) → 칸 그대로 · weak 지움 · due = 지금 칸의 간격 뒤 / 틀림 → 칸 그대로 · due 다음 날
+         → {box, lit, up, review} (pass 와 같은 모양) · hist 꼴 'q'
      DKMem.weak(id)            점검·보스 문제에서 그 곡 말을 틀림 → 다음 날 다시 들를 곳 앞쪽에 섬(♥·별·동전과 무관) → 같은 모양 {box,…} 또는 null(처음 보는 곡)
-     DKMem.today()             오늘 다시 들를 곳 → {ids:[곡 id…](오늘 몫 · 최대 5 − 오늘 이미 한 수), total(밀린 곡 전체), done(오늘 이미 복습한 곡 수), max:5}
+     DKMem.today()             오늘 다시 들를 곳 → {ids:[곡 id…](오늘 몫 · 최대 5 − 오늘 이미 한 수), all:[상한 없는 전체 · m2], total(밀린 곡 전체), done(오늘 이미 복습한 곡 수), max:5}
+                                [m2] 하루 몫은 부르는 쪽이 시간(하루 길이의 60%)으로 자른다 → stage 는 all 을 씀 · ids(5)는 예전 부르는 쪽(홈) 그대로
                                 순서 = ① 못 넘은 곡(box 0) ② 점검에서 틀린 말(weak) ③ 아슬 통과(맞힘 80~89%) ④ 다시 만날 날이 된 곡 · 같은 묶음 안에서는 오래 밀린 것 → 칸 낮은 것
      DKMem.due()               today().ids 만(배열 · 최대 5)
      DKMem.chapter(ids)        장별 「할 말 N/M」 — ids = 그 장 곡 id 목록(stage 가 이미 아는 곡 목록 그대로)
@@ -29,21 +34,22 @@
      DKMem.MAX = 5 · DKMem.PASS = 0.8 · DKMem.OPEN = 0.7 · DKMem.VER
 
    ── 저장 칸 ─────────────────────────────────────────────────────────────
-     dkbeat.mem.<곡 id> = {v:1, box:0~2, due:'YYYY-MM-DD', first, last, miss?, hist:[[날, 띄운 일수, 맞음 0/1, kind]] 최근 8개, weak:0/1, pg}
+     dkbeat.mem.<곡 id> = {v:1, box:0~4(m2 · m1 은 0~2), lastq?(m2 · 마지막으로 떠올리기를 맞힌 날), due:'YYYY-MM-DD', first, last, miss?, hist:[[날, 띄운 일수, 맞음 0/1, kind]] 최근 8개, weak:0/1, pg}
        box 0 = 못 넘음 · 1 = 등불(통과) · 2 = 켜짐(다른 날 다시 통과 · 「할 수 있는 말」)  — 1단계는 2칸까지(7일 뒤 칸은 2단계 mem.js 2판)
        last = 마지막으로 넘은 날 · miss = 마지막으로 못 넘은 날 · pg = 마지막 맞힘 비율
      dkbeat.mem.day = {d:'오늘', ids:[오늘 복습한 곡]}  하루 상한(5)을 세는 칸
      dkbeat.mem.mig = {v:1, at, n}  옮겨 담기를 했다는 표시(있으면 다시 안 함)
      이 파일은 dkbeat.mem.* 만 쓴다. dkbeat.journey · dkbeat.journey.log · dkbeat.reps.* · dkbeat.clear.* 는 읽기만 · dkbeat.feel.* 는 건드리지 않는다.
 
-   ── 1단계 칸 규칙(S1c · 통과 = 맞힘 80% 이상이고 mash 아님) ─────────────────────
-     처음 통과 → box 1 · due 다음 날              처음인데 못 넘음 → box 0 · due 다음 날
-     다른 날 다시 통과(box 1) → box 2 · due +7(1단계에서는 내밀지 않고 적어만 둠)
-     같은 날 다시 통과 → 그대로                    다시 들를 곳 못 넘음 → box 그대로 · due 다음 날 · (box 2 였으면 weak)
-     칸은 내려가지 않는다(밀려도 · 틀려도). 다시 들를 곳 = (box ≤1 이거나 weak) 이고 due ≤ 오늘 · 하루 최대 5곡.
+   ── 칸 규칙 m2(2단계 · LEARNING_SEQUENCE_v1 §5-1 · 요청 S5 · 통과 = 맞힘 80% 이상이고 mash 아님) ─────────
+     곡 통과(pass)는 box 0 → 1(등불)까지만 올린다 · due 다음 날.   처음인데 못 넘음 → box 0 · due 다음 날
+     칸 2·3·4(켜짐·환함·반짝)는 recall(먼저 떠올리기 맞힘)으로만 오른다 — 1일 → 7일 → 30일 → 끝.
+     칸은 내려가지 않는다(밀려도 · 틀려도). 다시 들를 곳 = (box ≤3 이거나 weak) 이고 due ≤ 오늘 · 하루 몫은 부르는 쪽이 시간으로.
+     옛 칸(m1 의 box 2 = 다른 날 곡을 또 넘음)은 그대로 둔다(등을 뺏지 않음) · 그 due(+7)가 오면 7일 떠올리기로 이어진다 · 저장 모양(v:1)은 그대로라 옮겨 담기가 따로 필요 없다.
+   (m1 · 1단계 칸 규칙: 다른 날 다시 통과 → box 2 · due +7 · 다시 들를 곳 = box ≤1 · 하루 최대 5곡 — m2 에서 위처럼 바뀜)
 
    ── 「연타·한자리 몰아 치기로는 켜짐(box 2)이 안 된다」가 지켜지는 곳 ──────────────
-     ① 한자리 몰아 치기: pass() 의 `sameDay` — box 1→2 는 「마지막으로 넘은 날(last)보다 뒤의 날」에 넘을 때만.
+     ① 한자리 몰아 치기: (m2) recall() 의 `sameDay` — 칸이 오르는 것은 「마지막으로 떠올린 날(lastq · 없으면 처음 넘은 날)보다 뒤의 날」에 맞힐 때만.
         같은 날 몇 번을 넘어도 box 는 그대로다. 그날 이미 못 넘은 복습(miss = 오늘)을 같은 날 다시 쳐서 넘어도 안 오른다(다음 날 다시).
      ② 연타: 엔진의 연타 규칙(판정 탭 앞 2×winB 안 3탭 → 최대 GOOD · 규칙 6-1)이 맞힘 비율을 깎고(v2 실측 연타 통과 0~1%),
         여기서 `ok = pg ≥ PASS && !mash` — 빈 자리 탭이 음표 수 50% 를 넘은 판(mash)은 맞힘이 80% 여도 떠올림으로 안 친다.
@@ -51,7 +57,7 @@
    검산: tools/beat_check/mem_check.js(run.sh full) — 옮겨 담기 · 두 번 돌려도 같음 · 다음 날 복습 · 하루 상한 · 몰아 치기 · mash · 날짜 넘김 · file:// */
 (function () {
   'use strict';
-  const PFX = 'dkbeat.mem.', MIG = PFX + 'mig', DAY = PFX + 'day', MAX = 5, PASS = 0.8, OPEN = 0.7, HIST = 8, VER = 'm1';
+  const PFX = 'dkbeat.mem.', MIG = PFX + 'mig', DAY = PFX + 'day', MAX = 5, PASS = 0.8, OPEN = 0.7, HIST = 8, VER = 'm2', TOP = 4, GAP = [0, 1, 7, 30], NEVER = '9999-12-31';   // m2: 칸 4개 · 칸마다 다음 떠올리기까지 날 수
   const dstr = d => d.toLocaleDateString('sv');
   const addD = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return dstr(d); };
   const gapD = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
@@ -106,10 +112,8 @@
       const fresh = !e, wasDue = !!e && e.due <= t && (e.box <= 1 || !!e.weak), box0 = e ? e.box : -1, prevLast = e ? e.last : null;
       if (!e) e = { v: 1, box: 0, due: addD(t, 1), first: null, last: null, hist: [], weak: 0, pg: null };
       if (ok) {
-        const sameDay = !e.last || e.last >= t || e.miss === t;   // ① 한자리 몰아 치기 막기
         if (e.box === 0) { e.box = 1; e.due = addD(t, 1); }
-        else if (!sameDay) { if (e.box < 2) e.box = 2; e.due = addD(t, 7); e.weak = 0; }
-        else if (!e.last) e.due = addD(t, 1);
+        else if (!e.last) e.due = addD(t, 1);   // m2: 곡 통과로는 칸 1 넘게 안 오름(켜짐 = 떠올리기 맞힘 · recall)
         if (!e.first) e.first = t; e.last = t;
       } else {
         e.miss = t; e.due = addD(t, 1); if (e.box >= 2) e.weak = 1;
@@ -119,6 +123,21 @@
       putE(id, e);
       if (wasDue) { const d = S.get(DAY), D = d && d.d === t && Array.isArray(d.ids) ? d : { d: t, ids: [] }; if (D.ids.indexOf(id) < 0) { D.ids.push(id); S.set(DAY, D); } }
       return { box: e.box, lit: e.box >= 2, up: e.box > box0 && !(fresh && e.box === 0), review: wasDue };
+    }
+    function recall(id, ok) {   // m2 · 먼저 떠올리기 한 문제
+      if (!id) return null; ready();
+      const t = today(), e = getE(id); if (!e) return null;
+      const ref = e.lastq || e.first || e.last, wasDue = e.due <= t && (e.box <= TOP - 1 || !!e.weak), box0 = e.box, gap = ref ? gapD(ref, t) : 0;   // 간격 기준 = 마지막으로 떠올린 날(lastq) · 없으면 처음 넘은 날 — 그사이 곡을 다시 쳐도(last) 시계가 안 바뀜
+      if (ok && e.miss === t) e.weak = 0;   // 틀린 날 다시 맞힘 → 칸·due(내일)·lastq 그대로 · weak 만 지움(12-04 웹·앱 합의)
+      else if (ok) {
+        const sameDay = !ref || ref >= t;   // ① 한자리 몰아 맞히기
+        if (e.box >= 1 && !sameDay && gap >= GAP[Math.min(e.box, TOP - 1)]) e.box = Math.min(TOP, e.box + 1);
+        if (e.box >= 1) { e.due = e.box >= TOP ? NEVER : addD(t, GAP[e.box]); e.weak = 0; e.lastq = t; }
+      } else { e.miss = t; e.due = addD(t, 1); }
+      e.hist = (Array.isArray(e.hist) ? e.hist : []).concat([[t, gap, ok ? 1 : 0, 'q']]).slice(-HIST);
+      putE(id, e);
+      if (wasDue) { const d = S.get(DAY), D = d && d.d === t && Array.isArray(d.ids) ? d : { d: t, ids: [] }; if (D.ids.indexOf(id) < 0) { D.ids.push(id); S.set(DAY, D); } }
+      return { box: e.box, lit: e.box >= 2, up: e.box > box0, review: wasDue };
     }
     function weak(id) {
       if (!id) return null; ready();
@@ -130,13 +149,13 @@
       const grp = e => e.box === 0 ? 0 : e.weak ? 1 : e.pg != null && e.pg < 0.9 ? 2 : 3;
       // 보스 곡(약 3분)으로만 기록된 곡은 다시 들를 곳에서 뺀다 — 「1분 복습」 유지(12-04 웹 세션 요청) · 말 수(count·chapter lit)에는 그대로 셈
       const bossOnly = e => Array.isArray(e.hist) && e.hist.length > 0 && e.hist.every(h => h && h[3] === 'boss');
-      return all().filter(([, e]) => (e.box <= 1 || e.weak) && e.due <= t && !bossOnly(e))
+      return all().filter(([, e]) => (e.box <= TOP - 1 || e.weak) && e.due <= t && !bossOnly(e))   // m2: 칸 3 까지(7일·30일 떠올리기)
         .sort((a, b) => grp(a[1]) - grp(b[1]) || (a[1].due < b[1].due ? -1 : a[1].due > b[1].due ? 1 : 0) || a[1].box - b[1].box || (a[0] < b[0] ? -1 : 1));
     }
     function todayInfo() {
       ready(); const t = today(), d = S.get(DAY), doneIds = d && d.d === t && Array.isArray(d.ids) ? d.ids : [];
       const L = dueAll(t).map(x => x[0]).filter(id => doneIds.indexOf(id) < 0);
-      return { ids: L.slice(0, Math.max(0, MAX - doneIds.length)), total: L.length, done: doneIds.length, max: MAX };
+      return { ids: L.slice(0, Math.max(0, MAX - doneIds.length)), all: L, total: L.length, done: doneIds.length, max: MAX };   // m2: all = 상한 없음(부르는 쪽이 시간으로 자름)
     }
     function chapter(ids) {
       ready(); const L = Array.isArray(ids) ? ids : [], t = today(), D = new Set(dueAll(t).map(x => x[0])); let lit = 0, met = 0, due = 0;
@@ -149,7 +168,7 @@
 
     return {
       VER, MAX, PASS, OPEN, make,
-      pass: safe(pass, null), weak: safe(weak, null),
+      pass: safe(pass, null), recall: safe(recall, null), weak: safe(weak, null),
       today: safe(todayInfo, { ids: [], total: 0, done: 0, max: MAX }), due: safe(() => todayInfo().ids, []),
       chapter: safe(chapter, null), count: safe(count, { met: 0, lit: 0 }), lamp: safe(lamp, 0), get: safe(get, null),
       migrate: safe(migrate, null)

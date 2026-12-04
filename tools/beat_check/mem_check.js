@@ -46,9 +46,9 @@ function rules() {
     E(st.get('dkbeat.mem.mig').n, 0, '다시 돌림 → 새로 만든 칸 0');
     c.at('2026-12-10T10:00:00'); st.m.delete('dkbeat.mem.mig'); inst(st, c).migrate();
     E(strip(st.dump()), strip(snap), '며칠 뒤 다시 돌려도 칸 결과 같음(있는 칸은 올리기만)');
-    E(M.today().ids.slice(0, 3), ['ja-c', 'ja-b', 'ja-d'].slice(0, 3), '옮겨 담은 뒤 다시 들를 곳 순서(못 넘음 → 틀림 → 그 밖)');
+    E(M.today().ids.slice(0, 3), ['ja-c', 'ja-b', 'ja-e'], '옮겨 담은 뒤 다시 들를 곳 순서(못 넘음 → 틀림 → 그 밖 · m2: 옛 box 2(e)도 7일 떠올리기로 나옴)');
   }
-  // ── 다음 날 복습 · 복습 실패 · 몰아 치기 · mash · 79%
+  // ── m2: 곡 통과는 칸 1까지 · 칸 2·3·4 는 떠올리기(recall) 맞힘으로만(1일 → 7일 → 30일)
   {
     const st = mkStore(), c = clock('2026-12-04T09:00:00'), M = inst(st, c);
     let r = M.pass('ja-x', .92, 'stage'); E([r.box, r.up, r.lit], [1, true, false], '처음 통과 → box 1');
@@ -56,24 +56,40 @@ function rules() {
     T(!M.due().includes('ja-x'), '통과한 날에는 다시 들를 곳에 없음');
     for (let i = 0; i < 10; i++) M.pass('ja-x', 1, 'stage');
     E(box(st, 'ja-x'), 1, '같은 날 10번 더 통과(한자리 몰아 치기) → 그대로 1');
-    c.at('2026-12-04T23:59:00'); M.pass('ja-x', 1, 'free'); E(box(st, 'ja-x'), 1, '같은 날 밤 → 그대로');
+    r = M.recall('ja-x', 1); E(r.box, 1, '통과한 날 바로 떠올리기 맞힘 → 그대로 1(같은 날)');
     c.at('2026-12-05T10:00:00'); T(M.due().includes('ja-x'), '다음 날 다시 들를 곳에 나옴');
-    r = M.pass('ja-x', .85, 'due'); E([r.box, r.up, r.lit, r.review], [2, true, true, true], '다음 날 통과 → box 2(켜짐)');
-    E(st.get('dkbeat.mem.ja-x').due, '2026-12-12', 'box 2 due +7(적어만 둠)');
-    c.at('2026-12-13T10:00:00'); T(!M.due().includes('ja-x'), '1단계: box 2 는 7일 뒤에도 안 내밈');
+    r = M.pass('ja-x', .85, 'due'); E([r.box, r.up, r.lit, r.review], [1, false, false, true], 'm2: 다음 날 곡 통과만으로는 box 1 그대로');
+    r = M.recall('ja-x', 1); E([r.box, r.up, r.lit], [2, true, true], '다음 날 떠올리기 맞힘 → box 2(켜짐)');
+    E(st.get('dkbeat.mem.ja-x').due, '2026-12-12', 'box 2 due +7');
+    r = M.recall('ja-x', 1); E(r.box, 2, '같은 날 또 맞혀도 그대로(몰아 맞히기)');
+    c.at('2026-12-12T10:00:00'); T(M.due().includes('ja-x'), 'm2: box 2 는 7일 뒤 다시 들를 곳에 나옴');
+    r = M.recall('ja-x', 1); E([r.box, st.get('dkbeat.mem.ja-x').due], [3, '2027-01-11'], '7일 떠올리기 맞힘 → box 3 · due +30');
+    c.at('2027-01-11T10:00:00'); T(M.due().includes('ja-x'), 'box 3 은 30일 뒤 다시 들를 곳');
+    r = M.recall('ja-x', 1); E([r.box, st.get('dkbeat.mem.ja-x').due], [4, '9999-12-31'], '30일 떠올리기 맞힘 → box 4 · 끝');
+    c.at('2028-01-01T10:00:00'); T(!M.due().includes('ja-x'), 'box 4 는 다시 안 나옴');
     E(M.count(), { met: 1, lit: 1 }, 'count');
+    E(M.lamp('ja-x'), 2, 'box 4 도 lamp 2');
+    // 간격 전 맞힘 · 떠올리기 틀림
+    c.at('2026-12-04T09:00:00'); M.pass('ja-g', .9, 'stage');
+    c.at('2026-12-05T09:00:00'); M.recall('ja-g', 1); E(box(st, 'ja-g'), 2, 'g box 2');
+    c.at('2026-12-08T09:00:00'); r = M.recall('ja-g', 1); E([r.box, st.get('dkbeat.mem.ja-g').due], [2, '2026-12-15'], '7일 전 맞힘 → 칸 그대로 · due 지금부터 +7');
+    c.at('2026-12-15T09:00:00'); r = M.recall('ja-g', 0); E([r.box, st.get('dkbeat.mem.ja-g').due], [2, '2026-12-16'], '떠올리기 틀림 → 칸 그대로 · due 다음 날');
+    M.pass('ja-g', .95, 'due'); r = M.recall('ja-g', 1); E([r.box, st.get('dkbeat.mem.ja-g').due, st.get('dkbeat.mem.ja-g').lastq], [2, '2026-12-16', '2026-12-08'], '틀린 같은 날 다시 맞힘 → 칸·due(내일)·lastq 그대로');
+    c.at('2026-12-16T09:00:00'); r = M.recall('ja-g', 1); E(r.box, 3, '다음 날 맞힘(lastq 12-08 부터 8일) → box 3');
+    T(M.recall('ja-none', 1) === null && M.recall('', 1) === null, '처음 보는 곡 · 빈 id recall → null');
+    M.pass('ja-z0', .3, 'stage'); c.at('2026-12-17T09:00:00'); r = M.recall('ja-z0', 1); E(r.box, 0, '못 넘은 곡(box 0)은 떠올리기로 안 오름');
+    E(M.get('ja-g').hist.slice(-1)[0][3], 'q', 'hist 꼴 q');
     // 복습 실패
     c.at('2026-12-04T09:00:00'); M.pass('ja-y', .9, 'stage');
     c.at('2026-12-05T09:00:00'); r = M.pass('ja-y', .5, 'due'); E([r.box, r.up], [1, false], '복습 못 넘음 → box 그대로');
     E(st.get('dkbeat.mem.ja-y').due, '2026-12-06', '복습 못 넘음 → due 다음 날');
     T(!M.due().includes('ja-y'), '못 넘은 날 다시 들를 곳에서 빠짐');
-    r = M.pass('ja-y', 1, 'free'); E(r.box, 1, '못 넘은 같은 날 다시 쳐서 넘어도 안 오름');
-    c.at('2026-12-06T09:00:00'); r = M.pass('ja-y', .8, 'due'); E(r.box, 2, '다음 날 넘음 → box 2');
-    // mash · 79%
-    c.at('2026-12-04T09:00:00'); M.pass('ja-w', 1, 'stage');
-    c.at('2026-12-05T09:00:00'); r = M.pass('ja-w', 1, 'due', true); E(r.box, 1, '빈 자리 탭 50%↑(mash) → 떠올림 아님');
-    c.at('2026-12-06T09:00:00'); r = M.pass('ja-w', .79, 'due'); E(r.box, 1, '맞힘 79% → 떠올림 아님');
-    c.at('2026-12-07T09:00:00'); r = M.pass('ja-w', .8, 'due'); E(r.box, 2, '맞힘 80% → box 2');
+    r = M.recall('ja-y', 1); E(r.box, 1, '못 넘은 같은 날 떠올리기 맞혀도 안 오름');
+    c.at('2026-12-06T09:00:00'); r = M.recall('ja-y', 1); E(r.box, 2, '다음 날 맞힘 → box 2');
+    // mash · 79%(곡 통과 기준)
+    c.at('2026-12-04T09:00:00'); r = M.pass('ja-w', 1, 'stage', true); E(r.box, 0, '빈 자리 탭 50%↑(mash) → 통과 아님');
+    r = M.pass('ja-w', .79, 'stage'); E(r.box, 0, '맞힘 79% → 통과 아님');
+    r = M.pass('ja-w', .8, 'stage'); E(r.box, 1, '맞힘 80% → box 1');
     // 처음부터 못 넘음
     r = M.pass('ja-v', .4, 'stage'); E([r.box, r.up], [0, false], '처음 못 넘음 → box 0');
     r = M.pass('ja-v', .9, 'stage'); E([r.box, r.up], [1, true], '같은 날 넘음 → box 1(처음 통과)');
@@ -86,15 +102,16 @@ function rules() {
     ids.forEach((id, i) => M.pass(id, i === 6 ? .85 : .95, 'stage'));
     M.pass('ja-f0', .3, 'stage');
     c.at('2026-12-05T09:00:00'); M.weak('ja-s7');
-    let d = M.today(); E([d.ids.length, d.total, d.done, d.max], [5, 9, 0, 5], '다음 날: 9곡 밀림 → 오늘 몫 5');
+    let d = M.today(); E([d.ids.length, d.total, d.done, d.max, d.all.length], [5, 9, 0, 5, 9], '다음 날: 9곡 밀림 → 오늘 몫 5 · all 은 상한 없이 9');
     E(d.ids.slice(0, 3), ['ja-f0', 'ja-s7', 'ja-s6'], '순서 = 못 넘음 → 점검 틀림 → 아슬 통과');
     M.pass('ja-f0', .9, 'due'); M.pass('ja-s7', .9, 'due'); M.pass('ja-s6', .3, 'due');
     d = M.today(); E([d.ids.length, d.done, d.total], [2, 3, 6], '3곡 복습 뒤 → 오늘 몫 2(5−3)');
     M.pass(d.ids[0], .9, 'due'); M.pass(d.ids[1], .9, 'due'); d = M.today(); E([d.ids.length, d.done], [0, 5], '5곡 뒤 → 0');
     M.pass(d.ids[0] || 'ja-s5', .9, 'due'); d = M.today(); T(d.ids.length === 0 && d.done >= 5, '상한 뒤 더 쳐도 오늘 몫 0');
+    ['ja-s0', 'ja-s1', 'ja-s7'].forEach(id => M.recall(id, 1));   // m2: 켜짐은 떠올리기로
     c.at('2026-12-06T09:00:00'); d = M.today(); T(d.done === 0 && d.ids.length >= 1 && d.ids.length <= 5, '다음 날 상한이 다시 5');
     const ch = M.chapter(['ja-s0', 'ja-s1', 'ja-s7', 'ja-f0', 'ja-new']);
-    E(ch, { m: 5, lit: 3, met: 4, due: 1, open: false }, '장별 할 말(s0·s1·s7 다음 날 넘김 → 켜짐 3 · f0 는 처음 통과라 등불 · 오늘 다시 들를 차례 1)');
+    E(ch, { m: 5, lit: 3, met: 4, due: 1, open: false }, '장별 할 말(s0·s1·s7 다음 날 떠올림 → 켜짐 3 · f0 는 처음 통과라 등불 · 오늘 다시 들를 차례 1)');
     T(M.chapter([]).m === 0 && M.chapter([]).open === false, '빈 장');
     const ch2 = inst(mkStore({ 'dkbeat.mem.mig': { v: 1 }, 'dkbeat.mem.p1': { v: 1, box: 2, due: '2027-01-01', hist: [], weak: 0 }, 'dkbeat.mem.p2': { v: 1, box: 2, due: '2027-01-01', hist: [], weak: 0 }, 'dkbeat.mem.p3': { v: 1, box: 1, due: '2027-01-01', hist: [], weak: 0 } }), c).chapter(['p1', 'p2', 'p3']);
     E([ch2.lit, ch2.open], [2, false], '2/3 = 67% → 말문 아직');
@@ -117,7 +134,7 @@ function rules() {
     M.pass('ja-n', .9, 'stage'); E(st.get('dkbeat.mem.ja-n').due, '2027-01-01', '12-31 밤 → due 1월 1일');
     T(!M.due().includes('ja-n'), '자정 전엔 아직 아님');
     c.at('2027-01-01T00:00:30'); T(M.due().includes('ja-n'), '자정 지나면 다시 들를 곳');
-    const r = M.pass('ja-n', .9, 'due'); E([r.box, st.get('dkbeat.mem.ja-n').due], [2, '2027-01-08'], '새해 첫날 통과 → box 2 · due 1-8');
+    const r = M.recall('ja-n', 1); E([r.box, st.get('dkbeat.mem.ja-n').due], [2, '2027-01-08'], '새해 첫날 떠올림 → box 2 · due 1-8');
     E(st.get('dkbeat.mem.ja-n').hist[1].slice(0, 2), ['2027-01-01', 1], 'hist 띄운 일수 1');
     c.at('2027-02-28T22:00:00'); M.pass('ja-m', .9, 'stage'); E(st.get('dkbeat.mem.ja-m').due, '2027-03-01', '2월 끝 → 3월 1일');
     c.at('2027-03-01T00:00:01'); E(M.today().done, 0, '날이 바뀌면 오늘 복습 수 0부터');
@@ -125,10 +142,10 @@ function rules() {
   // ── weak · 저장 막힘
   {
     const st = mkStore(), c = clock('2026-12-04T09:00:00'), M = inst(st, c);
-    M.pass('ja-k', .9, 'stage'); c.at('2026-12-05T09:00:00'); M.pass('ja-k', .9, 'due'); E(box(st, 'ja-k'), 2, 'k box 2');
+    M.pass('ja-k', .9, 'stage'); c.at('2026-12-05T09:00:00'); M.recall('ja-k', 1); E(box(st, 'ja-k'), 2, 'k box 2');
     c.at('2026-12-06T09:00:00'); M.weak('ja-k'); E([st.get('dkbeat.mem.ja-k').weak, st.get('dkbeat.mem.ja-k').due], [1, '2026-12-07'], 'weak → 다음 날');
     T(!M.due().includes('ja-k'), 'weak 은 다음 날부터'); c.at('2026-12-07T09:00:00'); T(M.due().includes('ja-k'), 'weak box 2 도 다시 들를 곳에');
-    M.pass('ja-k', .9, 'due'); E([box(st, 'ja-k'), st.get('dkbeat.mem.ja-k').weak], [2, 0], '다른 날 넘으면 weak 풀림 · 칸은 안 내려감');
+    M.recall('ja-k', 1); E([box(st, 'ja-k'), st.get('dkbeat.mem.ja-k').weak], [2, 0], '다른 날 떠올리면 weak 풀림 · 칸은 안 내려감(간격 전이라 그대로)');
     c.at('2026-12-08T09:00:00'); M.pass('ja-k', .2, 'stage'); E([box(st, 'ja-k'), st.get('dkbeat.mem.ja-k').weak], [2, 1], 'box 2 못 넘음 → 칸 그대로 · weak');
     const bad = { keys() { throw new Error('막힘'); }, get() { throw new Error('막힘'); }, set() { throw new Error('막힘'); } }, B = DKMem.make({ store: bad });
     let thrown = 0; try { B.pass('ja-q', 1, 'stage'); B.weak('ja-q'); B.today(); B.due(); B.chapter(['ja-q']); B.count(); B.lamp('ja-q'); B.get('ja-q'); } catch (e) { thrown = 1; }
