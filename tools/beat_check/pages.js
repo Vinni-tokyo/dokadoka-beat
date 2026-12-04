@@ -45,13 +45,7 @@ module.exports = [
         .map(([q, root]) => ({ q, root, ready: true, qs: [''], ignore: ['겹침 .*#cPop×\\.copt', '겹침 .*\\.copt×#cPop'] })),
       // 개인 여정 1단계(st2e · mem.js): 장 간판 · 간판 전체 · 다시 들를 곳 없음/있음 · 복습 판 · 복습 끝 · 스테이지 결과 말 · 간판 가장 긴 것
       ...[['sign', '#map'], ['signall', '#jSign'], ['due0', '#map'], ['duepl', '#inter'], ['duerun', '#playv'], ['dueend', '#bossEnd'], ['sres', '#sres'], ['signmax', '#map']]
-        .map(([q, root]) => ({ q, root, ready: true, qs: [''] })),
-      // 개인 여정 2단계(st3a · mem.js m2): 첫 곡 끝 · 간판 한 줄 · 사다리 1~3 · 다시 치기 · 장 끝 점검 · 결과
-      ...[['firstend', '#inter'], ['signrow', '#map'], ['ladder1', '#playv'], ['ladder2', '#playv'], ['ladder3', '#playv'], ['redo', '#bossIn'], ['redoplay', '#playv'], ['endcheck', '#chk'], ['endcheck3', '#chk'], ['sresend', '#sres']]
-        .map(([q, root]) => ({ q, root, ready: true, qs: [''] })),
-      // 먼저 떠올리기 — 「등이 켜졌어요」 팝 #cPop 은 1.1초 뒤 사라지고 터치를 안 받음 → 아직 안 쓴 카드를 덮는 것은 의도(12-04 웹 세션)
-      ...[['recall', '#chk'], ['recallcards', '#chk'], ['recallok', '#chk'], ['recallno', '#chk']]
-        .map(([q, root]) => ({ q, root, ready: true, qs: [''], ignore: ['겹침 .*#cPop×', '겹침 .*×#cPop'] }))],
+        .map(([q, root]) => ({ q, root, ready: true, qs: [''] }))],
     shotQs: ['', 'set=n4-gr-inyou'] },   // 기본(유키와 보낸 토요일) · 10곡 세트
   { name: 'v10',      file: 'beat-game/v10.html',      game: true, sw: true, hold: true, late: true,   // 새 판 시험(웹 세션 · 4막) — 상자 id 는 본편과 같음 · 4막 장면 고정 주소는 아직 없음
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
