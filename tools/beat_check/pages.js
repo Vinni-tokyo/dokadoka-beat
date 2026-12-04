@@ -69,8 +69,7 @@ module.exports = [
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
     pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true },
   { name: 'feel_lab', file: 'beat-game/lab/feel_lab.html', game: false, sw: true },
-  { name: 'talk',     file: 'beat-game/talk.html',     game: false, sw: false,   // 💬 말 리듬(챈트 c8 세션 · 정식 판 12-04) — ?shot= 은 소리 없이 가짜 시각 · 저장 안 씀
-    // sw: 12-04 talk.html 에 pwa.js 줄이 없어 첫 방문엔 워커가 안 붙음(홈을 거쳐 오면 붙음) → 주인에게 요청함 · 그 줄이 들어오면 true 로
+  { name: 'talk',     file: 'beat-game/talk.html',     game: false, sw: true,   // 💬 말 리듬(챈트 c8 세션 · 정식 판 12-04) — ?shot= 은 소리 없이 가짜 시각 · 저장 안 씀 · pwa.js 줄 들어옴(6fd51dd)
     shots: [['pick', '#pick'], ['play', '#play'], ['res', '#res']].map(([q, root]) => ({ q, root, on: root + '.on' + (q === 'pick' ? ' .song' : '') })) },   // SHOT_READY 가 없어 장면 화면에 .on 이 붙을 때까지 기다림(요청: SHOT_READY)
   { name: 'home',     file: 'beat-game/home.html',     game: false, sw: true,   // 타이틀 + 홈 1단계(앱 세션 · HOME_SPEC_v1) — 판 없음 · 장면 고정 ?shot= 은 가짜 기록·움직임 멈춤
     shots: [['title', '#title'], ['empty', '#home'], ['mid', '#home'], ['done', '#home'], ['broken', '#home'], ['last', '#home'], ['set', '#set'], ['help', '#help'],
