@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>도카도카 비트 · 말 리듬 챈트 (시험)</title>
+<style>
+:root{--bg:#101425;--fg:#f3f1e8;--dim:#8a90a8;--acc:#ffd34d;--good:#7ee08a;--blue:#58b7ff;--miss:#9aa0b8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,"Noto Sans KR",sans-serif;overflow:hidden;touch-action:manipulation;user-select:none}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;max-width:520px;margin:0 auto}   /* 넓은 화면: 가운데 520px 칼럼(머리 줄·패드 포함) */
+.screen.on{display:flex}
+#pick{padding:12px 14px;gap:8px;overflow:auto}
+#pick h1{font-size:18px}
+#pick p.lead{font-size:12.5px;color:var(--dim);line-height:1.45}
+.song{border:2px solid #2b3352;border-radius:14px;padding:10px 10px 10px;background:#171d33;cursor:pointer}
+.song b{font-size:16px;display:block;margin-bottom:2px}
+.song span{font-size:12px;color:var(--dim)}
+.song{cursor:default}
+.lvs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px}
+.lvs button{padding:4px 0 3px;font-size:17px;line-height:1.1;border-radius:10px;min-height:44px;background:#2b3352;color:var(--fg);border-bottom:3px solid var(--gc,#2b3352)}
+.lvs button small{display:block;font-size:10.5px;font-weight:600;color:var(--dim);margin-top:1px}
+.lvs button.done small{color:var(--good)}
+#legend{font-size:12.5px;line-height:1.7;color:var(--fg)}
+#legend i{font-style:normal;white-space:nowrap;border-bottom:3px solid var(--gc);margin-right:8px}
+#topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#langs{display:flex;gap:6px}
+#langs button{flex:1;font-size:14px;padding:7px 0;border-radius:10px;background:#2b3352;color:var(--fg)}
+#langs button.on{background:var(--acc);color:#222}
+.song .lg{display:inline-block;font-size:11px;font-weight:700;color:#111;background:var(--blue);border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:2px}
+#today{font-size:14px;color:var(--dim)}
+#today b{color:var(--acc);font-size:17px}
+/* 중국어: 간체자는 Noto Sans SC 한 글꼴로(ml.html 방식 · 중국어를 고를 때만 읽음) */
+.zh{font-family:"Noto Sans SC",system-ui,sans-serif}
+#nohum{font-size:14px;padding:8px 12px;border-radius:12px;background:#2b3352;color:var(--fg);border:2px solid #3a4777}
+#nohum.on{background:#4a3a7a;border-color:#b79cff;color:#fff}
+#play{padding:10px 12px 0}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:14px;height:28px}
+#act{font-weight:700;color:var(--acc)}
+#reps{font-size:15px}
+#reps b{font-size:20px}
+#cue{text-align:center;font-size:17px;font-weight:700;height:30px;line-height:30px;margin-top:4px}
+#mean{text-align:center;font-size:15px;color:var(--dim);height:22px}
+#stage{position:relative;flex:1;min-height:250px;margin-top:6px}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#judge{position:absolute;left:0;right:0;top:8px;text-align:center;font-size:24px;font-weight:800;pointer-events:none;opacity:0;transition:opacity .3s}
+#pad{height:30vh;min-height:170px;margin:8px 0 14px;border-radius:22px;background:#1f2747;border:3px solid #3a4777;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--dim);touch-action:none}
+#pad.down{background:#2f3d70;border-color:var(--acc)}
+#pad.cue{border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,211,77,.45) inset}
+#cue .dots{letter-spacing:4px;margin-left:8px}
+#bar{height:6px;background:#22294a;border-radius:3px;overflow:hidden;margin-top:6px}
+#bar i{display:block;height:100%;width:0;background:var(--acc)}
+#res{padding:24px 18px;gap:14px;align-items:stretch}
+#res h2{font-size:22px}
+#res .big{font-size:40px;font-weight:800;color:var(--acc)}
+#res .row{font-size:16px;line-height:1.7}
+button{font:inherit;font-size:17px;padding:14px;border-radius:14px;border:0;background:var(--acc);color:#222;font-weight:700}
+button.sub{background:#2b3352;color:var(--fg)}
+.small{font-size:12px;color:var(--dim);line-height:1.5}
+</style>
+</head>
+<body>
+<section class="screen on" id="pick">
+  <h1>🎤 말 리듬 챈트 <span class="small">(시험판)</span></h1>
+  <p class="lead">원어민이 말한 뒤 악기가 같은 리듬·억양으로 「흥얼」대면, 그 소리마다 치며 <b>소리 내 따라 말하세요</b>. 단계가 오를수록 칠 소리 사이가 짧아져요(말 빠르기는 그대로).</p>
+  <div id="topbar"><div id="today">오늘 반복 <b id="todayn">0</b> 번</div><button id="nohum">🧠 흥얼 없이 · 꺼짐</button></div>
+  <div id="langs"></div>
+  <div id="legend"></div>
+  <div id="songs"></div>
+  <p class="small">치기: 화면 아래 판 · 키보드 F(왼손 검지)·A·S·D<br>화면 읽는 법: 상자 높이 = 소리 높낮이 · 노란 테두리 = 칠 음절 · 빨간 빗금 = 그 음절에서 소리가 올라가거나 내려감 · 「-」 = 길게 끄는 소리 · 친 소리마다 그 음절의 높이 음이 납니다</p>
+</section>
+
+<section class="screen" id="play">
+  <div id="top"><span id="act">익히기</span><span id="reps">×<b id="repn">0</b> 반복</span><span id="score">0</span></div>
+  <div id="bar"><i></i></div>
+  <div id="cue">듣기</div>
+  <div id="mean"></div>
+  <div id="stage"><canvas id="cv"></canvas><div id="judge"></div></div>
+  <div id="pad">여기를 치세요</div>
+</section>
+
+<section class="screen" id="res">
+  <h2 id="rtitle"></h2>
+  <div class="row">말하며 친 반복 <span class="big" id="rrep">0</span> 번 <span class="small">(받기 마디에서 절반 넘게 맞힌 것)</span></div>
+  <div class="row" id="rjudge"></div>
+  <div class="row" id="rbest"></div>
+  <div class="row" id="rnote"></div>
+  <button id="again">다시</button>
+  <button class="sub" id="back">곡 고르기</button>
+</section>
+
+<script>
+let SONGS=[],LANGS=[],curLang=null;                // 곡 목록 = out/songs.json(compose.py 가 곡을 만들 때 넣음) · 언어 칸
+const W={P:.060,G:.120,B:.200};            // 판정 창(비트 모드와 같음)
+const $=id=>document.getElementById(id);
+let lastTap=-9,tapsSince=0,actx=null,C=null,LV=null,lvN=1,srcs=[],noHum=false,playNoHum=false,t0=0,running=false,notes=[],ni=0,stats,score=0,combo=0,reps=0,holdN=null,fitBuf=[],A=0;
+let SIM=null,humPlan=[];                          // humPlan = 예약한 받기 흥얼 음(시험에서 셈)
+let _x=0;                                     // 봇 성공률 재기: 가상 시각(초) · 소리·화면·저장 안 함
+const lat=()=>actx?(actx.outputLatency||0)+(actx.baseLatency||0):0;
+const st=()=>SIM!==null?SIM:actx.currentTime-t0-lat()-A/1000;    // 들리는 곡 시각(지연 보정)
+// 저장(실패해도 게임은 돎) · 키 접두어 dkchant.
+const LS={get(k,d){try{const v=localStorage.getItem('dkchant.'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('dkchant.'+k,JSON.stringify(v))}catch(e){}}};
+const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const CH={};                                      // 곡 악보(단계 열 개)
+const BUF={};                                     // 디코딩한 음원(바탕 · 받기 흥얼 · 흥얼 없을 때 받침)
+const GC={'처음':'#7ee08a','익숙':'#58b7ff','보통 사람 한계':'#ffd34d','연습':'#ff9f5a','말소리 흉내':'#ff6b8b'};
+const recKey=(lv,nh)=>lv+(nh?'n':'');           // 기록: 단계별 · 흥얼 유무별 따로
+const getChart=async n=>CH[n]||(CH[n]=await (await fetch(`out/${n}_e.json?v=4`)).json());
+noHum=!!LS.get('nohum',false);
+function showNoHum(){const b=$('nohum');b.classList.toggle('on',noHum);b.textContent=noHum?'🧠 흥얼 없이 · 켜짐':'🧠 흥얼 없이 · 꺼짐'}
+$('nohum').onclick=()=>{noHum=!noHum;LS.set('nohum',noHum);showNoHum();loadList()};showNoHum();
+
+let zhFont=0;function needZh(){if(zhFont)return;zhFont=1;const k=document.createElement('link');k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@600;700&display=swap';document.head.appendChild(k)}
+async function loadList(){
+  const box=$('songs'),best=LS.get('best',{});
+  $('todayn').textContent=(LS.get('day',{})[dayKey()]||0);
+  if(!SONGS.length){const idx=await (await fetch('out/songs.json',{cache:'no-store'})).json();SONGS=idx.map(x=>x.name);
+    for(const x of idx)if(!LANGS.includes(x.lang))LANGS.push(x.lang);await Promise.all(SONGS.map(getChart))}
+  if(!LANGS.includes(curLang))curLang=LANGS.includes(LS.get('lang',''))?LS.get('lang',''):LANGS[0];
+  if(curLang==='zh')needZh();
+  // 언어 칸(언어가 둘 이상일 때만) — 한 언어의 곡들이 한 화면에 들어가게
+  $('langs').style.display=LANGS.length>1?'flex':'none';
+  $('langs').innerHTML='';for(const l of LANGS){const b=document.createElement('button');b.textContent=CH[SONGS.find(n=>CH[n].lang===l)].lang_name||l;b.dataset.lang=l;
+    if(l===curLang)b.className='on';b.onclick=()=>{curLang=l;LS.set('lang',l);loadList()};$('langs').appendChild(b)}
+  box.innerHTML='';
+  for(const n of SONGS){
+    const c=await getChart(n);if(c.lang!==curLang)continue;
+    if(!$('legend').innerHTML){const g=[];for(const L of c.levels){const x=g.find(q=>q.name===L.group);x?x.b=L.lv:g.push({name:L.group,a:L.lv,b:L.lv})}
+      $('legend').innerHTML=g.map(q=>`<i style="--gc:${GC[q.name]}">${q.a===q.b?q.a:q.a+'~'+q.b} ${q.name}</i>`).join(' ')}
+    const d=document.createElement('div');d.className='song';
+    d.innerHTML=`<b><span class="lg">${c.lang_name||c.lang}</span>${c.ko_short}</b><span${c.lang==='zh'?' class="zh"':''}>${c.words.map(w=>w[2]).join(' · ')} · ${Math.round(c.bpm)} BPM · ${Math.round(c.end)}초</span><div class="lvs"></div>`;
+    const row=d.querySelector('.lvs');
+    for(const L of c.levels){const bt=document.createElement('button'),r=(best[n]||{})[recKey(L.lv,noHum)];
+      bt.innerHTML=`${L.lv}<small>${r?r.pct+'%':'·'}</small>`;if(r)bt.className='done';bt.title=`${L.group} · ${L.desc}`;bt.style.setProperty('--gc',GC[L.group]);
+      bt.dataset.song=n;bt.dataset.lv=L.lv;bt.onclick=()=>start(n,L.lv);row.appendChild(bt)}
+    box.appendChild(d);
+  }
+}
+// 음표 준비: 음표마다 창 = ±200ms 이되 앞뒤 음표와의 간격 절반까지만(가까운 음표끼리 판정이 뒤바뀌지 않게 · 시험 담당 12-04)
+function prep(){
+  notes=LV.notes.map(x=>({...x,res:null,held:false}));ni=0;
+  notes.forEach((x,i)=>{const pv=i?x.t-notes[i-1].t:1,nx=i<notes.length-1?notes[i+1].t-x.t:1;x.lo=-Math.min(W.B,pv/2);x.hi=Math.min(W.B,nx/2)});
+  tapsSince=0;score=0;combo=0;reps=0;fitBuf=[];holdN=null;lastTap=-9;
+  stats={PERFECT:0,GOOD:0,BAD:0,MISS:0};
+}
+async function start(n,lv){
+  if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+  await actx.resume();
+  C=await getChart(n);lvN=lv;LV=C.levels[lv-1];playNoHum=noHum;
+  if(!BUF[n]){BUF[n]={};for(const [k,f] of Object.entries(C.audio))BUF[n][k]=await actx.decodeAudioData(await (await fetch(`out/${f}?v=4`)).arrayBuffer())}
+  A=Math.max(-150,Math.min(400,+(LS.get('A',0)||0)));
+  prep();SMv=null;ringLog=[];
+  srcs.forEach(x=>{try{x.stop()}catch(e){}});srcs=[];
+  t0=actx.currentTime+.25;
+  // 바탕(반주+원어민+부르기 흥얼) · 손뼉(받기 2·4박) · 아르페지오(받기) 를 같은 시각에. 손뼉 = 1~3단계 또는 🧠 본막 · 아르페지오 = 🧠 본막.
+  // 바꾸는 때 = 본막 첫 부르기 마디(받기 소리가 조용한 때) — 오디오 시계로 예약
+  const mainNoHum=playNoHum,g1={base:1,clap:LV.clap,arp:0},g2={base:1,clap:(LV.clap||mainNoHum)?1:0,arp:mainNoHum?1:0};
+  const play=(buf,when,gain,off,dur)=>{const s=actx.createBufferSource(),g=actx.createGain();s.buffer=buf;g.gain.value=gain;s.connect(g).connect(actx.destination);
+    off===undefined?s.start(when):s.start(when,off,dur);srcs.push(s);return {s,g}};
+  for(const k of ['base','clap','arp']){const {g}=play(BUF[n][k],t0,g1[k]);g.gain.setValueAtTime(g1[k],0);g.gain.setValueAtTime(g2[k],t0+C.main_t)}
+  // 받기 흥얼: 음 견본에서 음절마다 잘라 받기 마디 칸 시각에 예약. 칠 음절 = 이 막 흥얼 크기 · 나머지 = × hum_other(1~3단계 0 = 안 울림)
+  humPlan=[];
+  for(const u of C.units){if(u.kind!=='resp')continue;const tap=new Set(LV.tap[u.act]),gt=(mainNoHum&&u.act===1)?0:LV.hum[u.act];
+    C.sylls.forEach((sy,k)=>{const gg=tap.has(k)?gt:gt*LV.hum_other;if(gg>0){humPlan.push({u:u.t,act:u.act,k,g:gg});play(BUF[n].hums,t0+u.t+sy.tr,gg,C.hum_notes[k].off,C.hum_notes[k].dur)}})}
+  const src=srcs[0];running=true;
+  $('pick').classList.remove('on');$('res').classList.remove('on');$('play').classList.add('on');
+  $('repn').textContent=0;$('score').textContent=0;
+  src.onended=()=>{if(running&&srcs[0]===src)finish()};
+  resize();requestAnimationFrame(frame);
+}
+// ── 입력 ────────────────────────────────────────────────
+function blip(x){                     // 친 소리 = 그 음절의 억양 음(무성 음절은 「칙」) — 손이 말의 멜로디를 낸다
+  if(SIM!==null)return;
+  const now=actx.currentTime,o=actx.createGain();o.connect(actx.destination);
+  if(!x||x.m===null){const n=actx.createBufferSource(),b=actx.createBuffer(1,2205,44100),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/300);n.buffer=b;n.connect(o);o.gain.value=.25;n.start(now);return}
+  const os=actx.createOscillator();os.type='square';os.frequency.value=440*Math.pow(2,(C.tonic+24+x.m-69)/12);
+  os.connect(o);o.gain.setValueAtTime(.10,now);o.gain.exponentialRampToValueAtTime(.001,now+.11);os.start(now);os.stop(now+.12)}
+function press(){
+  if(!running)return;
+  if(SIM===null)$('pad').classList.add('down');
+  const t=st();let best=null;tapsSince++;const lt=lastTap;lastTap=t;
+  for(let i=ni;i<notes.length;i++){const x=notes[i];if(x.res||x.held)continue;if(t<x.t+x.lo)break;if(t<=x.t+x.hi){best=x;break}}
+  if(!best){blip(null);return}                     // 창 밖 빈 탭 = 벌칙 없음(규칙 6-1)
+  blip(best);
+  const e=t-best.t;let j=Math.abs(e)<=W.P?'PERFECT':Math.abs(e)<=W.G?'GOOD':'BAD';
+  if(tapsSince>=3&&t-lt<.18&&j==='PERFECT')j='GOOD';   // 연타 약한 벌칙(규칙 6-1)
+  best.err=e;
+  if(best.hold>0){best.pend=j;best.held=true;holdN=best;flash(j,best);return}
+  judge(best,j);
+  // 자동 지연 맞춤: 앞 음표 뒤 한 번만 친 탭 · GOOD 안쪽만 · 한 번에 ±40ms · 합 −150~+400ms(막 치기로 틀어지지 않게)
+  // 떨어진 음표(앞뒤 창이 150ms 넘게 열린 것)만: 촘촘한 곳의 탭은 어느 음표 것인지 모호해서 보정에 안 씀
+  const clean=tapsSince===1&&best.lo<=-.15&&best.hi>=.15&&e>=best.lo&&e<=best.hi;tapsSince=0;
+  if(clean){fitBuf.push(e*1000);if(fitBuf.length>12)fitBuf.shift()}
+  if(fitBuf.length>=8){const s=[...fitBuf].sort((a,b)=>a-b),m=s[s.length>>1];if(Math.abs(m)>=25){A=Math.max(-150,Math.min(400,A+Math.max(-40,Math.min(40,Math.round(m*.6)))));if(SIM===null)LS.set('A',A);fitBuf=[]}}
+}
+function release(){
+  if(SIM===null)$('pad').classList.remove('down');
+  if(holdN){const x=holdN;holdN=null;const ok=st()>=x.t+x.hold-.06;judge(x,ok?x.pend:(x.pend==='PERFECT'?'GOOD':'BAD'))}
+}
+function judge(x,j){
+  x.res=j;stats[j]++;
+  if(j==='MISS'||j==='BAD'){combo=j==='MISS'?0:combo}else combo++;
+  score+={PERFECT:100,GOOD:60,BAD:20,MISS:0}[j]+(j!=='MISS'?Math.min(combo,30)*2:0);
+  if(SIM===null){$('score').textContent=score;flash(j,x)}
+}
+function flash(j,x){
+  if(SIM!==null)return;
+  const el=$('judge');el.textContent=j==='PERFECT'?'딱!':j==='GOOD'?'좋아':j==='BAD'?'아깝다':'놓침';
+  el.style.color=j==='PERFECT'?'var(--acc)':j==='GOOD'?'var(--good)':'var(--miss)';
+  el.style.transition='none';el.style.opacity=1;requestAnimationFrame(()=>{el.style.transition='opacity .4s';el.style.opacity=0});
+  if(x)x.flashT=performance.now();
+  if(j!=='MISS'&&navigator.vibrate)try{navigator.vibrate(12)}catch(e){}
+}
+const pad=$('pad');
+pad.addEventListener('pointerdown',e=>{e.preventDefault();press()});
+pad.addEventListener('pointerup',release);pad.addEventListener('pointercancel',release);pad.addEventListener('pointerleave',release);
+const KEYS=new Set(['KeyF','KeyA','KeyS','KeyD','Space']);
+addEventListener('keydown',e=>{if(KEYS.has(e.code)&&!e.repeat){e.preventDefault();press()}});
+addEventListener('keyup',e=>{if(KEYS.has(e.code))release()});
+// ── 그리기 ──────────────────────────────────────────────
+const cv=$('cv'),g=cv.getContext('2d');let Wd=0,Ht=0,dpr=1;
+function resize(){dpr=devicePixelRatio||1;const r=cv.getBoundingClientRect();Wd=r.width;Ht=r.height;cv.width=Wd*dpr;cv.height=Ht*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);
+function unitAt(t){let u=null;for(const x of C.units)if(x.t<=t)u=x;return u}
+// 지나간 음표 = 놓침
+function sweep(t){
+  while(ni<notes.length&&notes[ni].res&&ni<notes.length)ni++;
+  for(let i=ni;i<notes.length&&notes[i].t<t-W.B;i++){const x=notes[i];if(!x.res&&!x.held)judge(x,'MISS')}
+  for(let i=ni;i<notes.length&&notes[i].t<t;i++){const x=notes[i];if(!x.res&&!x.held&&t>x.t+x.hi)judge(x,'MISS')}
+  while(ni<notes.length&&notes[ni].res)ni++;
+  if(holdN&&t>holdN.t+holdN.hold+.05)release();
+}
+// 반복 수 = 지나간 받기 마디 중 딱·좋아가 절반 이상인 것
+const puT=()=>(C.pickup||0)*C.d16;                // 앞붙음(영어 못갖춘마디) 길이 — 받기 마디 음표는 마디 시작 조금 앞부터
+function countReps(t){let r=0;for(const x of C.units){if(x.kind!=='resp'||x.t+C.unit-puT()>t)continue;const ns=notes.filter(q=>q.t>=x.t-puT()-1e-3&&q.t<x.t+C.unit-puT());if(ns.filter(q=>q.res==='PERFECT'||q.res==='GOOD').length*2>=ns.length)r++}return r}
+let SMv=null,SMp=0,FR=1/60;
+function visT(){const now=performance.now(),a=st();
+  if(SMv===null){SMv=a}else{const dtp=(now-SMp)/1000;FR+=.05*(Math.min(.05,dtp)-FR);const pred=SMv+dtp;SMv=Math.abs(a-pred)>.05?a:pred+.1*(a-pred)}
+  SMp=now;return SMv}
+let ringLog=[];                                   // 시험용: 고리가 닫힌 프레임의 기록
+function frame(){
+  if(!running)return;
+  const t=st(),tv=visT()+FR/2;
+  sweep(t);
+  const u=unitAt(t);
+  const actNames=LV.acts.concat(['끝 인사']);
+  $('act').textContent=(u?`${lvN}단계 · ${actNames[u.act]}`:`${lvN}단계 · 준비`)+(playNoHum?' 🧠':'');
+  $('bar').firstChild.style.width=Math.min(100,t/C.end*100)+'%';
+  // 3. 받기 시작 예고: 받기 마디 앞 4박 동안 박 점이 하나씩 켜짐 + 「👆 이제 쳐요」
+  const beat=4*C.d16,cin=u&&u.kind==='call'&&u.act<2?(tv-u.t)-(C.unit-4*beat):-1;
+  if(cin>=0){const n=Math.min(4,Math.floor(cin/beat)+1),go=n>=3||C.unit>4*beat+1e-3;   // 한 마디 덩어리면 앞 2박은 「들어요」를 남김
+    $('cue').innerHTML=`${go?'👆 이제 쳐요':'👂 들어요'}<span class="dots">${'●'.repeat(n)}${'○'.repeat(4-n)}</span>`;$('cue').style.color=go?'var(--acc)':'var(--blue)'}
+  else if(u&&u.kind==='call'){$('cue').textContent='👂 들어요';$('cue').style.color='var(--blue)'}
+  else if(u){$('cue').textContent=playNoHum&&u.act===1?'🧠 기억으로 말하며 치기!':'🗣 소리 내 말하며 치기';$('cue').style.color='var(--acc)'}
+  else{$('cue').textContent='곧 시작';$('cue').style.color='var(--dim)'}
+  $('mean').textContent=C.ko_short;
+  const r=countReps(t);
+  if(r!==reps){reps=r;$('repn').textContent=reps}
+  draw(tv,unitAt(tv));
+  if(t>C.end+.5){finish();return}
+  requestAnimationFrame(frame);
+}
+function draw(t,u){
+  const SF=C.lang==='zh'?'"Noto Sans SC",system-ui':'system-ui';   // 중국어 음절 글자 = 한자
+  g.clearRect(0,0,Wd,Ht);
+  const S=C.sylls,R=C.span,padX=LV.help.big>1?26:14,x0=padX,x1=Wd-padX,PU=C.pickup||0,NC=16+PU;   // 한 줄 = 앞붙음 칸 + 16칸
+  // 두 마디 표현은 두 줄로(한 줄 = 한 마디 = 16칸) — 칸 폭이 좁아지지 않게
+  const rowH=(Ht-20)/R,row=s=>s<0?0:Math.floor(s/16),sx=s=>x0+(x1-x0)*(PU+(s<0?s:s%16)+.5)/NC;
+  const ms=S.filter(s=>s.m!==null).map(s=>s.m);const lo=Math.min(...ms,-3)-2,hi=Math.max(...ms)+3;
+  const top=r=>10+r*rowH+30,bot=r=>10+(r+1)*rowH-48,sy=(m,r)=>m===null?bot(r)-4:bot(r)-(bot(r)-top(r))*(m-lo)/(hi-lo);
+  for(let r=0;r<R;r++)for(let s=0;s<=16;s+=4){const x=x0+(x1-x0)*(PU+s)/NC;g.strokeStyle=s%16?'#262d4d':'#3a4470';g.lineWidth=s%16?1:2;g.beginPath();g.moveTo(x,top(r)-24);g.lineTo(x,bot(r)+24);g.stroke()}
+  g.font='600 13px system-ui';g.textAlign='center';
+  {const lastR={};g.font='600 12px system-ui';
+  for(const w of C.words){const sl=S.slice(w[0],w[1]).map(q=>q.slot),r=row(sl[Math.floor((sl.length-1)/2)]),inr=sl.filter(q=>row(q)===r),a=sx(Math.min(...inr))-8,b=sx(Math.max(...inr))+8;
+    g.fillStyle='#2b3352';g.fillRect(a,bot(r)+24,b-a,3);
+    const tw=g.measureText(w[3]).width;let cx=Math.max(tw/2+2,Math.min(Wd-tw/2-2,(a+b)/2)),ln=0;
+    const L=lastR[r]||(lastR[r]=[-1e9,-1e9]);if(cx-tw/2<L[0]+6){ln=1;if(cx-tw/2<L[1]+6)cx=Math.min(Wd-tw/2-2,L[1]+6+tw/2)}
+    L[ln]=cx+tw/2;g.fillStyle='#8a90a8';g.fillText(w[3],cx,bot(r)+40+ln*14)}}
+  if(!u)return;
+  const inUnit=t-u.t,slotNow=inUnit/C.d16;
+  // 억양 선(멜로디 윤곽)
+  if(LV.help.dim>0){g.strokeStyle=`rgba(88,183,255,${.35*LV.help.dim})`;g.lineWidth=3;g.beginPath();let pr=-1;
+  S.forEach(s=>{if(s.m===null)return;const r=row(s.slot),x=sx(s.slot),y=sy(s.m,r);r!==pr?g.moveTo(x,y):g.lineTo(x,y);pr=r});g.stroke()}
+  // 이 받기 마디의 음표
+  // 받기 마디 음표 + 부르기 마지막 1박 동안 다음 받기 음표 예고(규칙 4-2)
+  const pre=u.kind==='call'&&inUnit>C.unit-Math.max(4,PU+2)*C.d16-1e-3;
+  const ut=u.kind==='resp'?u.t:pre?u.t+C.unit:null;
+  const live=ut!==null?notes.filter(x=>x.t>=ut-puT()-1e-3&&x.t<ut+C.unit-puT()):[];
+  const tapK=new Set(live.map(x=>x.k));
+  const HB=LV.help.big,HD=LV.help.dim;
+  // 보이는 음절 = 이 막에서 칠 음절(+ 예고 중인 다음 받기 음절). 1~3단계(HD 0)는 나머지를 숨기고, 4~6은 흐리게
+  const vis=new Set([...LV.tap[u.act<2?u.act:1],...tapK]);
+  const tapSet=u.act<2?new Set([...LV.tap[u.act],...tapK]):tapK,tapA=u.kind==='resp'||pre?1:.45;   // 들어요 마디 = 다음 받기에서 칠 음절(흐리게)
+  // 음절 상자(안 칠 상자 먼저 · 칠 상자는 위에 크게)
+  const order=S.map((s,k)=>k).filter(k=>HD>0||vis.has(k)).sort((a,b)=>vis.has(a)-vis.has(b));
+  // 자리 잡기: 글자가 다 들어가는 폭(최대 90px)으로 두고, 같은 줄에서 이웃 상자와 부딪히면 위아래로 한 칸씩 비켜 놓음(억양 선은 원래 높이를 지남)
+  const LAY={},placed=[];
+  [...order].sort((a,b)=>S[a].slot-S[b].slot).forEach(k=>{const s=S[k],r=row(s.slot),big=vis.has(k)?HB:1,bh=17*big,fs=(s.ko.length>1?13:16)*big;
+    g.font=`700 ${fs}px ${SF}`;const w=Math.min(90,Math.max((x1-x0)/NC*.94*big,g.measureText(s.ko).width+10)),x=sx(s.slot),y0=sy(s.m,r);
+    let y=y0;for(let tries=0;tries<6;tries++){const hit=placed.find(q=>q.r===r&&Math.abs(q.x-x)<(q.w+w)/2+1&&Math.abs(q.y-y)<q.bh+bh+2+(s.py?12:0));if(!hit)break;
+      y=hit.y+(hit.y+2*(hit.bh+bh)+4<=bot(r)+8?1:-1)*(hit.bh+bh+3+(s.py?12:0))}   // 병음 줄 자리만큼 더 띄움
+    const L={k,r,x,y,w,bh,fs:Math.max(9,Math.min(fs,fs*(w-6)/Math.max(1,g.measureText(s.ko).width)))};LAY[k]=L;placed.push(L)});
+  order.forEach(k=>{const s=S[k];
+    const r=row(s.slot),x=sx(s.slot),y=LAY[k].y;
+    const big=vis.has(k)?HB:1,bh=17*big;g.globalAlpha=vis.has(k)?1:HD;
+    // 부르기 마디: 실제 발화 박점에 불 · 받기 마디: 격자 칸에 불
+    const tk=s.slot<0?(u.kind==='call'?s.tr:s.tc)+C.unit:(u.kind==='call'?s.tc:s.tr);
+    const lit=inUnit>=tk-.02&&inUnit<tk+.25;
+    const isTap=tapSet.has(k);const nt=live.find(q=>q.k===k);
+    const w=LAY[k].w,fs=LAY[k].fs;
+    g.fillStyle=lit?(u.kind==='call'?'#58b7ff':'#c9d4ff'):isTap&&tapA===1?'#3a3f22':'#1c2340';
+    if(nt&&nt.res&&nt.res!=='MISS')g.fillStyle=nt.res==='PERFECT'?'#ffd34d':'#7ee08a';
+    if(nt&&nt.res==='MISS')g.fillStyle='#3b3b48';
+    rr(x-w/2,y-bh,w,2*bh,Math.min(9,w/2));g.fill();
+    if(isTap&&nt&&nt.hold>0){g.fillStyle='rgba(255,211,77,.35)';const hw=(x1-x0)*nt.hold/C.d16/16;g.fillRect(x+w/2-4,y-5,hw,10)}
+    if(s.glide&&lvN>=7){const d=(s.glide[1]-s.glide[0]);g.strokeStyle='rgba(160,166,190,.55)';g.lineWidth=2;g.beginPath();g.moveTo(x+w/2-2,y);g.lineTo(x+w/2+8,y-Math.sign(d)*12);g.stroke()}   // 억양 오르내림 표시
+    if(isTap){const a0=g.globalAlpha;g.globalAlpha=a0*tapA;g.strokeStyle='#ffd34d';g.lineWidth=2+(big>1?1:0);rr(x-w/2,y-bh,w,2*bh,Math.min(9,w/2));g.stroke();
+      g.font=`${Math.round(11*big)}px system-ui`;g.fillText('👆',x,y-bh-4-(s.py?12*big:0));g.globalAlpha=a0}
+    // 다가오는 고리
+    if(nt){const dt=nt.t-t,lead=4*C.d16;
+      if(!nt.res&&dt<lead&&dt>0){const d=40*dt/lead;g.strokeStyle=`rgba(255,211,77,${.35+.65*(1-dt/lead)})`;g.lineWidth=3;rr(x-w/2-d,y-bh-d,w+2*d,2*bh+2*d,Math.min(9,w/2)+d);g.stroke()}
+      if(dt<=0&&!nt.closed){nt.closed=true;ringLog.push({t:nt.t,tv:t,a:st()});const pd=$('pad');pd.classList.add('cue');setTimeout(()=>pd.classList.remove('cue'),110)}}
+    g.fillStyle=lit||(nt&&nt.res&&nt.res!=='MISS')?'#111':(s.m===null?'#8a90a8':'#f3f1e8');
+    g.font=`700 ${fs.toFixed(1)}px ${SF}`;g.fillText(s.ko,x,y+fs*.38);
+    if(s.py){g.fillStyle='#c9d4ff';g.font=`600 ${Math.round(10*big)}px system-ui`;g.fillText(s.py,x,y-bh-3)}   // 병음(성조 부호)
+    g.globalAlpha=1;
+  });
+  // 재생 막대
+  const sc=Math.min(R*16-.01,Math.max(0,slotNow)),pr2=row(sc),px=x0+(x1-x0)*(PU+sc%16)/NC;
+  const pc=u.kind==='call'?'#58b7ff':'#ffd34d';g.strokeStyle=pc;g.lineWidth=u.kind==='resp'?3:2;g.beginPath();g.moveTo(px,top(pr2)-26);g.lineTo(px,bot(pr2)+22);g.stroke();
+  g.fillStyle=pc;g.beginPath();g.moveTo(px-6,top(pr2)-32);g.lineTo(px+6,top(pr2)-32);g.lineTo(px,top(pr2)-24);g.closePath();g.fill();
+}
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function finish(){
+  running=false;srcs.forEach(x=>{try{x.stop()}catch(e){}});
+  for(const x of notes)if(!x.res){x.res='MISS';stats.MISS++}
+  const tot=notes.length,pg=(stats.PERFECT+stats.GOOD)/tot;
+  $('play').classList.remove('on');$('res').classList.add('on');
+  reps=countReps(1e9);
+  const pct=Math.round(pg*100),best=LS.get('best',{}),bs=best[C.name]||(best[C.name]={}),rk=recKey(lvN,playNoHum),old=bs[rk];
+  const isNew=!old||score>old.score;
+  if(isNew)bs[rk]={pct,score,reps,date:dayKey()};LS.set('best',best);
+  const day=LS.get('day',{});day[dayKey()]=(day[dayKey()]||0)+reps;LS.set('day',day);
+  $('rtitle').textContent=`${C.ko_short} · ${lvN}단계 ${LV.name}${playNoHum?' · 🧠 흥얼 없이':''}`;
+  $('rrep').textContent=reps;
+  $('rjudge').innerHTML=`딱! ${stats.PERFECT} · 좋아 ${stats.GOOD} · 아깝다 ${stats.BAD} · 놓침 ${stats.MISS}<br>맞힌 소리 ${pct}% · 점수 ${score}`;
+  $('rbest').innerHTML=isNew?'<b style="color:var(--acc)">이 단계 최고 기록!</b>':`<span class="small">이 단계 최고: ${old.pct}% · 점수 ${old.score}</span>`;
+  $('rnote').innerHTML=`<span class="small">템포 ${C.bpm} BPM = 이 원어민 발화에서 계산 · 박점과 박자 차이 평균 ${C.fit_rms_ms}ms · 지연 보정 ${Math.round(lat()*1000)}+${A}ms</span>`;
+}
+$('again').onclick=()=>start(C.name,lvN);
+$('back').onclick=()=>{$('res').classList.remove('on');$('pick').classList.add('on');loadList()};
+// 봇 성공률(시험용 · 화면과 상관없음): 같은 판정 코드를 가상 시각으로 돌림. 음표 시각 + 정규 오차 σ(ms)로 한 번씩 침
+function simLevel(n,lv,sig,trials){
+  C=CH[n];LV=C.levels[lv-1];lvN=lv;const A0=A,out=[];
+  const gs=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+  try{for(let tr=0;tr<trials;tr++){
+    SIM=0;prep();running=true;A=0;
+    const ev=[];for(const x of LV.notes){const at=x.t+gs()*sig/1000;ev.push([at,1]);ev.push([at+(x.hold>0?x.hold+.03:.04),0])}
+    ev.sort((a,b)=>a[0]-b[0]);
+    for(const [at,dn] of ev){SIM=at;sweep(at);dn?press():release()}
+    SIM=C.end+1;sweep(SIM);
+    const main=notes.filter(x=>x.act===LV.acts.length-1),ok=q=>q.res==='PERFECT'||q.res==='GOOD';
+    out.push({all:notes.filter(ok).length/notes.length,main:main.filter(ok).length/main.length,
+      notMiss:notes.filter(q=>q.res!=='MISS').length/notes.length,perfect:stats.PERFECT/notes.length,reps:countReps(1e9)});
+  }}finally{SIM=null;running=false;A=A0}
+  const avg=k=>out.reduce((s,o)=>s+o[k],0)/out.length,sorted=out.map(o=>o.all).sort((a,b)=>a-b);
+  return {song:n,lv,sig,n:LV.notes.length,all:avg('all'),main:avg('main'),notMiss:avg('notMiss'),perfect:avg('perfect'),reps:avg('reps'),p10:sorted[Math.floor(out.length*.1)]};
+}
+loadList();
+</script>
+</body>
+</html>
