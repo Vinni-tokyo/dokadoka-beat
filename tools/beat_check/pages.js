@@ -11,7 +11,7 @@
 // stageMin   = [무대 상자, 화면 높이 비율] 판 화면에서 무대가 이보다 작으면 실패(12-04 야구 무대가 200px 로 줄었던 고장)
 // pre        = 페이지를 연 뒤 먼저 돌릴 식(예: 언어 고르기 setLang('en'))
 // popVisual  = 판정 팝이 패드 크기에 맞춰 줄어 그려지는 페이지(겹침을 그려진 상자로 잼 · 아니면 레이아웃 상자)
-// shots      = ?shot= 장면 고정 주소로 띄워 잴 화면 [{ q: 주소 값, root: 화면 상자, play: 판 화면이면 패드·표현 칸도, qs: 이 장면만 쓸 덧붙일 주소, warn: 알리기만, ready: SHOT_READY 기다림, ignore: 뺄 겹침(정규식) }]
+// shots      = ?shot= 장면 고정 주소로 띄워 잴 화면 [{ q: 주소 값, root: 화면 상자, play: 판 화면이면 패드·표현 칸도, qs: 이 장면만 쓸 덧붙일 주소, warn: 알리기만, ready: SHOT_READY 기다림, on: 이 선택자가 생길 때까지 기다림, ignore: 뺄 겹침(정규식) }]
 // shotQs     = 장면마다 바꿔 볼 덧붙일 주소(빈 값 = 기본 · 'set=…' · 'song=…') · shotReady = window.SHOT_READY===1 을 기다린 뒤 잼 · shotWarn = 장면 문제를 경고로만(시험판)
 module.exports = [
   { name: 'beat',     file: 'beat-game/index.html',    game: true, sw: true, hold: true, late: true,
@@ -69,10 +69,13 @@ module.exports = [
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
     pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true },
   { name: 'feel_lab', file: 'beat-game/lab/feel_lab.html', game: false, sw: true },
+  { name: 'talk',     file: 'beat-game/talk.html',     game: false, sw: false,   // 💬 말 리듬(챈트 c8 세션 · 정식 판 12-04) — ?shot= 은 소리 없이 가짜 시각 · 저장 안 씀
+    // sw: 12-04 talk.html 에 pwa.js 줄이 없어 첫 방문엔 워커가 안 붙음(홈을 거쳐 오면 붙음) → 주인에게 요청함 · 그 줄이 들어오면 true 로
+    shots: [['pick', '#pick'], ['play', '#play'], ['res', '#res']].map(([q, root]) => ({ q, root, on: root + '.on' + (q === 'pick' ? ' .song' : '') })) },   // SHOT_READY 가 없어 장면 화면에 .on 이 붙을 때까지 기다림(요청: SHOT_READY)
   { name: 'home',     file: 'beat-game/home.html',     game: false, sw: true,   // 타이틀 + 홈 1단계(앱 세션 · HOME_SPEC_v1) — 판 없음 · 장면 고정 ?shot= 은 가짜 기록·움직임 멈춤
     shots: [['title', '#title'], ['empty', '#home'], ['mid', '#home'], ['done', '#home'], ['broken', '#home'], ['last', '#home'], ['set', '#set'], ['help', '#help'],
-            ['first1', '#first'], ['first2', '#first'], ['first3', '#first'], ['say', '#home']]
-      .map(([q, root]) => ({ q, root, ready: true })) },   // 첫날 · 진행 중 · 달성(도장) · 끊김+인터넷 없음 띠 · 여정 안 한 사람 · 설정 · 도움말 · 첫 실행 세 물음(12-04 개인 여정) · 「할 수 있는 말 21」
+            ['first1', '#first'], ['first2', '#first'], ['first3', '#first'], ['say', '#home'], ['offpre', '#set'], ['offing', '#set'], ['offok', '#set']]
+      .map(([q, root]) => ({ q, root, ready: true })) },   // 첫날 · 진행 중 · 달성(도장) · 끊김+인터넷 없음 띠 · 여정 안 한 사람 · 설정 · 도움말 · 첫 실행 세 물음(12-04 개인 여정) · 「할 수 있는 말 21」 · 설정 「여정 소리 받아 두기」 받기 전·받는 중·다 받음(12-04 APP_OFFLINE)
 ];
 // 폰 화면 크기(CSS px · 주소창·시스템 바를 뺀 높이). 앞의 것이 처음 여는 크기.
 module.exports.SIZES = [[360,560],[360,640],[375,600],[390,664],[393,700],[412,732],[412,760],[412,800],[390,844]];

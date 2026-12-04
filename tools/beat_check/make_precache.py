@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""도카도카 비트 · 미리 받기 목록 만들기(APP_OFFLINE_v1 A · 앱 세션)
+
+  python3 tools/beat_check/make_precache.py           # beat-game/precache.json 과 sw.js 의 LIST 줄을 새로 씀
+  python3 tools/beat_check/make_precache.py --check   # 낡았는지만 봄(고치지 않음 · 자동 점검이 부름) · 낡았으면 1 로 끝남
+
+만드는 것(beat-game/precache.json · 손으로 고치지 않는다):
+  core    = 서비스 워커가 설치 때 받아 두는 파일. beat-game/ 아래 페이지·스크립트·데이터·그림 중 1MiB 이하(소리 빼고 · sw.js 와 이 목록 빼고)
+  journey = 홈 설정 「여정 소리 받아 두기」가 받는 소리. stage.html 이 실제로 부르는 주소와 같게 만든다
+            journey_map.json 의 장 세트 → 곡 목록 JSON(stage.html 의 SET_LISTS 순서 · 같은 id 는 먼저 읽은 것) → src(fixSrc 규칙)
+            + 장 보스 곡(journey_audio/boss_n5.json 의 src) + 막간 소리(stage/inter_*.mp3 · ISND)
+  audio_cache = sw.js 의 AUDIO 캐시 이름(홈이 그 칸에 넣고 지움)
+sw.js 의 `const LIST = 'precache.json?r=…'` 의 r 은 core 목록의 지문 → 목록이 바뀌면 sw.js 가 바뀌어 워커가 다시 설치되며 새 목록을 받는다.
+"""
+import hashlib, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get('ROOT') or os.environ.get('BEAT_ROOT') or os.path.normpath(os.path.join(HERE, '../..'))
+G = os.path.join(ROOT, 'beat-game')
+OUT, SW, STAGE = os.path.join(G, 'precache.json'), os.path.join(G, 'sw.js'), os.path.join(G, 'stage.html')
+MAXB = 1 << 20                                                   # 1MiB 넘는 파일은 빼기
+CORE_EXT = ('.html', '.js', '.json', '.webmanifest', '.css', '.png', '.svg', '.webp', '.jpg', '.gif')
+SKIP_NAME = {'sw.js', 'precache.json'}
+FIX = "python3 tools/beat_check/make_precache.py"
+
+
+def die(msg):
+    print('목록 만들기 실패: ' + msg); sys.exit(2)
+
+
+def core_list():
+    out = []
+    for d, ds, fs in os.walk(G):
+        ds[:] = sorted(x for x in ds if not x.startswith('.') and x not in ('node_modules', '__pycache__'))
+        for f in sorted(fs):
+            p = os.path.join(d, f); rel = os.path.relpath(p, G).replace(os.sep, '/')
+            if f.startswith('.') or ':' in f or rel in SKIP_NAME or not f.lower().endswith(CORE_EXT): continue
+            if os.path.getsize(p) > MAXB: continue
+            out.append(rel)
+    return out
+
+
+def journey_list():
+    st = open(STAGE, encoding='utf-8').read()
+    m = re.search(r"const SET_LISTS=\[([^\]]*)\]", st) or die('stage.html 에서 SET_LISTS 를 못 찾음(곡 목록 읽는 법이 바뀜 → 이 스크립트를 고칠 것)')
+    lists = ['set1/charts.json'] + re.findall(r"'([^']+)'", m.group(1))   # stage.html: charts 먼저 → SET_LISTS 순서(addSongs · 같은 id 는 먼저 것)
+    for need in ("getJ('set1/charts.json')", "getJ('journey_audio/boss_n5.json')", "const fixSrc=s=>/^(set\\w*\\/|journey_audio\\/|\\/|https?:)/.test(s)?s:'set1/'+s;"):
+        if need not in st: die('stage.html 에서 「%s」 를 못 찾음(곡 주소 규칙이 바뀜 → 이 스크립트를 고칠 것)' % need)
+    mi = re.search(r"ISND=\{([^}]*)\}", st) or die('stage.html 에서 ISND(막간 소리)를 못 찾음')
+    inter = sorted(set('stage/inter_%s.mp3' % v for v in re.findall(r"'([^']+)'", mi.group(1))))
+    fix = lambda s: s if re.match(r'^(set\w*/|journey_audio/|/|https?:)', s) else 'set1/' + s
+    songs = {}
+    for f in lists:
+        J = json.load(open(os.path.join(G, f), encoding='utf-8'))
+        for i, e in J.items():
+            if not e or not e.get('src') or not e.get('B') or not e.get('P') or not isinstance(e.get('notes'), list) or i in songs: continue
+            songs[i] = (e.get('set_id') or 'set1', fix(e['src']))
+    jm = json.load(open(os.path.join(G, 'journey_map.json'), encoding='utf-8'))
+    sets = [s for c in jm['chapters'] for s in c['stages']]
+    boss = json.load(open(os.path.join(G, 'journey_audio/boss_n5.json'), encoding='utf-8'))
+    bsrc = {b['id']: b['src'] for b in boss.values() if b and b.get('src') and b.get('segments')}
+    files, n = [], 0
+    for s in sets:
+        L = [src for sid, src in songs.values() if sid == s]
+        if not L: die('여정 세트 %s 에 곡이 없음' % s)
+        n += len(L); files += L
+    for c in jm['chapters']:
+        if c['boss'] not in bsrc: die('보스 곡 %s 가 boss_n5.json 에 없음' % c['boss'])
+        files.append(bsrc[c['boss']]); n += 1
+    files += inter
+    seen = []
+    for f in files:
+        if f not in seen: seen.append(f)
+    miss = [f for f in seen if not os.path.isfile(os.path.join(G, f))]
+    if miss: die('여정 소리 파일이 없음: ' + ', '.join(miss[:5]))
+    return n, [[f, os.path.getsize(os.path.join(G, f))] for f in seen]
+
+
+def audio_cache():
+    m = re.search(r"AUDIO = '([^']+)'", open(SW, encoding='utf-8').read()) or die('sw.js 에서 AUDIO 캐시 이름을 못 찾음')
+    return m.group(1)
+
+
+def build():
+    core = core_list(); n, jf = journey_list()
+    rev = hashlib.sha1('\n'.join(core).encode()).hexdigest()[:10]
+    return rev, {'v': 1, 'made_by': 'tools/beat_check/make_precache.py · 손으로 고치지 마세요', 'audio_cache': audio_cache(), 'core': core,
+                 'journey': {'songs': n, 'bytes': sum(s for _, s in jf), 'files': jf}}
+
+
+LIST_RE = re.compile(r"const LIST = 'precache\.json\?r=([0-9a-f]*)';")
+
+
+def main():
+    rev, D = build()
+    core_b = sum(os.path.getsize(os.path.join(G, f)) for f in D['core'])
+    info = '설치 때 받기 %d개 %.2fMB · 여정 소리 %d곡 + 막간 = %d개 %.1fMB' % (len(D['core']), core_b / 1e6, D['journey']['songs'], len(D['journey']['files']), D['journey']['bytes'] / 1e6)
+    sw = open(SW, encoding='utf-8').read()
+    m = LIST_RE.search(sw) or die("sw.js 에 const LIST = 'precache.json?r=…'; 줄이 없음")
+    if '--check' in sys.argv:
+        bad = []
+        try: old = json.load(open(OUT, encoding='utf-8'))
+        except Exception as e: old = None; bad.append('precache.json 을 못 읽음(%s)' % e)
+        if old is not None:
+            oc, nc = set(old.get('core', [])), set(D['core'])
+            for f in sorted(oc - nc): bad.append('설치 목록에 있는데 받을 파일이 아님(없거나 1MiB 넘음): ' + f)
+            for f in sorted(nc - oc): bad.append('설치 목록에 빠진 파일: ' + f)
+            oj, nj = {f: s for f, s in old.get('journey', {}).get('files', [])}, {f: s for f, s in D['journey']['files']}
+            for f in sorted(set(oj) - set(nj)): bad.append('여정 소리 목록에 있는데 여정이 안 부름(또는 없음): ' + f)
+            for f in sorted(set(nj) - set(oj)): bad.append('여정 소리 목록에 빠진 파일: ' + f)
+            for f in sorted(set(oj) & set(nj)):
+                if oj[f] != nj[f]: bad.append('여정 소리 크기가 바뀜: %s %d→%d' % (f, oj[f], nj[f]))
+            if old.get('audio_cache') != D['audio_cache']: bad.append('소리 캐시 이름이 sw.js 와 다름: %s ≠ %s' % (old.get('audio_cache'), D['audio_cache']))
+        if m.group(1) != rev: bad.append('sw.js 의 LIST 지문(%s)이 목록(%s)과 다름' % (m.group(1), rev))
+        for x in bad: print('- ' + x)
+        print(('낡음 · 고치려면: ' + FIX + ' · ' if bad else 'ok · ') + info)
+        sys.exit(1 if bad else 0)
+    J = lambda x: json.dumps(x, ensure_ascii=False)   # 한 줄에 파일 하나(차이를 보기 쉽게)
+    txt = ('{"v": 1, "made_by": %s, "audio_cache": %s,\n"core": [\n%s\n],\n"journey": {"songs": %d, "bytes": %d, "files": [\n%s\n]}}\n'
+           % (J(D['made_by']), J(D['audio_cache']), ',\n'.join(map(J, D['core'])), D['journey']['songs'], D['journey']['bytes'], ',\n'.join(map(J, D['journey']['files']))))
+    assert json.loads(txt) == D
+    open(OUT, 'w', encoding='utf-8').write(txt)
+    if m.group(1) != rev:
+        open(SW, 'w', encoding='utf-8').write(sw[:m.start(1)] + rev + sw[m.end(1):])
+    print('씀 · ' + info + ' · 지문 ' + rev)
+
+
+main()

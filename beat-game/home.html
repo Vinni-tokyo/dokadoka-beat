@@ -9,7 +9,8 @@
 <script src="mem.js?v=2"></script><!-- 표현 기억 칸(「할 수 있는 말」) · 못 읽어도 홈은 돈다(window.DKMem 가드) -->
 <style>
 /* 타이틀 + 홈 1단계 (HOME_SPEC_v1 · 실험 페이지 docs/beat_ux/lab/home_lab.html 을 옮김) — 앱 세션 파일
-   장면 고정(자동 점검): ?shot=title|empty|mid|done|broken|last|set|help|wipe|wipe2|launch|first1|first2|first3|say (가짜 기록 · 움직임 멈춤 · 저장 안 함)
+   장면 고정(자동 점검): ?shot=title|empty|mid|done|broken|last|set|help|wipe|wipe2|launch|first1|first2|first3|say|offpre|offing|offok (가짜 기록 · 움직임 멈춤 · 저장 안 함)
+   12-04 여정 소리 받아 두기(APP_OFFLINE_v1 A): 설정 줄 「여정 소리 받아 두기」(목록 precache.json · 장면 offpre 받기 전 · offing 받는 중 · offok 다 받음)
    12-04 개인 여정 1단계(JOURNEY_PERSONAL_v1 §6-1 A-P2): 여정 줄 둘째 줄 「할 수 있는 말 N」(mem.js) · 첫 실행 세 물음(수준·목표·하루 길이 → dkbeat.set) */
 :root{--ink:#2b1d2e;--panel:#4a3b52;--panel2:#3a2e42;--gold:#f2c94c;--txt:#fff4e0;--sub:#cbb8d6;--sky:#9be7ff;--bg:#1d1624;--go:#3f7a4a;--go2:#2f5e39;
  --topH:56px;--weekH:44px;--jH:64px;--mH:88px;--goH:96px;--gap:10px}
@@ -82,13 +83,13 @@ button.on{background:#7a5a2a;color:#fff;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 
 #jrow .pg{display:flex;gap:2px}#jrow .pg i{width:9px;height:8px;border-radius:2px;background:#ffffff22}#jrow .pg i.d{background:var(--gold)}
 #jrow .hs{flex:none;display:flex;gap:2px;margin-left:4px}#jrow .hs svg{width:14px;height:13px;image-rendering:pixelated;shape-rendering:crispEdges}
 #jrow .ar{flex:none;font-size:18px;color:var(--sub)}
-#modes{flex:none;height:var(--mH);margin-top:var(--gap);display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-#modes button{min-width:0;height:100%;padding:2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px}
+#modes{flex:none;height:var(--mH);margin-top:var(--gap);display:grid;grid-template-columns:repeat(4,1fr);gap:6px}   /* 12-04 「💬 말 리듬」 더해 4칸 — 360 폭에서 칸 안 폭 ≈ 67px → 이름 14px · 작은 글 「○○ 치기」 짧게 */
+#modes button{min-width:0;height:100%;padding:2px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px}
 #modes .mi{font-size:24px;line-height:1.1}
-#modes .mn{font-size:16px;color:#fff;white-space:nowrap;line-height:1.15}
+#modes .mn{font-size:14px;color:#fff;white-space:nowrap;line-height:1.15}
 #modes .ms{font-size:12px;color:var(--sub);white-space:nowrap;line-height:1.1}
 @media (max-height:759px){#modes .ms{display:none}#modes .mi{font-size:20px}}
-@media (max-height:639px){#modes button{flex-direction:row;gap:5px}#modes .mi{font-size:18px}#modes .mn{font-size:15px}}
+@media (max-height:639px){#modes button{gap:0}#modes .mi{font-size:17px}#modes .mn{font-size:13px}}   /* 4칸이라 옆으로 늘어놓지 않음(이름이 칸을 넘음) */
 #gobar{flex:none;padding:var(--gap) 0 calc(8px + env(safe-area-inset-bottom))}
 #go,#frGo{width:100%;height:var(--goH);min-height:var(--goH);border-radius:14px;background:var(--go);box-shadow:inset 0 -6px 0 var(--go2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 8px 6px;transition:transform 60ms linear}
 #go b,#frGo b{font-weight:normal;font-size:24px;color:#fff;white-space:nowrap;line-height:1.1}
@@ -119,6 +120,9 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
 .tog{flex:none;min-width:72px;min-height:48px;font-size:16px}
 .gapT{margin-top:20px}
 .row.danger{background:#3a2e42;color:#e7a0b4}
+#pk small.wn{color:var(--gold)}   /* 여정 소리 받아 두기(APP_OFFLINE_v1 A) · 와이파이 아님 알림 */
+#pkB{min-width:84px}
+#pkBar{flex:0 0 100%;height:8px;margin:2px 0 4px;border-radius:4px;background:#ffffff1c;overflow:hidden}#pkBar i{display:block;height:100%;width:0;background:var(--gold)}
 .foot{font-size:13px;color:var(--sub);line-height:1.5;text-align:center;margin-top:12px;word-break:keep-all}
 .hb{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:2px solid #ffffff12}
 .hb:last-of-type{border-bottom:0}
@@ -204,9 +208,10 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
   <div id="sum"></div>
   <button id="jrow"></button>
   <div id="modes">
-   <button data-go="beat"><span class="mi">🥁</span><span class="mn">비트</span><span class="ms">한 곡 골라 치기</span></button>
-   <button data-go="bb"><span class="mi">⚾</span><span class="mn">야구</span><span class="ms">말을 받아 치기</span></button>
-   <button data-go="brush"><span class="mi">🖌</span><span class="mn">먹의 박자</span><span class="ms">한자 따라 쓰기</span></button>
+   <button data-go="beat"><span class="mi">🥁</span><span class="mn">비트</span><span class="ms">골라 치기</span></button>
+   <button data-go="bb"><span class="mi">⚾</span><span class="mn">야구</span><span class="ms">받아 치기</span></button>
+   <button data-go="brush"><span class="mi">🖌</span><span class="mn">먹의 박자</span><span class="ms">따라 쓰기</span></button>
+   <button data-go="talk"><span class="mi">💬</span><span class="mn">말 리듬</span><span class="ms">말에 맞춰</span></button>
   </div>
   <div id="gobar"><button id="go"><b id="goA">▶ 오늘 할 것</b><small id="goB"></small></button></div>
  </section>
@@ -221,6 +226,7 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
    <div class="row"><div class="rt">홈 효과음<small>버튼·고리 소리</small></div><button class="tog" id="tgSnd">켬</button></div>
    <div class="row"><div class="rt">홈 진동<small>버튼을 누를 때</small></div><button class="tog" id="tgVib">켬</button></div>
    <button class="row" id="toHelp"><span class="rt">도움말<small>치는 법 · 판정 · 하트 · 이어폰</small></span><span class="ar">›</span></button>
+   <div class="row" id="pk" hidden><div class="rt">여정 소리 받아 두기<small id="pkS"></small><small id="pkW" class="wn" hidden>지금 와이파이가 아니에요 · 데이터가 쓰여요</small></div><button class="tog" id="pkB">받기</button><div id="pkBar" hidden><i id="pkI"></i></div></div>
    <div class="row"><div class="rt">시험 중인 것<small>아직 다듬는 중이에요</small></div><button class="tog" data-go="v10">새 판</button><button class="tog" data-go="ml">다국어</button></div>
    <button class="row danger gapT" id="toWipe"><span class="rt">기록 지우기<small>반복 수·여정·최고 점수를 모두 지워요</small></span><span class="ar">›</span></button>
    <div class="foot">기록은 이 폰 안에만 저장돼요. 밖으로 보내지 않아요.<br><span id="sVer"></span></div>
@@ -258,7 +264,7 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
 </div>
 <script>
 'use strict';
-const VER = 'h2';
+const VER = 'h4';
 /* ════════ 0. 주소 값 ════════ */
 const QS = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -363,7 +369,7 @@ function fakeStore(state, now) {
   }
   return { keys: () => [...m.keys()], get: k => m.get(k), set: (k, v) => m.set(k, v), del: k => m.delete(k), real: false };
 }
-const SHOT_STATE = { title: 'empty', empty: 'empty', mid: 'mid', done: 'done', broken: 'broken', last: 'last', set: 'mid', help: 'mid', wipe: 'mid', wipe2: 'mid', launch: 'mid', first1: 'empty', first2: 'empty', first3: 'empty', say: 'say' };
+const SHOT_STATE = { title: 'empty', empty: 'empty', mid: 'mid', done: 'done', broken: 'broken', last: 'last', set: 'mid', help: 'mid', wipe: 'mid', wipe2: 'mid', launch: 'mid', first1: 'empty', first2: 'empty', first3: 'empty', say: 'say', offpre: 'mid', offing: 'mid', offok: 'mid' };
 let STORE, P;
 const NOW = () => new Date();
 function load() { STORE = SHOT ? fakeStore(SHOT_STATE[SHOT] || 'mid', NOW()) : realStore; P = readProfile(STORE, NOW()); P.mem = memOf(); P.dueN = dueOf(); }
@@ -374,10 +380,10 @@ function dueOf() { const M = window.DKMem; if (!M) return 0; try { return (STORE
 
 /* ════════ 3. 누르면 가는 곳(A) — 꼬리 from=home · go=1 · tab=map · cal=1 (받는 쪽 W1~W4) ════════
    ?v= = 각 판 파일의 메뉴 줄이 쓰는 값과 같게(예: index.html 메뉴의 baseball.html?v=10g) · 판 VER 이 바뀌면 이 한 곳만 고친다 */
-const PV = { index: '9e', stage: 'st2e', baseball: '10g', brush: '1', v10: '10y', ml: 'ml4' };
+const PV = { index: '9e', stage: 'st2e', baseball: '10g', brush: '1', v10: '10y', ml: 'ml4', talk: 't1' };
 const pageUrl = (f, q) => f + '.html?v=' + PV[f] + '&from=home' + (q ? '&' + q : '');
 const LINKS = {
-  beat: pageUrl('index'), bb: pageUrl('baseball'), brush: pageUrl('brush'),
+  beat: pageUrl('index'), bb: pageUrl('baseball'), brush: pageUrl('brush'), talk: pageUrl('talk'),
   map: pageUrl('stage', 'tab=map'), jgo: pageUrl('stage', 'go=1'), jdue: pageUrl('stage', 'go=1&due=1'), lastgo: pageUrl('index', 'go=1'),
   cal: pageUrl('index', 'cal=1'), feel: 'lab/feel_lab.html?from=home.html', v10: pageUrl('v10'), ml: pageUrl('ml')
 };
@@ -733,7 +739,7 @@ function setUI() {
   $('calV').textContent = P.feel ? '지금 ' + (PROF_NAME[P.feel.prof] || P.feel.prof) + ' · ' + (P.feel.A >= 0 ? '+' : '') + Math.round(P.feel.A) + 'ms' : '아직 안 맞췄어요 · 소리가 늦으면 여기서';
 }
 function saveSet() { STORE.set('dkbeat.set', P.set); P = readProfile(STORE, NOW()); P.mem = memOf(); ringAnim = null; homeUI(); setRing(P.todayN); setUI(); }
-$('hSet').addEventListener('click', () => { audioOn(); setUI(); ov('set', true); });
+$('hSet').addEventListener('click', () => { audioOn(); setUI(); ov('set', true); pkInit(); });
 $('setX').addEventListener('click', () => ov('set', false));
 for (const b of $('goalSeg').children) b.addEventListener('click', () => { P.set.goal = +b.dataset.g; vib(V.vibTap); sfx('tap'); saveSet(); });
 $('tgSnd').addEventListener('click', () => { P.set.snd = P.set.snd ? 0 : 1; saveSet(); sfx('tap'); });
@@ -741,7 +747,9 @@ $('tgVib').addEventListener('click', () => { P.set.vib = P.set.vib ? 0 : 1; save
 $('toHelp').addEventListener('click', () => ov('help', true));
 $('helpX').addEventListener('click', () => ov('help', false));
 const KEEP = /^dkbeat\.(feel\..*|set|look|bb\.feel|bb\.theme|brush\.feel|ml\.lang)$/;   /* 맞춤 값·설정·캐릭터는 남김(S12) */
-function wipeKeys() { return STORE.keys().filter(k => /^dkbeat\./.test(k) && !KEEP.test(k)); }
+/* 말 리듬(talk.html · 12-04)은 dkgroove.* 칸 — 기록(best · day 등)은 지우고 맞춤 값 A 와 설정(lang · nohum · taponly · flat)은 남김(S12 와 같은 결) · 반복 수는 dkbeat.reps.<날짜>(.talk.<곡>)라 위 규칙으로 지워짐 */
+const KEEP_G = /^dkgroove\.(A|lang|nohum|taponly|flat)$/;
+function wipeKeys() { return STORE.keys().filter(k => (/^dkbeat\./.test(k) && !KEEP.test(k)) || (/^dkgroove\./.test(k) && !KEEP_G.test(k))); }
 let wipeTm = 0;
 function wipeAsk() { $('wipeL').innerHTML = '<li>지금까지 ×' + fmtN(P.total) + '번</li><li>연속 ' + P.streak + '일 · 가장 길게 ' + P.best + '일</li><li>여정 장 ' + Math.min(P.j.ch + 1, 7) + ' · 최고 점수</li>'; ov('wipe', true); }
 function wipeAsk2() { ov('wipe', false); ov('wipe2', true); const b = $('wipe2Go'); b.disabled = true; b.textContent = '지우기 (2)'; let n = 2; clearInterval(wipeTm);
@@ -756,6 +764,70 @@ $('wipe2Go').addEventListener('click', () => {
   ks.forEach(k => STORE.del(k)); P = readProfile(STORE, NOW()); P.mem = memOf(); ringAnim = null; $('stamp').classList.remove('on'); homeUI(); setRing(P.todayN); toast('기록을 지웠어요');
 });
 
+/* ════════ 9-2. 여정 소리 받아 두기(APP_OFFLINE_v1 A · 12-04) ════════
+   목록 = precache.json 의 journey(tools/beat_check/make_precache.py 가 stage.html 의 곡 주소 규칙 그대로 만듦 · 손으로 안 적음)
+   저장 칸 = 서비스 워커의 소리 칸(audio_cache) — 판이 그 칸을 캐시 먼저로 씀 · 한 번 친 곡은 이미 있으니 남은 것만 받는다
+   다 있으면 「인터넷 없이 여정 OK」 · 그때 누르면 목록의 소리만 지움 · 받을 때 같은 목록의 페이지·데이터(core)도 새로 받아 둠(판이 섞이지 않게) */
+const PK = { st: 'none', L: null, have: 0, haveB: 0, doneB: 0, fail: 0, full: false };
+const MB = b => (b / 1e6 < 10 ? (b / 1e6).toFixed(1) : Math.round(b / 1e6)) + 'MB';
+const pkCan = () => location.protocol !== 'file:' && 'caches' in window && 'serviceWorker' in navigator;
+function pkCell() { try { const c = navigator.connection; return !!(c && c.type && !/^(wifi|ethernet|unknown|none|other)$/.test(c.type)); } catch (e) { return false; } }
+async function pkList(fresh) { const r = await fetch('precache.json', { cache: fresh ? 'no-cache' : 'default' }); const j = await r.json(); if (!j.journey || !j.audio_cache) throw 0; return j; }
+async function pkScan() {
+  const L = PK.L, c = await caches.open(L.audio_cache); let have = 0, haveB = 0;
+  for (const [u, b] of L.journey.files) if (await c.match(new URL(u, location.href).href)) { have++; haveB += b; }
+  PK.have = have; PK.haveB = haveB; PK.st = have === L.journey.files.length ? 'ok' : PK.fail ? 'part' : 'pre';
+}
+async function pkInit() {
+  if (SHOT) {   /* 장면 고정: 목록 크기는 진짜 · 받은 양은 장면대로(받기 전 · 받는 중 41% · 다 받음) */
+    try { PK.L = await pkList(false); } catch (e) { PK.L = { journey: { songs: 0, bytes: 0, files: [] } }; }
+    const F = PK.L.journey.files, k = SHOT === 'offok' ? F.length : SHOT === 'offing' ? Math.round(F.length * .41) : 0;
+    PK.have = k; PK.haveB = F.slice(0, k).reduce((a, f) => a + f[1], 0); PK.doneB = PK.haveB; PK.st = SHOT === 'offok' ? 'ok' : SHOT === 'offing' ? 'busy' : 'pre'; pkUI(); return;
+  }
+  if (!pkCan()) { $('pk').hidden = true; return; }
+  if (PK.st === 'busy') { pkUI(); return; }
+  try { PK.L = await pkList(false); await pkScan(); } catch (e) { PK.st = 'none'; }
+  pkUI();
+}
+function pkUI() {
+  const row = $('pk'), s = $('pkS'), b = $('pkB'), L = PK.L;
+  row.hidden = PK.st === 'none'; if (row.hidden) return;
+  const J = L.journey, tot = J.bytes, left = Math.max(0, tot - PK.haveB), off = !SHOT && navigator.onLine === false;
+  $('pkBar').hidden = PK.st !== 'busy'; $('pkW').hidden = !(pkCell() && (PK.st === 'pre' || PK.st === 'part'));
+  b.disabled = PK.st === 'busy' || (off && PK.st !== 'ok'); b.className = 'tog' + (PK.st === 'ok' ? '' : ' on');
+  if (PK.st === 'busy') { const p = tot ? PK.doneB / tot : 0; $('pkI').style.width = (p * 100).toFixed(1) + '%'; b.textContent = Math.floor(p * 100) + '%';
+    s.textContent = '받는 중 · ' + MB(PK.doneB) + ' / ' + MB(tot) + ' · 화면을 켜 두세요'; }
+  else if (PK.st === 'ok') { b.textContent = '지우기'; s.textContent = '인터넷 없이 여정 OK · N5 ' + J.songs + '곡 ' + MB(tot); }
+  else { b.textContent = PK.st === 'part' ? '이어 받기' : '받기';
+    s.textContent = off ? '인터넷이 있을 때 받을 수 있어요' : PK.st === 'part' ? PK.fail + '개 못 받았어요' + (PK.full ? '(폰 저장 공간 부족)' : '') + ' · 남은 약 ' + MB(left)
+      : 'N5 여정 ' + J.songs + '곡 · 약 ' + MB(left) + (PK.have ? '(전체 ' + MB(tot) + ')' : '') + ' · 와이파이에서 권해요'; }
+}
+async function pkGo() {
+  if (SHOT || PK.st === 'busy' || PK.st === 'none') return;
+  if (PK.st === 'ok') {   /* 다시 누르면 지움(목록의 소리만 · 다시 받을 수 있음) */
+    try { const c = await caches.open(PK.L.audio_cache); for (const [u] of PK.L.journey.files) await c.delete(new URL(u, location.href).href); } catch (e) {}
+    PK.fail = 0; await pkScan().catch(() => {}); pkUI(); toast('받아 둔 여정 소리를 지웠어요'); return;
+  }
+  if (navigator.onLine === false) { pkUI(); return; }
+  PK.st = 'busy'; PK.fail = 0; PK.full = false; PK.doneB = PK.haveB; pkUI(); window.dkWake && dkWake(1);
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   /* 폰이 저장본을 함부로 지우지 않게 요청(허락은 브라우저가 정함) */
+  try {
+    PK.L = await pkList(true); const c = await caches.open(PK.L.audio_cache), q = PK.L.journey.files.slice();
+    const one = async () => { for (let f; (f = q.shift());) { const u = new URL(f[0], location.href).href;
+      try { if (!(await c.match(u))) { const r = await fetch(u, { cache: 'no-cache' }); if (r.status !== 200) throw 0; await c.put(u, r); } }
+      catch (e) { PK.fail++; if (e && e.name === 'QuotaExceededError') PK.full = true; }
+      PK.doneB += f[1]; pkUI(); } };
+    PK.doneB = 0; await Promise.all([one(), one(), one()]);
+    const core = PK.L.core.slice(), two = async () => { for (let u; (u = core.shift());) try { await (await fetch(u, { cache: 'no-cache' })).arrayBuffer(); } catch (e) {} };   /* 워커가 새 판으로 저장 */
+    await Promise.all([two(), two(), two()]);
+    await pkScan();
+  } catch (e) { PK.fail = PK.fail || 1; PK.st = 'part'; }
+  window.dkWake && dkWake(0); pkUI();
+  if (PK.st === 'ok') { toast('인터넷 없이 여정 OK'); vib([20, 40, 20]); sfx('goal'); }
+}
+$('pkB').addEventListener('click', pkGo);
+addEventListener('online', () => { if ($('set').classList.contains('on')) pkUI(); }); addEventListener('offline', () => { if ($('set').classList.contains('on')) pkUI(); });
+
 /* ════════ 10. 그리기 고리 · 시작 ════════ */
 function frame(now) {
   if (!$('title').hidden) drawTitle(now);
@@ -769,7 +841,7 @@ function boot() {
   $('tVer').textContent = '판 ' + VER; $('sVer').textContent = '도카도카 비트 · 홈 ' + VER;
   let skip = false; try { skip = sessionStorage.getItem('dkhome.in') === '1'; } catch (e) {}
   if (SHOT ? SHOT !== 'title' : skip) { $('title').hidden = true; showHome(false); }
-  if (SHOT === 'set') { setUI(); ov('set', true); }
+  if (SHOT === 'set' || /^off/.test(SHOT)) { setUI(); ov('set', true); }
   if (SHOT === 'help') ov('help', true);
   if (SHOT === 'wipe') wipeAsk();
   if (SHOT === 'wipe2') { wipeAsk(); wipeAsk2(); }
@@ -777,10 +849,11 @@ function boot() {
   if (/^first[123]$/.test(SHOT)) { const n = +SHOT[5] - 1; if (n > 0) FR.lvl = 'some'; if (n > 1) FR.why = 'trip'; openFirst(n); }
   requestAnimationFrame(frame);
   const ready = () => { if (!$('home').hidden) layoutHero(); requestAnimationFrame(() => requestAnimationFrame(() => { window.SHOT_READY = 1; })); };
-  try { document.fonts.ready.then(ready); document.fonts.addEventListener('loadingdone', () => { if (!$('home').hidden) layoutHero(); }); } catch (e) { ready(); }
+  const pkR = SHOT === 'set' || /^off/.test(SHOT) ? pkInit() : Promise.resolve();   /* 설정 장면은 받아 두기 줄이 그려진 뒤 잼 */
+  try { Promise.all([document.fonts.ready, pkR]).then(ready); document.fonts.addEventListener('loadingdone', () => { if (!$('home').hidden) layoutHero(); }); } catch (e) { ready(); }
 }
 /* 시험 도구가 읽는 창(게임 동작과 무관) */
-window.HOME = { VER, VIBLOG, WARM, LINKS, readProfile, todayPlan, fakeStore, get P() { return P; }, get PLAN() { return PLAN; }, get heroG() { return heroG; } };
+window.HOME = { VER, VIBLOG, WARM, LINKS, PK, readProfile, todayPlan, fakeStore, get P() { return P; }, get PLAN() { return PLAN; }, get heroG() { return heroG; } };
 boot();
 </script>
 </body></html>

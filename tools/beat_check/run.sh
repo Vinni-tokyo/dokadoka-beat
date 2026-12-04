@@ -2,7 +2,7 @@
 # 도카도카 비트 자동 점검 — 사용: tools/beat_check/run.sh [quick|full] [noshot]
 #   noshot      = 장면 고정 화면(?shot=) 점검을 뺀 빠른 확인(작업 중용 · 공개 전에는 빼지 말 것)
 #   quick(기본) ≈ 1분 반: 4쪽 오류·가로 넘침·서비스 워커 + 9개 크기 겹침·잘림·칸 넘침
-#   full        ≈ 6분: quick + 판정 오차 · 판 도중 높이 바꾸기 · 길게 누르기
+#   full        ≈ 8분: quick + 판정 오차 · 판 도중 높이 바꾸기 · 길게 누르기 · 인터넷 없이 여정(1분 곡)
 # 환경 변수: BEAT_ROOT(점검할 폴더 · 기본 = 이 저장소) · OUT(실패 스크린샷 폴더) · NODE_PATH(Playwright)
 set -u
 MODE="${1:-quick}"
@@ -25,7 +25,7 @@ SRV=$!
 trap 'kill $SRV 2>/dev/null; wait $SRV 2>/dev/null' EXIT
 for i in $(seq 1 50); do curl -s -o /dev/null "http://127.0.0.1:$PORT/beat-game/index.html" && break; sleep 0.1; done
 echo "점검: $MODE${NOSHOT:+ · 장면 고정 뺌} · 폴더 $ROOT · 포트 $PORT"
-timeout 600 node "$HERE/check.js" "$MODE"
+timeout 900 node "$HERE/check.js" "$MODE"
 CODE=$?
-[ $CODE -eq 124 ] && echo "FAIL 시간 초과(10분)"
+[ $CODE -eq 124 ] && echo "FAIL 시간 초과(15분)"
 exit $CODE

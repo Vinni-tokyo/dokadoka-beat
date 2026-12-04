@@ -1,6 +1,8 @@
 // 도카도카 비트 자동 점검 — run.sh 가 부른다(PORT · OUT 환경 변수). 사용: node check.js quick|full
 // quick: 쪽마다 오류·가로 넘침·서비스 워커 + 9개 크기 × 장면(고르기·듣기·치기+판정 팝·결과) 겹침·잘림·칸 넘침 + 장면 고정(?shot=) 겹침 화면
+//        + 미리 받기 목록(precache.json)이 실제 파일과 맞는지(make_precache.py --check)
 // full : quick + 판정 오차(합성 탭) + 늦은 탭(자동 맞춤) + 판 도중 높이 바꾸기 + 길게 누르기(뗌 판정·경계·진짜 터치) + ⚡ power.js(power_check.js) + 표현 기억 칸 mem.js(mem_check.js)
+//        + 인터넷 없이 여정(offline_check.js · 받아 두기 → 서버·인터넷 끔 → 여정 첫 곡 끝까지)
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = process.env.ROOT || path.join(__dirname, '../..');
@@ -81,6 +83,12 @@ async function smoke(br, pg) {
   add('smoke', pg.name, f, `sw=${sw}`, f.length ? await shot(p, `smoke_${pg.name}`) : '');
   await ctx.close();
 }
+// ── quick ①-2 미리 받기 목록: precache.json(설치 때 받기 · 여정 소리)이 지금 파일과 맞는지 — 낡으면 make_precache.py 로 다시 만든다
+function listCheck() {
+  const r = require('child_process').spawnSync('python3', [path.join(__dirname, 'make_precache.py'), '--check'], { env: { ...process.env, ROOT }, encoding: 'utf8' });
+  const L = (r.stdout || '').trim().split('\n').filter(Boolean), last = L.pop() || (r.stderr || '').trim().split('\n').pop() || '';
+  add('list', 'precache', r.status === 0 ? [] : [...L.map(x => x.replace(/^- /, '')), last], last);
+}
 // ── quick ② 9개 크기 × 장면: 처음 크기로 연 뒤 창 크기를 바꿔 가며(바꿀 때 다시 맞추는 길도 함께 시험)
 async function layout(br, pg) {
   const [w0, h0] = SIZES[0]; const { ctx, p, errs } = await openGame(br, pg, w0, h0); const f = [], padH = {}, stH = {};
@@ -147,6 +155,7 @@ async function shots(br, pg) {
     const [w0, h0] = SIZES[0]; const { ctx, p, errs } = await openGame(br, pg, w0, h0, `?shot=${s.q}${qx ? '&' + qx : ''}`);
     const F = s.warn || pg.shotWarn ? wn : f, ign = (s.ignore || []).map(x => new RegExp(x));   // 장면별 warn = 알리기만 · ignore = 뺄 겹침(정규식)
     if (s.ready || pg.shotReady) { const ok = await p.waitForFunction(() => window.SHOT_READY === 1, null, { timeout: 15000 }).then(() => 1, () => 0); if (!ok) { f.push(`${tag} 준비 신호(SHOT_READY) 안 옴`); await ctx.close(); continue; } }
+    else if (s.on) { const ok = await p.waitForSelector(s.on, { state: 'attached', timeout: 15000 }).then(() => 1, () => 0); if (!ok) { f.push(`${tag} 장면이 15초 안에 안 뜸(${s.on})`); await ctx.close(); continue; } await p.waitForTimeout(200); }   // on = 장면이 떴다는 표시(SHOT_READY 가 없는 페이지 · 바쁜 기계에서 곡 목록이 늦게 읽힘)
     else await p.waitForTimeout(400);
     for (const [w, h] of SIZES) { await p.setViewportSize({ width: w, height: h }); await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); await p.waitForTimeout(60); n++;
       const m = await measureShot(p, s.root, s.play ? '#pad' : null); if (s.play) m.push(...(await measure(p, pg)).out);   // 판 화면 장면: 패드 글·표현 칸 점검도 함께
@@ -281,7 +290,9 @@ async function longpress(br, pg) {
   const br = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--audio-buffer-size=128'] });
   const games = PAGES.filter(p => p.game);
   // 레이아웃·연기 시험은 함께(시계와 무관) · 판정 시험은 하나씩(부하가 오차를 거짓으로 키움)
-  await Promise.all([...PAGES.map(pg => smoke(br, pg)), ...games.map(pg => layout(br, pg)), ...(process.env.NOSHOT ? [] : PAGES.filter(p => p.shots).map(pg => shots(br, pg)))]);   // noshot = 장면 고정 뺌(작업 중 빠른 확인)
+  listCheck();
+  await Promise.all([...(MODE === 'full' ? [require('./offline_check.js')(br, { ROOT, add, ctxOpt, OUT })] : []),   // 인터넷 없이 여정(실제 1분 곡 · 판정 시험보다 먼저 · 부하에 둔감)
+    ...PAGES.map(pg => smoke(br, pg)), ...games.map(pg => layout(br, pg)), ...(process.env.NOSHOT ? [] : PAGES.filter(p => p.shots).map(pg => shots(br, pg)))]);   // noshot = 장면 고정 뺌(작업 중 빠른 확인)
   let jmax = null;
   if (MODE === 'full') {
     for (const pg of games) { const m = await timing(br, pg); jmax = Math.max(jmax || 0, m); }
