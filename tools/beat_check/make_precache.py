@@ -6,7 +6,7 @@
 
 만드는 것(beat-game/precache.json · 손으로 고치지 않는다):
   core    = 서비스 워커가 설치 때 받아 두는 파일. beat-game/ 아래 페이지·스크립트·데이터·그림 중 1MiB 이하(소리 빼고 · sw.js 와 이 목록 빼고)
-  journey = 홈 설정 「여정 소리 받아 두기」가 받는 소리. stage.html 이 실제로 부르는 주소와 같게 만든다
+  journey = 홈 설정 「여정 소리 받아 두기」가 받는 소리(N5 만 · N4~N1 지역은 검사만 · 12-05). stage.html 이 실제로 부르는 주소와 같게 만든다
             journey_map.json 의 장 세트 → 곡 목록 JSON(stage.html 의 SET_LISTS 순서 · 같은 id 는 먼저 읽은 것) → src(fixSrc 규칙)
             + 장 보스 곡(journey_audio/boss_n5.json 의 src) + 막간 소리(stage/inter_*.mp3 · ISND)
   audio_cache = sw.js 의 AUDIO 캐시 이름(홈이 그 칸에 넣고 지움)
@@ -40,40 +40,64 @@ def core_list():
     return out
 
 
+# [여정 N4~N1 · 12-05] 지역 = N5(journey_map.json · boss_n5.json) + 있으면 N4~N1(journey_map_<lv>.json · boss_<lv>.json). 지역마다 세트 곡·보스·소리 파일이 다 있는지 검사한다.
+#  journey(받아 두기 목록)는 N5 그대로(홈 「여정 소리 받아 두기」 몫 · N4~N1 까지 넣으면 500MB 가 넘음) · 다른 지역은 검사만.
+REGIONS = ['n5', 'n4', 'n3', 'n2', 'n1']
+MAP_OF = lambda lv: 'journey_map.json' if lv == 'n5' else 'journey_map_%s.json' % lv
+
+
 def journey_list():
     st = open(STAGE, encoding='utf-8').read()
+    mr = re.search(r"const REGIONS=\[([^\]]*)\]", st) or die('stage.html 에서 const REGIONS=[…] 를 못 찾음(지역 목록 읽는 법이 바뀜 → 이 스크립트를 고칠 것)')
+    regions = [r.lower() for r in re.findall(r"'([^']+)'", mr.group(1))]
+    if regions[:1] != ['n5'] or [r for r in regions if r not in REGIONS] or regions != [r for r in REGIONS if r in regions]: die('stage.html REGIONS 가 이상함(N5 부터 N5→N1 순서여야 함): %s' % regions)
     m = re.search(r"const SET_LISTS=\[([^\]]*)\]", st) or die('stage.html 에서 SET_LISTS 를 못 찾음(곡 목록 읽는 법이 바뀜 → 이 스크립트를 고칠 것)')
-    lists = ['set1/charts.json'] + re.findall(r"'([^']+)'", m.group(1))   # stage.html: charts 먼저 → SET_LISTS 순서(addSongs · 같은 id 는 먼저 것)
-    for need in ("getJ('set1/charts.json')", "getJ('journey_audio/boss_n5.json')", "const fixSrc=s=>/^(set\\w*\\/|journey_audio\\/|\\/|https?:)/.test(s)?s:'set1/'+s;"):
+    if "...REGIONS.map(r=>`journey_audio/songs_journey_${RLV(r)}.json`)" not in m.group(1): die('stage.html SET_LISTS 에 지역 곡 목록 펼침이 없음(→ 이 스크립트를 고칠 것)')
+    lists = ['set1/charts.json'] + re.findall(r"'([^']+)'", m.group(1)) + ['journey_audio/songs_journey_%s.json' % lv for lv in regions]   # stage.html: charts 먼저 → SET_LISTS 순서(addSongs · 같은 id 는 먼저 것)
+    for need in ("getJ('set1/charts.json')", "BOSS_FILES=REGIONS.map(r=>`journey_audio/boss_${RLV(r)}.json`)", "r==='N5'?'journey_map.json':`journey_map_${RLV(r)}.json`",
+                 "const fixSrc=s=>/^(set\\w*\\/|journey_audio\\/|\\/|https?:)/.test(s)?s:'set1/'+s;"):
         if need not in st: die('stage.html 에서 「%s」 를 못 찾음(곡 주소 규칙이 바뀜 → 이 스크립트를 고칠 것)' % need)
     mi = re.search(r"ISND=\{([^}]*)\}", st) or die('stage.html 에서 ISND(막간 소리)를 못 찾음')
     inter = sorted(set('stage/inter_%s.mp3' % v for v in re.findall(r"'([^']+)'", mi.group(1))))
     fix = lambda s: s if re.match(r'^(set\w*/|journey_audio/|/|https?:)', s) else 'set1/' + s
     songs = {}
     for f in lists:
+        if not os.path.isfile(os.path.join(G, f)): die('곡 목록 파일이 없음: ' + f)
         J = json.load(open(os.path.join(G, f), encoding='utf-8'))
         for i, e in J.items():
             if not e or not e.get('src') or not e.get('B') or not e.get('P') or not isinstance(e.get('notes'), list) or i in songs: continue
             songs[i] = (e.get('set_id') or 'set1', fix(e['src']))
-    jm = json.load(open(os.path.join(G, 'journey_map.json'), encoding='utf-8'))
-    sets = [s for c in jm['chapters'] for s in c['stages']]
-    boss = json.load(open(os.path.join(G, 'journey_audio/boss_n5.json'), encoding='utf-8'))
-    bsrc = {b['id']: b['src'] for b in boss.values() if b and b.get('src') and b.get('segments')}
-    files, n = [], 0
-    for s in sets:
-        L = [src for sid, src in songs.values() if sid == s]
-        if not L: die('여정 세트 %s 에 곡이 없음' % s)
-        n += len(L); files += L
-    for c in jm['chapters']:
-        if c['boss'] not in bsrc: die('보스 곡 %s 가 boss_n5.json 에 없음' % c['boss'])
-        files.append(bsrc[c['boss']]); n += 1
-    files += inter
-    seen = []
-    for f in files:
-        if f not in seen: seen.append(f)
-    miss = [f for f in seen if not os.path.isfile(os.path.join(G, f))]
-    if miss: die('여정 소리 파일이 없음: ' + ', '.join(miss[:5]))
-    return n, [[f, os.path.getsize(os.path.join(G, f))] for f in seen]
+    out = None; info = []
+    for lv in REGIONS:
+        mp = os.path.join(G, MAP_OF(lv))
+        if lv not in regions:
+            if os.path.isfile(mp): print('- %s 지도 파일은 있는데 stage.html REGIONS 에 없음(python3 tools/journey_import.py %s 로 들여오면 들어감)' % (lv, lv))
+            continue
+        if not os.path.isfile(mp): die('%s 는 REGIONS 에 있는데 지도 파일이 없음: %s' % (lv, MAP_OF(lv)))
+        jm = json.load(open(mp, encoding='utf-8'))
+        sets = [s for c in jm['chapters'] for s in c['stages']]
+        bp = os.path.join(G, 'journey_audio/boss_%s.json' % lv)
+        if not os.path.isfile(bp): die('%s 지도는 있는데 보스 파일이 없음: journey_audio/boss_%s.json' % (lv, lv))
+        boss = json.load(open(bp, encoding='utf-8'))
+        bsrc = {b['id']: b['src'] for b in boss.values() if b and b.get('src') and b.get('segments')}
+        files, n = [], 0
+        for s in sets:
+            L = [src for sid, src in songs.values() if sid == s]
+            if not L: die('%s 여정 세트 %s 에 곡이 없음' % (lv, s))
+            n += len(L); files += L
+        for c in jm['chapters']:
+            if c['boss'] not in bsrc: die('%s 보스 곡 %s 가 boss_%s.json 에 없음' % (lv, c['boss'], lv))
+            files.append(bsrc[c['boss']]); n += 1
+        files += inter
+        seen = []
+        for f in files:
+            if f not in seen: seen.append(f)
+        miss = [f for f in seen if not os.path.isfile(os.path.join(G, f))]
+        if miss: die('%s 여정 소리 파일이 없음: ' % lv + ', '.join(miss[:5]))
+        info.append('%s %d장 %d곡' % (lv, len(jm['chapters']), n))
+        if lv == 'n5': out = (n, [[f, os.path.getsize(os.path.join(G, f))] for f in seen])
+    print('- 지역 검사 ok: ' + ' · '.join(info))
+    return out
 
 
 def audio_cache():

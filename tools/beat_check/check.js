@@ -56,7 +56,7 @@ function measure(p, pg) {
     // 그려진 팝은 크기는 살리고 기울기(popRot ±6° 무작위)만 빼고 잰다 — 기울면 바깥 상자가 커져 0~4px 겹침이 들쭉날쭉(12-04)
     const flat = e => { const t = getComputedStyle(e).transform; if (t === 'none') return e.getBoundingClientRect(); const m = new DOMMatrix(t), sc = Math.hypot(m.a, m.b), o = e.style.transform; e.style.transform = `matrix(${sc},0,0,${sc},${m.e},${m.f})`; const b = e.getBoundingClientRect(); e.style.transform = o; return b; };
     if (pr && pr.height) {
-      const it = PS.map(q => [q, $(q)]).filter(([q, e]) => vis(e)).map(([q, e]) => { const b = /pop/.test(q) && !(PV && q === '#pop') ? lbox(e) : PV && q === '#pop' ? flat(e) : e.getBoundingClientRect(); return { q, top: b.top, bot: b.bottom, l: b.left, r: b.right, sw: e.scrollWidth > e.clientWidth + 1 }; });
+      const it = PS.map(q => [q, $(q)]).filter(([q, e]) => vis(e)).map(([q, e]) => { const b = /pop/.test(q) && !(PV && q === '#pop') ? lbox(e) : PV && q === '#pop' ? flat(e) : e.getBoundingClientRect(); return { q, top: b.top, bot: b.bottom, l: b.left, r: b.right, sw: (e.textContent || '').trim() !== '' && e.scrollWidth > e.clientWidth + 1 }; });   // 글 넘침은 글이 있는 칸만(붓 #lamps 는 켜진 등불이 scale(1.25)로 커지는 박에 재면 3px 넘친 걸로 잡힘 · 12-05)
       for (let i = 0; i < it.length; i++) for (let j = i + 1; j < it.length; j++) { const a = it[i], c = it[j]; const dy = Math.min(a.bot, c.bot) - Math.max(a.top, c.top), dx = Math.min(a.r, c.r) - Math.max(a.l, c.l); if (dy > .5 && dx > .5) out.push(`겹침 ${a.q}×${c.q} ${dy.toFixed(1)}px`); }
       it.forEach(a => { if (a.top < pr.top - .5 || a.bot > pr.bottom + .5) out.push(`패드 밖 잘림 ${a.q}`); if (a.sw) out.push(`글 넘침 ${a.q}`); });
       if (pr.bottom > H + .5) out.push(`패드가 화면 밖 ${Math.round(pr.bottom)}>${H}`);
@@ -75,7 +75,8 @@ function measure(p, pg) {
 async function smoke(br, pg) {
   const ctx = await br.newContext(ctxOpt(390, 844, true)); const p = await ctx.newPage(); const errs = watchErrors(p); const f = [];
   await p.goto(BASE + pg.file); await p.waitForTimeout(1200);
-  const sw = await p.evaluate(() => Promise.race([navigator.serviceWorker ? navigator.serviceWorker.ready.then(r => r.active ? r.active.state : 'none') : 'none', new Promise(r => setTimeout(() => r('none'), 4000))]));
+  // 설치 때 받기(5.8MB · 91개)를 11쪽이 한꺼번에 하면 바쁜 기계에선 5~7초 걸림(12-05 재어 봄) → 15초까지 기다림
+  const sw = await p.evaluate(() => Promise.race([navigator.serviceWorker ? navigator.serviceWorker.ready.then(r => r.active ? r.active.state : 'none') : 'none', new Promise(r => setTimeout(() => r('none'), 15000))]));
   const w = await p.evaluate(() => document.documentElement.scrollWidth);
   if (w > 390) f.push(`가로 넘침 ${w}>390`);
   if (pg.sw && sw === 'none') f.push('서비스 워커 안 붙음');

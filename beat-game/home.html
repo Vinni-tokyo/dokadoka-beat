@@ -280,7 +280,11 @@ const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); r
 const V = { tWipe: 280, ringDelay: 300, ringMs: 700, ringPop: 1.12, goalHold: 90, stampFrom: 2.2, pressScale: 0.96, pressDrop: 4, cuMs: 220, vibTap: 12, vibGo: 22 };
 
 /* ════════ 2. 기록 읽기(실험 페이지 readProfile 그대로 · 읽기만) ════════ */
-const JMAP = [   /* stage.html 의 JMAP(7장) · 곡 수는 곡 목록 JSON 실사(12-04) — 바뀌면 요청 W7 */
+/* [여정 N4~N1 · 12-05] 지금 지역(dkbeat.journey.region · 없으면 N5). N5 가 아니면 boot 뒤 journey_map_<lv>.json + 곡 목록을 읽어 JMAP 을 그 지역 꼴로 바꾸고 다시 그린다(장면 고정은 늘 N5).
+   지역마다 저장 열쇠가 다르다(N5 = dkbeat.journey · 그 외 dkbeat.journey.n4 …) — stage.html jKey 와 같은 규칙 */
+let JREG = 'N5';
+const JKEY = r => r === 'N5' ? 'dkbeat.journey' : 'dkbeat.journey.' + r.toLowerCase();
+let JMAP = [   /* stage.html 의 JMAP(7장) · 곡 수는 곡 목록 JSON 실사(12-04) — 바뀌면 요청 W7 */
   { name: '처음 만남', stages: [['n5-sit-hajimete', 8, '처음 만난 자리'], ['n5-top-suki', 10, '좋아하는 것·잘하는 것']] },
   { name: '나의 하루', stages: [['n5-top-mainichi', 9, '나의 하루'], ['n5-gr-keiken', 8, '해 본 적 · 아직 · 벌써 · 할 생각']] },
   { name: '가게에서', stages: [['n5-sit-konbini', 8, '편의점·가게에서'], ['n5-gr-tai', 7, '〜하고 싶다 · 〜갖고 싶다']] },
@@ -317,7 +321,7 @@ function readProfile(store, now) {
   for (let i = 0; i < 7; i++) { const d = addDays(mon, i), s = dayStr(d), n = reps[s] || 0;
     week.push({ s, n, now: s === today, st: s > today ? 'fut' : n >= set.goal ? 'goal' : n >= DAY_MIN ? 'day' : restDay[s] ? 'rest' : 'none' }); }
   /* 여정(H15) */
-  const J = store.get('dkbeat.journey'), j = { has: false, ch: 0, st: 0, heart: 3, kind: 'stage', i: 0, n: JMAP[0].stages[0][1], done: false };
+  const J = store.get(JKEY(JREG)), j = { has: false, ch: 0, st: 0, heart: 3, kind: 'stage', i: 0, n: JMAP[0].stages[0][1], done: false };
   if (J && J.v === 2) {
     j.ch = J.chapter | 0; j.st = J.stage | 0; j.heart = clamp(J.heart | 0, 0, JMAXH);
     j.has = j.ch > 0 || j.st > 0 || !!J.run || Object.keys(J.done || {}).length > 0;
@@ -395,7 +399,7 @@ function todayPlan(P) {
   if (useJ) {
     href = LINKS.jgo;
     const where = P.j.done ? '' : '여정 장 ' + (P.j.ch + 1) + ' · ' + (P.j.kind === 'boss' ? '보스 곡' : P.j.i > 0 ? (P.j.i + 1) + '/' + P.j.n + '곡부터' : P.j.n + '곡');
-    if (P.j.done) { a = '▶ 여정 지도 열기'; b = 'N5 여정 끝 · 골라서 다시 쳐요'; href = LINKS.map; }
+    if (P.j.done) { a = '▶ 여정 지도 열기'; b = JREG + ' 여정 끝 · ' + (JREG === 'N1' ? '골라서 다시 쳐요' : '다음 지역이 열렸어요'); href = LINKS.map; }
     else if (first) { a = '▶ 첫 판 시작'; b = '여정 장 1 · 처음 만난 자리 · 약 1분'; }
     else if (P.dueN > 0) { a = '▶ 다시 들를 곳부터'; b = P.dueN + '곡 · 약 ' + Math.ceil(P.dueN * SONG_MIN) + '분 → ' + where; href = LINKS.jdue; }
     else if (done) { a = '▶ 더 하기'; b = where; }
@@ -566,8 +570,8 @@ function homeUI() {
   /* 12-04 개인 여정 A-P2: 둘째 줄 끝 · 좁으면 fitJ 가 줄임 · 아직 켜진 말이 0 이면 「할 수 있는 말 0」 대신 만난 말(등불) 수 — 첫 판 뒤 방금 만난 말이 안 보이던 것(처음 쓰는 사람 걸어 보기 12-04) */
   const say = !P.mem ? '' : P.mem.lit ? '<span class="sy">· <span class="sl">할 수 있는 </span>말 <b>' + fmtN(P.mem.lit) + '</b></span>'
     : P.mem.met ? '<span class="sy">· <span class="sl">만난 </span>말 <b>' + fmtN(P.mem.met) + '</b></span>' : '';
-  if (j.done) { t1 = '<em>여정</em>N5 장 모두 통과!'; t2 = say ? say.replace('· ', '') : '지도에서 골라 다시 쳐요'; }
-  else { t1 = '<em>여정</em>장 ' + (j.ch + 1) + ' · ' + ch.name;
+  if (j.done) { t1 = '<em>여정</em>' + JREG + ' 장 모두 통과!'; t2 = say ? say.replace('· ', '') : '지도에서 골라 다시 쳐요'; }
+  else { t1 = '<em>여정</em>' + (JREG === 'N5' ? '' : JREG + ' ') + '장 ' + (j.ch + 1) + ' · ' + ch.name;
     t2 = (j.kind === 'boss' ? '보스 곡 도전' : '<span class="pg">' + Array.from({ length: j.n }, (_, i) => '<i class="' + (i < j.i ? 'd' : '') + '"></i>').join('') + '</span>' + (j.has ? j.i + '/' + j.n + '곡' : '처음부터')) + say; }
   $('jrow').innerHTML = '<span class="ic">🗺</span><span class="tx"><div class="t1">' + t1 + '</div><div class="t2">' + t2 + '</div></span>' +
     '<span class="hs">' + Array.from({ length: JMAXH }, (_, i) => heartSVG(i < j.heart ? 'full' : 'empty')).join('') + '</span><span class="ar">›</span>';
@@ -750,7 +754,7 @@ const KEEP = /^dkbeat\.(feel\..*|set|look|bb\.feel|bb\.theme|brush\.feel|ml\.lan
 const KEEP_G = /^dkgroove\.(A|lang|nohum|taponly|flat)$/;
 function wipeKeys() { return STORE.keys().filter(k => (/^dkbeat\./.test(k) && !KEEP.test(k)) || (/^dkgroove\./.test(k) && !KEEP_G.test(k))); }
 let wipeTm = 0;
-function wipeAsk() { $('wipeL').innerHTML = '<li>지금까지 ×' + fmtN(P.total) + '번</li><li>연속 ' + P.streak + '일 · 가장 길게 ' + P.best + '일</li><li>여정 장 ' + Math.min(P.j.ch + 1, 7) + ' · 최고 점수</li>'; ov('wipe', true); }
+function wipeAsk() { $('wipeL').innerHTML = '<li>지금까지 ×' + fmtN(P.total) + '번</li><li>연속 ' + P.streak + '일 · 가장 길게 ' + P.best + '일</li><li>여정 장 ' + Math.min(P.j.ch + 1, JMAP.length) + ' · 최고 점수</li>'; ov('wipe', true); }
 function wipeAsk2() { ov('wipe', false); ov('wipe2', true); const b = $('wipe2Go'); b.disabled = true; b.textContent = '지우기 (2)'; let n = 2; clearInterval(wipeTm);
   if (SHOT) return;
   wipeTm = setInterval(() => { n--; if (n <= 0) { clearInterval(wipeTm); b.disabled = false; b.textContent = '지우기'; } else b.textContent = '지우기 (' + n + ')'; }, 750); }
@@ -835,8 +839,23 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 addEventListener('resize', () => { if (!$('home').hidden) layoutHero(); });
+/* [여정 N4~N1] 지금 지역이 N5 가 아니면 그 지도·곡 목록을 읽어 JMAP 을 바꾸고 다시 그린다(실패하면 N5 그대로 · 장면 고정은 안 함) */
+function loadRegion() {
+  if (SHOT) return;
+  const r = realStore.get('dkbeat.journey.region');
+  if (!/^N[1-4]$/.test(r)) return;
+  const lv = r.toLowerCase(), gj = u => fetch(u).then(x => x.ok ? x.json() : null).catch(() => null);
+  const lists = ['set2/songs_set2.json', 'set2/songs_set2_flagged.json', 'set3/songs_set3.json', 'journey_audio/songs_journey_n5.json', 'journey_audio/songs_journey_' + lv + '.json'];
+  Promise.all([gj('journey_map_' + lv + '.json'), ...lists.map(gj)]).then(([M, ...LS]) => {
+    if (!M || !Array.isArray(M.chapters) || !M.chapters.length) return;
+    const cnt = {};
+    for (const L of LS) if (L) for (const e of Object.values(L)) if (e && Array.isArray(e.notes)) cnt[e.set_id] = (cnt[e.set_id] || 0) + 1;
+    JMAP = M.chapters.map(c => ({ name: c.name, stages: c.stages.map(s => [s, cnt[s] || 0, s]) }));
+    JREG = r; load(); if (scr === 'home') homeUI();
+  });
+}
 function boot() {
-  load(); setLook();
+  load(); setLook(); loadRegion();
   $('tVer').textContent = '판 ' + VER; $('sVer').textContent = '도카도카 비트 · 홈 ' + VER;
   let skip = false; try { skip = sessionStorage.getItem('dkhome.in') === '1'; } catch (e) {}
   if (SHOT ? SHOT !== 'title' : skip) { $('title').hidden = true; showHome(false); }

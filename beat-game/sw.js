@@ -18,7 +18,7 @@
 const CORE = 'dkbeat-core-v3', AUDIO = 'dkbeat-audio-v1', FONT = 'dkbeat-font-v1';
 const KEEP = [CORE, AUDIO, FONT];
 // 미리 받기: 목록(precache.json · r = 목록 지문 · make_precache.py 가 고침)을 못 읽으면 홈과 그 딸린 파일만(12-04 홈 1단계 목록)
-const LIST = 'precache.json?r=635933dd8c';
+const LIST = 'precache.json?r=02364394fc';
 const PRE = ['home.html', 'pwa.js', 'mem.js', 'manifest.webmanifest', 'journey_map.json'];
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil((async () => {
@@ -44,7 +44,8 @@ async function netFirst(req) {
     const res = await fetch(req, {cache: 'no-cache'});
     if (res.ok && res.type === 'basic') {
       const copy = res.clone();
-      c.delete(req, {ignoreSearch: true}).then(() => c.put(req, copy)).catch(() => {});
+      // 먼저 넣고 나서 같은 경로의 다른 ?v= 만 지움(지운 뒤 넣다가 끊기면 설치 때 받아 둔 것까지 사라짐 · 12-05 점검에서 잡힘)
+      c.put(req, copy).then(async () => { for (const k of await c.keys(req, {ignoreSearch: true})) if (k.url !== req.url) await c.delete(k); }).catch(() => {});
     }
     return res;
   } catch (err) {   // 오프라인 · 같은 ?v= 가 없으면 같은 경로의 마지막 저장본
