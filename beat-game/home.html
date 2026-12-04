@@ -400,7 +400,7 @@ function todayPlan(P) {
     a = done ? '▶ 더 하기' : '▶ 오늘 할 것'; b = '마지막 곡 이어 하기' + (done ? '' : ' · 약 ' + mins + '분');
   }
   const broken = !P.alive && P.streak === 0 && P.best >= 2;
-  const bub = first ? '첫 판은 1분이면 돼요' : done ? '오늘 몫 끝! 내일 또 봐요' : broken && !P.todayN ? '다시 왔네요! 반가워요' : !P.todayN ? '오늘도 톡톡 쳐 볼까요' : songs <= 1 ? '한 곡만 더!' : songs + '곡만 더!';
+  const bub = first ? '첫 판은 1분이면 돼요' : P.mem && !P.mem.lit && P.mem.met ? '말 ' + P.mem.met + '개 만났어요! 내일 또 오면 불이 켜져요' : done ? '오늘 몫 끝! 내일 또 봐요' : broken && !P.todayN ? '다시 왔네요! 반가워요' : !P.todayN ? '오늘도 톡톡 쳐 볼까요' : songs <= 1 ? '한 곡만 더!' : songs + '곡만 더!';
   return { a, b, href, first, done, broken, bub, songs };
 }
 
@@ -558,7 +558,9 @@ function homeUI() {
   /* 여정 한 줄(H13 · H15) */
   const j = P.j, ch = JMAP[Math.min(j.ch, JMAP.length - 1)];
   let t1, t2;
-  const say = P.mem && (P.mem.lit || P.mem.met) ? '<span class="sy">· <span class="sl">할 수 있는 </span>말 <b>' + fmtN(P.mem.lit) + '</b></span>' : '';   /* 12-04 개인 여정 A-P2: 둘째 줄 끝 · 좁으면 fitJ 가 줄임 */
+  /* 12-04 개인 여정 A-P2: 둘째 줄 끝 · 좁으면 fitJ 가 줄임 · 아직 켜진 말이 0 이면 「할 수 있는 말 0」 대신 만난 말(등불) 수 — 첫 판 뒤 방금 만난 말이 안 보이던 것(처음 쓰는 사람 걸어 보기 12-04) */
+  const say = !P.mem ? '' : P.mem.lit ? '<span class="sy">· <span class="sl">할 수 있는 </span>말 <b>' + fmtN(P.mem.lit) + '</b></span>'
+    : P.mem.met ? '<span class="sy">· <span class="sl">만난 </span>말 <b>' + fmtN(P.mem.met) + '</b></span>' : '';
   if (j.done) { t1 = '<em>여정</em>N5 장 모두 통과!'; t2 = say ? say.replace('· ', '') : '지도에서 골라 다시 쳐요'; }
   else { t1 = '<em>여정</em>장 ' + (j.ch + 1) + ' · ' + ch.name;
     t2 = (j.kind === 'boss' ? '보스 곡 도전' : '<span class="pg">' + Array.from({ length: j.n }, (_, i) => '<i class="' + (i < j.i ? 'd' : '') + '"></i>').join('') + '</span>' + (j.has ? j.i + '/' + j.n + '곡' : '처음부터')) + say; }
@@ -662,7 +664,7 @@ const FRQ = [
   { k: 'goal', q: '③ 하루에<br><em>얼마나 할까요?</em>', sub: '오늘 고리가 꽉 차는 반복 수예요. 설정에서 바꿀 수 있어요.', col: 1, hint: '답은 이 폰 안에만 저장돼요',
     opts: [[60, '🐢', '가볍게 3분', '하루 60 반복'], [100, '🚶', '보통 6분', '하루 100 반복'], [200, '🏃', '열심히 13분', '하루 200 반복']] }
 ];
-const FR = { step: 0, lvl: null, why: null, goal: 100 };
+const FR = { step: 0, lvl: 'new', why: null, goal: 100 };   /* ①·③ 은 기본값에 ✓ 미리 표시(12-04 처음 쓰는 사람 걸어 보기: 안 고르고 「다음」 → 「처음이에요」인데 ✓ 없음) · ② 는 고르지 않아도 됨 */
 function needFirst() { return !SHOT && P.set.asked == null && !P.total && !P.j.has && !P.last; }
 function frRender() {
   const Q = FRQ[FR.step];
