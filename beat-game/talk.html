@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>도카도카 비트 · 말 리듬 챈트</title>
+<link rel="manifest" href="manifest.webmanifest"><script src="pwa.js?v=1" defer></script>
 <style>
 :root{--bg:#101425;--fg:#f3f1e8;--dim:#8a90a8;--acc:#ffd34d;--good:#7ee08a;--blue:#58b7ff;--miss:#9aa0b8}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -87,7 +88,7 @@ button.sub{background:#2b3352;color:var(--fg)}
   <div id="langs"></div>
   <div id="legend"></div>
   <div id="songs"></div>
-  <p class="small">치기: 화면 아래 판 · 키보드 F(왼손 검지)·A·S·D<br>동그라미 화면(음 높이 없음): 위 상자 = 낱말 · 아래 동그라미 = 칠 박 — 큰 원이 줄어들어 닿을 때 쳐요<br>화면 읽는 법: 노란 테두리 = 칠 음절 · 「-」 = 길게 끄는 소리 · 숫자 단추 = 단계(클수록 칠 소리가 많아요)</p>
+  <p class="small">치기: 화면 아래 판 · 키보드 F(왼손 검지)·A·S·D<br>동그라미 화면(음 높이 없음): 위 상자 = 낱말 · 아래 동그라미 = 칠 박 — 큰 원이 줄어들어 닿을 때 쳐요<br>화면 읽는 법: 위 상자 = 낱말 · 동그라미 = 칠 박 · 「-」 = 길게 끄는 소리 · 숫자 단추 = 단계(클수록 칠 소리가 많아요)</p>
 </section>
 
 <section class="screen" id="play">
@@ -518,7 +519,7 @@ function simLevel(n,lv,sig,trials){
 // [talk] 장면 고정 ?shot=pick|play|res (&song=<곡>&lv=<단계>) — 소리 없이 가상 시각으로 같은 판정 코드를 돌려 한 장면에 멈춤
 async function shotScene(k){
   try{navigator.vibrate=()=>false}catch(e){}
-  await loadList();if(k==='pick')return;
+  await loadList();if(k==='pick'){window.SHOT_READY=1;return}   /* 점검 도구가 기다리는 표시 */
   const q=new URLSearchParams(location.search),n=SONGS.includes(q.get('song'))?q.get('song'):SONGS.find(x=>CH[x].lang===curLang);
   C=CH[n];lvN=Math.max(1,Math.min(C.levels.length,+q.get('lv')||C.levels.length));LV=C.levels[lvN-1];playNoHum=noHum;playFlat=!!C.audio.base_n;
   const R=C.units.filter(u=>u.kind==='resp'),stop=k==='res'?C.end+1:R[Math.min(1,R.length-1)].t+C.unit*.55;   /* 둘째 받기 마디 가운데 */
@@ -526,8 +527,8 @@ async function shotScene(k){
   for(const x of LV.notes){if(x.t>stop)break;SIM=x.t;sweep(SIM);press();SIM=x.t+(x.hold>0?x.hold+.03:.04);if(SIM<stop)release()}
   SIM=stop;sweep(SIM);reps=countReps(SIM);
   $('pick').classList.remove('on');
-  if(k==='res'){finish();SIM=null;return}
-  $('play').classList.add('on');$('repn').textContent=reps;$('score').textContent=score;resize();requestAnimationFrame(frame);
+  if(k==='res'){finish();SIM=null;window.SHOT_READY=1;return}
+  $('play').classList.add('on');$('repn').textContent=reps;$('score').textContent=score;resize();requestAnimationFrame(frame);requestAnimationFrame(()=>requestAnimationFrame(()=>{window.SHOT_READY=1}));
 }
 if(SHOT)shotScene(SHOT);else loadList();
 </script>
