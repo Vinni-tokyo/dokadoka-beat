@@ -83,13 +83,13 @@ button.on{background:#7a5a2a;color:#fff;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 
 #jrow .pg{display:flex;gap:2px}#jrow .pg i{width:9px;height:8px;border-radius:2px;background:#ffffff22}#jrow .pg i.d{background:var(--gold)}
 #jrow .hs{flex:none;display:flex;gap:2px;margin-left:4px}#jrow .hs svg{width:14px;height:13px;image-rendering:pixelated;shape-rendering:crispEdges}
 #jrow .ar{flex:none;font-size:18px;color:var(--sub)}
-#modes{flex:none;height:var(--mH);margin-top:var(--gap);display:grid;grid-template-columns:repeat(4,1fr);gap:6px}   /* 12-04 「💬 말 리듬」 더해 4칸 — 360 폭에서 칸 안 폭 ≈ 67px → 이름 14px · 작은 글 「○○ 치기」 짧게 */
-#modes button{min-width:0;height:100%;padding:2px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px}
+#modes{flex:none;height:var(--mH);margin-top:var(--gap);display:grid;grid-template-columns:repeat(3,1fr);gap:8px}   /* 12-05 「💬 말 리듬」 입구 뺌(사용자 결정) → 다시 3칸 */
+#modes button{min-width:0;height:100%;padding:2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px}
 #modes .mi{font-size:24px;line-height:1.1}
-#modes .mn{font-size:14px;color:#fff;white-space:nowrap;line-height:1.15}
+#modes .mn{font-size:16px;color:#fff;white-space:nowrap;line-height:1.15}
 #modes .ms{font-size:12px;color:var(--sub);white-space:nowrap;line-height:1.1}
 @media (max-height:759px){#modes .ms{display:none}#modes .mi{font-size:20px}}
-@media (max-height:639px){#modes button{gap:0}#modes .mi{font-size:17px}#modes .mn{font-size:13px}}   /* 4칸이라 옆으로 늘어놓지 않음(이름이 칸을 넘음) */
+@media (max-height:639px){#modes button{flex-direction:row;gap:5px}#modes .mi{font-size:18px}#modes .mn{font-size:15px}}
 #gobar{flex:none;padding:var(--gap) 0 calc(8px + env(safe-area-inset-bottom))}
 #go,#frGo{width:100%;height:var(--goH);min-height:var(--goH);border-radius:14px;background:var(--go);box-shadow:inset 0 -6px 0 var(--go2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 8px 6px;transition:transform 60ms linear}
 #go b,#frGo b{font-weight:normal;font-size:24px;color:#fff;white-space:nowrap;line-height:1.1}
@@ -208,10 +208,9 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
   <div id="sum"></div>
   <button id="jrow"></button>
   <div id="modes">
-   <button data-go="beat"><span class="mi">🥁</span><span class="mn">비트</span><span class="ms">골라 치기</span></button>
-   <button data-go="bb"><span class="mi">⚾</span><span class="mn">야구</span><span class="ms">받아 치기</span></button>
-   <button data-go="brush"><span class="mi">🖌</span><span class="mn">먹의 박자</span><span class="ms">따라 쓰기</span></button>
-   <button data-go="talk"><span class="mi">💬</span><span class="mn">말 리듬</span><span class="ms">말에 맞춰</span></button>
+   <button data-go="beat"><span class="mi">🥁</span><span class="mn">비트</span><span class="ms">한 곡 골라 치기</span></button>
+   <button data-go="bb"><span class="mi">⚾</span><span class="mn">야구</span><span class="ms">말을 받아 치기</span></button>
+   <button data-go="brush"><span class="mi">🖌</span><span class="mn">먹의 박자</span><span class="ms">한자 따라 쓰기</span></button>
   </div>
   <div id="gobar"><button id="go"><b id="goA">▶ 오늘 할 것</b><small id="goB"></small></button></div>
  </section>
@@ -264,7 +263,7 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
 </div>
 <script>
 'use strict';
-const VER = 'h4';
+const VER = 'h5';
 /* ════════ 0. 주소 값 ════════ */
 const QS = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -380,10 +379,10 @@ function dueOf() { const M = window.DKMem; if (!M) return 0; try { return (STORE
 
 /* ════════ 3. 누르면 가는 곳(A) — 꼬리 from=home · go=1 · tab=map · cal=1 (받는 쪽 W1~W4) ════════
    ?v= = 각 판 파일의 메뉴 줄이 쓰는 값과 같게(예: index.html 메뉴의 baseball.html?v=10g) · 판 VER 이 바뀌면 이 한 곳만 고친다 */
-const PV = { index: '9e', stage: 'st2e', baseball: '10g', brush: '1', v10: '10y', ml: 'ml4', talk: 't1' };
+const PV = { index: '9e', stage: 'st2e', baseball: '10g', brush: '1', v10: '10y', ml: 'ml4' };
 const pageUrl = (f, q) => f + '.html?v=' + PV[f] + '&from=home' + (q ? '&' + q : '');
 const LINKS = {
-  beat: pageUrl('index'), bb: pageUrl('baseball'), brush: pageUrl('brush'), talk: pageUrl('talk'),
+  beat: pageUrl('index'), bb: pageUrl('baseball'), brush: pageUrl('brush'),
   map: pageUrl('stage', 'tab=map'), jgo: pageUrl('stage', 'go=1'), jdue: pageUrl('stage', 'go=1&due=1'), lastgo: pageUrl('index', 'go=1'),
   cal: pageUrl('index', 'cal=1'), feel: 'lab/feel_lab.html?from=home.html', v10: pageUrl('v10'), ml: pageUrl('ml')
 };
