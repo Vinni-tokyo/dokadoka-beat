@@ -22,6 +22,15 @@ module.exports = [
     pad: ['#pop', '#popc', '#say', '#sayjp', '#hint', '#go'],
     board: ['#bmean', '.cell .jp', '.cell .ks', '.cell .ko'],
     pop: ['perfect', '홈런!', '12 COMBO'], song: '반납구', live: 'FX', stageMin: ['#stagew', 0.33] },   // FX = 효과 시계(히트스톱·슬로·조각)
+  // 말 리듬 샘플(c8 세션 · 30c7cb3): 본 비트·야구와 같은 상자 · 곡은 chant/rich/charts_talk.json 첫 곡 · 저장 칸 dkbeat.rich.*
+  { name: 'tbeat',    file: 'beat-game/chant/talk_beat.html', game: true, sw: true,
+    pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
+    board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
+    pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true },
+  { name: 'tbb',      file: 'beat-game/chant/talk_bb.html', game: true, sw: true,
+    pad: ['#pop', '#popc', '#say', '#sayjp', '#hint', '#go'],
+    board: ['#bmean', '.cell .jp', '.cell .ks', '.cell .ko'],
+    pop: ['perfect', '홈런!', '12 COMBO'], live: 'FX', stageMin: ['#stagew', 0.33] },
   { name: 'brush',    file: 'beat-game/brush.html',    game: true, sw: true,
     pad: ['#pop', '#lamps', '#padk', '#padh', '#go'],
     board: ['#mean'],
