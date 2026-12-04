@@ -132,9 +132,9 @@ function showNoHum(){const b=$('nohum');b.classList.toggle('on',noHum);b.textCon
 // 음 높이: 있음 / 없음(12-04 사용자 「음계를 없앤 버전도」) — 없음 = 흥얼·친 소리가 늘 같은 「톡·툭」 · 부르기 마디 얇은 흥얼 뺀 바탕(_bgn) · 상자 한 줄
 let flat=!!LS.get('flat',false),playFlat=false;
 function showPitSel(){document.querySelectorAll('#pitsel button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===flat))}
-document.querySelectorAll('#pitsel button').forEach(b=>b.onclick=()=>{flat=b.dataset.v==='1';LS.set('flat',flat);showPitSel()});showPitSel();
+document.querySelectorAll('#pitsel button').forEach(b=>b.onclick=()=>{flat=b.dataset.v==='1';LS.set('flat',flat);showPitSel();showHumSel()});showPitSel();
 let tapOnly=!!LS.get('taponly',false);
-function showHumSel(){document.querySelectorAll('#humsel button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===tapOnly))}
+function showHumSel(){document.querySelectorAll('#humsel button').forEach(b=>{b.classList.toggle('on',(b.dataset.v==='1')===(tapOnly||flat));b.style.opacity=flat&&b.dataset.v==='0'?.35:1})}   // 음 높이 없음 = 늘 칠 소리만
 document.querySelectorAll('#humsel button').forEach(b=>b.onclick=()=>{tapOnly=b.dataset.v==='1';LS.set('taponly',tapOnly);showHumSel()});showHumSel();
 $('nohum').onclick=()=>{noHum=!noHum;LS.set('nohum',noHum);showNoHum();loadList()};showNoHum();
 
@@ -175,7 +175,7 @@ async function start(n,lv){
   if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
   await actx.resume();
   C=await getChart(n);lvN=lv;LV=C.levels[lv-1];playNoHum=noHum;
-  if(!BUF[n]){BUF[n]={};for(const [k,f] of Object.entries(C.audio))BUF[n][k]=await actx.decodeAudioData(await (await fetch(`out/${f}?v=4`)).arrayBuffer())}
+  if(!BUF[n]){BUF[n]={};for(const [k,f] of Object.entries(C.audio))BUF[n][k]=await actx.decodeAudioData(await (await fetch(`out/${f}?v=5`)).arrayBuffer())}
   A=Math.max(-150,Math.min(400,+(LS.get('A',0)||0)));
   prep();SMv=null;ringLog=[];
   srcs.forEach(x=>{try{x.stop()}catch(e){}});srcs=[];
@@ -190,7 +190,7 @@ async function start(n,lv){
   // 받기 흥얼: 음 견본에서 음절마다 잘라 받기 마디 칸 시각에 예약. 칠 음절 = 이 막 흥얼 크기 · 나머지 = × hum_other(1~3단계 0 = 안 울림)
   humPlan=[];
   for(const u of C.units){if(u.kind!=='resp')continue;const tap=new Set(LV.tap[u.act]),gt=(mainNoHum&&u.act===1)?0:LV.hum[u.act];
-    C.sylls.forEach((sy,k)=>{const gg=tap.has(k)?gt:tapOnly?0:gt*LV.hum_other;if(gg>0){humPlan.push({u:u.t,act:u.act,k,g:gg,flat:playFlat});playFlat?tok(t0+u.t+sy.tr,gg,C.hum_notes[k].dur):play(BUF[n].hums,t0+u.t+sy.tr,gg,C.hum_notes[k].off,C.hum_notes[k].dur)}})}
+    C.sylls.forEach((sy,k)=>{const gg=tap.has(k)?gt:(tapOnly||playFlat)?0:gt*LV.hum_other;if(gg>0){humPlan.push({u:u.t,act:u.act,k,g:gg,flat:playFlat});playFlat?tok(t0+u.t+sy.tr,gg,C.hum_notes[k].dur):play(BUF[n].hums,t0+u.t+sy.tr,gg,C.hum_notes[k].off,C.hum_notes[k].dur)}})}
   const src=srcs[0];running=true;paused=false;clearTimeout(cdT);$('pauseov').classList.remove('on');
   if(!(history.state&&history.state.chant))history.pushState({chant:1},'');   // 뒤로 가기 = 멈춤
   $('pick').classList.remove('on');$('res').classList.remove('on');$('play').classList.add('on');
@@ -199,13 +199,11 @@ async function start(n,lv){
   resize();requestAnimationFrame(frame);
 }
 // 음 높이 없는 흥얼 = 「톡」(늘 같은 소리 · 음절이 길면 조금 길게 울림) — 따라 낼 음이 없게(12-04 사용자: 음역이 다른 사람에게 부담)
-let NZ=null;
 function tok(when,gain,dur){
-  if(!NZ){NZ=actx.createBuffer(1,22050,44100);const d=NZ.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
-  const s=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain(),L=Math.min(.3,Math.max(.07,dur||.1));
-  s.buffer=NZ;f.type='bandpass';f.frequency.value=1500;f.Q.value=1.2;s.connect(f).connect(g).connect(actx.destination);
-  g.gain.setValueAtTime(.0001,0);g.gain.setValueAtTime(.3*gain,when);g.gain.exponentialRampToValueAtTime(.001,when+L);
-  s.start(when);s.stop(when+L+.02);srcs.push(s)}
+  const o=actx.createOscillator(),g=actx.createGain(),L=Math.min(.22,Math.max(.06,(dur||.1)*.8));
+  o.type='sine';o.frequency.value=880;o.connect(g).connect(actx.destination);
+  g.gain.setValueAtTime(.0001,0);g.gain.setValueAtTime(.22*gain,when);g.gain.exponentialRampToValueAtTime(.001,when+L);
+  o.start(when);o.stop(when+L+.02);srcs.push(o)}
 // ── 입력 ────────────────────────────────────────────────
 function blip(x){                     // 친 소리 = 그 음절의 억양 음(무성 음절은 「칙」) — 손이 말의 멜로디를 낸다
   if(SIM!==null)return;
