@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache"><meta http-equiv="Pragma" content="no-cache">
-<title>도카도카 비트 · 말 리듬 비트</title>
+<title>도카도카 비트 · 새 곡 시험 · 비트</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1d1624"><link rel="apple-touch-icon" href="../art/icons/icon-maskable-512.png"><script src="../pwa.js?v=1" defer></script>
@@ -170,22 +170,19 @@ html{background:#1d1624}
 /* [홈 W6] 결과 화면 「⌂ 홈」(48px 이상 · 옆 버튼보다 좁게) */
 button.hHome{flex:none!important;min-height:48px;padding:0 10px;font-size:16px!important;white-space:nowrap}#rbtns #other{flex:none;white-space:nowrap}
 
-/* [talk] 말 리듬 판: 본 게임의 탭·레벨 칩은 숨기고 단계 칩 · 다른 판 링크 */
+/* [새 곡 시험] 본 게임의 탭·레벨 칩은 숨김 · 다른 판 링크 */
 #cats,#lvls,#toLab{display:none!important}
 #tnav{flex:none;display:flex;gap:14px;font-size:13px}#tnav a{color:inherit;opacity:.8;text-decoration:none;min-height:32px;line-height:32px;white-space:nowrap}
-#tlvs{flex:none;display:flex;gap:6px;margin-bottom:6px}#tlvs button{flex:1;font-size:15px;padding:2px;min-height:44px;height:44px;line-height:1.1}#tlvs button small{font-size:12px;color:var(--sub)}#tlvs button.on small{color:#fff4e0}
-.scard .tw{color:var(--sky);text-decoration:underline;min-height:28px;line-height:28px}
 </style><script>/* [홈 W8] 스크립트를 기다리지 않고 첫 그림에 막 */if(/[?&]from=home(&|$)/.test(location.search)&&!/[?&]shot=/.test(location.search))document.documentElement.classList.add('hc')</script></head>
 <body>
 <div id="hcu"><i style="left:0.0%;width:12.8%;animation-delay:0ms"></i><i style="left:12.5%;width:12.8%;animation-delay:9ms"></i><i style="left:25.0%;width:12.8%;animation-delay:18ms"></i><i style="left:37.5%;width:12.8%;animation-delay:27ms"></i><i style="left:50.0%;width:12.8%;animation-delay:36ms"></i><i style="left:62.5%;width:12.8%;animation-delay:45ms"></i><i style="left:75.0%;width:12.8%;animation-delay:54ms"></i><i style="left:87.5%;width:12.8%;animation-delay:63ms"></i><div id="hcMid"><canvas id="hcCv" width="72" height="120"></canvas><div><span id="hcTx">곡 준비 중…</span></div></div></div>
 <!-- ── 3-1 고르기 -->
 <section class="screen" id="pick">
- <div id="tnav"><a href="../home.html">⌂ 홈</a><a href="talk_bb.html">⚾ 말 리듬 야구</a><a href="../talk.html">🎤 말 리듬 챈트</a></div>
- <div class="ttl"><b>🥁 말 리듬 비트</b><span>오늘 <i id="todayAll">×0</i> 반복</span></div>
+ <div id="tnav"><a href="../home.html">⌂ 홈</a><a href="talk_bb.html">⚾ 새 곡 시험 · 야구</a></div>
+ <div class="ttl"><b>🥁 새 곡 시험 · 비트</b><span>오늘 <i id="todayAll">×0</i> 반복</span></div>
  <button id="devchip">⏱ … · 장치 · 다시 ›</button>
  <div id="cats"><button data-c="situation">상황</button><button data-c="story">스토리</button><button data-c="grammar">문법 틀</button><button data-c="topic">주제</button></div>
  <div id="lvls"><button data-l="N5">N5</button><button data-l="N4">N4</button><button data-l="N3">N3</button></div>
- <div id="tlvs"></div>
  <div id="songs"></div>
  <div id="pickbar"><button id="art" aria-label="테마·캐릭터">🎨</button><button id="startb" class="go">▶ 시작</button></div>
 </section>
@@ -389,7 +386,7 @@ const WORD={perfect:'PERFECT',good:'GOOD',bad:'BAD',miss:'MISS',hold:'HOLD!',ear
 const POPPX={perfect:40,hold:40,good:32,bad:26,miss:24};
 // ════════ 장치 프로필: dkbeat.feel.<speaker|wired|bt> · dkbeat.feel.cur (실험실과 같은 키 → 실험실 값이 그대로 들어옴) ════════
 const LS=(()=>{const K=k=>k.replace(/^dkbeat\./,'dkbeat.rich.'),raw=k=>{try{return localStorage.getItem(k)}catch(e){return null}},g=k=>{const v=raw(K(k));return v===null&&/^dkbeat\.feel\./.test(k)?raw(k):v};
- return {get(k,d){try{const v=g(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(K(k),JSON.stringify(v))}catch(e){}},has(k){return g(k)!==null}}})();   // [talk] 저장 칸 앞머리 dkbeat.rich.
+ return {get(k,d){try{const v=g(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(K(k),JSON.stringify(v))}catch(e){}},has(k){return g(k)!==null}}})();   // [새 곡 시험] 저장 칸 앞머리 dkbeat.rich.
 const PROF_DEF={speaker:{name:'📱 폰 스피커',short:'📱 스피커',A:40,Vv:20,sfx:'instant',l1On:0,l2Crack:1},wired:{name:'🎧 유선',short:'🎧 유선',A:30,Vv:20,sfx:'instant',l1On:0,l2Crack:1},bt:{name:'🎧 블루투스(에어팟)',short:'🎧 블루투스',A:200,Vv:20,sfx:'baked',l1On:1,l2Crack:0}};
 const base=p=>Object.assign(Object.fromEntries(Object.entries(FEEL).map(([k,s])=>[k,s[0]])),{A:PROF_DEF[p].A,Vv:PROF_DEF[p].Vv,sfx:PROF_DEF[p].sfx,l1On:PROF_DEF[p].l1On,l2Crack:PROF_DEF[p].l2Crack,feelVer:2});
 // 실험실에서 v1 로 맞춰 둔 장치값도 그대로 읽는다. feelVer 가 없으면(처음) v2 표 그대로
@@ -411,26 +408,12 @@ if(DEV)SONGS.push({id:'test-offbeat',jp:'ありがとうございます',ko:'고
   label:'⚙ 엔진 시험용 엇박',notes:[{pos:0,type:'tap'},{pos:1,type:'tap'},{pos:2,type:'tap'},{pos:4,type:'hold',len:2},{pos:7,type:'tap'}]});
 if(DEV)SONGS.push({id:'test-dense149',jp:'ありがとうございます',ko:'고맙습니다',src:'chant_chip_149bpm.mp3',B:0.402935,P:4,intro:4,cyc:6,chunks:[['ありがとう',2],['ございます',2]],
   label:'⚙ 엔진 시험용 149bpm 8분 연속',notes:Array.from({length:8},(_,i)=>({pos:i,type:'tap'}))});
-const TQ=new URLSearchParams(location.search);let tlv=+(TQ.get('lv')||LS.get('dkbeat.tlv',0))||0;   // [talk] 단계(0 = 가운데 단계)
-const lvKeys=s=>Object.keys(s.levels||{}).sort((a,b)=>a-b),lvOf=s=>{const K=lvKeys(s);return !K.length?'':K.includes(String(tlv))?String(tlv):tlv>+K[K.length-1]?K[K.length-1]:K[Math.floor(K.length/2)]};
-const songNotes=s=>{const L=s.levels&&s.levels[lvOf(s)];return L?s.notes.filter(n=>L.includes(n.pos)):s.notes||Array.from({length:s.P},(_,k)=>({pos:2*k,type:'tap'}))};
+const songNotes=s=>s.notes||Array.from({length:s.P},(_,k)=>({pos:2*k,type:'tap'}));
 let PH={};
-// ════════ [talk] 말 리듬 악보(chant/rich/charts_talk.json · 음원 담당) ════════
-//  한글 발음(ko_sound)은 snd 로만 들고 다닌다 — 낱말 상자는 일본어 표기 + 뜻, 발음은 패드 아랫줄·공 꼬리표에 작게(일본어를 한글로 바꿔 적지 않음)
-//  pos = 8분 칸(본 게임과 같음) · words[{pos,jp,ko,(len),(ko_sound)}] = 낱말 상자 · levels{단계:[pos…]} · heads = 낱말 머리
-const TALK='rich/charts_talk.json';
-function talkFix(J){const o={};if(!J)return o;Object.entries(J).forEach(([id0,e],k)=>{if(!e||!Array.isArray(e.notes)||!Array.isArray(e.words)||!e.words.length)return;
-  const id=/^talk-/.test(id0)?id0:'talk-'+id0,C=2*e.P,W=[...e.words].sort((a,b)=>a.pos-b.pos),last=Math.max(...e.notes.map(n=>n.pos))+1;
-  const st=W.map((w,i)=>i?w.pos:0),en=W.map((w,i)=>i<W.length-1?W[i+1].pos:C);
-  o[id]={...e,set_id:'talk',title_ko:'말 리듬 · 풍성한 반주',order:k+1,chunks:W.map((w,i)=>[w.jp,(en[i]-st[i])/2])};
-  PH[id]={ko_short:e.ko,chunks:W.map((w,i)=>({ko:w.ko,ko_sound:'',snd:w.ko_sound||'',p8:w.pos,l8:Math.max(1,w.len||(i<W.length-1?W[i+1].pos:Math.max(last,w.pos+1))-w.pos)}))}});
- return o}
-// [talk] 기존 방식 비교 곡(chant/orig/ · 본 게임 꼴 그대로: 덩어리 2박 × 2 · notes 그대로 · 낱말·단계 없음)
-const ORIG='orig/charts_orig.json',ORIG_BB='orig/charts_orig_bb.json';
-function origFix(J){const o={};if(J)Object.entries(J).forEach(([id,e],k)=>{o[id]={...e,set_id:'orig',title_ko:'기존 방식 · 비교 3곡',order:k+1}});return o}
-// 같은 문장의 두 판(talk-<곡> ↔ orig-<곡>)을 카드 아랫줄에서 오간다
-function twinWire(b,x){const tk=/^talk-/.test(x.id),id=x.id.replace(/^(talk|orig)-/,tk?'orig-':'talk-'),j=SONGS.findIndex(y=>y.id===id);if(j<0||id===x.id)return;
- const d=document.createElement('div');d.className='m tw';d.textContent=tk?'↔ 같은 문장 · 기존 방식 판':'↔ 같은 문장 · 말 리듬 판';d.onclick=e=>{e.stopPropagation();si=j;openG=null;mkSongs();startLbl()};b.appendChild(d)}
+// ════════ [새 곡 시험] 곡 묶음(chant/duo · chant/orig · 음원 담당) — 악보는 본 게임 꼴 그대로 ════════
+const DUO='duo/charts_duo.json',DUO_BB='duo/charts_duo_bb.json',ORIG='orig/charts_orig.json',ORIG_BB='orig/charts_orig_bb.json';
+const grp=(set_id,title_ko)=>J=>{const o={};if(J)Object.entries(J).forEach(([id,e],k)=>{if(e&&typeof e==='object')o[id]={...e,set_id,title_ko,order:k+1}});return o};
+const GRP_DUO=grp('duo','두 문장 한 곡 · 시도'),GRP_ORIG=grp('orig','기존 방식 3곡');
 
 const getJ=u=>fetch(u+'?v='+VER,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -527,11 +510,11 @@ function card(x,i){const b=document.createElement('button'),f=info(x),N=songNote
  b.className='scard'+(i===si?' on':'');
  b.innerHTML=(x.set_type==='story'?'<div class="ep">'+x.order+'화</div>':'')+(x.label?'<div class="m">'+esc(x.label)+'</div>':'')+'<span class="n">×'+today(x.id)+'<small> 오늘</small></span><div class="k">'+esc(f.ko)+'</div><div class="j">'+esc(x.jp)+'</div>'+
    (f.chunks.some(c=>c.ko_sound)?'<div class="s">'+esc(f.chunks.map(c=>c.ko_sound||'').join(' '))+'</div>':'')+'<div class="m">'+esc(meta)+'</div>';
- twinWire(b,x);b.onclick=()=>{si=i;getBuf(x.src).catch(()=>{});mkSongs.kept=1;const y=$('songs').scrollTop;mkSongs();$('songs').scrollTop=y;mkSongs.kept=0;startLbl()};return b}   // 카드는 고르기만(시작은 아래 버튼)
+ b.onclick=()=>{si=i;getBuf(x.src).catch(()=>{});mkSongs.kept=1;const y=$('songs').scrollTop;mkSongs();$('songs').scrollTop=y;mkSongs.kept=0;startLbl()};return b}   // 카드는 고르기만(시작은 아래 버튼)
 // ════════ 곡 목록(12-03 · set1 + set2·set3) · 탭 4(set_type) × 레벨 3 · 세트(title_ko) 묶음 머리 아래 order 순 ════════
 //  set1·시험 곡(level 없음)은 상황 탭 맨 위 「일상 중급」 묶음 · 레벨 칩과 무관하게 늘 보인다
 const PH_BANK='phrases_bank_n5_n3.json';const SET_LISTS=['set2/songs_set2.json','set2/songs_set2_flagged.json','set3/songs_set3.json'];   // flagged = 유키 토요일 03·04(리드 결정: 본 목록)
-const fixSrc=s=>/^(rich\/|orig\/|\.\.\/|\/|https?:)/.test(s)?s:'rich/'+s;   // [talk] 음원 = chant/rich/ · chant/orig/
+const fixSrc=s=>/^(duo\/|orig\/|\.\.\/|\/|https?:)/.test(s)?s:'orig/'+s;   // [새 곡 시험] 음원 = chant/duo/ · chant/orig/
 function addSongs(J,ok,extra){if(J)Object.entries(J).forEach(([id,e],k)=>{if(!e||!e.src||!e.B||!e.P||!ok(e)||SONGS.some(x=>x.id===id))return;
   SONGS.push({...(extra?extra(k):{}),...e,id,src:fixSrc(e.src),intro:e.intro??4,cyc:e.cyc??6})})}
 const PICKF_KEY='dkbeat.pickf';let pickF=Object.assign({c:'situation',l:'N5'},LS.get(PICKF_KEY,{}));
@@ -556,8 +539,7 @@ function setPickF(k,v){pickF[k]=v;LS.set(PICKF_KEY,pickF);const x=S();if(!x||!in
 for(const b of $('cats').children)b.onclick=()=>setPickF('c',b.dataset.c);
 for(const b of $('lvls').children)b.onclick=()=>setPickF('l',b.dataset.l);
 function followSong(){const x=S();if(!x)return;pickF.c=catOf(x);if(x.level)pickF.l=x.level;openG=null}   // 마지막 곡이 보이는 탭·레벨로
-function mkLv(){const x=S(),e=$('tlvs');e.innerHTML='';e.style.display=x&&lvKeys(x).length?'':'none';if(!x)return;const cur=lvOf(x);for(const k of lvKeys(x)){const b=document.createElement('button');b.className=k===cur?'on':'';b.title=(x.level_names||{})[k]||'';b.innerHTML=esc(k)+'단계<br><small>'+x.levels[k].length+'번</small>';b.onclick=()=>{tlv=+k;LS.set('dkbeat.tlv',tlv);mkSongs.kept=1;mkSongs();mkSongs.kept=0;startLbl()};e.appendChild(b)}}
-function mkSongs(){mkLv();const sb=$('songs');sb.innerHTML='';pickTabs();const x=S(),ok=x&&inCell(x,pickF.c,pickF.l);$('startb').disabled=!ok;
+function mkSongs(){const sb=$('songs');sb.innerHTML='';pickTabs();const x=S(),ok=x&&inCell(x,pickF.c,pickF.l);$('startb').disabled=!ok;
  if(openG===null)openG=new Set(ok?[x.set_id||'set1']:[]);
  const G=new Map();SONGS.forEach((x,i)=>{if(catOf(x)!==pickF.c||x.level&&x.level!==pickF.l)return;const k=x.set_id||'set1';if(!G.has(k))G.set(k,[]);G.get(k).push(i)});
  const keys=[...G.keys()].sort((a,b)=>(SONGS[G.get(a)[0]].level?0:1)-(SONGS[G.get(b)[0]].level?0:1));   // [12-04 주간 계획 7] level 없는 묶음(일상 중급)은 맨 아래(N5 맨 위에 중급이 오지 않게) · 나머지는 목록 순
@@ -583,7 +565,7 @@ function mkLook(){const tb=$('themes');tb.innerHTML='';Object.entries(THEMES).fo
 // ════════ 박자 줄: 덩어리 띠(일본어+후리가나 / 발음 / 덩어리 뜻) + 8분 박 칸 ════════
 function buildLane(){const s=S(),C=2*s.P,lc=$('lchunks'),ce=$('lcells'),NN=songNotes(s),f=info(s);
  lc.style.setProperty('--C',C);ce.style.setProperty('--C',C);lc.classList.toggle('narrow',s.P>4);lc.innerHTML='';let b=1;
- f.chunks.forEach(c=>{const e=document.createElement('div');e.className='ch';e.style.gridColumn=c.p8!=null?(c.p8+1)+'/'+(c.p8+1+c.l8):b+'/'+(b+2*c.beats);
+ f.chunks.forEach(c=>{const e=document.createElement('div');e.className='ch';e.style.gridColumn=b+'/'+(b+2*c.beats);
    e.innerHTML='<div class="cj">'+jpHTML(c)+'</div>'+(c.ko_sound?'<div class="cs">'+esc(c.ko_sound)+'</div>':'')+(c.ko?'<div class="ck">'+esc(c.ko)+'</div>':'');lc.appendChild(e);b+=2*c.beats});
  ce.querySelectorAll('.cell,.hbar').forEach(c=>c.remove());
  for(let i=0;i<C;i++){const nt=NN.find(x=>x.pos===i),c=document.createElement('div');c.className='cell'+(i%2?'':' beat')+(nt?'':' empty');c.innerHTML='<i class="ring"></i><i class="dot"></i>';ce.insertBefore(c,$('lhead'))}
@@ -595,7 +577,7 @@ function fitFs(e,max,min){e.style.fontSize=max+'px';const sw=e.scrollWidth,cw=e.
 function shrink(e,max,min){e.classList.remove('wrap');e.style.whiteSpace='';return fitFs(e,max,min)}
 function fitLane(){const m=$('mean');m.style.whiteSpace='nowrap';m.style.justifyContent='flex-start';if(shrink(m,22,15)<=15&&m.scrollWidth>m.clientWidth+1)m.style.whiteSpace='normal';m.style.justifyContent='';   /* [12-03] 가운데 정렬은 왼쪽 넘침을 scrollWidth 에 안 세서 줄임이 모자랐다 → 잴 때만 왼쪽 정렬 */
  for(const ch of $('lchunks').children){const parts=[['.cj',20],['.cs',17],['.ck',14]].map(([q,mx])=>[ch.querySelector(q),mx]).filter(x=>x[0]);
-   parts.forEach(([e,mx])=>{shrink(e,mx,12);if(e.scrollWidth>e.clientWidth+1)e.classList.add('wrap')});
+   parts.forEach(([e,mx])=>{shrink(e,mx,12);if(e.scrollWidth>e.clientWidth)e.classList.add('wrap')});
    let k=0;while(ch.scrollHeight>132&&k<10){k++;parts.forEach(([e])=>{const f=parseFloat(e.style.fontSize);if(f>12)e.style.fontSize=(f-1)+'px'})}
    if(ch.scrollHeight>ch.clientHeight+1)ch.style.justifyContent='flex-start'}}
 function fitSay(){const e=$('padSay');if(e.className==='dim')return;e.style.whiteSpace='nowrap';if(shrink(e,34,20)<=20&&e.scrollWidth>e.clientWidth+1)e.style.whiteSpace='normal'}
@@ -940,7 +922,7 @@ function showResult(){const s=S(),f=info(s),tot=notes.length||1,acc=(cnt.perfect
  const trend=a2>a1+.1?'점점 좋아졌어요':a2<a1-.1?'뒤로 갈수록 흔들렸어요':'꾸준했어요';
  const colOf=x=>x>=.95?COL.perfect:x>=.7?COL.good:x>=.3?COL.bad:COL.miss;
  /* [12-03 v9 · G22 · E24] 곡별 최고 dkbeat.best.<id>: 점수가 더 높을 때만 갈아 씀 · 최고 콤보는 따로 최댓값 */
- const bk='dkbeat.best.'+s.id+'.lv'+lvOf(s),prev=LS.get(bk,null),first=!prev||typeof prev.score!=='number',isNew=!first&&score>prev.score,same=!first&&score===prev.score;
+ const bk='dkbeat.best.'+s.id,prev=LS.get(bk,null),first=!prev||typeof prev.score!=='number',isNew=!first&&score>prev.score,same=!first&&score===prev.score;
  if(first||isNew)LS.set(bk,{v:1,score,maxCombo:Math.max(maxCombo,first?0:prev.maxCombo||0),at:Date.now()});else if(maxCombo>(prev.maxCombo||0))LS.set(bk,Object.assign({},prev,{maxCombo}));
  $('rwrap').innerHTML=`<div id="rstamp">${rk}</div><div><span id="rbig">×${s.cyc*2}</span></div><div style="font-size:16px">이번 판 듣고 쳤어요 · 오늘 <b style="color:var(--gold);font-weight:normal">×${today()}</b></div>
  <div class="rsc"><span id="rsN">0</span><span id="rsB">점</span><span id="rnew" class="${first?'first':''}">${first?'첫 기록':'새 기록!'}</span></div>
@@ -1030,7 +1012,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
  if(spopS){const u=(fxT-spopS.t)*1000,e=$('spop');e.style.opacity=u<500?1:Math.max(0,1-(u-500)/180);e.style.transform=`translate(-50%,${-Math.min(8,u/40)}px)`;if(u>700)spopS=null}
  if(bannerS){const e=$('fev'),u=(fxT-bannerS.t)*1000,sc=u<120?2.4-1.4*u/120:1;e.style.opacity=u<700?1:Math.max(0,1-(u-700)/300);e.style.transform=`translateX(-50%) scale(${sc}) rotate(${u<120?-8+11*u/120:3}deg)`;if(u>1000)bannerS=null}
  // HUD(그림 시계 tVis)
- if(!$('playv').hidden){const f=info(s),cur=call?chunkOf(w):resp?chunkOf(w-s.P):-1,ci=live&&sNow()<s.intro*B?Math.max(1,Math.min(s.intro,Math.ceil(s.intro-sNow()/B))):0;
+ if(!$('playv').hidden){const f=info(s),cur=call?chunkOf(k):resp?chunkOf(k):-1,ci=live&&sNow()<s.intro*B?Math.max(1,Math.min(s.intro,Math.ceil(s.intro-sNow()/B))):0;
    $('bubN').style.display=call?'block':'none';if(call&&$('bubN').dataset.c!==String(cur)){const c=f.chunks[cur]||{};$('bubN').innerHTML=esc(c.text)+(c.ko_sound?'<small>'+esc(c.ko_sound)+'</small>':'');$('bubN').dataset.c=cur;clampBub()}if(!call)$('bubN').dataset.c='';
    [...$('lchunks').children].forEach((e,i)=>e.classList.toggle('lit',i===cur));
    const C=2*s.P,e8=inPlay?(call?w:w-s.P)*2:0;$('lhead').style.display=inPlay&&V.showBand?'block':'none';$('lhead').style.left=((e8+.5)/C*100)+'%';
@@ -1046,7 +1028,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
    const say=$('padSay'),jpe=$('padJp'),hint=$('padHint');
    if(!playing){say.dataset.c='';say.style.fontSize='';say.style.whiteSpace='';say.className='';say.textContent='';jpe.textContent='';hint.innerHTML='<span class="mo">아무 데나 탭'+(hasHold(s)?' · 길게 = 누르고 있기':'')+'</span><span class="pc">왼손 <kbd>F</kbd> 또는 여기를 탭</span>'}
    else if(ci){say.dataset.c='';say.style.fontSize='';say.style.whiteSpace='';say.className='';say.textContent='🥁 '+ci;jpe.textContent='';hint.textContent='카운트에 따라 쳐 보세요'}
-   else if(resp){const c=f.chunks[cur]||{};if(say.dataset.c!==String(cur)){say.className='';if(c.ko_sound)say.textContent=c.ko_sound;else say.innerHTML=jpHTML(c);say.dataset.c=cur;fitSay()}if(jpe.dataset.c!==String(cur)){jpe.innerHTML=c.ko_sound?jpHTML(c):esc([c.snd,c.ko].filter(Boolean).join(' · '));jpe.dataset.c=cur}
+   else if(resp){const c=f.chunks[cur]||{};if(say.dataset.c!==String(cur)){say.className='';if(c.ko_sound)say.textContent=c.ko_sound;else say.innerHTML=jpHTML(c);say.dataset.c=cur;fitSay()}if(jpe.dataset.c!==String(cur)){jpe.innerHTML=c.ko_sound?jpHTML(c):esc(c.ko||'');jpe.dataset.c=cur}
      const nx=cn.find(n=>!n.st);hint.textContent=nx&&nx.type==='hold'?'누르고 있다가 막대 끝에서 떼기':'소리 내어 따라 말하며 탭'}
    else{say.dataset.c='';say.style.fontSize='';say.style.whiteSpace='';say.className='dim';say.textContent='👂 듣기';jpe.textContent='';jpe.dataset.c='';hint.textContent=inPlay?'다음 마디에 같은 리듬으로':'준비…'}
    {const k=say.textContent+'|'+jpe.innerHTML.length+'|'+hint.textContent+'|'+$('go').style.display;if(k!==padH0){padH0=k;fitPad()}}   // [12-03] 패드 글이 바뀔 때만 단계 다시
@@ -1075,7 +1057,7 @@ function hcInit(){if(!HC.on)return;try{history.replaceState(null,'',location.pat
  else if(HC.cal)hcGate(()=>openCal('A',false));   // W4: 맞추기 바로 · 닫으면 홈(closeCal)
  else hcOpen()}
 // ════════ 시작 ════════
-Promise.all([null,getJ(TALK).then(J=>{openG=null;return talkFix(J)}),null,getJ(ORIG).then(origFix),null]).then(([JM,J,Q,...JS])=>{const QB=JS.pop();   // [12-04 계획 7] JM = 여정 장 구성(기본 곡 찾기)
+Promise.all([null,getJ(DUO).then(J=>{openG=null;return GRP_DUO(J)}),null,getJ(ORIG).then(GRP_ORIG),null]).then(([JM,J,Q,...JS])=>{const QB=JS.pop();   // [12-04 계획 7] JM = 여정 장 구성(기본 곡 찾기)
  for(const q of [Q,QB]){const L=Array.isArray(q)?q:q&&Array.isArray(q.phrases)?q.phrases:[];L.forEach(p=>{if(p&&p.id&&!PH[p.id])PH[p.id]=p})}   // set1 = phrases.json · set2·3 = 은행(큐레이터 · 곡 id 로 조인)
  const ok=e=>Array.isArray(e.notes);addSongs(J,ok,k=>({order:k+1}));JS.forEach(j=>addSongs(j,ok));
  // 첫 곡은 악보 곡 중 첫째(있으면)
