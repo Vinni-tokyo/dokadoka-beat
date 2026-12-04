@@ -706,7 +706,7 @@ function card(x,i){const b=document.createElement('button'),f=info(x),N=songNote
 // ════════ 곡 목록(12-03 · set1 + set2·set3) · 탭 4(set_type) × 레벨 3 · 세트(title_ko) 묶음 머리 아래 order 순 ════════
 //  set1·시험 곡(level 없음)은 상황 탭 맨 위 「일상 중급」 묶음 · 레벨 칩과 무관하게 늘 보인다
 // [여정 N4~N1 · 12-05] REGIONS = 파일(지도·곡 목록·보스·소리)이 다 있는 여정 지역만, N5→N1 순서(없는 지역을 찾으면 404 오류가 남) · tools/journey_import.py 가 지역을 들여올 때 이 줄을 고침 · make_precache.py 가 파일과 맞는지 검사
-const REGIONS=['N5','N4','N3','N2'],RLV=r=>r.toLowerCase();
+const REGIONS=['N5','N4','N3','N2','N1'],RLV=r=>r.toLowerCase();
 const PH_BANK='phrases_bank_n5_n3.json';const SET_LISTS=['set2/songs_set2.json','set2/songs_set2_flagged.json','set3/songs_set3.json',...REGIONS.map(r=>`journey_audio/songs_journey_${RLV(r)}.json`)];   // 지역마다 새 표현 곡 목록   // [여정] 커리큘럼 N5 새 표현 곡 12(composer 12-04)   // flagged = 유키 토요일 03·04(리드 결정: 본 목록)
 const fixSrc=s=>/^(set\w*\/|journey_audio\/|\/|https?:)/.test(s)?s:'set1/'+s;
 function addSongs(J,ok,extra){if(J)Object.entries(J).forEach(([id,e],k)=>{if(!e||!e.src||!e.B||!e.P||!ok(e)||SONGS.some(x=>x.id===id))return;

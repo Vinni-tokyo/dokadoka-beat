@@ -18,7 +18,7 @@
 const CORE = 'dkbeat-core-v3', AUDIO = 'dkbeat-audio-v1', FONT = 'dkbeat-font-v1';
 const KEEP = [CORE, AUDIO, FONT];
 // 미리 받기: 목록(precache.json · r = 목록 지문 · make_precache.py 가 고침)을 못 읽으면 홈과 그 딸린 파일만(12-04 홈 1단계 목록)
-const LIST = 'precache.json?r=02364394fc';
+const LIST = 'precache.json?r=da439d4e10';
 const PRE = ['home.html', 'pwa.js', 'mem.js', 'manifest.webmanifest', 'journey_map.json'];
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil((async () => {
