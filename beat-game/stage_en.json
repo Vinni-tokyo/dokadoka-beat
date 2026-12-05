@@ -1154,6 +1154,15 @@
 "회의·발표": "Meetings and Presentations"
 },
 "@ui": {
+"자동 켬": "Auto on",
+"자동 끔": "Auto off",
+"첫 기록": "First record",
+"새 기록!": "New record!",
+"박에 딱 맞췄어요": "Right on the beat",
+"박보다 조금 늦게 쳤어요": "You hit a bit late",
+"박보다 조금 일찍 쳤어요": "You hit a bit early",
+"박보다 많이 늦게 쳤어요": "You hit quite late",
+"박보다 많이 일찍 쳤어요": "You hit quite early",
 "가게 · 곧": "Shop · soon",
 "건너뛰기": "Skip",
 "누르면 자동 맞춤 켬/끔": "Tap to toggle auto-fit",
@@ -1236,7 +1245,7 @@
 "▶ 계속": "▶ Continue",
 "▶ 시작": "▶ Start",
 "▶ 다시": "▶ Again",
-"▶ 한 번 더": "▶ Once more",
+"▶ 한 번 더": "▶ Again",
 "▶ 이어 가기": "▶ Keep going",
 "▶ 보스 시작": "▶ Start boss",
 "▶ 보스 다시": "▶ Boss again",
@@ -1248,7 +1257,7 @@
 "▶ 다시 · 별 올리기": "▶ Again · raise stars",
 "▶ 보스 다시 · ♥3": "▶ Boss again · ♥3",
 "지도로 ▶": "To map ▶",
-"다음 스테이지 ▶": "Next stage ▶",
+"다음 스테이지 ▶": "Next ▶",
 "↺ 이 스테이지 다시": "↺ Stage again",
 "↺ 이 곡 처음부터": "↺ Song from the top",
 "⏮ 스테이지 처음부터": "⏮ Stage from the start",
@@ -1265,8 +1274,8 @@
 "다른 표현": "Other phrase",
 "다른 표현 고르기": "Pick another phrase",
 "🎨 테마": "🎨 Theme",
-"문법 틀": "Grammar pattern",
-"🎵 자유 연습": "🎵 Free practice",
+"문법 틀": "Grammar",
+"🎵 자유 연습": "🎵 Practice",
 "🗺 여정": "🗺 Journey",
 "🥁 비트 모드": "🥁 Beat mode",
 "⚾ 야구 모드": "⚾ Baseball mode",
@@ -1278,7 +1287,7 @@
 "🔊 딸깍 소리에 맞춰 탭": "🔊 Tap to the clicks",
 "👁 번쩍임에 맞춰 탭": "👁 Tap to the flashes",
 "소리 없음 · 화면이 번쩍일 때": "No sound · when the screen flashes",
-"🔊 다시 듣기": "🔊 Listen again",
+"🔊 다시 듣기": "🔊 Listen",
 "🔊 음원을 못 불러왔어요": "🔊 Couldn't load the audio",
 "음원을 못 불러왔어요": "Couldn't load the audio",
 "여정 지도를 못 불러왔어요": "Couldn't load the journey map",
@@ -1529,6 +1538,18 @@
 "👑 보스 처음부터 · ♥ 3": "👑 Boss from the start · ♥ 3"
 },
 "@rx": [
+[
+"⚑ 체크포인트 (\\d+)/(\\d+)곡",
+"⚑ Checkpoint $1/$2"
+],
+[
+"(.+) 맞춤 끝",
+"$1 set"
+],
+[
+"맞힘 (\\d+)% = ([SABC])",
+"Hits $1% = $2"
+],
 [
 "장 (\\d+)",
 "Ch. $1"
