@@ -115,7 +115,7 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
 </style></head>
 <body>
 <section class="screen" id="pick">
- <div style="display:flex;gap:14px;font-size:13px;margin:0 0 6px"><a href="home.html" style="color:inherit;opacity:.8">⌂ 홈</a><a href="index.html?v=8" style="color:inherit;opacity:.8">🥁 비트 모드</a><a href="baseball.html" style="color:inherit;opacity:.8">⚾ 말의 타석</a><a href="lab/feel_lab.html?from=brush.html" style="color:inherit;opacity:.8">🧪 손맛 실험실</a></div>
+ <div style="display:flex;gap:14px;font-size:13px;margin:0 0 6px"><a href="home.html" style="color:inherit;opacity:.8">⌂ 홈</a><span id="devlinks" style="display:none"><a href="index.html?v=8" style="color:inherit;opacity:.8">🥁 비트 모드</a><a href="baseball.html" style="color:inherit;opacity:.8">⚾ 말의 타석</a><a href="lab/feel_lab.html?from=brush.html" style="color:inherit;opacity:.8">🧪 손맛 실험실</a></span></div><!-- [12-05 사용자] 개발용 링크 줄은 ?dev=1 에서만(baseball·stage 와 같음) -->
  <div class="ttl"><b>🖌 먹의 박자</b><span>오늘 <i id="todayAll">×0</i> 반복</span></div>
  <button id="devchip">⏱ … · 장치 · 다시 ›</button>
  <div class="sub" style="margin:-2px 0 6px">원어민이 말하는 동안 밑그림을 보고 · 다음 마디에 박마다 한 번 쳐서 한자를 써요</div>
@@ -187,7 +187,7 @@ const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)
 const BRDEF=()=>Object.fromEntries(Object.entries(BRFEEL).map(([k,s])=>[k,s[0]]));
 let BR=Object.assign(BRDEF(),LS.get('dkbeat.brush.feel',{}));const saveBR=()=>LS.set('dkbeat.brush.feel',BR);
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;
-const QS=new URLSearchParams(location.search),DEV=QS.get('dev')==='1',DEVCYC=DEV?+QS.get('cyc')||0:0,VER='br1',AUTO=QS.get('auto'),SHOT=QS.get('shot');
+const QS=new URLSearchParams(location.search),DEV=QS.get('dev')==='1',DEVCYC=DEV?+QS.get('cyc')||0:0,VER='br2',AUTO=QS.get('auto'),SHOT=QS.get('shot');if(DEV)$('devlinks').style.display='contents';   // [12-05 사용자]
 // ════════ 곡(표현) ════════
 const SONGS=[];let PH={},KEYSD=null;const S=()=>SONGS[si];let si=0;
 const getJ=u=>fetch(u+'?v='+VER,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -502,7 +502,7 @@ function card(x,i){const b=document.createElement('button'),f=info(x),ks=kanOf(x
  b.onclick=()=>{si=i;getBuf(x).catch(()=>{});const y=$('songs').scrollTop;mkSongs(true);$('songs').scrollTop=y;startLbl()};return b}
 function mkSongs(kept){const sb=$('songs');sb.innerHTML='';SONGS.forEach((x,i)=>sb.appendChild(card(x,i)));const on=sb.querySelector('.scard.on');if(on&&!kept)on.scrollIntoView({block:'nearest'})}
 function startLbl(){if(!S())return;$('startb').textContent='▶ 시작 · '+[...info(S()).ko].slice(0,6).join('')}
-function devChip(){$('devchip').textContent=`⏱ ${V.autoFit?'🎯 ':''}${sgn(V.A)}ms · ${PROF_DEF[prof].short} 모드 · 다시 ›`}
+function devChip(){$('devchip').textContent=DEV?`⏱ ${V.autoFit?'🎯 ':''}${sgn(V.A)}ms · ${PROF_DEF[prof].short} 모드 · 다시 ›`:`${PROF_DEF[prof].short} 맞춤 끝 · 다시 ›`}   // [12-05 사용자] 사용자 화면은 말로(ms 수치는 ?dev=1 에서만 · baseball·stage 와 같음)
 function pickUI(){$('todayAll').textContent='×'+today();devChip();mkSongs();startLbl()}
 function showPick(){stopSong();['result','pause','sheet'].forEach(k=>$(k).classList.remove('on'));$('playv').hidden=true;$('pick').hidden=false;pickUI()}
 function showPlay(){$('pick').hidden=true;$('playv').hidden=false;build();$('mean').textContent=info(S()).ko;fitLayout();scrollTo(0,0)}
