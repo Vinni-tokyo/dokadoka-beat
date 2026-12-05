@@ -197,7 +197,7 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
 #pTabs{margin:4px 0 0}
 /* 지도 §1 */
 #map{height:100vh;height:100dvh;max-height:var(--appH,none);display:flex;flex-direction:column;padding:0 16px;position:relative}
-#mTop{flex:none;height:48px;display:flex;align-items:center;justify-content:space-between}
+#mTop{flex:none;height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px}#mTop b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}#mHome{width:44px;height:44px;padding:0;font-size:20px}   /* [12-05 사용자] 지도 위 띠 홈 단추 */
 #mReg{flex:none;height:44px;display:flex;gap:6px;margin-top:2px}#mReg button{flex:1;min-height:44px;height:44px;font-size:14px;padding:0 2px;line-height:1}#mReg button.lk{opacity:.5}#mReg button.dn{color:var(--gold)}   /* [여정 N4~N1 · 12-05] 지역 칩 · 🔒 = 앞 지역 장을 다 넘어야 열림 */
 #mTop b{font-weight:normal;font-size:22px;color:var(--gold);white-space:nowrap}#mTop b small{font-size:13px;color:var(--sub);margin-left:8px}#mTop span{font-size:14px;white-space:nowrap}#mTop span i{font-style:normal;color:var(--gold)}
 #mBar{flex:none;height:44px;margin-top:8px;display:flex;align-items:center;gap:8px}
@@ -356,7 +356,7 @@ button.hHome{flex:none!important;min-height:48px;padding:0 10px;font-size:16px!i
 </section>
 <!-- ── 여정 지도(SCREENS_JOURNEY_v1 §1 · UJ1) -->
 <section class="screen" id="map" hidden>
- <div id="mTop"><b><span id="mRegT">N5</span> 여정<small id="mStat"></small></b><span>오늘 <i id="mToday">×0</i> 반복</span></div>
+ <div id="mTop"><button id="mHome" class="hHome" title="홈">⌂</button><b><span id="mRegT">N5</span> 여정<small id="mStat"></small></b><span>오늘 <i id="mToday">×0</i> 반복</span></div><!-- [12-05 사용자] 지도에도 홈 단추 · 게임 중 방향을 잃지 않게 -->
  <div id="mReg"></div>
  <div id="mTabs" class="tabs2"><button data-m="map" class="on">🗺 여정</button><button data-m="free">🎵 자유 연습</button></div>
  <div id="mBar"><div id="mHp"><small id="mHpL">장 1</small><div class="hearts" id="mHs"></div></div><div id="mCoin" class="coin"><i>♪</i><span id="mCoinN">0</span></div><button id="mShop">🛒 곧</button></div>
@@ -410,7 +410,7 @@ button.hHome{flex:none!important;min-height:48px;padding:0 10px;font-size:16px!i
  </details>
 </div></div>
 <!-- ⏸ 메뉴 · 🎨 테마·캐릭터 -->
-<div class="ov" id="pause"><div class="wrap"><button id="resume" class="go">▶ 계속</button><button id="toSheet">⚙ 손맛 미세 조정</button><button id="toPick">다른 표현 고르기</button><button id="pRe" hidden>↺ 이 곡 처음부터</button><button id="pFirst" hidden>⏮ 스테이지 처음부터</button><button id="pExit" hidden>🏳 스테이지 나가기</button></div></div>
+<div class="ov" id="pause"><div class="wrap"><button id="resume" class="go">▶ 계속</button><button id="toSheet">⚙ 손맛 미세 조정</button><button id="toPick">다른 표현 고르기</button><button id="pRe" hidden>↺ 이 곡 처음부터</button><button id="pFirst" hidden>⏮ 스테이지 처음부터</button><button id="pExit" hidden>🏳 스테이지 나가기</button><button id="pHome">⌂ 홈</button></div></div><!-- [12-05 사용자] 멈춤 메뉴에도 홈 -->
 <!-- ── 스테이지: 막간 · 이어 듣기 · 결과 · 덮어쓰기 확인 -->
 <div class="ov" id="inter"><div class="wrap"><div class="ih"><b id="iTtl"></b><span id="iNo"></span></div><div class="sbar" id="iBar"></div>
  <div id="iSp" style="flex:0 1 0px;min-height:0"></div><!-- [12-05 UI 점검 ③] 무대 높이만큼 비우는 칸 · 자리가 모자라면 먼저 줄어듦 -->
@@ -596,7 +596,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st2h';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st2i';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -1178,6 +1178,7 @@ function stEnd(){STG=null;IT=null;lisStop();const lk=LS.get('dkbeat.look',{}).th
 $('pRe').onclick=()=>{$('pause').classList.remove('on');start()};   // 이 곡 기록 버리고 카운트인부터
 $('sHome').onclick=()=>{location.href='home.html'};   // [홈 W6] 스테이지 결과(곡 끝마다·스테이지 끝 저장됨)
 $('pExit').onclick=()=>STG&&STG.J?jMap():showPick();   // [여정] 나가기 = 지도로(곡 끝마다 이미 저장)
+$('pHome').onclick=$('mHome').onclick=()=>{location.href='home.html'};   // [12-05 사용자] 멈춤 메뉴·지도 위 띠의 홈 단추(곡 끝마다 저장되므로 지금 곡만 다시)
 $('pFirst').onclick=()=>{$('askT').textContent=`『${stTitle(STG.id)}』 ${STG.i}/${STG.L.length} 기록이 지워지고 1곡부터 다시 해요`;$('stAsk').classList.add('on');   // [D8] 확인 창 → cur 지우고 1곡부터
  $('askGo').onclick=()=>{$('stAsk').classList.remove('on');$('pause').classList.remove('on');LS.del(STK+'cur');stopSong();STG.i=0;STG.songs=[];STG.re=false;stPauseUI();stPlay()}};
 // [D4] ⚙ 기본 칸 「막간 자동 넘김 켬/끔」 → dkbeat.stage.opt · 끔이면 고리 대신 「탭하면 시작」
