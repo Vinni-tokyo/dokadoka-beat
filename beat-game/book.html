@@ -1,13 +1,13 @@
 <!doctype html>
-<!-- 책 읽기 · 시험판 · stage.html 에 합친 뒤 내림(REQUEST_BOOK_2026-12-05)
-     들머리 → 쪽(1막 문장마다 듣기→치기 · 2막 쪽 통째) → 결과 카드 → 쪽 넘김. 하트·별·목숨 없음.
+<!-- 동화 한 쪽(책 읽기) · bk5 · 12-05 메뉴 재정리 2단계: 홈 맨 아래 줄 → 책장(#shelf) → 책(#cover) → 쪽
+     책장 → 책 들머리 → 쪽(1막 문장마다 듣기→치기 · 2막 쪽 통째) → 결과 카드 → 쪽 넘김. 하트·별·목숨 없음.
      시계는 AudioContext 하나 · 음표는 책 json segments[].hits[].t(mp3 기준 절대 초)만 · 원어민 속도 그대로(playbackRate 안 바꿈)
      판정 창·지연: dkbeat.feel.<prof> 읽기만 · 저장: dkbeat.book.<책id> 하나만
-     주소: ?book=kasajizo-01&page=1 · ?from=home · ?lang=en · ?shot=cover|resp|act2|result · ?dev=1 -->
+     주소: ?book=kasajizo-01&page=1 · ?from=home · ?lang=en · ?shot=shelf|cover|resp|act2|result · ?dev=1 -->
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache"><meta http-equiv="Pragma" content="no-cache">
-<title>도카도카 비트 · 책 읽기</title>
+<title>도카도카 비트 · 동화 한 쪽</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d1624"><link rel="apple-touch-icon" href="art/icons/icon-maskable-512.png"><script src="pwa.js?v=1" defer></script>
@@ -104,9 +104,21 @@ button:disabled{opacity:.45}
 .ll{border:2px solid transparent;border-radius:10px;padding:4px 10px;opacity:.3}.ll.p{opacity:.55}.ll .k{font-size:15px;word-break:keep-all}.ll .j{font-size:14px;color:var(--gold);word-break:keep-all}.ll .s{display:none}
 .ll.c{opacity:1;border-color:var(--gold);background:#f2c94c14;padding:8px 10px}.ll.c .k{font-size:20px}.ll.c .j{font-size:18px}.ll.c .s{display:block;font-size:15px;color:var(--sky)}
 #lis .lb{flex:none;text-align:center;font-size:13px;color:var(--sub);padding:6px 0 calc(10px + env(safe-area-inset-bottom))}
-/* 들머리 */
+/* 책장(12-05 메뉴 재정리 2단계 · 시안 §2 왼쪽) */
+#shelf #top,#cover #top{width:100%;justify-content:flex-start}
+#top b{font-weight:normal;font-size:18px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top .back{width:auto;padding:0 12px;font-size:16px;white-space:nowrap}
+.hint{margin:6px 16px 0;font-size:15px;line-height:1.45;color:var(--sub);word-break:keep-all}
+.lvs{display:flex;gap:6px;margin:12px 16px 0;flex-wrap:wrap}
+.lvs span{font-size:13px;padding:3px 10px;border-radius:12px;border:1px solid #ffffff33;color:var(--sub)}.lvs span.on{border-color:var(--gold);color:var(--gold)}
+#books{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;margin:12px 16px 0;padding-bottom:8px}
+.bk{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;min-height:132px;padding:12px;border-radius:14px;text-align:left;font-size:14px;line-height:1.3}
+.bk b{font-weight:normal;font-size:22px;color:var(--gold);line-height:1.1}.bk small{font-size:13px;color:var(--sub)}.bk .nx{margin-top:auto;color:var(--gold)}
+.bk.soon{background:#ffffff08;border:2px dashed #ffffff22;box-shadow:none;align-items:center;justify-content:center;color:var(--sub);cursor:default}
+.sfoot{flex:none;padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+#shGo{width:100%;min-height:64px;font-size:22px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}#shGo small{font-size:14px;color:#e6f5e0}
+/* 들머리(책 화면) */
 #cover{align-items:center}
-#cover #top{width:100%;justify-content:flex-start}
 .cpanel{margin-top:10px;width:240px;height:180px;background:var(--panel);border:3px solid var(--ink);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex:none;padding:0 8px;text-align:center}
 .cpanel .tj{font-size:32px;color:var(--gold);line-height:1}.cpanel .tk{font-size:20px}.cpanel .lv{font-size:13px;color:var(--sub)}
 .story{margin:12px 24px 0;font-size:16px;line-height:1.5;color:var(--txt);text-align:left;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
@@ -116,20 +128,29 @@ button:disabled{opacity:.45}
 #bkDots i{flex:none;width:24px;height:24px;border-radius:50%;border:3px solid var(--ink);background:#fff2;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink);font-style:normal}
 #bkDots i.done{background:var(--gold)}#bkDots i.cur{border-color:var(--gold)}#bkDots i.sulsul{border-color:var(--sky)}
 #bkDots button.lock{opacity:.4}#bkDots button:not(.lock){border-color:#f2c94c66}
-.readn{margin-top:10px;font-size:13px;color:var(--sub)}
-.cbtns{position:absolute;left:16px;right:16px;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
-#cRead{width:100%;min-height:48px;font-size:18px;background:var(--panel2)}#cRead.off{opacity:.4}
+#bkDots i.chk{width:auto;height:auto;border:0;background:none;color:var(--gold);font-size:15px}   /* 12-05 2단계 · 읽은 쪽은 「1쪽 ✓」(시안 §2) */
+.readn{margin-top:10px;font-size:13px;color:var(--sub);text-align:center;padding:0 16px}
+.cbtns{margin-top:auto;flex:none;width:100%;padding:12px 16px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}   /* 12-05 2단계 · 흐름 안에 두어 낮은 화면(560)에서 글과 안 겹치게 */
+@media (max-height:620px){.cpanel{height:120px;margin-top:6px}.cpanel .tj{font-size:26px}.story{-webkit-line-clamp:3;margin-top:8px}#bkDots{margin-top:12px}.bk{min-height:104px}}
+#cRead{width:100%;min-height:48px;font-size:18px;background:var(--panel2)}#cRead.off{opacity:.4}#cRead small{display:block;font-size:12px;color:var(--sub)}
 #cGo{min-height:64px;font-size:24px;border-radius:16px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="page">
-<section class="screen" id="cover">
- <div id="top"><button id="cHome">⌂</button><span class="chip" id="cChip">시험 중</span></div>
- <div class="cpanel"><div class="tj" id="cTj"></div><div class="tk" id="cTk"></div><div class="lv" id="cLv"></div></div>
+<section class="screen" id="shelf" hidden>
+ <div id="top"><button id="shHome">⌂</button><b id="shTitle">📖 동화 한 쪽</b><span class="chip" id="shToday" hidden></span></div>
+ <div class="hint" id="shHint">원어민이 읽어 주는 옛이야기를 박에 맞춰 따라 읽어요. 한 쪽이 한 판이에요.</div>
+ <div class="lvs" id="shLv"></div>
+ <div id="books"></div>
+ <div class="sfoot"><button id="shGo" class="go"></button></div>
+</section>
+<section class="screen" id="cover" hidden>
+ <div id="top"><button id="cBack" class="back">‹ 책장</button><span style="flex:1"></span><span class="chip" id="cLv"></span></div>
+ <div class="cpanel"><div class="tj" id="cTj"></div><div class="tk" id="cTk"></div></div>
  <div class="story" id="cStory"></div>
  <div id="bkDots"></div>
  <div class="readn" id="cReadN"></div>
- <div class="cbtns"><button id="cRead">🎧 읽어 주기</button><button id="cGo" class="go">▶ 1쪽부터</button></div>
+ <div class="cbtns"><button id="cRead">🎧 그냥 들려 주기</button><button id="cGo" class="go">▶ 1쪽부터 읽기</button></div>
 </section>
 <section class="screen" id="playv" hidden>
  <div id="top"><button id="pHome">⌂</button><span id="reps">×0 <small>반복</small></span><div id="sc"><span id="scN">0</span><span id="scU">점</span></div><span id="combo">0 <small>COMBO</small></span></div>
@@ -147,6 +168,7 @@ button:disabled{opacity:.45}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const Q=new URLSearchParams(location.search);
+const VER='bk5';window.BOOK_VER=VER;   // 12-05 메뉴 재정리 2단계(책장) · home.html PV.book 과 같게
 const BOOK_ID=Q.get('book')||'kasajizo-01',FROM_HOME=Q.get('from')==='home',SHOT=Q.get('shot')||'',DEV=Q.get('dev')==='1';
 const RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ── 저장 칸(stage.html 588–597 그대로 · 여기서는 feel 을 읽기만 한다 · 쓰는 열쇠는 dkbeat.book.<책id> 하나)
@@ -165,7 +187,11 @@ const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui
 const EN={'👂 듣기':'👂 Listen','다음 마디에 같은 리듬으로':'Same rhythm next bar','소리 내어 따라 말하며 탭':'Say it out loud and tap','카운트에 따라 쳐 보세요':'Tap along with the count',
  '📖 2막 · 쪽 통째 읽어요':'📖 Act 2 · read the whole page','2막 · 쪽 통째':'Act 2 · whole page','쪽 넘김':'Page turned','술술':'Fluent','완독':'Finished','한 번 더 읽어요':'Read it once more','쪽은 그대로 · 잃는 것 없어요':'Page stays · nothing lost',
  '🎧 읽어 주기':'🎧 Read to me','쪽을 넘긴 뒤에 열려요':'Opens after you turn the page','다음 쪽 ▶':'Next page ▶','다시':'Again','들머리':'Cover','책 끝 · 들머리로 ▶':'The end · back to cover ▶','▶ 한 번 더 읽어요':'▶ Read once more',
- '▶ 1쪽부터':'▶ Start page 1','▶ 다시 읽기(1쪽)':'▶ Read again (page 1)','시험 중':'Experimental','끝까지 가요':'keep going','첫 기록':'First record','최고 기록':'New best','반복':'reps','점':'pts','맞힘':'Hits',
+ '▶ 다시 읽기(1쪽)':'▶ Read again (page 1)','끝까지 가요':'keep going','첫 기록':'First record','최고 기록':'New best','반복':'reps','점':'pts','맞힘':'Hits',
+ // 12-05 메뉴 재정리 2단계(책장 · 책 화면)
+ '📖 동화 한 쪽':'📖 A page of a tale','‹ 책장':'‹ Shelf','원어민이 읽어 주는 옛이야기를 박에 맞춰 따라 읽어요. 한 쪽이 한 판이에요.':'Read old tales along with a native voice, on the beat. One page is one round.',
+ '준비 중':'coming soon','다음 책':'Next book','이어 읽기 ›':'Continue ›','처음부터 ›':'Start ›','완독 ✓':'Finished ✓','▶ 이어 읽기':'▶ Continue','▶ 읽기 시작':'▶ Start reading','▶ 다시 읽기':'▶ Read again',
+ '🎧 그냥 들려 주기':'🎧 Just listen','치지 않고 끝까지':'no tapping · all pages','쪽을 다 넘긴 뒤에 열려요':'Opens after you finish every page',
  '▶ 시작':'▶ Start','▶ 탭하면 시작':'▶ Tap to start','건너뛰기':'Skip','탭 = 다음 줄 · 점수 없음':'Tap = next line · no score','문장마다 · 2막':'per sentence · Act 2','평균 어긋남':'average offset','일찍':'early','늦게':'late','PERFECT':'PERFECT','GOOD':'GOOD','BAD':'BAD','MISS':'MISS'};
 const TT=s=>en()&&EN[s]||s;
 const tPage=(n,N)=>en()?`page ${n} / ${N}`:`${n}쪽 / ${N}`;
@@ -173,7 +199,11 @@ const tAct1=(i,n)=>en()?`Act 1 · line ${i}/${n}`:`1막 · 문장 ${i}/${n}`;
 const tBar=(k,n)=>en()?`bar ${k}/${n}`:`마디 ${k}/${n}`;
 const tPgShort=n=>en()?`p${n}`:`${n}쪽`;
 const tReadN=n=>en()?`read ${n} times`:`${n}번 읽음`;
-const tCont=n=>en()?`▶ Continue page ${n}`:`▶ 이어서 ${n}쪽`;
+const tCont=n=>en()?`▶ Read from page ${n}`:`▶ ${n}쪽부터 읽기`;
+const tStop=n=>en()?`last time stopped at page ${n}`:`지난번 ${n}쪽에서 멈춤`;
+const tPages=(N,n)=>en()?`${N} pages · ${n?`read to p${n}`:'not started'}`:`${N}쪽 · ${n?`${n}쪽까지 읽음`:'아직 안 읽음'}`;
+const tFrom=(b,n)=>en()?`${b} · from page ${n}`:`${b} · ${n}쪽부터`;
+const tToday=n=>en()?`today ×${n}`:`오늘 ×${n}`;
 const tHeard=n=>en()?`Heard and tapped this page · today ×${n}`:`이 쪽을 듣고 쳤어요 · 오늘 ×${n}`;
 const COL={perfect:'#ffe066',good:'#9be7ff',bad:'#c9b6d9',miss:'#e7a0b4'};
 const WORD={perfect:'PERFECT',good:'GOOD',bad:'BAD',miss:'MISS',early:'BAD · 일찍',late:'BAD · 늦게'};
@@ -237,21 +267,34 @@ const sentOf=n=>PG.sentences.find(s=>s.n===n);
 const segEnd=sg=>sg.t_resp+sg.nb*4*B;
 const acc=c=>{const t=(c.perfect||0)+(c.good||0)+(c.bad||0)+(c.miss||0);return t?Math.round(((c.perfect||0)+(c.good||0)*.7+(c.bad||0)*.3)/t*100):0};
 function cntOf(L){const c={perfect:0,good:0,bad:0,miss:0};for(const n of L)c[n.st||'miss']++;return c}
-// ════════ 들머리 ════════
-function showCover(){$('cover').hidden=false;$('playv').hidden=true;$('result').classList.remove('on');
+// ════════ 책장(12-05 2단계 · 책은 지금 한 권 · 빈 칸 셋은 「다음 책 준비 중」) ════════
+const nextPg=st=>{const p=BOOK.pages.find(p=>!st.page_done[p.page]);return p?p.page:1};
+const doneN=st=>BOOK.pages.filter(p=>st.page_done[p.page]).length;
+function showShelf(){$('shelf').hidden=false;$('cover').hidden=true;$('playv').hidden=true;$('result').classList.remove('on');
+ const st=bookSt(),done=allDone(st),n=doneN(st),nx=nextPg(st),title=en()?BOOK.title_en:BOOK.title_ko;
+ $('shTitle').textContent=TT('📖 동화 한 쪽');$('shHint').textContent=TT($('shHint').textContent.trim()||'원어민이 읽어 주는 옛이야기를 박에 맞춰 따라 읽어요. 한 쪽이 한 판이에요.');
+ const td=todayN();$('shToday').hidden=!td;$('shToday').textContent=tToday(td);
+ $('shLv').innerHTML=['N5','N4','N3'].map(l=>`<span class="${l===(BOOK.level||'N4')?'on':''}">${l}${l===(BOOK.level||'N4')?'':' '+esc(TT('준비 중'))}</span>`).join('');
+ $('books').innerHTML=`<button class="bk" id="bk0"><b>${esc(BOOK.title_ja)}</b><small>${esc(title)} · ${esc(BOOK.level||'')}</small><small>${esc(tPages(NP(),n))}</small><small class="nx">${esc(TT(done?'완독 ✓':n?'이어 읽기 ›':'처음부터 ›'))}</small></button>`
+  +`<div class="bk soon"><small>${esc(TT('다음 책'))}<br>${esc(TT('준비 중'))}</small></div>`.repeat(3);
+ $('bk0').onclick=()=>showCover();
+ $('shGo').innerHTML=`${esc(TT(done?'▶ 다시 읽기':n?'▶ 이어 읽기':'▶ 읽기 시작'))}<small>${esc(tFrom(title,done?1:nx))}</small>`;$('shGo').onclick=()=>openPage(done?1:nx)}
+$('shHome').onclick=()=>location.href='home.html';
+// ════════ 책 화면(들머리) ════════
+function showCover(){$('shelf').hidden=true;$('cover').hidden=false;$('playv').hidden=true;$('result').classList.remove('on');
  const st=bookSt(),done=allDone(st);
- $('cChip').textContent=TT('시험 중');$('cTj').textContent=BOOK.title_ja;$('cTk').textContent=en()?BOOK.title_en:BOOK.title_ko;$('cLv').textContent=BOOK.level||'';
+ $('cBack').textContent=TT('‹ 책장');$('cTj').textContent=BOOK.title_ja;$('cTk').textContent=en()?BOOK.title_en:BOOK.title_ko;$('cLv').textContent=BOOK.level||'';$('cLv').hidden=!BOOK.level;
  $('cStory').textContent=en()?BOOK.story_en||BOOK.story_ko:BOOK.story_ko;
- const next=BOOK.pages.find(p=>!st.page_done[p.page]),nx=next?next.page:1;
- $('bkDots').innerHTML=BOOK.pages.map(p=>{const g=st.page_done[p.page];return `<button data-p="${p.page}" class="${g?'':'lock'}"><i class="${g?'done':''}${g==='술술'?' sulsul':''}${p.page===nx&&!g?' cur':''}">${g?esc(g==='술술'?'S':'A'):''}</i><span>${esc(tPgShort(p.page))}</span></button>`}).join('');
+ const nx=nextPg(st);
+ $('bkDots').innerHTML=BOOK.pages.map(p=>{const g=st.page_done[p.page];return `<button data-p="${p.page}" class="${g?'':'lock'}"><span>${esc(tPgShort(p.page))}</span>${g?`<i class="chk">${g==='술술'?'✓✓':'✓'}</i>`:`<i class="${p.page===nx?'cur':''}"></i>`}</button>`}).join('');
  for(const b of $('bkDots').children)b.onclick=()=>{if(!st.page_done[b.dataset.p])return;openPage(+b.dataset.p)};
- $('cReadN').textContent=tReadN(st.read_n);
- $('cRead').textContent=TT('🎧 읽어 주기');$('cRead').classList.toggle('off',!done);$('cRead').onclick=()=>{if(!done)return;openLis(BOOK.pages,showCover)};
- $('cGo').textContent=done?TT('▶ 다시 읽기(1쪽)'):nx===1?TT('▶ 1쪽부터'):tCont(nx);$('cGo').onclick=()=>openPage(done?1:nx)}
-$('cHome').onclick=()=>location.href='home.html';
+ $('cReadN').textContent=tReadN(st.read_n)+(!done&&nx>1?' · '+tStop(nx):'');
+ $('cRead').innerHTML=esc(TT('🎧 그냥 들려 주기'))+`<small>${esc(TT(done?'치지 않고 끝까지':'쪽을 다 넘긴 뒤에 열려요'))}</small>`;$('cRead').classList.toggle('off',!done);$('cRead').onclick=()=>{if(!done)return;openLis(BOOK.pages,showCover)};
+ $('cGo').textContent=done?TT('▶ 다시 읽기(1쪽)'):tCont(nx);$('cGo').onclick=()=>openPage(done?1:nx)}
+$('cBack').onclick=()=>showShelf();
 // ════════ 쪽 열기 · 시작 ════════
 function openPage(n,auto){pg=n;PG=BOOK.pages.find(p=>p.page===n);B=PG.B;SEGS=PG.segments;AC();
- $('cover').hidden=true;$('playv').hidden=false;$('result').classList.remove('on');
+ $('shelf').hidden=true;$('cover').hidden=true;$('playv').hidden=false;$('result').classList.remove('on');
  notes=[];segNotes=SEGS.map(()=>[]);SEGS.forEach((sg,k)=>sg.hits.forEach(h=>{const nt={c:k,pos:h.pos,t:h.t,sent:h.sentence||sg.sentence,st:null,jt:0,wE:V.winB/1000,wL:V.winB/1000};notes.push(nt);segNotes[k].push(nt)}));
  notes.sort((a,b)=>a.t-b.t);segState=SEGS.map(()=>({callDone:false,closed:false,retried:false,acc:null,tries:0}));
  score=combo=maxCombo=reps=fever=pfRun=0;cnt={perfect:0,good:0,bad:0,miss:0};pressTs=[];devErr=[];act2Shown=false;lastLit=-1;lastSent=-1;textMode='';padKey='';lastBeat=-1;noteT=-9;popS=null;$('pop').style.opacity=0;$('popc').style.opacity=0;setScN(0);
@@ -426,7 +469,7 @@ function showResult(fake){const R=stat(),last=pg===NP(),rk=R.act2>=90?'S':R.act2
  $('result').classList.add('on');$('result').scrollTop=0;
  for(const e of w.querySelectorAll('.rcard')){for(const [cls,a,b] of [['.k',22,20],['.j',18,16],['.s',15,13]])for(const x of e.querySelectorAll(cls))if(x.scrollWidth>x.clientWidth)x.style.fontSize=b+'px'}
  const nxt=BOOK.pages.find(p=>p.page>pg);
- $('again').textContent=TT(!R.pass?'▶ 한 번 더 읽어요':nxt?'다음 쪽 ▶':'책 끝 · 들머리로 ▶');$('other').textContent=TT(!R.pass?'들머리':'다시');$('rHome').textContent='⌂';
+ $('again').textContent=TT(!R.pass?'▶ 한 번 더 읽어요':nxt?'다음 쪽 ▶':'책 끝 · 들머리로 ▶');$('other').textContent=TT(!R.pass?'들머리':'다시');$('rHome').textContent='⌂';   /* 「들머리」= 책 화면(책장 아님) */
  $('again').onclick=()=>{if(!R.pass){$('result').classList.remove('on');openPage(pg)}else if(nxt)turnPage(nxt.page);else showCover()};
  $('other').onclick=()=>{if(!R.pass)showCover();else{$('result').classList.remove('on');openPage(pg)}};
  $('rHome').onclick=()=>{if(R.pass&&nxt&&!FROM_HOME)showCover();else location.href=FROM_HOME?'home.html':'home.html'};
@@ -459,7 +502,7 @@ $('lis').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return
 let devTm=null;function devLoop(){clearInterval(devTm);devTm=setInterval(()=>{if(!playing){clearInterval(devTm);return}const t=tJ();const n=notes.find(x=>!x.st&&t>=x.t);if(n&&t-n.t<=V.winP/1000){const r=$('pad').getBoundingClientRect();press('dev',r.width/2,r.height*.6);release()}},2)}
 function devStat(){const a=devErr.map(Math.abs).sort((x,y)=>x-y);if(!a.length)return null;return {n:a.length,median:+a[a.length>>1].toFixed(2),max:+a[a.length-1].toFixed(2),mean:+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(2)}}
 // ════════ ?shot= 장면 고정(소리 없이 · 가짜 시각) ════════
-function shot(){const q=SHOT;if(q==='cover'){showCover();window.SHOT_READY=1;return}
+function shot(){const q=SHOT;if(q==='shelf'){showShelf();window.SHOT_READY=1;return}if(q==='cover'){showCover();window.SHOT_READY=1;return}
  openPage(1);$('go').style.display='none';
  if(q==='resp'){const sg=SEGS[0];SHOT_T=sg.t_resp+4*B+1.6*B;playing=true;let i=0;for(const n of segNotes[0]){if(n.t<SHOT_T-.05){n.st=['perfect','perfect','good','perfect'][i++%4];n.jt=n.t+.01}}combo=segNotes[0].filter(n=>n.st).length;score=combo*330;setScN(score);reps=1;$('reps').innerHTML='×1 <small>'+TT('반복')+'</small>';
   fxT=0;pop('perfect','PERFECT','');popS.t=-(V.popIn+60+V.popHold/2)/1000}
@@ -468,7 +511,7 @@ function shot(){const q=SHOT;if(q==='cover'){showCover();window.SHOT_READY=1;ret
 // ════════ 시작 ════════
 fetch('book/'+BOOK_ID+'.json').then(r=>r.json()).then(j=>{BOOK=j;
  if(SHOT){shot();return}
- const p=+Q.get('page');if(p&&BOOK.pages.some(x=>x.page===p))openPage(p);else showCover();
+ const p=+Q.get('page');if(p&&BOOK.pages.some(x=>x.page===p))openPage(p);else showShelf();   /* 12-05 2단계 · 들어오면 책장부터 */
  if(DEV&&!p)openPage(1)}).catch(e=>{document.body.innerHTML='<p style="padding:24px">책 파일을 열 수 없어요: '+esc(e.message)+'</p>'});
 if(document.fonts)document.fonts.addEventListener('loadingdone',()=>{if(!$('playv').hidden&&textMode)fitText()});
 </script></body></html>
