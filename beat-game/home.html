@@ -14,7 +14,7 @@
    12-04 개인 여정 1단계(JOURNEY_PERSONAL_v1 §6-1 A-P2): 여정 줄 둘째 줄 「할 수 있는 말 N」(mem.js) · 첫 실행 세 물음(수준·목표·하루 길이 → dkbeat.set)
    12-05 처음 설정(GAME_FLOW_2026-12-05 3부 ① · 대상 사용자 결정): 첫 실행 여섯 물음(설명 말 · 배울 말 · 수준 · 목표 · 하루 길이 · 알림 시각 → dkbeat.set {ui, learn, lvl, why, goal, remind, asked})
       화면 글 한국어·English(EN 사전 · t/T · applyLang) · 설정에 설명 말·배울 말·알림 시각 줄 · 알림은 앱(Capacitor LocalNotifications)에서만 울리고 웹은 저장만
-   12-05 메뉴 재정리(MENU_MOCKUP_2026-12-05 · 사용자 승인): 홈 = 큰 단추 「▶ 오늘의 여정」(여정 줄은 그 아래 글로 합침 · 장 · 곡 · 하트) + 줄 셋 「🎵 챈트 연습」(index) · 「🎮 미니 게임」(mini.html → 야구·먹의 박자) · 「📖 동화 한 쪽」(book)
+   12-05 메뉴 재정리(MENU_MOCKUP_2026-12-05 · 사용자 승인): 홈 = 큰 단추 「▶ 오늘의 여정」(여정 줄은 그 아래 글로 합침 · 장 · 곡 · 하트) + 줄 셋 「🎵 챈트 연습」(index) · 「🎮 미니 게임」(mini.html → 야구·먹의 박자) · 「📖 독서 한 쪽」(book · 12-06 h20 「동화 한 쪽」→「독서 한 쪽」 · 책 여러 권(book/index.json) · 듣기 책 포함)
       설정은 네 묶음(말 · 하루 · 소리·손맛 · 그 밖에) · 「시험 중인 것」 줄은 ?dev=1 에서만 */
 :root{--ink:#2b1d2e;--panel:#4a3b52;--panel2:#3a2e42;--gold:#f2c94c;--txt:#fff4e0;--sub:#cbb8d6;--sky:#9be7ff;--bg:#1d1624;--go:#3f7a4a;--go2:#2f5e39;
  --topH:56px;--weekH:44px;--mH:56px;--goH:96px;--gap:10px}
@@ -95,7 +95,7 @@ button.on{background:#7a5a2a;color:#fff;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 
 .sts{display:flex;gap:6px}.st{flex:1;min-width:0;text-align:center;border:2px dashed #ffffff3a;border-radius:10px;padding:6px 2px}.st.on{border:3px solid var(--gold);background:#f2c94c1a}
 .st b{display:block;font-weight:normal;font-size:16px;color:var(--sub)}.st.on b{color:var(--gold)}.st span{display:block;font-size:12px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #recordB .row>b{flex:none;font-weight:normal;font-size:16px;color:var(--sub)}#recordB .row>b.ok,#recordB .sh>b{color:var(--gold)}
-/* 12-05 메뉴 재정리: 세로 줄 셋(챈트 연습 · 미니 게임 · 동화 한 쪽) — 여정 줄(#jrow)은 뺌(큰 단추 아래 글로) */
+/* 12-05 메뉴 재정리: 세로 줄 셋(챈트 연습 · 미니 게임 · 독서 한 쪽) — 여정 줄(#jrow)은 뺌(큰 단추 아래 글로) */
 #modes{flex:none;margin-top:var(--gap);display:flex;flex-direction:column;gap:var(--gap)}
 #modes button{width:100%;height:var(--mH);min-height:0;padding:2px 10px;display:flex;align-items:center;gap:10px;text-align:left;border-radius:12px}
 #modes .mi{flex:none;width:36px;height:36px;border-radius:10px;background:#ffffff14;display:grid;place-items:center;font-size:20px;line-height:1}
@@ -228,7 +228,7 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
   <div id="modes">
    <button data-go="beat"><span class="mi">🎵</span><span class="t"><b>챈트 연습</b><small>262곡 · 고른 곡을 박에 맞춰 쳐요</small></span><span class="ar">›</span></button>
    <button data-go="mini"><span class="mi">🎮</span><span class="t"><b>미니 게임</b><small>야구 · 먹의 박자 · 11곡</small></span><span class="ar">›</span></button>
-   <button data-go="book"><span class="mi">📖</span><span class="t"><b>동화 한 쪽</b><small id="bookS"></small></span><span class="ar">›</span></button>
+   <button data-go="book"><span class="mi">📖</span><span class="t"><b>독서 한 쪽</b><small id="bookS"></small></span><span class="ar">›</span></button>
   </div>
   <div id="gobar"><button id="go"><b id="goA">▶ 오늘의 여정</b><small id="goB"></small></button></div>
  </section>
@@ -298,7 +298,7 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
 </div>
 <script>
 'use strict';
-const VER = 'h19';
+const VER = 'h20';   /* 12-06 · 「독서 한 쪽」 · 책 여러 권(book/index.json) 읽은 수 */
 /* ════════ 0. 주소 값 ════════ */
 const QS = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -340,7 +340,8 @@ const EN = {
   '도카도카 비트': 'Dokadoka Beat', '박에 맞춰 익히는 일본어': 'Learn Japanese on the beat', '탭해서 시작': 'Tap to start', '판 {n}': 'ver {n}', '도카도카 비트 · 홈 {n}': 'Dokadoka Beat · Home {n}',
   '설정': 'Settings', '닫기': 'Close', '인터넷이 없어요 · 받아 둔 곡만 할 수 있어요': 'No internet · only downloaded songs', '오늘': 'Today', '/ {n} 반복': '/ {n} reps', '오늘 목표': 'Daily', '달성': 'goal!',
   '챈트 연습': 'Chant practice', '262곡 · 고른 곡을 박에 맞춰 쳐요': '262 songs · tap along to any song', '미니 게임': 'Mini games', '야구 · 먹의 박자 · 11곡': 'Baseball · Ink Beat · 11 songs',
-  '동화 한 쪽': 'A page of a tale', '삿갓 지장보살': 'The Straw-Hat Jizo', '{b} · {n}쪽까지 · 이어 읽기': '{b} · p. {n} · continue', '{b} · 3쪽 · 처음부터': '{b} · 3 pages · from the start',
+  '독서 한 쪽': 'A page to read', '삿갓 지장보살': 'The Straw-Hat Jizo', '{b} · {n}쪽까지 · 이어 읽기': '{b} · p. {n} · continue', '{b} · 3쪽 · 처음부터': '{b} · 3 pages · from the start',
+  '{n}권 · 다 읽음 {d}권': '{n} books · {d} finished', '{n}권 · 처음부터': '{n} books · from the start', '{n}권': '{n} books',
   '월화수목금토일': 'MTWTFSS', '🔥 {n}일': '🔥 {n} days', '최고 {n}일': 'Best {n} days', '지금까지 ×{n}번': '{n} reps so far', ' · 가장 길게 {n}일 이어서': ' · longest streak {n} days',
   ' · 할 수 있는 말 {n}': ' · learned {n} words', ' · 만난 말 {n}': ' · seen {n} words', ' · 약 {m}분': ' · about {m} min', '화면 글과 뜻풀이에 쓰는 말': 'Screen text and meanings',
   '▶ 여정 지도 열기': '▶ Open the map', '{r} 여정 끝 · 골라서 다시 쳐요': '{r} journey done · replay any song', '{r} 여정 끝 · 다음 지역이 열렸어요': '{r} journey done · next region unlocked',
@@ -375,7 +376,7 @@ const EN = {
   /* 12-05 오늘의 할 일 · 내 기록 · 가게 미리 보기(SHOP_STAMP_MISSION_v1) */
   '오늘의 할 일': 'Today\'s tasks', '오늘 할 일 다 끝! +{n}': 'All tasks done! +{n}', '복습 끝내기': 'Finish the review', '오늘은 복습 없음': 'No review today', '하루 반복 목표 {n}': 'Daily goal · {n} reps', '여정 곡 3개 통과': 'Pass 3 journey songs', '할 일 {a}/{b}': 'Tasks {a}/{b}', '할 일 끝! +{n} 음표': 'Task done! +{n} notes',
   '내 기록': 'My record', '기록 · 도장 · 음표 · 가게': 'Record · stamps · notes · shop', '총 반복': 'Total reps', '이어 온 날': 'Streak', '음표': 'Notes', '이번 주': 'This week', '여정 도장': 'Journey stamps', '장 {n}': 'ch. {n}', '아직': 'not yet',
-  '그 밖의 도장': 'Other stamps', '동화 완독': 'Tale finished', '할 일 다 한 날': 'Days with all tasks done', '하루 할 일 셋을 모두 끝낸 날': 'Days you finished all three tasks', '{n}일': '{n} days', '가게 · 곧 열려요': 'Shop · opening soon',
+  '그 밖의 도장': 'Other stamps', '독서 완독': 'Books finished', '할 일 다 한 날': 'Days with all tasks done', '하루 할 일 셋을 모두 끝낸 날': 'Days you finished all three tasks', '{n}일': '{n} days', '가게 · 곧 열려요': 'Shop · opening soon',
   '♥ 하나 더': '♥ One more', '여정 한 판 ♥ 최대 +1': 'Max ♥ +1 for one journey run', '보호막': 'Shield', '첫 실수 한 번 무시': 'Your first miss is forgiven', '점검 한 번 더': 'Extra check', '장 끝 점검 한 번 다시': 'Retry the end-of-chapter check once', '다시 일어나기': 'Revive', '♥ 0 에서 한 번 이어가기': 'Continue once from ♥ 0',
   '음표는 지금도 쌓여요 · 가게가 열리면 여기서 써요': 'Notes keep piling up · spend them here when the shop opens', '곧 열려요 · 음표는 그대로 쌓여요': 'Opening soon · your notes keep piling up'
 };
@@ -452,7 +453,7 @@ function fakeStore(state, now) {
     m.set('dkbeat.journey', { v: 2, chapter: 2, stage: 0, heart: 4, done: { 'n5-sit-hajimete': 3, 'n5-top-suki': 2, 'n5-top-mainichi': 3, 'n5-gr-keiken': 2 }, boss: { 0: 1, 1: 1 }, run: { kind: 'stage', set: 'n5-sit-konbini', i: 5, cpI: 4 } });
     m.set('dkbeat.last', 'ja-n5-sit-konbini-05'); m.set('dkbeat.feel.cur', 'bt'); m.set('dkbeat.feel.bt', { feelVer: 2, A: 215 });
     m.set('dkbeat.home', { day: dayStr(now), reps: 42 });
-    m.set('dkbeat.book.book-kasajizo-01', { page_done: { 1: 'A', 2: 'B' }, read_n: 1, best: {} });   /* 12-05 「동화 한 쪽」 줄 · 2쪽까지 읽음 */
+    m.set('dkbeat.book.book-kasajizo-01', { page_done: { 1: 'A', 2: 'B' }, read_n: 1, best: {} });   /* 12-05 「독서 한 쪽」 줄 · 2쪽까지 읽음 */
     /* 12-05 할 일·내 기록(SHOP_STAMP_MISSION_v1): 음표 340 · 오늘 곡 3개 통과(☑ · 준 표시) · N5 장 끝 4 · 보스 2 · N4 장 끝 1 · 할 일 다 한 날 4 — 로그 한 줄은 stage jlog 꼴 {t, heart, rp, why} */
     const T0 = now.getTime(), lg = (why, min) => ({ t: T0 - min * 60e3, heart: 4, rp: 0, why });
     m.set('dkbeat.coins', 340); m.set('dkbeat.mission', { v: 1, d: dayStr(now), paid: { song: 1 }, days: 4 });
@@ -489,7 +490,7 @@ function dueOf() { const M = window.DKMem; if (!M) return 0; try { return (STORE
 
 /* ════════ 3. 누르면 가는 곳(A) — 꼬리 from=home · go=1 · tab=map · cal=1 (받는 쪽 W1~W4) ════════
    ?v= = 각 판 파일의 메뉴 줄이 쓰는 값과 같게(예: index.html 메뉴의 baseball.html?v=10g) · 판 VER 이 바뀌면 이 한 곳만 고친다 */
-const PV = { index: '9f', stage: 'st2l', mini: '1', v10: '10z', ml: 'ml5', book: 'bk7' };   /* 12-05 야구·먹의 박자는 mini.html(미니 게임 고르기)을 거쳐 감 */
+const PV = { index: '9f', stage: 'st2l', mini: '1', v10: '10z', ml: 'ml5', book: 'bk8' };   /* 12-05 야구·먹의 박자는 mini.html(미니 게임 고르기)을 거쳐 감 */
 const pageUrl = (f, q) => f + '.html?v=' + PV[f] + '&from=home' + (q ? '&' + q : '');
 const LINKS = {
   beat: pageUrl('index'), mini: pageUrl('mini'), book: pageUrl('book'),
@@ -653,6 +654,13 @@ function setRing(n) {
   $('ringN').style.color = n >= goal ? '#fff' : '';
   $('ringG').textContent = tf('/ {n} 반복', { n: goal });
 }
+/* h20 · 책 목록(book/index.json → 각 책의 id·제목·쪽 번호) · 못 읽으면 삿갓 지장보살 한 권으로 · 읽히면 홈 글을 다시 그림 */
+let BOOKS = [{ id: 'book-kasajizo-01', title_ko: '삿갓 지장보살', title_en: 'The Straw-Hat Jizo', pages: [1, 2, 3] }];
+const bookList = () => BOOKS;
+const bookDone = b => { const s = STORE.get('dkbeat.book.' + b.id); return !!(s && s.page_done && b.pages.every(p => s.page_done[p])); };
+(async () => { try { const ix = await (await fetch('book/index.json')).json();
+  const L = await Promise.all(ix.books.map(async f => { const j = await (await fetch(f)).json(); return { id: j.id, title_ko: j.title_ko, title_en: j.title_en, pages: j.pages.map(p => p.page) }; }));
+  if (L.length) { BOOKS = L; if (P && scr === 'home') homeUI(); if (P && $('record').classList.contains('on')) recordUI(); } } catch (e) { } })();
 function homeUI() {
   PLAN = todayPlan(P); setLook();
   /* 맨 윗줄: 연속 일수(H10 · 「0일」은 안 씀) */
@@ -667,9 +675,11 @@ function homeUI() {
      12-05 메뉴 재정리: 여정 줄(#jrow)이 없어져 「할 수 있는 말 N」(없으면 만난 말 N · 12-04 A-P2)을 이 줄 끝에 붙인다 · 둘 다 없으면 가장 긴 연속 */
   const say = !P.mem ? '' : P.mem.lit ? tf(' · 할 수 있는 말 {n}', { n: '<b>' + fmtN(P.mem.lit) + '</b>' }) : P.mem.met ? tf(' · 만난 말 {n}', { n: '<b>' + fmtN(P.mem.met) + '</b>' }) : '';
   const sm = $('sum'); sm.hidden = !P.total; sm.innerHTML = tf('지금까지 ×{n}번', { n: fmtN(P.total) }) + (say || (P.best >= 2 ? tf(' · 가장 길게 {n}일 이어서', { n: P.best }) : ''));
-  /* 「동화 한 쪽」 줄 아래 글: 읽은 쪽 수(book.html 저장 열쇠 dkbeat.book.<책 id> 의 page_done) */
-  const bk = STORE.get('dkbeat.book.book-kasajizo-01'), bkN = bk && bk.page_done ? Object.keys(bk.page_done).length : 0;
-  $('bookS').textContent = bkN > 0 ? tf('{b} · {n}쪽까지 · 이어 읽기', { b: t('삿갓 지장보살'), n: bkN }) : tf('{b} · 3쪽 · 처음부터', { b: t('삿갓 지장보살') });
+  /* 「독서 한 쪽」 줄 아래 글(h20): 책이 한 권이면 읽은 쪽 수 · 여러 권이면 「n권 · 다 읽음 d권」(book.html 저장 열쇠 dkbeat.book.<책 id> 의 page_done) */
+  const bks = bookList(), bkD = bks.filter(b => bookDone(b)).length;
+  if (bks.length > 1) $('bookS').textContent = bkD ? tf('{n}권 · 다 읽음 {d}권', { n: bks.length, d: bkD }) : tf('{n}권 · 처음부터', { n: bks.length });
+  else { const bk = STORE.get('dkbeat.book.book-kasajizo-01'), bkN = bk && bk.page_done ? Object.keys(bk.page_done).length : 0;
+    $('bookS').textContent = bkN > 0 ? tf('{b} · {n}쪽까지 · 이어 읽기', { b: t('삿갓 지장보살'), n: bkN }) : tf('{b} · 3쪽 · 처음부터', { b: t('삿갓 지장보살') }); }
   /* 큰 버튼(H18 · H19) */
   $('goA').textContent = PLAN.a; $('goB').textContent = PLAN.b; $('go').dataset.href = PLAN.href;
   $('go').classList.toggle('idle', ANIM && !PLAN.done);
@@ -722,13 +732,13 @@ function recordUI() {
   const bars = P.week.map((d, i) => '<div class="wb' + (d.now ? ' now' : '') + '"><i style="height:' + Math.round(d.n / mx * 48) + 'px"></i><span>' + t('월화수목금토일')[i] + '</span></div>').join('');
   const stamps = REGIONS.map(r => { const ch = logs[r].filter(e => e && e.why === 'stageEnd +1').length, bs = logs[r].filter(e => e && e.why === 'bossPass').length, on = ch || bs;
     return '<div class="st' + (on ? ' on' : '') + '"><b>' + r + '</b>' + (on ? '<span>' + tf('장 {n}', { n: ch }) + '</span><span>★' + bs + '</span>' : '<span>' + t('아직') + '</span>') + '</div>'; }).join('');
-  const bk = STORE.get('dkbeat.book.book-kasajizo-01'), bkDone = !!(bk && bk.page_done && [1, 2, 3].every(p => bk.page_done[p]));
+  const bks = bookList(), bkD = bks.filter(b => bookDone(b)).length, bkDone = bkD === bks.length;   /* h20 · 책 여러 권 · 다 읽은 권수 */
   const SHOP = [['♥ 하나 더', 100, '여정 한 판 ♥ 최대 +1'], ['보호막', 150, '첫 실수 한 번 무시'], ['점검 한 번 더', 50, '장 끝 점검 한 번 다시'], ['다시 일어나기', 250, '♥ 0 에서 한 번 이어가기']];
   $('recordB').innerHTML = '<div class="rbs">' + big(fmtN(P.total), t('총 반복')) + big(P.streak, t('이어 온 날')) + big('♪' + fmtN(coins), t('음표')) + '</div>'
     + '<div class="grp">' + t('이번 주') + '</div><div class="wbs">' + bars + '</div>'
     + '<div class="grp">' + t('여정 도장') + '</div><div class="sts">' + stamps + '</div>'
     + '<div class="grp">' + t('그 밖의 도장') + '</div>'
-    + '<div class="row"><div class="rt">' + t('동화 완독') + '<small>' + t('삿갓 지장보살') + '</small></div><b class="' + (bkDone ? 'ok' : '') + '">' + (bkDone ? '✓' : t('아직')) + '</b></div>'
+    + '<div class="row"><div class="rt">' + t('독서 완독') + '<small>' + (bks.length > 1 ? bks.map(b => en() ? b.title_en : b.title_ko).join(' · ') : t('삿갓 지장보살')) + '</small></div><b class="' + (bkD ? 'ok' : '') + '">' + (bkDone ? '✓' : bkD ? bkD + '/' + bks.length : t('아직')) + '</b></div>'
     + '<div class="row"><div class="rt">' + t('할 일 다 한 날') + '<small>' + t('하루 할 일 셋을 모두 끝낸 날') + '</small></div><b class="ok">' + tf('{n}일', { n: rec.days }) + '</b></div>'
     + '<div class="grp">' + t('가게 · 곧 열려요') + '</div>'
     + SHOP.map(([nm, c, d]) => '<button class="row sh"><span class="rt">' + t(nm) + '<small>' + t(d) + '</small></span><b>♪' + c + '</b></button>').join('')
