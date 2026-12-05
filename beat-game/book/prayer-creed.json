@@ -8,7 +8,7 @@
  "story_ko": "그리스도교 신앙을 한 문장씩 고백하는 글이에요. 일본기독교단 문어판이라 옛 말투예요. 긴 문장은 쉼표에서 둘로 나눴어요. 치지 않고 들으면서 따라 읊어요.",
  "story_en": "A line-by-line confession of the Christian faith, in the classical Japanese (United Church of Christ in Japan) version. Long lines are split at commas. Just listen and recite along.",
  "level": "문어",
- "version": 1,
+ "version": 2,
  "voice": "ja-JP-NanamiNeural",
  "source_ko": "일본기독교단 문어판 · 저작권 만료",
  "pages": [
@@ -23,7 +23,45 @@
      "ko": "전능하사 천지를 만드신 하나님 아버지를 내가 믿사오며,",
      "en": "I believe in God the Father Almighty, Maker of heaven and earth:",
      "t": 0.3,
-     "dur": 4.064
+     "dur": 4.064,
+     "words": [
+      {
+       "w": "我",
+       "r": "われ",
+       "ko": "나",
+       "en": "I"
+      },
+      {
+       "w": "天地",
+       "r": "てんち",
+       "ko": "천지",
+       "en": "heaven and earth"
+      },
+      {
+       "w": "造り主",
+       "r": "つくりぬし",
+       "ko": "창조주",
+       "en": "maker"
+      },
+      {
+       "w": "全能",
+       "r": "ぜんのう",
+       "ko": "전능",
+       "en": "almighty"
+      },
+      {
+       "w": "神",
+       "r": "かみ",
+       "ko": "하나님",
+       "en": "God"
+      },
+      {
+       "w": "信ず",
+       "r": "しんず",
+       "ko": "믿습니다(문어)",
+       "en": "I believe"
+      }
+     ]
     },
     {
      "n": 2,
@@ -32,7 +70,26 @@
      "ko": "그 외아들 우리 주 예수 그리스도를 믿사오니,",
      "en": "And in Jesus Christ his only Son our Lord,",
      "t": 5.164,
-     "dur": 4.751
+     "dur": 4.751,
+     "words": [
+      {
+       "w": "独り子",
+       "r": "ひとりご",
+       "ko": "외아들",
+       "en": "only son"
+      },
+      {
+       "w": "主",
+       "r": "しゅ",
+       "ko": "주님",
+       "en": "Lord"
+      },
+      {
+       "w": "イエス・キリスト",
+       "ko": "예수 그리스도",
+       "en": "Jesus Christ"
+      }
+     ]
     },
     {
      "n": 3,
@@ -41,7 +98,37 @@
      "ko": "이는 성령으로 잉태하사 동정녀 마리아에게 나시고,",
      "en": "Who was conceived by the Holy Ghost, Born of the Virgin Mary,",
      "t": 10.715,
-     "dur": 3.582
+     "dur": 3.582,
+     "words": [
+      {
+       "w": "聖霊",
+       "r": "せいれい",
+       "ko": "성령",
+       "en": "Holy Spirit"
+      },
+      {
+       "w": "やどり",
+       "ko": "잉태되어",
+       "en": "conceived"
+      },
+      {
+       "w": "処女",
+       "r": "おとめ",
+       "ko": "동정녀",
+       "en": "virgin"
+      },
+      {
+       "w": "マリヤ",
+       "ko": "마리아",
+       "en": "Mary"
+      },
+      {
+       "w": "生れ",
+       "r": "うまれ",
+       "ko": "태어나",
+       "en": "born"
+      }
+     ]
     },
     {
      "n": 4,
@@ -50,7 +137,60 @@
      "ko": "본디오 빌라도에게 고난을 받으사 십자가에 못 박혀 죽으시고 장사되어 음부에 내려가셨다가,",
      "en": "Suffered under Pontius Pilate, Was crucified, dead, and buried: He descended into hell;",
      "t": 15.097,
-     "dur": 7.023
+     "dur": 7.023,
+     "words": [
+      {
+       "w": "ポンテオ・ピラト",
+       "ko": "본디오 빌라도",
+       "en": "Pontius Pilate"
+      },
+      {
+       "w": "苦しみ",
+       "r": "くるしみ",
+       "ko": "고난",
+       "en": "suffering"
+      },
+      {
+       "w": "受け",
+       "r": "うけ",
+       "ko": "받아",
+       "en": "suffered"
+      },
+      {
+       "w": "十字架",
+       "r": "じゅうじか",
+       "ko": "십자가",
+       "en": "cross"
+      },
+      {
+       "w": "つけられ",
+       "ko": "못 박혀",
+       "en": "crucified"
+      },
+      {
+       "w": "死にて",
+       "r": "しにて",
+       "ko": "죽어",
+       "en": "died"
+      },
+      {
+       "w": "葬られ",
+       "r": "ほうむられ",
+       "ko": "장사되어",
+       "en": "buried"
+      },
+      {
+       "w": "陰府",
+       "r": "よみ",
+       "ko": "음부·저승",
+       "en": "hell, the dead"
+      },
+      {
+       "w": "くだり",
+       "ko": "내려가",
+       "en": "descended"
+      }
+     ]
     },
     {
      "n": 5,
@@ -59,7 +199,44 @@
      "ko": "사흘 만에 죽은 자 가운데서 다시 살아나시며 하늘에 오르사 전능하신 하나님 우편에 앉아 계시다가,",
      "en": "The third day he rose again from the dead; He ascended into heaven, And sitteth on the right hand of God the Father Almighty;",
      "t": 22.92,
-     "dur": 6.627
+     "dur": 6.627,
+     "words": [
+      {
+       "w": "三日目",
+       "r": "みっかめ",
+       "ko": "사흘째",
+       "en": "the third day"
+      },
+      {
+       "w": "死人",
+       "r": "しにん",
+       "ko": "죽은 자",
+       "en": "the dead"
+      },
+      {
+       "w": "よみがえり",
+       "ko": "다시 살아나",
+       "en": "rose again"
+      },
+      {
+       "w": "昇り",
+       "r": "のぼり",
+       "ko": "올라",
+       "en": "ascended"
+      },
+      {
+       "w": "右",
+       "r": "みぎ",
+       "ko": "오른편",
+       "en": "right hand"
+      },
+      {
+       "w": "座したまえり",
+       "r": "ざしたまえり",
+       "ko": "앉아 계십니다(문어)",
+       "en": "is seated"
+      }
+     ]
     },
     {
      "n": 6,
@@ -68,7 +245,38 @@
      "ko": "저리로서 살아 있는 자와 죽은 자를 심판하러 오시리라.",
      "en": "From thence he shall come to judge the quick and the dead.",
      "t": 30.346,
-     "dur": 4.269
+     "dur": 4.269,
+     "words": [
+      {
+       "w": "かしこより",
+       "ko": "거기서",
+       "en": "from there"
+      },
+      {
+       "w": "来りて",
+       "r": "きたりて",
+       "ko": "오셔서",
+       "en": "coming"
+      },
+      {
+       "w": "生ける者",
+       "r": "いけるもの",
+       "ko": "산 자",
+       "en": "the living"
+      },
+      {
+       "w": "死にたる者",
+       "r": "しにたるもの",
+       "ko": "죽은 자",
+       "en": "the dead"
+      },
+      {
+       "w": "審きたまわん",
+       "r": "さばきたまわん",
+       "ko": "심판하실 것입니다",
+       "en": "shall judge"
+      }
+     ]
     },
     {
      "n": 7,
@@ -77,7 +285,21 @@
      "ko": "성령을 믿사오며,",
      "en": "I believe in the Holy Ghost;",
      "t": 35.415,
-     "dur": 1.63
+     "dur": 1.63,
+     "words": [
+      {
+       "w": "聖霊",
+       "r": "せいれい",
+       "ko": "성령",
+       "en": "Holy Spirit"
+      },
+      {
+       "w": "信ず",
+       "r": "しんず",
+       "ko": "믿습니다(문어)",
+       "en": "I believe"
+      }
+     ]
     },
     {
      "n": 8,
@@ -86,7 +308,63 @@
      "ko": "거룩한 공회와 성도가 서로 교통하는 것과 죄를 사하여 주시는 것과 몸이 다시 사는 것과 영원히 사는 것을 믿사옵나이다.",
      "en": "The holy Catholic Church; The Communion of Saints; The Forgiveness of sins; The Resurrection of the body, And the Life everlasting.",
      "t": 37.845,
-     "dur": 7.979
+     "dur": 7.979,
+     "words": [
+      {
+       "w": "聖なる",
+       "r": "せいなる",
+       "ko": "거룩한",
+       "en": "holy"
+      },
+      {
+       "w": "公同",
+       "r": "こうどう",
+       "ko": "보편의",
+       "en": "universal (catholic)"
+      },
+      {
+       "w": "教会",
+       "r": "きょうかい",
+       "ko": "교회",
+       "en": "church"
+      },
+      {
+       "w": "聖徒",
+       "r": "せいと",
+       "ko": "성도",
+       "en": "saints"
+      },
+      {
+       "w": "交わり",
+       "r": "まじわり",
+       "ko": "교제",
+       "en": "communion"
+      },
+      {
+       "w": "赦し",
+       "r": "ゆるし",
+       "ko": "사함·용서",
+       "en": "forgiveness"
+      },
+      {
+       "w": "身体",
+       "r": "からだ",
+       "ko": "몸",
+       "en": "body"
+      },
+      {
+       "w": "永遠",
+       "r": "とこしえ",
+       "ko": "영원",
+       "en": "everlasting"
+      },
+      {
+       "w": "生命",
+       "r": "いのち",
+       "ko": "생명",
+       "en": "life"
+      }
+     ]
     },
     {
      "n": 9,
@@ -95,7 +373,14 @@
      "ko": "아멘.",
      "en": "Amen.",
      "t": 46.625,
-     "dur": 0.597
+     "dur": 0.597,
+     "words": [
+      {
+       "w": "アーメン",
+       "ko": "아멘",
+       "en": "Amen"
+      }
+     ]
     }
    ],
    "file_len_s": 47.82

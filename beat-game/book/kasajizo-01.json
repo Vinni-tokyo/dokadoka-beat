@@ -8,7 +8,7 @@
  "story_ko": "눈 오는 섣달그믐, 가난한 할아버지가 길가 지장보살 여섯 분에게 삿갓을 씌워 주고 빈손으로 돌아온다. 그 밤 지장보살들이 쿵쿵 걸어와 문 앞에 쌀과 떡을 두고 가고, 할아버지와 할머니는 손을 모아 감사한다. 설날 아침, 두 사람은 새 옷을 입고 떡과 조림을 배불리 먹는다.",
  "story_en": "On a snowy New Year's Eve, a poor old man puts his unsold straw hats on six roadside Jizo statues and goes home empty-handed. That night the Jizo come thumping to his door, leave rice and rice cakes, and go back into the snow while the old couple give thanks with folded hands. On New Year's morning the two put on new clothes and eat their fill.",
  "level": "N4",
- "version": 1,
+ "version": 2,
  "voice": "ja-JP-NanamiNeural",
  "pages": [
   {
@@ -138,7 +138,43 @@
       ]
      ],
      "beats": 12,
-     "beats_curator": 12
+     "beats_curator": 12,
+     "words": [
+      {
+       "w": "六人",
+       "r": "ろくにん",
+       "ko": "여섯 명",
+       "en": "six"
+      },
+      {
+       "w": "お地蔵さま",
+       "r": "おじぞうさま",
+       "ko": "지장보살님",
+       "en": "Jizo statues"
+      },
+      {
+       "w": "どっすんどっすん",
+       "ko": "쿵쿵(무거운 발소리)",
+       "en": "thud, thud"
+      },
+      {
+       "w": "おじいさん",
+       "ko": "할아버지",
+       "en": "old man"
+      },
+      {
+       "w": "家",
+       "r": "いえ",
+       "ko": "집",
+       "en": "house"
+      },
+      {
+       "w": "やって来ました",
+       "r": "やってきました",
+       "ko": "찾아왔습니다",
+       "en": "came over"
+      }
+     ]
     },
     {
      "n": 2,
@@ -248,7 +284,72 @@
       ]
      ],
      "beats": 12,
-     "beats_curator": 12
+     "beats_curator": 12,
+     "words": [
+      {
+       "w": "そして",
+       "ko": "그리고",
+       "en": "and then"
+      },
+      {
+       "w": "戸",
+       "r": "と",
+       "ko": "문",
+       "en": "door"
+      },
+      {
+       "w": "前",
+       "r": "まえ",
+       "ko": "앞",
+       "en": "front"
+      },
+      {
+       "w": "お米",
+       "r": "おこめ",
+       "ko": "쌀",
+       "en": "rice"
+      },
+      {
+       "w": "もち",
+       "ko": "떡",
+       "en": "rice cake"
+      },
+      {
+       "w": "置く",
+       "r": "おく",
+       "ko": "놓다",
+       "en": "to put"
+      },
+      {
+       "w": "にっこり",
+       "ko": "빙그레",
+       "en": "with a smile"
+      },
+      {
+       "w": "笑って",
+       "r": "わらって",
+       "ko": "웃으며",
+       "en": "smiling"
+      },
+      {
+       "w": "雪",
+       "r": "ゆき",
+       "ko": "눈",
+       "en": "snow"
+      },
+      {
+       "w": "中",
+       "r": "なか",
+       "ko": "속·안",
+       "en": "inside"
+      },
+      {
+       "w": "もどって行きました",
+       "r": "もどっていきました",
+       "ko": "돌아갔습니다",
+       "en": "went back"
+      }
+     ]
     }
    ],
    "segments": [
@@ -1714,7 +1815,55 @@
       ]
      ],
      "beats": 20,
-     "beats_curator": 20
+     "beats_curator": 20,
+     "words": [
+      {
+       "w": "おばあさん",
+       "ko": "할머니",
+       "en": "old woman"
+      },
+      {
+       "w": "姿",
+       "r": "すがた",
+       "ko": "모습",
+       "en": "figure"
+      },
+      {
+       "w": "見えなくなる",
+       "r": "みえなくなる",
+       "ko": "보이지 않게 되다",
+       "en": "disappear from view"
+      },
+      {
+       "w": "ずっと",
+       "ko": "계속",
+       "en": "the whole time"
+      },
+      {
+       "w": "手を合わせ",
+       "r": "てをあわせ",
+       "ko": "두 손을 모아",
+       "en": "joining their hands"
+      },
+      {
+       "w": "心の中",
+       "r": "こころのなか",
+       "ko": "마음속",
+       "en": "in their hearts"
+      },
+      {
+       "w": "お礼",
+       "r": "おれい",
+       "ko": "고맙다는 인사",
+       "en": "thanks"
+      },
+      {
+       "w": "言いつづけました",
+       "r": "いいつづけました",
+       "ko": "계속 말했습니다",
+       "en": "kept saying"
+      }
+     ]
     }
    ],
    "segments": [
@@ -2801,7 +2950,32 @@
       ]
      ],
      "beats": 8,
-     "beats_curator": 8
+     "beats_curator": 8,
+     "words": [
+      {
+       "w": "夜が明けて",
+       "r": "よるがあけて",
+       "ko": "밤이 지나고",
+       "en": "when night ended"
+      },
+      {
+       "w": "お正月",
+       "r": "おしょうがつ",
+       "ko": "설날",
+       "en": "New Year"
+      },
+      {
+       "w": "朝",
+       "r": "あさ",
+       "ko": "아침",
+       "en": "morning"
+      },
+      {
+       "w": "なりました",
+       "ko": "되었습니다",
+       "en": "became"
+      }
+     ]
     },
     {
      "n": 5,
@@ -2935,7 +3109,60 @@
       ]
      ],
      "beats": 16,
-     "beats_curator": 16
+     "beats_curator": 16,
+     "words": [
+      {
+       "w": "二人",
+       "r": "ふたり",
+       "ko": "두 사람",
+       "en": "the two"
+      },
+      {
+       "w": "置いていってくれた",
+       "r": "おいていってくれた",
+       "ko": "두고 가 준",
+       "en": "left for them"
+      },
+      {
+       "w": "新しい",
+       "r": "あたらしい",
+       "ko": "새",
+       "en": "new"
+      },
+      {
+       "w": "着物",
+       "r": "きもの",
+       "ko": "옷·기모노",
+       "en": "kimono"
+      },
+      {
+       "w": "着て",
+       "r": "きて",
+       "ko": "입고",
+       "en": "wearing"
+      },
+      {
+       "w": "おもち",
+       "ko": "떡",
+       "en": "rice cakes"
+      },
+      {
+       "w": "おにしめ",
+       "ko": "니시메(채소 조림)",
+       "en": "simmered vegetables"
+      },
+      {
+       "w": "いっぱい",
+       "ko": "가득",
+       "en": "plenty"
+      },
+      {
+       "w": "食べました",
+       "r": "たべました",
+       "ko": "먹었습니다",
+       "en": "ate"
+      }
+     ]
     }
    ],
    "segments": [
