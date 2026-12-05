@@ -46,7 +46,7 @@ module.exports = [
       // 개인 여정 1단계(st2e · mem.js): 장 간판 · 간판 전체 · 다시 들를 곳 없음/있음 · 복습 판 · 복습 끝 · 스테이지 결과 말 · 간판 가장 긴 것
       ...[['sign', '#map'], ['signall', '#jSign'], ['due0', '#map'], ['duepl', '#inter'], ['duerun', '#playv'], ['dueend', '#bossEnd'], ['sres', '#sres'], ['signmax', '#map']]
         .map(([q, root]) => ({ q, root, ready: true, qs: [''] }))],
-    shotQs: ['', 'set=n4-gr-inyou'] },   // 기본(유키와 보낸 토요일) · 10곡 세트
+    shotQs: ['', 'set=n4-gr-inyou', 'lang=en'] },   // 기본(유키와 보낸 토요일) · 10곡 세트 · 영어 화면(12-05)
   { name: 'v10',      file: 'beat-game/v10.html',      game: true, sw: true, hold: true, late: true,   // 새 판 시험(웹 세션 · 4막) — 상자 id 는 본편과 같음 · 4막 장면 고정 주소는 아직 없음
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],

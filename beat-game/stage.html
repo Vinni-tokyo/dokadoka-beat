@@ -594,7 +594,9 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st2e';
+const DEV=/[?&]dev=1/.test(location.search),VER='st2f';
+// ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
+const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
 const SONGS=[
  ...(DEV?[{id:'arigato-114',jp:'ありがとうございます',ko:'고맙습니다',src:'chant_chip_114bpm.mp3',B:0.526914,P:4,intro:4,cyc:6,chunks:[['ありがとう',2],['ございます',2]]},
@@ -609,8 +611,24 @@ const songNotes=s=>s.notes||Array.from({length:s.P},(_,k)=>({pos:2*k,type:'tap'}
 let PH={};
 const getJ=u=>fetch(u+'?v='+VER,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-// 표현 정보는 phrases.json(큐레이터)에서만: ko_short · chunks[].ruby(그대로 innerHTML) · ko_sound · ko
-function info(s){const p=(s.id&&PH[s.pid||s.id])||{};   /* [여정] 보스 곡 = 지금 표현(pid) */return {ko:p.ko_short||s.ko||p.meaning_ko||'',tags:(p.tags||[]).filter(t=>/^scene:/.test(t)).map(t=>t.slice(6)),
+// ── 영어 사전 stage_en.json: {곡 id: 영어 뜻, '@titles': 세트·장 제목, '@ui': 화면 글(완전 일치), '@rx': 숫자 든 글의 틀} ──
+// 화면 글은 그리는 코드를 안 건드리고 관찰자(MutationObserver)가 글 마디를 바꿔 끼운다. 폭 맞춤 루프만 TT() 로 영어를 먼저 넣는다.
+const EN={},ENR=[],EMP=getJ('stage_en.json');let EN_MAP={};
+const HAN=/[가-힣]/,TT=s=>en()?(tEn(s)??s):s;
+function tEn(s,d=0){if(d>3||!HAN.test(s))return null;const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s),a=m[1],c=m[2],z=m[3],k=c.replace(/\s+/g,' ');let o=null;
+ if(k in EN)o=EN[k];
+ else{for(const [rx,rep] of ENR){const mm=rx.exec(k);if(mm){o=rep.replace(/\$(\d)/g,(_,n)=>{const v=mm[+n]||'';return HAN.test(v)?(tEn(v,d+1)??v):v});break}}
+  if(o===null&&k.includes(' · '))o=k.split(' · ').map(p=>tEn(p,d+1)??p).join(' · ')}
+ if(o===null)return null;if(HAN.test(o)){const o2=tEn(o,d+1);if(o2!==null)o=o2}return o===c?null:a+o+z}
+function tNode(n){if(n.nodeType===3){if(HAN.test(n.nodeValue)){const v=tEn(n.nodeValue);if(v!==null)n.nodeValue=v}return}if(n.nodeType!==1)return;
+ const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT,{acceptNode:t=>HAN.test(t.nodeValue)&&!/^(SCRIPT|STYLE)$/.test(t.parentNode.nodeName)?1:2});let t;while(t=w.nextNode()){const v=tEn(t.nodeValue);if(v!==null)t.nodeValue=v}
+ for(const e of [n,...n.querySelectorAll('[title],[aria-label],[placeholder]')])for(const at of ['title','aria-label','placeholder']){const v=e.getAttribute&&e.getAttribute(at);if(v&&HAN.test(v)){const x=tEn(v);if(x!==null)e.setAttribute(at,x)}}}
+if(en()){document.documentElement.lang='en';document.title='DokaDoka Beat · Stage';
+ EMP.then(m=>{m=m||{};Object.assign(EN,m['@ui']||{},m['@titles']||{});(m['@rx']||[]).forEach(([s,r])=>ENR.push([new RegExp('^'+s+'$'),r]));
+  new MutationObserver(recs=>{for(const r of recs){if(r.type==='childList')r.addedNodes.forEach(tNode);else tNode(r.target)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','placeholder']});
+  tNode(document.body)})}
+// 표현 정보는 phrases.json(큐레이터)에서만: ko_short · chunks[].ruby(그대로 innerHTML) · ko_sound · ko  · 영어 뜻(en)은 stage_en.json · m = 지금 보여 줄 뜻
+function info(s){const p=(s.id&&PH[s.pid||s.id])||{},e=EN_MAP[s.pid||s.id]||s.en||p.meaning_en||'',ko=p.ko_short||s.ko||p.meaning_ko||'';   /* [여정] 보스 곡 = 지금 표현(pid) */return {ko,en:e,m:(en()&&e)?e:ko,tags:(p.tags||[]).filter(t=>/^scene:/.test(t)).map(t=>t.slice(6)),
  chunks:s.chunks.map((c,i)=>({text:c[0],beats:c[1],...((p.chunks&&p.chunks.length===s.chunks.length&&p.chunks[i])||{})}))}}
 const jpHTML=c=>c.ruby||esc(c.text);
 // ════════ 오디오: 하나의 AudioContext · 곡·효과음 → master → (가짜 BT 지연) → 출력 ════════
@@ -733,11 +751,11 @@ function mkSongs(){const sb=$('songs');sb.innerHTML='';pickTabs();const x=S(),ok
   const op=openG.has(k);h.className='sgrp'+(k===stSel?' on':'');h.setAttribute('aria-expanded',op);h.innerHTML='<span class="ar">'+(op?'▼':'▶')+'</span><span class="t">'+esc(x0.title_ko||'일상 중급')+(x0.set_type==='story'&&op?' <small>· 순서대로 이어지는 이야기</small>':'')+stInfo(k)+'</span>'+(stSet(k).length?'':'<small>'+L.length+'곡</small>')   /* [D9] 스테이지 줄에 곡 수가 있으면 오른쪽 칸 뺌 */;h.onclick=()=>{if(op)openG.delete(k);else{openG.add(k);stSel=k;si=L[0];startLbl()}   /* [관문② ②] 펼침과 동시에 첫 곡 고름 */const y=sb.scrollTop;mkSongs.kept=1;mkSongs();sb.scrollTop=y;mkSongs.kept=0};sb.appendChild(h);
   if(op)for(const i of L)sb.appendChild(card(SONGS[i],i))}
  const on=sb.querySelector('.scard.on');if(on&&!mkSongs.kept){const hd=on.previousElementSibling;(hd&&hd.classList.contains('sgrp')?hd:on).scrollIntoView({block:'nearest'})}}   // [스테이지] 묶음 첫 곡이면 스테이지 카드(묶음 머리)가 보이게
-function startLbl(){if(!S())return;const b=$('startb'),id=stSel;$('oneb').disabled=!id||!inCell(S(),pickF.c,pickF.l);b.disabled=!id||!stSet(id).length;if(b.disabled){b.textContent='스테이지를 골라요';return}   // [관문② ①] 안 골랐으면 막음
- const c=stCur(),n=stSet(id).length,re=c&&c.set_id===id&&c.i>0&&c.i<n,w=stTitle(id).split(/\s+/).filter(Boolean),pre=re?`▶ 이어서 ${c.i+1}/${n} · `:'▶ ',suf=re?'':` ${n}곡`;
+function startLbl(){if(!S())return;const b=$('startb'),id=stSel;$('oneb').disabled=!id||!inCell(S(),pickF.c,pickF.l);b.disabled=!id||!stSet(id).length;if(b.disabled){b.textContent=TT('스테이지를 골라요');return}   // [관문② ①] 안 골랐으면 막음
+ const c=stCur(),n=stSet(id).length,re=c&&c.set_id===id&&c.i>0&&c.i<n,w=TT(stTitle(id)).split(/\s+/).filter(Boolean),pre=re?TT(`▶ 이어서 ${c.i+1}/${n} · `):'▶ ',suf=re?'':TT(` ${n}곡`);
  for(let k=w.length;k>=1;k--){b.textContent=pre+w.slice(0,k).join(' ')+(k<w.length?'…':'')+suf;if(!b.clientWidth||b.scrollWidth<=b.clientWidth)return}}   // 주 버튼 = 「▶ 고른 스테이지 이름 n곡」 · 넘치면 이름을 어절 단위로 줄임
 // [R7 · G23] 「▶ 시작 · 」 뒤 곡 뜻을 어절(띄어쓰기) 단위로 버튼 안 폭에 들어가는 만큼 · 잘렸으면 「…」 · 첫 어절도 안 들어가면 「▶ 시작」만 · 글자 크기 그대로
-function fitLbl(b,head,ko){const w=String(ko||'').trim().split(/\s+/).filter(Boolean);b.textContent=head+(w.length?' · '+w.join(' '):'');if(!b.clientWidth||b.scrollWidth<=b.clientWidth)return;
+function fitLbl(b,head,ko){head=TT(head);ko=TT(String(ko||''));const w=String(ko||'').trim().split(/\s+/).filter(Boolean);b.textContent=head+(w.length?' · '+w.join(' '):'');if(!b.clientWidth||b.scrollWidth<=b.clientWidth)return;
  for(let k=w.length-1;k>=1;k--){const t=w.slice(0,k).join(' ');b.textContent=head+' · '+t+(/(…|\.\.\.)$/.test(t)?'':'…');if(b.scrollWidth<=b.clientWidth)return}b.textContent=head}
 const sgn=v=>(v<0?'−':'+')+Math.abs(v);   // 지연 칩 부호(−80ms)
 function devChip(){$('devchip').textContent=`⏱ ${V.autoFit?'🎯 ':''}${sgn(V.A)}ms · ${PROF_DEF[prof].short} 모드 · 다시 ›`}
@@ -761,7 +779,7 @@ function buildLane(){const s=S(),C=2*s.P,lc=$('lchunks'),ce=$('lcells'),NN=songN
  ce.querySelectorAll('.cell,.hbar').forEach(c=>c.remove());
  for(let i=0;i<C;i++){const nt=NN.find(x=>x.pos===i),c=document.createElement('div');c.className='cell'+(i%2?'':' beat')+(nt?'':' empty');c.innerHTML='<i class="ring"></i><i class="dot"></i>';ce.insertBefore(c,$('lhead'))}
  NN.forEach(nt=>{if(nt.type!=='hold')return;const h=document.createElement('div');h.className='hbar';h.dataset.pos=nt.pos;h.style.left=((nt.pos+.5)/C*100)+'%';h.style.width=(nt.len/C*100)+'%';ce.insertBefore(h,$('lhead'))});
- ce.classList.toggle('off',!V.showBand);$('mean').textContent=f.ko;fitLane();fitStage()}
+ ce.classList.toggle('off',!V.showBand);$('mean').textContent=f.m;fitLane();fitStage()}
 // 잘림 0(P6): 글자가 칸을 넘으면 줄인다(최소 12px · 뜻 줄은 15px) → 그래도 넘으면 줄바꿈 허용
 const over=e=>e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1;
 function fitFs(e,max,min){e.style.fontSize=max+'px';const sw=e.scrollWidth,cw=e.clientWidth;if(sw<=cw+1)return max;let fs=Math.max(min,Math.min(max-1,Math.floor(max*cw/sw)));e.style.fontSize=fs+'px';if(fs>min&&e.scrollWidth>e.clientWidth+1){fs--;e.style.fontSize=fs+'px'}return fs}   // 12-03 관문②: 1px 씩 줄이며 매번 다시 배치하던 것(덩어리 바뀔 때 75~289ms 멈춤) → 한 번 재고 비율로(글자 폭 ∝ 크기) · 재기 1~3회
@@ -1111,7 +1129,7 @@ function showResult(){const s=S(),f=info(s),tot=notes.length||1,acc=(cnt.perfect
  $('rwrap').innerHTML=`<div id="rstamp">${rk}</div><div><span id="rbig">×${s.cyc*2}</span></div><div style="font-size:16px">이번 판 듣고 쳤어요 · 오늘 <b style="color:var(--gold);font-weight:normal">×${today()}</b></div>
  <div class="rsc"><span id="rsN">0</span><span id="rsB">점</span><span id="rnew" class="${first?'first':''}">${first?'첫 기록':'새 기록!'}</span></div>
  <div class="sub" id="rbest" style="margin-top:-6px">${first?'':isNew?`지난 최고 ${fmtN(prev.score)} → +${fmtN(score-prev.score)} · `:same?'최고 기록과 같아요 · ':`최고 ${fmtN(prev.score)}까지 ${fmtN(prev.score-score)} · `}최고 콤보 ${maxCombo}</div>
- <div class="rcard"><div class="k">${esc(f.ko)}</div><div class="j">${f.chunks.map(jpHTML).join(' ')}</div>${f.chunks.some(c=>c.ko_sound)?`<div class="s">${esc(f.chunks.map(c=>c.ko_sound||'').join(' '))}</div>`:''}</div>
+ <div class="rcard"><div class="k">${esc(f.m)}</div><div class="j">${f.chunks.map(jpHTML).join(' ')}</div>${f.chunks.some(c=>c.ko_sound)?`<div class="s">${esc(f.chunks.map(c=>c.ko_sound||'').join(' '))}</div>`:''}</div>
  <div id="rcnt">${['perfect','good','bad','miss'].map(k=>`<div><b style="color:${COL[k]}">${cnt[k]}</b><span style="color:${COL[k]}">${k.toUpperCase()}</span></div>`).join('')}</div>
  ${hcnt.tot?`<div class="sub">HOLD 성공 ${hcnt.ok} / ${hcnt.tot}</div>`:''}
  <div id="rdrift"><div class="sub">평균 어긋남 ${m>=0?'+':''}${m}ms(${m>=0?'늦게':'일찍'})</div><div class="bar"><i class="nd" style="left:${50+Math.max(-48,Math.min(48,m/200*50))}%"></i></div><div class="lb"><span>일찍</span><span>딱</span><span>늦게</span></div>
@@ -1175,7 +1193,7 @@ function openInter(r){const n=STG.L.length,last=STG.i>=n,nx=last?null:SONGS[STG.
  $('iTtl').textContent=STG.title||stTitle(STG.id);$('iNo').textContent=`${STG.i}/${n} 끝`;$('iBar').innerHTML=barHTML(n,STG.i,-1);
  $('iReps').textContent='×0';[...$('iDist').children].forEach(e=>e.style.width='0');const rk=$('iRk');rk.textContent=rkOf(acc);rk.style.opacity=0;
  $('iCnt').textContent=(r.jmsg?r.jmsg+' · ':'')+`PERFECT ${r.p} · GOOD ${r.g} · BAD ${r.b} · MISS ${r.m} · 최대 콤보 ${r.maxCombo}`;$('iCnt').style.opacity=0;
- if(nx){const f=info(nx),p=PH[nx.id]||{};$('iNx').textContent='다음 · '+(story?nx.order+'화':(STG.i+1)+'/'+n);$('iKo').textContent=f.ko;$('iJp').textContent=nx.jp||f.chunks.map(c=>c.text).join('');
+ if(nx){const f=info(nx),p=PH[nx.id]||{};$('iNx').textContent='다음 · '+(story?nx.order+'화':(STG.i+1)+'/'+n);$('iKo').textContent=f.m;$('iJp').textContent=nx.jp||f.chunks.map(c=>c.text).join('');
   $('iSnd').textContent=f.chunks.map(c=>c.ko_sound||'').join(' ').trim();$('iMemo').textContent=story?String(p.story_line_ko||p.note_ko||'').replace(/^[^\s:：]{1,4}\s*[:：]\s*/,''):''}   // [관문② ⑤] 「처음:/중간:/끝:」 머리말 빼고 장면 한 줄만
  else{$('iNx').textContent='다음';$('iKo').textContent=STG.J&&STG.J.kind==='due'?'🏁 다시 들를 곳 끝':STG.J&&STG.J.kind!=='stage'?'📝 보스 점검 '+(STG.J.kind==='rboss'?10:8)+'문제':story?'🎧 이야기 전체 이어 듣기':'🏁 스테이지 결과';$('iJp').textContent=$('iSnd').textContent=$('iMemo').textContent=''}
  $('iGo').innerHTML=stOpt.autoNext?(nx?'바로 시작 ▶':'계속 ▶')+' <small>(아무 데나 탭)</small>':'탭하면 시작 ▶';
@@ -1205,7 +1223,7 @@ $('inter').addEventListener('pointerdown',e=>{e.preventDefault();interGo()});
 // §8 스토리 이어 듣기: 각 화 원어민 목소리 조각(composer C2 · stage/<id>_voice.mp3)을 속도 그대로 한 번씩 · 줄 사이 1.2초 · 탭 = 다음 줄 · 점수·반복 없음
 const lisSrc=x=>'stage/'+x.id+'_voice.mp3';
 function lisLoad(){return Promise.all(STG.L.map(i=>getBuf(lisSrc(SONGS[i])).catch(()=>null)))}
-function openLis(then){const L=STG.L;$('lList').innerHTML=L.map((i,k)=>{const x=SONGS[i],f=info(x);return `<div class="ll"><div class="k">${x.order??k+1}화 · ${esc(f.ko)}</div><div class="j">${esc(x.jp||'')}</div><div class="s">${esc(f.chunks.map(c=>c.ko_sound||'').join(' ').trim())}</div></div>`}).join('');
+function openLis(then){const L=STG.L;$('lList').innerHTML=L.map((i,k)=>{const x=SONGS[i],f=info(x);return `<div class="ll"><div class="k">${x.order??k+1}화 · ${esc(f.m)}</div><div class="j">${esc(x.jp||'')}</div><div class="s">${esc(f.chunks.map(c=>c.ko_sound||'').join(' ').trim())}</div></div>`}).join('');
  $('lis').classList.add('on');const Z=LZ={k:-1,then,src:null,next:1e9,bufs:null};lisLoad().then(B=>{if(LZ!==Z)return;Z.bufs=B;lisPlay(0);requestAnimationFrame(lisTick)})}
 function lisPlay(k){const Z=LZ;if(!Z||!Z.bufs)return;if(Z.src){Z.src.onended=null;try{Z.src.stop()}catch(e){}Z.src=null}
  while(k<Z.bufs.length&&!Z.bufs[k])k++;if(k>=Z.bufs.length){lisEnd();return}   // 조각 없는 화는 건너뜀
@@ -1229,7 +1247,7 @@ function stResult(jst){const R=STG.songs,id=STG.id,L=STG.L,x0=SONGS[L[0]],story=
  <div id="sMid"><div id="sStars"><div><i>★</i><i>★</i><i>★</i></div><small>${jst!=null?'끝냄 · ♥ 안 잃고 점검 3/3 · S':'완주 · A 이상 · S'}</small></div><div id="sStamp">${grade}</div></div>
  <div id="sLine">정확도 <b>${a}%</b> · 점수 ${fmtN(score)} · 최고 콤보 ${mc}</div>
  <div id="sBest" class="${isNew?'new':''}">${!pb?'첫 기록':isNew?`지난 최고 ${b}% → +${a-b} ▲ 새 기록!`:`지난 최고 ${b}%`}</div>
- <div id="sRows">${L.map((i,k)=>{const x=SONGS[i],r=R[k];return `<div class="srow" data-i="${i}"><span class="c">${story?(x.order??k+1)+'화':k+1}</span><span class="k">${esc(info(x).ko)}</span><span class="dbar">${r?[r.p,r.g,r.b,r.m].map((v,j)=>`<i style="width:${100*v/(r.n||1)}%;background:${CL[j]}"></i>`).join(''):''}</span><span class="r">×${r?r.reps:0}</span><span class="g">${r?rkOf(accOf(r)):''}</span><span class="ar">▶</span></div>`}).join('')}</div>
+ <div id="sRows">${L.map((i,k)=>{const x=SONGS[i],r=R[k];return `<div class="srow" data-i="${i}"><span class="c">${story?(x.order??k+1)+'화':k+1}</span><span class="k">${esc(info(x).m)}</span><span class="dbar">${r?[r.p,r.g,r.b,r.m].map((v,j)=>`<i style="width:${100*v/(r.n||1)}%;background:${CL[j]}"></i>`).join(''):''}</span><span class="r">×${r?r.reps:0}</span><span class="g">${r?rkOf(accOf(r)):''}</span><span class="ar">▶</span></div>`}).join('')}</div>
  ${story?'<button id="sAgain">🎧 이야기 다시 듣기</button>':''}`;
  const sets=stSets(catOf(x0),x0.level||pickF.l),nid=sets[sets.indexOf(id)+1];$('sNext').hidden=false;$('sPick').style.flex='';$('sNext').textContent=nid?'다음 스테이지 ▶':'↺ 이 스테이지 다시';   // [관문② ④] 갈래 마지막이면 같은 스테이지 다시(2/3) + 고르기(1/3)
  $('sNext').onclick=()=>{$('sres').classList.remove('on');stBegin(nid||id)};$('sPick').onclick=()=>showPick();
@@ -1334,7 +1352,7 @@ function jDueEnd(){const R=STG.J,S2=STG.songs.filter(Boolean),ok=S2.filter(r=>r.
  $('bossEnd').innerHTML=`<div class="jw"><div class="hd"><b>↻ 다시 들를 곳</b><small>오늘 ${T?T.done:S2.length}/${T?T.max:5}곡</small></div>
  <span class="stamp" style="font-size:30px;line-height:44px;padding:0 16px;margin-top:16px">다시 들렀어요!</span><div class="rep" style="margin-top:18px">×${R.reps}<small>반복</small></div>
  <div class="lbl">떠올린 말 <b style="font-weight:normal;color:var(--gold)">${ok}/${S2.length}</b>${lit?` · 등 ${lit}개 켜짐`:''}${lp?` · 등불 ${lp}개`:''}</div>
- <div class="dl">${S2.map(r=>{const x=SONGS.find(y=>y.id===r.id),m=r.mem,st=m?Math.min(2,m.box):0;return `<div>${lampH(st,!r.pass)}<span>${esc(koS(x?info(x).ko:r.id))}</span><small class="${r.pass?'on':''}">${m&&m.up&&m.lit?'켜짐!':m&&m.up?'등불':r.pass?'떠올림':'내일 다시'}</small></div>`}).join('')}</div>
+ <div class="dl">${S2.map(r=>{const x=SONGS.find(y=>y.id===r.id),m=r.mem,st=m?Math.min(2,m.box):0;return `<div>${lampH(st,!r.pass)}<span>${esc(koS(x?info(x).m:r.id))}</span><small class="${r.pass?'on':''}">${m&&m.up&&m.lit?'켜짐!':m&&m.up?'등불':r.pass?'떠올림':'내일 다시'}</small></div>`}).join('')}</div>
  <div class="lbl" style="font-size:13px;color:var(--sub)">다시 들를 곳은 ♥·별을 깎지 않아요${dd?'<br>'+dd:''}</div>
  <div class="coin" style="margin-top:10px;font-size:18px;padding:4px 12px;border-radius:10px;background:rgba(43,29,46,.8)"><i>♪</i>+${rc}</div></div>
  <div class="btnrow"><button class="go" id="beGo">${t?'▶ 이어 가기':'▶ 지도'}</button><button id="beMap">지도</button><button id="beHome" class="hHome">⌂ 홈</button></div>`;
@@ -1345,7 +1363,7 @@ function jDueEnd(){const R=STG.J,S2=STG.songs.filter(Boolean),ok=S2.filter(r=>r.
 // 간판 판(#jSign · 목업 s1_sign): 장 표현 모두 · 한국어 뜻(16px · 가장 큼) · 일본어(12px) · 등 · 그 말을 친 반복 수 · 켜짐/등불/아직 · 진행 막대 · 이 장 반복
 function jSignOpen(c){const M=window.DKMem;if(!M)return;const ch=JMAP.chapters[c],L=jStages(c),cm=memCh(c),dueS=new Set(M.due());let reps=0;
  const rows=L.map(id=>{const S3=stSet(id).map(i=>SONGS[i]);return `<div class="sg">${esc(stTitle(id))} (${S3.length})</div>`+S3.map(x=>{const f=info(x),lp=M.lamp(x.id),e=M.get(x.id),rp=(J.sr[x.id]||{}).reps||0,dn=!!e&&e.due<=new Date().toLocaleDateString('sv')&&(e.box<=1||e.weak);reps+=rp;
-   return `<div class="sr${e&&e.box>=1||rp?'':' no'}">${lampH(lp,dn)}<div class="t"><b>${esc(koS(f.ko))}</b><small>${e&&e.box>=1||rp?esc(x.jp||f.chunks.map(k=>k.text).join('')):'아직 안 만남'}${dn?' · <span class="dn">다시 들를 차례</span>':''}</small></div><span class="r">${rp?'×'+rp:''}</span></div>`}).join('')}).join('');
+   return `<div class="sr${e&&e.box>=1||rp?'':' no'}">${lampH(lp,dn)}<div class="t"><b>${esc(koS(f.m))}</b><small>${e&&e.box>=1||rp?esc(x.jp||f.chunks.map(k=>k.text).join('')):'아직 안 만남'}${dn?' · <span class="dn">다시 들를 차례</span>':''}</small></div><span class="r">${rp?'×'+rp:''}</span></div>`}).join('')}).join('');
  const g=$('mGo');
  $('jSign').innerHTML=`<div class="jw"><div class="hd"><b id="sgBack">‹ 장 ${c+1} · ${esc(ch.name)}</b><small>${REG}</small></div>
  <div class="sbox"><p><em>「${esc(ch.name)}」</em> 장을 마치면<br>이렇게 말할 수 있어요</p><div class="sch"><span class="l2">켜짐 ${cm.lit}</span><span class="l1">등불 ${cm.met-cm.lit}</span><span>아직 ${cm.m-cm.met}</span><b>이 장 ×${reps} 반복</b></div>
@@ -1408,7 +1426,7 @@ function jStart(c,k,rp){const id=jStages(c)[k];let R;
 function openBossIn(c,rp){const x=jBossX(c);if(!x)return;const hp=rp?JSTART:J.heart,PS=partSongs(x);$('map').hidden=true;
  $('bossIn').innerHTML=`<div class="jw"><div class="hd"><b>${REG} · 장 ${c+1}</b><small>${esc(JMAP.chapters[c].name)}</small></div><div class="crown"><span>👑</span></div><div class="big">장 ${c+1} 보스</div>
  <div style="margin-top:14px" class="hp"><div class="hearts">${heartsHTML(hp)}</div></div><div class="lbl">${rp?'다시 하기 · 이 판만 <em>♥</em> 3개':`들고 온 <em>♥</em> ${hp}개 = 틀려도 되는 수`}</div>
- <div class="steps"><div class="step"><b>① 보스 곡 · ${esc(x.title_ko)}</b><small>이 장 표현 ${x.parts.length}개가 한 이야기로 이어져요 · 80% 못 맞히면 ♥ −1</small><div class="sl">${x.parts.map(p=>{const y=SONGS.find(z=>z.id===p.id);return `<span>${esc(koS(y?info(y).ko:p.ko))}</span>`}).join('')}</div></div>
+ <div class="steps"><div class="step"><b>① 보스 곡 · ${esc(x.title_ko)}</b><small>이 장 표현 ${x.parts.length}개가 한 이야기로 이어져요 · 80% 못 맞히면 ♥ −1</small><div class="sl">${x.parts.map(p=>{const y=SONGS.find(z=>z.id===p.id);return `<span>${esc(koS(y?info(y).m:p.ko))}</span>`}).join('')}</div></div>
  <div class="step"><b>② 점검 ${BOSSQ}문제</b><small>틀릴 때마다 ♥ −1 · 방금 친 말에서 나와요</small></div></div>
  <div style="font-size:13px;color:var(--sub);margin-top:12px">약 ${Math.round((x.segs.length*8+8)*x.B/60+2)}분 · ${rp?'별·기록만 바뀌어요':c+1<NCH?`끝나면 장 ${c+2}${jo(c+2,'이','가')} 열려요`:`끝나면 ${REG} 장을 모두 넘어요`}</div></div>
  <div class="btnrow"><button class="go" id="bGo">▶ 보스 시작</button><button id="bMap">지도</button></div>`;
@@ -1459,7 +1477,7 @@ function jH0(){const R=STG.J,b=R.kind==='boss';jlog({why:'heart0',kind:R.kind,at
 // 보스 다시 전에 틀린 말 먼저 듣기(GAME_DESIGN §3-2 · 명세 §5): 그 표현 곡의 첫 콜 마디(원어민 목소리)를 속도 그대로 차례로 · 오디오 시계로 이어 붙임
 function jPreListen(R,ids){const L=ids.map(id=>SONGS.find(x=>x.id===id)).filter(Boolean);R.wrong=[];jSave();$('map').hidden=true;
  $('bossIn').innerHTML=`<div class="jw"><div class="hd"><b>장 ${R.ch+1} 보스 · 다시</b><small>♥ ${jHp(R)}</small></div><div class="big" style="font-size:28px">틀린 말 먼저 들어요</div>
- <div class="steps">${L.map((x,i)=>{const f=info(x);return `<div class="step" id="pre${i}"><b>${esc(koS(f.ko))}</b><small style="color:var(--gold);font-size:16px">${esc(x.jp||f.chunks.map(c=>c.text).join(''))}</small><small style="color:var(--sky);font-size:15px">${esc(f.chunks.map(c=>c.ko_sound||'').join(' ').trim())}</small></div>`}).join('')}</div>
+ <div class="steps">${L.map((x,i)=>{const f=info(x);return `<div class="step" id="pre${i}"><b>${esc(koS(f.m))}</b><small style="color:var(--gold);font-size:16px">${esc(x.jp||f.chunks.map(c=>c.text).join(''))}</small><small style="color:var(--sky);font-size:15px">${esc(f.chunks.map(c=>c.ko_sound||'').join(' ').trim())}</small></div>`}).join('')}</div>
  <div class="lbl" style="font-size:13px;color:var(--sub)">원어민 소리 그대로 · 한 번씩</div></div><div class="btnrow"><button class="go" id="bGo">▶ 보스 시작</button><button id="bMap">지도</button></div>`;
  $('bossIn').classList.add('on');$('bGo').onclick=()=>{if(QA)try{QA.stop()}catch(e){}$('bossIn').classList.remove('on');jPlayRun(R)};$('bMap').onclick=()=>jMap();jlog({why:'preListen',ids});
  if(SHOT)return;AC();actx.resume().then(()=>Promise.all(L.map(x=>getBuf(x.src)))).then(bs=>{let at=actx.currentTime+.3;bs.forEach((b,i)=>{const x=L[i],s=actx.createBufferSource(),d=x.P*x.B+.3;s.buffer=b;s.connect(master);s.start(at,x.intro*x.B,d);QA=s;
@@ -1503,8 +1521,8 @@ function jPool(x,R){const ok=y=>y!==x&&!y.boss&&y.set_id,a=shuf(SONGS.filter(y=>
 // 보이는 이웃 덩어리(앞·뒤)와 어느 곡에서든 바로 붙어 나온 덩어리 = 그 칸에 넣어도 실제 문장 → 답이 둘이 되므로 방해 보기 금지
 function joins(t,C,k){const pv=k>0?C[k-1].text:null,nx=k<C.length-1?C[k+1].text:null;return SONGS.some(y=>{if(y.boss||!y.chunks)return false;const Y=y.chunks;for(let i=0;i<Y.length;i++){if(Y[i][0]!==t)continue;if(pv!=null&&i>0&&Y[i-1][0]===pv||nx!=null&&i<Y.length-1&&Y[i+1][0]===nx)return true}return false})}
 function jQ(type,x,k){const R=rng(x.id+'|'+type+'|'+k+'|'+((jR()&&jR().att)||0)),f=info(x),C=f.chunks;if(type!=='mean'&&C.length<2)type='mean';
- const Q={type,x,ko:f.ko};
- if(type==='mean'){const seen=new Set([f.ko]),o=[{t:f.ko,ok:1}];for(const y of jPool(x,R)){const t=info(y).ko;if(!t||seen.has(t))continue;seen.add(t);o.push({t});if(o.length>=3)break}Q.opts=shuf(o,R)}
+ const Q={type,x,ko:f.m};
+ if(type==='mean'){const seen=new Set([f.m]),o=[{t:f.m,ok:1}];for(const y of jPool(x,R)){const g=info(y);if(en()&&!!g.en!==!!f.en)continue;const t=g.m;if(!t||seen.has(t))continue;seen.add(t);o.push({t});if(o.length>=3)break}Q.opts=shuf(o,R)}
  if(type==='blank'){const pool=jPool(x,R),ks=shuf(C.map((_,i)=>i),R);let best=null;
   for(const k of ks){const c=C[k],seen=new Set([c.text]),last=t=>String(t||'').slice(-1),cand=[];
    for(const y of pool){const D=info(y).chunks,d=D[Math.min(k,D.length-1)];if(!d||seen.has(d.text)||(d.ko_sound||d.text)===(c.ko_sound||c.text)||(d.ko&&d.ko===c.ko)||joins(d.text,C,k))continue;seen.add(d.text);cand.push({t:d.ko_sound||d.text,sub:d.ko||'',g:last(d.text)===last(c.text)?0:1})}
@@ -1575,7 +1593,7 @@ function cEnd(R,pass,q){const n=STG.L.length,nx=SONGS[STG.L[STG.i]],f=info(nx),E
  <div class="hp"><div class="hearts">${heartsHTML(jHp(R))}</div></div><div style="font-size:${pass?18:13}px;color:${pass?'#9bffb0':'var(--sub)'};margin-top:6px">${pass?(R.qFull?'♥ 가득 → ♪+20':'♥ +1'):'♥ 는 그대로예요'}</div>
  <div class="ln">⚑ 체크포인트 저장 · ${STG.i}/${n}곡</div><div class="ln2">♥ 가 다 떨어져도 여기서 다시 해요</div>
  ${pass?`<div class="coin" style="margin-top:12px;padding:4px 10px;border-radius:10px;background:rgba(43,29,46,.8)"><i>♪</i>+${R.qFull?30:10}</div>`:''}
- <div class="nx"><small>다음 ${STG.i+1}/${n}곡 · ♥ ${jHp(R)}개로 이어 가요</small><b>${esc(f.ko)}</b></div>
+ <div class="nx"><small>다음 ${STG.i+1}/${n}곡 · ♥ ${jHp(R)}개로 이어 가요</small><b>${esc(f.m)}</b></div>
  <div class="bot"><div class="jring"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" class="bg"/><circle cx="27" cy="27" r="23" class="arc" id="cArc"/></svg><b id="cNum"></b></div><button class="go" id="cGo">바로 시작 ▶ <small style="font-size:13px">(아무 데나 탭)</small></button><button id="cHome" class="hHome">⌂ 홈</button></div>`;
  E.hidden=false;const t0c=iNow(),go=()=>{if(CE!==tok)return;CE=null;$('chk').classList.remove('on');stPlay()},tok={};let CE=tok;cEnd.go=go;
  $('cGo').onclick=go;$('cHome').onclick=()=>{CE=null;location.href='home.html'};E.onpointerdown=e=>{if((iNow()-t0c)>.6&&!e.target.closest('#cGo,#cHome'))go()};   /* [홈 W6] 체크포인트는 이미 저장 · 홈을 누르면 자동 시작 멈춤 */getBuf(nx.src).catch(()=>{});
@@ -1743,7 +1761,7 @@ function hcInit(){if(!HC.on)return false;try{history.replaceState(null,'',locati
 // ════════ 시작 ════════
 // [여정 N4~N1] 지도 5 + 보스 5 를 한 번에(없는 지역의 파일은 null → 그 지역은 칩에 안 나옴) · 지도 이름: N5 = journey_map.json · 그 외 journey_map_<lv>.json · 보스 = journey_audio/boss_<lv>.json
 const JMAP_FILES=REGIONS.map(r=>r==='N5'?'journey_map.json':`journey_map_${RLV(r)}.json`),BOSS_FILES=REGIONS.map(r=>`journey_audio/boss_${RLV(r)}.json`);
-Promise.all([...JMAP_FILES.map(getJ),getJ('set1/charts.json'),getJ('phrases.json'),...SET_LISTS.map(getJ),...BOSS_FILES.map(getJ),getJ(PH_BANK)]).then(A=>{const QB=A.pop(),BJS=A.splice(-REGIONS.length),JMS=A.splice(0,REGIONS.length),[J,Q,...JS]=A;
+Promise.all([...JMAP_FILES.map(getJ),getJ('set1/charts.json'),getJ('phrases.json'),...SET_LISTS.map(getJ),...BOSS_FILES.map(getJ),getJ(PH_BANK),EMP]).then(A=>{EN_MAP=A.pop()||{};const QB=A.pop(),BJS=A.splice(-REGIONS.length),JMS=A.splice(0,REGIONS.length),[J,Q,...JS]=A;
  JMS.forEach((m,i)=>{if(m&&Array.isArray(m.chapters))JMAPS[REGIONS[i]]=m});
  if(!JMAPS[REG]&&JMAPS.N5)jRegion('N5',1);if(JMAPS[REG]){JMAP=JMAPS[REG];NCH=JMAP.chapters.length}else banner('여정 지도를 못 불러왔어요');   // [홈 W7]
 
