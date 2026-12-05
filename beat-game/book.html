@@ -40,7 +40,7 @@ button:disabled{opacity:.45}
 #bkText{flex:none;height:240px;padding:8px 16px;overflow:hidden;position:relative;text-align:left;word-break:keep-all;--fj:21px;--fn:17px;--fm:17px;transition:opacity 200ms}
 #bkText.out{transition:opacity 120ms;opacity:0}
 #bkScroll{transition:transform 400ms ease-out}
-.bg{transition:opacity 300ms}.bg+.bg{margin-top:14px}#bkText.all .bg.off{opacity:.45}
+.bg{transition:opacity 300ms}.bg+.bg{margin-top:14px}#bkText.all .bg.off{opacity:.45}#bkText.all .bg.prev{opacity:.15}   /* 12-05 UI 점검 · 지나간 문장 꼬리가 위에 잘려 보이던 것 → 더 흐리게 */
 .bj{font-size:var(--fj);line-height:1.45;color:var(--gold)}
 .bn{font-size:var(--fn);line-height:1.4;color:var(--sky);margin-top:6px}
 .bm{font-size:var(--fm);line-height:1.35;color:#fff;margin-top:6px;transition:opacity 200ms}.bm.dim{opacity:.35}
@@ -59,7 +59,7 @@ button:disabled{opacity:.45}
 .cell.empty .dot,.cell.empty .ring{display:none}.cell.empty{background:#0001}
 #lhead{z-index:3;position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 6px #fff;opacity:.85;display:none}
 /* 패드(stage 92–108) */
-#pad{flex:none;height:160px;margin:8px 12px calc(8px + env(safe-area-inset-bottom));border:3px solid var(--ink);border-radius:16px;background:#3a2e42;position:relative;overflow:hidden;touch-action:none;user-select:none;filter:brightness(var(--pb,1))}
+#pad{flex:none;height:172px;margin:8px 12px calc(8px + env(safe-area-inset-bottom));border:3px solid var(--ink);border-radius:16px;background:#3a2e42;position:relative;overflow:hidden;touch-action:none;user-select:none;filter:brightness(var(--pb,1))}
 #pad.live{border-color:var(--gold);box-shadow:inset 0 0 18px #f2c94c44}
 #pad.down{--pb:1.25!important}
 #pad .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10px;gap:6px;pointer-events:none;transition:transform 40ms}   /* 패드 160 고정: 글을 아래로 모아 위 판정 팝(40px)과 겹치지 않게 · 쉴 때는 가운데 */
@@ -70,7 +70,7 @@ button:disabled{opacity:.45}
 #padHint{font-size:14px;color:var(--sub);text-align:center}
 #padSay.dim{font-size:28px;color:#ffffff99}
 #pop{position:absolute;left:50%;top:10px;transform-origin:50% 0;transform:translateX(-50%);white-space:nowrap;pointer-events:none;opacity:0;text-align:center;text-shadow:2px 2px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink);z-index:4}
-#popc{position:absolute;left:0;right:0;text-align:center;font-size:20px;color:#fff;pointer-events:none;opacity:0;z-index:4;text-shadow:2px 2px 0 var(--ink)}
+#popc{position:absolute;left:0;right:0;text-align:center;font-size:18px;color:#fff;pointer-events:none;opacity:0;z-index:4;text-shadow:2px 2px 0 var(--ink)}
 #padEdge{position:absolute;inset:0;border-radius:13px;pointer-events:none;opacity:0;z-index:3}
 .rip{position:absolute;border-radius:50%;border:3px solid #fff;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
 #go{pointer-events:auto;min-height:64px;font-size:22px;padding:8px 32px}
@@ -87,7 +87,7 @@ button:disabled{opacity:.45}
 #rstamps{margin-top:4px;min-height:44px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
 .stamp{display:inline-block;font-size:28px;line-height:1;padding:5px 12px;background:var(--gold);color:var(--ink);border:3px solid var(--ink);border-radius:8px;transform:rotate(-4deg)}
 #rstamps .no{text-align:center}#rstamps .no b{display:block;font-weight:normal;font-size:22px;color:#fff}#rstamps .no span{font-size:14px;color:var(--sub)}
-.rcard{background:var(--panel);border:3px solid var(--ink);border-radius:12px;padding:10px 12px;--rk:22px;--rj:18px;--rs:15px}
+.rcard{background:var(--panel);border:3px solid var(--ink);border-radius:12px;padding:10px 12px;--rk:22px;--rj:18px;--rs:15px;max-height:38vh;overflow-y:auto}   /* 12-05 UI 점검 ⑩ · 360×640 에서 「읽어 주기」가 화면 밖 → 본문은 안에서 넘김 */
 .rcard .k{font-size:var(--rk);color:#fff}.rcard .j{font-size:var(--rj);color:var(--gold);line-height:1.6}.rcard .s{font-size:var(--rs);color:var(--sky)}.rcard .k+.k{margin-top:4px}
 #rRead{width:100%;min-height:48px;font-size:18px;background:var(--panel2)}#rRead.off{opacity:.4}#rRead small{display:block;font-size:12px;color:var(--sub)}
 #rcnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}#rcnt b{display:block;font-size:24px;font-weight:normal}#rcnt span{font-size:13px}
@@ -109,12 +109,13 @@ button:disabled{opacity:.45}
 #cover #top{width:100%;justify-content:flex-start}
 .cpanel{margin-top:10px;width:240px;height:180px;background:var(--panel);border:3px solid var(--ink);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex:none;padding:0 8px;text-align:center}
 .cpanel .tj{font-size:32px;color:var(--gold);line-height:1}.cpanel .tk{font-size:20px}.cpanel .lv{font-size:13px;color:var(--sub)}
-.story{margin:12px 24px 0;font-size:15px;line-height:1.45;color:var(--sub);text-align:left;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-#bkDots{margin-top:22px;display:flex;gap:18px}
-#bkDots button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--sub);background:none;border:0;box-shadow:none;padding:0;min-height:0}
-#bkDots i{width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);background:#fff2;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink);font-style:normal}
+.story{margin:12px 24px 0;font-size:16px;line-height:1.5;color:var(--txt);text-align:left;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+/* 12-05 UI 점검 · 쪽 고르기 28px 동그라미 → 44px 칩 */
+#bkDots{margin-top:20px;display:flex;gap:10px;padding:0 16px;width:100%;max-width:400px}
+#bkDots button{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;min-height:46px;font-size:15px;color:var(--txt);background:#ffffff0e;border:2px solid #ffffff22;border-radius:23px;box-shadow:none;padding:0 8px}
+#bkDots i{flex:none;width:24px;height:24px;border-radius:50%;border:3px solid var(--ink);background:#fff2;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink);font-style:normal}
 #bkDots i.done{background:var(--gold)}#bkDots i.cur{border-color:var(--gold)}#bkDots i.sulsul{border-color:var(--sky)}
-#bkDots button.lock{opacity:.4}
+#bkDots button.lock{opacity:.4}#bkDots button:not(.lock){border-color:#f2c94c66}
 .readn{margin-top:10px;font-size:13px;color:var(--sub)}
 .cbtns{position:absolute;left:16px;right:16px;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 #cRead{width:100%;min-height:48px;font-size:18px;background:var(--panel2)}#cRead.off{opacity:.4}
@@ -291,7 +292,7 @@ function fitText(){const box=$('bkText'),over=()=>box.classList.contains('all')?
 function litChunk(sg,rel){for(let i=0;i<sg.chunks.length;i++){const c=sg.chunks[i],a=c.t-sg.t_call;if(rel>=a&&rel<a+(c.len_s||B))return i}return -1}
 function curChunk(sg,rel){for(let i=0;i<sg.chunks.length;i++){const c=sg.chunks[i],a=c.t-sg.t_call,b=(c.beats||1)*B;if(rel>=a&&rel<a+b)return i}return -1}
 function setLit(i){if(i===lastLit)return;lastLit=i;for(const e of $('bkScroll').querySelectorAll('.bk'))e.classList.toggle('lit',+e.dataset.i===i)}
-function setSent(n){if(n===lastSent)return;lastSent=n;const box=$('bkText'),sc=$('bkScroll');let y=0;for(const g of sc.children){const on=+g.dataset.s===n;g.classList.toggle('off',n>0&&!on);if(on)y=g.offsetTop-sc.offsetTop}
+function setSent(n){if(n===lastSent)return;lastSent=n;const box=$('bkText'),sc=$('bkScroll');let y=0;for(const g of sc.children){const on=+g.dataset.s===n;g.classList.toggle('off',n>0&&!on);g.classList.toggle('prev',n>0&&+g.dataset.s<n);if(on)y=g.offsetTop-sc.offsetTop}
  if(box.classList.contains('all')){const max=Math.max(0,sc.scrollHeight-(box.clientHeight-16));sc.style.transform='translateY('+(-Math.min(y,max))+'px)'}}
 // 2막 전환(t_call−2B): 배너 + 글 블록 바꿈(1→0 120ms · 0→1 200ms)
 function toAct2(){act2Shown=true;banner(TT('📖 2막 · 쪽 통째 읽어요'));const box=$('bkText');box.classList.add('out');setTimeout(()=>{renderText(2,0);box.classList.remove('out')},SHOT?0:120)}
@@ -332,7 +333,7 @@ function feel(kind,word){const cp=Math.min(7,Math.floor(combo/5)*V.comboPitch),t
  if(combo===5)vib([12,30,12]);
  padEdge(COL[kind]);pop(kind,word||TT(WORD[kind]),'')}   // 콤보 줄은 윗줄 #combo 에만(패드 160 안에서 글과 겹침)
 function pop(kind,word,sub){const e=$('pop'),pd=$('pad');e.style.color=COL[kind];e.style.fontSize=POPPX[kind]+'px';e.textContent=word;
- const cap=Math.min((pd.clientWidth-24)/Math.max(1,e.offsetWidth),pd.clientHeight*.32/Math.max(1,e.offsetHeight));
+ const cap=Math.min((pd.clientWidth-24)/Math.max(1,e.offsetWidth),pd.clientHeight*.27/Math.max(1,e.offsetHeight));   /* 12-05 UI 점검 ⑩ · 팝이 덩어리 글을 덮지 않게(패드 172 · 팝 최대 27%) */
  const c=$('popc');c.textContent=sub||'';c.style.top=(10+Math.min(1,cap)*e.offsetHeight+2)+'px';
  popS={t:fxT,cap,r:kind==='perfect'?(Math.random()*2-1)*V.popRot:0}}
 function padEdge(col){const e=$('padEdge');e.style.transition='none';e.style.boxShadow='inset 0 0 0 6px '+col;e.style.opacity=1;requestAnimationFrame(()=>{e.style.transition='opacity 160ms';e.style.opacity=0})}

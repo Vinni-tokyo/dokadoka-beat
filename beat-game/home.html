@@ -39,7 +39,7 @@ button.on{background:#7a5a2a;color:#fff;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 
 @keyframes tBlink{0%{opacity:1}50%{opacity:.4}100%{opacity:1}}
 #tStart.hit,.still #tStart{animation:none;opacity:1}
 #tStart.hit{background:#fff;color:var(--ink);transform:translateX(-50%) scale(1.15)}
-#tVer{position:absolute;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#fff4e0cc;text-shadow:1px 1px 0 var(--ink);pointer-events:none}
+#tVer{display:none}   /* 12-05 UI 점검 · 타이틀의 「판 h?」 12px 은 뺌(설정 맨 아래 #sVer 에 이미 있음) */
 
 /* ── 홈(H) */
 #home{position:absolute;inset:0;display:flex;flex-direction:column;padding:0 16px}
@@ -49,7 +49,7 @@ button.on{background:#7a5a2a;color:#fff;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 
 #hStreak.pend{color:var(--sub);background:#ffffff10}
 #hStreak.best{font-size:14px;color:var(--sub);background:none}
 #hSet{flex:none;width:48px;height:48px;min-height:48px;padding:0;font-size:22px}
-#hOff{flex:none;height:28px;margin-bottom:6px;border-radius:8px;background:#ffffff14;color:var(--txt);font-size:13px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+#hOff{flex:none;height:32px;margin-bottom:6px;border-radius:8px;background:#ffffff14;color:var(--txt);font-size:14px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
 #hero{position:relative;flex:1 1 0;min-height:150px;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#141018}
 #hcv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 #ring{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:center}
@@ -65,19 +65,19 @@ button.on{background:#7a5a2a;color:#fff;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 
 #bub.side:after{left:-14px;bottom:50%;margin:0 0 -7px 0;border:7px solid transparent;border-right-color:var(--ink)}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
 #week{flex:none;height:var(--weekH);margin-top:var(--gap);display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.wd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--sub);line-height:1}
+.wd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;color:var(--sub);line-height:1}
 .wd i{display:block;width:16px;height:16px;border-radius:4px;background:#ffffff1c;border:2px solid transparent}
 .wd.day i{background:#f2c94c55;border-color:var(--gold)}
 .wd.goal i{background:var(--gold);border-color:var(--gold)}
 .wd.rest i{background:none;border-color:#ffffff3a;border-style:dashed}
 .wd.fut i{background:#ffffff0c}
 .wd.now{color:#fff}.wd.now i{box-shadow:0 0 0 2px #fff}
-#sum{flex:none;height:20px;margin-top:4px;font-size:13px;color:var(--sub);text-align:center;white-space:nowrap;line-height:20px}
+#sum{flex:none;height:20px;margin-top:4px;font-size:14px;color:var(--sub);text-align:center;white-space:nowrap;line-height:20px}
 @media (max-height:639px){#sum{display:none}}
 #jrow{flex:none;height:var(--jH);margin-top:var(--gap);display:flex;align-items:center;gap:10px;text-align:left;padding:4px 10px;border-radius:12px;width:100%}
 #jrow .ic{flex:none;font-size:22px;width:26px;text-align:center}
 #jrow .tx{flex:1;min-width:0}
-#jrow .t1{font-size:16px;color:#fff;white-space:nowrap;line-height:1.2}
+#jrow .t1{font-size:16px;color:#fff;white-space:nowrap;line-height:1.2;overflow:hidden;text-overflow:ellipsis}   /* 12-05 UI 점검 ⑥ · 영어에서 하트 아래로 흐르던 것 → 넘치면 … */
 #jrow .t1 em{font-style:normal;color:var(--gold);margin-right:6px}
 #jrow .t2{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:13px;color:var(--sub);white-space:nowrap;line-height:1;overflow:hidden;text-overflow:ellipsis}
 #jrow .sy b{font-weight:normal;color:var(--gold)}
@@ -89,7 +89,7 @@ button.on{background:#7a5a2a;color:#fff;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 
 #modes button{min-width:0;height:100%;padding:2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px}
 #modes .mi{font-size:24px;line-height:1.1}
 #modes .mn{font-size:16px;color:#fff;white-space:nowrap;line-height:1.15}
-#modes .ms{font-size:12px;color:var(--sub);white-space:nowrap;line-height:1.1}
+#modes .ms{font-size:13px;color:var(--sub);white-space:nowrap;line-height:1.1}
 @media (max-height:759px){#modes .ms{display:none}#modes .mi{font-size:20px}}
 @media (max-height:639px){#modes button{flex-direction:row;gap:5px}#modes .mi{font-size:18px}#modes .mn{font-size:15px}}
 #gobar{flex:none;padding:var(--gap) 0 calc(8px + env(safe-area-inset-bottom))}
@@ -116,23 +116,24 @@ button.on{background:#7a5a2a;color:#fff;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 
 .ovB{flex:1 1 0;min-height:0;overflow-y:auto;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 .row{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin-bottom:8px;padding:6px 12px;text-align:left;border-radius:12px;background:var(--panel);border:3px solid var(--ink);box-shadow:inset 0 -3px 0 var(--panel2);font-size:17px;color:#fff}
 div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
-.row .rt{flex:1;min-width:0;line-height:1.25}.row .rt small{display:block;font-size:13px;color:var(--sub);margin-top:2px;word-break:keep-all}
+div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}   /* 12-05 UI 점검 · 「시험 중인 것」 제목 위 · 버튼 셋 아래 한 줄 */
+.row .rt{flex:1;min-width:0;line-height:1.25}.row .rt small{display:block;font-size:14px;color:var(--sub);margin-top:2px;word-break:keep-all}
 .row .ar{flex:none;color:var(--sub)}
-.seg{display:flex;gap:6px;width:100%;margin-top:6px}.seg button{flex:1;min-height:72px;padding:2px;line-height:1.15;font-size:18px}.seg button small{display:block;font-size:12px;color:var(--sub)}.seg button.on small{color:var(--txt)}
+.seg{display:flex;gap:6px;width:100%;margin-top:6px}.seg button{flex:1;min-height:72px;padding:2px;line-height:1.15;font-size:18px}.seg button small{display:block;font-size:13px;color:var(--sub)}.seg button.on small{color:var(--txt)}
 .tog{flex:none;min-width:72px;min-height:48px;font-size:16px}
 .gapT{margin-top:20px}
 .row.danger{background:#3a2e42;color:#e7a0b4}
 #pk small.wn{color:var(--gold)}   /* 여정 소리 받아 두기(APP_OFFLINE_v1 A) · 와이파이 아님 알림 */
 #pkB{min-width:84px}
 #pkBar{flex:0 0 100%;height:8px;margin:2px 0 4px;border-radius:4px;background:#ffffff1c;overflow:hidden}#pkBar i{display:block;height:100%;width:0;background:var(--gold)}
-.foot{font-size:13px;color:var(--sub);line-height:1.5;text-align:center;margin-top:12px;word-break:keep-all}
+.foot{font-size:14px;color:var(--sub);line-height:1.5;text-align:center;margin-top:12px;word-break:keep-all}
 .hb{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:2px solid #ffffff12}
 .hb:last-of-type{border-bottom:0}
 .hb .no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:17px}
 .hb .tx{flex:1;min-width:0}.hb h3{margin:0;font-weight:normal;font-size:18px;color:#fff;line-height:1.3}.hb p{margin:3px 0 0;font-size:15px;color:var(--txt);line-height:1.4;word-break:keep-all}
-.cells{display:flex;align-items:center;gap:3px;margin-top:6px;font-size:13px;color:var(--sub);white-space:nowrap}
+.cells{display:flex;align-items:center;gap:3px;margin-top:6px;font-size:14px;color:var(--sub);white-space:nowrap}
 .cells i{width:16px;height:16px;border-radius:4px;border:2px solid #ffffff44;display:inline-block}.cells i.h{background:var(--gold);border-color:var(--gold)}.cells span{margin:0 4px}
-.jchips{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}.jchips span{font-size:13px;padding:2px 7px;border-radius:6px;color:var(--ink)}
+.jchips{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}.jchips span{font-size:14px;padding:2px 7px;border-radius:6px;color:var(--ink)}
 @media (max-height:639px){.hb{padding:6px 0}.hb p{font-size:14px;line-height:1.3}.hb h3{font-size:17px}.ovH{height:50px}}
 .ask{justify-content:center;align-items:center;text-align:center;background:#1d1624f2}
 .ask.on{animation:none}
@@ -146,19 +147,19 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
 
 /* ── 첫 실행 세 물음(JOURNEY_PERSONAL_v1 §3-2 · 목업 first_run 의 1단계판 — 관심 장면 칸 없음) */
 #first .frTop{flex:none;height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-#first .frTop span{font-size:13px;color:var(--sub);white-space:nowrap}
+#first .frTop span{font-size:14px;color:var(--sub);white-space:nowrap}
 #frSkip{min-height:44px;background:none;border:0;box-shadow:none;padding:0 0 0 8px;font-size:15px;color:var(--txt);white-space:nowrap}
 #frBar{flex:none;display:flex;gap:6px}#frBar i{flex:1;height:6px;border-radius:3px;background:#ffffff22}#frBar i.d{background:var(--gold)}
-#frChips{flex:none;display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}#frChips span{font-size:12px;color:var(--gold);border:2px solid #f2c94c66;border-radius:8px;padding:2px 6px;white-space:nowrap;line-height:1.2}
+#frChips{flex:none;display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}#frChips span{font-size:13px;color:var(--gold);border:2px solid #f2c94c66;border-radius:8px;padding:2px 6px;white-space:nowrap;line-height:1.2}
 #frQ{flex:none;font-size:24px;line-height:1.35;margin-top:16px;word-break:keep-all}#frQ em{font-style:normal;color:var(--gold)}
-#frSub{flex:none;font-size:13px;color:var(--sub);margin-top:6px;line-height:1.4;word-break:keep-all}
+#frSub{flex:none;font-size:14px;color:var(--sub);margin-top:6px;line-height:1.4;word-break:keep-all}
 #frGrid{flex:none;display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}#frGrid.c2{grid-template-columns:1fr 1fr}
 #frGrid button{height:64px;min-height:0;display:flex;align-items:center;gap:8px;padding:0 10px;text-align:left;border-radius:12px;min-width:0}
-#frGrid .fi{flex:none;font-size:22px;line-height:1}#frGrid .fn{flex:1;min-width:0;font-size:17px;color:#fff;white-space:nowrap;line-height:1.2}#frGrid .fn small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+#frGrid .fi{flex:none;font-size:22px;line-height:1}#frGrid .fn{flex:1;min-width:0;font-size:17px;color:#fff;white-space:nowrap;line-height:1.2}#frGrid .fn small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
 #frGrid .fk{flex:none;color:var(--gold);font-size:17px;visibility:hidden}
 #frGrid button.on{border-color:var(--gold);background:#5a4630;box-shadow:inset 0 -3px 0 #3a2e20}#frGrid button.on .fk{visibility:visible}
 #frGrid button:disabled,.seg button:disabled{opacity:.45}
-#frHint{flex:none;margin-top:auto;padding:8px 0 6px;font-size:12px;color:var(--sub);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#frHint{flex:none;margin-top:auto;padding:8px 0 6px;font-size:13px;color:var(--sub);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #first .frFoot{flex:none;padding:0 0 calc(8px + env(safe-area-inset-bottom))}
 @media (max-height:759px){#frGrid button{height:56px}#frQ{margin-top:12px}#frGrid{margin-top:12px;gap:8px}}
 @media (max-height:639px){#frGrid button{height:48px}#frGrid .fn small{display:none}#frQ{font-size:22px;margin-top:8px}#frSub{margin-top:4px}#frGrid{margin-top:10px}#frChips{margin-top:6px}}
@@ -236,7 +237,7 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
    <div class="row"><div class="rt">홈 진동<small>버튼을 누를 때</small></div><button class="tog" id="tgVib">켬</button></div>
    <button class="row" id="toHelp"><span class="rt">도움말<small>치는 법 · 판정 · 하트 · 이어폰</small></span><span class="ar">›</span></button>
    <div class="row" id="pk" hidden><div class="rt">여정 소리 받아 두기<small id="pkS"></small><small id="pkW" class="wn" hidden>지금 와이파이가 아니에요 · 데이터가 쓰여요</small></div><button class="tog" id="pkB">받기</button><div id="pkBar" hidden><i id="pkI"></i></div></div>
-   <div class="row"><div class="rt">시험 중인 것<small>아직 다듬는 중이에요</small></div><button class="tog" data-go="v10">새 판</button><button class="tog" data-go="ml">다국어</button><button class="tog" data-go="book">책 읽기</button></div>
+   <div class="row stk"><div class="rt">시험 중인 것<small>아직 다듬는 중이에요</small></div><button class="tog" data-go="v10">새 판</button><button class="tog" data-go="ml">다국어</button><button class="tog" data-go="book">책 읽기</button></div>
    <button class="row danger gapT" id="toWipe"><span class="rt">기록 지우기<small>반복 수·여정·최고 점수를 모두 지워요</small></span><span class="ar">›</span></button>
    <div class="foot">기록은 이 폰 안에만 저장돼요. 밖으로 보내지 않아요.<br><span id="sVer"></span></div>
   </div>
@@ -273,7 +274,7 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
 </div>
 <script>
 'use strict';
-const VER = 'h6';
+const VER = 'h7';
 /* ════════ 0. 주소 값 ════════ */
 const QS = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -448,7 +449,7 @@ function dueOf() { const M = window.DKMem; if (!M) return 0; try { return (STORE
 
 /* ════════ 3. 누르면 가는 곳(A) — 꼬리 from=home · go=1 · tab=map · cal=1 (받는 쪽 W1~W4) ════════
    ?v= = 각 판 파일의 메뉴 줄이 쓰는 값과 같게(예: index.html 메뉴의 baseball.html?v=10g) · 판 VER 이 바뀌면 이 한 곳만 고친다 */
-const PV = { index: '9e', stage: 'st2g', baseball: '10g', brush: '1', v10: '10y', ml: 'ml4', book: 'bk1' };
+const PV = { index: '9e', stage: 'st2g', baseball: '10g', brush: '1', v10: '10y', ml: 'ml4', book: 'bk2' };
 const pageUrl = (f, q) => f + '.html?v=' + PV[f] + '&from=home' + (q ? '&' + q : '');
 const LINKS = {
   beat: pageUrl('index'), bb: pageUrl('baseball'), brush: pageUrl('brush'),
@@ -765,7 +766,7 @@ function frRender() {
   if (bar.children.length !== FRQ.length) bar.innerHTML = '<i></i>'.repeat(FRQ.length);
   [...bar.children].forEach((e, i) => e.className = i <= FR.step ? 'd' : '');
   const name = q => { const o = q.opts.find(x => x[0] === FR[q.k]); return o ? (q.nt ? o[2] : t(o[2])) : ''; };
-  const ch = FRQ.slice(0, FR.step).filter(q => FR[q.k] != null).map(q => '①②③④⑤⑥'[FRQ.indexOf(q)] + ' ' + name(q));
+  const ch = FRQ.slice(0, FR.step).filter(q => FR[q.k] != null).map(q => '①②③④⑤⑥'[FRQ.indexOf(q)] + ' ' + name(q)).slice(-2);   /* 12-05 UI 점검 · 지나온 답은 마지막 둘만(영어 360 두 줄 막음) */
   $('frChips').innerHTML = ch.map(x => '<span>' + x + '</span>').join(''); $('frChips').hidden = !ch.length;
   $('frQ').innerHTML = t(Q.q[0]) + '<br><em>' + t(Q.q[1]) + '</em>'; $('frSub').textContent = t(Q.sub); $('frHint').textContent = t(Q.hint);
   const g = $('frGrid'); g.className = Q.col === 2 ? 'c2' : '';
