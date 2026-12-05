@@ -369,7 +369,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
  if(live&&!act2Shown){const a2=SEGS.find(s=>s.round===2);if(a2&&tv>=a2.t_call-2*B)toAct2()}
  // 글 블록: 1막은 지금 문장 · 2막은 쪽 통째
  if(sg){const want=(sg.round===2?2:1)+':'+(sg.round===2?0:sg.sentence);if(textMode!==want&&!(sg.round===2&&!act2Shown))renderText(sg.round===2?2:1,sg.sentence);
-  const rel=tv-(call?sg.t_call:sg.t_resp),li=litChunk(sg,rel);setLit(li);if(sg.round===2){const cc=curChunk(sg,rel),c=sg.chunks[cc>=0?cc:0];setSent(c?c.sentence||0:0)}
+  const rel=tv-(call?sg.t_call:sg.t_resp),li=litChunk(sg,rel);setLit(li);if(sg.round===2){const cc=curChunk(sg,rel);if(cc>=0)setSent(sg.chunks[cc].sentence||0)} // [12-05 사용자] 덩어리 사이 틈에서 첫 문장으로 내려갔다 올라오던 것 → 틈에서는 마지막 문장 유지
   for(const e of $('bkScroll').querySelectorAll('.bm'))e.classList.toggle('dim',resp)}
  else{setLit(-1);for(const e of $('bkScroll').querySelectorAll('.bm'))e.classList.remove('dim')}
  // 쪽 표시 줄 오른쪽
