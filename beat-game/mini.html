@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache"><meta http-equiv="Pragma" content="no-cache">
+<title>미니 게임 · 도카도카 비트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d1624"><link rel="apple-touch-icon" href="art/icons/icon-maskable-512.png"><script src="pwa.js?v=1" defer></script>
+<style>
+/* 미니 게임 고르기(앱 세션 · 12-05 메뉴 재정리 MENU_MOCKUP_2026-12-05 §4) — 홈의 「🎮 미니 게임」 줄에서 들어와 야구·먹의 박자로 간다.
+   판 없음 · 저장 안 함(최고 기록은 각 게임이 남긴 dkbeat.bb.best.* · dkbeat.brush.best.* 를 읽기만) · 화면 글은 홈 설정(dkbeat.set.ui) 또는 ?lang=en 을 따른다 */
+:root{--ink:#2b1d2e;--panel:#4a3b52;--panel2:#3a2e42;--gold:#f2c94c;--txt:#fff4e0;--sub:#cbb8d6;--bg:#1d1624}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:'DotGothic16',system-ui,sans-serif;-webkit-font-smoothing:none}
+body{display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));min-height:100%}
+#top{display:flex;align-items:center;gap:10px;height:48px;flex:none}
+#top a{color:inherit;opacity:.85;text-decoration:none;font-size:16px;padding:8px 10px 8px 0}
+#top b{font-weight:normal;font-size:20px}
+.hint{flex:none;font-size:14px;color:var(--sub);line-height:1.4;margin:6px 2px 14px;word-break:keep-all}
+.card{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:10px;padding:12px;text-align:left;border-radius:14px;background:var(--panel);border:3px solid var(--ink);box-shadow:inset 0 -4px 0 var(--panel2);color:#fff;font:inherit;cursor:pointer;transition:transform 60ms linear}
+.card:active{transform:scale(.98) translateY(2px);box-shadow:inset 0 -2px 0 var(--panel2)}
+.card .ic{flex:none;width:52px;height:52px;border-radius:12px;background:#ffffff14;display:grid;place-items:center;font-size:28px;line-height:1}
+.card .t{flex:1;min-width:0}
+.card .t b{display:block;font-weight:normal;font-size:18px;line-height:1.2}
+.card .t p{margin:4px 0 0;font-size:14px;color:var(--sub);line-height:1.35;word-break:keep-all}
+.card .t small{display:block;margin-top:6px;font-size:13px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .ar{flex:none;font-size:20px;color:var(--sub)}
+.card.soon{opacity:.45;cursor:default;box-shadow:none;background:#2a2232}
+.card.soon:active{transform:none}
+.foot{margin-top:auto;padding-top:14px;font-size:13px;color:var(--sub);text-align:center;line-height:1.4;word-break:keep-all}
+</style></head>
+<body>
+<div id="top"><a href="home.html" id="toHome">⌂ 홈</a><b>🎮 미니 게임</b></div>
+<div class="hint">같은 말을 다른 놀이로 익혀요. 지금은 11곡으로 할 수 있어요.</div>
+<button class="card" data-go="baseball.html?v=10h&from=home"><span class="ic">⚾</span><span class="t"><b>야구</b><p>원어민이 던진 말을 박에 맞춰 받아 쳐요. 길게 모으면 홈런.</p><small id="bbS"></small></span><span class="ar">›</span></button>
+<button class="card" data-go="brush.html?v=2&from=home"><span class="ic">🖌</span><span class="t"><b>먹의 박자</b><p>박마다 한 번 쳐서 한자를 한 획씩 써요.</p><small id="brS"></small></span><span class="ar">›</span></button>
+<div class="card soon"><span class="ic">✨</span><span class="t"><b>다음 놀이 준비 중</b><p>새 놀이가 생기면 여기에 나와요.</p></span></div>
+<div class="foot">기록은 이 폰 안에만 저장돼요.</div>
+<script>
+'use strict';
+const VER = 'm1';
+const Q = new URLSearchParams(location.search);
+const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, keys() { try { return Object.keys(localStorage); } catch (e) { return []; } } };
+/* 화면 글: 홈 설정의 설명 말을 따른다(dkbeat.set.ui) · ?lang=en 이면 영어 */
+const EN = {
+  '미니 게임 · 도카도카 비트': 'Mini games · Dokadoka Beat', '⌂ 홈': '⌂ Home', '🎮 미니 게임': '🎮 Mini games',
+  '같은 말을 다른 놀이로 익혀요. 지금은 11곡으로 할 수 있어요.': 'Learn the same phrases through different games. 11 songs for now.',
+  '야구': 'Baseball', '원어민이 던진 말을 박에 맞춰 받아 쳐요. 길게 모으면 홈런.': 'Hit the phrases a native speaker pitches, on the beat. Build a long streak for a home run.',
+  '먹의 박자': 'Ink Beat', '박마다 한 번 쳐서 한자를 한 획씩 써요.': 'Tap once per beat to write a kanji stroke by stroke.',
+  '다음 놀이 준비 중': 'Next game coming', '새 놀이가 생기면 여기에 나와요.': 'New games will show up here.', '기록은 이 폰 안에만 저장돼요.': 'Records stay on this phone.',
+  '아직 안 해 봤어요': 'Not played yet', '최고 {s}점 · {n}곡 해 봄': 'Best {s} pts · {n} songs played'
+};
+const SET = LS.get('dkbeat.set') || {};
+const en = Q.get('lang') === 'en' || (!Q.has('lang') && SET.ui === 'en');
+const t = s => (en && EN[s]) || s;
+const tf = (s, o) => t(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
+if (en) {
+  document.documentElement.lang = 'en'; document.title = t('미니 게임 · 도카도카 비트');
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) { const k = n.nodeValue.trim(); if (k && EN[k]) n.nodeValue = n.nodeValue.replace(k, EN[k]); }
+}
+/* 최고 기록: 각 게임이 남긴 열쇠를 읽기만(dkbeat.bb.best.<곡> · dkbeat.brush.best.<곡> — brush 의 .shu 보조 열쇠는 곡이 아니라 뺌) */
+function best(prefix) {
+  let s = 0, n = 0;
+  for (const k of LS.keys()) { if (!k.startsWith(prefix) || k.endsWith('.shu')) continue; const v = LS.get(k); if (!v || typeof v.score !== 'number') continue; n++; s = Math.max(s, v.score); }
+  return n ? tf('최고 {s}점 · {n}곡 해 봄', { s: Math.round(s).toLocaleString(en ? 'en' : 'ko'), n }) : t('아직 안 해 봤어요');
+}
+document.getElementById('bbS').textContent = best('dkbeat.bb.best.');
+document.getElementById('brS').textContent = best('dkbeat.brush.best.');
+for (const b of document.querySelectorAll('.card[data-go]')) b.addEventListener('click', () => { location.href = b.dataset.go; });
+window.MINI = { VER };
+</script>
+</body></html>

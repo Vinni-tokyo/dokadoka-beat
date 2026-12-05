@@ -87,6 +87,7 @@ module.exports = [
   { name: 'book',     file: 'beat-game/book.html',     game: false, sw: true,   // 📖 책 읽기 시험판(앱 세션 · 12-05 笠地蔵 끝 다섯 문장) — ?shot= 은 소리 없이 가짜 시각 · 홈 ⚙ 「시험 중인 것」 입구
     shots: [['cover', '#cover'], ['resp', '#stage'], ['act2', '#stage'], ['result', '#result']].map(([q, root]) => ({ q, root, ready: true })), shotQs: ['', 'lang=en'],
     shotWarn: '시험판 · stage.html 합치기는 REQUEST_BOOK_2026-12-05 로 웹 세션에 요청' },   // 표지 · 1막 치기 · 2막 통째 · 결과 · 한국어·영어 두 번
+  { name: 'mini',     file: 'beat-game/mini.html',     game: false, sw: true },   // 🎮 미니 게임 고르기(앱 세션 · 12-05 메뉴 재정리) — 홈 줄에서 들어와 야구·먹의 박자로 가는 한 장 · 판 없음 · 저장 안 함
 ];
 // 폰 화면 크기(CSS px · 주소창·시스템 바를 뺀 높이). 앞의 것이 처음 여는 크기.
 module.exports.SIZES = [[360,560],[360,640],[375,600],[390,664],[393,700],[412,732],[412,760],[412,800],[390,844]];
