@@ -82,8 +82,8 @@ module.exports = [
     shots: [['pick', '#pick'], ['play', '#play'], ['res', '#res']].map(([q, root]) => ({ q, root, on: root + '.on' + (q === 'pick' ? ' .song' : '') })) },   // SHOT_READY 가 없어 장면 화면에 .on 이 붙을 때까지 기다림(요청: SHOT_READY)
   { name: 'home',     file: 'beat-game/home.html',     game: false, sw: true,   // 타이틀 + 홈 1단계(앱 세션 · HOME_SPEC_v1) — 판 없음 · 장면 고정 ?shot= 은 가짜 기록·움직임 멈춤
     shots: [['title', '#title'], ['empty', '#home'], ['mid', '#home'], ['done', '#home'], ['broken', '#home'], ['last', '#home'], ['set', '#set'], ['help', '#help'],
-            ['first1', '#first'], ['first2', '#first'], ['first3', '#first'], ['say', '#home'], ['offpre', '#set'], ['offing', '#set'], ['offok', '#set']]
-      .map(([q, root]) => ({ q, root, ready: true })) },   // 첫날 · 진행 중 · 달성(도장) · 끊김+인터넷 없음 띠 · 여정 안 한 사람 · 설정 · 도움말 · 첫 실행 세 물음(12-04 개인 여정) · 「할 수 있는 말 21」 · 설정 「여정 소리 받아 두기」 받기 전·받는 중·다 받음(12-04 APP_OFFLINE)
+            ['first1', '#first'], ['first2', '#first'], ['first3', '#first'], ['first4', '#first'], ['first5', '#first'], ['first6', '#first'], ['say', '#home'], ['offpre', '#set'], ['offing', '#set'], ['offok', '#set']]
+      .map(([q, root]) => ({ q, root, ready: true })), shotQs: ['', 'lang=en'] },   // 첫날 · 진행 중 · 달성(도장) · 끊김+인터넷 없음 띠 · 여정 안 한 사람 · 설정 · 도움말 · 첫 실행 여섯 물음(12-05 설명 말·배울 말·수준·목표·하루 길이·알림) · 「할 수 있는 말 21」 · 설정 「여정 소리 받아 두기」 받기 전·받는 중·다 받음(12-04 APP_OFFLINE) · 장면마다 한국어·영어(lang=en) 두 번(12-05)
 ];
 // 폰 화면 크기(CSS px · 주소창·시스템 바를 뺀 높이). 앞의 것이 처음 여는 크기.
 module.exports.SIZES = [[360,560],[360,640],[375,600],[390,664],[393,700],[412,732],[412,760],[412,800],[390,844]];

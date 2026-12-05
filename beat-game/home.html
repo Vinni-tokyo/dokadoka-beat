@@ -9,9 +9,11 @@
 <script src="mem.js?v=2"></script><!-- 표현 기억 칸(「할 수 있는 말」) · 못 읽어도 홈은 돈다(window.DKMem 가드) -->
 <style>
 /* 타이틀 + 홈 1단계 (HOME_SPEC_v1 · 실험 페이지 docs/beat_ux/lab/home_lab.html 을 옮김) — 앱 세션 파일
-   장면 고정(자동 점검): ?shot=title|empty|mid|done|broken|last|set|help|wipe|wipe2|launch|first1|first2|first3|say|offpre|offing|offok (가짜 기록 · 움직임 멈춤 · 저장 안 함)
+   장면 고정(자동 점검): ?shot=title|empty|mid|done|broken|last|set|help|wipe|wipe2|launch|first1~first6|say|offpre|offing|offok (가짜 기록 · 움직임 멈춤 · 저장 안 함) · 장면 고정 때만 &lang=en 으로 영어 화면
    12-04 여정 소리 받아 두기(APP_OFFLINE_v1 A): 설정 줄 「여정 소리 받아 두기」(목록 precache.json · 장면 offpre 받기 전 · offing 받는 중 · offok 다 받음)
-   12-04 개인 여정 1단계(JOURNEY_PERSONAL_v1 §6-1 A-P2): 여정 줄 둘째 줄 「할 수 있는 말 N」(mem.js) · 첫 실행 세 물음(수준·목표·하루 길이 → dkbeat.set) */
+   12-04 개인 여정 1단계(JOURNEY_PERSONAL_v1 §6-1 A-P2): 여정 줄 둘째 줄 「할 수 있는 말 N」(mem.js) · 첫 실행 세 물음(수준·목표·하루 길이 → dkbeat.set)
+   12-05 처음 설정(GAME_FLOW_2026-12-05 3부 ① · 대상 사용자 결정): 첫 실행 여섯 물음(설명 말 · 배울 말 · 수준 · 목표 · 하루 길이 · 알림 시각 → dkbeat.set {ui, learn, lvl, why, goal, remind, asked})
+      화면 글 한국어·English(EN 사전 · t/T · applyLang) · 설정에 설명 말·배울 말·알림 시각 줄 · 알림은 앱(Capacitor LocalNotifications)에서만 울리고 웹은 저장만 */
 :root{--ink:#2b1d2e;--panel:#4a3b52;--panel2:#3a2e42;--gold:#f2c94c;--txt:#fff4e0;--sub:#cbb8d6;--sky:#9be7ff;--bg:#1d1624;--go:#3f7a4a;--go2:#2f5e39;
  --topH:56px;--weekH:44px;--jH:64px;--mH:88px;--goH:96px;--gap:10px}
 *{box-sizing:border-box}
@@ -147,7 +149,7 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
 #first .frTop span{font-size:13px;color:var(--sub);white-space:nowrap}
 #frSkip{min-height:44px;background:none;border:0;box-shadow:none;padding:0 0 0 8px;font-size:15px;color:var(--txt);white-space:nowrap}
 #frBar{flex:none;display:flex;gap:6px}#frBar i{flex:1;height:6px;border-radius:3px;background:#ffffff22}#frBar i.d{background:var(--gold)}
-#frChips{flex:none;display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;overflow:hidden;max-height:24px}#frChips span{font-size:12px;color:var(--gold);border:2px solid #f2c94c66;border-radius:8px;padding:2px 6px;white-space:nowrap;line-height:1.2}
+#frChips{flex:none;display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}#frChips span{font-size:12px;color:var(--gold);border:2px solid #f2c94c66;border-radius:8px;padding:2px 6px;white-space:nowrap;line-height:1.2}
 #frQ{flex:none;font-size:24px;line-height:1.35;margin-top:16px;word-break:keep-all}#frQ em{font-style:normal;color:var(--gold)}
 #frSub{flex:none;font-size:13px;color:var(--sub);margin-top:6px;line-height:1.4;word-break:keep-all}
 #frGrid{flex:none;display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}#frGrid.c2{grid-template-columns:1fr 1fr}
@@ -155,6 +157,7 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
 #frGrid .fi{flex:none;font-size:22px;line-height:1}#frGrid .fn{flex:1;min-width:0;font-size:17px;color:#fff;white-space:nowrap;line-height:1.2}#frGrid .fn small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
 #frGrid .fk{flex:none;color:var(--gold);font-size:17px;visibility:hidden}
 #frGrid button.on{border-color:var(--gold);background:#5a4630;box-shadow:inset 0 -3px 0 #3a2e20}#frGrid button.on .fk{visibility:visible}
+#frGrid button:disabled,.seg button:disabled{opacity:.45}
 #frHint{flex:none;margin-top:auto;padding:8px 0 6px;font-size:12px;color:var(--sub);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #first .frFoot{flex:none;padding:0 0 calc(8px + env(safe-area-inset-bottom))}
 @media (max-height:759px){#frGrid button{height:56px}#frQ{margin-top:12px}#frGrid{margin-top:12px;gap:8px}}
@@ -218,6 +221,13 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
  <div class="ov" id="set">
   <div class="ovH"><b>설정</b><button id="setX" aria-label="닫기">✕</button></div>
   <div class="ovB" id="setB">
+   <!-- 12-05 처음 설정과 짝(설명 말 · 배울 말 · 알림 시각) · .nt = 말 이름은 그 말 그대로(바꾸지 않음) -->
+   <div class="row"><div class="rt">설명 말<small>화면 글과 뜻풀이에 쓰는 말</small></div>
+    <div class="seg nt" id="uiSeg"><button data-u="ko">한국어</button><button data-u="en">English</button></div></div>
+   <div class="row"><div class="rt">배울 말<small>다른 말은 준비 중이에요</small></div>
+    <div class="seg" id="learnSeg"><button data-l="ja">일본어</button><button data-l="ko" disabled>한국어<small>준비 중</small></button><button data-l="en" disabled>영어<small>준비 중</small></button></div></div>
+   <div class="row"><div class="rt">알림 시각<small>앱에서만 울려요 · 웹에서는 기록만 해 둬요</small></div>
+    <div class="seg" id="remSeg"><button data-r="off">🔕<small>안 받기</small></button><button data-r="08:00">🌅<small>아침 8시</small></button><button data-r="20:00">🌙<small>저녁 8시</small></button><button data-r="22:00">🌛<small>밤 10시</small></button></div></div>
    <div class="row"><div class="rt">하루 목표<small>오늘 고리가 꽉 차는 반복 수</small></div>
     <div class="seg" id="goalSeg"><button data-g="60">60<small>가볍게</small><small>약 3분</small></button><button data-g="100">100<small>보통</small><small>약 6분</small></button><button data-g="200">200<small>열심히</small><small>약 13분</small></button></div></div>
    <button class="row" data-go="cal"><span class="rt">이어폰 맞추기<small id="calV"></small></span><span class="ar">›</span></button>
@@ -247,10 +257,10 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
  <!-- 기록 지우기: 두 번 묻기 -->
  <div class="ov ask" id="wipe"><div class="box"><h3>기록을 모두 지울까요?</h3><p>이 폰에 쌓인 기록이 사라져요.</p><ul id="wipeL"></ul><p style="color:var(--sub);font-size:13px">이어폰 맞춤 값과 설정은 남겨 둬요.</p><div class="btns"><button class="keep" id="wipeNo">그만두기</button><button class="del" id="wipeGo">지우기</button></div></div></div>
  <div class="ov ask" id="wipe2"><div class="box"><h3>정말 지워요</h3><p>되돌릴 수 없어요. 반복 수와 여정이 처음으로 돌아가요.</p><div class="btns"><button class="keep" id="wipe2No">그만두기</button><button class="del" id="wipe2Go" disabled>지우기</button></div></div></div>
- <!-- 첫 실행 세 물음(수준 · 목표 · 하루 길이 → dkbeat.set.lvl · why · goal · asked) -->
+ <!-- 첫 실행 여섯 물음(설명 말 · 배울 말 · 수준 · 목표 · 하루 길이 · 알림 시각 → dkbeat.set.ui · learn · lvl · why · goal · remind · asked) · 진행 막대는 물음 수만큼 JS 가 만듦 -->
  <div class="ov" id="first">
   <div class="frTop"><span>처음 오셨네요 · 30초면 돼요</span><button id="frSkip">건너뛰기 ›</button></div>
-  <div id="frBar"><i></i><i></i><i></i></div>
+  <div id="frBar"></div>
   <div id="frChips"></div>
   <div id="frQ"></div>
   <div id="frSub"></div>
@@ -263,7 +273,7 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
 </div>
 <script>
 'use strict';
-const VER = 'h5';
+const VER = 'h6';
 /* ════════ 0. 주소 값 ════════ */
 const QS = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -272,7 +282,7 @@ const RED = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)')
 const ANIM = !SHOT && !RED;   /* T9 · F12: 움직임 줄이기면 걷힘·깡충·차오름 없음 */
 if (SHOT) document.documentElement.classList.add('still');
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const fmtN = n => Math.round(n).toLocaleString('ko');
+const fmtN = n => Math.round(n).toLocaleString(en() ? 'en' : 'ko');
 const dayStr = d => d.toLocaleDateString('sv');   /* 게임과 같은 날짜 글(YYYY-MM-DD · 폰 날짜) */
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 
@@ -295,6 +305,57 @@ let JMAP = [   /* stage.html 의 JMAP(7장) · 곡 수는 곡 목록 JSON 실사
 ];
 const DAY_MIN = 20, SONG_REPS = 21, SONG_MIN = 1.1, JMAXH = 5;
 const PROF_NAME = { speaker: '📱 스피커', wired: '🎧 유선', bt: '🎧 블루투스' };
+const REMINDS = ['off', '08:00', '20:00', '22:00'];   /* 알림 시각 고를 수 있는 값(처음 설정 ⑥ · 설정 줄) */
+
+/* ════════ 2-0. 화면 글 두 말(12-05 · 대상 사용자 1단계: 한국어 · English) ════════
+   한국어 원문이 열쇠 · 영어가 값. 정적 글은 applyLang 이 글 마디를 바꾸고, 코드가 만드는 글은 t(원문) · tf(틀, {n}) 로 고른다.
+   사전에 없는 글은 한국어 그대로 나온다(N4~N1 장 이름 등 — 뒤에 채움). 장면 고정 때는 ?lang=en 으로 영어 화면을 본다. */
+const EN = {
+  '도카도카 비트': 'Dokadoka Beat', '박에 맞춰 익히는 일본어': 'Learn Japanese on the beat', '탭해서 시작': 'Tap to start', '판 {n}': 'ver {n}', '도카도카 비트 · 홈 {n}': 'Dokadoka Beat · Home {n}',
+  '설정': 'Settings', '닫기': 'Close', '인터넷이 없어요 · 받아 둔 곡만 할 수 있어요': 'No internet · only downloaded songs', '오늘': 'Today', '/ {n} 반복': '/ {n} reps', '오늘 목표': 'Daily', '달성': 'goal!',
+  '비트': 'Beat', '한 곡 골라 치기': 'Pick a song', '야구': 'Baseball', '말을 받아 치기': 'Hit the phrases', '먹의 박자': 'Ink Beat', '한자 따라 쓰기': 'Trace kanji',
+  '월화수목금토일': 'MTWTFSS', '🔥 {n}일': '🔥 {n} days', '최고 {n}일': 'Best {n} days', '지금까지 ×{n}번': '{n} reps so far', ' · 가장 길게 {n}일 이어서': ' · longest streak {n} days',
+  '여정': 'Journey', '{r} 장 모두 통과!': '{r} all chapters done!', '지도에서 골라 다시 쳐요': 'Pick any song on the map', '장 {n} · {c}': 'Ch. {n} · {c}', '보스 곡 도전': 'Boss song', '{i}/{n}곡': '{i}/{n} songs', '처음부터': 'From the start',
+  '할 수 있는 ': 'learned ', '만난 ': 'seen ', '말 ': 'words ', ' · 약 {m}분': ' · about {m} min', '화면 글과 뜻풀이에 쓰는 말': 'Screen text and meanings',
+  '▶ 여정 지도 열기': '▶ Open the map', '{r} 여정 끝 · 골라서 다시 쳐요': '{r} journey done · replay any song', '{r} 여정 끝 · 다음 지역이 열렸어요': '{r} journey done · next region unlocked',
+  '▶ 첫 판 시작': '▶ Start first round', '여정 장 1 · 처음 만난 자리 · 약 1분': 'Journey ch. 1 · First meeting · about 1 min', '▶ 다시 들를 곳부터': '▶ Review first', '{n}곡 · 약 {m}분 → {w}': '{n} songs · about {m} min → {w}',
+  '▶ 더 하기': '▶ Keep going', '▶ 오늘 할 것': '▶ Today\'s practice', '{w} · 약 {m}분': '{w} · about {m} min', '마지막 곡 이어 하기': 'Continue last song', '여정 장 {n} · 보스 곡': 'Journey ch. {n} · boss song', '여정 장 {n} · {i}/{t}곡부터': 'Journey ch. {n} · from song {i}/{t}', '여정 장 {n} · {t}곡': 'Journey ch. {n} · {t} songs',
+  '첫 판은 1분이면 돼요': 'The first round takes 1 minute', '말 {n}개 만났어요! 내일 또 오면 불이 켜져요': 'You met {n} words! Come back tomorrow to light them up', '오늘 몫 끝! 내일 또 봐요': 'Done! See you tomorrow', '다시 왔네요! 반가워요': 'Welcome back!', '오늘도 톡톡 쳐 볼까요': 'Ready to tap today?', '한 곡만 더!': 'One more song!', '{n}곡만 더!': '{n} more songs!',
+  '처음 만남': 'First meeting', '나의 하루': 'My day', '가게에서': 'At the shop', '식당에서': 'At a restaurant', '길·교통': 'Streets & transit', '날씨·몸': 'Weather & body', '약속·이유': 'Plans & reasons',
+  '하루 목표': 'Daily goal', '오늘 고리가 꽉 차는 반복 수': 'Reps that fill today\'s ring', '가볍게': 'Light', '보통': 'Normal', '열심히': 'Hard', '약 3분': '~3 min', '약 6분': '~6 min', '약 13분': '~13 min',
+  '설명 말': 'Language for explanations', '배울 말': 'Language to learn', '일본어': 'Japanese', '한국어': 'Korean', '영어': 'English', '준비 중': 'coming soon', '다른 말은 준비 중이에요': 'More languages are coming',
+  '알림 시각': 'Daily reminder', '앱에서만 울려요 · 웹에서는 기록만 해 둬요': 'Rings only in the app · the web version just remembers it', '안 받기': 'Off', '아침 8시': '8 am', '저녁 8시': '8 pm', '밤 10시': '10 pm',
+  '이어폰 맞추기': 'Earphone sync', '지금 {p} · {a}ms': 'Now {p} · {a}ms', '아직 안 맞췄어요 · 소리가 늦으면 여기서': 'Not synced yet · tap here if the sound lags', '📱 스피커': '📱 Speaker', '🎧 유선': '🎧 Wired', '🎧 블루투스': '🎧 Bluetooth',
+  '손맛 미세 조정': 'Feel tuning', '흔들림·진동·효과음 세기': 'Shake · vibration · sound level', '홈 효과음': 'Home sounds', '버튼·고리 소리': 'Buttons and ring', '홈 진동': 'Home vibration', '버튼을 누를 때': 'When pressing buttons', '켬': 'On', '끔': 'Off',
+  '도움말': 'Help', '치는 법 · 판정 · 하트 · 이어폰': 'How to tap · judging · hearts · earphones',
+  '여정 소리 받아 두기': 'Download journey audio', '지금 와이파이가 아니에요 · 데이터가 쓰여요': 'Not on Wi-Fi · this uses mobile data', '받기': 'Get', '이어 받기': 'Resume', '지우기': 'Delete',
+  '받는 중 · {a} / {b} · 화면을 켜 두세요': 'Downloading · {a} / {b} · keep the screen on', '인터넷 없이 여정 OK · N5 {n}곡 {b}': 'Journey works offline · N5 {n} songs {b}', '인터넷이 있을 때 받을 수 있어요': 'Available when you are online',
+  '{f}개 못 받았어요{full} · 남은 약 {b}': '{f} files failed{full} · about {b} left', '(폰 저장 공간 부족)': ' (phone storage full)', 'N5 여정 {n}곡 · 약 {b}{tot} · 와이파이에서 권해요': 'N5 journey {n} songs · about {b}{tot} · Wi-Fi recommended', '(전체 {b})': ' (total {b})',
+  '받아 둔 여정 소리를 지웠어요': 'Downloaded journey audio deleted', '인터넷 없이 여정 OK': 'Journey works offline',
+  '시험 중인 것': 'Experimental', '아직 다듬는 중이에요': 'Still being polished', '새 판': 'New', '다국어': 'Multi',
+  '기록 지우기': 'Erase records', '반복 수·여정·최고 점수를 모두 지워요': 'Clears reps, journey and best scores', '기록은 이 폰 안에만 저장돼요. 밖으로 내보내지 않아요.': 'Records stay on this phone. Nothing is sent out.', '기록은 이 폰 안에만 저장돼요. 밖으로 보내지 않아요.': 'Records stay on this phone. Nothing is sent out.',
+  '먼저 듣고, 다음 마디에 쳐요': 'Listen first, then tap on the next bar', '원어민이 말하는 박을 듣고, 바로 다음 마디에 같은 박으로 화면 아래를 톡 쳐요.': 'Listen to the native speaker\'s beat, then tap the bottom of the screen on the same beat in the next bar.', '듣기': 'Listen', '치기': 'Tap',
+  '딱 맞을수록 좋은 판정': 'The closer, the better', '놓쳐도 점수가 깎이지 않아요. 치면서 소리 내어 따라 말하면 더 좋아요.': 'Misses never cost points. Saying the words out loud as you tap works even better.',
+  '오늘 반복 수가 이 게임의 숫자': 'Today\'s reps are the number that matters', '따라 한 횟수가 고리에 쌓여요. 고리가 꽉 차면 오늘 몫은 끝이에요.': 'Every repeat fills the ring. When the ring is full, you are done for today.',
+  '여정의 하트': 'Journey hearts', '곡을 80% 못 맞히면 하트가 하나 줄어요. 중간 점검과 스테이지 끝에서 다시 받아요.': 'Score under 80% on a song and you lose a heart. You get them back at checkpoints and stage ends.',
+  '이어폰 소리가 늦을 때': 'When earphone sound lags', '블루투스 이어폰은 소리가 늦게 와요. 설정의 「이어폰 맞추기」에서 박에 맞춰 몇 번 치면 알아서 맞춰져요.': 'Bluetooth earphones add delay. Tap along a few beats in Settings › Earphone sync and it adjusts itself.',
+  '기록을 모두 지울까요?': 'Erase all records?', '이 폰에 쌓인 기록이 사라져요.': 'Everything saved on this phone will be gone.', '이어폰 맞춤 값과 설정은 남겨 둬요.': 'Earphone sync and settings are kept.', '그만두기': 'Cancel', '정말 지워요': 'Really erase', '되돌릴 수 없어요. 반복 수와 여정이 처음으로 돌아가요.': 'This cannot be undone. Reps and journey go back to zero.',
+  '지금까지 ×{n}번': '{n} reps so far', '연속 {s}일 · 가장 길게 {b}일': '{s}-day streak · longest {b} days', '여정 장 {n} · 최고 점수': 'Journey ch. {n} · best scores', '지우기 ({n})': 'Delete ({n})', '기록을 지웠어요': 'Records erased',
+  '처음 오셨네요 · 30초면 돼요': 'First time here · takes 30 seconds', '건너뛰기 ›': 'Skip ›', '다음 ›': 'Next ›', '30초면 끝나요': 'Only 30 seconds', '답은 이 폰 안에만 저장돼요': 'Answers stay on this phone',
+  '곡 준비 중…': 'Getting the song ready…',
+  '매일 이 시각에 알려 드릴게요': 'We will remind you at this time every day', '알림을 허락하지 않아 울리지 않아요': 'Notifications are not allowed, so it will not ring', '도카도카 비트 할 시간!': 'Time for Dokadoka Beat!', '오늘 몫 {n} 반복 · 1분이면 시작할 수 있어요': 'Today: {n} reps · start in one minute'
+};
+const en = () => !!(P && P.set && P.set.ui === 'en');
+const t = s => (en() && EN[s]) || s;
+const tf = (s, o) => t(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
+/* 정적 글 바꾸기: #app 안 글 마디를 돌며 사전에 있는 한국어를 영어로(처음 본 원문은 마디에 남겨 두어 되돌릴 수 있게) · 로고와 aria-label 은 따로 */
+const LOGO = { ko: '<b>도카도카</b><b>비트</b><small>박에 맞춰 익히는 일본어</small>', en: '<b>DOKADOKA</b><b>BEAT</b><small>Learn Japanese on the beat</small>' };
+function applyLang() {
+  const e = en(); document.documentElement.lang = e ? 'en' : 'ko'; document.title = t('도카도카 비트'); $('tLogo').innerHTML = LOGO[e ? 'en' : 'ko'];
+  const w = document.createTreeWalker($('app'), NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) { if (n.parentNode.closest('.nt')) continue; const k = n.nodeValue.trim(); if (n.ko == null) { if (!k || !(k in EN)) continue; n.ko = n.nodeValue; } const ko = n.ko.trim(); n.nodeValue = e ? n.ko.replace(ko, EN[ko]) : n.ko; }
+  for (const el of document.querySelectorAll('[aria-label]')) { if (el.koA == null) el.koA = el.getAttribute('aria-label'); el.setAttribute('aria-label', e ? (EN[el.koA] || el.koA) : el.koA); }
+}
 
 function mondayOf(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
 
@@ -302,8 +363,12 @@ function mondayOf(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDa
 function readProfile(store, now) {
   const today = dayStr(now), reps = {};
   for (const k of store.keys()) { const m = /^dkbeat\.reps\.(\d{4}-\d\d-\d\d)$/.exec(k); if (m) reps[m[1]] = +store.get(k) || 0; }
-  const set = Object.assign({ goal: 100, snd: 1, vib: 1 }, store.get('dkbeat.set') || {});
+  /* 12-05 처음 설정: ui = 설명 말(ko · en) · learn = 배울 말(지금은 ja 뿐) · remind = 알림 시각('off' 또는 'HH:MM') */
+  const set = Object.assign({ goal: 100, snd: 1, vib: 1, ui: 'ko', learn: 'ja', remind: 'off' }, store.get('dkbeat.set') || {});
   if (![60, 100, 200].includes(set.goal)) set.goal = 100;
+  if (!['ko', 'en'].includes(set.ui)) set.ui = 'ko';
+  if (set.learn !== 'ja') set.learn = 'ja';
+  if (!REMINDS.includes(set.remind)) set.remind = 'off';
   const days = Object.keys(reps).sort(), total = days.reduce((a, d) => a + reps[d], 0), todayN = reps[today] || 0;
   /* 연속 일수(H12): 하루 = 반복 20 이상 · 한 주(월~일)에 하루는 쉬어도 이어짐 · 오늘이 아직 20 미만이면 어제까지로 셈 */
   let run = 0, best = 0; const rest = {}, restDay = {};
@@ -372,10 +437,10 @@ function fakeStore(state, now) {
   }
   return { keys: () => [...m.keys()], get: k => m.get(k), set: (k, v) => m.set(k, v), del: k => m.delete(k), real: false };
 }
-const SHOT_STATE = { title: 'empty', empty: 'empty', mid: 'mid', done: 'done', broken: 'broken', last: 'last', set: 'mid', help: 'mid', wipe: 'mid', wipe2: 'mid', launch: 'mid', first1: 'empty', first2: 'empty', first3: 'empty', say: 'say', offpre: 'mid', offing: 'mid', offok: 'mid' };
+const SHOT_STATE = { title: 'empty', empty: 'empty', mid: 'mid', done: 'done', broken: 'broken', last: 'last', set: 'mid', help: 'mid', wipe: 'mid', wipe2: 'mid', launch: 'mid', first1: 'empty', first2: 'empty', first3: 'empty', first4: 'empty', first5: 'empty', first6: 'empty', say: 'say', offpre: 'mid', offing: 'mid', offok: 'mid' };
 let STORE, P;
 const NOW = () => new Date();
-function load() { STORE = SHOT ? fakeStore(SHOT_STATE[SHOT] || 'mid', NOW()) : realStore; P = readProfile(STORE, NOW()); P.mem = memOf(); P.dueN = dueOf(); }
+function load() { STORE = SHOT ? fakeStore(SHOT_STATE[SHOT] || 'mid', NOW()) : realStore; P = readProfile(STORE, NOW()); P.mem = memOf(); P.dueN = dueOf(); if (SHOT && QS.get('lang') === 'en') P.set.ui = 'en'; }
 /* 「할 수 있는 말」 = 다른 날 다시 넘긴 표현 수(mem.js · JOURNEY_PERSONAL_v1 G1) — 진짜는 DKMem(처음 부를 때 옛 여정 기록에서 옮겨 담음) · 장면 고정은 가짜 기록 위 따로 판 · mem.js 를 못 읽으면 null(줄에 안 씀) */
 function memOf() { const M = window.DKMem; if (!M) return null; return (STORE.real ? M : M.make({ store: STORE, now: NOW })).count(); }
 /* 오늘 다시 들를 곳 수(최대 5 · 보스 곡 빠짐) — 큰 버튼이 「다시 들를 곳부터」(stage 꼬리 due=1)로 바뀜 · mem.js 못 읽으면 0 */
@@ -398,18 +463,19 @@ function todayPlan(P) {
   let a, b, href;
   if (useJ) {
     href = LINKS.jgo;
-    const where = P.j.done ? '' : '여정 장 ' + (P.j.ch + 1) + ' · ' + (P.j.kind === 'boss' ? '보스 곡' : P.j.i > 0 ? (P.j.i + 1) + '/' + P.j.n + '곡부터' : P.j.n + '곡');
-    if (P.j.done) { a = '▶ 여정 지도 열기'; b = JREG + ' 여정 끝 · ' + (JREG === 'N1' ? '골라서 다시 쳐요' : '다음 지역이 열렸어요'); href = LINKS.map; }
-    else if (first) { a = '▶ 첫 판 시작'; b = '여정 장 1 · 처음 만난 자리 · 약 1분'; }
-    else if (P.dueN > 0) { a = '▶ 다시 들를 곳부터'; b = P.dueN + '곡 · 약 ' + Math.ceil(P.dueN * SONG_MIN) + '분 → ' + where; href = LINKS.jdue; }
-    else if (done) { a = '▶ 더 하기'; b = where; }
-    else { a = '▶ 오늘 할 것'; b = where + ' · 약 ' + mins + '분'; }
+    const n = P.j.ch + 1;
+    const where = P.j.done ? '' : P.j.kind === 'boss' ? tf('여정 장 {n} · 보스 곡', { n }) : P.j.i > 0 ? tf('여정 장 {n} · {i}/{t}곡부터', { n, i: P.j.i + 1, t: P.j.n }) : tf('여정 장 {n} · {t}곡', { n, t: P.j.n });
+    if (P.j.done) { a = t('▶ 여정 지도 열기'); b = tf(JREG === 'N1' ? '{r} 여정 끝 · 골라서 다시 쳐요' : '{r} 여정 끝 · 다음 지역이 열렸어요', { r: JREG }); href = LINKS.map; }
+    else if (first) { a = t('▶ 첫 판 시작'); b = t('여정 장 1 · 처음 만난 자리 · 약 1분'); }
+    else if (P.dueN > 0) { a = t('▶ 다시 들를 곳부터'); b = tf('{n}곡 · 약 {m}분 → {w}', { n: P.dueN, m: Math.ceil(P.dueN * SONG_MIN), w: where }); href = LINKS.jdue; }
+    else if (done) { a = t('▶ 더 하기'); b = where; }
+    else { a = t('▶ 오늘 할 것'); b = tf('{w} · 약 {m}분', { w: where, m: mins }); }
   } else {
     href = LINKS.lastgo;
-    a = done ? '▶ 더 하기' : '▶ 오늘 할 것'; b = '마지막 곡 이어 하기' + (done ? '' : ' · 약 ' + mins + '분');
+    a = t(done ? '▶ 더 하기' : '▶ 오늘 할 것'); b = t('마지막 곡 이어 하기') + (done ? '' : tf(' · 약 {m}분', { m: mins }));
   }
   const broken = !P.alive && P.streak === 0 && P.best >= 2;
-  const bub = first ? '첫 판은 1분이면 돼요' : P.mem && !P.mem.lit && P.mem.met ? '말 ' + P.mem.met + '개 만났어요! 내일 또 오면 불이 켜져요' : done ? '오늘 몫 끝! 내일 또 봐요' : broken && !P.todayN ? '다시 왔네요! 반가워요' : !P.todayN ? '오늘도 톡톡 쳐 볼까요' : songs <= 1 ? '한 곡만 더!' : songs + '곡만 더!';
+  const bub = first ? t('첫 판은 1분이면 돼요') : P.mem && !P.mem.lit && P.mem.met ? tf('말 {n}개 만났어요! 내일 또 오면 불이 켜져요', { n: P.mem.met }) : done ? t('오늘 몫 끝! 내일 또 봐요') : broken && !P.todayN ? t('다시 왔네요! 반가워요') : !P.todayN ? t('오늘도 톡톡 쳐 볼까요') : songs <= 1 ? t('한 곡만 더!') : tf('{n}곡만 더!', { n: songs });
   return { a, b, href, first, done, broken, bub, songs };
 }
 
@@ -550,29 +616,30 @@ function setRing(n) {
   $('ringP').setAttribute('stroke-dasharray', (p * 100).toFixed(2) + ' 100');
   $('ringN').textContent = '×' + fmtN(n);
   $('ringN').style.color = n >= goal ? '#fff' : '';
-  $('ringG').textContent = '/ ' + goal + ' 반복';
+  $('ringG').textContent = tf('/ {n} 반복', { n: goal });
 }
 function homeUI() {
   PLAN = todayPlan(P); setLook();
   /* 맨 윗줄: 연속 일수(H10 · 「0일」은 안 씀) */
   const hs = $('hStreak'); hs.className = '';
-  if (P.streak >= 1) { hs.hidden = false; hs.textContent = '🔥 ' + P.streak + '일'; if (!P.alive) hs.classList.add('pend'); }
-  else if (P.best >= 2) { hs.hidden = false; hs.textContent = '최고 ' + P.best + '일'; hs.classList.add('best'); }
+  if (P.streak >= 1) { hs.hidden = false; hs.textContent = tf('🔥 {n}일', { n: P.streak }); if (!P.alive) hs.classList.add('pend'); }
+  else if (P.best >= 2) { hs.hidden = false; hs.textContent = tf('최고 {n}일', { n: P.best }); hs.classList.add('best'); }
   else hs.hidden = true;
   offUI();
   /* 이번 주(H14) */
-  $('week').innerHTML = P.week.map((d, i) => '<div class="wd ' + d.st + (d.now ? ' now' : '') + '">' + '월화수목금토일'[i] + '<i></i></div>').join('');
+  $('week').innerHTML = P.week.map((d, i) => '<div class="wd ' + d.st + (d.now ? ' now' : '') + '">' + t('월화수목금토일')[i] + '<i></i></div>').join('');
   /* 쌓인 것 한 줄(H8 · 없으면 줄째 숨김 · D2 수첩·내 기록 대신) */
-  const sm = $('sum'); sm.hidden = !P.total; sm.textContent = '지금까지 ×' + fmtN(P.total) + '번' + (P.best >= 2 ? ' · 가장 길게 ' + P.best + '일 이어서' : '');
+  const sm = $('sum'); sm.hidden = !P.total; sm.textContent = tf('지금까지 ×{n}번', { n: fmtN(P.total) }) + (P.best >= 2 ? tf(' · 가장 길게 {n}일 이어서', { n: P.best }) : '');
   /* 여정 한 줄(H13 · H15) */
   const j = P.j, ch = JMAP[Math.min(j.ch, JMAP.length - 1)];
   let t1, t2;
   /* 12-04 개인 여정 A-P2: 둘째 줄 끝 · 좁으면 fitJ 가 줄임 · 아직 켜진 말이 0 이면 「할 수 있는 말 0」 대신 만난 말(등불) 수 — 첫 판 뒤 방금 만난 말이 안 보이던 것(처음 쓰는 사람 걸어 보기 12-04) */
-  const say = !P.mem ? '' : P.mem.lit ? '<span class="sy">· <span class="sl">할 수 있는 </span>말 <b>' + fmtN(P.mem.lit) + '</b></span>'
-    : P.mem.met ? '<span class="sy">· <span class="sl">만난 </span>말 <b>' + fmtN(P.mem.met) + '</b></span>' : '';
-  if (j.done) { t1 = '<em>여정</em>' + JREG + ' 장 모두 통과!'; t2 = say ? say.replace('· ', '') : '지도에서 골라 다시 쳐요'; }
-  else { t1 = '<em>여정</em>' + (JREG === 'N5' ? '' : JREG + ' ') + '장 ' + (j.ch + 1) + ' · ' + ch.name;
-    t2 = (j.kind === 'boss' ? '보스 곡 도전' : '<span class="pg">' + Array.from({ length: j.n }, (_, i) => '<i class="' + (i < j.i ? 'd' : '') + '"></i>').join('') + '</span>' + (j.has ? j.i + '/' + j.n + '곡' : '처음부터')) + say; }
+  const say = !P.mem ? '' : P.mem.lit ? '<span class="sy">· <span class="sl">' + t('할 수 있는 ') + '</span>' + t('말 ') + '<b>' + fmtN(P.mem.lit) + '</b></span>'
+    : P.mem.met ? '<span class="sy">· <span class="sl">' + t('만난 ') + '</span>' + t('말 ') + '<b>' + fmtN(P.mem.met) + '</b></span>' : '';
+  const em = '<em>' + t('여정') + '</em>';
+  if (j.done) { t1 = em + tf('{r} 장 모두 통과!', { r: JREG }); t2 = say ? say.replace('· ', '') : t('지도에서 골라 다시 쳐요'); }
+  else { t1 = em + (JREG === 'N5' ? '' : JREG + ' ') + tf('장 {n} · {c}', { n: j.ch + 1, c: t(ch.name) });
+    t2 = (j.kind === 'boss' ? t('보스 곡 도전') : '<span class="pg">' + Array.from({ length: j.n }, (_, i) => '<i class="' + (i < j.i ? 'd' : '') + '"></i>').join('') + '</span>' + (j.has ? tf('{i}/{n}곡', { i: j.i, n: j.n }) : t('처음부터'))) + say; }
   $('jrow').innerHTML = '<span class="ic">🗺</span><span class="tx"><div class="t1">' + t1 + '</div><div class="t2">' + t2 + '</div></span>' +
     '<span class="hs">' + Array.from({ length: JMAXH }, (_, i) => heartSVG(i < j.heart ? 'full' : 'empty')).join('') + '</span><span class="ar">›</span>';
   /* 큰 버튼(H18 · H19) */
@@ -662,36 +729,57 @@ function showHome(animated) {
   if (needFirst()) openFirst(0);
 }
 
-/* ════════ 7-2. 첫 실행 세 물음(JOURNEY_PERSONAL_v1 §3-2 · 30초 · 건너뛰기 = 처음이에요 · 목표 없음 · 보통) ════════
-   기록이 하나도 없는 첫 실행에서만(이미 쳐 본 사람에게는 안 물음 · 하루 길이는 설정에 있음). 답 → dkbeat.set {lvl, why, goal, asked}
-   마지막 「▶ 첫 판 시작」 = 큰 버튼과 같은 곳(여정 첫 판 · 처음 장치면 판 쪽이 소리 맞추기 먼저) */
+/* ════════ 7-2. 첫 실행 여섯 물음(JOURNEY_PERSONAL_v1 §3-2 + GAME_FLOW_2026-12-05 3부 ① · 건너뛰기 = 기본값) ════════
+   기록이 하나도 없는 첫 실행에서만(이미 쳐 본 사람에게는 안 물음 · 모두 설정에도 있음). 답 → dkbeat.set {ui, learn, lvl, why, goal, remind, asked}
+   ① 설명 말을 고르면 그 자리에서 화면 말이 바뀐다 · ② 배울 말은 지금 일본어뿐(한국어·영어는 2단계 · 누를 수 없게)
+   마지막 「▶ 첫 판 시작」 = 큰 버튼과 같은 곳(여정 첫 판 · 처음 장치면 판 쪽이 소리 맞추기 먼저) · 알림은 앱에서만(remindApply) */
 const FRQ = [
-  { k: 'lvl', q: '① 일본어를<br><em>얼마나 해 봤어요?</em>', sub: '지금은 모두 여정 장 1 부터 시작해요.', col: 1, hint: '② 다음: 왜 배우세요?',
+  { k: 'ui', q: ['① 어떤 말로', '설명할까요?'], sub: '화면 글과 뜻풀이에 쓰는 말이에요. 설정에서 바꿀 수 있어요.', col: 2, hint: '② 다음: 배울 말', nt: true,
+    opts: [['ko', '🇰🇷', '한국어', ''], ['en', '🇺🇸', 'English', '']] },
+  { k: 'learn', q: ['② 어떤 말을', '배울까요?'], sub: '지금은 일본어부터예요. 한국어·영어는 준비 중이에요.', col: 1, hint: '③ 다음: 얼마나 해 봤어요?',
+    opts: [['ja', '🇯🇵', '일본어', 'N5 부터 N1 까지'], ['ko', '🇰🇷', '한국어', '준비 중', 1], ['en', '🇺🇸', '영어', '준비 중', 1]] },
+  { k: 'lvl', q: ['③ 일본어를', '얼마나 해 봤어요?'], sub: '지금은 모두 여정 장 1 부터 시작해요.', col: 1, hint: '④ 다음: 왜 배우세요?',
     opts: [['new', '🌱', '처음이에요', '일본어는 처음'], ['some', '🙂', '조금 알아요', '인사 · 가나 조금'], ['n4', '😎', '꽤 알아요', 'N4 쯤']] },
-  { k: 'why', q: '② 일본어를<br><em>왜 배우세요?</em>', sub: '답은 이 폰 안에만 저장돼요.', col: 2, hint: '③ 다음: 하루 길이(3분 · 6분 · 13분)',
+  { k: 'why', q: ['④ 일본어를', '왜 배우세요?'], sub: '답은 이 폰 안에만 저장돼요.', col: 2, hint: '⑤ 다음: 하루 길이(3분 · 6분 · 13분)',
     opts: [['trip', '✈️', '여행', ''], ['work', '💼', '일·회사', ''], ['talk', '💬', '일상 대화', ''], ['test', '📝', '시험', '']] },
-  { k: 'goal', q: '③ 하루에<br><em>얼마나 할까요?</em>', sub: '오늘 고리가 꽉 차는 반복 수예요. 설정에서 바꿀 수 있어요.', col: 1, hint: '답은 이 폰 안에만 저장돼요',
-    opts: [[60, '🐢', '가볍게 3분', '하루 60 반복'], [100, '🚶', '보통 6분', '하루 100 반복'], [200, '🏃', '열심히 13분', '하루 200 반복']] }
+  { k: 'goal', q: ['⑤ 하루에', '얼마나 할까요?'], sub: '오늘 고리가 꽉 차는 반복 수예요. 설정에서 바꿀 수 있어요.', col: 1, hint: '⑥ 다음: 알림 시각',
+    opts: [[60, '🐢', '가볍게 3분', '하루 60 반복'], [100, '🚶', '보통 6분', '하루 100 반복'], [200, '🏃', '열심히 13분', '하루 200 반복']] },
+  { k: 'remind', q: ['⑥ 매일', '언제 알려 드릴까요?'], sub: '앱에서만 울려요 · 웹에서는 기록만 해 둬요', col: 2, hint: '답은 이 폰 안에만 저장돼요',
+    opts: [['off', '🔕', '안 받기', ''], ['08:00', '🌅', '아침 8시', ''], ['20:00', '🌙', '저녁 8시', ''], ['22:00', '🌛', '밤 10시', '']] }
 ];
-const FR = { step: 0, lvl: 'new', why: null, goal: 100 };   /* ①·③ 은 기본값에 ✓ 미리 표시(12-04 처음 쓰는 사람 걸어 보기: 안 고르고 「다음」 → 「처음이에요」인데 ✓ 없음) · ② 는 고르지 않아도 됨 */
+Object.assign(EN, {
+  '① 어떤 말로': '① Which language', '설명할까요?': 'for explanations?', '화면 글과 뜻풀이에 쓰는 말이에요. 설정에서 바꿀 수 있어요.': 'Used for screen text and meanings. You can change it in Settings.', '② 다음: 배울 말': '② Next: language to learn',
+  '② 어떤 말을': '② Which language', '배울까요?': 'will you learn?', '지금은 일본어부터예요. 한국어·영어는 준비 중이에요.': 'Japanese comes first. Korean and English are on the way.', '③ 다음: 얼마나 해 봤어요?': '③ Next: your level', 'N5 부터 N1 까지': 'N5 to N1',
+  '③ 일본어를': '③ How much Japanese', '얼마나 해 봤어요?': 'have you tried?', '지금은 모두 여정 장 1 부터 시작해요.': 'Everyone starts from journey chapter 1 for now.', '④ 다음: 왜 배우세요?': '④ Next: why you learn',
+  '처음이에요': 'Brand new', '일본어는 처음': 'first time with Japanese', '조금 알아요': 'A little', '인사 · 가나 조금': 'greetings · some kana', '꽤 알아요': 'Quite a bit', 'N4 쯤': 'around N4',
+  '④ 일본어를': '④ Why are you', '왜 배우세요?': 'learning Japanese?', '답은 이 폰 안에만 저장돼요.': 'Answers stay on this phone.', '⑤ 다음: 하루 길이(3분 · 6분 · 13분)': '⑤ Next: daily length (3 · 6 · 13 min)',
+  '여행': 'Travel', '일·회사': 'Work', '일상 대화': 'Daily talk', '시험': 'Exams',
+  '⑤ 하루에': '⑤ How much', '얼마나 할까요?': 'per day?', '오늘 고리가 꽉 차는 반복 수예요. 설정에서 바꿀 수 있어요.': 'The reps that fill today\'s ring. You can change it in Settings.', '⑥ 다음: 알림 시각': '⑥ Next: daily reminder',
+  '가볍게 3분': 'Light · 3 min', '하루 60 반복': '60 reps a day', '보통 6분': 'Normal · 6 min', '하루 100 반복': '100 reps a day', '열심히 13분': 'Hard · 13 min', '하루 200 반복': '200 reps a day',
+  '⑥ 매일': '⑥ When should we', '언제 알려 드릴까요?': 'remind you each day?'
+});
+const FR = { step: 0, ui: 'ko', learn: 'ja', lvl: 'new', why: null, goal: 100, remind: 'off' };   /* 기본값에 ✓ 미리 표시(12-04 처음 쓰는 사람 걸어 보기: 안 고르고 「다음」 → 「처음이에요」인데 ✓ 없음) · ④ 는 고르지 않아도 됨 */
 function needFirst() { return !SHOT && P.set.asked == null && !P.total && !P.j.has && !P.last; }
 function frRender() {
-  const Q = FRQ[FR.step];
-  [...$('frBar').children].forEach((e, i) => e.className = i <= FR.step ? 'd' : '');
-  const name = (k, v) => { const o = FRQ.find(x => x.k === k).opts.find(x => x[0] === v); return o ? o[2] : ''; };
-  const ch = []; if (FR.step > 0) ch.push('① ' + name('lvl', FR.lvl || 'new')); if (FR.step > 1 && FR.why) ch.push('② ' + name('why', FR.why));
+  const Q = FRQ[FR.step], bar = $('frBar');
+  if (bar.children.length !== FRQ.length) bar.innerHTML = '<i></i>'.repeat(FRQ.length);
+  [...bar.children].forEach((e, i) => e.className = i <= FR.step ? 'd' : '');
+  const name = q => { const o = q.opts.find(x => x[0] === FR[q.k]); return o ? (q.nt ? o[2] : t(o[2])) : ''; };
+  const ch = FRQ.slice(0, FR.step).filter(q => FR[q.k] != null).map(q => '①②③④⑤⑥'[FRQ.indexOf(q)] + ' ' + name(q));
   $('frChips').innerHTML = ch.map(x => '<span>' + x + '</span>').join(''); $('frChips').hidden = !ch.length;
-  $('frQ').innerHTML = Q.q; $('frSub').textContent = Q.sub; $('frHint').textContent = Q.hint;
+  $('frQ').innerHTML = t(Q.q[0]) + '<br><em>' + t(Q.q[1]) + '</em>'; $('frSub').textContent = t(Q.sub); $('frHint').textContent = t(Q.hint);
   const g = $('frGrid'); g.className = Q.col === 2 ? 'c2' : '';
-  g.innerHTML = Q.opts.map(([v, ic, n, sm]) => '<button data-v="' + v + '"' + (FR[Q.k] === v ? ' class="on"' : '') + '><span class="fi">' + ic + '</span><span class="fn">' + n + (sm ? '<small>' + sm + '</small>' : '') + '</span><span class="fk">✓</span></button>').join('');
-  for (const b of g.children) b.addEventListener('click', () => { const o = Q.opts.find(x => String(x[0]) === b.dataset.v); FR[Q.k] = o[0]; sfx('tap'); vib(V.vibTap); for (const x of g.children) x.className = x === b ? 'on' : ''; });
+  g.innerHTML = Q.opts.map(([v, ic, n, sm, dis]) => '<button data-v="' + v + '"' + (FR[Q.k] === v ? ' class="on"' : '') + (dis ? ' disabled' : '') + '><span class="fi">' + ic + '</span><span class="fn">' + (Q.nt ? n : t(n)) + (sm ? '<small>' + t(sm) + '</small>' : '') + '</span><span class="fk">✓</span></button>').join('');
+  for (const b of g.children) b.addEventListener('click', () => { const o = Q.opts.find(x => String(x[0]) === b.dataset.v); FR[Q.k] = o[0]; sfx('tap'); vib(V.vibTap);
+    if (Q.k === 'ui') { P.set.ui = o[0]; applyLang(); homeUI(); frRender(); return; }   /* 설명 말은 고르는 순간 화면 말이 바뀜 */
+    for (const x of g.children) x.className = x === b ? 'on' : ''; });
   const last = FR.step === FRQ.length - 1;
-  $('frGoA').textContent = last ? '▶ 첫 판 시작' : '다음 ›'; $('frGoB').textContent = last ? '여정 장 1 · 처음 만난 자리 · 약 1분' : '30초면 끝나요';
+  $('frGoA').textContent = t(last ? '▶ 첫 판 시작' : '다음 ›'); $('frGoB').textContent = t(last ? '여정 장 1 · 처음 만난 자리 · 약 1분' : '30초면 끝나요');
 }
-function openFirst(step) { FR.step = step; frRender(); ov('first', true); }
+function openFirst(step) { FR.step = step; FR.ui = P.set.ui; frRender(); ov('first', true); }
 function frSave(skip) {
-  Object.assign(P.set, skip ? { lvl: 'new', why: null, goal: 100 } : { lvl: FR.lvl || 'new', why: FR.why || null, goal: FR.goal }, { asked: P.today });
-  saveSet();
+  Object.assign(P.set, skip ? { ui: FR.ui, learn: 'ja', lvl: 'new', why: null, goal: 100, remind: 'off' } : { ui: FR.ui, learn: 'ja', lvl: FR.lvl || 'new', why: FR.why || null, goal: FR.goal, remind: FR.remind }, { asked: P.today });
+  saveSet(); remindApply(false);
 }
 $('frSkip').addEventListener('click', () => { if (SHOT) return; frSave(true); ov('first', false); });
 pressFx($('frGo'), true);
@@ -699,6 +787,20 @@ $('frGo').addEventListener('click', () => {
   if (FR.step < FRQ.length - 1) { FR.step++; frRender(); return; }
   if (SHOT) return; frSave(false); launch(LINKS.jgo, true); setTimeout(() => $('first').classList.remove('on'), 600);   /* 막이 덮은 뒤 닫음(뒤로 돌아왔을 때 다시 안 보이게) */
 });
+/* 알림(처음 설정 ⑥ · 설정 줄): 앱(Capacitor LocalNotifications)에서만 매일 그 시각에 울림 · 웹은 저장만 · 하나(id 1)만 두고 바꿀 때마다 다시 잡음 */
+async function remindApply(show) {
+  const C = window.Capacitor, LN = C && C.Plugins && C.Plugins.LocalNotifications;
+  if (!LN || !(C.isNativePlatform && C.isNativePlatform())) return;
+  try {
+    await LN.cancel({ notifications: [{ id: 1 }] }).catch(() => {});
+    if (P.set.remind === 'off') return;
+    let p = await LN.checkPermissions(); if (p.display !== 'granted') p = await LN.requestPermissions();
+    if (p.display !== 'granted') { if (show) toast(t('알림을 허락하지 않아 울리지 않아요')); return; }
+    const [h, m] = P.set.remind.split(':').map(Number);
+    await LN.schedule({ notifications: [{ id: 1, title: t('도카도카 비트 할 시간!'), body: tf('오늘 몫 {n} 반복 · 1분이면 시작할 수 있어요', { n: P.set.goal }), schedule: { on: { hour: h, minute: m }, allowWhileIdle: true } }] });
+    if (show) toast(t('매일 이 시각에 알려 드릴게요'));
+  } catch (e) {}
+}
 
 /* ════════ 8. 누르기: 큰 버튼 · 모드 · 여정 줄(F2~F4 · X2) ════════ */
 function toast(s) { const e = $('toast'); e.textContent = s; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2200); }
@@ -737,14 +839,19 @@ addEventListener('online', offUI); addEventListener('offline', offUI);
 function ov(id, on) { $(id).classList.toggle('on', on); sfx(on ? 'open' : 'close'); if (on) vib(V.vibTap); }
 function setUI() {
   for (const b of $('goalSeg').children) b.className = +b.dataset.g === P.set.goal ? 'on' : '';
-  $('tgSnd').textContent = P.set.snd ? '켬' : '끔'; $('tgSnd').className = 'tog' + (P.set.snd ? ' on' : '');
-  $('tgVib').textContent = P.set.vib ? '켬' : '끔'; $('tgVib').className = 'tog' + (P.set.vib ? ' on' : '');
-  $('calV').textContent = P.feel ? '지금 ' + (PROF_NAME[P.feel.prof] || P.feel.prof) + ' · ' + (P.feel.A >= 0 ? '+' : '') + Math.round(P.feel.A) + 'ms' : '아직 안 맞췄어요 · 소리가 늦으면 여기서';
+  for (const b of $('uiSeg').children) b.className = b.dataset.u === P.set.ui ? 'on' : '';
+  for (const b of $('learnSeg').children) b.className = b.dataset.l === P.set.learn ? 'on' : '';
+  for (const b of $('remSeg').children) b.className = b.dataset.r === P.set.remind ? 'on' : '';
+  $('tgSnd').textContent = t(P.set.snd ? '켬' : '끔'); $('tgSnd').className = 'tog' + (P.set.snd ? ' on' : '');
+  $('tgVib').textContent = t(P.set.vib ? '켬' : '끔'); $('tgVib').className = 'tog' + (P.set.vib ? ' on' : '');
+  $('calV').textContent = P.feel ? tf('지금 {p} · {a}ms', { p: t(PROF_NAME[P.feel.prof] || P.feel.prof), a: (P.feel.A >= 0 ? '+' : '') + Math.round(P.feel.A) }) : t('아직 안 맞췄어요 · 소리가 늦으면 여기서');
 }
-function saveSet() { STORE.set('dkbeat.set', P.set); P = readProfile(STORE, NOW()); P.mem = memOf(); ringAnim = null; homeUI(); setRing(P.todayN); setUI(); }
+function saveSet() { STORE.set('dkbeat.set', P.set); P = readProfile(STORE, NOW()); P.mem = memOf(); ringAnim = null; applyLang(); homeUI(); setRing(P.todayN); setUI(); if ($('set').classList.contains('on')) pkUI(); }
 $('hSet').addEventListener('click', () => { audioOn(); setUI(); ov('set', true); pkInit(); });
 $('setX').addEventListener('click', () => ov('set', false));
 for (const b of $('goalSeg').children) b.addEventListener('click', () => { P.set.goal = +b.dataset.g; vib(V.vibTap); sfx('tap'); saveSet(); });
+for (const b of $('uiSeg').children) b.addEventListener('click', () => { P.set.ui = b.dataset.u; vib(V.vibTap); sfx('tap'); saveSet(); });
+for (const b of $('remSeg').children) b.addEventListener('click', () => { P.set.remind = b.dataset.r; vib(V.vibTap); sfx('tap'); saveSet(); remindApply(true); });
 $('tgSnd').addEventListener('click', () => { P.set.snd = P.set.snd ? 0 : 1; saveSet(); sfx('tap'); });
 $('tgVib').addEventListener('click', () => { P.set.vib = P.set.vib ? 0 : 1; saveSet(); vib(V.vibTap); });
 $('toHelp').addEventListener('click', () => ov('help', true));
@@ -754,17 +861,17 @@ const KEEP = /^dkbeat\.(feel\..*|set|look|bb\.feel|bb\.theme|brush\.feel|ml\.lan
 const KEEP_G = /^dkgroove\.(A|lang|nohum|taponly|flat)$/;
 function wipeKeys() { return STORE.keys().filter(k => (/^dkbeat\./.test(k) && !KEEP.test(k)) || (/^dkgroove\./.test(k) && !KEEP_G.test(k))); }
 let wipeTm = 0;
-function wipeAsk() { $('wipeL').innerHTML = '<li>지금까지 ×' + fmtN(P.total) + '번</li><li>연속 ' + P.streak + '일 · 가장 길게 ' + P.best + '일</li><li>여정 장 ' + Math.min(P.j.ch + 1, JMAP.length) + ' · 최고 점수</li>'; ov('wipe', true); }
-function wipeAsk2() { ov('wipe', false); ov('wipe2', true); const b = $('wipe2Go'); b.disabled = true; b.textContent = '지우기 (2)'; let n = 2; clearInterval(wipeTm);
+function wipeAsk() { $('wipeL').innerHTML = '<li>' + tf('지금까지 ×{n}번', { n: fmtN(P.total) }) + '</li><li>' + tf('연속 {s}일 · 가장 길게 {b}일', { s: P.streak, b: P.best }) + '</li><li>' + tf('여정 장 {n} · 최고 점수', { n: Math.min(P.j.ch + 1, JMAP.length) }) + '</li>'; ov('wipe', true); }
+function wipeAsk2() { ov('wipe', false); ov('wipe2', true); const b = $('wipe2Go'); b.disabled = true; b.textContent = tf('지우기 ({n})', { n: 2 }); let n = 2; clearInterval(wipeTm);
   if (SHOT) return;
-  wipeTm = setInterval(() => { n--; if (n <= 0) { clearInterval(wipeTm); b.disabled = false; b.textContent = '지우기'; } else b.textContent = '지우기 (' + n + ')'; }, 750); }
+  wipeTm = setInterval(() => { n--; if (n <= 0) { clearInterval(wipeTm); b.disabled = false; b.textContent = t('지우기'); } else b.textContent = tf('지우기 ({n})', { n }); }, 750); }
 $('toWipe').addEventListener('click', wipeAsk);
 $('wipeNo').addEventListener('click', () => ov('wipe', false));
 $('wipeGo').addEventListener('click', wipeAsk2);
 $('wipe2No').addEventListener('click', () => { clearInterval(wipeTm); ov('wipe2', false); });
 $('wipe2Go').addEventListener('click', () => {
   const ks = wipeKeys(); ov('wipe2', false); ov('set', false);
-  ks.forEach(k => STORE.del(k)); P = readProfile(STORE, NOW()); P.mem = memOf(); ringAnim = null; $('stamp').classList.remove('on'); homeUI(); setRing(P.todayN); toast('기록을 지웠어요');
+  ks.forEach(k => STORE.del(k)); P = readProfile(STORE, NOW()); P.mem = memOf(); ringAnim = null; $('stamp').classList.remove('on'); homeUI(); setRing(P.todayN); toast(t('기록을 지웠어요'));
 });
 
 /* ════════ 9-2. 여정 소리 받아 두기(APP_OFFLINE_v1 A · 12-04) ════════
@@ -799,17 +906,17 @@ function pkUI() {
   $('pkBar').hidden = PK.st !== 'busy'; $('pkW').hidden = !(pkCell() && (PK.st === 'pre' || PK.st === 'part'));
   b.disabled = PK.st === 'busy' || (off && PK.st !== 'ok'); b.className = 'tog' + (PK.st === 'ok' ? '' : ' on');
   if (PK.st === 'busy') { const p = tot ? PK.doneB / tot : 0; $('pkI').style.width = (p * 100).toFixed(1) + '%'; b.textContent = Math.floor(p * 100) + '%';
-    s.textContent = '받는 중 · ' + MB(PK.doneB) + ' / ' + MB(tot) + ' · 화면을 켜 두세요'; }
-  else if (PK.st === 'ok') { b.textContent = '지우기'; s.textContent = '인터넷 없이 여정 OK · N5 ' + J.songs + '곡 ' + MB(tot); }
-  else { b.textContent = PK.st === 'part' ? '이어 받기' : '받기';
-    s.textContent = off ? '인터넷이 있을 때 받을 수 있어요' : PK.st === 'part' ? PK.fail + '개 못 받았어요' + (PK.full ? '(폰 저장 공간 부족)' : '') + ' · 남은 약 ' + MB(left)
-      : 'N5 여정 ' + J.songs + '곡 · 약 ' + MB(left) + (PK.have ? '(전체 ' + MB(tot) + ')' : '') + ' · 와이파이에서 권해요'; }
+    s.textContent = tf('받는 중 · {a} / {b} · 화면을 켜 두세요', { a: MB(PK.doneB), b: MB(tot) }); }
+  else if (PK.st === 'ok') { b.textContent = t('지우기'); s.textContent = tf('인터넷 없이 여정 OK · N5 {n}곡 {b}', { n: J.songs, b: MB(tot) }); }
+  else { b.textContent = t(PK.st === 'part' ? '이어 받기' : '받기');
+    s.textContent = off ? t('인터넷이 있을 때 받을 수 있어요') : PK.st === 'part' ? tf('{f}개 못 받았어요{full} · 남은 약 {b}', { f: PK.fail, full: PK.full ? t('(폰 저장 공간 부족)') : '', b: MB(left) })
+      : tf('N5 여정 {n}곡 · 약 {b}{tot} · 와이파이에서 권해요', { n: J.songs, b: MB(left), tot: PK.have ? tf('(전체 {b})', { b: MB(tot) }) : '' }); }
 }
 async function pkGo() {
   if (SHOT || PK.st === 'busy' || PK.st === 'none') return;
   if (PK.st === 'ok') {   /* 다시 누르면 지움(목록의 소리만 · 다시 받을 수 있음) */
     try { const c = await caches.open(PK.L.audio_cache); for (const [u] of PK.L.journey.files) await c.delete(new URL(u, location.href).href); } catch (e) {}
-    PK.fail = 0; await pkScan().catch(() => {}); pkUI(); toast('받아 둔 여정 소리를 지웠어요'); return;
+    PK.fail = 0; await pkScan().catch(() => {}); pkUI(); toast(t('받아 둔 여정 소리를 지웠어요')); return;
   }
   if (navigator.onLine === false) { pkUI(); return; }
   PK.st = 'busy'; PK.fail = 0; PK.full = false; PK.doneB = PK.haveB; pkUI(); window.dkWake && dkWake(1);
@@ -826,7 +933,7 @@ async function pkGo() {
     await pkScan();
   } catch (e) { PK.fail = PK.fail || 1; PK.st = 'part'; }
   window.dkWake && dkWake(0); pkUI();
-  if (PK.st === 'ok') { toast('인터넷 없이 여정 OK'); vib([20, 40, 20]); sfx('goal'); }
+  if (PK.st === 'ok') { toast(t('인터넷 없이 여정 OK')); vib([20, 40, 20]); sfx('goal'); }
 }
 $('pkB').addEventListener('click', pkGo);
 addEventListener('online', () => { if ($('set').classList.contains('on')) pkUI(); }); addEventListener('offline', () => { if ($('set').classList.contains('on')) pkUI(); });
@@ -855,8 +962,8 @@ function loadRegion() {
   });
 }
 function boot() {
-  load(); setLook(); loadRegion();
-  $('tVer').textContent = '판 ' + VER; $('sVer').textContent = '도카도카 비트 · 홈 ' + VER;
+  load(); setLook(); loadRegion(); applyLang();
+  $('tVer').textContent = tf('판 {n}', { n: VER }); $('sVer').textContent = tf('도카도카 비트 · 홈 {n}', { n: VER });
   let skip = false; try { skip = sessionStorage.getItem('dkhome.in') === '1'; } catch (e) {}
   if (SHOT ? SHOT !== 'title' : skip) { $('title').hidden = true; showHome(false); }
   if (SHOT === 'set' || /^off/.test(SHOT)) { setUI(); ov('set', true); }
@@ -864,7 +971,7 @@ function boot() {
   if (SHOT === 'wipe') wipeAsk();
   if (SHOT === 'wipe2') { wipeAsk(); wipeAsk2(); }
   if (SHOT === 'launch') launch(PLAN.href, false);
-  if (/^first[123]$/.test(SHOT)) { const n = +SHOT[5] - 1; if (n > 0) FR.lvl = 'some'; if (n > 1) FR.why = 'trip'; openFirst(n); }
+  if (/^first[1-6]$/.test(SHOT)) { const n = +SHOT[5] - 1; if (n > 2) FR.lvl = 'some'; if (n > 3) FR.why = 'trip'; openFirst(n); }
   requestAnimationFrame(frame);
   const ready = () => { if (!$('home').hidden) layoutHero(); requestAnimationFrame(() => requestAnimationFrame(() => { window.SHOT_READY = 1; })); };
   const pkR = SHOT === 'set' || /^off/.test(SHOT) ? pkInit() : Promise.resolve();   /* 설정 장면은 받아 두기 줄이 그려진 뒤 잼 */
