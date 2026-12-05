@@ -257,7 +257,7 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
 .cc .cs{font-size:17px;color:var(--sky);max-width:100%;overflow:hidden;word-break:keep-all;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.cc .ck{font-size:14px;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cc.q{opacity:1;border:3px dashed var(--gold);background:#f2c94c10}.cc.q .qm{font-size:44px;color:var(--gold);line-height:1}.cc.q small{font-size:13px;color:var(--sub)}
 .cc.fill{opacity:1;border:3px solid var(--sky);background:#9be7ff1a}
-.wave{display:flex;align-items:center;gap:3px;height:44px}.wave i{width:6px;border-radius:3px;background:#ffffff33}.cc.lit .wave i{background:var(--sky)}
+.wave{display:flex;align-items:center;justify-content:center;gap:2px;height:44px;max-width:100%;overflow:hidden}.wave i{width:5px;flex:none;border-radius:3px;background:#ffffff33}.cc.lit .wave i{background:var(--sky)}   /* [12-05 사용자] 파형 막대가 네모 칸 밖으로 번지던 것 → 칸 안에서 가운데 · 넘치면 잘라 냄 */
 .cmean{font-size:22px;color:#fff;text-align:center;word-break:keep-all}.cnote{font-size:13px;color:var(--sub)}
 #cPlay{position:absolute;left:16px;top:436px;width:176px;min-height:64px;height:64px;font-size:19px}
 #cPlayN{position:absolute;left:204px;top:456px;font-size:13px;color:var(--sub)}
@@ -456,6 +456,7 @@ const runBW=()=>(tVis()+BL())/S().B-worldLag(performance.now())/1000/S().B;
 const bX=(n,bw)=>RS.FRONT+RG.v*(runG(n.t/S().B)-runG(bw));
 // 점프(§6 · [v1.2] 착지 = 오름·떠 있음·내림 뒤 첫 발 닿음 · 세계 시계로 그림 → 히트스톱 때 같이 멈춤)
 let RJ=null,RLandT=-9,RStumT=-9,RDust=[],RDash=-9,RSurge={base:0,t:-9},RSH={a:0,t:-9},RFR={n:0,slow:0,foreOff:0,farOff:0};
+function songReset(){RJ=null;RLandT=-9;RStumT=-9;RDust=[];RDash=-9;RSurge={base:0,t:-9};RSH={a:0,t:-9};popS=null;spopS=null;for(const id of ['pop','popc','spop'])$(id).style.opacity=0}   // [12-05 사용자] 곡 시작·끝에서 점프·먼지·흔들림·판정 글을 비움(앞 곡 점프가 남아 다음 곡 처음에 캐릭터가 떠 있고 · 곡이 끝난 뒤 「MISS」가 남아 있던 것)
 function nextContact(tw){const B=S().B,p0=Math.floor((runG(tw/B)-RG.G0)*RS.steps+1e-9);for(let t=tw;t<tw+2*B;t+=.001)if(Math.floor((runG(t/B)-RG.G0)*RS.steps+1e-9)>p0)return t;return tw+B/RS.steps}
 function runJump(k,h,leave){if(!RG)return;const tw=runBW()*S().B;let land=nextContact(tw+leave+.15);if(RJ&&tw<RJ.land){h=Math.max(h,RJ.h);land=Math.max(land,RJ.land)}RJ={k,tw0:tw,h0:RJ?runH(tw):0,h,fall0:land-.15,land,f0:fxT}}   /* [12-03 K8] 떠 있는 중 새 점프: 앞 통이 아직 몸 아래면 높이·착지를 낮추지 않음(PERFECT 32 → BAD 16 로 내려앉아 앞 통과 겹치던 것) */
 function runH(tw){const j=RJ;if(!j)return 0;const u=tw-j.tw0;if(u<.05)return j.h0+(j.h-j.h0)*Math.max(0,u)/.05;if(tw<j.fall0)return j.h;const f=(tw-j.fall0)/.15;return f<1?j.h*(1-f*f):0}
@@ -471,7 +472,7 @@ function runDraw(dt,call){runEnsure();const s=S(),B=s.B,th=RUNTH(),bw=runBW(),tw
  // 층(E8 · 띠 캐시 drawImage 층당 1회) · 25ms 넘는 프레임이 3% 넘으면 앞 풀 → 먼 산 순으로 끔
  g.drawImage(RUN._sky(th),0,0);if(!RFR.farOff)RUN.drawLayer(g,'far',RED?0:dist*RUN.SPEED.far+dec*.3,th);RUN.drawLayer(g,'mid',RED?0:dist*RUN.SPEED.mid+dec,th);RUN.drawLayer(g,'near',dist,th,{v});
  const pk=((((RG.G0-Gw)*v)%v)+v)%v;for(let k=-1;k<5;k++){const px=PXc+pk+k*v-v;if(px<-4||px>W+4)continue;RUN.post(g,px,th)}   // 말뚝 = 박마다 몸 앞을 지남
- const fp=footPh(bw);RUN.cart(g,220,96,{call,t:tw,bump:RED?0:(fp<.5?0:1),ci:1});
+ const fp=footPh(bw);RUN.cart(g,214,96,{call,t:tw,bump:RED?0:(fp<.5?0:1),ci:1});   // [12-05 사용자] 명세 x=220 이면 사람이 오른쪽 끝(256)에 닿아 잘려 보임 → 6px 안쪽(통 낙하 자리와는 무관)
  // 통(땅에 붙음 · 판정 전 FRONT 를 넘지 않음 · 수레에서 T−1.5박에 떨어져 0.5박 낙하 → T−1박에 땅)
  const xd=RS.FRONT+1.5*v,rec=window.RUNREC?[]:null;
  for(const n of notes){if(n.t/B<bw-6)continue;const c=BCOL[chunkOf(Math.floor(n.pos/2))%4];let x,yb=GY,a=1;
@@ -596,7 +597,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st2i';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st2j';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -821,7 +822,7 @@ onVP();addEventListener('resize',onVP);if(window.visualViewport)visualViewport.a
 function chunkOf(k){let b=0;for(let i=0;i<S().chunks.length;i++){b+=S().chunks[i][1];if(k<b)return i}return 0}
 // ════════ 판 시작·끝 ════════
 function stopSong(){if(playing&&reps>0&&S())addToday(S().id,reps,STG&&STG.J&&STG.J.kind!=='due'?Math.floor(reps/2):reps);   /* [개인 여정] 다시 들를 곳 판 동전 = 자유 연습 규칙 */   /* [여정 ② · game_v10 v10e E1 과 같게] 판 중간에 그만둬도 실제 지난 반복만 셈 */
- self.dkWake&&dkWake(0);missWatchEnd();if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}playing=false;paused=false;holdPulse(false)}
+ self.dkWake&&dkWake(0);missWatchEnd();if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}playing=false;paused=false;holdPulse(false);songReset()}
 async function start(){if(cal)return;
  if(!LS.has('dkbeat.feel.'+prof)&&!askedCal){openCal('A',true);return}   // 이 장치를 처음 쓰면 🔊 맞추기(전체 화면)
  const s=S();if(s.segs)bossPart(s,0);const NN=songNotes(s),e=s.B/2;stopSong();AC();let buf;try{await actx.resume();buf=await getBuf(s.src)}catch(err){banner('음원을 못 불러왔어요');return}
@@ -845,7 +846,7 @@ async function resumeSong(){if(!paused)return;const buf=await getBuf(S().src);aw
 // 곡 전용 음량(결과 때 곡만 0.3초에 줄여 끔 · 효과음은 master 로 그대로 · 12-03 v7)
 let songG=null;function songGain(){if(songG)try{songG.disconnect()}catch(e){}songG=actx.createGain();songG.connect(master);return songG}
 function fadeSong(){if(!srcNode||!songG)return;const n=srcNode,g=songG,at=actx.currentTime;n.onended=null;g.gain.setValueAtTime(1,at);g.gain.linearRampToValueAtTime(0,at+.3);try{n.stop(at+.32)}catch(e){}srcNode=null}
-function finish(){if(!playing)return;playing=false;self.dkWake&&dkWake(0);fadeSong();missWatchEnd();paused=false;bowT=1.6;holdPulse(false);addToday(S().id,S().cyc*2,STG&&STG.J?0:S().cyc*2);if(!(STG&&STG.J)&&window.DKMem){const n=notes.length||1;DKMem.pass(S().id,(cnt.perfect+cnt.good)/n,'free',extraN>.5*n)}   /* [개인 여정 W-P3] 자유 연습(한 곡·스테이지) 곡 끝 → 표현 기억 칸 · 여정 판은 jSongEnd */if(STG){stSongEnd();return}showResult();if(calAfter){calAfter=false;setTimeout(()=>openCal('A',false),1500)}}
+function finish(){if(!playing)return;playing=false;self.dkWake&&dkWake(0);fadeSong();missWatchEnd();paused=false;bowT=1.6;holdPulse(false);songReset();addToday(S().id,S().cyc*2,STG&&STG.J?0:S().cyc*2);if(!(STG&&STG.J)&&window.DKMem){const n=notes.length||1;DKMem.pass(S().id,(cnt.perfect+cnt.good)/n,'free',extraN>.5*n)}   /* [개인 여정 W-P3] 자유 연습(한 곡·스테이지) 곡 끝 → 표현 기억 칸 · 여정 판은 jSongEnd */if(STG){stSongEnd();return}showResult();if(calAfter){calAfter=false;setTimeout(()=>openCal('A',false),1500)}}
 // ════════ 자동 맞춤(탭 기준 적응 보정 · FEEL_SPEC §4-5 · 실험실 fitPush/ciFinish 와 같은 규칙) ════════
 let fitBuf=[],fitIds=[],fitRun=0,fitLog=[],ciTaps=[],ciDone=false,freeTs=[],extraN=0;   // extraN = 치기 마디에서 음표 없는 자리 탭(여정 관문② ③)
 // ════════ [12-04 늦음] 지연이 8분 하나쯤 모자랄 때(스스로 숨는 오류 · 폰 앱 + 에어팟) ════════
@@ -1547,7 +1548,7 @@ function cDots(Z=QZ){const n=Z.qs.length,mid=Z.kind==='mid',d=$('cDots');d.class
  const hint=mid?(Z.ok>=2?(Z.res.some(v=>v===false)?'통과!':'통과! · 3/3 이면 ★★'):'2개 맞히면 <em>♥</em> +1'):'틀리면 <em>♥</em> −1';
  d.innerHTML=Array.from({length:n},(_,i)=>`<i class="${Z.res[i]===true?'ok':Z.res[i]===false?'no':i===Z.k&&!Z.end?'now':''}"></i>`).join('')+`<span>${hint}</span>`}
 const cHp=()=>{$('cHs').innerHTML=heartsHTML(jHp())};
-const waveH=(n,s)=>'<div class="wave">'+Array.from({length:n},(_,i)=>`<i style="height:${10+Math.round(30*Math.abs(Math.sin(i*1.7+s)))}px"></i>`).join('')+'</div>';
+const waveH=(n,s)=>'<div class="wave">'+Array.from({length:Math.min(n,9)},(_,i)=>`<i style="height:${10+Math.round(30*Math.abs(Math.sin(i*1.7+s)))}px"></i>`).join('')+'</div>';
 const chunkBox=(c,cl='')=>`<div class="cc ${cl}"><div class="cj">${jpHTML(c)}</div>${c.ko_sound?`<div class="cs">${esc(c.ko_sound)}</div>`:''}${c.ko?`<div class="ck">${esc(c.ko)}</div>`:''}</div>`;
 function jQShow(){const Q=QZ.qs[QZ.k],C=info(Q.x).chunks;window.JQ=Q;Q.got=null;Q.t0=performance.now();cHp();cDots();
  const K=$('cKind'),st=$('cStage'),O=$('cOpts'),CD=$('cCards');O.innerHTML='';CD.innerHTML='';O.hidden=CD.hidden=true;$('cPlayN').textContent='몇 번이든 들어요';
@@ -1708,7 +1709,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
  const sk=(now-shake.t)/1000,ka=shake.amp*Math.exp(-sk*1000/V.shDecay),kk=(now-kick.t)/1000,ke=Math.exp(-kk*1000/V.shDecay)*Math.cos(kk*V.shHz*3.14);
  let ox=(ka>.3?Math.sin(sk*V.shHz*6.283)*ka*shake.ax:0)+kick.x*ke,oy=(ka>.3?Math.cos(sk*V.shHz*5.1)*ka*shake.ay:0)+kick.y*ke;
  if(RUNM){const q=now-RSH.t;ox=0;oy=RSH.a*Math.exp(-q/120)*Math.cos(q/1000*2*Math.PI*24)}   // 달리기: 흔들림 세로만 3px · 120ms 감쇠(§7 · 가로 0)
- $('cv').style.transform=Math.abs(ox)+Math.abs(oy)>.3?`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(1.04)`:'';
+ $('cv').style.transform=Math.abs(ox)+Math.abs(oy)>.3?`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px)${RUNM?'':' scale(1.04)'}`:'';   // [12-05 사용자] 달리기 판은 흔들릴 때 4% 키우지 않음(켜졌다 꺼지며 화면이 떨려 보임)
  // 판정 팝(그림 시계 · 히트스톱 동안 가장 큰 순간에 멈춤): v2 2.3 → 0.82(80ms) → 1(60ms) · ±6° → 260ms → 180ms 위로 12px
  if(popS){const e=$('pop'),u=(fxT-popS.t)*1000;let sc=1,o=1,y=0;
    const s0=Math.min(V.popScale,popS.cap),s1=Math.min(1,popS.cap),su=V.popUnder*s1;sc=s1;
