@@ -153,16 +153,16 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
 #frChips{flex:none;display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}#frChips span{font-size:13px;color:var(--gold);border:2px solid #f2c94c66;border-radius:8px;padding:2px 6px;white-space:nowrap;line-height:1.2}
 #frQ{flex:none;font-size:24px;line-height:1.35;margin-top:16px;word-break:keep-all}#frQ em{font-style:normal;color:var(--gold)}
 #frSub{flex:none;font-size:14px;color:var(--sub);margin-top:6px;line-height:1.4;word-break:keep-all}
-#frGrid{flex:none;display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}#frGrid.c2{grid-template-columns:1fr 1fr}
+#frGrid{flex:none;display:grid;grid-template-columns:1fr;gap:10px;margin-top:auto;padding-top:14px}#frGrid.c2   /* 12-05 UI 점검 · 고르는 칸을 「다음」 바로 위(엄지 자리)로 · 물음은 위에 그대로 */{grid-template-columns:1fr 1fr}
 #frGrid button{height:64px;min-height:0;display:flex;align-items:center;gap:8px;padding:0 10px;text-align:left;border-radius:12px;min-width:0}
 #frGrid .fi{flex:none;font-size:22px;line-height:1}#frGrid .fn{flex:1;min-width:0;font-size:17px;color:#fff;white-space:nowrap;line-height:1.2}#frGrid .fn small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
 #frGrid .fk{flex:none;color:var(--gold);font-size:17px;visibility:hidden}
 #frGrid button.on{border-color:var(--gold);background:#5a4630;box-shadow:inset 0 -3px 0 #3a2e20}#frGrid button.on .fk{visibility:visible}
 #frGrid button:disabled,.seg button:disabled{opacity:.45}
-#frHint{flex:none;margin-top:auto;padding:8px 0 6px;font-size:13px;color:var(--sub);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#frHint{flex:none;padding:8px 0 6px;font-size:13px;color:var(--sub);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #first .frFoot{flex:none;padding:0 0 calc(8px + env(safe-area-inset-bottom))}
-@media (max-height:759px){#frGrid button{height:56px}#frQ{margin-top:12px}#frGrid{margin-top:12px;gap:8px}}
-@media (max-height:639px){#frGrid button{height:48px}#frGrid .fn small{display:none}#frQ{font-size:22px;margin-top:8px}#frSub{margin-top:4px}#frGrid{margin-top:10px}#frChips{margin-top:6px}}
+@media (max-height:759px){#frGrid button{height:56px}#frQ{margin-top:12px}#frGrid{padding-top:12px;gap:8px}}
+@media (max-height:639px){#frGrid button{height:48px}#frGrid .fn small{display:none}#frQ{font-size:22px;margin-top:8px}#frSub{margin-top:4px}#frGrid{padding-top:10px}#frChips{margin-top:6px}}
 
 /* ── 넘어가는 막(X2) · 알림 */
 #curtain{position:absolute;inset:0;z-index:50;display:none;pointer-events:none}
@@ -274,7 +274,7 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
 </div>
 <script>
 'use strict';
-const VER = 'h7';
+const VER = 'h8';
 /* ════════ 0. 주소 값 ════════ */
 const QS = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -319,14 +319,14 @@ const EN = {
   '여정': 'Journey', '{r} 장 모두 통과!': '{r} all chapters done!', '지도에서 골라 다시 쳐요': 'Pick any song on the map', '장 {n} · {c}': 'Ch. {n} · {c}', '보스 곡 도전': 'Boss song', '{i}/{n}곡': '{i}/{n} songs', '처음부터': 'From the start',
   '할 수 있는 ': 'learned ', '만난 ': 'seen ', '말 ': 'words ', ' · 약 {m}분': ' · about {m} min', '화면 글과 뜻풀이에 쓰는 말': 'Screen text and meanings',
   '▶ 여정 지도 열기': '▶ Open the map', '{r} 여정 끝 · 골라서 다시 쳐요': '{r} journey done · replay any song', '{r} 여정 끝 · 다음 지역이 열렸어요': '{r} journey done · next region unlocked',
-  '▶ 첫 판 시작': '▶ Start first round', '여정 장 1 · 처음 만난 자리 · 약 1분': 'Journey ch. 1 · First meeting · about 1 min', '▶ 다시 들를 곳부터': '▶ Review first', '{n}곡 · 약 {m}분 → {w}': '{n} songs · about {m} min → {w}',
+  '▶ 첫 판 시작': '▶ Start first round', '여정 장 1 · 처음 만난 자리 · 약 1분': 'Journey ch. 1 · First meeting · about 1 min', '▶ 복습 {n}곡부터': '▶ Review {n} songs', '약 {m}분 → {w}': 'about {m} min → {w}',
   '▶ 더 하기': '▶ Keep going', '▶ 오늘 할 것': '▶ Today\'s practice', '{w} · 약 {m}분': '{w} · about {m} min', '마지막 곡 이어 하기': 'Continue last song', '여정 장 {n} · 보스 곡': 'Journey ch. {n} · boss song', '여정 장 {n} · {i}/{t}곡부터': 'Journey ch. {n} · from song {i}/{t}', '여정 장 {n} · {t}곡': 'Journey ch. {n} · {t} songs',
   '첫 판은 1분이면 돼요': 'The first round takes 1 minute', '말 {n}개 만났어요! 내일 또 오면 불이 켜져요': 'You met {n} words! Come back tomorrow to light them up', '오늘 몫 끝! 내일 또 봐요': 'Done! See you tomorrow', '다시 왔네요! 반가워요': 'Welcome back!', '오늘도 톡톡 쳐 볼까요': 'Ready to tap today?', '한 곡만 더!': 'One more song!', '{n}곡만 더!': '{n} more songs!',
   '처음 만남': 'First meeting', '나의 하루': 'My day', '가게에서': 'At the shop', '식당에서': 'At a restaurant', '길·교통': 'Streets & transit', '날씨·몸': 'Weather & body', '약속·이유': 'Plans & reasons',
   '하루 목표': 'Daily goal', '오늘 고리가 꽉 차는 반복 수': 'Reps that fill today\'s ring', '가볍게': 'Light', '보통': 'Normal', '열심히': 'Hard', '약 3분': '~3 min', '약 6분': '~6 min', '약 13분': '~13 min',
   '설명 말': 'Language for explanations', '배울 말': 'Language to learn', '일본어': 'Japanese', '한국어': 'Korean', '영어': 'English', '준비 중': 'coming soon', '다른 말은 준비 중이에요': 'More languages are coming',
   '알림 시각': 'Daily reminder', '앱에서만 울려요 · 웹에서는 기록만 해 둬요': 'Rings only in the app · the web version just remembers it', '안 받기': 'Off', '아침 8시': '8 am', '저녁 8시': '8 pm', '밤 10시': '10 pm',
-  '이어폰 맞추기': 'Earphone sync', '지금 {p} · {a}ms': 'Now {p} · {a}ms', '아직 안 맞췄어요 · 소리가 늦으면 여기서': 'Not synced yet · tap here if the sound lags', '📱 스피커': '📱 Speaker', '🎧 유선': '🎧 Wired', '🎧 블루투스': '🎧 Bluetooth',
+  '이어폰 맞추기': 'Earphone sync', '지금 {p} · 맞춰 둠': 'Now {p} · synced', '아직 안 맞췄어요 · 소리가 늦으면 여기서': 'Not synced yet · tap here if the sound lags', '📱 스피커': '📱 Speaker', '🎧 유선': '🎧 Wired', '🎧 블루투스': '🎧 Bluetooth',
   '손맛 미세 조정': 'Feel tuning', '흔들림·진동·효과음 세기': 'Shake · vibration · sound level', '홈 효과음': 'Home sounds', '버튼·고리 소리': 'Buttons and ring', '홈 진동': 'Home vibration', '버튼을 누를 때': 'When pressing buttons', '켬': 'On', '끔': 'Off',
   '도움말': 'Help', '치는 법 · 판정 · 하트 · 이어폰': 'How to tap · judging · hearts · earphones',
   '여정 소리 받아 두기': 'Download journey audio', '지금 와이파이가 아니에요 · 데이터가 쓰여요': 'Not on Wi-Fi · this uses mobile data', '받기': 'Get', '이어 받기': 'Resume', '지우기': 'Delete',
@@ -468,7 +468,7 @@ function todayPlan(P) {
     const where = P.j.done ? '' : P.j.kind === 'boss' ? tf('여정 장 {n} · 보스 곡', { n }) : P.j.i > 0 ? tf('여정 장 {n} · {i}/{t}곡부터', { n, i: P.j.i + 1, t: P.j.n }) : tf('여정 장 {n} · {t}곡', { n, t: P.j.n });
     if (P.j.done) { a = t('▶ 여정 지도 열기'); b = tf(JREG === 'N1' ? '{r} 여정 끝 · 골라서 다시 쳐요' : '{r} 여정 끝 · 다음 지역이 열렸어요', { r: JREG }); href = LINKS.map; }
     else if (first) { a = t('▶ 첫 판 시작'); b = t('여정 장 1 · 처음 만난 자리 · 약 1분'); }
-    else if (P.dueN > 0) { a = t('▶ 다시 들를 곳부터'); b = tf('{n}곡 · 약 {m}분 → {w}', { n: P.dueN, m: Math.ceil(P.dueN * SONG_MIN), w: where }); href = LINKS.jdue; }
+    else if (P.dueN > 0) { a = tf('▶ 복습 {n}곡부터', { n: P.dueN }); b = tf('약 {m}분 → {w}', { m: Math.ceil(P.dueN * SONG_MIN), w: where }); href = LINKS.jdue; }   /* 12-05 UI 점검 · 「다시 들를 곳」은 지도에서 설명한 뒤에만 · 홈은 하는 일(복습 n곡)로 */
     else if (done) { a = t('▶ 더 하기'); b = where; }
     else { a = t('▶ 오늘 할 것'); b = tf('{w} · 약 {m}분', { w: where, m: mins }); }
   } else {
@@ -845,7 +845,7 @@ function setUI() {
   for (const b of $('remSeg').children) b.className = b.dataset.r === P.set.remind ? 'on' : '';
   $('tgSnd').textContent = t(P.set.snd ? '켬' : '끔'); $('tgSnd').className = 'tog' + (P.set.snd ? ' on' : '');
   $('tgVib').textContent = t(P.set.vib ? '켬' : '끔'); $('tgVib').className = 'tog' + (P.set.vib ? ' on' : '');
-  $('calV').textContent = P.feel ? tf('지금 {p} · {a}ms', { p: t(PROF_NAME[P.feel.prof] || P.feel.prof), a: (P.feel.A >= 0 ? '+' : '') + Math.round(P.feel.A) }) : t('아직 안 맞췄어요 · 소리가 늦으면 여기서');
+  $('calV').textContent = P.feel ? tf('지금 {p} · 맞춰 둠', { p: t(PROF_NAME[P.feel.prof] || P.feel.prof) }) : t('아직 안 맞췄어요 · 소리가 늦으면 여기서');   /* 12-05 UI 점검 · ms 수치는 「이어폰 맞추기」 안에서만 */
 }
 function saveSet() { STORE.set('dkbeat.set', P.set); P = readProfile(STORE, NOW()); P.mem = memOf(); ringAnim = null; applyLang(); homeUI(); setRing(P.todayN); setUI(); if ($('set').classList.contains('on')) pkUI(); }
 $('hSet').addEventListener('click', () => { audioOn(); setUI(); ov('set', true); pkInit(); });
