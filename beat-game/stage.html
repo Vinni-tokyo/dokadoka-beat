@@ -594,7 +594,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st2f';
+const DEV=/[?&]dev=1/.test(location.search),VER='st2g';
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -1286,6 +1286,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&!
 //  열림 = 앞 지역의 장을 모두 넘음(저장된 chapter ≥ 그 지도 장 수) · 지도 위 지역 칩으로 오감 · 잠긴 지역은 🔒
 //  REGIONS · RLV 는 곡 목록(SET_LISTS) 옆에 있음
 const RK='dkbeat.journey.region',JTAB='dkbeat.journey.tab',JMAPS={};
+const JOPEN=true;   // [임시 · 12-05 사용자 요청 · 앱 세션 패치] 지역·장·스테이지·보스 잠금을 모두 풀어 둠(재접속 때 여정이 처음으로 돌아가는 문제를 살피는 동안) · 되돌릴 때 false 로
 const jKey=r=>r==='N5'?'dkbeat.journey':'dkbeat.journey.'+RLV(r);
 let REG=LS.get(RK,'N5'),JK=jKey(REG);if(!REGIONS.includes(REG)){REG='N5';JK=jKey(REG)}
 let JMAP={region:REG,rboss:{title:'',n:0},chapters:[]};
@@ -1295,7 +1296,7 @@ const jLoad=()=>{const x=LS.get(JK,null);return x&&x.v===2?Object.assign(J0(),x)
 let J=jLoad(),QZ=null,QA=null,JRP=null,mSel=null,mOpen=null,mCoin0=null,qTm=0;
 let JLOG=window.JLOG=LS.get(JK+'.log',[]);
 const jRegDone=r=>{const m=JMAPS[r],x=LS.get(jKey(r),null);return !!m&&!!x&&x.v===2&&(x.chapter|0)>=m.chapters.length};
-const jRegOpen=r=>{const i=REGIONS.indexOf(r);return !!JMAPS[r]&&(i===0||jRegDone(REGIONS[i-1]))};
+const jRegOpen=r=>{const i=REGIONS.indexOf(r);return !!JMAPS[r]&&(JOPEN||i===0||jRegDone(REGIONS[i-1]))};
 function jRegion(r,quiet){if(!JMAPS[r])return false;REG=r;JK=jKey(r);JMAP=JMAPS[r];NCH=JMAP.chapters.length;J=jLoad();JLOG=window.JLOG=LS.get(JK+'.log',[]);mSel=null;mOpen=null;
  if(!quiet&&!SHOT){LS.set(RK,r);jlog({why:'region',region:r});jSave()}return true}
 function jSave(){if(SHOT)return;J.cp=J.run?{stage:J.stage,song:J.run.cpI||0}:{stage:J.stage,song:0};LS.set(JK,J);LS.set(JK+'.log',JLOG.slice(-300))}
@@ -1376,7 +1377,7 @@ function jMap(){stopSong();if(STG)stEnd();['result','pause','sheet','inter','lis
  $('playv').hidden=true;$('pick').hidden=true;$('map').hidden=false;LS.set(JTAB,'map');const t=jTarget();if(!mSel||mSel.stale){mSel=t?{ch:t.ch,k:t.k}:null;mOpen=t?t.ch:NCH-1}jMapUI()}
 function mToast(s){const e=$('mToast');e.textContent=s;e.classList.add('on');clearTimeout(mToast.t);mToast.t=setTimeout(()=>e.classList.remove('on'),1600)}
 function mShake(e){if(!RED)e.animate([{transform:'translateX(0)'},{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}],{duration:120*2})}
-function nodeState(c,k){const done=k==='b'?!!J.boss[c]:!!J.done[jStages(c)[k]],t=jTarget(),cur=!!t&&t.ch===c&&t.k===k;return done?'done':cur?'cur':'lock'}
+function nodeState(c,k){const done=k==='b'?!!J.boss[c]:!!J.done[jStages(c)[k]],t=jTarget(),cur=!!t&&t.ch===c&&t.k===k;return done?'done':cur?'cur':JOPEN?'open':'lock'}
 function jMapUI(){const t=jTarget(),R=J.run;const M=window.DKMem;$('mStat').textContent=`장 ${Math.min(J.chapter+1,NCH)}/${NCH} · ★ ${jStars()}/${NCH*2*3}`+(M?` · 말 ${M.count().lit}`:'');{const e=$('mTop');if(innerWidth<380||e.scrollWidth>e.clientWidth+1)$('mStat').textContent=$('mStat').textContent.replace(/ · /g,'·').replace(/★ /,'★')}   // [개인 여정 §4-1] 「말 N」 = 켜진(다른 날 다시 맞힌) 말 수$('mToday').textContent='×'+today();
  $('mHpL').textContent=J.chapter<NCH?'장 '+(J.chapter+1):REG;$('mHs').innerHTML=heartsHTML(J.heart);
  $('mRegT').textContent=REG;{const e=$('mReg');e.innerHTML='';REGIONS.forEach(r=>{if(!JMAPS[r])return;const b=document.createElement('button'),op=jRegOpen(r),dn=jRegDone(r);b.className=(r===REG?'on':'')+(op?'':' lk')+(dn?' dn':'');b.textContent=(op?'':'🔒 ')+r+(dn?' ✓':'');b.setAttribute('aria-label',r+' 여정'+(op?'':' · 잠김'));
@@ -1384,8 +1385,8 @@ function jMapUI(){const t=jTarget(),R=J.run;const M=window.DKMem;$('mStat').text
  {const c=coins(),e=$('mCoinN');if(mCoin0==null||mCoin0>=c||RED||SHOT)e.textContent=fmtN(c);else{const a=mCoin0,t0p=performance.now(),f=now=>{const u=Math.min(1,(now-t0p)/600);e.textContent=fmtN(Math.round(a+(c-a)*eOut(u)));if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f);
    const p=document.createElement('em');p.textContent='+'+fmtN(c-a);$('mCoin').appendChild(p);p.animate([{transform:'translate(-50%,0)',opacity:1},{transform:'translate(-50%,-12px)',opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>p.remove()}mCoin0=c}
  const box=$('mList');box.innerHTML='';
- JMAP.chapters.forEach((ch,c)=>{const L=jStages(c),st=L.reduce((a,id)=>a+(J.done[id]||0),0),open=c===mOpen&&c<=J.chapter;
-  if(!open){const d=document.createElement('div'),dn=!!J.boss[c],lk=c>J.chapter;d.className='mchC'+(dn?' done':'');
+ JMAP.chapters.forEach((ch,c)=>{const L=jStages(c),st=L.reduce((a,id)=>a+(J.done[id]||0),0),open=c===mOpen&&(JOPEN||c<=J.chapter);
+  if(!open){const d=document.createElement('div'),dn=!!J.boss[c],lk=!JOPEN&&c>J.chapter;d.className='mchC'+(dn?' done':'');
    const cm=lk?null:memCh(c),cw=cm?`${lampH(cm.open?2:dn?1:0,cm.due>0)}말 ${cm.lit}/${cm.m} · `:'';   // [개인 여정 §4-1] 접힌 장 = 등(장 불빛) + 「말 a/b」 · 다시 들를 차례면 하늘 점선 테
    d.innerHTML=dn?`<span class="seal">${c+1}</span><b>장 ${c+1} · ${esc(ch.name)}</b><small>${cw}<span class="stx">★ ${st}/${L.length*3}</span>${cm?'':' · 보스 ✓'}</small>`:lk?`🔒 <b>장 ${c+1} · ${esc(ch.name)}</b><small>스테이지 ${L.length} + 보스</small>`:`<span class="seal">${c+1}</span><b>장 ${c+1} · ${esc(ch.name)}</b><small>${cw}★ ${st}/${L.length*3}</small>`;
    if(cm){box.appendChild(d);const bb=d.querySelector('b'),sm=d.querySelector('small');if(bb.scrollWidth>bb.clientWidth)sm.innerHTML=sm.innerHTML.replace(/★ /,'★');if(bb.scrollWidth>bb.clientWidth)sm.innerHTML=`${lampH(cm.open?2:dn?1:0,cm.due>0)}말 ${cm.lit}/${cm.m}`}   // 좁은 폰: 장 이름이 잘리면 ★ 칸을 줄이고 → 그래도 잘리면 「말 a/b」만(반복 > 말 > 별 · G4)

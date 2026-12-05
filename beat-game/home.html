@@ -236,7 +236,7 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
    <div class="row"><div class="rt">홈 진동<small>버튼을 누를 때</small></div><button class="tog" id="tgVib">켬</button></div>
    <button class="row" id="toHelp"><span class="rt">도움말<small>치는 법 · 판정 · 하트 · 이어폰</small></span><span class="ar">›</span></button>
    <div class="row" id="pk" hidden><div class="rt">여정 소리 받아 두기<small id="pkS"></small><small id="pkW" class="wn" hidden>지금 와이파이가 아니에요 · 데이터가 쓰여요</small></div><button class="tog" id="pkB">받기</button><div id="pkBar" hidden><i id="pkI"></i></div></div>
-   <div class="row"><div class="rt">시험 중인 것<small>아직 다듬는 중이에요</small></div><button class="tog" data-go="v10">새 판</button><button class="tog" data-go="ml">다국어</button></div>
+   <div class="row"><div class="rt">시험 중인 것<small>아직 다듬는 중이에요</small></div><button class="tog" data-go="v10">새 판</button><button class="tog" data-go="ml">다국어</button><button class="tog" data-go="book">책 읽기</button></div>
    <button class="row danger gapT" id="toWipe"><span class="rt">기록 지우기<small>반복 수·여정·최고 점수를 모두 지워요</small></span><span class="ar">›</span></button>
    <div class="foot">기록은 이 폰 안에만 저장돼요. 밖으로 보내지 않아요.<br><span id="sVer"></span></div>
   </div>
@@ -332,7 +332,7 @@ const EN = {
   '받는 중 · {a} / {b} · 화면을 켜 두세요': 'Downloading · {a} / {b} · keep the screen on', '인터넷 없이 여정 OK · N5 {n}곡 {b}': 'Journey works offline · N5 {n} songs {b}', '인터넷이 있을 때 받을 수 있어요': 'Available when you are online',
   '{f}개 못 받았어요{full} · 남은 약 {b}': '{f} files failed{full} · about {b} left', '(폰 저장 공간 부족)': ' (phone storage full)', 'N5 여정 {n}곡 · 약 {b}{tot} · 와이파이에서 권해요': 'N5 journey {n} songs · about {b}{tot} · Wi-Fi recommended', '(전체 {b})': ' (total {b})',
   '받아 둔 여정 소리를 지웠어요': 'Downloaded journey audio deleted', '인터넷 없이 여정 OK': 'Journey works offline',
-  '시험 중인 것': 'Experimental', '아직 다듬는 중이에요': 'Still being polished', '새 판': 'New', '다국어': 'Multi',
+  '시험 중인 것': 'Experimental', '아직 다듬는 중이에요': 'Still being polished', '새 판': 'New', '다국어': 'Multi', '책 읽기': 'Book',
   '기록 지우기': 'Erase records', '반복 수·여정·최고 점수를 모두 지워요': 'Clears reps, journey and best scores', '기록은 이 폰 안에만 저장돼요. 밖으로 내보내지 않아요.': 'Records stay on this phone. Nothing is sent out.', '기록은 이 폰 안에만 저장돼요. 밖으로 보내지 않아요.': 'Records stay on this phone. Nothing is sent out.',
   '먼저 듣고, 다음 마디에 쳐요': 'Listen first, then tap on the next bar', '원어민이 말하는 박을 듣고, 바로 다음 마디에 같은 박으로 화면 아래를 톡 쳐요.': 'Listen to the native speaker\'s beat, then tap the bottom of the screen on the same beat in the next bar.', '듣기': 'Listen', '치기': 'Tap',
   '딱 맞을수록 좋은 판정': 'The closer, the better', '놓쳐도 점수가 깎이지 않아요. 치면서 소리 내어 따라 말하면 더 좋아요.': 'Misses never cost points. Saying the words out loud as you tap works even better.',
@@ -448,12 +448,12 @@ function dueOf() { const M = window.DKMem; if (!M) return 0; try { return (STORE
 
 /* ════════ 3. 누르면 가는 곳(A) — 꼬리 from=home · go=1 · tab=map · cal=1 (받는 쪽 W1~W4) ════════
    ?v= = 각 판 파일의 메뉴 줄이 쓰는 값과 같게(예: index.html 메뉴의 baseball.html?v=10g) · 판 VER 이 바뀌면 이 한 곳만 고친다 */
-const PV = { index: '9e', stage: 'st2f', baseball: '10g', brush: '1', v10: '10y', ml: 'ml4' };
+const PV = { index: '9e', stage: 'st2g', baseball: '10g', brush: '1', v10: '10y', ml: 'ml4', book: 'bk1' };
 const pageUrl = (f, q) => f + '.html?v=' + PV[f] + '&from=home' + (q ? '&' + q : '');
 const LINKS = {
   beat: pageUrl('index'), bb: pageUrl('baseball'), brush: pageUrl('brush'),
   map: pageUrl('stage', 'tab=map'), jgo: pageUrl('stage', 'go=1'), jdue: pageUrl('stage', 'go=1&due=1'), lastgo: pageUrl('index', 'go=1'),
-  cal: pageUrl('index', 'cal=1'), feel: 'lab/feel_lab.html?from=home.html', v10: pageUrl('v10'), ml: pageUrl('ml')
+  cal: pageUrl('index', 'cal=1'), feel: 'lab/feel_lab.html?from=home.html', v10: pageUrl('v10'), ml: pageUrl('ml'), book: pageUrl('book')
 };
 /* 실험 페이지 todayPlan 그대로 */
 function todayPlan(P) {
