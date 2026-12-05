@@ -112,11 +112,12 @@ button:disabled{opacity:.45}
 .lvs{display:flex;gap:6px;margin:12px 16px 0;flex-wrap:wrap}
 .lvs span{font-size:13px;padding:3px 10px;border-radius:12px;border:1px solid #ffffff33;color:var(--sub)}.lvs span.on{border-color:var(--gold);color:var(--gold)}
 #books{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;margin:12px 16px 0;padding-bottom:8px}
-.bk{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;min-height:132px;padding:12px;border-radius:14px;text-align:left;font-size:14px;line-height:1.3}
-.bk b{font-weight:normal;font-size:22px;color:var(--gold);line-height:1.1}.bk small{font-size:13px;color:var(--sub)}.bk .nx{margin-top:auto;color:var(--gold)}
-.bk{position:relative}.bk .stamp{position:absolute;right:6px;top:50%;width:52px;height:52px;border-radius:50%;border:3px solid var(--gold);background:#2b1d2ef2;color:var(--gold);font-size:13px;font-style:normal;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;transform:translateY(-50%) rotate(-10deg);word-break:keep-all}
-.bk.done b,.bk.done small{max-width:calc(100% - 52px)}   /* 세 쪽 다 읽으면 완독 도장(home 도장과 같은 꼴) */
-.bk.soon{background:#ffffff08;border:2px dashed #ffffff22;box-shadow:none;align-items:center;justify-content:center;color:var(--sub);cursor:default}
+/* 책 카드는 #books 안에서만(12-05 사용자: 본문 글 덩어리도 .bk 라 카드 모양(132 상자)이 입혀져 글이 깨졌음) */
+#books .bk{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;min-height:132px;padding:12px;border-radius:14px;text-align:left;font-size:14px;line-height:1.3}
+#books .bk b{font-weight:normal;font-size:22px;color:var(--gold);line-height:1.1}#books .bk small{font-size:13px;color:var(--sub)}#books .bk .nx{margin-top:auto;color:var(--gold)}
+#books .bk{position:relative}#books .bk .stamp{position:absolute;right:6px;top:50%;width:52px;height:52px;border-radius:50%;border:3px solid var(--gold);background:#2b1d2ef2;color:var(--gold);font-size:13px;font-style:normal;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;transform:translateY(-50%) rotate(-10deg);word-break:keep-all}
+#books .bk.done b,#books .bk.done small{max-width:calc(100% - 52px)}   /* 세 쪽 다 읽으면 완독 도장(home 도장과 같은 꼴) */
+#books .bk.soon{background:#ffffff08;border:2px dashed #ffffff22;box-shadow:none;align-items:center;justify-content:center;color:var(--sub);cursor:default}
 .sfoot{flex:none;padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
 #shGo{width:100%;min-height:64px;font-size:22px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}#shGo small{font-size:14px;color:#e6f5e0}
 /* 들머리(책 화면) */
@@ -133,7 +134,7 @@ button:disabled{opacity:.45}
 #bkDots i.chk{width:auto;height:auto;border:0;background:none;color:var(--gold);font-size:15px}   /* 12-05 2단계 · 읽은 쪽은 「1쪽 ✓」(시안 §2) */
 .readn{margin-top:10px;font-size:13px;color:var(--sub);text-align:center;padding:0 16px}
 .cbtns{margin-top:auto;flex:none;width:100%;padding:12px 16px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}   /* 12-05 2단계 · 흐름 안에 두어 낮은 화면(560)에서 글과 안 겹치게 */
-@media (max-height:620px){.cpanel{height:120px;margin-top:6px}.cpanel .tj{font-size:26px}.story{-webkit-line-clamp:3;margin-top:8px}#bkDots{margin-top:12px}.bk{min-height:104px}}
+@media (max-height:620px){.cpanel{height:120px;margin-top:6px}.cpanel .tj{font-size:26px}.story{-webkit-line-clamp:3;margin-top:8px}#bkDots{margin-top:12px}#books .bk{min-height:104px}}
 #cRead{width:100%;min-height:48px;font-size:18px;background:var(--panel2)}#cRead.off{opacity:.4}#cRead small{display:block;font-size:12px;color:var(--sub)}
 #cGo{min-height:64px;font-size:24px;border-radius:16px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -170,7 +171,7 @@ button:disabled{opacity:.45}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const Q=new URLSearchParams(location.search);
-const VER='bk6';window.BOOK_VER=VER;   // 12-05 메뉴 재정리 2단계(책장 · bk6 = 완독 도장) · home.html PV.book 과 같게
+const VER='bk7';window.BOOK_VER=VER;   // 12-05 메뉴 재정리 2단계(책장 · bk6 = 완독 도장 · bk7 = 책 카드 CSS 가 본문 덩어리를 덮던 것 고침) · home.html PV.book 과 같게
 const BOOK_ID=Q.get('book')||'kasajizo-01',FROM_HOME=Q.get('from')==='home',SHOT=Q.get('shot')||'',DEV=Q.get('dev')==='1';
 const RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ── 저장 칸(stage.html 588–597 그대로 · 여기서는 feel 을 읽기만 한다 · 쓰는 열쇠는 dkbeat.book.<책id> 하나)

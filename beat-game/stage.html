@@ -596,7 +596,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st2k';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st2l';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -821,7 +821,7 @@ onVP();addEventListener('resize',onVP);if(window.visualViewport)visualViewport.a
 function chunkOf(k){let b=0;for(let i=0;i<S().chunks.length;i++){b+=S().chunks[i][1];if(k<b)return i}return 0}
 // ════════ 판 시작·끝 ════════
 function stopSong(){if(playing&&reps>0&&S())addToday(S().id,reps,STG&&STG.J&&STG.J.kind!=='due'?Math.floor(reps/2):reps);   /* [개인 여정] 다시 들를 곳 판 동전 = 자유 연습 규칙 */   /* [여정 ② · game_v10 v10e E1 과 같게] 판 중간에 그만둬도 실제 지난 반복만 셈 */
- self.dkWake&&dkWake(0);missWatchEnd();if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}playing=false;paused=false;holdPulse(false);songReset()}
+ self.dkWake&&dkWake(0);missWatchEnd();if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}playing=false;paused=false;SM.v=SM.last=null;holdPulse(false);songReset()}   // [12-05 사용자 · 앱 세션] ↺ 로 곡 중간에 다시 시작하면 그림 시계(SM.last · 뒤로 안 감)가 안 풀려 새 음원이 그 시각을 지날 때까지 캐릭터가 멈춰 있었음 → 멈출 때 바로 비움
 async function start(){if(cal)return;
  if(!LS.has('dkbeat.feel.'+prof)&&!askedCal){openCal('A',true);return}   // 이 장치를 처음 쓰면 🔊 맞추기(전체 화면)
  const s=S();if(s.segs)bossPart(s,0);const NN=songNotes(s),e=s.B/2;stopSong();AC();let buf;try{await actx.resume();buf=await getBuf(s.src)}catch(err){banner('음원을 못 불러왔어요');return}
