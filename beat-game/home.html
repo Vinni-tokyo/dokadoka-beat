@@ -298,7 +298,7 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
 </div>
 <script>
 'use strict';
-const VER = 'h22';   /* 12-06 · 독서 bk10(영어 쪽 고르기 창 제목) 연결 · h21 = bk9(멈춤·반복·속도·단어장·쪽 고르기) */
+const VER = 'h23';   /* 12-06 · 큰 단추 「오늘의 여정」은 늘 여정으로(자유 연습 기록만 있어도 index 로 안 보냄) · h22 = 독서 bk10 연결 */
 /* ════════ 0. 주소 값 ════════ */
 const QS = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -346,7 +346,7 @@ const EN = {
   ' · 할 수 있는 말 {n}': ' · learned {n} words', ' · 만난 말 {n}': ' · seen {n} words', ' · 약 {m}분': ' · about {m} min', '화면 글과 뜻풀이에 쓰는 말': 'Screen text and meanings',
   '▶ 여정 지도 열기': '▶ Open the map', '{r} 여정 끝 · 골라서 다시 쳐요': '{r} journey done · replay any song', '{r} 여정 끝 · 다음 지역이 열렸어요': '{r} journey done · next region unlocked',
   '▶ 첫 판 시작': '▶ Start first round', '여정 장 1 · 처음 만난 자리 · 약 1분': 'Journey ch. 1 · First meeting · about 1 min', '▶ 복습 {n}곡부터': '▶ Review {n} songs', '약 {m}분 → {w}': 'about {m} min → {w}',
-  '▶ 더 하기': '▶ Keep going', '더 하기': 'Keep going', '첫 판': 'First round', '복습 {n}곡부터': 'Review {n} songs first', '▶ 오늘의 여정': '▶ Today\'s journey', '{w} · 약 {m}분': '{w} · about {m} min', '마지막 곡 이어 하기': 'Continue last song', '장 {n} · {c} · 보스 곡': 'Ch. {n} · {c} · boss song', '장 {n} · {c} · {i}/{t}곡': 'Ch. {n} · {c} · song {i}/{t}', '장 {n} · {c} · {t}곡': 'Ch. {n} · {c} · {t} songs',
+  '▶ 더 하기': '▶ Keep going', '더 하기': 'Keep going', '첫 판': 'First round', '복습 {n}곡부터': 'Review {n} songs first', '▶ 오늘의 여정': '▶ Today\'s journey', '{w} · 약 {m}분': '{w} · about {m} min', '장 {n} · {c} · 보스 곡': 'Ch. {n} · {c} · boss song', '장 {n} · {c} · {i}/{t}곡': 'Ch. {n} · {c} · song {i}/{t}', '장 {n} · {c} · {t}곡': 'Ch. {n} · {c} · {t} songs',
   '첫 판은 1분이면 돼요': 'The first round takes 1 minute', '말 {n}개 만났어요! 내일 또 오면 불이 켜져요': 'You met {n} words! Come back tomorrow to light them up', '오늘 몫 끝! 내일 또 봐요': 'Done! See you tomorrow', '다시 왔네요! 반가워요': 'Welcome back!', '오늘도 톡톡 쳐 볼까요': 'Ready to tap today?', '한 곡만 더!': 'One more song!', '{n}곡만 더!': '{n} more songs!',
   '처음 만남': 'First meeting', '나의 하루': 'My day', '가게에서': 'At the shop', '식당에서': 'At a restaurant', '길·교통': 'Streets & transit', '날씨·몸': 'Weather & body', '약속·이유': 'Plans & reasons',
   '하루 목표': 'Daily goal', '오늘 고리가 꽉 차는 반복 수': 'Reps that fill today\'s ring', '가볍게': 'Light', '보통': 'Normal', '열심히': 'Hard', '약 3분': '~3 min', '약 6분': '~6 min', '약 13분': '~13 min',
@@ -494,32 +494,27 @@ const PV = { index: '9f', stage: 'st2l', mini: '1', v10: '10z', ml: 'ml5', book:
 const pageUrl = (f, q) => f + '.html?v=' + PV[f] + '&from=home' + (q ? '&' + q : '');
 const LINKS = {
   beat: pageUrl('index'), mini: pageUrl('mini'), book: pageUrl('book'),
-  map: pageUrl('stage', 'tab=map'), jgo: pageUrl('stage', 'go=1'), jdue: pageUrl('stage', 'go=1&due=1'), lastgo: pageUrl('index', 'go=1'),
+  map: pageUrl('stage', 'tab=map'), jgo: pageUrl('stage', 'go=1'), jdue: pageUrl('stage', 'go=1&due=1'),
   cal: pageUrl('index', 'cal=1'), feel: 'lab/feel_lab.html?from=home.html', look: pageUrl('index', 'look=1'), v10: pageUrl('v10'), ml: pageUrl('ml')
 };
 /* 실험 페이지 todayPlan 그대로 */
 function todayPlan(P) {
   const remain = Math.max(0, P.set.goal - P.todayN), songs = Math.ceil(remain / SONG_REPS), mins = Math.max(1, Math.ceil(songs * SONG_MIN));
   const first = !P.total && !P.j.has && !P.last, done = P.todayN >= P.set.goal;
-  const useJ = P.j.has || !P.last;
-  let a, b, href;
-  if (useJ) {
-    href = LINKS.jgo;
-    /* 12-05 메뉴 재정리: 여정 줄이 없어져 큰 단추 아래 글에 「장 n · 장 이름 · 곡 · 하트」를 다 담는다 */
-    const n = P.j.ch + 1, c = (JREG === 'N5' ? '' : JREG + ' ') + t(JMAP[Math.min(P.j.ch, JMAP.length - 1)].name);
-    const hearts = ' · ' + '♥'.repeat(clamp(P.j.heart | 0, 0, JMAXH)) + '♡'.repeat(JMAXH - clamp(P.j.heart | 0, 0, JMAXH));
-    const where = P.j.done ? '' : P.j.kind === 'boss' ? tf('장 {n} · {c} · 보스 곡', { n, c }) : P.j.i > 0 ? tf('장 {n} · {c} · {i}/{t}곡', { n, c, i: P.j.i + 1, t: P.j.n }) : tf('장 {n} · {c} · {t}곡', { n, c, t: P.j.n });
-    /* 12-05 사용자: 큰 단추 글은 언제나 「▶ 오늘의 여정」 · 상태(첫 판 · 복습 · 더 하기 · 여정 끝)는 아래 작은 글로 */
-    a = t('▶ 오늘의 여정');
-    if (P.j.done) { b = tf(JREG === 'N1' ? '{r} 여정 끝 · 골라서 다시 쳐요' : '{r} 여정 끝 · 다음 지역이 열렸어요', { r: JREG }); href = LINKS.map; }
-    else if (first) { b = t('첫 판') + ' · ' + t('여정 장 1 · 처음 만난 자리 · 약 1분'); }
-    else if (P.dueN > 0) { b = tf('복습 {n}곡부터', { n: P.dueN }) + ' · ' + tf('약 {m}분 → {w}', { m: Math.ceil(P.dueN * SONG_MIN), w: where }) + hearts; href = LINKS.jdue; }   /* 12-05 UI 점검 · 「다시 들를 곳」은 지도에서 설명한 뒤에만 · 홈은 하는 일(복습 n곡)로 */
-    else if (done) { b = t('더 하기') + ' · ' + where + hearts; }
-    else { b = tf('{w} · 약 {m}분', { w: where, m: mins }) + hearts; }
-  } else {
-    href = LINKS.lastgo;
-    a = t('▶ 오늘의 여정'); b = (done ? t('더 하기') + ' · ' : '') + t('마지막 곡 이어 하기') + (done ? '' : tf(' · 약 {m}분', { m: mins }));
-  }
+  /* 12-06 h23 사용자: 큰 단추는 글대로 늘 여정(stage.html)으로. 전에는 여정 기록이 없고 자유 연습 기록만 있으면 글은 「오늘의 여정」인데
+     자유 연습(index.html?go=1 · 멈춤 메뉴에 「스테이지 나가기」·「홈」이 없음)으로 보내서 앱에서 지도로 갈 길이 없었다 */
+  let b, href = LINKS.jgo;
+  /* 12-05 메뉴 재정리: 여정 줄이 없어져 큰 단추 아래 글에 「장 n · 장 이름 · 곡 · 하트」를 다 담는다 */
+  const n = P.j.ch + 1, c = (JREG === 'N5' ? '' : JREG + ' ') + t(JMAP[Math.min(P.j.ch, JMAP.length - 1)].name);
+  const hearts = ' · ' + '♥'.repeat(clamp(P.j.heart | 0, 0, JMAXH)) + '♡'.repeat(JMAXH - clamp(P.j.heart | 0, 0, JMAXH));
+  const where = P.j.done ? '' : P.j.kind === 'boss' ? tf('장 {n} · {c} · 보스 곡', { n, c }) : P.j.i > 0 ? tf('장 {n} · {c} · {i}/{t}곡', { n, c, i: P.j.i + 1, t: P.j.n }) : tf('장 {n} · {c} · {t}곡', { n, c, t: P.j.n });
+  /* 12-05 사용자: 큰 단추 글은 언제나 「▶ 오늘의 여정」 · 상태(첫 판 · 복습 · 더 하기 · 여정 끝)는 아래 작은 글로 */
+  const a = t('▶ 오늘의 여정');
+  if (P.j.done) { b = tf(JREG === 'N1' ? '{r} 여정 끝 · 골라서 다시 쳐요' : '{r} 여정 끝 · 다음 지역이 열렸어요', { r: JREG }); href = LINKS.map; }
+  else if (first) { b = t('첫 판') + ' · ' + t('여정 장 1 · 처음 만난 자리 · 약 1분'); }
+  else if (P.dueN > 0) { b = tf('복습 {n}곡부터', { n: P.dueN }) + ' · ' + tf('약 {m}분 → {w}', { m: Math.ceil(P.dueN * SONG_MIN), w: where }) + hearts; href = LINKS.jdue; }   /* 12-05 UI 점검 · 「다시 들를 곳」은 지도에서 설명한 뒤에만 · 홈은 하는 일(복습 n곡)로 */
+  else if (done) { b = t('더 하기') + ' · ' + where + hearts; }
+  else { b = tf('{w} · 약 {m}분', { w: where, m: mins }) + hearts; }
   const broken = !P.alive && P.streak === 0 && P.best >= 2;
   const bub = first ? t('첫 판은 1분이면 돼요') : P.mem && !P.mem.lit && P.mem.met ? tf('말 {n}개 만났어요! 내일 또 오면 불이 켜져요', { n: P.mem.met }) : done ? t('오늘 몫 끝! 내일 또 봐요') : broken && !P.todayN ? t('다시 왔네요! 반가워요') : !P.todayN ? t('오늘도 톡톡 쳐 볼까요') : songs <= 1 ? t('한 곡만 더!') : tf('{n}곡만 더!', { n: songs });
   return { a, b, href, first, done, broken, bub, songs };
@@ -640,7 +635,7 @@ const WARM = [];
 function warm() {
   WARM.length = 0;
   WARM.push('set1/charts.json', 'phrases.json', 'set2/songs_set2.json', 'set2/songs_set2_flagged.json', 'set3/songs_set3.json', 'journey_audio/songs_journey_n5.json', 'journey_audio/boss_n5.json', 'phrases_bank_n5_n3.json');
-  WARM.push(P.j.has || !P.last ? 'stage.html' : 'index.html');
+  WARM.push('stage.html');   /* 12-06 h23: 큰 단추는 늘 여정 */
   if (!P.total && !P.j.has && !P.last) WARM.push('set2/ja-n5-sit-hajimete-01_B_80bpm.mp3');
   setTimeout(() => { for (const u of WARM) fetch(u).then(r => r.ok && r.arrayBuffer()).catch(() => {}); }, 500);   /* 걷힘 연출이 끝난 뒤 */
 }
