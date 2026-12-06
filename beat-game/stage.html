@@ -58,7 +58,7 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
 .bub{position:absolute;background:#fff4e0;color:var(--ink);border:3px solid var(--ink);border-radius:6px;padding:1px 6px;font-size:16px;white-space:nowrap;transform:translateX(-50%);display:none}
 .bub small{display:block;font-size:12px;color:#3f5f8f;text-align:center;line-height:1.1}
 .bub:after{content:"";position:absolute;left:calc(50% + var(--tx,0px));bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink)}
-#bubN{left:72%;top:30%}
+#bubN{left:72%;top:30%}#bubN.partner{background:#dceeff;color:#17487f}#bubN.partner small{color:#4a6a9a}   /* [12-06 대화] 상대 말 = 글자 색만 다르게 */
 #sflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 #shint{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:max-content;max-width:min(94%,calc(100vw - 16px));font-size:13px;line-height:1.3;padding:3px 8px;border-radius:6px;background:#2b1d2ecc;color:var(--txt);word-break:keep-all;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}#shint.on{opacity:1}
 #bRefit.blink{animation:rfblink 1.2s ease-in-out infinite alternate}@keyframes rfblink{from{color:var(--txt);box-shadow:none}to{color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 10px var(--gold)}}
@@ -596,7 +596,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st2l';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st2m';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -819,6 +819,7 @@ let padH0='';function fitPad(){const pd=$('pad'),inn=pd.querySelector('.in');pd.
 function onVP(){document.documentElement.style.setProperty('--appH',innerHeight+'px');if(onVP.q)return;onVP.q=requestAnimationFrame(()=>{onVP.q=0;if(!$('playv').hidden){fitLane();fitStage()}})}
 onVP();addEventListener('resize',onVP);if(window.visualViewport)visualViewport.addEventListener('resize',onVP);
 function chunkOf(k){let b=0;for(let i=0;i<S().chunks.length;i++){b+=S().chunks[i][1];if(k<b)return i}return 0}
+const chunkIn=(C,k)=>{let b=0;for(let i=0;i<C.length;i++){b+=C[i][1];if(k<b)return i}return 0};   // [12-06] 임의 덩어리 목록의 박 k 번째 덩어리(대화 듣기 표현)
 // ════════ 판 시작·끝 ════════
 function stopSong(){if(playing&&reps>0&&S())addToday(S().id,reps,STG&&STG.J&&STG.J.kind!=='due'?Math.floor(reps/2):reps);   /* [개인 여정] 다시 들를 곳 판 동전 = 자유 연습 규칙 */   /* [여정 ② · game_v10 v10e E1 과 같게] 판 중간에 그만둬도 실제 지난 반복만 셈 */
  self.dkWake&&dkWake(0);missWatchEnd();if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}playing=false;paused=false;SM.v=SM.last=null;holdPulse(false);songReset()}   // [12-05 사용자 · 앱 세션] ↺ 로 곡 중간에 다시 시작하면 그림 시계(SM.last · 뒤로 안 감)가 안 풀려 새 음원이 그 시각을 지날 때까지 캐릭터가 멈춰 있었음 → 멈출 때 바로 비움
@@ -1327,8 +1328,11 @@ const jPri=i=>{const r=J.sr[SONGS[i].id]||{pass:0,reps:0};return [r.pass?1:0,r.r
 const jSort=L=>L.map((i,k)=>[i,k]).sort((a,b)=>{const x=jPri(a[0]),y=jPri(b[0]);return x[0]-y[0]||x[1]-y[1]||a[1]-b[1]}).map(a=>a[0]);
 // ── 보스 곡(새 형식 · 한 곡 안 표현 여러 개): 표현 칸 = 콜 1마디 + 치기 1마디(모두 P=4 · 박 길이 하나) → 곡 하나로 다루고 cycle 마다 표현을 바꿔 낀다
 function addBoss(BJ){if(!BJ)return;Object.values(BJ).forEach(b=>{if(!b||!b.src||!b.segments||SONGS.some(x=>x.id===b.id))return;
- const x={id:b.id,boss:1,set_type:'boss',set_id:'boss-'+b.id,level:b.level||'N5',src:b.src,B:b.B,P:4,intro:b.intro??4,cyc:b.segments.length,segs:b.segments,parts:b.parts,title_ko:b.title_ko,story_ko:b.story_ko,chapter:b.chapter,theme:b.theme};bossPart(x,0);SONGS.push(x)})}
-function bossPart(s,c){const p=s.parts[s.segs[Math.max(0,Math.min(s.segs.length-1,c))].part];s.pc=c;s.chunks=p.chunks;s.notes=p.notes;s.pid=p.id;s.jp=p.jp;s.ko=p.ko;s.P=p.P||4}
+ const duo=b.kind==='duo';   // [12-06 대화 시제품] kind:duo = 보스 형식 그대로 · 여정 X · 「한 곡만」 목록(set_type situation · set_id n5-duo)에만
+ const x={id:b.id,boss:duo?0:1,duo:duo?1:0,set_type:duo?(b.set_type||'situation'):'boss',set_id:duo?(b.set_id||'n5-duo'):'boss-'+b.id,label:duo?'대화 · 듣고 답하기':undefined,level:b.level||'N5',src:b.src,B:b.B,P:4,intro:b.intro??4,cyc:b.segments.length,segs:b.segments,parts:b.parts,title_ko:b.title_ko,story_ko:b.story_ko,chapter:b.chapter,theme:b.theme};bossPart(x,0);SONGS.push(x)})}
+// 칸(seg)마다 치기 표현 = parts[tap ?? part] · 듣기 표현 = parts[listen ?? part] · 턴 = seg.turn(me|partner) → 둘이 다르면 s.lp 에 듣기 표현(대화 2막: 상대 말 듣고 내 말 치기)
+function bossPart(s,c){const sg=s.segs[Math.max(0,Math.min(s.segs.length-1,c))],p=s.parts[sg.tap??sg.part],l=s.parts[sg.listen??sg.part];s.pc=c;s.chunks=p.chunks;s.notes=p.notes;s.pid=p.id;s.jp=p.jp;s.ko=p.ko;s.P=p.P||4;s.act=sg.act||1;s.turn=sg.turn||p.speaker||'me';
+ s.lp=l&&l!==p?{id:l.id,pid:l.id,chunks:l.chunks,ko:l.ko,jp:l.jp,speaker:l.speaker||'partner'}:null}
 const partSongs=x=>[...new Set(x.parts.map(p=>p.id))].map(id=>SONGS.find(y=>y.id===id)).filter(Boolean);
 const koS=s=>String(s||'').replace(/\s*[（(][^)）]*[)）]\s*$/,'');   // 괄호 메모 뺌
 // ════════ [개인 여정 1단계 「간판과 등불」 · JOURNEY_PERSONAL_v1 §6-1 W-P1·W-P2·W-P3·W-P5] ════════
@@ -1521,11 +1525,15 @@ function jBossPass(){const R=STG.J,c=R.ch,left=jHp(R),first=!J.boss[c],qok=R.bq|
 // ── 점검 문제(곡 데이터에서 자동) · 보기 = 같은 세트 먼저 → 같은 레벨 · 같은 뜻·같은 덩어리 제외
 function rng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return ()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
 const shuf=(a,R)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function jPool(x,R){const ok=y=>y!==x&&!y.boss&&y.set_id,a=shuf(SONGS.filter(y=>ok(y)&&y.set_id===x.set_id),R),b=shuf(SONGS.filter(y=>ok(y)&&y.set_id!==x.set_id&&y.level===x.level),R);return a.concat(b)}
+function jPool(x,R){const ok=y=>y!==x&&!y.boss&&!y.duo&&y.set_id,a=shuf(SONGS.filter(y=>ok(y)&&y.set_id===x.set_id),R),b=shuf(SONGS.filter(y=>ok(y)&&y.set_id!==x.set_id&&y.level===x.level),R);return a.concat(b)}
 // 보이는 이웃 덩어리(앞·뒤)와 어느 곡에서든 바로 붙어 나온 덩어리 = 그 칸에 넣어도 실제 문장 → 답이 둘이 되므로 방해 보기 금지
-function joins(t,C,k){const pv=k>0?C[k-1].text:null,nx=k<C.length-1?C[k+1].text:null;return SONGS.some(y=>{if(y.boss||!y.chunks)return false;const Y=y.chunks;for(let i=0;i<Y.length;i++){if(Y[i][0]!==t)continue;if(pv!=null&&i>0&&Y[i-1][0]===pv||nx!=null&&i<Y.length-1&&Y[i+1][0]===nx)return true}return false})}
-function jQ(type,x,k){const R=rng(x.id+'|'+type+'|'+k+'|'+((jR()&&jR().att)||0)),f=info(x),C=f.chunks;if(type!=='mean'&&C.length<2)type='mean';
+function joins(t,C,k){const pv=k>0?C[k-1].text:null,nx=k<C.length-1?C[k+1].text:null;return SONGS.some(y=>{if(y.boss||y.duo||!y.chunks)return false;const Y=y.chunks;for(let i=0;i<Y.length;i++){if(Y[i][0]!==t)continue;if(pv!=null&&i>0&&Y[i-1][0]===pv||nx!=null&&i<Y.length-1&&Y[i+1][0]===nx)return true}return false})}
+// [12-06 요청 4] 「이 말을 들었을 때 맞는 답은?」 = 묻는 말 → 답이 하나인 짝만(상대 말 소리 그대로 · 보기는 뜻 고르기 형식). 방해 보기 = 묻는 말(물음표로 끝남 · 답이 될 수 없음) 먼저
+const REPLY_PAIRS={'ja-n5-gr-keiken-05':'ja-n5-gr-keiken-06','ja-n5-gr-tekudasai-07':'ja-n5-gr-tekudasai-08','ja-n5-sit-michi-01':'ja-n5-sit-michi-07'};
+function jQ(type,x,k){const R=rng(x.id+'|'+type+'|'+k+'|'+((jR()&&jR().att)||0)),f=info(x),C=f.chunks;if(type!=='mean'&&type!=='reply'&&C.length<2)type='mean';
  const Q={type,x,ko:f.m};
+ if(type==='reply'){const a=SONGS.find(y=>y.id===REPLY_PAIRS[x.id]);if(!a)return jQ('mean',x,k);const g=info(a),seen=new Set([g.m]),o=[{t:g.m,ok:1}],isQ=t=>/[?？]\s*$/.test(t),pool=jPool(a,R).map(info).filter(h=>!(en()&&!!h.en!==!!g.en)&&h.m&&h.m!==f.m);
+  for(const h of [...pool.filter(h=>isQ(h.m)),...pool.filter(h=>!isQ(h.m)&&h.m!==g.m)]){if(seen.has(h.m))continue;seen.add(h.m);o.push({t:h.m});if(o.length>=3)break}Q.opts=shuf(o,R);Q.ko=f.m+' → '+g.m}
  if(type==='mean'){const seen=new Set([f.m]),o=[{t:f.m,ok:1}];for(const y of jPool(x,R)){const g=info(y);if(en()&&!!g.en!==!!f.en)continue;const t=g.m;if(!t||seen.has(t))continue;seen.add(t);o.push({t});if(o.length>=3)break}Q.opts=shuf(o,R)}
  if(type==='blank'){const pool=jPool(x,R),ks=shuf(C.map((_,i)=>i),R);let best=null;
   for(const k of ks){const c=C[k],seen=new Set([c.text]),last=t=>String(t||'').slice(-1),cand=[];
@@ -1538,7 +1546,9 @@ function jQ(type,x,k){const R=rng(x.id+'|'+type+'|'+k+'|'+((jR()&&jR().att)||0))
  if(Q.opts)Q.ans=Q.opts.findIndex(o=>o.ok);return Q}
 function openQuiz(kind){const R=STG.J;let qs;
  if(kind==='mid'){const pool=STG.L.slice(0,STG.i).map((i,k)=>({x:SONGS[i],pg:STG.songs[k]?STG.songs[k].pg??1:1})).sort((a,b)=>a.pg-b.pg);qs=QT.map((t,k)=>jQ(t,pool[k%pool.length].x,k))}   // 방금 친 앞 절반 · 놓친 곡 먼저
- else{const pool=jSort(partSongs(jBossX(R.ch)).map(y=>SONGS.indexOf(y)));qs=Array.from({length:BOSSQ},(_,k)=>jQ(QT[k%3],SONGS[pool[k%pool.length]],k));R.phase='quiz';R.bq=0;jSave()}
+ else{const bx=jBossX(R.ch),P=partSongs(bx),pool=jSort(P.map(y=>SONGS.indexOf(y))),byId=id=>SONGS.find(y=>y.id===id),
+  rp=Object.keys(REPLY_PAIRS).map(byId).filter(q=>q&&byId(REPLY_PAIRS[q.id])&&q.level===(bx.level||'N5')).sort((a,b)=>(P.includes(b)?1:0)-(P.includes(a)?1:0));   // [요청 4] 8문제 중 3·7번째 = 대답 고르기 · 이 장 표현의 짝 먼저 · 같은 레벨 짝
+  qs=Array.from({length:BOSSQ},(_,k)=>{const r=k===2?rp[0]:k===6?rp[1]||rp[0]:null;return r?jQ('reply',r,k):jQ(QT[k%3],SONGS[pool[k%pool.length]],k)});R.phase='quiz';R.bq=0;jSave()}
  QZ={kind,qs,k:0,ok:0,res:[]};$('inter').classList.remove('on','in');IT=null;
  $('cHead').querySelector('b').textContent=kind==='mid'?'점검':'보스 점검';$('cSub').textContent=kind==='mid'?STG.title+' · 중간':`장 ${R.ch+1} · ${jBossX(R.ch).title_ko}`;
  $('cEnd').hidden=true;$('cQ').hidden=false;$('chk').classList.add('on');jQShow()}
@@ -1550,9 +1560,9 @@ const waveH=(n,s)=>'<div class="wave">'+Array.from({length:Math.min(n,9)},(_,i)=
 const chunkBox=(c,cl='')=>`<div class="cc ${cl}"><div class="cj">${jpHTML(c)}</div>${c.ko_sound?`<div class="cs">${esc(c.ko_sound)}</div>`:''}${c.ko?`<div class="ck">${esc(c.ko)}</div>`:''}</div>`;
 function jQShow(){const Q=QZ.qs[QZ.k],C=info(Q.x).chunks;window.JQ=Q;Q.got=null;Q.t0=performance.now();cHp();cDots();
  const K=$('cKind'),st=$('cStage'),O=$('cOpts'),CD=$('cCards');O.innerHTML='';CD.innerHTML='';O.hidden=CD.hidden=true;$('cPlayN').textContent='몇 번이든 들어요';
- const kind={mean:['들은 말의 뜻은?','① 뜻 고르기'],blank:['비어 있는 덩어리는?','② 빈 덩어리 고르기'],order:[`들은 순서대로 ${Q.n||2}개`,'③ 덩어리 순서']}[Q.type];K.querySelector('b').textContent=kind[0];K.querySelector('small').textContent=kind[1];
- const opt=(o,i)=>{const b=document.createElement('button');b.className='copt';b.innerHTML=Q.type==='mean'?`<span>${esc(o.t)}</span>`:`<span class="s">${esc(o.t)}</span>${o.sub?`<span class="k">${esc(o.sub)}</span>`:''}`;b.onclick=()=>jAns(i===Q.ans,b);O.appendChild(b)};
- if(Q.type==='mean'){st.innerHTML=`<div class="cbx">${C.map((_,i)=>`<div class="cc" style="height:96px" data-i="${i}">${waveH(12-i*2,i+.6)}</div>`).join('')}</div><div class="cnote">원어민이 말하는 중 · 덩어리 ${C.length}개</div>`;O.hidden=false;Q.opts.forEach(opt)}
+ const kind={mean:['들은 말의 뜻은?','① 뜻 고르기'],blank:['비어 있는 덩어리는?','② 빈 덩어리 고르기'],order:[`들은 순서대로 ${Q.n||2}개`,'③ 덩어리 순서'],reply:['맞는 대답은?','④ 이 말을 들었을 때']}[Q.type],mn=Q.type==='mean'||Q.type==='reply';K.querySelector('b').textContent=kind[0];K.querySelector('small').textContent=kind[1];
+ const opt=(o,i)=>{const b=document.createElement('button');b.className='copt';b.innerHTML=mn?`<span>${esc(o.t)}</span>`:`<span class="s">${esc(o.t)}</span>${o.sub?`<span class="k">${esc(o.sub)}</span>`:''}`;b.onclick=()=>jAns(i===Q.ans,b);O.appendChild(b)};
+ if(mn){st.innerHTML=`<div class="cbx">${C.map((_,i)=>`<div class="cc" style="height:96px" data-i="${i}">${waveH(12-i*2,i+.6)}</div>`).join('')}</div><div class="cnote">${Q.type==='reply'?'상대가 묻는 중 · 이 말을 들었을 때 맞는 답은?':`원어민이 말하는 중 · 덩어리 ${C.length}개`}</div>`;O.hidden=false;Q.opts.forEach(opt)}
  if(Q.type==='blank'){st.innerHTML=`<div class="cbx">${C.map((c,i)=>i===Q.k?`<div class="cc q" data-i="${i}"><div class="qm">?</div><small>여기가 「삐」</small></div>`:chunkBox(c).replace('class="cc ','data-i="'+i+'" class="cc ')).join('')}</div><div class="cnote">「삐」 자리에 들어갈 말</div>`;O.hidden=false;Q.opts.forEach(opt)}
  if(Q.type==='order'){CD.hidden=false;const slots=()=>`<div id="cSlots">${Array.from({length:Q.n},(_,i)=>{const ci=Q.seq[i];return ci!=null?`<div class="f"><b>${i+1}</b><span class="s">${esc(C[ci].ko_sound||'')}</span><span class="j">${jpHTML(C[ci])}</span></div>`:`<div><b>${i+1}</b><span class="cnote">?</span></div>`}).join('')}</div><div class="cnote">카드 ${Q.cards.length}장 중 ${Q.n}장 · 순서대로 탭</div>`;st.innerHTML=slots();Q.redraw=()=>{st.innerHTML=slots()};
   Q.cards.forEach((cd,j)=>{const b=document.createElement('button');b.className='cchip';b.innerHTML=`<span class="s">${esc(cd.c.ko_sound||cd.c.text)}</span><span class="j">${jpHTML(cd.c)}</span>`;b.onclick=()=>cardTap(Q,cd,b);CD.appendChild(b)})}
@@ -1657,7 +1667,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
  const stopped=now<hsUntil,dt=stopped?0:real;fxT+=dt;T+=dt;
  const s=S(),B=s.B,live=playing&&!paused,tv=live||paused?tVis():0,tj=live?tJ():0;
  const nb=tv/B-s.intro,inPlay=(playing)&&nb>=0,w=inPlay?((nb%(2*s.P))+2*s.P)%(2*s.P):-1;
- if(s.segs&&(playing||paused)){const c=Math.max(0,Math.min(s.cyc-1,Math.floor(nb/(2*s.P))));if(c!==s.pc){bossPart(s,c);if(!$('playv').hidden)buildLane()}}   // [여정] 보스 곡: 표현 칸이 바뀌면 뜻·덩어리 띠도 그 표현으로
+ if(s.segs&&(playing||paused)){const c=Math.max(0,Math.min(s.cyc-1,Math.floor(nb/(2*s.P))));if(c!==s.pc){const pa=s.act;bossPart(s,c);if(s.duo&&live&&s.act===2&&pa!==2){$('fev').textContent='내 차례!';bannerS={t:fxT}}if(!$('playv').hidden)buildLane()}}   // [12-06 대화] 2막 첫 칸 = 「내 차례!」 띠(FEVER 띠 재사용)   // [여정] 보스 곡: 표현 칸이 바뀌면 뜻·덩어리 띠도 그 표현으로
  const call=inPlay&&w<s.P&&nb<s.cyc*2*s.P,resp=inPlay&&w>=s.P,k=Math.floor(call?w:w-s.P),ph=(((tv+BL())/B)%1+1)%1;   // 박 위상(그림 시계 + 반 프레임) · bob·dyn beatPh 가 모두 이것
  const beatPh=playing?ph:(T/0.5)%1,beat=Math.floor(nb);pHpTick(ph);
  fever=combo>=10?Math.max(fever,Math.min(1,fever+dt*2)):0;
@@ -1717,9 +1727,9 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
  if(spopS){const u=(fxT-spopS.t)*1000,e=$('spop');e.style.opacity=u<500?1:Math.max(0,1-(u-500)/180);e.style.transform=`translate(-50%,${-Math.min(8,u/40)}px)`;if(u>700)spopS=null}
  if(bannerS){const e=$('fev'),u=(fxT-bannerS.t)*1000,sc=u<120?2.4-1.4*u/120:1;e.style.opacity=u<700?1:Math.max(0,1-(u-700)/300);e.style.transform=`translateX(-50%) scale(${sc}) rotate(${u<120?-8+11*u/120:3}deg)`;if(u>1000)bannerS=null}
  // HUD(그림 시계 tVis)
- if(!$('playv').hidden){const f=info(s),cur=call?chunkOf(k):resp?chunkOf(k):-1,ci=live&&sNow()<s.intro*B?Math.max(1,Math.min(s.intro,Math.ceil(s.intro-sNow()/B))):0;
-   $('bubN').style.display=call?'block':'none';if(call&&$('bubN').dataset.c!==String(cur)){const c=f.chunks[cur]||{};$('bubN').innerHTML=esc(c.text)+(c.ko_sound?'<small>'+esc(c.ko_sound)+'</small>':'');$('bubN').dataset.c=cur;clampBub()}if(!call)$('bubN').dataset.c='';
-   [...$('lchunks').children].forEach((e,i)=>e.classList.toggle('lit',i===cur));$('lchunks').classList.toggle('late',inPlay&&nb>=s.cyc*s.P);   // [12-05 사용자] 뒤 절반부터 칸의 한글 읽기 숨김
+ if(!$('playv').hidden){const f=info(s),lp=call&&s.lp||null,fl=lp?info(lp):f,cur=call?(lp?chunkIn(lp.chunks,k):chunkOf(k)):resp?chunkOf(k):-1,ci=live&&sNow()<s.intro*B?Math.max(1,Math.min(s.intro,Math.ceil(s.intro-sNow()/B))):0;   // [12-06 대화] 듣기 표현이 따로(lp) 있으면 말풍선은 그쪽 덩어리
+   const pSpk=lp?lp.speaker==='partner':s.turn==='partner',bk=(lp?'L':'')+cur;$('bubN').style.display=call?'block':'none';$('bubN').classList.toggle('partner',!!call&&pSpk);if(call&&$('bubN').dataset.c!==bk){const c=fl.chunks[cur]||{};$('bubN').innerHTML=esc(c.text)+(c.ko_sound?'<small>'+esc(c.ko_sound)+'</small>':'');$('bubN').dataset.c=bk;clampBub()}if(!call)$('bubN').dataset.c='';
+   [...$('lchunks').children].forEach((e,i)=>e.classList.toggle('lit',!lp&&i===cur));$('lchunks').classList.toggle('late',inPlay&&nb>=s.cyc*s.P);   // [12-05 사용자] 뒤 절반부터 칸의 한글 읽기 숨김
    const C=2*s.P,e8=inPlay?(call?w:w-s.P)*2:0;$('lhead').style.display=inPlay&&V.showBand?'block':'none';$('lhead').style.left=((e8+.5)/C*100)+'%';
    const cyc=Math.floor(nb/(2*s.P)),cn=notes.filter(n=>n.c===cyc),ei=Math.floor(e8),NN=songNotes(s);
    [...$('lcells').querySelectorAll('.cell')].forEach((c,i)=>{const n=cn.find(x=>x.pos===i);let cl='cell'+(i%2?'':' beat')+(NN.some(x=>x.pos===i)?'':' empty');
@@ -1735,7 +1745,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
    else if(ci){say.dataset.c='';say.style.fontSize='';say.style.whiteSpace='';say.className='';say.textContent='🥁 '+ci;jpe.textContent='';hint.textContent='카운트에 따라 쳐 보세요'}
    else if(resp){const c=f.chunks[cur]||{};if(say.dataset.c!==String(cur)){say.className='';if(c.ko_sound)say.textContent=c.ko_sound;else say.innerHTML='<span style="font-size:13px">발음 준비 중</span>';say.dataset.c=cur;fitSay()}if(jpe.dataset.c!==String(cur)){jpe.innerHTML=c.ko_sound?jpHTML(c):'';jpe.dataset.c=cur}
      const nx=cn.find(n=>!n.st);hint.textContent=nx&&nx.type==='hold'?'누르고 있다가 막대 끝에서 떼기':'소리 내어 따라 말하며 탭'}
-   else{say.dataset.c='';say.style.fontSize='';say.style.whiteSpace='';say.className='dim';say.textContent='👂 듣기';jpe.textContent='';jpe.dataset.c='';hint.textContent=inPlay?'다음 마디에 같은 리듬으로':'준비…'}
+   else{say.dataset.c='';say.style.fontSize='';say.style.whiteSpace='';say.className='dim';say.textContent=lp?'👂 상대 말':'👂 듣기';jpe.textContent='';jpe.dataset.c='';const pl=!lp&&inPlay&&(PH[s.pid||s.id]||{}).partner_line;hint.textContent=lp?'상대: '+fl.m+' → 다음 마디에 내 말':pl?'상대: '+pl:inPlay?'다음 마디에 같은 리듬으로':'준비…'}   // [12-06] 대화 2막 = 상대 말 뜻 · 단독 곡 partner_line(소리 없음 · 글만) = 「누가 물었나」
    {const k=say.textContent+'|'+jpe.innerHTML.length+'|'+hint.textContent+'|'+$('go').style.display;if(k!==padH0){padH0=k;fitPad()}}   // [12-03] 패드 글이 바뀔 때만 단계 다시
    $('reps').innerHTML='×'+(playing?reps:notes.length?s.cyc*2:0)+' <small>반복</small>';
    $('combo').innerHTML=combo+' <small>COMBO</small>';$('combo').classList.toggle('fev',fever>0);
@@ -1765,12 +1775,12 @@ function hcInit(){if(!HC.on)return false;try{history.replaceState(null,'',locati
 // ════════ 시작 ════════
 // [여정 N4~N1] 지도 5 + 보스 5 를 한 번에(없는 지역의 파일은 null → 그 지역은 칩에 안 나옴) · 지도 이름: N5 = journey_map.json · 그 외 journey_map_<lv>.json · 보스 = journey_audio/boss_<lv>.json
 const JMAP_FILES=REGIONS.map(r=>r==='N5'?'journey_map.json':`journey_map_${RLV(r)}.json`),BOSS_FILES=REGIONS.map(r=>`journey_audio/boss_${RLV(r)}.json`);
-Promise.all([...JMAP_FILES.map(getJ),getJ('set1/charts.json'),getJ('phrases.json'),...SET_LISTS.map(getJ),...BOSS_FILES.map(getJ),getJ(PH_BANK),EMP]).then(A=>{EN_MAP=A.pop()||{};const QB=A.pop(),BJS=A.splice(-REGIONS.length),JMS=A.splice(0,REGIONS.length),[J,Q,...JS]=A;
+Promise.all([...JMAP_FILES.map(getJ),getJ('set1/charts.json'),getJ('phrases.json'),...SET_LISTS.map(getJ),...BOSS_FILES.map(getJ),getJ('journey_audio/duo_n5.json'),getJ(PH_BANK),EMP]).then(A=>{EN_MAP=A.pop()||{};const QB=A.pop(),DJ=A.pop(),BJS=A.splice(-REGIONS.length),JMS=A.splice(0,REGIONS.length),[J,Q,...JS]=A;
  JMS.forEach((m,i)=>{if(m&&Array.isArray(m.chapters))JMAPS[REGIONS[i]]=m});
  if(!JMAPS[REG]&&JMAPS.N5)jRegion('N5',1);if(JMAPS[REG]){JMAP=JMAPS[REG];NCH=JMAP.chapters.length}else banner('여정 지도를 못 불러왔어요');   // [홈 W7]
 
  for(const q of [Q,QB]){const L=Array.isArray(q)?q:q&&Array.isArray(q.phrases)?q.phrases:[];L.forEach(p=>{if(p&&p.id&&!PH[p.id])PH[p.id]=p})}   // set1 = phrases.json · set2·3 = 은행(큐레이터 · 곡 id 로 조인)
- const ok=e=>Array.isArray(e.notes);addSongs(J,ok,k=>({order:k+1}));JS.forEach(j=>addSongs(j,ok));BJS.forEach(addBoss);   // [여정] 장 보스 곡(새 형식) · 지역마다
+ const ok=e=>Array.isArray(e.notes);addSongs(J,ok,k=>({order:k+1}));JS.forEach(j=>addSongs(j,ok));BJS.forEach(addBoss);addBoss(DJ);   // [12-06] 대화 시제품 2곡(kind:duo) = 「한 곡만」 목록에만   // [여정] 장 보스 곡(새 형식) · 지역마다
  // 첫 곡은 악보 곡 중 첫째(있으면)
  const first=SONGS.findIndex(x=>PH[x.id]);if(first>=0&&si===0&&!LS.get('dkbeat.last',null))si=first;
  const last=LS.get('dkbeat.last',null),li=SONGS.findIndex(x=>x.id===last);if(li>=0){si=li;followSong()}pickUI();if(SHOTQ){if(!jShot(SHOTQ))shotStage(SHOTQ)}else if(!hcInit())jMap()});   // [여정] 처음 화면 = 늘 지도(12-05 「자유 연습」 탭 뺌 · 저장된 dkbeat.journey.tab 은 안 봄)
