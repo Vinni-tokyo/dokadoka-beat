@@ -64,9 +64,6 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
 #bRefit.blink{animation:rfblink 1.2s ease-in-out infinite alternate}@keyframes rfblink{from{color:var(--txt);box-shadow:none}to{color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 10px var(--gold)}}
 #slow{position:absolute;left:27.7%;top:38%;transform:translate(-50%,-100%);font-size:18px;line-height:1;padding:4px 7px;background:#2b1d2ee6;border:2px solid #fff4e0;color:#fff4e0;white-space:nowrap;pointer-events:none;opacity:0}#slow.on{animation:slowA .9s ease-out forwards}@keyframes slowA{0%{opacity:0;transform:translate(-50%,-100%)}15%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-50%,calc(-100% - 6px))}}
 #spop{position:absolute;left:28%;top:22%;transform:translateX(-50%);font-size:16px;white-space:nowrap;text-shadow:1px 1px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink);opacity:0;pointer-events:none}
-#guide{position:absolute;top:0;bottom:0;left:0;width:100%;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 10px;background:#1d1624c4;text-align:center;pointer-events:none;word-break:keep-all;z-index:2}#guide.on{display:flex}   /* [12-06 대화 ③] 안내 마디 덮개: 큰 글 · [12-07 v4 사용자 「단순 따라 하기니까 1 2 3 4 카운팅은 없어도 돼」] 준비 1 2 3 4 숫자 삭제 */
-#guide .gt{font-size:21px;line-height:1.25;color:var(--gold);text-shadow:2px 2px 0 var(--ink);max-width:100%}
-#guide .gs{font-size:14px;line-height:1.2;color:var(--txt)}
 #fev{position:absolute;left:50%;top:32%;font-size:44px;color:#ffe066;opacity:0;pointer-events:none;white-space:nowrap;text-shadow:3px 3px 0 #d9473b,-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink);transform-origin:center}
 #mean{flex:none;min-height:28px;line-height:1.15;text-align:center;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #lchunks,#lcells{display:grid;grid-template-columns:repeat(var(--C,8),1fr);gap:3px;margin:0 12px}
@@ -386,7 +383,7 @@ button.hHome{flex:none!important;min-height:48px;padding:0 10px;font-size:16px!i
  <div id="top"><button id="menu" aria-label="멈춤">⏸</button><span id="reps">×0 <small>반복</small></span><div id="sc"><span id="scN">0</span><span id="scU">점</span></div>
   <button id="bFit" title="누르면 자동 맞춤 켬/끔">🎯</button><button id="bRefit" aria-label="다시 맞추기">↺</button><span id="combo">0 <small>COMBO</small></span></div>
  <div id="stbar" class="sbar" hidden></div>
- <div id="sky"></div><div id="stage"><canvas id="cv" width="256" height="144"></canvas><div id="sflash"></div><div class="bub" id="bubN"></div><div id="spop"></div><div id="slow">천천히!</div><div id="shint"></div><div id="fev">FEVER!</div><div id="guide"><div class="gt"></div><div class="gs"></div></div></div>
+ <div id="sky"></div><div id="stage"><canvas id="cv" width="256" height="144"></canvas><div id="sflash"></div><div class="bub" id="bubN"></div><div id="spop"></div><div id="slow">천천히!</div><div id="shint"></div><div id="fev">FEVER!</div></div>
  <div id="gnd"></div><div id="mean"></div>
  <div id="lchunks"></div>
  <div id="lcells"><div id="lhead"></div></div>
@@ -601,7 +598,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st2r';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st2s';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -713,7 +710,7 @@ let notes=[],score=0,combo=0,maxCombo=0,cnt={},hcnt={ok:0,bad:0,tot:0},fever=0,r
 let jy=0,vy=0,hopT=0,hopAmp=0,lastKind='free',bonkT=0,npcHop=0,bowT=0;
 const GRAV=900,PXc=71,NXc=176,GY=131,S=()=>SONGS[si];
 // 그림 시계 fxT: 히트스톱 동안 멈춤(캐릭터·파티클·팝·배너). 블록·박 칸·재생 막대·판정·반주는 오디오 시계라 멈추지 않는다
-let fxT=0,hsUntil=0,shake={amp:0,t:-9,ax:1,ay:1},sqT=-9,popS=null,spopS=null,bannerS=null,pendIn=null,inLat=[],lastPk='';   // lastPk = 지난 프레임의 마디 종류(안내 g · 칸 번호+듣기 c/치기 r) · [12-06 대화 ③] 시작 띠용
+let fxT=0,hsUntil=0,shake={amp:0,t:-9,ax:1,ay:1},sqT=-9,popS=null,spopS=null,bannerS=null,pendIn=null,inLat=[],lastPk='';   // lastPk = 지난 프레임의 마디 종류(칸 번호+듣기 c/치기 r · 판 앞 p) · [12-06 대화 ③] 묶음 첫 마디 「👂 듣기」 띠용 · [12-07 v5] 안내 마디(g) 삭제
 // ── DYN(연출) 호출: 없거나 예외면 false → 기본 그리기
 const dynErr={};
 function dyn(name,...a){const D=window.DYN;if(!D||typeof D[name]!=='function')return false;const ctx=a[0]&&a[0].fillRect?a[0]:null;if(ctx)ctx.save();
@@ -809,7 +806,6 @@ function fitStage(){const pv=$('playv');if(pv.hidden)return;const st=$('stage'),
  for(const e of pv.children){if(e===st||e===sky||e===gnd)continue;const c=getComputedStyle(e);other+=(e.id==='pad'?0:e.offsetHeight)+parseFloat(c.marginTop)+parseFloat(c.marginBottom)}
  const G=Math.max(0,H-other),k=Math.min(W/(256-STAGE_X0),G/144),h=144*k,w=256*k,ext=G-h;
  st.style.height=h+'px';st.style.width=w+'px';st.style.margin='0 0 0 '+(w<=W?(W-w)/2:W-w)+'px';
- const gu=$('guide');gu.style.left=(w<=W?0:w-W)+'px';gu.style.width=Math.min(w,W)+'px';   // 안내 덮개는 무대의 보이는 부분(폰 폭)에만 — 무대가 폰보다 넓으면 왼쪽이 잘려 글이 밖으로 나감
  sky.style.height=Math.round(ext*2/3)+'px';gnd.style.height=(ext-Math.round(ext*2/3))+'px';
  const vc=(w<=W?w/2:w-W/2)+'px';$('shint').style.left=vc;$('fev').style.left=vc;$('slow').style.left=Math.max(.277*w,(w<=W?0:w-W)+44)+'px';   // 가운데 글(안내·FEVER)은 보이는 부분의 가운데
  bandTint();clampBub();fitPad()}
@@ -1339,19 +1335,18 @@ const jSort=L=>L.map((i,k)=>[i,k]).sort((a,b)=>{const x=jPri(a[0]),y=jPri(b[0]);
 // ── 보스 곡(새 형식 · 한 곡 안 표현 여러 개): 표현 칸 = 콜 1마디 + 치기 1마디(모두 P=4 · 박 길이 하나) → 곡 하나로 다루고 cycle 마다 표현을 바꿔 낀다
 function addBoss(BJ){if(!BJ)return;Object.values(BJ).forEach(b=>{if(!b||!b.src||!b.segments||SONGS.some(x=>x.id===b.id))return;
  const duo=b.kind==='duo';   // [12-06 대화 시제품] kind:duo = 보스 형식 그대로 · 여정 X · 「한 곡만」 목록(set_type situation · set_id n5-duo)에만
- const x={id:b.id,boss:duo?0:1,duo:duo?1:0,set_type:duo?(b.set_type||'situation'):'boss',set_id:duo?(b.set_id||'n5-duo'):'boss-'+b.id,label:duo?'대화 · 듣고 답하기':undefined,level:b.level||'N5',src:b.src,B:b.B,P:4,intro:b.intro??4,cyc:b.segments.length,segs:b.segments,parts:b.parts,guides:b.guides||null,lenS:b.file_len_s||0,title_ko:b.title_ko,story_ko:b.story_ko,chapter:b.chapter,theme:b.theme};bossPart(x,0);SONGS.push(x)})}   // [12-06 대화 ③] guides = 안내 마디(글 + 1 2 3 4) · lenS = 음원 길이(안내 마디가 끼어 칸 수로 못 셈)
+ const x={id:b.id,boss:duo?0:1,duo:duo?1:0,set_type:duo?(b.set_type||'situation'):'boss',set_id:duo?(b.set_id||'n5-duo'):'boss-'+b.id,label:duo?'대화 · 듣고 답하기':undefined,level:b.level||'N5',src:b.src,B:b.B,P:4,intro:b.intro??4,cyc:b.segments.length,segs:b.segments,parts:b.parts,lenS:b.file_len_s||0,title_ko:b.title_ko,story_ko:b.story_ko,chapter:b.chapter,theme:b.theme};bossPart(x,0);SONGS.push(x)})}   // [12-06 대화 ③] lenS = 음원 길이(들어가기·끝마디가 있어 칸 수로 못 셈) · [12-07 v5] 안내 마디(guides) 삭제 — 자료 v5 에 없음
 // 칸(seg)마다 치기 표현 = parts[tap ?? part] · 듣기 표현 = parts[listen ?? part] · 턴 = seg.turn(me|partner) → 둘이 다르면 s.lp 에 듣기 표현(대화 2막: 상대 말 듣고 내 말 치기)
 function bossPart(s,c){const sg=s.segs[Math.max(0,Math.min(s.segs.length-1,c))],p=s.parts[sg.tap??sg.part],l=s.parts[sg.listen??sg.part];s.pc=c;s.chunks=p.chunks;s.notes=sg.hits&&sg.hits.length?sg.hits.map(h=>({pos:h.pos,type:h.type,len:h.len,syl:h.syl})):p.notes;s.pid=p.id;s.jp=p.jp;s.ko=p.ko;s.P=p.P||4;s.act=sg.act||1;s.turn=sg.turn||p.speaker||'me';s.tapFirst=!!sg.tap_first;
  s.lp=l&&l!==p?{id:l.id,pid:l.id,chunks:l.chunks,ko:l.ko,jp:l.jp,speaker:sg.listen_speaker||l.speaker||'partner'}:null}   // [12-06 대화 ②] 칸마다 칠 자리(hits · 음절 자리의 부분집합) · tap_first = 치기 마디가 먼저(역할 바꾸기: 내가 묻기 → 상대 답 듣기) · listen_speaker = 그 마디 말하는 이(자료 speaker 와 다를 수 있음)
 // 치기 마디가 앞인가 뒤인가: 칸 안 반 박 w(0‥2P) 로 듣기/치기 가르기
 const tapHalf=(s,w)=>s.tapFirst?w<s.P:w>=s.P;
-// [12-06 대화 ③] 시각(mp3 기준 초) → 칸: 칸마다 자기 시각(t_call·t_resp)으로 찾는다(칸 사이에 안내 마디가 끼므로 「칸 = 2마디 × 번호」 셈은 안 됨)
-//  c = 칸 번호(안내 마디면 그 뒤 첫 칸 · 끝이면 마지막 칸) · w = 칸 안 박(0‥2P · 칸 밖이면 -1) · gd = 지금 안내 마디(카운트인 마디 0 포함 · 없으면 null)
-function segAt(s,tv){const B=s.B,L=s.P*B;let gd=null,c=-1,w=-1;
- if(s.guides)for(const g of s.guides)if(tv>=g.t&&tv<g.t+L){gd=g;break}
+// [12-06 대화 ③] 시각(mp3 기준 초) → 칸: 칸마다 자기 시각(t_call·t_resp)으로 찾는다(앞뒤에 들어가기·끝마디가 있으므로 「칸 = 2마디 × 번호」 셈은 안 됨)
+//  c = 칸 번호(첫 칸 전이면 0 · 끝이면 마지막 칸) · w = 칸 안 박(0‥2P · 칸 밖이면 -1) · [12-07 v5] 안내 마디(gd) 삭제
+function segAt(s,tv){const B=s.B,L=s.P*B;let c=-1,w=-1;
  for(let i=0;i<s.segs.length;i++){const g=s.segs[i],a=g.t_call!=null?Math.min(g.t_call,g.t_resp):(s.intro+i*2*s.P)*B;if(tv>=a&&tv<a+2*L){c=i;w=(tv-a)/B;break}}
- if(c<0)c=gd?gd.first_seg:tv<(s.segs[0].t_call!=null?Math.min(s.segs[0].t_call,s.segs[0].t_resp):s.intro*B)?0:s.segs.length-1;
- return {c,w,gd}}
+ if(c<0)c=tv<(s.segs[0].t_call!=null?Math.min(s.segs[0].t_call,s.segs[0].t_resp):s.intro*B)?0:s.segs.length-1;
+ return {c,w}}
 // 친 마디 수(반복 수 표시): 지난 듣기·치기 마디를 센다
 const repsAt=(s,sn)=>s.segs&&s.segs[0].t_call!=null?s.segs.reduce((a,g)=>a+(sn>=g.t_call+s.P*s.B?1:0)+(sn>=g.t_resp+s.P*s.B?1:0),0):Math.max(0,Math.min(s.cyc*2,Math.floor((sn-s.intro*s.B)/(s.P*s.B))));
 const songLen=x=>x.lenS||(x.intro+x.cyc*2*x.P)*x.B;
@@ -1689,7 +1684,6 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
  const stopped=now<hsUntil,dt=stopped?0:real;fxT+=dt;T+=dt;
  const s=S(),B=s.B,live=playing&&!paused,tv=live||paused?tVis():0,tj=live?tJ():0;
  const nb=tv/B-s.intro,inPlay=(playing)&&nb>=0,SA=s.segs?segAt(s,tv):null,w=!inPlay?-1:SA?SA.w:((nb%(2*s.P))+2*s.P)%(2*s.P);   // [12-06 대화 ③] 칸·박은 시각으로 찾는다(segAt) · 안내 마디 안이면 w=-1
- const gd=SA&&(playing||paused)?SA.gd:null;   // 안내 마디(마디 0 포함): 큰 글만 · [12-07 v4] 박마다 1 2 3 4 세기는 삭제(소리도 자료 v4 에서 빠짐)
  if(s.segs&&(playing||paused)){const c=SA.c;if(c!==s.pc){bossPart(s,c);if(!$('playv').hidden)buildLane()}}   // [여정] 보스 곡: 표현 칸이 바뀌면 뜻·덩어리 띠도 그 표현으로 · [12-06 대화 ③] 막 바뀜 띠는 안내 마디가 대신(아래)
  const sg=s.segs?s.segs[s.pc]:null,inSeg=inPlay&&(SA?w>=0:nb<s.cyc*2*s.P),th=inSeg&&tapHalf(s,w),call=inSeg&&!th,resp=th,k=Math.floor(w>=s.P?w-s.P:w),ph=(((tv+BL())/B)%1+1)%1;   // 박 위상(그림 시계 + 반 프레임) · bob·dyn beatPh 가 모두 이것 · [12-06 대화 ②] 치기 마디가 앞(tap_first)이면 call/resp 가 바뀜
  const beatPh=playing?ph:(T/0.5)%1,beat=Math.floor(nb);pHpTick(ph);
@@ -1750,15 +1744,13 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
  if(spopS){const u=(fxT-spopS.t)*1000,e=$('spop');e.style.opacity=u<500?1:Math.max(0,1-(u-500)/180);e.style.transform=`translate(-50%,${-Math.min(8,u/40)}px)`;if(u>700)spopS=null}
  if(bannerS){const e=$('fev'),u=(fxT-bannerS.t)*1000,sc=u<120?2.4-1.4*u/120:1;e.style.opacity=u<700?1:Math.max(0,1-(u-700)/300);e.style.transform=`translateX(-50%) scale(${sc}) rotate(${u<120?-8+11*u/120:3}deg)`;if(u>1000)bannerS=null}
  // HUD(그림 시계 tVis)
- if(!$('playv').hidden){const f=info(s),lp=call&&s.lp||null,fl=lp?info(lp):f,cur=call?(lp?chunkIn(lp.chunks,k):chunkOf(k)):resp?chunkOf(k):-1,ci=live&&sNow()<s.intro*B?Math.max(1,Math.min(s.intro,Math.ceil(s.intro-sNow()/B))):0;   // [12-06 대화] 듣기 표현이 따로(lp) 있으면 말풍선은 그쪽 덩어리
+ if(!$('playv').hidden){const f=info(s),lp=call&&s.lp||null,fl=lp?info(lp):f,cur=call?(lp?chunkIn(lp.chunks,k):chunkOf(k)):resp?chunkOf(k):-1,ci=!s.duo&&live&&sNow()<s.intro*B?Math.max(1,Math.min(s.intro,Math.ceil(s.intro-sNow()/B))):0;   // [12-06 대화] 듣기 표현이 따로(lp) 있으면 말풍선은 그쪽 덩어리 · [12-07 v5] 대화 곡은 카운트인 숫자 없음(마디 0 = 들어가기 · 소리에도 카운트 없음)
    const pSpk=lp?lp.speaker==='partner':s.turn==='partner',bk=(lp?'L':'')+cur;$('bubN').style.display=call?'block':'none';$('bubN').classList.toggle('partner',!!call&&pSpk);if(call&&$('bubN').dataset.c!==bk){const c=fl.chunks[cur]||{};$('bubN').innerHTML=esc(c.text)+(c.ko_sound?'<small>'+esc(c.ko_sound)+'</small>':'');$('bubN').dataset.c=bk;clampBub()}if(!call)$('bubN').dataset.c='';
    if(s.lp)laneText(lp?lp:s);[...$('lchunks').children].forEach((e,i)=>e.classList.toggle('lit',i===cur));$('lchunks').classList.toggle('late',inPlay&&(s.duo?s.act===2:nb>=s.cyc*s.P));   // [12-06 대화 ③] 대화 곡은 본번(2막)부터 읽기 숨김   // [12-06 대화] 2막: 듣기 마디 = 상대 말 띠(소리 따라 덩어리 켜짐) · 치기 마디 = 내 말 띠 · [12-05 사용자] 뒤 절반부터 칸의 한글 읽기 숨김(fa0bf56 에서 주석에 묻혔던 것 복구)
-   {const rn=sg?{1:'연습',2:'본번',3:'역할 바꾸기'}[sg.round]||(s.act===2?(s.tapFirst?'역할 바꾸기':'본번'):'연습'):'',tg=s.duo?(gd?'안내':call?rn+' · '+(sg.listen_label||'상대')+' 듣기':resp?rn+' · '+(sg.tap_label||'내 말')+' 치기':rn):'';if($('mean').dataset.tag!==tg)$('mean').dataset.tag=tg}   // [12-06 대화 ③] 뜻 줄 앞 이름표 = 막 · 누구 말(A(남자)/B(여자)) · 듣기/치기
-   // [12-06 대화 ③] 안내 마디 덮개: 큰 글(무엇을 할지) · 마디 0 도 안내① · [12-07 v4] 준비 1 2 3 4 숫자 삭제
-   {const e=$('guide'),on=!!gd;if(e.classList.contains('on')!==on)e.classList.toggle('on',on);
-    if(on&&e.dataset.g!==gd.text){e.dataset.g=gd.text;e.querySelector('.gt').textContent=gd.text;e.querySelector('.gs').textContent=gd.sub||''}
-    const pk=gd?'g':inSeg?SA?s.pc+(call?'c':'r'):'p':'';   // 안내 → 첫 마디로 넘어갈 때 「시작」 띠: 듣기 마디면 👂 · 치기 마디면 🥁
-    if(pk!==lastPk){const was=lastPk;lastPk=pk;const first=sg&&(s.pc===0||(s.segs[s.pc-1]||{}).block!==sg.block);if(s.duo&&live&&inSeg&&first&&(was==='g'||was===s.pc+(call?'r':'c'))){$('fev').textContent=call?'👂 듣기':'🥁 치기!';bannerS={t:fxT}}}}
+   {const rn=sg?{1:'연습',2:'본번',3:'역할 바꾸기'}[sg.round]||(s.act===2?(s.tapFirst?'역할 바꾸기':'본번'):'연습'):'',tg=s.duo?(call?rn+' · '+(sg.listen_label||'상대')+' 듣기':resp?rn+' · '+(sg.tap_label||'내 말')+' 치기':rn):'';if($('mean').dataset.tag!==tg)$('mean').dataset.tag=tg}   // [12-06 대화 ③] 뜻 줄 앞 이름표 = 막 · 누구 말(A(남자)/B(여자)) · 듣기/치기
+   // [12-07 v5] 안내 마디 덮개 삭제(사용자 「안내 가이드 자체를 없애도 되겠다」) · 묶음(기·승·전·결)의 첫 듣기 마디에 들어갈 때만 「👂 듣기」 띠
+   {const pk=inSeg?SA?s.pc+(call?'c':'r'):'p':'';
+    if(pk!==lastPk){lastPk=pk;const first=sg&&(s.pc===0||(s.segs[s.pc-1]||{}).block!==sg.block);if(s.duo&&live&&inSeg&&first&&call){$('fev').textContent='👂 듣기';bannerS={t:fxT}}}}
    const C=2*s.P,e8=inSeg?(w>=s.P?w-s.P:w)*2:0;$('lhead').style.display=inSeg&&V.showBand?'block':'none';$('lhead').style.left=((e8+.5)/C*100)+'%';
    const cyc=SA?SA.c:Math.floor(nb/(2*s.P)),cn=notes.filter(n=>n.c===cyc),ei=Math.floor(e8),NN=songNotes(s);
    [...$('lcells').querySelectorAll('.cell')].forEach((c,i)=>{const n=cn.find(x=>x.pos===i);let cl='cell'+(i%2?'':' beat')+(NN.some(x=>x.pos===i)?'':' empty');
@@ -1766,12 +1758,11 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
      const due=n?n.t-tv:9,vis=n&&resp&&!n.st&&due>=0&&due<=B,r=c.querySelector('.ring');r.style.opacity=vis?1-due/B*.4:0;r.style.transform='scale('+(vis?1+2.2*due/B:1)+')'});
    $('lcells').querySelectorAll('.hbar').forEach(h=>{const n=cn.find(x=>x.pos===+h.dataset.pos);h.className='hbar'+(n&&resp&&n.hold&&n.hold!=='lost'?' '+n.hold:'')});
    // 패드: 카운트인 · 듣기(흐림) · 치기(지금 덩어리 발음 34px + 일본어 18px) · 박마다 밝기 펄스 1→1.08
-   if(ciWeak){if(live&&tv<(s.intro+2*s.P)*B){if(!$('shint').classList.contains('on')){ciWeak=false;shint('🥁 다음 판엔 카운트 4번 따라 치기')}}else ciWeak=false}
+   if(ciWeak){if(!s.duo&&live&&tv<(s.intro+2*s.P)*B){if(!$('shint').classList.contains('on')){ciWeak=false;shint('🥁 다음 판엔 카운트 4번 따라 치기')}}else ciWeak=false}
    const pad=$('pad');pad.classList.toggle('live',resp);const bi=Math.floor(tv/B);if(resp&&bi!==lastBeat){lastBeat=bi;pad.animate([{filter:'brightness(1.08)'},{filter:'brightness(1)'}],{duration:100})}
    $('go').style.display=playing?'none':'block';$('go').textContent=notes.length?'▶ 다시':'▶ 시작';
    const say=$('padSay'),jpe=$('padJp'),hint=$('padHint');
    if(!playing){say.dataset.c='';say.style.fontSize='';say.style.whiteSpace='';say.className='';say.textContent='';jpe.textContent='';hint.innerHTML='<span class="mo">아무 데나 탭'+(hasHold(s)?' · 길게 = 누르고 있기':'')+'</span><span class="pc">왼손 <kbd>F</kbd> 또는 여기를 탭</span>'}
-   else if(gd){say.dataset.c='';say.style.fontSize='';say.style.whiteSpace='';say.className='';say.textContent='';jpe.textContent='';hint.textContent=gd.sub||''}   // [12-06 대화 ③] 안내 마디(마디 0 포함): 할 일 한 줄만 · [12-07 v4] 올려 세기 1 2 3 4 삭제
    else if(ci){say.dataset.c='';say.style.fontSize='';say.style.whiteSpace='';say.className='';say.textContent='🥁 '+ci;jpe.textContent='';hint.textContent='카운트에 따라 쳐 보세요'}
    else if(resp){const c=f.chunks[cur]||{};if(say.dataset.c!==String(cur)){say.className='';if(c.ko_sound)say.textContent=c.ko_sound;else say.innerHTML='<span style="font-size:13px">발음 준비 중</span>';say.dataset.c=cur;fitSay()}if(jpe.dataset.c!==String(cur)){jpe.innerHTML=c.ko_sound?jpHTML(c):'';jpe.dataset.c=cur}
      const nx=cn.find(n=>!n.st),tl=sg&&sg.tap_label||'내 말';hint.textContent=nx&&nx.type==='hold'?'누르고 있다가 막대 끝에서 떼기':s.duo?(s.tapFirst?'🗣 내가 '+tl+' 말로 묻기 · 따라 말하며 치기':s.act===2?'🗣 '+tl+' 답 · 따라 말하며 치기':'🗣 '+tl+' 말 · 따라 말하며 치기'):'소리 내어 따라 말하며 탭'}   // [12-06 대화 ②] 파라파식: 치기 마디 = 내 입으로 말하기 · ③ 누구 말인지(A(남자)/B(여자))
