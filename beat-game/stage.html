@@ -596,7 +596,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st2m';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st2n';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -1772,6 +1772,8 @@ function hcInit(){if(!HC.on)return false;try{history.replaceState(null,'',locati
  if(t){mSel={ch:t.ch,k:t.k};mOpen=t.ch;hcGate(()=>{if(t.kind==='boss')openBossIn(t.ch,false);else jStart(t.ch,t.k,false)});return true}   // W1: 지도 「▶ 시작 / 이어 가기 / 보스 도전」과 같은 길
  if(HC.go||HC.map){jMap();hcOpen();return true}   // W3: 저장된 탭과 상관없이 지도 · 여정을 다 끝냈으면(go) 지도
  hcOpen();return false}
+// [12-06] ?set=<set_id> → 고르기 화면 · 그 묶음의 탭·레벨로 맞추고 묶음만 펼쳐 첫 곡 고름(「한 곡만」·「▶ n곡」 둘 다 바로 누를 수 있게)
+function pickOpen(id){const L=stSet(id),x0=SONGS[L[0]];pickF.c=catOf(x0);if(x0.level)pickF.l=x0.level;LS.set(PICKF_KEY,pickF);stSel=id;si=L[0];openG=new Set([id]);showPick();try{history.replaceState(null,'',location.pathname+(HC.from?'?from=home':''))}catch(e){}}   /* 새로 고침·뒤로 가기 때 다시 안 펼치게 꼬리(set)는 지움 · from=home 은 hcInit 와 같이 남김 */
 // ════════ 시작 ════════
 // [여정 N4~N1] 지도 5 + 보스 5 를 한 번에(없는 지역의 파일은 null → 그 지역은 칩에 안 나옴) · 지도 이름: N5 = journey_map.json · 그 외 journey_map_<lv>.json · 보스 = journey_audio/boss_<lv>.json
 const JMAP_FILES=REGIONS.map(r=>r==='N5'?'journey_map.json':`journey_map_${RLV(r)}.json`),BOSS_FILES=REGIONS.map(r=>`journey_audio/boss_${RLV(r)}.json`);
@@ -1783,7 +1785,7 @@ Promise.all([...JMAP_FILES.map(getJ),getJ('set1/charts.json'),getJ('phrases.json
  const ok=e=>Array.isArray(e.notes);addSongs(J,ok,k=>({order:k+1}));JS.forEach(j=>addSongs(j,ok));BJS.forEach(addBoss);addBoss(DJ);   // [12-06] 대화 시제품 2곡(kind:duo) = 「한 곡만」 목록에만   // [여정] 장 보스 곡(새 형식) · 지역마다
  // 첫 곡은 악보 곡 중 첫째(있으면)
  const first=SONGS.findIndex(x=>PH[x.id]);if(first>=0&&si===0&&!LS.get('dkbeat.last',null))si=first;
- const last=LS.get('dkbeat.last',null),li=SONGS.findIndex(x=>x.id===last);if(li>=0){si=li;followSong()}pickUI();if(SHOTQ){if(!jShot(SHOTQ))shotStage(SHOTQ)}else if(!hcInit())jMap()});   // [여정] 처음 화면 = 늘 지도(12-05 「자유 연습」 탭 뺌 · 저장된 dkbeat.journey.tab 은 안 봄)
+ const last=LS.get('dkbeat.last',null),li=SONGS.findIndex(x=>x.id===last);if(li>=0){si=li;followSong()}pickUI();const PSET=HQ.get('set');if(SHOTQ){if(!jShot(SHOTQ))shotStage(SHOTQ)}else if(PSET&&stSet(PSET).length){pickOpen(PSET);hcOpen()}else if(!hcInit())jMap()});   // [12-06] ?set=<set_id> = 고르기 화면을 그 묶음만 펼쳐 열기(시제품 바로 가기 · home 임시 단추용)   // [여정] 처음 화면 = 늘 지도(12-05 「자유 연습」 탭 뺌 · 저장된 dkbeat.journey.tab 은 안 봄)
 addEventListener('pageshow',e=>{if(!e.persisted)return;const p=LS.get('dkbeat.feel.cur',prof);if(PROF_DEF[p])prof=p;V=loadFeel(prof);fitBuf=[];setFake();devChip();if($('sheet').classList.contains('on'))sheetUI()});   // 12-03 v9 · STAGE_SPEC S12: 손맛 실험실에서 뒤로 오면(bfcache) 실험실이 저장한 값을 새로 읽음
 addEventListener('beforeunload',()=>{if(S())LS.set('dkbeat.last',S().id)});
 pickUI();requestAnimationFrame(frame);
