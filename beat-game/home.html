@@ -298,7 +298,7 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
 </div>
 <script>
 'use strict';
-const VER = 'h24';   /* 12-06 · 큰 단추 「오늘의 여정」은 판을 바로 시작하지 않고 여정 지도(장 목록) 화면으로 · h23 = 늘 stage 로(index 로 안 보냄) */
+const VER = 'h25';   /* 12-06 · h25 = JMAP 장·세트 이름을 장면 이름으로(journey_map·phrases_bank 와 맞춤) · h24 = 큰 단추 「오늘의 여정」은 판을 바로 시작하지 않고 여정 지도(장 목록) 화면으로 · h23 = 늘 stage 로(index 로 안 보냄) */
 /* ════════ 0. 주소 값 ════════ */
 const QS = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -321,13 +321,13 @@ const V = { tWipe: 280, ringDelay: 300, ringMs: 700, ringPop: 1.12, goalHold: 90
 let JREG = 'N5';
 const JKEY = r => r === 'N5' ? 'dkbeat.journey' : 'dkbeat.journey.' + r.toLowerCase();
 let JMAP = [   /* stage.html 의 JMAP(7장) · 곡 수는 곡 목록 JSON 실사(12-04) — 바뀌면 요청 W7 */
-  { name: '처음 만남', stages: [['n5-sit-hajimete', 8, '처음 만난 자리'], ['n5-top-suki', 10, '좋아하는 것·잘하는 것']] },
-  { name: '나의 하루', stages: [['n5-top-mainichi', 9, '나의 하루'], ['n5-gr-keiken', 8, '해 본 적 · 아직 · 벌써 · 할 생각']] },
-  { name: '가게에서', stages: [['n5-sit-konbini', 8, '편의점·가게에서'], ['n5-gr-tai', 7, '〜하고 싶다 · 〜갖고 싶다']] },
-  { name: '식당에서', stages: [['n5-sit-shokudou', 9, '식당에서'], ['n5-gr-kata', 7, '하는 법 · 하지 않고 · 이나']] },
-  { name: '길·교통', stages: [['n5-sit-michi', 7, '길 찾기·교통'], ['n5-gr-tekudasai', 9, '해 주세요 · 해도 돼요 · 하면 안 돼요']] },
-  { name: '날씨·몸', stages: [['n5-top-tenki', 8, '날씨와 몸 상태'], ['n5-gr-must', 7, '해야 해요 · 안 해도 돼요']] },
-  { name: '약속·이유', stages: [['n5-gr-sasou', 8, '같이 할래요? · 해요 · 해 드릴까요?'], ['n5-gr-riyuu', 10, '왜냐하면 · 그렇지만']] }
+  { name: '환영회 · 처음 만남', stages: [['n5-sit-hajimete', 8, '처음 만난 자리'], ['n5-top-suki', 10, '환영회 · 좋아하는 것']] },
+  { name: '아침 · 집에서', stages: [['n5-top-mainichi', 9, '아침 · 나의 하루'], ['n5-gr-keiken', 8, '아침 · 해 본 적']] },
+  { name: '편의점 계산대', stages: [['n5-sit-konbini', 8, '편의점·가게에서'], ['n5-gr-tai', 7, '점심 · 먹고 싶은 것']] },
+  { name: '식당 자리에서', stages: [['n5-sit-shokudou', 9, '식당에서'], ['n5-gr-kata', 7, '식당 · 묻고 고르기']] },
+  { name: '역 · 길에서', stages: [['n5-sit-michi', 7, '길 찾기·교통'], ['n5-gr-tekudasai', 9, '길에서 · 부탁과 허락']] },
+  { name: '감기 든 날 · 집', stages: [['n5-top-tenki', 8, '비 오는 날 · 몸'], ['n5-gr-must', 7, '집에서 · 해야 할 일']] },
+  { name: '한잔 약속', stages: [['n5-gr-sasou', 8, '한잔 · 같이 할래요?'], ['n5-gr-riyuu', 10, '약속 · 늦은 이유']] }
 ];
 const DAY_MIN = 20, SONG_REPS = 21, SONG_MIN = 1.1, JMAXH = 5;
 const PROF_NAME = { speaker: '📱 스피커', wired: '🎧 유선', bt: '🎧 블루투스' };
@@ -349,6 +349,7 @@ const EN = {
   '▶ 더 하기': '▶ Keep going', '더 하기': 'Keep going', '첫 판': 'First round', '복습 {n}곡부터': 'Review {n} songs first', '▶ 오늘의 여정': '▶ Today\'s journey', '{w} · 약 {m}분': '{w} · about {m} min', '장 {n} · {c} · 보스 곡': 'Ch. {n} · {c} · boss song', '장 {n} · {c} · {i}/{t}곡': 'Ch. {n} · {c} · song {i}/{t}', '장 {n} · {c} · {t}곡': 'Ch. {n} · {c} · {t} songs',
   '첫 판은 1분이면 돼요': 'The first round takes 1 minute', '말 {n}개 만났어요! 내일 또 오면 불이 켜져요': 'You met {n} words! Come back tomorrow to light them up', '오늘 몫 끝! 내일 또 봐요': 'Done! See you tomorrow', '다시 왔네요! 반가워요': 'Welcome back!', '오늘도 톡톡 쳐 볼까요': 'Ready to tap today?', '한 곡만 더!': 'One more song!', '{n}곡만 더!': '{n} more songs!',
   '처음 만남': 'First meeting', '나의 하루': 'My day', '가게에서': 'At the shop', '식당에서': 'At a restaurant', '길·교통': 'Streets & transit', '날씨·몸': 'Weather & body', '약속·이유': 'Plans & reasons',
+  '환영회 · 처음 만남': 'Welcome Party · First Meeting', '아침 · 집에서': 'Morning at Home', '편의점 계산대': 'Convenience Store Counter', '식당 자리에서': 'At the Restaurant Table', '역 · 길에서': 'Station and Street', '감기 든 날 · 집': 'Home With a Cold', '한잔 약속': 'Drinks Plan',
   '하루 목표': 'Daily goal', '오늘 고리가 꽉 차는 반복 수': 'Reps that fill today\'s ring', '가볍게': 'Light', '보통': 'Normal', '열심히': 'Hard', '약 3분': '~3 min', '약 6분': '~6 min', '약 13분': '~13 min',
   '설명 말': 'Language for explanations', '배울 말': 'Language to learn', '일본어': 'Japanese', '한국어': 'Korean', '영어': 'English', '준비 중': 'coming soon', '다른 말은 준비 중이에요': 'More languages are coming',
   '알림 시각': 'Daily reminder', '앱에서만 울려요 · 웹에서는 기록만 해 둬요': 'Rings only in the app · the web version just remembers it', '안 받기': 'Off', '아침 8시': '8 am', '저녁 8시': '8 pm', '밤 10시': '10 pm',
