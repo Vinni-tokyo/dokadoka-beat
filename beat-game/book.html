@@ -194,7 +194,7 @@ button:disabled{opacity:.45}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const Q=new URLSearchParams(location.search);
-const VER='bk9';window.BOOK_VER=VER;   // 12-05 메뉴 재정리 2단계(책장 · bk6 = 완독 도장 · bk7 = 책 카드 CSS 가 본문 덩어리를 덮던 것 고침 · bk8 = 독서 한 쪽 · 여러 책 · 듣기 모드 · bk9 = 듣기에 멈춤·반복·속도·단어 · 단어장) · home.html PV.book 과 같게
+const VER='bk10';window.BOOK_VER=VER;   // 12-05 메뉴 재정리 2단계(책장 · bk6 = 완독 도장 · bk7 = 책 카드 CSS 가 본문 덩어리를 덮던 것 고침 · bk8 = 독서 한 쪽 · 여러 책 · 듣기 모드 · bk9 = 듣기에 멈춤·반복·속도·단어 · 단어장 · bk10 = 영어 쪽 고르기 창 제목 「Page n」) · home.html PV.book 과 같게
 const BOOK_ID=Q.get('book')||'kasajizo-01',FROM_HOME=Q.get('from')==='home',SHOT=Q.get('shot')||'',DEV=Q.get('dev')==='1';
 const RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ── 저장 칸(stage.html 588–597 그대로 · 여기서는 feel 을 읽기만 한다 · 쓰는 열쇠는 dkbeat.book.<책id> 하나)
@@ -332,7 +332,7 @@ function showCover(){$('shelf').hidden=true;$('cover').hidden=false;$('playv').h
  $('cVoc').textContent=TT('📒 단어장');$('cVoc').onclick=openVoc;   /* bk9 */
  if(L){$('cGo').textContent=TT('🎧 듣기');$('cGo').onclick=()=>openLis(BOOK.pages,showCover);return}
  $('cGo').textContent=done?TT('▶ 다시 읽기(1쪽)'):tCont(nx);$('cGo').onclick=()=>openPage(done?1:nx)}
-function openPick(n){const i=BOOK.pages.findIndex(p=>p.page===n);$('pkT').textContent=tPgShort(n);$('pkLis').textContent=tLisFrom(n);$('pkGo').textContent=tCont(n);$('pkX').textContent=TT('닫기');
+function openPick(n){const i=BOOK.pages.findIndex(p=>p.page===n);$('pkT').textContent=en()?`Page ${n}`:tPgShort(n);$('pkLis').textContent=tLisFrom(n);$('pkGo').textContent=tCont(n);$('pkX').textContent=TT('닫기');
  const off=()=>$('pick').classList.remove('on');$('pkLis').onclick=()=>{off();openLis(BOOK.pages.slice(i),showCover)};$('pkGo').onclick=()=>{off();openPage(n)};$('pkX').onclick=off;$('pick').onclick=e=>{if(e.target===$('pick'))off()};$('pick').classList.add('on')}
 $('cBack').onclick=()=>showShelf();
 // ════════ 쪽 열기 · 시작 ════════
