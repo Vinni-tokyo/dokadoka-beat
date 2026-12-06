@@ -238,6 +238,9 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
   <div class="ovB" id="setB">
    <!-- 12-05 처음 설정과 짝(설명 말 · 배울 말 · 알림 시각) · .nt = 말 이름은 그 말 그대로(바꾸지 않음)
         12-05 메뉴 재정리: 네 묶음(말 · 하루 · 소리·손맛 · 그 밖에) · 「시험 중인 것」은 ?dev=1 에서만 -->
+   <!-- 12-06 h26 임시: 시제품 대화 곡 2곡 바로 가기(stage.html?set=n5-duo · 웹 세션 cfa7083) · 메뉴 줄로 넣으면 위 그림 칸이 줄어 도장이 말풍선과 겹쳐(beat_check home done) 설정 맨 위에 둠 · 쳐 본 결과가 나오면 뺀다 -->
+   <div class="grp">써 보기</div>
+   <button class="row" data-go="duo"><span class="rt">💬 대화 주고받기<small>시제품 · 2곡 · 묻고 답하며 쳐요</small></span><span class="ar">›</span></button>
    <div class="grp">말</div>
    <div class="row"><div class="rt">설명 말<small>화면 글과 뜻풀이에 쓰는 말</small></div>
     <div class="seg nt" id="uiSeg"><button data-u="ko">한국어</button><button data-u="en">English</button></div></div>
@@ -298,7 +301,7 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
 </div>
 <script>
 'use strict';
-const VER = 'h25';   /* 12-06 · h25 = JMAP 장·세트 이름을 장면 이름으로(journey_map·phrases_bank 와 맞춤) · h24 = 큰 단추 「오늘의 여정」은 판을 바로 시작하지 않고 여정 지도(장 목록) 화면으로 · h23 = 늘 stage 로(index 로 안 보냄) */
+const VER = 'h26';   /* 12-06 · h26 = ⚙ 설정 맨 위에 임시 「대화 주고받기」 줄(stage.html?set=n5-duo · 시제품 2곡) · PV.stage st2o · h25 = JMAP 장·세트 이름을 장면 이름으로(journey_map·phrases_bank 와 맞춤) · h24 = 큰 단추 「오늘의 여정」은 판을 바로 시작하지 않고 여정 지도(장 목록) 화면으로 · h23 = 늘 stage 로(index 로 안 보냄) */
 /* ════════ 0. 주소 값 ════════ */
 const QS = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -339,6 +342,7 @@ const REMINDS = ['off', '08:00', '20:00', '22:00'];   /* 알림 시각 고를 �
 const EN = {
   '도카도카 비트': 'Dokadoka Beat', '박에 맞춰 익히는 일본어': 'Learn Japanese on the beat', '탭해서 시작': 'Tap to start', '판 {n}': 'ver {n}', '도카도카 비트 · 홈 {n}': 'Dokadoka Beat · Home {n}',
   '설정': 'Settings', '닫기': 'Close', '인터넷이 없어요 · 받아 둔 곡만 할 수 있어요': 'No internet · only downloaded songs', '오늘': 'Today', '/ {n} 반복': '/ {n} reps', '오늘 목표': 'Daily', '달성': 'goal!',
+  '시제품 · 2곡 · 묻고 답하며 쳐요': 'Prototype · 2 songs · ask, answer, tap',
   '챈트 연습': 'Chant practice', '262곡 · 고른 곡을 박에 맞춰 쳐요': '262 songs · tap along to any song', '미니 게임': 'Mini games', '야구 · 먹의 박자 · 11곡': 'Baseball · Ink Beat · 11 songs',
   '독서 한 쪽': 'A page to read', '삿갓 지장보살': 'The Straw-Hat Jizo', '{b} · {n}쪽까지 · 이어 읽기': '{b} · p. {n} · continue', '{b} · 3쪽 · 처음부터': '{b} · 3 pages · from the start',
   '{n}권 · 다 읽음 {d}권': '{n} books · {d} finished', '{n}권 · 처음부터': '{n} books · from the start', '{n}권': '{n} books',
@@ -354,7 +358,7 @@ const EN = {
   '설명 말': 'Language for explanations', '배울 말': 'Language to learn', '일본어': 'Japanese', '한국어': 'Korean', '영어': 'English', '준비 중': 'coming soon', '다른 말은 준비 중이에요': 'More languages are coming',
   '알림 시각': 'Daily reminder', '앱에서만 울려요 · 웹에서는 기록만 해 둬요': 'Rings only in the app · the web version just remembers it', '안 받기': 'Off', '아침 8시': '8 am', '저녁 8시': '8 pm', '밤 10시': '10 pm',
   '이어폰 맞추기': 'Earphone sync', '지금 {p} · 맞춰 둠': 'Now {p} · synced', '아직 안 맞췄어요 · 소리가 늦으면 여기서': 'Not synced yet · tap here if the sound lags', '📱 스피커': '📱 Speaker', '🎧 유선': '🎧 Wired', '🎧 블루투스': '🎧 Bluetooth',
-  '말': 'Language', '하루': 'Daily', '소리·손맛': 'Sound & feel', '그 밖에': 'More',
+  '써 보기': 'Try it', '💬 대화 주고받기': '💬 Dialogue practice', '말': 'Language', '하루': 'Daily', '소리·손맛': 'Sound & feel', '그 밖에': 'More',
   '손맛 · 효과음 · 진동': 'Feel · sounds · vibration', '홈 버튼·고리 소리와 진동 · 게임 손맛 세기': 'Home sounds and vibration · game feel level', '손맛 ›': 'Feel ›', '소리 켬': 'Sound on', '소리 끔': 'Sound off', '진동 켬': 'Vibe on', '진동 끔': 'Vibe off',
   '화면 색 🎨': 'Colors 🎨', '곡 고르기 화면의 색': 'Colors of the song list',
   '도움말': 'Help', '치는 법 · 판정 · 하트 · 이어폰': 'How to tap · judging · hearts · earphones',
@@ -491,10 +495,10 @@ function dueOf() { const M = window.DKMem; if (!M) return 0; try { return (STORE
 
 /* ════════ 3. 누르면 가는 곳(A) — 꼬리 from=home · go=1 · tab=map · cal=1 (받는 쪽 W1~W4) ════════
    ?v= = 각 판 파일의 메뉴 줄이 쓰는 값과 같게(예: index.html 메뉴의 baseball.html?v=10g) · 판 VER 이 바뀌면 이 한 곳만 고친다 */
-const PV = { index: '9f', stage: 'st2l', mini: '1', v10: '10z', ml: 'ml5', book: 'bk10' };   /* 12-05 야구·먹의 박자는 mini.html(미니 게임 고르기)을 거쳐 감 */
+const PV = { index: '9f', stage: 'st2o', mini: '1', v10: '10z', ml: 'ml5', book: 'bk10' };   /* 12-05 야구·먹의 박자는 mini.html(미니 게임 고르기)을 거쳐 감 */
 const pageUrl = (f, q) => f + '.html?v=' + PV[f] + '&from=home' + (q ? '&' + q : '');
 const LINKS = {
-  beat: pageUrl('index'), mini: pageUrl('mini'), book: pageUrl('book'),
+  beat: pageUrl('index'), mini: pageUrl('mini'), book: pageUrl('book'), duo: pageUrl('stage', 'set=n5-duo'),   /* h26 임시 · 대화 시제품 바로 가기 */
   map: pageUrl('stage', 'tab=map'), jgo: pageUrl('stage', 'go=1'),   /* jgo 는 처음 설정 끝의 「첫 판」만 씀(h24) */
   cal: pageUrl('index', 'cal=1'), feel: 'lab/feel_lab.html?from=home.html', look: pageUrl('index', 'look=1'), v10: pageUrl('v10'), ml: pageUrl('ml')
 };
