@@ -6,12 +6,12 @@
   "set_type": "situation",
   "set_id": "n5-duo",
   "title_ko": "대화 · 따라 치기 (시제품)",
-  "ver": "v7",
+  "ver": "v8",
   "story_ko": "점심 벌써 먹었어요? → 아뇨, 아직 안 먹었어요",
   "theme": "office",
-  "src": "journey_audio/duo-hiru_114bpm_v7.mp3",
-  "B": 0.52539,
-  "bpm": 114.2,
+  "src": "journey_audio/duo-hiru_114bpm_v8.mp3",
+  "B": 0.52448,
+  "bpm": 114.4,
   "tempo_from": "syllable_fit",
   "intro": 4,
   "n_bars": 26,
@@ -57,10 +57,10 @@
     "P": 4,
     "method": "A",
     "song_bpm": 113.79,
-    "fill_at_boss": 0.6602,
+    "fill_at_boss": 0.6613,
     "chunk_lead_ms": [
-     21.0,
-     38.0
+     21.5,
+     38.5
     ],
     "notes": [
      {
@@ -68,28 +68,28 @@
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "err_ms": -13.5
+      "err_ms": -14.0
      },
      {
       "pos": 6,
       "type": "tap",
       "len": 1,
       "syl": "か",
-      "err_ms": 27.9
+      "err_ms": 28.3
      }
     ],
     "variants": [
@@ -170,10 +170,10 @@
     "P": 4,
     "method": "A",
     "song_bpm": 86.98,
-    "fill_at_boss": 0.9847,
+    "fill_at_boss": 0.9865,
     "chunk_lead_ms": [
-     1.0,
-     11.7
+     1.5,
+     10.7
     ],
     "notes": [
      {
@@ -181,48 +181,48 @@
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 1,
       "type": "tap",
       "len": 1,
       "syl": "え",
-      "err_ms": 4.6
+      "err_ms": 4.5
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
       "pos": 5,
       "type": "tap",
       "len": 1,
       "syl": "て",
-      "err_ms": 4.0
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "err_ms": -9.8
+      "syl": "せ",
+      "err_ms": -11.1
      }
     ],
     "variants": [
      {
       "variant": 0,
-      "name_ko": "딴 · · 딴 딴 · · 딴",
+      "name_ko": "딴 · · 딴 딴 · · 탁",
       "notes": [
        {
         "pos": 0,
@@ -243,16 +243,16 @@
         "syl": "た"
        },
        {
-        "pos": 7,
+        "pos": 6.5,
         "type": "tap",
         "len": 1,
-        "syl": "ん"
+        "syl": "せ"
        }
       ]
      },
      {
       "variant": 1,
-      "name_ko": "따단 · 딴 따다 · 딴",
+      "name_ko": "따단 · 딴 따다 · 탁",
       "notes": [
        {
         "pos": 0,
@@ -285,10 +285,10 @@
         "syl": "て"
        },
        {
-        "pos": 7,
+        "pos": 6.5,
         "type": "tap",
         "len": 1,
-        "syl": "ん"
+        "syl": "せ"
        }
       ]
      }
@@ -319,47 +319,47 @@
     "call_bar": 1,
     "resp_bar": 2,
     "nb": 1,
-    "t_call": 2.1016,
-    "t_resp": 4.2032,
+    "t_call": 2.0979,
+    "t_resp": 4.1958,
     "no_call": false,
     "listen_bar": 1,
-    "t_listen": 2.1016,
+    "t_listen": 2.0979,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "t": 4.2032,
+      "t": 4.1958,
       "midi": 76,
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "t": 4.7285,
+      "t": 4.7203,
       "midi": 81,
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 5.2539,
+      "t": 5.2448,
       "midi": 84,
-      "err_ms": -13.5
+      "err_ms": -14.0
      },
      {
       "pos": 6,
       "type": "tap",
       "len": 1,
       "syl": "か",
-      "t": 5.7793,
+      "t": 5.7692,
       "midi": 79,
-      "err_ms": 27.9
+      "err_ms": 28.3
      }
     ]
    },
@@ -387,46 +387,46 @@
     "resp_bar": 3,
     "nb": 1,
     "t_call": null,
-    "t_resp": 6.3047,
+    "t_resp": 6.2937,
     "no_call": true,
     "listen_bar": 1,
-    "t_listen": 2.1016,
+    "t_listen": 2.0979,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "t": 6.3047,
+      "t": 6.2937,
       "midi": 74,
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "t": 6.8301,
+      "t": 6.8182,
       "midi": 79,
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 7.3555,
+      "t": 7.3427,
       "midi": 81,
-      "err_ms": -13.5
+      "err_ms": -14.0
      },
      {
       "pos": 6,
       "type": "tap",
       "len": 1,
       "syl": "か",
-      "t": 7.8809,
+      "t": 7.8671,
       "midi": 84,
-      "err_ms": 27.9
+      "err_ms": 28.3
      }
     ]
    },
@@ -446,54 +446,54 @@
     "listen_speaker": "me",
     "tap_first": false,
     "hit_rule": "v0",
-    "variant_ko": "딴 · · 딴 딴 · · 딴",
+    "variant_ko": "딴 · · 딴 딴 · · 탁",
     "n_hits": 4,
     "tap_label": "B(여자)",
     "listen_label": "B(여자)",
     "call_bar": 4,
     "resp_bar": 5,
     "nb": 1,
-    "t_call": 8.4063,
-    "t_resp": 10.5079,
+    "t_call": 8.3916,
+    "t_resp": 10.4895,
     "no_call": false,
     "listen_bar": 4,
-    "t_listen": 8.4063,
+    "t_listen": 8.3916,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "t": 10.5079,
+      "t": 10.4895,
       "midi": 79,
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "t": 11.296,
+      "t": 11.2762,
       "midi": 76,
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 11.5587,
+      "t": 11.5385,
       "midi": 74,
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "t": 12.3468,
-      "midi": 81,
-      "err_ms": -9.8
+      "syl": "せ",
+      "t": 12.1941,
+      "midi": 79,
+      "err_ms": -11.1
      }
     ]
    },
@@ -513,7 +513,7 @@
     "listen_speaker": "me",
     "tap_first": false,
     "hit_rule": "v0",
-    "variant_ko": "딴 · · 딴 딴 · · 딴",
+    "variant_ko": "딴 · · 딴 딴 · · 탁",
     "n_hits": 4,
     "tap_label": "B(여자)",
     "listen_label": "B(여자)",
@@ -521,46 +521,46 @@
     "resp_bar": 6,
     "nb": 1,
     "t_call": null,
-    "t_resp": 12.6095,
+    "t_resp": 12.5874,
     "no_call": true,
     "listen_bar": 4,
-    "t_listen": 8.4063,
+    "t_listen": 8.3916,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "t": 12.6095,
+      "t": 12.5874,
       "midi": 81,
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "t": 13.3975,
+      "t": 13.3741,
       "midi": 74,
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 13.6602,
+      "t": 13.6364,
       "midi": 72,
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "t": 14.4483,
-      "midi": 84,
-      "err_ms": -9.8
+      "syl": "せ",
+      "t": 14.292,
+      "midi": 76,
+      "err_ms": -11.1
      }
     ]
    },
@@ -587,47 +587,47 @@
     "call_bar": 7,
     "resp_bar": 8,
     "nb": 1,
-    "t_call": 14.711,
-    "t_resp": 16.8126,
+    "t_call": 14.6853,
+    "t_resp": 16.7832,
     "no_call": false,
     "listen_bar": 7,
-    "t_listen": 14.711,
+    "t_listen": 14.6853,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "t": 16.8126,
+      "t": 16.7832,
       "midi": 76,
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "t": 17.338,
+      "t": 17.3077,
       "midi": 81,
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 17.8634,
+      "t": 17.8322,
       "midi": 84,
-      "err_ms": -13.5
+      "err_ms": -14.0
      },
      {
       "pos": 6,
       "type": "tap",
       "len": 1,
       "syl": "か",
-      "t": 18.3888,
+      "t": 18.3566,
       "midi": 79,
-      "err_ms": 27.9
+      "err_ms": 28.3
      }
     ]
    },
@@ -655,46 +655,46 @@
     "resp_bar": 9,
     "nb": 1,
     "t_call": null,
-    "t_resp": 18.9142,
+    "t_resp": 18.8811,
     "no_call": true,
     "listen_bar": 7,
-    "t_listen": 14.711,
+    "t_listen": 14.6853,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "t": 18.9142,
+      "t": 18.8811,
       "midi": 74,
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "t": 19.4396,
+      "t": 19.4056,
       "midi": 79,
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 19.965,
+      "t": 19.9301,
       "midi": 81,
-      "err_ms": -13.5
+      "err_ms": -14.0
      },
      {
       "pos": 6,
       "type": "tap",
       "len": 1,
       "syl": "か",
-      "t": 20.4904,
+      "t": 20.4545,
       "midi": 84,
-      "err_ms": 27.9
+      "err_ms": 28.3
      }
     ]
    },
@@ -714,54 +714,54 @@
     "listen_speaker": "me",
     "tap_first": false,
     "hit_rule": "v0",
-    "variant_ko": "딴 · · 딴 딴 · · 딴",
+    "variant_ko": "딴 · · 딴 딴 · · 탁",
     "n_hits": 4,
     "tap_label": "B(여자)",
     "listen_label": "B(여자)",
     "call_bar": 10,
     "resp_bar": 11,
     "nb": 1,
-    "t_call": 21.0158,
-    "t_resp": 23.1173,
+    "t_call": 20.979,
+    "t_resp": 23.0769,
     "no_call": false,
     "listen_bar": 10,
-    "t_listen": 21.0158,
+    "t_listen": 20.979,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "t": 23.1173,
+      "t": 23.0769,
       "midi": 79,
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "t": 23.9054,
+      "t": 23.8636,
       "midi": 76,
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 24.1681,
+      "t": 24.1259,
       "midi": 74,
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "t": 24.9562,
-      "midi": 81,
-      "err_ms": -9.8
+      "syl": "せ",
+      "t": 24.7815,
+      "midi": 79,
+      "err_ms": -11.1
      }
     ]
    },
@@ -781,7 +781,7 @@
     "listen_speaker": "me",
     "tap_first": false,
     "hit_rule": "v0",
-    "variant_ko": "딴 · · 딴 딴 · · 딴",
+    "variant_ko": "딴 · · 딴 딴 · · 탁",
     "n_hits": 4,
     "tap_label": "B(여자)",
     "listen_label": "B(여자)",
@@ -789,46 +789,46 @@
     "resp_bar": 12,
     "nb": 1,
     "t_call": null,
-    "t_resp": 25.2189,
+    "t_resp": 25.1748,
     "no_call": true,
     "listen_bar": 10,
-    "t_listen": 21.0158,
+    "t_listen": 20.979,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "t": 25.2189,
+      "t": 25.1748,
       "midi": 81,
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "t": 26.007,
+      "t": 25.9615,
       "midi": 74,
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 26.2697,
+      "t": 26.2238,
       "midi": 72,
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "t": 27.0578,
-      "midi": 84,
-      "err_ms": -9.8
+      "syl": "せ",
+      "t": 26.8794,
+      "midi": 76,
+      "err_ms": -11.1
      }
     ]
    },
@@ -855,42 +855,42 @@
     "call_bar": 13,
     "resp_bar": 14,
     "nb": 1,
-    "t_call": 27.3205,
-    "t_resp": 29.4221,
+    "t_call": 27.2727,
+    "t_resp": 29.3706,
     "no_call": false,
     "listen_bar": 13,
-    "t_listen": 27.3205,
+    "t_listen": 27.2727,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "t": 29.4221,
+      "t": 29.3706,
       "midi": 79,
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "t": 29.9475,
+      "t": 29.8951,
       "midi": 81,
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "hold",
       "len": 2,
       "syl": "た",
-      "t": 30.4729,
+      "t": 30.4196,
       "midi": 86,
-      "err_ms": -13.5,
-      "t_end": 30.9982,
+      "err_ms": -14.0,
+      "t_end": 30.9441,
       "end_syl": "か",
       "end_midi": 81,
-      "end_err_ms": 27.9
+      "end_err_ms": 28.3
      }
     ]
    },
@@ -918,41 +918,41 @@
     "resp_bar": 15,
     "nb": 1,
     "t_call": null,
-    "t_resp": 31.5236,
+    "t_resp": 31.4685,
     "no_call": true,
     "listen_bar": 13,
-    "t_listen": 27.3205,
+    "t_listen": 27.2727,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "t": 31.5236,
+      "t": 31.4685,
       "midi": 84,
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "t": 32.049,
+      "t": 31.993,
       "midi": 84,
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "hold",
       "len": 2,
       "syl": "た",
-      "t": 32.5744,
+      "t": 32.5175,
       "midi": 79,
-      "err_ms": -13.5,
-      "t_end": 33.0998,
+      "err_ms": -14.0,
+      "t_end": 33.042,
       "end_syl": "か",
       "end_midi": 84,
-      "end_err_ms": 27.9
+      "end_err_ms": 28.3
      }
     ]
    },
@@ -972,72 +972,72 @@
     "listen_speaker": "me",
     "tap_first": false,
     "hit_rule": "v1",
-    "variant_ko": "따단 · 딴 따다 · 딴",
+    "variant_ko": "따단 · 딴 따다 · 탁",
     "n_hits": 6,
     "tap_label": "B(여자)",
     "listen_label": "B(여자)",
     "call_bar": 16,
     "resp_bar": 17,
     "nb": 1,
-    "t_call": 33.6252,
-    "t_resp": 35.7268,
+    "t_call": 33.5664,
+    "t_resp": 35.6643,
     "no_call": false,
     "listen_bar": 16,
-    "t_listen": 33.6252,
+    "t_listen": 33.5664,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "t": 35.7268,
+      "t": 35.6643,
       "midi": 84,
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 1,
       "type": "tap",
       "len": 1,
       "syl": "え",
-      "t": 35.9895,
+      "t": 35.9266,
       "midi": 81,
-      "err_ms": 4.6
+      "err_ms": 4.5
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "t": 36.5149,
+      "t": 36.451,
       "midi": 81,
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 36.7776,
+      "t": 36.7133,
       "midi": 84,
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
       "pos": 5,
       "type": "tap",
       "len": 1,
       "syl": "て",
-      "t": 37.0403,
+      "t": 36.9755,
       "midi": 86,
-      "err_ms": 4.0
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "t": 37.5657,
-      "midi": 86,
-      "err_ms": -9.8
+      "syl": "せ",
+      "t": 37.3689,
+      "midi": 88,
+      "err_ms": -11.1
      }
     ]
    },
@@ -1057,7 +1057,7 @@
     "listen_speaker": "me",
     "tap_first": false,
     "hit_rule": "v1",
-    "variant_ko": "따단 · 딴 따다 · 딴",
+    "variant_ko": "따단 · 딴 따다 · 탁",
     "n_hits": 6,
     "tap_label": "B(여자)",
     "listen_label": "B(여자)",
@@ -1065,64 +1065,64 @@
     "resp_bar": 18,
     "nb": 1,
     "t_call": null,
-    "t_resp": 37.8284,
+    "t_resp": 37.7622,
     "no_call": true,
     "listen_bar": 16,
-    "t_listen": 33.6252,
+    "t_listen": 33.5664,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "t": 37.8284,
+      "t": 37.7622,
       "midi": 88,
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 1,
       "type": "tap",
       "len": 1,
       "syl": "え",
-      "t": 38.0911,
+      "t": 38.0245,
       "midi": 86,
-      "err_ms": 4.6
+      "err_ms": 4.5
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "t": 38.6165,
+      "t": 38.549,
       "midi": 81,
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 38.8792,
+      "t": 38.8112,
       "midi": 79,
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
       "pos": 5,
       "type": "tap",
       "len": 1,
       "syl": "て",
-      "t": 39.1419,
+      "t": 39.0734,
       "midi": 81,
-      "err_ms": 4.0
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "t": 39.6673,
+      "syl": "せ",
+      "t": 39.4668,
       "midi": 84,
-      "err_ms": -9.8
+      "err_ms": -11.1
      }
     ]
    },
@@ -1149,42 +1149,42 @@
     "call_bar": 19,
     "resp_bar": 20,
     "nb": 1,
-    "t_call": 39.9299,
-    "t_resp": 42.0315,
+    "t_call": 39.8601,
+    "t_resp": 41.958,
     "no_call": false,
     "listen_bar": 19,
-    "t_listen": 39.9299,
+    "t_listen": 39.8601,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "t": 42.0315,
+      "t": 41.958,
       "midi": 81,
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "t": 42.5569,
+      "t": 42.4825,
       "midi": 83,
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "hold",
       "len": 2,
       "syl": "た",
-      "t": 43.0823,
+      "t": 43.007,
       "midi": 88,
-      "err_ms": -13.5,
-      "t_end": 43.6077,
+      "err_ms": -14.0,
+      "t_end": 43.5315,
       "end_syl": "か",
       "end_midi": 83,
-      "end_err_ms": 27.9
+      "end_err_ms": 28.3
      }
     ]
    },
@@ -1212,41 +1212,41 @@
     "resp_bar": 21,
     "nb": 1,
     "t_call": null,
-    "t_resp": 44.1331,
+    "t_resp": 44.0559,
     "no_call": true,
     "listen_bar": 19,
-    "t_listen": 39.9299,
+    "t_listen": 39.8601,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "t": 44.1331,
+      "t": 44.0559,
       "midi": 86,
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "t": 44.6585,
+      "t": 44.5804,
       "midi": 86,
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "hold",
       "len": 2,
       "syl": "た",
-      "t": 45.1839,
+      "t": 45.1049,
       "midi": 81,
-      "err_ms": -13.5,
-      "t_end": 45.7093,
+      "err_ms": -14.0,
+      "t_end": 45.6294,
       "end_syl": "か",
       "end_midi": 86,
-      "end_err_ms": 27.9
+      "end_err_ms": 28.3
      }
     ]
    },
@@ -1266,72 +1266,72 @@
     "listen_speaker": "me",
     "tap_first": false,
     "hit_rule": "v1",
-    "variant_ko": "따단 · 딴 따다 · 딴",
+    "variant_ko": "따단 · 딴 따다 · 탁",
     "n_hits": 6,
     "tap_label": "B(여자)",
     "listen_label": "B(여자)",
     "call_bar": 22,
     "resp_bar": 23,
     "nb": 1,
-    "t_call": 46.2347,
-    "t_resp": 48.3363,
+    "t_call": 46.1538,
+    "t_resp": 48.2517,
     "no_call": false,
     "listen_bar": 22,
-    "t_listen": 46.2347,
+    "t_listen": 46.1538,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "t": 48.3363,
+      "t": 48.2517,
       "midi": 86,
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 1,
       "type": "tap",
       "len": 1,
       "syl": "え",
-      "t": 48.5989,
+      "t": 48.514,
       "midi": 83,
-      "err_ms": 4.6
+      "err_ms": 4.5
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "t": 49.1243,
+      "t": 49.0385,
       "midi": 83,
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 49.387,
+      "t": 49.3007,
       "midi": 86,
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
       "pos": 5,
       "type": "tap",
       "len": 1,
       "syl": "て",
-      "t": 49.6497,
+      "t": 49.5629,
       "midi": 88,
-      "err_ms": 4.0
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "t": 50.1751,
-      "midi": 88,
-      "err_ms": -9.8
+      "syl": "せ",
+      "t": 49.9563,
+      "midi": 90,
+      "err_ms": -11.1
      }
     ]
    },
@@ -1351,7 +1351,7 @@
     "listen_speaker": "me",
     "tap_first": false,
     "hit_rule": "v1",
-    "variant_ko": "따단 · 딴 따다 · 딴",
+    "variant_ko": "따단 · 딴 따다 · 탁",
     "n_hits": 6,
     "tap_label": "B(여자)",
     "listen_label": "B(여자)",
@@ -1359,64 +1359,64 @@
     "resp_bar": 24,
     "nb": 1,
     "t_call": null,
-    "t_resp": 50.4378,
+    "t_resp": 50.3497,
     "no_call": true,
     "listen_bar": 22,
-    "t_listen": 46.2347,
+    "t_listen": 46.1538,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "t": 50.4378,
+      "t": 50.3497,
       "midi": 90,
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 1,
       "type": "tap",
       "len": 1,
       "syl": "え",
-      "t": 50.7005,
+      "t": 50.6119,
       "midi": 88,
-      "err_ms": 4.6
+      "err_ms": 4.5
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "t": 51.2259,
+      "t": 51.1364,
       "midi": 83,
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 51.4886,
+      "t": 51.3986,
       "midi": 81,
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
       "pos": 5,
       "type": "tap",
       "len": 1,
       "syl": "て",
-      "t": 51.7513,
+      "t": 51.6608,
       "midi": 83,
-      "err_ms": 4.0
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "t": 52.2767,
+      "syl": "せ",
+      "t": 52.0542,
       "midi": 86,
-      "err_ms": -9.8
+      "err_ms": -11.1
      }
     ]
    }
@@ -1522,7 +1522,7 @@
    }
   ],
   "end_bar": 25,
-  "file_len_s": 56.14,
+  "file_len_s": 56.05,
   "bars": [
    {
     "bar": 0,
@@ -1536,22 +1536,22 @@
     "act": 1,
     "part": 0,
     "speaker": "partner",
-    "t": 2.1016,
+    "t": 2.0979,
     "chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 2.0806,
-      "beat_t": 2.1016,
-      "lead_ms": 21.0,
+      "t": 2.0764,
+      "beat_t": 2.0979,
+      "lead_ms": 21.5,
       "len_s": 0.5994
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 3.1144,
-      "beat_t": 3.1524,
-      "lead_ms": 38.0,
+      "t": 3.1084,
+      "beat_t": 3.1469,
+      "lead_ms": 38.5,
       "len_s": 0.6937
      }
     ]
@@ -1566,60 +1566,60 @@
     "variant": 0,
     "rep": 0,
     "listen_bar": 1,
-    "t": 4.2032,
+    "t": 4.1958,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "t": 4.2032,
+      "t": 4.1958,
       "midi": 76,
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "t": 4.7285,
+      "t": 4.7203,
       "midi": 81,
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 5.2539,
+      "t": 5.2448,
       "midi": 84,
-      "err_ms": -13.5
+      "err_ms": -14.0
      },
      {
       "pos": 6,
       "type": "tap",
       "len": 1,
       "syl": "か",
-      "t": 5.7793,
+      "t": 5.7692,
       "midi": 79,
-      "err_ms": 27.9
+      "err_ms": 28.3
      }
     ],
     "guide_chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 4.1822,
-      "beat_t": 4.2032,
-      "lead_ms": 21.0,
+      "t": 4.1743,
+      "beat_t": 4.1958,
+      "lead_ms": 21.5,
       "len_s": 0.5994
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 5.2159,
-      "beat_t": 5.2539,
-      "lead_ms": 38.0,
+      "t": 5.2063,
+      "beat_t": 5.2448,
+      "lead_ms": 38.5,
       "len_s": 0.6937
      }
     ]
@@ -1634,60 +1634,60 @@
     "variant": 0,
     "rep": 1,
     "listen_bar": 1,
-    "t": 6.3047,
+    "t": 6.2937,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "t": 6.3047,
+      "t": 6.2937,
       "midi": 74,
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "t": 6.8301,
+      "t": 6.8182,
       "midi": 79,
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 7.3555,
+      "t": 7.3427,
       "midi": 81,
-      "err_ms": -13.5
+      "err_ms": -14.0
      },
      {
       "pos": 6,
       "type": "tap",
       "len": 1,
       "syl": "か",
-      "t": 7.8809,
+      "t": 7.8671,
       "midi": 84,
-      "err_ms": 27.9
+      "err_ms": 28.3
      }
     ],
     "guide_chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 6.2837,
-      "beat_t": 6.3047,
-      "lead_ms": 21.0,
+      "t": 6.2722,
+      "beat_t": 6.2937,
+      "lead_ms": 21.5,
       "len_s": 0.5994
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 7.3175,
-      "beat_t": 7.3555,
-      "lead_ms": 38.0,
+      "t": 7.3042,
+      "beat_t": 7.3427,
+      "lead_ms": 38.5,
       "len_s": 0.6937
      }
     ]
@@ -1698,22 +1698,22 @@
     "act": 1,
     "part": 1,
     "speaker": "me",
-    "t": 8.4063,
+    "t": 8.3916,
     "chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 8.4053,
-      "beat_t": 8.4063,
-      "lead_ms": 1.0,
+      "t": 8.3901,
+      "beat_t": 8.3916,
+      "lead_ms": 1.5,
       "len_s": 1.0347
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 9.4453,
-      "beat_t": 9.4571,
-      "lead_ms": 11.7,
+      "t": 9.4298,
+      "beat_t": 9.4406,
+      "lead_ms": 10.7,
       "len_s": 0.8795
      }
     ]
@@ -1728,60 +1728,60 @@
     "variant": 0,
     "rep": 0,
     "listen_bar": 4,
-    "t": 10.5079,
+    "t": 10.4895,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "t": 10.5079,
+      "t": 10.4895,
       "midi": 79,
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "t": 11.296,
+      "t": 11.2762,
       "midi": 76,
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 11.5587,
+      "t": 11.5385,
       "midi": 74,
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "t": 12.3468,
-      "midi": 81,
-      "err_ms": -9.8
+      "syl": "せ",
+      "t": 12.1941,
+      "midi": 79,
+      "err_ms": -11.1
      }
     ],
     "guide_chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 10.5069,
-      "beat_t": 10.5079,
-      "lead_ms": 1.0,
+      "t": 10.488,
+      "beat_t": 10.4895,
+      "lead_ms": 1.5,
       "len_s": 1.0347
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 11.5469,
-      "beat_t": 11.5587,
-      "lead_ms": 11.7,
+      "t": 11.5277,
+      "beat_t": 11.5385,
+      "lead_ms": 10.7,
       "len_s": 0.8795
      }
     ]
@@ -1796,60 +1796,60 @@
     "variant": 0,
     "rep": 1,
     "listen_bar": 4,
-    "t": 12.6095,
+    "t": 12.5874,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "t": 12.6095,
+      "t": 12.5874,
       "midi": 81,
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "t": 13.3975,
+      "t": 13.3741,
       "midi": 74,
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 13.6602,
+      "t": 13.6364,
       "midi": 72,
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "t": 14.4483,
-      "midi": 84,
-      "err_ms": -9.8
+      "syl": "せ",
+      "t": 14.292,
+      "midi": 76,
+      "err_ms": -11.1
      }
     ],
     "guide_chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 12.6085,
-      "beat_t": 12.6095,
-      "lead_ms": 1.0,
+      "t": 12.5859,
+      "beat_t": 12.5874,
+      "lead_ms": 1.5,
       "len_s": 1.0347
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 13.6485,
-      "beat_t": 13.6602,
-      "lead_ms": 11.7,
+      "t": 13.6256,
+      "beat_t": 13.6364,
+      "lead_ms": 10.7,
       "len_s": 0.8795
      }
     ]
@@ -1860,22 +1860,22 @@
     "act": 1,
     "part": 0,
     "speaker": "partner",
-    "t": 14.711,
+    "t": 14.6853,
     "chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 14.69,
-      "beat_t": 14.711,
-      "lead_ms": 21.0,
+      "t": 14.6638,
+      "beat_t": 14.6853,
+      "lead_ms": 21.5,
       "len_s": 0.5994
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 15.7238,
-      "beat_t": 15.7618,
-      "lead_ms": 38.0,
+      "t": 15.6958,
+      "beat_t": 15.7343,
+      "lead_ms": 38.5,
       "len_s": 0.6937
      }
     ]
@@ -1890,60 +1890,60 @@
     "variant": 0,
     "rep": 0,
     "listen_bar": 7,
-    "t": 16.8126,
+    "t": 16.7832,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "t": 16.8126,
+      "t": 16.7832,
       "midi": 76,
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "t": 17.338,
+      "t": 17.3077,
       "midi": 81,
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 17.8634,
+      "t": 17.8322,
       "midi": 84,
-      "err_ms": -13.5
+      "err_ms": -14.0
      },
      {
       "pos": 6,
       "type": "tap",
       "len": 1,
       "syl": "か",
-      "t": 18.3888,
+      "t": 18.3566,
       "midi": 79,
-      "err_ms": 27.9
+      "err_ms": 28.3
      }
     ],
     "guide_chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 16.7916,
-      "beat_t": 16.8126,
-      "lead_ms": 21.0,
+      "t": 16.7617,
+      "beat_t": 16.7832,
+      "lead_ms": 21.5,
       "len_s": 0.5994
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 17.8254,
-      "beat_t": 17.8634,
-      "lead_ms": 38.0,
+      "t": 17.7937,
+      "beat_t": 17.8322,
+      "lead_ms": 38.5,
       "len_s": 0.6937
      }
     ]
@@ -1958,60 +1958,60 @@
     "variant": 0,
     "rep": 1,
     "listen_bar": 7,
-    "t": 18.9142,
+    "t": 18.8811,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "t": 18.9142,
+      "t": 18.8811,
       "midi": 74,
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "t": 19.4396,
+      "t": 19.4056,
       "midi": 79,
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 19.965,
+      "t": 19.9301,
       "midi": 81,
-      "err_ms": -13.5
+      "err_ms": -14.0
      },
      {
       "pos": 6,
       "type": "tap",
       "len": 1,
       "syl": "か",
-      "t": 20.4904,
+      "t": 20.4545,
       "midi": 84,
-      "err_ms": 27.9
+      "err_ms": 28.3
      }
     ],
     "guide_chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 18.8932,
-      "beat_t": 18.9142,
-      "lead_ms": 21.0,
+      "t": 18.8596,
+      "beat_t": 18.8811,
+      "lead_ms": 21.5,
       "len_s": 0.5994
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 19.927,
-      "beat_t": 19.965,
-      "lead_ms": 38.0,
+      "t": 19.8916,
+      "beat_t": 19.9301,
+      "lead_ms": 38.5,
       "len_s": 0.6937
      }
     ]
@@ -2022,22 +2022,22 @@
     "act": 1,
     "part": 1,
     "speaker": "me",
-    "t": 21.0158,
+    "t": 20.979,
     "chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 21.0148,
-      "beat_t": 21.0158,
-      "lead_ms": 1.0,
+      "t": 20.9775,
+      "beat_t": 20.979,
+      "lead_ms": 1.5,
       "len_s": 1.0347
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 22.0548,
-      "beat_t": 22.0665,
-      "lead_ms": 11.7,
+      "t": 22.0172,
+      "beat_t": 22.028,
+      "lead_ms": 10.7,
       "len_s": 0.8795
      }
     ]
@@ -2052,60 +2052,60 @@
     "variant": 0,
     "rep": 0,
     "listen_bar": 10,
-    "t": 23.1173,
+    "t": 23.0769,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "t": 23.1173,
+      "t": 23.0769,
       "midi": 79,
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "t": 23.9054,
+      "t": 23.8636,
       "midi": 76,
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 24.1681,
+      "t": 24.1259,
       "midi": 74,
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "t": 24.9562,
-      "midi": 81,
-      "err_ms": -9.8
+      "syl": "せ",
+      "t": 24.7815,
+      "midi": 79,
+      "err_ms": -11.1
      }
     ],
     "guide_chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 23.1163,
-      "beat_t": 23.1173,
-      "lead_ms": 1.0,
+      "t": 23.0754,
+      "beat_t": 23.0769,
+      "lead_ms": 1.5,
       "len_s": 1.0347
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 24.1564,
-      "beat_t": 24.1681,
-      "lead_ms": 11.7,
+      "t": 24.1151,
+      "beat_t": 24.1259,
+      "lead_ms": 10.7,
       "len_s": 0.8795
      }
     ]
@@ -2120,60 +2120,60 @@
     "variant": 0,
     "rep": 1,
     "listen_bar": 10,
-    "t": 25.2189,
+    "t": 25.1748,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "t": 25.2189,
+      "t": 25.1748,
       "midi": 81,
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "t": 26.007,
+      "t": 25.9615,
       "midi": 74,
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 26.2697,
+      "t": 26.2238,
       "midi": 72,
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "t": 27.0578,
-      "midi": 84,
-      "err_ms": -9.8
+      "syl": "せ",
+      "t": 26.8794,
+      "midi": 76,
+      "err_ms": -11.1
      }
     ],
     "guide_chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 25.2179,
-      "beat_t": 25.2189,
-      "lead_ms": 1.0,
+      "t": 25.1733,
+      "beat_t": 25.1748,
+      "lead_ms": 1.5,
       "len_s": 1.0347
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 26.258,
-      "beat_t": 26.2697,
-      "lead_ms": 11.7,
+      "t": 26.213,
+      "beat_t": 26.2238,
+      "lead_ms": 10.7,
       "len_s": 0.8795
      }
     ]
@@ -2184,22 +2184,22 @@
     "act": 1,
     "part": 0,
     "speaker": "partner",
-    "t": 27.3205,
+    "t": 27.2727,
     "chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 27.2995,
-      "beat_t": 27.3205,
-      "lead_ms": 21.0,
+      "t": 27.2512,
+      "beat_t": 27.2727,
+      "lead_ms": 21.5,
       "len_s": 0.5994
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 28.3333,
-      "beat_t": 28.3713,
-      "lead_ms": 38.0,
+      "t": 28.2832,
+      "beat_t": 28.3217,
+      "lead_ms": 38.5,
       "len_s": 0.6937
      }
     ]
@@ -2214,55 +2214,55 @@
     "variant": 1,
     "rep": 0,
     "listen_bar": 13,
-    "t": 29.4221,
+    "t": 29.3706,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "t": 29.4221,
+      "t": 29.3706,
       "midi": 79,
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "t": 29.9475,
+      "t": 29.8951,
       "midi": 81,
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "hold",
       "len": 2,
       "syl": "た",
-      "t": 30.4729,
+      "t": 30.4196,
       "midi": 86,
-      "err_ms": -13.5,
-      "t_end": 30.9982,
+      "err_ms": -14.0,
+      "t_end": 30.9441,
       "end_syl": "か",
       "end_midi": 81,
-      "end_err_ms": 27.9
+      "end_err_ms": 28.3
      }
     ],
     "guide_chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 29.4011,
-      "beat_t": 29.4221,
-      "lead_ms": 21.0,
+      "t": 29.3491,
+      "beat_t": 29.3706,
+      "lead_ms": 21.5,
       "len_s": 0.5994
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 30.4349,
-      "beat_t": 30.4729,
-      "lead_ms": 38.0,
+      "t": 30.3811,
+      "beat_t": 30.4196,
+      "lead_ms": 38.5,
       "len_s": 0.6937
      }
     ]
@@ -2277,55 +2277,55 @@
     "variant": 1,
     "rep": 1,
     "listen_bar": 13,
-    "t": 31.5236,
+    "t": 31.4685,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "t": 31.5236,
+      "t": 31.4685,
       "midi": 84,
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "t": 32.049,
+      "t": 31.993,
       "midi": 84,
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "hold",
       "len": 2,
       "syl": "た",
-      "t": 32.5744,
+      "t": 32.5175,
       "midi": 79,
-      "err_ms": -13.5,
-      "t_end": 33.0998,
+      "err_ms": -14.0,
+      "t_end": 33.042,
       "end_syl": "か",
       "end_midi": 84,
-      "end_err_ms": 27.9
+      "end_err_ms": 28.3
      }
     ],
     "guide_chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 31.5026,
-      "beat_t": 31.5236,
-      "lead_ms": 21.0,
+      "t": 31.447,
+      "beat_t": 31.4685,
+      "lead_ms": 21.5,
       "len_s": 0.5994
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 32.5364,
-      "beat_t": 32.5744,
-      "lead_ms": 38.0,
+      "t": 32.479,
+      "beat_t": 32.5175,
+      "lead_ms": 38.5,
       "len_s": 0.6937
      }
     ]
@@ -2336,22 +2336,22 @@
     "act": 1,
     "part": 1,
     "speaker": "me",
-    "t": 33.6252,
+    "t": 33.5664,
     "chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 33.6242,
-      "beat_t": 33.6252,
-      "lead_ms": 1.0,
+      "t": 33.5649,
+      "beat_t": 33.5664,
+      "lead_ms": 1.5,
       "len_s": 1.0347
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 34.6643,
-      "beat_t": 34.676,
-      "lead_ms": 11.7,
+      "t": 34.6046,
+      "beat_t": 34.6154,
+      "lead_ms": 10.7,
       "len_s": 0.8795
      }
     ]
@@ -2366,78 +2366,78 @@
     "variant": 1,
     "rep": 0,
     "listen_bar": 16,
-    "t": 35.7268,
+    "t": 35.6643,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "t": 35.7268,
+      "t": 35.6643,
       "midi": 84,
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 1,
       "type": "tap",
       "len": 1,
       "syl": "え",
-      "t": 35.9895,
+      "t": 35.9266,
       "midi": 81,
-      "err_ms": 4.6
+      "err_ms": 4.5
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "t": 36.5149,
+      "t": 36.451,
       "midi": 81,
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 36.7776,
+      "t": 36.7133,
       "midi": 84,
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
       "pos": 5,
       "type": "tap",
       "len": 1,
       "syl": "て",
-      "t": 37.0403,
+      "t": 36.9755,
       "midi": 86,
-      "err_ms": 4.0
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "t": 37.5657,
-      "midi": 86,
-      "err_ms": -9.8
+      "syl": "せ",
+      "t": 37.3689,
+      "midi": 88,
+      "err_ms": -11.1
      }
     ],
     "guide_chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 35.7258,
-      "beat_t": 35.7268,
-      "lead_ms": 1.0,
+      "t": 35.6628,
+      "beat_t": 35.6643,
+      "lead_ms": 1.5,
       "len_s": 1.0347
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 36.7658,
-      "beat_t": 36.7776,
-      "lead_ms": 11.7,
+      "t": 36.7025,
+      "beat_t": 36.7133,
+      "lead_ms": 10.7,
       "len_s": 0.8795
      }
     ]
@@ -2452,78 +2452,78 @@
     "variant": 1,
     "rep": 1,
     "listen_bar": 16,
-    "t": 37.8284,
+    "t": 37.7622,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "t": 37.8284,
+      "t": 37.7622,
       "midi": 88,
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 1,
       "type": "tap",
       "len": 1,
       "syl": "え",
-      "t": 38.0911,
+      "t": 38.0245,
       "midi": 86,
-      "err_ms": 4.6
+      "err_ms": 4.5
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "t": 38.6165,
+      "t": 38.549,
       "midi": 81,
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 38.8792,
+      "t": 38.8112,
       "midi": 79,
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
       "pos": 5,
       "type": "tap",
       "len": 1,
       "syl": "て",
-      "t": 39.1419,
+      "t": 39.0734,
       "midi": 81,
-      "err_ms": 4.0
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "t": 39.6673,
+      "syl": "せ",
+      "t": 39.4668,
       "midi": 84,
-      "err_ms": -9.8
+      "err_ms": -11.1
      }
     ],
     "guide_chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 37.8274,
-      "beat_t": 37.8284,
-      "lead_ms": 1.0,
+      "t": 37.7607,
+      "beat_t": 37.7622,
+      "lead_ms": 1.5,
       "len_s": 1.0347
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 38.8674,
-      "beat_t": 38.8792,
-      "lead_ms": 11.7,
+      "t": 38.8004,
+      "beat_t": 38.8112,
+      "lead_ms": 10.7,
       "len_s": 0.8795
      }
     ]
@@ -2534,22 +2534,22 @@
     "act": 1,
     "part": 0,
     "speaker": "partner",
-    "t": 39.9299,
+    "t": 39.8601,
     "chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 39.9089,
-      "beat_t": 39.9299,
-      "lead_ms": 21.0,
+      "t": 39.8386,
+      "beat_t": 39.8601,
+      "lead_ms": 21.5,
       "len_s": 0.5994
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 40.9427,
-      "beat_t": 40.9807,
-      "lead_ms": 38.0,
+      "t": 40.8706,
+      "beat_t": 40.9091,
+      "lead_ms": 38.5,
       "len_s": 0.6937
      }
     ]
@@ -2564,55 +2564,55 @@
     "variant": 1,
     "rep": 0,
     "listen_bar": 19,
-    "t": 42.0315,
+    "t": 41.958,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "t": 42.0315,
+      "t": 41.958,
       "midi": 81,
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "t": 42.5569,
+      "t": 42.4825,
       "midi": 83,
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "hold",
       "len": 2,
       "syl": "た",
-      "t": 43.0823,
+      "t": 43.007,
       "midi": 88,
-      "err_ms": -13.5,
-      "t_end": 43.6077,
+      "err_ms": -14.0,
+      "t_end": 43.5315,
       "end_syl": "か",
       "end_midi": 83,
-      "end_err_ms": 27.9
+      "end_err_ms": 28.3
      }
     ],
     "guide_chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 42.0105,
-      "beat_t": 42.0315,
-      "lead_ms": 21.0,
+      "t": 41.9365,
+      "beat_t": 41.958,
+      "lead_ms": 21.5,
       "len_s": 0.5994
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 43.0443,
-      "beat_t": 43.0823,
-      "lead_ms": 38.0,
+      "t": 42.9685,
+      "beat_t": 43.007,
+      "lead_ms": 38.5,
       "len_s": 0.6937
      }
     ]
@@ -2627,55 +2627,55 @@
     "variant": 1,
     "rep": 1,
     "listen_bar": 19,
-    "t": 44.1331,
+    "t": 44.0559,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "も",
-      "t": 44.1331,
+      "t": 44.0559,
       "midi": 86,
-      "err_ms": 16.5
+      "err_ms": 16.0
      },
      {
       "pos": 2,
       "type": "tap",
       "len": 1,
       "syl": "る",
-      "t": 44.6585,
+      "t": 44.5804,
       "midi": 86,
-      "err_ms": -33.4
+      "err_ms": -33.0
      },
      {
       "pos": 4,
       "type": "hold",
       "len": 2,
       "syl": "た",
-      "t": 45.1839,
+      "t": 45.1049,
       "midi": 81,
-      "err_ms": -13.5,
-      "t_end": 45.7093,
+      "err_ms": -14.0,
+      "t_end": 45.6294,
       "end_syl": "か",
       "end_midi": 86,
-      "end_err_ms": 27.9
+      "end_err_ms": 28.3
      }
     ],
     "guide_chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 44.1121,
-      "beat_t": 44.1331,
-      "lead_ms": 21.0,
+      "t": 44.0344,
+      "beat_t": 44.0559,
+      "lead_ms": 21.5,
       "len_s": 0.5994
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 45.1459,
-      "beat_t": 45.1839,
-      "lead_ms": 38.0,
+      "t": 45.0664,
+      "beat_t": 45.1049,
+      "lead_ms": 38.5,
       "len_s": 0.6937
      }
     ]
@@ -2686,22 +2686,22 @@
     "act": 1,
     "part": 1,
     "speaker": "me",
-    "t": 46.2347,
+    "t": 46.1538,
     "chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 46.2337,
-      "beat_t": 46.2347,
-      "lead_ms": 1.0,
+      "t": 46.1523,
+      "beat_t": 46.1538,
+      "lead_ms": 1.5,
       "len_s": 1.0347
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 47.2737,
-      "beat_t": 47.2855,
-      "lead_ms": 11.7,
+      "t": 47.192,
+      "beat_t": 47.2028,
+      "lead_ms": 10.7,
       "len_s": 0.8795
      }
     ]
@@ -2716,78 +2716,78 @@
     "variant": 1,
     "rep": 0,
     "listen_bar": 22,
-    "t": 48.3363,
+    "t": 48.2517,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "t": 48.3363,
+      "t": 48.2517,
       "midi": 86,
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 1,
       "type": "tap",
       "len": 1,
       "syl": "え",
-      "t": 48.5989,
+      "t": 48.514,
       "midi": 83,
-      "err_ms": 4.6
+      "err_ms": 4.5
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "t": 49.1243,
+      "t": 49.0385,
       "midi": 83,
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 49.387,
+      "t": 49.3007,
       "midi": 86,
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
       "pos": 5,
       "type": "tap",
       "len": 1,
       "syl": "て",
-      "t": 49.6497,
+      "t": 49.5629,
       "midi": 88,
-      "err_ms": 4.0
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "t": 50.1751,
-      "midi": 88,
-      "err_ms": -9.8
+      "syl": "せ",
+      "t": 49.9563,
+      "midi": 90,
+      "err_ms": -11.1
      }
     ],
     "guide_chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 48.3353,
-      "beat_t": 48.3363,
-      "lead_ms": 1.0,
+      "t": 48.2502,
+      "beat_t": 48.2517,
+      "lead_ms": 1.5,
       "len_s": 1.0347
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 49.3753,
-      "beat_t": 49.387,
-      "lead_ms": 11.7,
+      "t": 49.2899,
+      "beat_t": 49.3007,
+      "lead_ms": 10.7,
       "len_s": 0.8795
      }
     ]
@@ -2802,78 +2802,78 @@
     "variant": 1,
     "rep": 1,
     "listen_bar": 22,
-    "t": 50.4378,
+    "t": 50.3497,
     "hits": [
      {
       "pos": 0,
       "type": "tap",
       "len": 1,
       "syl": "い",
-      "t": 50.4378,
+      "t": 50.3497,
       "midi": 90,
-      "err_ms": 10.5
+      "err_ms": 10.0
      },
      {
       "pos": 1,
       "type": "tap",
       "len": 1,
       "syl": "え",
-      "t": 50.7005,
+      "t": 50.6119,
       "midi": 88,
-      "err_ms": 4.6
+      "err_ms": 4.5
      },
      {
       "pos": 3,
       "type": "tap",
       "len": 1,
       "syl": "ま",
-      "t": 51.2259,
+      "t": 51.1364,
       "midi": 83,
-      "err_ms": -21.6
+      "err_ms": -20.7
      },
      {
       "pos": 4,
       "type": "tap",
       "len": 1,
       "syl": "た",
-      "t": 51.4886,
+      "t": 51.3986,
       "midi": 81,
-      "err_ms": 4.5
+      "err_ms": 5.5
      },
      {
       "pos": 5,
       "type": "tap",
       "len": 1,
       "syl": "て",
-      "t": 51.7513,
+      "t": 51.6608,
       "midi": 83,
-      "err_ms": 4.0
+      "err_ms": 5.5
      },
      {
-      "pos": 7,
+      "pos": 6.5,
       "type": "tap",
       "len": 1,
-      "syl": "ん",
-      "t": 52.2767,
+      "syl": "せ",
+      "t": 52.0542,
       "midi": 86,
-      "err_ms": -9.8
+      "err_ms": -11.1
      }
     ],
     "guide_chunks": [
      {
       "i": 0,
       "beat": 0,
-      "t": 50.4368,
-      "beat_t": 50.4378,
-      "lead_ms": 1.0,
+      "t": 50.3482,
+      "beat_t": 50.3497,
+      "lead_ms": 1.5,
       "len_s": 1.0347
      },
      {
       "i": 1,
       "beat": 2,
-      "t": 51.4769,
-      "beat_t": 51.4886,
-      "lead_ms": 11.7,
+      "t": 51.3879,
+      "beat_t": 51.3986,
+      "lead_ms": 10.7,
       "len_s": 0.8795
      }
     ]
@@ -2881,18 +2881,18 @@
    {
     "bar": 25,
     "type": "end",
-    "t": 52.5394
+    "t": 52.4476
    }
   ],
   "arrange": "office(duo-hiru) = 밝은 장조 팝. 1부 가볍게(킥·스네어·4분 느낌 베이스) → 2부 옥타브 베이스·16분 아르페지오·열린 하이햇 → 3부 첫 듣기 마디 드럼 빼기 · 킥 매 박 + 손뼉 · 끝에 스네어 쌓기 → 4부 온음 올려 절정.",
   "vox_db_blocks": {
    "0": 9.25,
    "1": 9.29,
-   "2": 8.32,
-   "3": 8.66,
-   "4": 13.48,
-   "5": 8.97,
-   "6": 7.86,
+   "2": 8.31,
+   "3": 8.65,
+   "4": 13.5,
+   "5": 8.96,
+   "6": 7.87,
    "7": 7.59
   },
   "back_db_blocks": {
@@ -2904,44 +2904,44 @@
    },
    "1": {
     "resp": -23.3,
-    "resp_with_hits": -21.84,
-    "call": -29.88,
+    "resp_with_hits": -21.8,
+    "call": -29.91,
     "call_dry": -23.7
    },
    "2": {
     "resp": -22.47,
-    "resp_with_hits": -21.04,
-    "call": -26.64,
+    "resp_with_hits": -21.05,
+    "call": -26.65,
     "call_dry": -22.96
    },
    "3": {
     "resp": -22.87,
-    "resp_with_hits": -21.27,
-    "call": -29.5,
-    "call_dry": -23.02
+    "resp_with_hits": -21.24,
+    "call": -29.52,
+    "call_dry": -23.03
    },
    "4": {
     "resp": -23.65,
-    "resp_with_hits": -21.92,
-    "call": -31.3,
+    "resp_with_hits": -21.93,
+    "call": -31.31,
     "call_dry": -27.91
    },
    "5": {
     "resp": -23.17,
-    "resp_with_hits": -21.37,
-    "call": -29.77,
-    "call_dry": -23.38
+    "resp_with_hits": -21.35,
+    "call": -29.8,
+    "call_dry": -23.39
    },
    "6": {
     "resp": -21.56,
-    "resp_with_hits": -20.2,
+    "resp_with_hits": -20.19,
     "call": -26.3,
     "call_dry": -22.51
    },
    "7": {
     "resp": -21.2,
-    "resp_with_hits": -19.71,
-    "call": -28.55,
+    "resp_with_hits": -19.69,
+    "call": -28.58,
     "call_dry": -21.97
    }
   },
@@ -2966,23 +2966,23 @@
   },
   "hit_db_blocks": {
    "0": -15.15,
-   "1": -15.01,
+   "1": -14.87,
    "2": -14.29,
-   "3": -14.17,
+   "3": -14.05,
    "4": -15.06,
-   "5": -15.57,
+   "5": -15.56,
    "6": -14.14,
-   "7": -14.63
+   "7": -14.62
   },
   "hook_over_back_db": {
-   "0": 6.14,
-   "1": 11.97,
+   "0": 6.11,
+   "1": 11.86,
    "2": 6.68,
-   "3": 11.78,
+   "3": 11.64,
    "4": 10.21,
-   "5": 6.92,
-   "6": 7.25,
-   "7": 7.55
+   "5": 7.14,
+   "6": 7.22,
+   "7": 7.52
   },
   "break_bars": [
    6,

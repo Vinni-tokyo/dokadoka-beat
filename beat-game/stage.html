@@ -85,6 +85,7 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
 .cell .ring{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:3px solid var(--gold);opacity:0;pointer-events:none}
 .cell.target .dot{background:var(--gold)}.cell.now .dot{background:#fff;box-shadow:0 0 10px var(--gold)}.cell.heard .dot{background:var(--sky)}
 .cell.perfect .dot{background:#ffe066;box-shadow:0 0 8px #ffe066}.cell.good .dot{background:#9be7ff}.cell.bad .dot{background:#c9b6d9}.cell.miss .dot{background:#e7a0b4}
+.cell.half .dot{position:relative;left:calc(50% + 2px)}.cell.half .ring{left:calc(100% + 2px)}
 .cell.empty .dot,.cell.empty .ring{display:none}.cell.empty{background:#0001}
 .hbar{position:absolute;top:50%;height:10px;margin-top:-5px;background:#f2c94c66;border:2px solid var(--ink);border-radius:6px;z-index:1;pointer-events:none}
 .hbar::after{content:'';position:absolute;right:-6px;top:50%;width:10px;height:10px;margin-top:-7px;border-radius:50%;background:#fff;border:2px solid var(--ink)}   /* [st2u] 막대 끝 = 여기서 떼기 */
@@ -633,7 +634,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st2u';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st2v';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -814,7 +815,7 @@ function mkLook(){const tb=$('themes');tb.innerHTML='';Object.entries(THEMES).fo
 function buildLane(){const s=S(),C=2*s.P,lc=$('lchunks'),ce=$('lcells'),NN=songNotes(s);
  lc.style.setProperty('--C',C);ce.style.setProperty('--C',C);lc.classList.toggle('narrow',s.P>4);lc.dataset.f='';laneText(s.lp&&calling()?s.lp:s);
  ce.querySelectorAll('.cell,.hbar').forEach(c=>c.remove());
- for(let i=0;i<C;i++){const nt=NN.find(x=>x.pos===i),c=document.createElement('div');c.className='cell'+(i%2?'':' beat')+(nt?'':' empty');c.innerHTML='<i class="ring"></i><i class="dot"></i>';ce.insertBefore(c,$('lhead'))}
+ for(let i=0;i<C;i++){const nt=NN.find(x=>Math.floor(x.pos)===i),c=document.createElement('div');c.className='cell'+(i%2?'':' beat')+(nt?'':' empty')+(nt&&nt.pos%1?' half':'');c.innerHTML='<i class="ring"></i><i class="dot"></i>';ce.insertBefore(c,$('lhead'))}
  NN.forEach(nt=>{if(nt.type!=='hold')return;const h=document.createElement('div');h.className='hbar';h.dataset.pos=nt.pos;h.style.left=((nt.pos+.5)/C*100)+'%';h.style.width=(nt.len/C*100)+'%';ce.insertBefore(h,$('lhead'))});
  ce.classList.toggle('off',!V.showBand);fitLane();fitStage()}
 // [12-06 대화] 덩어리 띠·뜻 줄의 글 = 지금 소리 나는 표현(x) · 2막 듣기 마디는 상대 말(s.lp · 글자 색만 다르게) → 치기 마디에 내 말로 바뀐다(음원과 화면의 대사가 같게)
@@ -865,7 +866,8 @@ function stopSong(){if(playing&&reps>0&&S())addToday(S().id,reps,STG&&STG.J&&STG
  self.dkWake&&dkWake(0);missWatchEnd();if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}playing=false;paused=false;SM.v=SM.last=null;holdPulse(false);songReset()}   // [12-05 사용자 · 앱 세션] ↺ 로 곡 중간에 다시 시작하면 그림 시계(SM.last · 뒤로 안 감)가 안 풀려 새 음원이 그 시각을 지날 때까지 캐릭터가 멈춰 있었음 → 멈출 때 바로 비움
 async function start(){if(cal)return;
  if(!LS.has('dkbeat.feel.'+prof)&&!askedCal){openCal('A',true);return}   // 이 장치를 처음 쓰면 🔊 맞추기(전체 화면)
- const s=S();if(s.segs)bossPart(s,0);const NN=songNotes(s),e=s.B/2;stopSong();AC();let buf;try{await actx.resume();buf=await getBuf(s.src)}catch(err){banner('음원을 못 불러왔어요');return}
+ const s=S();if(s.segs){bossPart(s,0);if(!$('playv').hidden)buildLane()}   /* [12-08] ↺·한 번 더로 다시 시작하면 띠가 직전 문장(B)에 남던 것 */
+ const NN=songNotes(s),e=s.B/2;stopSong();AC();let buf;try{await actx.resume();buf=await getBuf(s.src)}catch(err){banner('음원을 못 불러왔어요');return}
  if(HC.on)await hcOpen();   // [홈 W8] 음원이 준비되면 막을 180ms 에 걷고 곧바로 카운트인
  notes=[];for(let c=0;c<s.cyc;c++)NN.forEach(nt=>{const t=(s.intro+c*2*s.P+s.P)*s.B+nt.pos*e,hold=nt.type==='hold';
    notes.push({c,pos:nt.pos,type:hold?'hold':'tap',len:hold?nt.len:0,t,te:hold?t+nt.len*e:t,st:null,jt:0,hold:null,src:null,thrown:0,baked:0})});
@@ -1792,7 +1794,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
     if(pk!==lastPk){lastPk=pk;const first=sg&&(s.pc===0||(s.segs[s.pc-1]||{}).block!==sg.block);if(s.duo&&live&&inSeg&&first&&call){$('fev').textContent='👂 듣기';bannerS={t:fxT}}}}
    const C=2*s.P,e8=inSeg?(w>=s.P?w-s.P:w)*2:0;$('lhead').style.display=inSeg&&V.showBand?'block':'none';$('lhead').style.left=((e8+.5)/C*100)+'%';
    const cyc=SA?SA.c:Math.floor(nb/(2*s.P)),cn=notes.filter(n=>n.c===cyc),ei=Math.floor(e8),NN=songNotes(s);
-   [...$('lcells').querySelectorAll('.cell')].forEach((c,i)=>{const n=cn.find(x=>x.pos===i);let cl='cell'+(i%2?'':' beat')+(NN.some(x=>x.pos===i)?'':' empty');
+   [...$('lcells').querySelectorAll('.cell')].forEach((c,i)=>{const n=cn.find(x=>Math.floor(x.pos)===i),nq=NN.find(x=>Math.floor(x.pos)===i);let cl='cell'+(i%2?'':' beat')+(nq?'':' empty')+(nq&&nq.pos%1?' half':'');   /* [12-08 v8] 반 칸 자리(pos 6.5 = 16분)는 그 칸의 오른쪽 경계에 점을 그린다 */
      if(n){if(resp){cl+=' target';if(n.st)cl+=' '+n.st;else if(i===ei&&e8-ei<.5)cl+=' now'}else if(call&&i<=ei)cl+=' heard'}if(c.className!==cl)c.className=cl;
      const due=n?n.t-tv:9,vis=n&&resp&&!n.st&&due>=0&&due<=B,r=c.querySelector('.ring');r.style.opacity=vis?1-due/B*.4:0;r.style.transform='scale('+(vis?1+2.2*due/B:1)+')'});
    $('lcells').querySelectorAll('.hbar').forEach(h=>{const n=cn.find(x=>x.pos===+h.dataset.pos);const on=n&&resp&&n.hold==='on';h.className='hbar'+(n&&resp&&n.hold&&n.hold!=='lost'?' '+n.hold:'')+(on&&tv>=n.te-relW(n)&&Math.floor(fxT/.07)%2===0?' rel':'');if(on)h.style.setProperty('--hp',Math.max(0,Math.min(100,(tv-n.t)/(n.te-n.t)*100)).toFixed(1))});
