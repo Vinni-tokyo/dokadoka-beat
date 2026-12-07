@@ -67,6 +67,9 @@ module.exports = async function offline(br, { ROOT, add, ctxOpt, OUT }) {
     log('오프라인 홈', JSON.stringify(hm));
     await p2.click('#go');
     await p2.waitForURL(/stage\.html/, { timeout: 10000 });
+    // h24: 큰 단추 「오늘의 여정」은 여정 지도로 감 → 지도의 「▶」(#mGo)로 판 시작
+    await p2.waitForSelector('#mGo', { state: 'visible', timeout: 15000 });
+    await p2.click('#mGo');
     await p2.waitForFunction(() => typeof playing !== 'undefined' && playing, null, { timeout: 30000 });
     log('판 시작');
     const r = await p2.evaluate(async () => {
