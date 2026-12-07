@@ -598,7 +598,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st2s';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st2t';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -720,7 +720,7 @@ const dayKey=id=>'dkbeat.reps.'+new Date().toLocaleDateString('sv')+(id?'.'+id:'
 const today=id=>+(LS.get(dayKey(id),0))||0;
 function addToday(id,n,coin=n){LS.set(dayKey(),today()+n);LS.set(dayKey(id),today(id)+n);if(coin>0)LS.set('dkbeat.coins',(+LS.get('dkbeat.coins',0)||0)+coin)}   // [여정 D5] 동전 「음표」 = 친 반복 1번에 1개(자유 연습) · 여정 곡은 jSongEnd 가 따로(통과 +5 · 못 넘음 절반)
 function card(x,i){const b=document.createElement('button'),f=info(x),N=songNotes(x);
- const meta=[...f.tags,'한 판 ×'+x.cyc*2,Math.round(60/x.B)+'BPM',N.some(n=>n.pos%2)?'엇박':'정박'].join(' · ');
+ const meta=[...f.tags,'한 판 ×'+nReps(x),Math.round(60/x.B)+'BPM',N.some(n=>n.pos%2)?'엇박':'정박'].join(' · ');
  b.className='scard'+(i===si?' on':'');
  b.innerHTML=(x.set_type==='story'?'<div class="ep">'+x.order+'화</div>':'')+(x.label?'<div class="m">'+esc(x.label)+'</div>':'')+'<span class="n">×'+today(x.id)+'<small> 오늘</small></span>'+(stDone(x,i)?'<span class="ok">✔</span>':'')+'<div class="k">'+esc(f.ko)+'</div><div class="j">'+esc(x.jp)+'</div>'+
    (f.chunks.some(c=>c.ko_sound)?'<div class="s">'+esc(f.chunks.map(c=>c.ko_sound||'').join(' '))+'</div>':'')+'<div class="m">'+esc(meta)+'</div>';
@@ -851,7 +851,7 @@ async function resumeSong(){if(!paused)return;const buf=await getBuf(S().src);aw
 // 곡 전용 음량(결과 때 곡만 0.3초에 줄여 끔 · 효과음은 master 로 그대로 · 12-03 v7)
 let songG=null;function songGain(){if(songG)try{songG.disconnect()}catch(e){}songG=actx.createGain();songG.connect(master);return songG}
 function fadeSong(){if(!srcNode||!songG)return;const n=srcNode,g=songG,at=actx.currentTime;n.onended=null;g.gain.setValueAtTime(1,at);g.gain.linearRampToValueAtTime(0,at+.3);try{n.stop(at+.32)}catch(e){}srcNode=null}
-function finish(){if(!playing)return;playing=false;self.dkWake&&dkWake(0);fadeSong();missWatchEnd();paused=false;bowT=1.6;holdPulse(false);songReset();addToday(S().id,S().cyc*2,STG&&STG.J?0:S().cyc*2);if(!(STG&&STG.J)&&window.DKMem){const n=notes.length||1;DKMem.pass(S().id,(cnt.perfect+cnt.good)/n,'free',extraN>.5*n)}   /* [개인 여정 W-P3] 자유 연습(한 곡·스테이지) 곡 끝 → 표현 기억 칸 · 여정 판은 jSongEnd */if(STG){stSongEnd();return}showResult();if(calAfter){calAfter=false;setTimeout(()=>openCal('A',false),1500)}}
+function finish(){if(!playing)return;playing=false;self.dkWake&&dkWake(0);fadeSong();missWatchEnd();paused=false;bowT=1.6;holdPulse(false);songReset();addToday(S().id,nReps(S()),STG&&STG.J?0:nReps(S()));if(!(STG&&STG.J)&&window.DKMem){const n=notes.length||1;DKMem.pass(S().id,(cnt.perfect+cnt.good)/n,'free',extraN>.5*n)}   /* [개인 여정 W-P3] 자유 연습(한 곡·스테이지) 곡 끝 → 표현 기억 칸 · 여정 판은 jSongEnd */if(STG){stSongEnd();return}showResult();if(calAfter){calAfter=false;setTimeout(()=>openCal('A',false),1500)}}
 // ════════ 자동 맞춤(탭 기준 적응 보정 · FEEL_SPEC §4-5 · 실험실 fitPush/ciFinish 와 같은 규칙) ════════
 let fitBuf=[],fitIds=[],fitRun=0,fitLog=[],ciTaps=[],ciDone=false,freeTs=[],extraN=0;   // extraN = 치기 마디에서 음표 없는 자리 탭(여정 관문② ③)
 // ════════ [12-04 늦음] 지연이 8분 하나쯤 모자랄 때(스스로 숨는 오류 · 폰 앱 + 에어팟) ════════
@@ -1134,7 +1134,7 @@ function showResult(){const s=S(),f=info(s),tot=notes.length||1,acc=(cnt.perfect
  /* [12-03 v9 · G22 · E24] 곡별 최고 dkbeat.best.<id>: 점수가 더 높을 때만 갈아 씀 · 최고 콤보는 따로 최댓값 */
  const bk='dkbeat.best.'+s.id,prev=LS.get(bk,null),first=!prev||typeof prev.score!=='number',isNew=!first&&score>prev.score,same=!first&&score===prev.score;
  if(first||isNew)LS.set(bk,{v:1,score,maxCombo:Math.max(maxCombo,first?0:prev.maxCombo||0),at:Date.now()});else if(maxCombo>(prev.maxCombo||0))LS.set(bk,Object.assign({},prev,{maxCombo}));
- $('rwrap').innerHTML=`<div id="rstamp">${rk}</div><div class="sub" style="font-size:14px">맞힘 ${Math.round(acc*100)}% = ${rk}</div><div><span id="rbig">×${s.cyc*2}</span></div><div style="font-size:16px">이번 판 듣고 쳤어요 · 오늘 <b style="color:var(--gold);font-weight:normal">×${today()}</b></div>
+ $('rwrap').innerHTML=`<div id="rstamp">${rk}</div><div class="sub" style="font-size:14px">맞힘 ${Math.round(acc*100)}% = ${rk}</div><div><span id="rbig">×${nReps(s)}</span></div><div style="font-size:16px">이번 판 듣고 쳤어요 · 오늘 <b style="color:var(--gold);font-weight:normal">×${today()}</b></div>
  <div class="rsc"><span id="rsN">0</span><span id="rsB">점</span><span id="rnew" class="${first?'first':''}">${first?'첫 기록':'새 기록!'}</span></div>
  <div class="sub" id="rbest" style="margin-top:-6px">${first?'':isNew?`지난 최고 ${fmtN(prev.score)} → +${fmtN(score-prev.score)} · `:same?'최고 기록과 같아요 · ':`최고 ${fmtN(prev.score)}까지 ${fmtN(prev.score-score)} · `}최고 콤보 ${maxCombo}</div>
  <div class="rcard"><div class="k">${esc(f.m)}</div><div class="j">${f.chunks.map(jpHTML).join(' ')}</div>${f.chunks.some(c=>c.ko_sound)?`<div class="s">${esc(f.chunks.map(c=>c.ko_sound||'').join(' '))}</div>`:''}</div>
@@ -1143,7 +1143,7 @@ function showResult(){const s=S(),f=info(s),tot=notes.length||1,acc=(cnt.perfect
  ${hcnt.tot?`<div class="sub">HOLD 성공 ${hcnt.ok} / ${hcnt.tot}</div>`:''}
  <div id="rdrift"><div class="sub">${Math.abs(m)<30?'박에 딱 맞췄어요':`박보다 ${Math.abs(m)>=120?'많이':'조금'} ${m>=0?'늦게':'일찍'} 쳤어요`}</div><div class="bar"><i class="nd" style="left:${50+Math.max(-48,Math.min(48,m/200*50))}%"></i></div><div class="lb"><span>일찍</span><span>딱</span><span>늦게</span></div>
   ${skew?`<div style="margin-top:6px">${lastResDrift.length===2&&lastResDrift.every(Boolean)?'<span style="color:#e7a0b4">소리 장치가 바뀌었나요?</span> ':''}<button id="rcal" style="min-height:36px">🔊 다시 맞추기</button></div>`:''}</div>
- <div><div class="sub" style="margin-bottom:4px">반복마다 · ${trend}</div><div id="rreps" style="--n:${s.cyc*2}">${pr.map(x=>`<i style="background:var(--sky);opacity:.45" title="들음"></i><i style="background:${colOf(x)}"></i>`).join('')}</div><div class="sub" style="display:flex;justify-content:space-between"><span>흐린 칸 = 들음 · 진한 칸 = 친 판정</span></div></div>`;
+ <div><div class="sub" style="margin-bottom:4px">반복마다 · ${trend}</div><div id="rreps" style="--n:${nReps(s)}">${pr.map((x,c)=>`${s.segs&&noCall(s.segs[c])?'':'<i style="background:var(--sky);opacity:.45" title="들음"></i>'}<i style="background:${colOf(x)}"></i>`).join('')}</div><div class="sub" style="display:flex;justify-content:space-between"><span>흐린 칸 = 들음 · 진한 칸 = 친 판정</span></div></div>`;
  $('result').classList.add('on');if($('rcal'))$('rcal').onclick=()=>{$('result').classList.remove('on');openCal('A',false)};
  /* 연출(G22 = 야구 §12-4): 600ms 뒤 점수 0 → 총점 롤업 600ms(줄이기 120) → 새 기록이면 금색 + 칩 0→1.2→1 + 진동 + 팡파레 · 첫 판은 칩만 → 도장은 롤업 150ms 뒤 */
  const k=$('rstamp'),rN=$('rsN'),RR=RED?120:600,rt0=performance.now()+600;const stamp=()=>setTimeout(()=>{k.style.opacity=1;k.animate([{transform:'rotate(-12deg) scale(3)',opacity:.3},{transform:'rotate(-12deg) scale(.9)',opacity:1,offset:.7},{transform:'rotate(-12deg) scale(1)'}],{duration:220,easing:'ease-in'})
@@ -1191,7 +1191,7 @@ $('pFirst').onclick=()=>{$('askT').textContent=`『${stTitle(STG.id)}』 ${STG.i
 // [D4] ⚙ 기본 칸 「막간 자동 넘김 켬/끔」 → dkbeat.stage.opt · 끔이면 고리 대신 「탭하면 시작」
 function autoUI(){for(const b of $('autoNext').children)b.classList.toggle('on',+b.dataset.v===(stOpt.autoNext?1:0))}
 for(const b of $('autoNext').children)b.onclick=()=>{stOpt.autoNext=+b.dataset.v;LS.set(STK+'opt',stOpt);autoUI()};autoUI();   // 끝낸 곡까지는 곡 끝마다 이미 저장(체크포인트) · 하던 곡은 버림
-function stSongEnd(){const s=S(),r={id:s.id,p:cnt.perfect,g:cnt.good,b:cnt.bad,m:cnt.miss,n:notes.length,reps:s.cyc*2,score,maxCombo};
+function stSongEnd(){const s=S(),r={id:s.id,p:cnt.perfect,g:cnt.good,b:cnt.bad,m:cnt.miss,n:notes.length,reps:nReps(s),score,maxCombo};
  {const bk='dkbeat.best.'+s.id,prev=LS.get(bk,null),first=!prev||typeof prev.score!=='number';if(first||score>prev.score)LS.set(bk,{v:1,score,maxCombo:Math.max(maxCombo,first?0:prev.maxCombo||0),at:Date.now()});else if(maxCombo>(prev.maxCombo||0))LS.set(bk,Object.assign({},prev,{maxCombo}))}   // [관문② ③] 곡별 최고 = showResult 와 같은 규칙
 STG.songs[STG.i]=r;STG.i++;
  if(!STG.J)LS.set(STK+'cur',{set_id:STG.id,i:STG.i,songs:STG.songs,at:Date.now()});if(window.__STLOG)__STLOG.push({ev:'end',i:STG.i,at:actx.currentTime,pn:performance.now(),r});if(STG.J)jSongEnd(r);openInter(r)}
@@ -1275,7 +1275,7 @@ function stResult(jst){const R=STG.songs,id=STG.id,L=STG.L,x0=SONGS[L[0]],story=
     if(calAfter){calAfter=false;setTimeout(()=>openCal('A',false),1500)}}},120*st+60)};
  requestAnimationFrame(tick)}
 // ?shot=inter(곡 사이 결과 1.2초 화면) · inter2(예고 고리 2.3초 중 0.9초 · 숫자 2) · stageend(스테이지 결과) — 가짜 기록으로 바로 띄우고 멈춤 · 소리·저장 없음 · ?set=<set_id>(기본 유키와 보낸 토요일)
-function fakeRes(x,k){const n=songNotes(x).length*x.cyc;let p=0,g=0,b=0,c=0,mc=0,sc=0;for(let i=0;i<n;i++){const j=(i+k)%11===7?'good':(i+2*k)%13===4?'bad':'perfect';j==='perfect'?p++:j==='good'?g++:b++;c=j==='bad'?0:c+1;mc=Math.max(mc,c);sc+=Math.round({perfect:300,good:150,bad:50}[j]*(1+Math.min(c,40)/40))}return {id:x.id,p,g,b,m:0,n,reps:x.cyc*2,score:sc,maxCombo:mc}}
+function fakeRes(x,k){const n=songNotes(x).length*x.cyc;let p=0,g=0,b=0,c=0,mc=0,sc=0;for(let i=0;i<n;i++){const j=(i+k)%11===7?'good':(i+2*k)%13===4?'bad':'perfect';j==='perfect'?p++:j==='good'?g++:b++;c=j==='bad'?0:c+1;mc=Math.max(mc,c);sc+=Math.round({perfect:300,good:150,bad:50}[j]*(1+Math.min(c,40)/40))}return {id:x.id,p,g,b,m:0,n,reps:nReps(x),score:sc,maxCombo:mc}}
 // [개인 여정] 장면 고정은 표현 기억을 폰 저장 칸 대신 메모리 칸으로(옮겨 담기·기록이 실제 저장에 안 남게 · 장면마다 같은 그림)
 function memShot(){if(!window.DKMem||!DKMem.make)return null;const m=new Map(),st={keys:()=>[...m.keys()],get:k=>m.has(k)?JSON.parse(m.get(k)):undefined,set:(k,v)=>{m.set(k,JSON.stringify(v))}};st.set('dkbeat.mem.mig',{v:1,at:'shot',n:0});window.DKMem=DKMem.make({store:st});return st}
 function shotStage(name){const id=new URLSearchParams(location.search).get('set')||'n5-story-doyoubi',L=stSet(id);if(!L.length||!['inter','inter2','stageend'].includes(name))return;SHOT={t:100};memShot();
@@ -1337,18 +1337,21 @@ function addBoss(BJ){if(!BJ)return;Object.values(BJ).forEach(b=>{if(!b||!b.src||
  const duo=b.kind==='duo';   // [12-06 대화 시제품] kind:duo = 보스 형식 그대로 · 여정 X · 「한 곡만」 목록(set_type situation · set_id n5-duo)에만
  const x={id:b.id,boss:duo?0:1,duo:duo?1:0,set_type:duo?(b.set_type||'situation'):'boss',set_id:duo?(b.set_id||'n5-duo'):'boss-'+b.id,label:duo?'대화 · 듣고 답하기':undefined,level:b.level||'N5',src:b.src,B:b.B,P:4,intro:b.intro??4,cyc:b.segments.length,segs:b.segments,parts:b.parts,lenS:b.file_len_s||0,title_ko:b.title_ko,story_ko:b.story_ko,chapter:b.chapter,theme:b.theme};bossPart(x,0);SONGS.push(x)})}   // [12-06 대화 ③] lenS = 음원 길이(들어가기·끝마디가 있어 칸 수로 못 셈) · [12-07 v5] 안내 마디(guides) 삭제 — 자료 v5 에 없음
 // 칸(seg)마다 치기 표현 = parts[tap ?? part] · 듣기 표현 = parts[listen ?? part] · 턴 = seg.turn(me|partner) → 둘이 다르면 s.lp 에 듣기 표현(대화 2막: 상대 말 듣고 내 말 치기)
-function bossPart(s,c){const sg=s.segs[Math.max(0,Math.min(s.segs.length-1,c))],p=s.parts[sg.tap??sg.part],l=s.parts[sg.listen??sg.part];s.pc=c;s.chunks=p.chunks;s.notes=sg.hits&&sg.hits.length?sg.hits.map(h=>({pos:h.pos,type:h.type,len:h.len,syl:h.syl})):p.notes;s.pid=p.id;s.jp=p.jp;s.ko=p.ko;s.P=p.P||4;s.act=sg.act||1;s.turn=sg.turn||p.speaker||'me';s.tapFirst=!!sg.tap_first;
+function bossPart(s,c){const sg=s.segs[Math.max(0,Math.min(s.segs.length-1,c))],p=s.parts[sg.tap??sg.part],l=s.parts[sg.listen??sg.part];s.pc=c;s.chunks=p.chunks;s.notes=sg.hits&&sg.hits.length?sg.hits.map(h=>({pos:h.pos,type:h.type,len:h.len,syl:h.syl})):p.notes;s.pid=p.id;s.jp=p.jp;s.ko=p.ko;s.P=p.P||4;s.act=sg.act||1;s.turn=sg.turn||p.speaker||'me';s.tapFirst=!!sg.tap_first&&!noCall(sg);
  s.lp=l&&l!==p?{id:l.id,pid:l.id,chunks:l.chunks,ko:l.ko,jp:l.jp,speaker:sg.listen_speaker||l.speaker||'partner'}:null}   // [12-06 대화 ②] 칸마다 칠 자리(hits · 음절 자리의 부분집합) · tap_first = 치기 마디가 먼저(역할 바꾸기: 내가 묻기 → 상대 답 듣기) · listen_speaker = 그 마디 말하는 이(자료 speaker 와 다를 수 있음)
 // 치기 마디가 앞인가 뒤인가: 칸 안 반 박 w(0‥2P) 로 듣기/치기 가르기
 const tapHalf=(s,w)=>s.tapFirst?w<s.P:w>=s.P;
 // [12-06 대화 ③] 시각(mp3 기준 초) → 칸: 칸마다 자기 시각(t_call·t_resp)으로 찾는다(앞뒤에 들어가기·끝마디가 있으므로 「칸 = 2마디 × 번호」 셈은 안 됨)
 //  c = 칸 번호(첫 칸 전이면 0 · 끝이면 마지막 칸) · w = 칸 안 박(0‥2P · 칸 밖이면 -1) · [12-07 v5] 안내 마디(gd) 삭제
-function segAt(s,tv){const B=s.B,L=s.P*B;let c=-1,w=-1;
- for(let i=0;i<s.segs.length;i++){const g=s.segs[i],a=g.t_call!=null?Math.min(g.t_call,g.t_resp):(s.intro+i*2*s.P)*B;if(tv>=a&&tv<a+2*L){c=i;w=(tv-a)/B;break}}
- if(c<0)c=tv<(s.segs[0].t_call!=null?Math.min(s.segs[0].t_call,s.segs[0].t_resp):s.intro*B)?0:s.segs.length-1;
+// [12-07 v6] 묶음 = 듣기 1마디 + 치기 2마디: 둘째 치기 마디의 칸은 t_call 이 없다(no_call) → 그 칸 = t_resp 부터 1마디 · w 는 P‥2P(치기 쪽)로 돌려준다
+const noCall=g=>g.t_call==null&&g.t_resp!=null;
+const nReps=s=>s.segs?s.segs.reduce((a,g)=>a+(noCall(g)?1:2),0):s.cyc*2;   // 한 판 반복 수 = 듣기 마디 + 치기 마디(옛 꼴 = 칸 × 2)
+function segAt(s,tv){const B=s.B,L=s.P*B,a0=(g,i)=>noCall(g)?g.t_resp:g.t_call!=null?Math.min(g.t_call,g.t_resp):(s.intro+i*2*s.P)*B;let c=-1,w=-1;
+ for(let i=0;i<s.segs.length;i++){const g=s.segs[i],a=a0(g,i),nc=noCall(g);if(tv>=a&&tv<a+(nc?L:2*L)){c=i;w=(tv-a)/B+(nc?s.P:0);break}}
+ if(c<0)c=tv<a0(s.segs[0],0)?0:s.segs.length-1;
  return {c,w}}
 // 친 마디 수(반복 수 표시): 지난 듣기·치기 마디를 센다
-const repsAt=(s,sn)=>s.segs&&s.segs[0].t_call!=null?s.segs.reduce((a,g)=>a+(sn>=g.t_call+s.P*s.B?1:0)+(sn>=g.t_resp+s.P*s.B?1:0),0):Math.max(0,Math.min(s.cyc*2,Math.floor((sn-s.intro*s.B)/(s.P*s.B))));
+const repsAt=(s,sn)=>s.segs&&s.segs[0].t_resp!=null?s.segs.reduce((a,g)=>a+(g.t_call!=null&&sn>=g.t_call+s.P*s.B?1:0)+(sn>=g.t_resp+s.P*s.B?1:0),0):Math.max(0,Math.min(s.cyc*2,Math.floor((sn-s.intro*s.B)/(s.P*s.B))));
 const songLen=x=>x.lenS||(x.intro+x.cyc*2*x.P)*x.B;
 const partSongs=x=>[...new Set(x.parts.map(p=>p.id))].map(id=>SONGS.find(y=>y.id===id)).filter(Boolean);
 const koS=s=>String(s||'').replace(/\s*[（(][^)）]*[)）]\s*$/,'');   // 괄호 메모 뺌
@@ -1697,7 +1700,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
      if(n.hold==='on'&&tj>n.te+V.winB/1000)endHold(n,tj);   // 끝을 BAD 창 넘게 지나도 쥐고 있으면 늦게
      if(!n.baked&&V.l1On&&n.t-sn<.25&&n.t>sn){n.baked=1;SFX2.crack(t0+n.t,V.l1Vol,n.pos===0);if(n.type==='hold')SFX2.crack(t0+n.te,V.l1Vol,true)}}   // ① 박 타격음: 곡 시각 그대로 예약(0ms 차)}
    const r=repsAt(s,sn);if(r>reps){reps=r;$('reps').animate([{transform:'scale(1.35)',color:'#fff'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}
-   if(notes.length&&tj>Math.max(Math.max(...notes.map(n=>n.te)),s.segs&&s.segs[0].t_call!=null?Math.max(...s.segs.map(g=>Math.max(g.t_call,g.t_resp)))+s.P*B:0)+2*B)finish()}   // 역할 바꾸기(치고 → 듣기)는 마지막 듣기 마디까지 기다림
+   if(notes.length&&tj>Math.max(Math.max(...notes.map(n=>n.te)),s.segs&&s.segs[0].t_resp!=null?Math.max(...s.segs.map(g=>Math.max(g.t_call??0,g.t_resp)))+s.P*B:0)+2*B)finish()}   // 역할 바꾸기(치고 → 듣기)는 마지막 듣기 마디까지 기다림
  g.setTransform(1,0,0,1,0,0);g.fillStyle='#1d1624';g.fillRect(0,0,cv.width,cv.height);g.save();
  const cdx=0,cdy=0;   // DYN.camera 는 부르지 않는다: 흔들림 값의 정본은 FEEL 표 하나(무대 요소를 CSS 로 흔듦)
  if(RUNM){g.setTransform(2,0,0,2,0,0);runDraw(dt,call);const bob=0;if(window.__BOBREC)__BOBREC.push([tv,bob,playing?1:0])}else{
@@ -1766,9 +1769,9 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
    else if(ci){say.dataset.c='';say.style.fontSize='';say.style.whiteSpace='';say.className='';say.textContent='🥁 '+ci;jpe.textContent='';hint.textContent='카운트에 따라 쳐 보세요'}
    else if(resp){const c=f.chunks[cur]||{};if(say.dataset.c!==String(cur)){say.className='';if(c.ko_sound)say.textContent=c.ko_sound;else say.innerHTML='<span style="font-size:13px">발음 준비 중</span>';say.dataset.c=cur;fitSay()}if(jpe.dataset.c!==String(cur)){jpe.innerHTML=c.ko_sound?jpHTML(c):'';jpe.dataset.c=cur}
      const nx=cn.find(n=>!n.st),tl=sg&&sg.tap_label||'내 말';hint.textContent=nx&&nx.type==='hold'?'누르고 있다가 막대 끝에서 떼기':s.duo?(s.tapFirst?'🗣 내가 '+tl+' 말로 묻기 · 따라 말하며 치기':s.act===2?'🗣 '+tl+' 답 · 따라 말하며 치기':'🗣 '+tl+' 말 · 따라 말하며 치기'):'소리 내어 따라 말하며 탭'}   // [12-06 대화 ②] 파라파식: 치기 마디 = 내 입으로 말하기 · ③ 누구 말인지(A(남자)/B(여자))
-   else{const ll=sg&&sg.listen_label||'상대';say.dataset.c='';say.style.fontSize='';say.style.whiteSpace='';say.className='dim';say.textContent=lp?(s.tapFirst?'👂 '+ll+' 답':'👂 '+ll):s.duo&&inPlay?'👂 '+ll+' 듣기':'👂 듣기';jpe.textContent='';jpe.dataset.c='';const pl=!lp&&inPlay&&(PH[s.pid||s.id]||{}).partner_line;hint.textContent=lp?(s.tapFirst?ll+' 답: '+fl.m:ll+': '+fl.m+' → 다음 마디에 '+(sg.tap_label||'내 말')+' 답 치기'):pl?'상대: '+pl:inPlay?(s.duo?'다음 마디에 똑같이 치기':'다음 마디에 같은 리듬으로'):'준비…'}   // [12-06] 대화 2막 = 상대 말 뜻 · 단독 곡 partner_line(소리 없음 · 글만) = 「누가 물었나」 · 역할 바꾸기 뒤 = 내 물음에 대한 상대 답
+   else{const ll=sg&&sg.listen_label||'상대';say.dataset.c='';say.style.fontSize='';say.style.whiteSpace='';say.className='dim';say.textContent=lp?(s.tapFirst?'👂 '+ll+' 답':'👂 '+ll):s.duo&&inPlay?'👂 '+ll+' 듣기':'👂 듣기';jpe.textContent='';jpe.dataset.c='';const pl=!lp&&inPlay&&(PH[s.pid||s.id]||{}).partner_line;hint.textContent=lp?(s.tapFirst?ll+' 답: '+fl.m:ll+': '+fl.m+' → 다음 마디에 '+(sg.tap_label||'내 말')+' 답 치기'):pl?'상대: '+pl:inPlay?(s.duo?(sg&&s.segs[s.pc+1]&&noCall(s.segs[s.pc+1])?'다음 두 마디에 똑같이 치기':'다음 마디에 똑같이 치기'):'다음 마디에 같은 리듬으로'):'준비…'}   // [12-06] 대화 2막 = 상대 말 뜻 · 단독 곡 partner_line(소리 없음 · 글만) = 「누가 물었나」 · 역할 바꾸기 뒤 = 내 물음에 대한 상대 답
    {const k=say.textContent+'|'+jpe.innerHTML.length+'|'+hint.textContent+'|'+$('go').style.display;if(k!==padH0){padH0=k;fitPad()}}   // [12-03] 패드 글이 바뀔 때만 단계 다시
-   $('reps').innerHTML='×'+(playing?reps:notes.length?s.cyc*2:0)+' <small>반복</small>';
+   $('reps').innerHTML='×'+(playing?reps:notes.length?nReps(s):0)+' <small>반복</small>';
    $('combo').innerHTML=combo+' <small>COMBO</small>';$('combo').classList.toggle('fev',fever>0);
    {const h=V.autoFit?'🎯<small>자동 켬</small>':'🎯<small>자동 끔</small>',e=$('bFit');if(e.innerHTML!==h){e.innerHTML=h;e.classList.toggle('off',!V.autoFit)}}}   // [12-05 UI 점검 ②] ms 수치 대신 켬/끔이 보이게
  dbg(now);requestAnimationFrame(frame)}
