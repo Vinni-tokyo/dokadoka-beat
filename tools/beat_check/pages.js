@@ -45,7 +45,15 @@ module.exports = [
         .map(([q, root]) => ({ q, root, ready: true, qs: [''], ignore: ['겹침 .*#cPop×\\.copt', '겹침 .*\\.copt×#cPop'] })),
       // 개인 여정 1단계(st2e · mem.js): 장 간판 · 간판 전체 · 다시 들를 곳 없음/있음 · 복습 판 · 복습 끝 · 스테이지 결과 말 · 간판 가장 긴 것
       ...[['sign', '#map'], ['signall', '#jSign'], ['due0', '#map'], ['duepl', '#inter'], ['duerun', '#playv'], ['dueend', '#bossEnd'], ['sres', '#sres'], ['signmax', '#map']]
-        .map(([q, root]) => ({ q, root, ready: true, qs: [''] }))],
+        .map(([q, root]) => ({ q, root, ready: true, qs: [''] })),
+      // 마주 보기 · 말 건네기(st2y · FACE_MODE_SPEC 12-08 · 대화 곡 · 주소 꼬리 play=face): 들어가기 · A/B 듣기·치기 · 탁·날아감·놓침 · 누르기·떼기 · 반응 3단 · 끝마디 · 결과 · 전화 곡 두 칸 · 작은 화면
+      ...['face_in', 'face_al', 'face_at', 'face_bl', 'face_bt', 'face_hit', 'face_fly', 'face_miss', 'face_hold', 'face_rel', 'face_r3', 'face_r2', 'face_r1', 'face_end', 'face_tel_al', 'face_tel_bt', 'face_min']
+        .map(q => ({ q, root: '#playv', play: true, ready: true, qs: [''] })),
+      // 마주 보기 큰 무대(st2y 2차 · 덧붙임 A · 패드 칸 없음 · 화면 전체가 치는 곳): 같은 순간의 큰 무대 이름 · 시작 전 · 누른 프레임 · 전화 곡 · 곡 도중 돌림(멈춤 + 「▶ 이어 하기」)
+      //   가로 장면(land_al … land_tel_bt)은 이 점검이 세로 9크기만 돌려서 여기 넣지 않음 — 가로 크기를 점검에 더하면 같은 이름으로 열림(stage.html?shot=land_at)
+      ...['big_al', 'big_at', 'big_bt', 'big_hit', 'big_hold', 'big_rel', 'big_r3', 'big_end', 'big_min_at', 'big_min_bt', 'big_idle', 'big_press', 'big_tel_bt', 'land_turn']
+        .map(q => ({ q, root: '#playv', play: true, ready: true, qs: [''] })),
+      { q: 'face_res', root: '#result', ready: true, qs: [''], ignore: ['겹침 \\.sub×#rbig'] }],   // 결과 화면의 64px 큰 숫자 글자 상자가 윗줄을 4px 넘는 것(마주 보기와 무관 · 그림은 안 겹침)
     shotQs: ['', 'set=n4-gr-inyou', 'lang=en'] },   // 기본(유키와 보낸 토요일) · 10곡 세트 · 영어 화면(12-05)
   { name: 'v10',      file: 'beat-game/v10.html',      game: true, sw: true, hold: true, late: true,   // 새 판 시험(웹 세션 · 4막) — 상자 id 는 본편과 같음 · 4막 장면 고정 주소는 아직 없음
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
