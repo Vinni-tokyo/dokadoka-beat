@@ -477,7 +477,7 @@ button.hHome{flex:none!important;min-height:48px;padding:0 10px;font-size:16px!i
 <script src="dyn.js?v=8" onerror=""></script>
 <!-- 달리기 그림(pixel-artist run_art.js · window.RUN). 없으면 예전 무대로 돈다 -->
 <script src="run_art/run_art.js?v=10v" onerror=""></script>
-<script src="scene_art.js?v=1" onerror=""></script><!-- [12-09 2차 그림] 마주 보기 장소·역할·라켓 자세(pixel-artist · window.SCENE) · 없으면 1차 그림 -->
+<script src="scene_art.js?v=2" onerror=""></script><!-- [12-09 2차 그림] 마주 보기 장소·역할·라켓 자세(pixel-artist · window.SCENE) · 없으면 1차 그림 -->
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -589,9 +589,24 @@ const FS={S:4,ringR:12,bead:9,beadHold:10,appear:1.5,fly:1,arcA:44,arcB:36,landS
  react:{in:40,out:40,min:160,max:520,hop:8,dip:4,lean:3,mark:400,markOut:120,snd:false},   // 문장 반응 3단(snd = 반응 소리 · 끔: 통 넘기와 소리를 같게)
  tel:{zone:8,wobMs:120,ringHz:16,tint:'rgba(23,40,90,.28)'},endAt:1,endLen:2,
  // ── 2차 큰 무대(FACE_MODE_SPEC 덧붙임 A): 자리 = 몸 가운데·발 줄에서 잰 p 단위[가로(상대 쪽 +는 PT 기준 −),위] · 배치 값 · 발밑 땅 · 누른 프레임
- at:{H:[10,7.5],R:[-8.5,9.5],srcA:[-7,6],srcB:[6,11.5],Q:[-7.5,17],mark:[7,15],cue:[3,5],spop:3.5},
+ at:{H:[10,7.5],R:[-8.5,9.5],Cp:[-10,7.5],srcA:[-10,7.5],srcB:[6,11.5],Q:[-7.5,17],mark:[7,15],cue:[3,5],spop:3.5},
  lay:{pw:54,cM:1/6,foot:[150,110,700],landFoot:70,landP:[5,9],landUse:144,bub:[86,62],landCM:[.22,118,6],bubGap:22,bubMax:200,edge:8,popTop:[22,10,20],popGap:5},   // 세로 p = 폭/54 · 발 줄(아래에서 150 · 높이<700 이면 110) · 가로 p 식 · 말풍선 높이[3줄,2줄] · 몸 가운데 · 가장자리 버림 · 판정 글 위 틈[세로,작은 세로,가로]
- gnd:{dark:.22,darkMs:80,beat:.08,beatMs:100,down:.06,upMs:80,top:13},press:{dy:2,ring:1.25,ringMs:100,rip:[24,160,220],dot:[28,90],tapMs:150}};
+ gnd:{dark:.22,darkMs:80,beat:.08,beatMs:100,down:.06,upMs:80,top:13},press:{dy:2,ring:1.25,ringMs:100,rip:[24,160,220],dot:[28,90],tapMs:150},
+ // ── [st30] 라켓으로 쳐 주고받기(덧붙임 B): 상대가 침(T−1박) → 바닥에 한 번 튐(T−반 박) → 내 라켓 면에서 꼭대기(T) · 친 공은 반 박 포물선 · 내 말 = 드롭 서브 · 길이·높이 = p, 시간 = 박/ms
+ rally:{on:1,            // 0 = st2z 그림(포물선 하나 · 곧게 날아감)으로 되돌림
+  bounce:1,arc0:6,       // 들어오는 공이 바닥에 한 번 튐(0 = 포물선 하나로 라켓 면에 · 주소 꼬리 bounce=0) · 그때 현 위 높이
+  send:1,bounceAt:.5,    // 상대가 치는 때 · 바닥에 닿는 때(박 전)
+  bounceX:6,lift1:2,     // 튀는 점 = 만나는 점에서 상대 쪽 · 첫 호 솟음
+  serveX:[2,1],          // 서브: 놓는 자리 · 튀는 자리(만나는 점에서)
+  pull:.5,pullEase:.2,   // 준비 당김 시작(박 전) · 다 당기는 데(박)
+  outB:.5,outMin:140,    // 나가는 시간(박) · 가장 짧은 시간(ms)
+  outArc:{perfect:3,good:6},top:16.5,            // 현 위 높이 · 넘지 않는 높이
+  bad:{early:[.55,0,0],late:[.65,8,3]},badFade:300, // BAD: 떨어지는 곳(거리 비율) · 뜨는 높이 · 튀는 높이
+  reach:2,hitMs:80,followMs:120,whiffMs:150,     // 맞추러 움직이는 한계 · 자세 시간
+  keep:2,keepB:.5,keepH:2,                        // 다음 상대 공까지 이 박 이상이면 한 공 랠리 · 라켓 위 통통 간격·높이
+  missBounce:2,missFade:300,ring:1,ringIdle:.35,holdShot:120,aimDash:[2,2],early:[4,200],bounceSnd:0}};
+if(/[?&]bounce=0(&|$)/.test(location.search))FS.rally.bounce=0;   // 폰에서 견줄 판: 튐 없이 포물선 하나
+let FKEEP=null,FSW={me:'',pt:''};
 let FSC=null,FG=null,FGD=0,FGT=0,FDN={down:0,t:-1e9,up:-1e9},FTURN=0,FCUE=0,FBGC={},FPLAY=null;
 let FB=[],FH=null,FHR=null,FR=null,FRq=null,FMK=null,FSMILE=-9,FK={a:0,t:-9},FL=[],FME={t:-9,j:'',free:-9},FPT={t:-9,j:''},FRG=null,FHIT=null,FWIRE=-9,FSHOT=null,FBX=.72,FCLS=false,FEND=0,FRES=null;
 const facePh=s=>s.scene==='phone'||s.id==='duo-denwa';   // 전화 곡 두 칸(자료에 scene 칸이 생기면 그쪽)
@@ -602,7 +617,7 @@ const faceCol=(s,n)=>BCOL[chunkIn(facePart(s,n).chunks,Math.floor(n.pos/2))%4];
 const faceName=s=>{const p=s.parts.find(q=>q.speaker==='partner')||s.parts[0],m=/[（(]([^)）]*)[)）]\s*$/.exec(p.ko||'');return p.role_ko||(m?m[1].split('·')[0].trim():'')||'상대'};   // 1차: 뜻 글 끝의 괄호(「(의사)」)를 이름표로
 function faceLamps(pop){const L=$('flamps');if(L.children.length!==FL.length){L.innerHTML='';FL.forEach(()=>L.appendChild(document.createElement('i')))}
  [...L.children].forEach((e,i)=>{const c=['','c','b','a'][FL[i]||0];if(e.className!==c)e.className=c;if(i===pop&&!RED&&!SHOT)e.animate([{transform:'scale(1.8)'},{transform:'scale(1)'}],{duration:160,easing:'ease-out'})})}
-function faceReset(){if(!FACEQ)return;if(FL.some(x=>x))FRES={n:FL.filter(x=>x>=2).length,of:FL.length};FB=[];FH=FHR=FR=FRq=FMK=FRG=FHIT=null;FSMILE=-9;FK={a:0,t:-9};FME={t:-9,j:'',free:-9};FPT={t:-9,j:''};FWIRE=-9;FEND=0;FGD=0;FDN={down:0,t:-1e9,up:-1e9};faceTurn(0);
+function faceReset(){if(!FACEQ)return;if(FL.some(x=>x))FRES={n:FL.filter(x=>x>=2).length,of:FL.length};FB=[];FH=FHR=FR=FRq=FMK=FRG=FHIT=null;FSMILE=-9;FK={a:0,t:-9};FME={t:-9,j:'',free:-9};FPT={t:-9,j:''};FWIRE=-9;FEND=0;FGD=0;FKEEP=null;FDN={down:0,t:-1e9,up:-1e9};faceTurn(0);
  const b=$('bubN');b.style.opacity='';b.dataset.c='';for(const id of ['fend','freact','ftagM','ftagP'])$(id).style.opacity=0;
  if(!faceOn()){FL=[];return}FL=S().segs.map(()=>0);faceLamps(-1)}
 const faceFree=()=>{FME.free=fxT};
@@ -619,6 +634,9 @@ function faceGrab(n){FH={n,col:COL.hold};FME={t:-9,j:'',free:-9}}
 function faceOnJudge(n,j){const s=S(),tvb=tVis()+BL();
  if(n.type==='hold'&&FH&&FH.n===n){const u=faceHoldU(n,tvb),kind=j==='hold'?'ok':j==='good'?'good':n.rd>0?'late':'early';FH=null;FHR={n,kind,f0:fxT,u};FHIT=faceTip(Math.min(1,u));n.fa=0;
   if(kind==='ok'||kind==='good')FME={t:fxT,j:kind==='ok'?'perfect':'good',free:-9}}
+ else if(RLY()){if(j==='miss')n.fpass=1;   /* 안 침: 공은 같은 포물선으로 지나가 떨어짐(몸은 그대로) */
+  else{const p=rallyPath(s,n,tvb,n.t)||{x:FG.H[0],y:FG.H[1]},R4=FS.rally.reach*FS.S;n.fx=p.x;n.fy=p.y;n.fj=j;n.ff=fxT;n.fn=performance.now();n.fa=0;n.fdur=n.ft0=null;n.fc=faceCol(s,n);n.fearly=tvb<n.t;FB.push(n);FHIT=[p.x,p.y];
+   FME={t:fxT,j,free:-9,dx:j==='bad'?0:Math.max(-R4,Math.min(R4,p.x-FG.H[0]))}}}   /* 공이 있던 자리 그대로 · 맞추러 최대 2p 내딛음/물러남 */
  else{const p=facePath(s,n,tvb,n.t)||{x:FG.H[0],y:FG.H[1]};n.fx=p.x;n.fy=p.y;n.fj=j;n.ff=fxT;n.fn=performance.now();n.fa=0;n.fc=faceCol(s,n);FB.push(n);FHIT=[p.x,p.y];if(j!=='miss')FME={t:fxT,j,free:-9};else FME.miss=fxT}
  // 문장 반응 셈: 그 마디 음표가 모두 GOOD 이상 = 활짝(3) · 절반(올림) 이상 = 끄덕(2) · 그 아래 = 갸웃(1)
  const L=notes.filter(x=>x.c===n.c),ok=x=>{const k=x===n?j:x.st;return k==='perfect'||k==='good'||k==='hold'};
@@ -642,7 +660,55 @@ function fBead(x,y,c,o){o=o||{};const r=o.hold?FS.beadHold:FS.bead,K='#2b1d2e';g
 function fChr(key,pose,mouth,X,o){o=o||{};const fr=FSC&&SCENE.frame(FSC,key,pose,mouth,o.rk)||DYN._frame(key,pose,!!mouth),s=FS.S;g.save();g.imageSmoothingEnabled=false;g.fillStyle='rgba(0,0,0,.2)';g.fillRect(X-16,FG.GY,32,2);
  g.translate(X+(o.dx||0),FG.GY+1-(o.dy||0));g.scale((o.flip?-1:1)*(o.sx||1),o.sy||1);g.drawImage(fr,-(fr.ox||9)*s,-(fr.oy||20)*s,fr.width*s,fr.height*s);g.restore()}
 const fBob=(ph,A)=>{const q=A/FS.S,v=q*Math.sin(Math.PI*ph);return (ph<.5?Math.round(v):Math.ceil(v-1e-9))*FS.S};   // 규칙 0-3: 박에 발이 땅(0) · 3도트 단위
-function faceDraw(dt,o){runEnsure();const s=S(),B=s.B,th=RUNTH(),tv=o.tv,tvb=tv+BL(),ph=o.ph,tel=facePh(s),H=FG.H,R=FG.R,K='#2b1d2e',live=playing,bar=s.P*B,Wd=FG.Wd,Hd=FG.Hd,now=performance.now();if(s.__sc!==char){s.__sc=char;s.__scv=window.SCENE?SCENE.pick(s,char,CH):null}FSC=s.__scv;
+// ════════ [st30] 라켓 랠리(덧붙임 B) — 켜는 조건: FS.rally.on + 2차 그림(scene_art.js 의 라켓 자세)이 있음 ════════
+const RLY=()=>!!(FS.rally.on&&FSC&&FSC.tool);
+// 들어오는 공의 길(시계 = 그림 시계 + 반 프레임 · 히트스톱에 안 멈춤). 상대 말: 상대 라켓 면에 얹힘 → T−1박 침 → T−반 박 바닥 → T 에 내 라켓 면에서 꼭대기 → 안 치면 같은 포물선으로 떨어져 한 번 튀고 사라짐.
+// 내 말(서브): 손에서 놓음(T−1박) → 바닥(T−반 박) → 같은 둘째 호. 높이 h = 공 가운데가 「바닥에 놓인 높이」보다 얼마나 위인가.
+function rallyPath(s,n,tvb,T){const B=s.B,L=FS.rally,a=faceA(s,n),C=FG.H,Cp=FG.Cp,P4=FS.S,y0=FG.GY-FS.bead,hC=y0-C[1],hP=y0-Cp[1],t0=T-FS.appear*B;if(tvb<t0)return null;
+ const tS=T-L.send*B,tB=T-L.bounceAt*B,one=a&&!L.bounce;
+ if(tvb<tS){const k=Math.min(1,(tvb-t0)/.08);return {x:a?Cp[0]:C[0]+L.serveX[0]*P4,y:a?Cp[1]:C[1],sc:.6*k,sx:1,sy:1,st:'hang',a:1}}
+ let x,h,st,tG,xG,u;
+ if(one){u=(tvb-tS)/(T-tS);const A=L.arc0*P4,b=hC-hP+4*A,ug=(b+Math.sqrt(b*b+16*A*hP))/(8*A);tG=tS+ug*(T-tS);xG=Cp[0]+(C[0]-Cp[0])*ug;x=Cp[0]+(C[0]-Cp[0])*u;h=hP+b*u-4*A*u*u;st=u<1?'fly2':'past'}
+ else{const Bx=C[0]+(a?L.bounceX:L.serveX[1])*P4;tG=tB+2*(T-tB);xG=2*C[0]-Bx;
+  if(tvb<tB){u=(tvb-tS)/(tB-tS);if(a){x=Cp[0]+(Bx-Cp[0])*u;h=hP*(1-u)+4*L.lift1*P4*u*(1-u)}else{x=C[0]+(L.serveX[0]+(L.serveX[1]-L.serveX[0])*u)*P4;h=hC*(1-u*u)}st='fly1'}
+  else{u=(tvb-tB)/(T-tB);x=Bx+(C[0]-Bx)*u;h=hC*(1-(1-u)*(1-u));st=u<1?'fly2':'past'}}
+ let al=1;if(tvb>=tG){const q=(tvb-tG)*1000;if(q>=L.missFade)return null;al=1-q/L.missFade;x=xG-q*.02;h=L.missBounce*P4*Math.sin(Math.PI*q/L.missFade);st='gone'}
+ const kq=!one&&tvb>=tB?Math.max(0,1-(tvb-tB)*1000/FS.landSq[2]):0,ks=tvb<tS+.3*(tB-tS)?(tvb-tS)/(.3*(tB-tS)):1;
+ return {x,y:y0-Math.max(0,h),sc:.6+.4*ks,sx:1+(FS.landSq[0]-1)*kq,sy:1+(FS.landSq[1]-1)*kq,st,u,a:al,tB:one?null:tB}}
+// 친 공(판정 뒤 · 그림 시계 fxT): 공이 있던 자리에서 떠나 그 음표의 T+반 박에 상대 라켓 면에 닿음(멈춤이 끝난 뒤 남은 시간으로 · outMin 아래면 늘임).
+// PERFECT = 낮고 곧은 드라이브 · GOOD = 높은 호 · BAD 일찍 = 깔려서 짧게 구름 · BAD 늦게 = 떠서 짧게 떨어져 한 번 튐
+function rallyOut(n,s,tvb,tel){const L=FS.rally,B=s.B,q=(fxT-n.ff)*1000,j=n.fj,c=n.fc,Cp=FG.Cp,P4=FS.S,y0=FG.GY-FS.bead,top=FG.GY-L.top*P4;
+ if(q<=0){fBead(n.fx,n.fy,c,{sx:FS.hitSq[0],sy:FS.hitSq[1],white:j!=='bad'&&performance.now()-n.fn<34});return}
+ if(n.ft0==null)n.ft0=tvb-q/1000;   // 날기는 멈추지 않는 시계로(다른 공의 멈춤이 도착을 늦추지 않게 · 제 멈춤이 끝난 뒤부터)
+ if(n.fdur==null){const d=(n.t+L.outB*B-n.ft0)*1000;n.fdur=Math.max(L.outMin,d);n.fmin=d<L.outMin}
+ const q2=(tvb-n.ft0)*1000,u=q2/n.fdur,D=Cp[0]-n.fx;
+ if(j==='bad'){const [fr,up,bn]=n.fearly?L.bad.early:L.bad.late,x1=n.fx+D*fr;let x,y,a=1;
+  if(u<1){x=n.fx+(x1-n.fx)*u;y=n.fearly?n.fy+(y0-n.fy)*u*u:Math.max(top,n.fy+(y0-n.fy)*u-4*up*P4*u*(1-u))}
+  else{const b=q2-n.fdur;a=Math.max(0,1-b/L.badFade);if(a<=0){n.fa=2;return}if(n.fearly){x=x1+(FG.PT-8*P4-x1)*Math.min(1,b/L.badFade);y=y0}else{x=x1+b*.02;y=y0-bn*P4*Math.abs(Math.sin(Math.PI*Math.min(1,b/200)))}}
+  fBead(x,y,c,{a:a*.9});return}
+ if(u>=1){n.fa=2;FPT={t:fxT,j};FRG={t:fxT,x:Cp[0],y:Cp[1]};if(FR)FR=null;   // 닿음: 받기 반응이 문장 반응보다 늘 앞
+  if(window.FACEARR)FACEARR.push({T:n.t,j,min:!!n.fmin,now:performance.now(),tvb,hs:performance.now()<hsUntil});
+  const nx=notes.find(x=>x.t>n.t&&!x.st);   // 한 공 랠리: 바로 다음 공이 상대 공이고 2박 넘게 남았으면 이 공이 상대 라켓 위에서 통통 튀다 다시 옴
+  if(nx&&faceA(s,nx)&&nx.t-n.t>=L.keep*B&&(nx.c===n.c||nx.c===n.c+1&&noCall(s.segs[nx.c])))FKEEP={n2:nx,t0:tvb,c:faceCol(s,nx)};
+  else for(let i=0;i<FS.recv.part[j];i++){const a=Math.random()*6.28;fx.push({x:Cp[0],y:Cp[1],vx:Math.cos(a)*1.3,vy:Math.sin(a)*1.3-.6,life:24,c:[c,'#fff',c][i%3]})}return}
+ const arc=L.outArc[j]*P4,px=k=>[n.fx+D*k,Math.max(top,n.fy+(Cp[1]-n.fy)*k-4*arc*k*(1-k))],st=RED||j!=='perfect'?[1,1]:[FS.outSt[0]+(1-FS.outSt[0])*u,FS.outSt[1]+(1-FS.outSt[1])*u];
+ if(!RED)for(let i=FS.ghost[j];i>0;i--){const p=px(Math.max(0,u-i*.06));fBead(p[0],p[1],c,{a:.1*(FS.ghost[j]+1-i),sx:st[0],sy:st[1]})}
+ const p=px(u),w=tel&&Math.abs(p[0]-FG.telX)<=FS.tel.zone;if(w)FWIRE=fxT;fBead(p[0],p[1],c,{sx:st[0],sy:st[1],white:w})}
+// 내 자세 틀: 얹기(누르는 동안) · 퍼 올리기(뗌 성공) · 치기(누른 프레임 = 맞는 자세) → 따라 휘두름 · 헛스윙(빈 탭) · 준비 당김(시간으로: 다음 공의 T−반 박 = 공이 바닥에 닿는 프레임부터 0.2박) · 서 있기
+function rallyMeSw(s,tvb){const L=FS.rally,B=s.B,tq=(fxT-FME.t)*1000,fq=(fxT-FME.free)*1000,sw=L.hitMs+L.followMs;
+ if(FH)return 'hold';if(FHR&&(FHR.kind==='ok'||FHR.kind==='good')&&(fxT-FHR.f0)*1000<sw)return 'scoop';
+ if(tq<L.hitMs)return 'hit';if(fq>=0&&fq<L.whiffMs)return 'whiff';if(tq<sw)return tq<L.hitMs+L.followMs/2?'follow1':'follow2';
+ let best=1e9;if(playing)for(const n of notes){const sg=s.segs[n.c];let d;if(!n.st){d=tvb-(n.t-L.pull*B);if(d>=0&&tvb<n.t+.25&&d<best)best=d}
+  if(sg.t_call!=null){const Tp=n.t-(sg.t_resp-sg.t_call);d=tvb-(Tp-L.pull*B);if(d>=0&&tvb<Tp+.04&&d<best)best=d}}
+ return best<1e9?(best<L.pullEase*B/2?'ready1':'ready2'):'idle'}
+// 상대 자세 틀(음표 시각에서 셈): T−1.5박 공을 라켓 면에 얹음 → T−1박 치기 80ms → 따라 휘두름 120ms · 내 공이 닿을 때 받기(PERFECT = 치기 자세 · GOOD = 준비 자세) · 보내기와 받기가 겹치면 보내기가 앞 · 듣기 마디의 흐린 공에도 같은 틀
+function rallyPtSw(s,tvb){const L=FS.rally,B=s.B,sw=L.hitMs+L.followMs;let r='idle',pr=0;const set=(v,p)=>{if(p>pr){pr=p;r=v}};
+ if(FKEEP)set('serve',1);
+ const rq=(fxT-FPT.t)*1000;if(rq>=0&&rq<sw){if(FPT.j==='perfect')rq<L.hitMs?set('hit',3):set(rq<L.hitMs+L.followMs/2?'follow1':'follow2',2);else if(FPT.j==='good')set('ready2',2)}
+ if(playing)for(const n of notes){if(!faceA(s,n))continue;const sg=s.segs[n.c],Ts=sg.t_call!=null?[n.t,n.t-(sg.t_resp-sg.t_call)]:[n.t];
+  for(const T of Ts){const d=(tvb-(T-L.send*B))*1000;if(d<-(FS.appear-L.send)*B*1000||d>=sw)continue;if(d<0)set('serve',1);else if(d<L.hitMs)set('hit',4);else set(d<L.hitMs+L.followMs/2?'follow1':'follow2',2.5)}}
+ return r}
+function faceDraw(dt,o){runEnsure();const s=S(),B=s.B,th=RUNTH(),tv=o.tv,tvb=tv+BL(),ph=o.ph,tel=facePh(s),H=FG.H,R=FG.R,K='#2b1d2e',live=playing,bar=s.P*B,Wd=FG.Wd,Hd=FG.Hd,now=performance.now();if(s.__sc!==char){s.__sc=char;s.__scv=window.SCENE?SCENE.pick(s,char,CH):null}FSC=s.__scv;const RY=RLY(),RL=FS.rally,PF=RY?rallyPath:facePath;
  // 배경(멈춤): 달리기 층을 발 줄에 맞춰 · 폭이 모자라면 이어 그림 · 위(하늘)·아래(땅)는 맨 윗줄·아랫줄 색
  g.imageSmoothingEnabled=false;if(!(FSC&&SCENE.bg(g,FG,FSC))){const c=faceBgCol(th),y0=FG.GY-131,x0=Wd<256?Math.round((Wd-256)/2):0;g.fillStyle=c[0];g.fillRect(0,0,Wd,Math.max(0,y0)+1);g.fillStyle=c[1];g.fillRect(0,y0+143,Wd,Hd);
   for(let i=0;x0+256*i<Wd;i++){g.save();g.translate(x0+256*i,y0);g.drawImage(RUN._sky(th),0,0);RUN.drawLayer(g,'far',256*i,th);RUN.drawLayer(g,'mid',256*i,th);RUN.drawLayer(g,'near',256*i,th,{v:RG.v});g.restore()}}
@@ -656,58 +722,64 @@ function faceDraw(dt,o){runEnsure();const s=S(),B=s.B,th=RUNTH(),tv=o.tv,tvb=tv+
  if(tel){g.fillStyle=FSC?'rgba(0,0,0,0)':FS.tel.tint;g.fillRect(FG.telX,0,Wd-FG.telX,Hd);const q=fxT-FWIRE,wob=(q<.5&&!RED?2*Math.exp(-q*1000/FS.tel.wobMs)*Math.cos(q*40):0)+(ib>=0&&ib<2&&!RED?(Math.floor(tv*FS.tel.ringHz*2)%2?1:-1)*.5:0);
   for(let y=2;y<Hd;y+=4){const x=FG.telX-2+(((y-2)/4)%2?2:0)+wob;fPd(K,x,y,4,3);fPd('#fff4e0',x+1,y,2,2)}}
  // 치는 자리 고리(늘 보임 · 흰 50%) — 들어가기 3·4박째 · 듣기 마지막 1박 · 흐린 구슬이 닿는 순간엔 100%
- let ringA=o.call?.35:.5;if(ib>=2&&ib<4&&ph<.15)ringA=1;if(o.call&&o.w>=s.P-1)ringA=1;
+ let ringA=RY?RL.ringIdle:o.call?.35:.5;if(ib>=2&&ib<4&&ph<.15)ringA=1;if(o.call&&o.w>=s.P-1)ringA=1;
  // 구슬 목록: 듣기 마디의 미리 보기(다음 치기 마디를 한 마디 앞당긴 흐린 구슬) + 칠 구슬(먼 것부터 그려 가까운 것이 위)
  const rec=window.FACEREC?[]:null,draw=[];let qn=FH?FH.n:null;
  if(live)for(let i=notes.length-1;i>=0;i--){const n=notes[i],sgn=s.segs[n.c];
-  if(sgn.t_call!=null){const Tp=n.t-(sgn.t_resp-sgn.t_call),d=tvb-Tp;if(d>=-FS.appear*B&&d<.08){if(d>=0)ringA=1;else{const p=facePath(s,n,tvb,Tp);if(p)draw.push([p,n,1])}}}
-  if(n.st&&n.st!=='grab')continue;if(n.type==='hold'&&!n.st&&!qn&&tvb>=n.t-B)qn=n;
-  if(n.st==='grab')continue;const p=facePath(s,n,tvb,n.t);if(!p)continue;draw.push([p,n,0]);if(rec)rec.push([+n.t.toFixed(4),+p.x.toFixed(2),+p.y.toFixed(2),p.st])}
- {const pk=now-FDN.t,P=FS.press,rsc=FSHOT&&FSHOT.press?P.ring:pk>=0&&pk<P.ringMs&&!RED?1+(P.ring-1)*Math.sin(Math.PI*pk/P.ringMs):1;   // 누른 프레임: 치는 자리 고리가 움찔(눈이 있는 곳에서 「눌렸다」) · 치기 마디 박마다 굵어짐
-  g.globalAlpha=ringA;fRing(H[0],H[1],FS.ringR*rsc,'#ffffff',o.resp&&ph*B<.1&&!RED||rsc>1?2:1);g.globalAlpha=1}
- for(const [p,n,faint] of draw){if(!faint&&p.st!=='hang'){const due=Math.max(0,n.t-tvb);if(due<=B){g.globalAlpha=1-.4*due/B;fRing(H[0],H[1],FS.ringR*(1+2.2*due/B),'#ffe066',2);g.globalAlpha=1}}}   // 금색 고리가 박 칸 고리와 같은 식으로 닫힘
- const telW=p=>tel&&Math.abs(p.x-FG.telX)<=FS.tel.zone;
- for(const [p,n,faint] of draw){if(telW(p)&&!faint)FWIRE=Math.max(FWIRE,fxT-.02);fBead(p.x,p.y,faceCol(s,n),{sc:p.sc,sx:p.sx,sy:p.sy,faint,a:faint?.55:1,hold:n.type==='hold',white:telW(p)&&!faint})}
- // 「?」 고리(누르기 곡만): 누르기 구슬이 떠날 때(T−1박)부터 50% · 누르는 동안 100% · 떼는 박 반 박 전부터 깜빡 + 1.5 → 1배
- const Q=FG.Q;if(qn){const hold=FH&&FH.n===qn,rw=relW(qn),q=hold?(tvb-(qn.te-rw))/rw:-1,bl=q>=0&&!RED&&Math.floor(fxT/.07)%2===0,sc=q>=0?1.5-.5*Math.min(1,q):1;
-  g.globalAlpha=hold?1:.5;fRing(Q[0],Q[1],FS.qR*sc,K,3);fRing(Q[0],Q[1],FS.qR*sc,bl?'#ffffff':COL.hold,2);g.fillStyle=bl?'#ffffff':COL.hold;g.font='13px DotGothic16,sans-serif';g.textAlign='center';g.fillText('?',Q[0]+.5,Q[1]+5);g.globalAlpha=1}
- // 말 줄(누르는 동안): 치는 자리에서 상대 쪽으로 자라며 끝이 올라감 → 줄 끝이 「?」 고리에 닿는 때 = 떼는 박
- const line=(u0,u1,sag,a)=>{g.globalAlpha=a;const N=Math.max(2,Math.round(40*(u1-u0)));for(let pass=0;pass<2;pass++)for(let i=0;i<=N;i++){const v=u0+(u1-u0)*i/N,t=faceTip(v),y=t[1]+sag*Math.sin(Math.PI*Math.min(1,v/Math.max(.01,u1)));
-   if(!pass)fPd(K,t[0]-2,y-2,4,FS.holdW+2);else fPd(tel&&Math.abs(t[0]-FG.telX)<=3?'#ffffff':i%4<2?COL.hold:'#ffffff',t[0]-1,y-1,2,FS.holdW)}g.globalAlpha=1};
- let hu=0;if(FH){hu=faceHoldU(FH.n,tvb);{const rw=relW(FH.n),bl=tvb>=FH.n.te-rw&&!RED&&Math.floor(fxT/.07)%2===0,[rr,ww]=FS.holdRing;g.globalAlpha=.25;fArc(H[0],H[1],rr,'#ffffff',ww,1);g.globalAlpha=1;fArc(H[0],H[1],rr,bl?'#ffffff':COL.hold,ww,Math.min(1,hu))}   /* 패드 테두리 차오름의 새 자리: 치는 자리 둘레 고리(12시부터 시계 방향) */line(0,hu,0,1);const t=faceTip(hu);fBead(H[0],H[1],COL.hold,{sc:.9});fBead(t[0],t[1],COL.hold,{})}
- if(FHR){const r=FHR,q=(fxT-r.f0)*1000;
-  if(r.kind==='ok'||r.kind==='good'){const k=Math.min(1,q/FS.holdIn);if(k<1){line(r.u*k,r.u,0,1);const t=faceTip(r.u);fBead(t[0],t[1],COL.hold,{sc:1-.5*k})}
-   else if(!r.n.fa){r.n.fa=1;FPT={t:fxT,j:r.kind==='ok'?'perfect':'good'};FRG={t:fxT,x:Q[0],y:Q[1]};if(FR)FR=null;for(let i=0;i<FS.recv.part[FPT.j];i++){const a=Math.random()*6.28;fx.push({x:Q[0],y:Q[1],vx:Math.cos(a)*1.4,vy:Math.sin(a)*1.4-.6,life:26,c:[COL.hold,'#fff','#ffe066'][i%3]})}}
-   const P0=FS.qPop,big=r.kind==='ok'?P0[0]:FS.qPopGood,sc=q<P0[2]?big+(P0[1]-big)*q/P0[2]:q<P0[2]+P0[3]?P0[1]+(1-P0[1])*(q-P0[2])/P0[3]:1,end=P0[2]+P0[3]+P0[4],a=q<end?1:Math.max(0,1-(q-end)/P0[5]);
-   if(a>0){g.globalAlpha=a;fDisc(Q[0],Q[1],Math.round(FS.qR*Math.min(1.3,sc)),K);fDisc(Q[0],Q[1],Math.round(FS.qR*Math.min(1.3,sc))-1,COL.hold);g.fillStyle=K;g.font=Math.round(14*sc)+'px DotGothic16,sans-serif';g.textAlign='center';g.fillText('?',Q[0]+.5,Q[1]+5*sc);g.globalAlpha=1}else FHR=null}
-  else if(r.kind==='early'){const k=Math.min(1,q/FS.holdSag),a=Math.max(0,1-q/FS.holdFade);if(a>0){line(0,r.u,(FG.missY-H[1])*k*k,a*.8);g.globalAlpha=a*.4;fRing(Q[0],Q[1],FS.qR,COL.hold,2);g.globalAlpha=1}else FHR=null}
-  else{const a=Math.max(0,1-q/FS.holdSag);if(a>0)line(0,r.u,0,a*.7);else FHR=null}}
- // ── 두 사람(3배 · 박 들썩: 듣는 사람 3 · 말하는 사람 6 · 박 뒤 0.1박 눌림)
+  if(sgn.t_call!=null){const Tp=n.t-(sgn.t_resp-sgn.t_call),d=tvb-Tp;if(d>=-FS.appear*B&&d<(RY?B:.08)){if(d>=0&&d<.08)ringA=1;if(d<0||RY){const p=PF(s,n,tvb,Tp);if(p)draw.push([p,n,1])}}}
+  if(n.st&&n.st!=='grab'&&!(RY&&n.fpass&&n.st==='miss'))continue;if(n.type==='hold'&&!n.st&&!qn&&tvb>=n.t-B)qn=n;
+  if(n.st==='grab')continue;const p=PF(s,n,tvb,n.t);if(!p)continue;draw.push([p,n,0]);if(rec)rec.push([+n.t.toFixed(4),+p.x.toFixed(2),+p.y.toFixed(2),p.st,faceA(s,n)?1:0])}
  const RQ=FSC?SCENE.cues(draw,n=>faceA(s,n)):null,speakPt=o.call&&aLis,speakMe=o.call&&!aLis,bq=FS.bob,beatSq=live&&ph<bq.sq[2]&&!RED?1:0,mouth=Math.floor(tv*FS.mouthHz*2)%2===0;
  let cs=0;if(o.call&&s.bars&&!RED){const b=s.bars.find(x=>x.type==='call'&&Math.abs(x.t-sg.t_call)<.01);if(b&&b.chunks)for(const c of b.chunks){const d=(tv-c.t)*1000;if(d>=0&&d<FS.chunkSq[2])cs=1}}   // 덩어리 시작마다 말하는 사람이 눌림
  const bowing=eb>=0&&eb<FS.endAt;let bobMe=0,bobPt=0;
- {// 나
-  let pose='idleR',mo=speakMe&&mouth,dx=0,dy=live?fBob(ph,speakMe?bq.speak:bq.listen):0,sx=1,sy=1;if(beatSq){sx=bq.sq[0];sy=bq.sq[1]}if(speakMe&&cs){sx=FS.chunkSq[0];sy=FS.chunkSq[1]}
-  if(o.call&&aLis&&o.w>=s.P-1){sy=FS.prep;dy=0}   // 치기 직전 1박 준비 눌림
-  const tq=(fxT-FME.t)*1000,tms=FME.j==='bad'?FS.tapBadMs:FS.tapMs;if(tq<tms){pose='tap';dy=0;if(FME.j!=='bad')dx=FS.lunge*Math.max(0,1-tq/120)}
-  const q=(fxT-sqT)*1000,m=V.sqMs;if(live&&q<3*m){if(q<m){sx=1+V.sq;sy=1-V.sq}else{const uu=(q-m)/(2*m);sx=1-V.sq*.5*(1-uu);sy=1+V.sq*.6*(1-uu)}}   // 누른 프레임 스쿼시(지금 값 그대로)
-  const fq=(fxT-FME.free)*1000;if(fq<FS.freeMs)dy=FS.freeHop*Math.sin(Math.PI*fq/FS.freeMs);
-  if(FH){pose='brace';mo=true;dy=0;sx=1-.06*Math.min(1,hu);sy=1+.08*Math.min(1,hu)}
-  if(FR&&FR.tier===3&&tq>=tms)pose='nod';if(bowing){pose='bow';dy=0;sx=sy=1}
-  fChr(char,pose,mo,FG.ME,{dx,dy,sx,sy,rk:{who:'me',tq,cue:RQ,miss:(fxT-FME.miss)*1000<FS.tapMs,rel:!!(FHR&&(FHR.kind==='ok'||FHR.kind==='good')&&(fxT-FHR.f0)*1000<FS.tapMs)}});if(tel&&!FSC){const X=FG.ME-19,Y=FG.GY-44-dy;fPd(K,X-1,Y-1,6,14);fPd('#3a3a4a',X,Y,4,12)}
-  bobMe=dy}
- {// 상대
+ const ptSw=RY?rallyPtSw(s,tvb):null,meSw=RY?rallyMeSw(s,tvb):null;
+ const drawPt=()=>{// 상대
   const key=facePt(s);let pose=tv<FSMILE?'nod':'idleL',mo=speakPt&&mouth,dx=0,dy=live?fBob(ph,speakPt?bq.speak:bq.listen):0,sx=1,sy=1;if(beatSq){sx=bq.sq[0];sy=bq.sq[1]}if(speakPt&&cs){sx=FS.chunkSq[0];sy=FS.chunkSq[1]}
   let flip=true,dip=0;
   if(FR){const u=(tv-FR.t0)/FR.D;if(u>=1)FR=null;else{const ms=u*FR.D*1000,env=Math.min(1,ms/FS.react.in,(FR.D*1000-ms)/FS.react.out);
     if(FR.tier===3){pose='vpose';dy=FS.react.hop*Math.sin(Math.PI*u);flip=false}else if(FR.tier===2){pose='nod';dy=0;dip=FS.react.dip*env}else{pose='idleR';dx=FS.react.lean*env;dy=0}}}
   const rq=(fxT-FPT.t)*1000,rv=FS.recv;if(rq>=0&&rq<rv.sq[2]+rv.backMs+rv.nodMs){dy=0;if(rq<rv.sq[2]){sx=rv.sq[0];sy=rv.sq[1]}else if(rq<rv.sq[2]+rv.backMs)dx=(rv.back[FPT.j]||1)*(1-(rq-rv.sq[2])/rv.backMs);else pose='nod'}   // 받기: 눌림 → 뒤로 밀렸다 돌아옴 → 끄덕
   if(bowing){pose='bow';dy=0;dx=0;sx=sy=1}
-  fChr(key,pose,mo,FG.PT,{dx,dy:dy-dip,sx,sy,flip,rk:{who:'pt',cue:RQ}});if(tel&&!FSC){const X=FG.PT+16,Y=FG.GY-44-dy;fPd(K,X-1,Y-1,6,14);fPd('#3a3a4a',X,Y,4,12)}
+  fChr(key,pose,mo,FG.PT,{dx,dy:dy-dip,sx,sy,flip,rk:{who:'pt',cue:RQ,sw:ptSw}});if(tel&&!FSC){const X=FG.PT+16,Y=FG.GY-44-dy;fPd(K,X-1,Y-1,6,14);fPd('#3a3a4a',X,Y,4,12)}
   if(speakPt)for(let i=0;i<2;i++){const hx=FG.PT-32-i*6,hy=FG.GY-40;for(const [u2,v] of [[1,0],[0,1],[0,2],[0,3],[1,4]])fPd(K,hx+u2-1,hy+v-1,3,3);for(const [u2,v] of [[1,0],[0,1],[0,2],[0,3],[1,4]])fPd('#fff4e0',hx+u2,hy+v,1,1)}   // 말하는 중 「((」
   bobPt=dy}
+ if(RY)drawPt();   // 랠리: 상대 → 들어오는 공 → 나 → 라켓 앞의 공·나가는 공
+ {const pk=now-FDN.t,P=FS.press,rsc=FSHOT&&FSHOT.press?P.ring:pk>=0&&pk<P.ringMs&&!RED?1+(P.ring-1)*Math.sin(Math.PI*pk/P.ringMs):1;   // 누른 프레임: 치는 자리 고리가 움찔(눈이 있는 곳에서 「눌렸다」) · 치기 마디 박마다 굵어짐
+  g.globalAlpha=ringA;fRing(H[0],H[1],FS.ringR*rsc,'#ffffff',o.resp&&ph*B<.1&&!RED||rsc>1?2:1);g.globalAlpha=1}
+ for(const [p,n,faint] of draw){if(!faint&&p.st!=='hang'&&!(RY&&(!RL.ring||tvb>n.t))){const due=Math.max(0,n.t-tvb);if(due<=B){g.globalAlpha=1-.4*due/B;fRing(H[0],H[1],FS.ringR*(1+2.2*due/B),'#ffe066',2);g.globalAlpha=1}}}   // 금색 고리가 박 칸 고리와 같은 식으로 닫힘
+ const telW=p=>tel&&Math.abs(p.x-FG.telX)<=FS.tel.zone;
+ for(const [p,n,faint] of draw){if(telW(p)&&!faint)FWIRE=Math.max(FWIRE,fxT-.02);if(RY&&p.tB!=null&&tvb>=p.tB){const k='fd'+faint;if(!n[k]&&!RED&&tvb<p.tB+.1){n[k]=1;for(const v of [-1,1])fx.push({x:p.x+v*4,y:FG.GY-2,vx:v*.7,vy:-.5,life:12,c:'#fff4e0'})}}   /* 바닥에 닿는 프레임: 먼지 2점 */
+  fBead(p.x,p.y,faceCol(s,n),{sc:p.sc,sx:p.sx,sy:p.sy,faint,a:(faint?.55:1)*(p.a??1),hold:n.type==='hold',white:telW(p)&&!faint})}
+ if(RY&&FKEEP){if(!live||tvb>=FKEEP.n2.t-FS.appear*B)FKEEP=null;else fBead(FG.Cp[0],FG.Cp[1]-RL.keepH*FS.S*Math.abs(Math.sin(Math.PI*(tvb-FKEEP.t0)/(RL.keepB*B))),FKEEP.c,{})}   // 한 공 랠리: 상대 라켓 위에서 통통
+ // 「?」 고리(누르기 곡만): 누르기 구슬이 떠날 때(T−1박)부터 50% · 누르는 동안 100% · 떼는 박 반 박 전부터 깜빡 + 1.5 → 1배
+ const Q=FG.Q;if(qn){const hold=FH&&FH.n===qn,rw=relW(qn),q=hold?(tvb-(qn.te-rw))/rw:-1,bl=q>=0&&!RED&&Math.floor(fxT/.07)%2===0,sc=q>=0?1.5-.5*Math.min(1,q):1;
+  g.globalAlpha=hold?1:.5;fRing(Q[0],Q[1],FS.qR*sc,K,3);fRing(Q[0],Q[1],FS.qR*sc,bl?'#ffffff':COL.hold,2);g.fillStyle=bl?'#ffffff':COL.hold;g.font='13px DotGothic16,sans-serif';g.textAlign='center';g.fillText('?',Q[0]+.5,Q[1]+5);g.globalAlpha=1}
+ // 말 줄(누르는 동안): 치는 자리에서 상대 쪽으로 자라며 끝이 올라감 → 줄 끝이 「?」 고리에 닿는 때 = 떼는 박
+ const line=(u0,u1,sag,a)=>{g.globalAlpha=a;const N=Math.max(2,Math.round(40*(u1-u0)));for(let pass=0;pass<2;pass++)for(let i=0;i<=N;i++){const v=u0+(u1-u0)*i/N,t=faceTip(v),y=t[1]+sag*Math.sin(Math.PI*Math.min(1,v/Math.max(.01,u1)));
+   if(RY&&i%(RL.aimDash[0]+RL.aimDash[1])>=RL.aimDash[0])continue;if(!pass)fPd(K,t[0]-2,y-2,4,FS.holdW+2);else fPd(tel&&Math.abs(t[0]-FG.telX)<=3?'#ffffff':i%4<2?COL.hold:'#ffffff',t[0]-1,y-1,2,FS.holdW)}g.globalAlpha=1};
+ let hu=0;if(FH){hu=faceHoldU(FH.n,tvb);{const rw=relW(FH.n),bl=tvb>=FH.n.te-rw&&!RED&&Math.floor(fxT/.07)%2===0,[rr,ww]=FS.holdRing;g.globalAlpha=.25;fArc(H[0],H[1],rr,'#ffffff',ww,1);g.globalAlpha=1;fArc(H[0],H[1],rr,bl?'#ffffff':COL.hold,ww,Math.min(1,hu))}   /* 패드 테두리 차오름의 새 자리: 치는 자리 둘레 고리(12시부터 시계 방향) */line(0,hu,0,1);const t=faceTip(hu);if(RY){fPd(K,t[0]-3,t[1]-3,6,6);fPd(Math.floor(fxT/.06)%2?'#ffffff':'#ffe066',t[0]-2,t[1]-2,4,4)}else{fBead(H[0],H[1],COL.hold,{sc:.9});fBead(t[0],t[1],COL.hold,{})}}
+ if(FHR){const r=FHR,q=(fxT-r.f0)*1000;
+  if(r.kind==='ok'||r.kind==='good'){const k=Math.min(1,q/(RY?RL.holdShot:FS.holdIn));if(k<1){line(r.u*k,r.u,0,1);const t=faceTip(RY?r.u*k:r.u);fBead(t[0],t[1],COL.hold,RY?{hold:1,sx:1.3,sy:.8}:{sc:1-.5*k})}   /* 랠리: 퍼 올린 공이 조준선을 따라 「?」 고리로 */
+   else if(!r.n.fa){r.n.fa=1;FPT={t:fxT,j:r.kind==='ok'?'perfect':'good'};FRG={t:fxT,x:Q[0],y:Q[1]};if(FR)FR=null;for(let i=0;i<FS.recv.part[FPT.j];i++){const a=Math.random()*6.28;fx.push({x:Q[0],y:Q[1],vx:Math.cos(a)*1.4,vy:Math.sin(a)*1.4-.6,life:26,c:[COL.hold,'#fff','#ffe066'][i%3]})}}
+   const P0=FS.qPop,big=r.kind==='ok'?P0[0]:FS.qPopGood,sc=q<P0[2]?big+(P0[1]-big)*q/P0[2]:q<P0[2]+P0[3]?P0[1]+(1-P0[1])*(q-P0[2])/P0[3]:1,end=P0[2]+P0[3]+P0[4],a=q<end?1:Math.max(0,1-(q-end)/P0[5]);
+   if(a>0){g.globalAlpha=a;fDisc(Q[0],Q[1],Math.round(FS.qR*Math.min(1.3,sc)),K);fDisc(Q[0],Q[1],Math.round(FS.qR*Math.min(1.3,sc))-1,COL.hold);g.fillStyle=K;g.font=Math.round(14*sc)+'px DotGothic16,sans-serif';g.textAlign='center';g.fillText('?',Q[0]+.5,Q[1]+5*sc);g.globalAlpha=1}else FHR=null}
+  else if(r.kind==='early'){const k=Math.min(1,q/FS.holdSag),a=Math.max(0,1-q/FS.holdFade);if(a>0){line(0,r.u,(FG.missY-H[1])*k*k,a*.8);g.globalAlpha=a*.4;fRing(Q[0],Q[1],FS.qR,COL.hold,2);g.globalAlpha=1;if(RY)fBead(H[0]+RL.early[0]*FS.S*k,H[1]+(FG.missY-H[1])*k*k,COL.hold,{hold:1,a})}else FHR=null}   /* 일찍 뗌: 퍼 올리다 맒 — 공이 앞으로 4p 가다 떨어짐 */
+  else{const a=Math.max(0,1-q/FS.holdSag);if(a>0){line(0,r.u,0,a*.7);if(RY){const k=1-a;fBead(H[0]+6*k,H[1]+(FG.missY-H[1])*k*k,COL.hold,{hold:1,a})}}else FHR=null}}   /* 늦게까지 쥠: 공이 라켓에서 굴러떨어짐 */
+ // ── 두 사람(3배 · 박 들썩: 듣는 사람 3 · 말하는 사람 6 · 박 뒤 0.1박 눌림)
+ {// 나
+  let pose='idleR',mo=speakMe&&mouth,dx=0,dy=live?fBob(ph,speakMe?bq.speak:bq.listen):0,sx=1,sy=1;if(beatSq){sx=bq.sq[0];sy=bq.sq[1]}if(speakMe&&cs){sx=FS.chunkSq[0];sy=FS.chunkSq[1]}
+  if(o.call&&aLis&&o.w>=s.P-1){sy=FS.prep;dy=0}   // 치기 직전 1박 준비 눌림
+  const tq=(fxT-FME.t)*1000,tms=FME.j==='bad'?FS.tapBadMs:FS.tapMs;if(tq<tms){pose='tap';dy=0;if(RY)dx=(FME.dx||0)*Math.max(0,1-tq/(RL.hitMs+RL.followMs));else if(FME.j!=='bad')dx=FS.lunge*Math.max(0,1-tq/120)}
+  const q=(fxT-sqT)*1000,m=V.sqMs;if(live&&q<3*m){if(q<m){sx=1+V.sq;sy=1-V.sq}else{const uu=(q-m)/(2*m);sx=1-V.sq*.5*(1-uu);sy=1+V.sq*.6*(1-uu)}}   // 누른 프레임 스쿼시(지금 값 그대로)
+  const fq=(fxT-FME.free)*1000;if(!RY&&fq<FS.freeMs)dy=FS.freeHop*Math.sin(Math.PI*fq/FS.freeMs);   /* 랠리: 빈 탭 = 헛스윙(폴짝 대신) */
+  if(FH){pose='brace';mo=true;dy=0;sx=1-.06*Math.min(1,hu);sy=1+.08*Math.min(1,hu)}
+  if(FR&&FR.tier===3&&tq>=tms)pose='nod';if(bowing){pose='bow';dy=0;sx=sy=1}
+  FSW.me=meSw;FSW.pt=ptSw;fChr(char,pose,mo,FG.ME,{dx,dy,sx,sy,rk:{who:'me',sw:meSw,tq,cue:RQ,miss:(fxT-FME.miss)*1000<FS.tapMs,rel:!!(FHR&&(FHR.kind==='ok'||FHR.kind==='good')&&(fxT-FHR.f0)*1000<FS.tapMs)}});if(tel&&!FSC){const X=FG.ME-19,Y=FG.GY-44-dy;fPd(K,X-1,Y-1,6,14);fPd('#3a3a4a',X,Y,4,12)}
+  if(RY&&FH)fBead(H[0]+(RED?0:Math.floor(fxT*16)%2*.5),H[1],COL.hold,{hold:1});   // 얹은 공(라켓 앞 · 8Hz 로 떨림) — 진짜 공은 라켓 위 하나뿐
+  bobMe=dy}
+ if(!RY)drawPt();
  // ── 친 구슬: 찌그러짐(멈춤 동안) → 상대에게 날아가 닿음 · BAD = 상대 앞 땅에 떨어져 한 번 튐 · 놓침 = 그 자리에서 톡 떨어짐
- for(const n of FB){const q=(fxT-n.ff)*1000,j=n.fj,c=n.fc;
+ for(const n of FB){if(RY){rallyOut(n,s,tvb,tel);continue}const q=(fxT-n.ff)*1000,j=n.fj,c=n.fc;
   if(j==='miss'){const k=Math.min(1,q/FS.miss.fall),a=Math.max(0,1-q/FS.miss.fade);if(a<=0){n.fa=2;continue}fBead(n.fx,n.fy+(FG.missY-n.fy)*k*k,c,{a:a*FS.miss.a});continue}
   const dur=FG.out[j]||260,u=q/dur;
   if(q<=0){fBead(n.fx,n.fy,c,{sx:FS.hitSq[0],sy:FS.hitSq[1],white:j!=='bad'&&performance.now()-n.fn<34});continue}
@@ -724,7 +796,7 @@ function faceDraw(dt,o){runEnsure();const s=S(),B=s.B,th=RUNTH(),tv=o.tv,tvb=tv+
  if(FMK){const q=(fxT-FMK.f0)*1000,M=FS.react,a=q<M.mark?1:Math.max(0,1-(q-M.mark)/M.markOut);if(a<=0){FMK=null;$('freact').style.opacity=0}
   else if(FMK.tier===3){const sc=q<60?1.6-.6*q/60:1,gx=FG.mark[0],gy=FG.mark[1];g.save();g.globalAlpha=a;g.translate(gx,gy);g.scale(sc,sc);fPd(K,-1,-5,5,11);fPd('#ffe066',0,-4,3,2);fPd('#ffe066',2,-4,1,8);fPd(K,-4,1,6,6);fDisc(-1,4,2,'#ffe066');g.restore()}   // ♪
   else{const e=$('freact');if(e.style.opacity!==String(a))e.style.opacity=a}}
- if(rec)window.FACEREC.push({now:performance.now(),tv,bl:BL(),hs:performance.now()<hsUntil,beads:rec,bobMe,bobPt});if(window.__BOBREC)__BOBREC.push([tv,bobMe,playing?1:0]);
+ if(rec)window.FACEREC.push({now:performance.now(),tv,bl:BL(),hs:performance.now()<hsUntil,beads:rec,bobMe,bobPt,meSw:FSW.me,ptSw:FSW.pt,fxT});if(window.__BOBREC)__BOBREC.push([tv,bobMe,playing?1:0]);
  // 이름표(들어가기 3박) · 끝마디 「대화가 통했다 N/16」
  {const hc=o.call&&o.w>=s.P-1&&notes.some(n=>n.c===s.pc&&n.type==='hold'&&!n.st)?1:0;if(hc!==FCUE){FCUE=hc;$('fcue').style.opacity=hc}   // 예고 「✊ 길게 누르기」(듣기 마디 끝 1박 · 치는 자리 위)
   if(FPLAY!==playing){FPLAY=playing;$('playv').classList.toggle('fplay',playing)}}
@@ -737,7 +809,7 @@ function faceBub(call,resp,cur,f,fl,pSpk,s){const b=$('bubN'),on=(call||resp)&&c
   const w=b.offsetWidth,M=FS.lay.bubMax;if(w>M)b.style.setProperty('--bs',((M-26)/(w-26)).toFixed(3));FBX=(pt?FG.PT:FG.ME)/FG.Wd;clampBub();if(popS&&FG.land)facePopFit($('pop'))}}   /* 가로: 말풍선이 바뀌면 떠 있는 판정 글도 다시 비켜 섬 */
 // ── 2차 큰 무대 배치(덧붙임 A): 방향·화면에 따라 정하는 것은 p(그림 한 칸 px) · 몸 가운데 cM · 발 줄 yF 뿐 — 나머지 자리는 모두 FS.at 의 p 단위에서 셈(세로·가로 한 벌)
 function faceGeo(a){const k=a.p/FS.S,S=FS.S,T=FS.at,ME=Math.ceil(a.cM/k-1e-6),PT=Math.floor((a.W-a.cM)/k+1e-6),GY=Math.round((a.yF-a.top)/k),at=(c,v,sg)=>[c+sg*v[0]*S,GY-v[1]*S];
- const G=Object.assign({},a,{k,Wd:a.W/k,Hd:a.stH/k,ME,PT,GY,H:at(ME,T.H,1),R:at(PT,T.R,1),srcA:at(PT,T.srcA,1),srcB:at(ME,T.srcB,1),Q:at(PT,T.Q,1),mark:at(PT,T.mark,1),missY:GY-FS.bead,telX:Math.round(a.W/k/2)});
+ const G=Object.assign({},a,{k,Wd:a.W/k,Hd:a.stH/k,ME,PT,GY,H:at(ME,T.H,1),R:at(PT,T.R,1),srcA:at(PT,T.srcA,1),srcB:at(ME,T.srcB,1),Cp:at(PT,T.Cp,1),Q:at(PT,T.Q,1),mark:at(PT,T.mark,1),missY:GY-FS.bead,telX:Math.round(a.W/k/2)});
  G.holdLen=G.Q[0]-G.H[0];G.holdRise=G.H[1]-G.Q[1];const f=Math.sqrt(Math.hypot(G.R[0]-G.H[0],G.R[1]-G.H[1])*k/FS.outRef),cl=v=>Math.max(FS.outClamp[0],Math.min(FS.outClamp[1],Math.round(v*f)));
  G.out={perfect:cl(FS.out.perfect),good:cl(FS.out.good),bad:cl(FS.out.bad)};return G}
 FG=faceGeo({land:false,two:false,p:390/54,W:390,H:780,top:180,stH:600,cM:65,yF:630});   // 첫 배치 전 기본값(390×780 세로)
@@ -777,8 +849,8 @@ function faceRip(x,y){const P=FS.press,pad=$('pad'),r=document.createElement('di
 function faceTurn(on){FTURN=on?1:0;const e=$('fres');if(e){e.style.display=on?'block':'none';$('stage').classList.toggle('fturn',!!on)}}
 function faceBgCol(th){if(FBGC[th])return FBGC[th];const c=document.createElement('canvas');c.width=4;c.height=144;const x=c.getContext('2d');x.drawImage(RUN._sky(th),0,0);RUN.drawLayer(x,'near',0,th,{v:RG.v});
  const px=y=>{const d=x.getImageData(1,y,1,1).data;return `rgb(${d[0]},${d[1]},${d[2]})`};return FBGC[th]=[px(0),px(143)]}
-function faceShot(name){const mm=/^(face|big|land)_(?:(tel|min|low)_)?([a-z0-9]+)$/.exec(name);if(!mm)return false;const tel=mm[2]==='tel',i=SONGS.findIndex(x=>x.id===(tel?'duo-denwa':'duo-byouin'));if(i<0)return false;
- const NM=['face_in','face_al','face_at','face_bl','face_bt','face_hit','face_fly','face_miss','face_hold','face_rel','face_r3','face_r2','face_r1','face_end','face_res','face_idle','face_press','face_turn'];let nm='face_'+mm[3];if(nm==='face_min')nm='face_bt';if(!NM.includes(nm))return false;   /* big_·land_ 는 같은 순간의 큰 무대 이름(배치는 화면 크기를 따름) · tel = 전화 곡 · min·low = 작은 화면용 이름 */   /* 전화 곡은 이름에 _tel(face_tel_hold 등) */
+function faceShot(name){const mm=/^(face|big|land)_(?:(tel|min|low)_)?((?:rk_)?[a-z0-9]+)$/.exec(name);if(!mm)return false;const tel=mm[2]==='tel',i=SONGS.findIndex(x=>x.id===(tel?'duo-denwa':'duo-byouin'));if(i<0)return false;
+ const NM=['face_in','face_al','face_at','face_bl','face_bt','face_hit','face_fly','face_miss','face_hold','face_rel','face_r3','face_r2','face_r1','face_end','face_res','face_idle','face_press','face_turn',...['send','bounce','hit','fly','recv','keep','good','early','late','miss','whiff','serve','sbounce','ghost','hold','scoop'].map(x=>'face_rk_'+x)];let nm='face_'+mm[3];if(nm==='face_min')nm='face_bt';if(!NM.includes(nm))return false;   /* big_·land_ 는 같은 순간의 큰 무대 이름(배치는 화면 크기를 따름) · tel = 전화 곡 · min·low = 작은 화면용 이름 */   /* 전화 곡은 이름에 _tel(face_tel_hold 등) */
  SHOT={t:100};si=i;const s=S(),B=s.B,e=B/2,bar=s.P*B;bossPart(s,0);showPlay();notes=[];
  s.segs.forEach((sg,c)=>sg.hits.forEach(h=>{const hold=h.type==='hold',t=h.t;notes.push({c,pos:h.pos,type:hold?'hold':'tap',len:hold?h.len:0,t,te:hold?t+h.len*e:t,st:null,jt:0,hold:null,src:null,thrown:0,baked:1,wE:.2,wL:.2})}));notes.sort((a,b)=>a.t-b.t);
  songReset();playing=true;paused=false;hsUntil=1e18;const N=c=>notes.filter(n=>n.c===c),done=(L,j)=>L.forEach(n=>{n.st=j||'perfect';n.jt=n.t}),upto=c=>{for(let k=0;k<c;k++){done(N(k));FL[k]=k%5===3?2:3}};
@@ -792,6 +864,20 @@ function faceShot(name){const mm=/^(face|big|land)_(?:(tel|min|low)_)?([a-z0-9]+
  if(nm==='face_hold'||nm==='face_rel'){if(!hn)return false;upto(hn.c);N(hn.c).forEach(n=>{if(n.t<hn.t)done([n])});hn.st='grab';hn.hold='on';faceGrab(hn);tv=nm==='face_hold'?hn.t+.6*(hn.te-hn.t):hn.te-.04}
  if(/^face_r\d$/.test(nm)){const tier=+nm.slice(-1);upto(1);const L=N(1);done(L,tier===3?'perfect':'miss');if(tier===2)L[0].st='perfect';FL[1]=tier;tv=L[L.length-1].t+.3;FR={tier,t0:tv-.12,D:.24,c:1};if(tier!==2)FMK={tier,f0:fxT-.1};if(tier===3)FSMILE=tv+bar}
  if(nm==='face_end'||nm==='face_res'){upto(16);[2,7,11,14].forEach(k=>FL[k]=1);done(notes);tv=s.segs[15].t_resp+bar+(FS.endAt+.6)*B}
+ if(/^face_rk_/.test(nm)){const k=nm.slice(8),L=N(0),n1=L[1],hb=B*500,at=x=>{tv=x;FSHOT={tv}},out=(n,j,ago)=>{hit(n,j,ago/1000);n.fdur=hb};   // [st30] 라켓 랠리 장면(같은 순간을 시각으로 고정 · hb = 반 박 ms)
+  FSC=window.SCENE?SCENE.pick(s,char,CH):null;s.__sc=char;s.__scv=FSC;if(!RLY())return false;if(!/^(serve|sbounce|hold|scoop)$/.test(k))done([L[0]]);
+  if(k==='send')at(n1.t-B+.012);if(k==='bounce')at(n1.t-B/2+.004);if(k==='ghost')at(L[0].t-bar-.3*B);
+  if(k==='hit'){at(n1.t);out(n1,'perfect',0);combo=2;pop('perfect',WORD.perfect,'2 COMBO');popS.t=fxT-.2}
+  if(k==='fly'){at(n1.t+B/4);FSHOT={tv:n1.t};out(n1,'perfect',hb/2);FSHOT={tv}}
+  if(k==='recv'){at(n1.t+B/2+.02);FSHOT={tv:n1.t};out(n1,'perfect',hb+20);FSHOT={tv}}
+  if(k==='good'){at(n1.t+.09+B/4);FSHOT={tv:n1.t+.09};out(n1,'good',hb/2);FSHOT={tv}}
+  if(k==='early'){at(n1.t-.16+B/4);FSHOT={tv:n1.t-.16};out(n1,'bad',hb*.8);FSHOT={tv}}
+  if(k==='late'){at(n1.t+.16+B/4);FSHOT={tv:n1.t+.16};out(n1,'bad',hb/2);FSHOT={tv}}
+  if(k==='miss'){at(n1.t+.3*B);n1.st='miss';n1.fpass=1}
+  if(k==='whiff'){at(n1.t-1.3*B);FME.free=fxT-.05}
+  if(k==='keep'){done(L);at(L[L.length-1].t+.9*B);FKEEP={n2:{t:tv+9},t0:tv-.13*B,c:BCOL[1]}}
+  if(k==='serve'||k==='sbounce'){upto(2);const b0=N(2)[0];at(k==='serve'?b0.t-.82*B:b0.t-B/2+.004)}
+  if(k==='hold'||k==='scoop'){if(!hn)return false;upto(hn.c);N(hn.c).forEach(n=>{if(n.t<hn.t)done([n])});hn.st='grab';hn.hold='on';faceGrab(hn);at(k==='hold'?hn.t+.6*(hn.te-hn.t):hn.te);if(k==='scoop'){faceOnJudge(hn,'hold');hn.st='hold';hn.hold='ok';FHR.f0=fxT-.06}}}
  FSHOT={tv,press:nm==='face_press'};faceLamps(-1);
  if(nm==='face_idle'){playing=false;notes=[];FSHOT={tv:0}}
  if(nm==='face_press'){FDN={down:1,t:1e18,up:0};const st=$('stage');faceRip(Math.round(st.clientWidth*.28),st.clientHeight-62).forEach(a=>{a.pause();a.currentTime=40})}
@@ -901,7 +987,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st2z';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st30';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════

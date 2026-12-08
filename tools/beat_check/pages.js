@@ -53,6 +53,10 @@ module.exports = [
       //   가로 장면(land_al … land_tel_bt)은 이 점검이 세로 9크기만 돌려서 여기 넣지 않음 — 가로 크기를 점검에 더하면 같은 이름으로 열림(stage.html?shot=land_at)
       ...['big_al', 'big_at', 'big_bt', 'big_hit', 'big_hold', 'big_rel', 'big_r3', 'big_end', 'big_min_at', 'big_min_bt', 'big_idle', 'big_press', 'big_tel_bt', 'land_turn']
         .map(q => ({ q, root: '#playv', play: true, ready: true, qs: [''] })),
+      // 마주 보기 라켓 랠리(st30 · 덧붙임 B): 상대 침 · 바닥 튐 · PERFECT 멈춤 · 나가는 공 · 상대 받음 · 한 공 랠리 · GOOD 높은 호 · BAD 일찍/늦게 · 안 침 · 헛스윙 · 서브 놓음/튐 · 듣기 흐린 공 · 얹고 버팀 · 퍼 올림 · 전화 곡 · 작은 화면
+      //   가로 장면(land_rk_bounce · land_rk_fly · land_rk_hold · land_low_rk_good)은 위와 같은 까닭으로 여기 넣지 않음
+      ...['send', 'bounce', 'hit', 'fly', 'recv', 'keep', 'good', 'early', 'late', 'miss', 'whiff', 'serve', 'sbounce', 'ghost', 'hold', 'scoop'].map(k => 'face_rk_' + k).concat(['face_tel_rk_fly', 'big_min_rk_good'])
+        .map(q => ({ q, root: '#playv', play: true, ready: true, qs: [''] })),
       { q: 'face_res', root: '#result', ready: true, qs: [''], ignore: ['겹침 \\.sub×#rbig'] }],   // 결과 화면의 64px 큰 숫자 글자 상자가 윗줄을 4px 넘는 것(마주 보기와 무관 · 그림은 안 겹침)
     shotQs: ['', 'set=n4-gr-inyou', 'lang=en'] },   // 기본(유키와 보낸 토요일) · 10곡 세트 · 영어 화면(12-05)
   { name: 'v10',      file: 'beat-game/v10.html',      game: true, sw: true, hold: true, late: true,   // 새 판 시험(웹 세션 · 4막) — 상자 id 는 본편과 같음 · 4막 장면 고정 주소는 아직 없음

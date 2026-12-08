@@ -127,7 +127,7 @@ const SW={
  whiff:  {arm:[[11,13]],hand:[12,14],grip:[13,14],rk:'RIGHT',face:'squint'},
  hold:   {arm:[[11,13]],hand:[12,13],grip:[13,13],rk:'FLAT',legs:'wide',face:'fierce'},   // 면 = 13줄 · 가로 14~17 → 구슬(H) 이 면 위에 얹힘
  scoop:  {arm:[[11,11],[11,10]],hand:[12,9],grip:[13,8],rk:'UP',face:'smile'},
- serve:  {arm:[],hand:null,grip:[10,14],rk:'FLAT'},   // 상대가 보낼 구슬을 얹고 기다림(면 14줄 · 가로 11~14 → 지금 srcA(7p,6p) 아래)
+ serve:  {arm:[[11,13]],hand:[12,13],grip:[13,13],rk:'FLAT'},   // [st30 랠리 · 엔진] 보낼 공을 라켓 면에 얹고 기다림 = hold 와 같은 팔·라켓(면 13줄 · 가로 14~17 → 공 가운데 = 몸 가운데 +10p · 발 위 7.5p)
  vpose:  {arm:[[11,12],[12,11]],hand:[12,10],grip:[13,9],rk:'UP'},
 };
 const LEGS_WIDE=[".kddddddddk.",".kddk..kddk.",".kbbk..kbbk.",".kkkk..kkkk."];
@@ -179,12 +179,13 @@ function ptPose(base,rk){rk=rk||{};const q=rk.cue||{};
  if(q.ptU>=0&&q.ptU<.12)return [base,'hit'];if(q.ptU>=.12&&q.ptU<.3)return [base,'follow1'];if(q.ptHang)return [base,'serve'];return [base,'idle']}
 // (박 들썩은 stage 의 fBob 그대로 — 라켓 자세는 프레임만 바꾸고 높이는 안 바꿈: 최저점 = 박 유지)
 
-function frame(sc,key,pose,mouth,rk){rk=rk||{};const who=rk.who||'me',[b,sw]=who==='me'?mePose(pose,rk):ptPose(pose,rk);
+function frame(sc,key,pose,mouth,rk){rk=rk||{};const who=rk.who||'me';let [b,sw]=who==='me'?mePose(pose,rk):ptPose(pose,rk);
+ if(rk.sw&&sw!==null&&b!=='vpose'&&SW[rk.sw])sw=rk.sw;   // [st30 랠리] 엔진이 시각으로 고른 라켓 자세(rk.sw)가 있으면 그것 — 인사·만세는 그대로
  const up=sw&&SW[sw]&&SW[sw].rk==='UP'&&sc&&sc.tool,shift=up?0:b==='idleR'?1:b==='idleL'?-1:0;   // 머리 한 칸(dyn.js 와 같은 뜻) · 라켓을 세워 든 동안은 머리를 안 옮김(라켓 머리와 얼굴이 겹치지 않게)
  return frameOf(key,b,sc&&sc.tool?sw:null,{who,shift,phone:!!(sc&&sc.phone),mouth:!!mouth})}
 function bg(g,G,sc){const pl=PLACES[sc.place];if(!pl)return false;g.save();g.imageSmoothingEnabled=false;pl.draw(g,G,{time:sc.time});g.restore();return true}
 
 window.SCENE={pick,bg,frame,cues,mePose,ptPose,readyOf,PLACES,ROLES,TOOLS,SW,RK,ID_MAP,
  // 라켓 면 가운데(몸 가운데·발 줄 기준 p 단위 · 위가 +): 엔진이 구슬 도착점으로 씀
- CONTACT:{hit:[10,7.5],hold:[10,7.5],serve:[7,6],hitPartner:[-10,7.5]},_frameOf:frameOf};
+ CONTACT:{hit:[10,7.5],hold:[10,7.5],serve:[10,7.5],hitPartner:[-10,7.5]},_frameOf:frameOf};
 })();
