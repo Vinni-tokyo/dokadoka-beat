@@ -301,7 +301,7 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
 </div>
 <script>
 'use strict';
-const VER = 'h34';   /* 12-08 · h34 = PV.stage st2w(웹 3f68675 대화 새 목소리 시험판 voice=g1) · h33 = PV.stage st2v(웹 dabf6fa 점심 대화 v8 · 食べていません 칠 자리 せ · 띠 고침) · h32 = PV.stage st2u(웹 b106d86 대화 v7 · 통나무 타기) · h31 = PV.stage st2t(웹 455b7e7 대화 v6 · 듣기 1 → 치기 2) · h30 = PV.stage st2s(웹 53b340d 대화 v5 안내 삭제·18마디) · h29 = PV.stage st2r(웹 26f2c0f 대화 v4 카운트 삭제) · h28 = PV.stage st2q(웹 0249edf 대화 안내 마디·A 목소리) · h27 = PV.stage st2p(웹 8366b00 대화 2막 역할 바꾸기) · h26 = ⚙ 설정 맨 위에 임시 「대화 주고받기」 줄(stage.html?set=n5-duo · 시제품 2곡) · PV.stage st2o · h25 = JMAP 장·세트 이름을 장면 이름으로(journey_map·phrases_bank 와 맞춤) · h24 = 큰 단추 「오늘의 여정」은 판을 바로 시작하지 않고 여정 지도(장 목록) 화면으로 · h23 = 늘 stage 로(index 로 안 보냄) */
+const VER = 'h35';   /* 12-09 · h35 = PV.stage st2y(웹 7867cfc 마주 보기 시제품 play=face · 대화 띠·패드 발음·뜻 · 스테이지 시작이 고른 곡) · h34 = PV.stage st2w(웹 3f68675 대화 새 목소리 시험판 voice=g1) · h33 = PV.stage st2v(웹 dabf6fa 점심 대화 v8 · 食べていません 칠 자리 せ · 띠 고침) · h32 = PV.stage st2u(웹 b106d86 대화 v7 · 통나무 타기) · h31 = PV.stage st2t(웹 455b7e7 대화 v6 · 듣기 1 → 치기 2) · h30 = PV.stage st2s(웹 53b340d 대화 v5 안내 삭제·18마디) · h29 = PV.stage st2r(웹 26f2c0f 대화 v4 카운트 삭제) · h28 = PV.stage st2q(웹 0249edf 대화 안내 마디·A 목소리) · h27 = PV.stage st2p(웹 8366b00 대화 2막 역할 바꾸기) · h26 = ⚙ 설정 맨 위에 임시 「대화 주고받기」 줄(stage.html?set=n5-duo · 시제품 2곡) · PV.stage st2o · h25 = JMAP 장·세트 이름을 장면 이름으로(journey_map·phrases_bank 와 맞춤) · h24 = 큰 단추 「오늘의 여정」은 판을 바로 시작하지 않고 여정 지도(장 목록) 화면으로 · h23 = 늘 stage 로(index 로 안 보냄) */
 /* ════════ 0. 주소 값 ════════ */
 const QS = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -495,7 +495,7 @@ function dueOf() { const M = window.DKMem; if (!M) return 0; try { return (STORE
 
 /* ════════ 3. 누르면 가는 곳(A) — 꼬리 from=home · go=1 · tab=map · cal=1 (받는 쪽 W1~W4) ════════
    ?v= = 각 판 파일의 메뉴 줄이 쓰는 값과 같게(예: index.html 메뉴의 baseball.html?v=10g) · 판 VER 이 바뀌면 이 한 곳만 고친다 */
-const PV = { index: '9f', stage: 'st2w', mini: '1', v10: '10z', ml: 'ml5', book: 'bk10' };   /* 12-05 야구·먹의 박자는 mini.html(미니 게임 고르기)을 거쳐 감 */
+const PV = { index: '9f', stage: 'st2y', mini: '1', v10: '10z', ml: 'ml5', book: 'bk10' };   /* 12-05 야구·먹의 박자는 mini.html(미니 게임 고르기)을 거쳐 감 */
 const pageUrl = (f, q) => f + '.html?v=' + PV[f] + '&from=home' + (q ? '&' + q : '');
 const LINKS = {
   beat: pageUrl('index'), mini: pageUrl('mini'), book: pageUrl('book'), duo: pageUrl('stage', 'set=n5-duo'),   /* h26 임시 · 대화 시제품 바로 가기 */
