@@ -62,6 +62,9 @@ module.exports = [
       // 끝에서 오는 공(st33 · 새 기본 구도 rally=edge): 상대 말 공(오른쪽 끝에서) · 내 말 공(왼쪽 끝에서 · 내가 돌아섬) · 전화 곡 — 벽 구도는 꼬리 wall=back 으로 한 번 더
       ...['face_rk_edge', 'face_rk_edgeb', 'face_tel_rk_edge'].map(q => ({ q, root: '#playv', play: true, ready: true, qs: [''] })),
       { q: 'face_rk_wall', root: '#playv', play: true, ready: true, qs: ['wall=back'] },
+      // 땅에서 쏘아 올린 공(st34 · 새 기본 rally=arc — 위 face_rk_edge·edgeb 가 이제 이 길): 발사 순간 · st33 길은 꼬리 rally=edge 로 한 번 더
+      { q: 'face_rk_send', root: '#playv', play: true, ready: true, qs: ['rally=arc'] },
+      ...['face_rk_edge', 'face_rk_edgeb'].map(q => ({ q, root: '#playv', play: true, ready: true, qs: ['rally=edge'] })),
       { q: 'face_res', root: '#result', ready: true, qs: [''], ignore: ['겹침 \\.sub×#rbig'] }],   // 결과 화면의 64px 큰 숫자 글자 상자가 윗줄을 4px 넘는 것(마주 보기와 무관 · 그림은 안 겹침)
     shotQs: ['', 'set=n4-gr-inyou', 'lang=en'] },   // 기본(유키와 보낸 토요일) · 10곡 세트 · 영어 화면(12-05)
   { name: 'v10',      file: 'beat-game/v10.html',      game: true, sw: true, hold: true, late: true,   // 새 판 시험(웹 세션 · 4막) — 상자 id 는 본편과 같음 · 4막 장면 고정 주소는 아직 없음

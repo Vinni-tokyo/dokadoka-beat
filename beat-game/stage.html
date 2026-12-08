@@ -614,7 +614,12 @@ FS.rally.wall='back';FS.rally.w={send:2,wallAt:1,floorAt:.5,outB:1.5,floorX:4,se
 FS.rally.edge=1;FS.rally.e={in:2.5,me:.5,inH:50,q:[.05,.8],gap:8,   // 들어와서 칠 때까지(박) · 내 자리(폭 비율) · 들어오는 높이 p(하늘이 낮으면 그만큼 낮춤) · 길의 곧은 몫[가장 작게,보통](1 = 직선 · 하늘이 낮으면 상대 머리를 넘게 줄임 = 더 오래 높이 날다 떨어짐) · 말풍선 아래 틈 px
  tick:[1,2],tickMs:110,tickR:[11,14],   // 박 눈금 고리(칠 박의 1박·2박 전에 공이 지나는 자리) · 지날 때 빛나는 ms · 반지름[보통,빛날 때]
  out:{perfect:.6,good:1},ang:[15,52],clear:21,body:7,goodAdd:22,goodMax:72,arc:{perfect:1,good:7},badD:24,wave:65};   // 친 공: 화면 끝까지(박) · PERFECT 각[가장 낮게,가장 높게] = 상대 머리(clear p)를 넘는 각 · GOOD = +goodAdd 도 · 굽음 p · BAD 떨어지는 거리 p · 상대 손짓 각
-{const q=location.search,m=/[?&]wall=(back|side|0)(&|$)/.exec(q);if(m){FS.rally.edge=0;FS.rally.wall=m[1]==='0'?'':m[1]}else FS.rally.wall='';if(/[?&]rally=edge(&|$)/.test(q)){FS.rally.edge=1;FS.rally.wall=''}}
+{const q=location.search,m=/[?&]wall=(back|side|0)(&|$)/.exec(q);if(m){FS.rally.edge=0;FS.rally.wall=m[1]==='0'?'':m[1]}else FS.rally.wall='';if(/[?&]rally=(edge|arc)(&|$)/.test(q)){FS.rally.edge=1;FS.rally.wall=''}
+ // ── [st34] 땅에서 쏘아 올린 공(기본 · 주소 꼬리 rally=arc · rally=edge = st33 길): 화면 끝 근처 땅에서 발사(T−F박) → 일정한 중력으로 솟았다 떨어지는 길에서 T 에 라켓 높이. 가로 등속 · 높이 h = vy·t − ½g·t²(정확히) · 친 공도 같은 중력
+ FS.rally.arc=/[?&]rally=edge(&|$)/.test(q)?0:1}
+FS.rally.a={fB:.45,wait:.5,top:70,lx:[6,1],landLx:1,   // 날아오는 박 수: 박이 fB 초 이상이면 2박 · 더 빠른 곡은 3박 · 꼭대기 높이 p(하늘이 낮으면 말풍선 아래까지) · 쏘는 자리(화면 끝에서 p)[보통,촘촘한 뒤 공] · 가로 화면
+ trail:[4,.018,.5],str:.22,shadow:[.1,.4],pong:.025,   // 꼬리[개수,간격 초,가장 진할 때] — 같은 시간 간격이라 빠를수록 길어짐 · 떨어질 때 늘어남(가장 빠를 때) · 그림자 진하기[처음,라켓 앞] · 발사음 크기(0 = 끔)
+ out:{perfect:.5,good:1}};   // 친 공이 화면 끝까지 가는 박
 if(/[?&]bounce=0(&|$)/.test(location.search))FS.rally.bounce=0;   // 폰에서 견줄 판: 튐 없이 포물선 하나
 let FKEEP=null,FSW={me:'',pt:''},FWALL=[];
 let FSC=null,FG=null,FGD=0,FGT=0,FDN={down:0,t:-1e9,up:-1e9},FTURN=0,FCUE=0,FBGC={},FPLAY=null;
@@ -678,8 +683,18 @@ const RLY=()=>!!(FS.rally.on&&FSC&&FSC.tool);
 // 내 말(서브): 손에서 놓음(T−1박) → 바닥(T−반 박) → 같은 둘째 호. 높이 h = 공 가운데가 「바닥에 놓인 높이」보다 얼마나 위인가.
 const rallyBx=()=>{const L=FS.rally,S=FS.S;return Math.max(L.bounceX[0]*S,Math.min(L.bounceX[1]*S,L.bounceK*(FG.Cp[0]-FG.H[0])))};
 // [st31] 상대가 쳐 보낼 때 공이 떠나는 각(= 상대 라켓 면 법선 · 0 = 내 쪽 수평 · 위가 +)
-const RE=()=>RLY()&&FS.rally.edge&&FG.edge?FG.edge:null;
-const RW=()=>RLY()&&FS.rally.wall&&FG.wall?FG.wall:null,rSendB=()=>RE()?FS.rally.e.in:RW()?FS.rally.w.send:FS.rally.send,rOutB=()=>RE()?FS.rally.e.out.good:RW()?FS.rally.w.outB:FS.rally.outB,rAppB=()=>RE()?FS.rally.e.in:RW()?FS.rally.w.send+.5:FS.appear;
+const RE=()=>RLY()&&FS.rally.edge&&FG.edge?FG.edge:null,arcF=B=>B>=FS.rally.a.fB?2:3,eInB=()=>FS.rally.arc?arcF(S().B):FS.rally.e.in;
+// [st34] 포물선(u = 발사 뒤 지난 몫 0~1): x = L + (C−L)·u · h = a·u − b·u² (a − b = 라켓 높이 · a²/4b = 꼭대기 높이 → 중력 g = 2b/(F·B)² 도트/초²). den = 촘촘한 자리의 뒤 공(더 바깥에서 쏨 → 꼭대기에서 앞 공과 안 겹침)
+function arcGeo(sg,den){const E=FG.edge,y0=FG.GY-FS.bead,C=sg>0?FG.H0:FG.H1,m=E.lx[den?1:0],L=sg>0?FG.Wd-m:m;return {sg,C,L,a:E.a,b:E.b,y0}}
+const arcAt=(G,u)=>[G.L+(G.C[0]-G.L)*u,G.y0-Math.max(0,G.a*u-G.b*u*u)];
+function arcIn(s,n,tvb,T){const B=s.B,L=FS.rally,A=L.a,F=arcF(B)*B,sg=faceA(s,n)?1:-1,t0=T-F;if(tvb<t0-A.wait*B)return null;
+ if(n.fden==null){const p=notes[notes.indexOf(n)-1],si=Math.abs(arcGeo(sg,0).C[0]-arcGeo(sg,0).L),so=Math.abs(arcGeo(sg,1).C[0]-arcGeo(sg,1).L),du=p?(n.t-p.t)/F:9,m=2*FS.bead+1;n.fden=!p||p.c!==n.c?0:p.fden?((si+so)/2*du-(so-si)/2>=m?0:1):si*du>=m?0:1}   /* 꼭대기 언저리(같은 높이가 되는 때)에서 앞 공과 공 지름 넘게 떨어지게: 안쪽에서 쏘면 겹칠 때만 바깥에서 */
+ const G=arcGeo(sg,n.fden),u=(tvb-t0)/F,uG=G.a/G.b;let x,y,al=1,st=u<1?'fly2':'past',v=0,tr=null;
+ if(u<0){const k=Math.min(1,(tvb-(t0-A.wait*B))/.1),w=tvb>t0-.12?1+.25*(1-(t0-tvb)/.12):1;return {x:G.L,y:G.y0,sc:.5+.5*k,sx:w,sy:2-w,st:'hang',u,a:1,sg}}   /* 발사 전 반 박: 땅에 놓여 있다가 움찔(눌림) → 발사 */
+ if(u>=uG){const q=(u-uG)*F*1000;if(q>=L.missFade)return null;al=1-q/L.missFade;x=arcAt(G,uG)[0]-sg*q*.02;y=G.y0;st='gone'}
+ else{[x,y]=arcAt(G,u);v=(G.a-2*G.b*u)/(2*G.b-G.a);tr=[];for(let i=A.trail[0];i>0;i--){const w=u-i*A.trail[1]/F;if(w>0)tr.push(arcAt(G,w))}}   /* v = 세로 빠르기(+ 오름 · −1 = 라켓에 닿을 때) */
+ const k=v<0?Math.min(1,-v)*A.str:0;return {x,y,sc:1,sx:1-k*.6,sy:1+k,st,u,a:al,sg,arc:1,v,tr,hh:G.y0-y,t0,L:G.L}}
+const RW=()=>RLY()&&FS.rally.wall&&FG.wall?FG.wall:null,rSendB=()=>RE()?eInB():RW()?FS.rally.w.send:FS.rally.send,rOutB=()=>RE()?FS.rally.e.out.good:RW()?FS.rally.w.outB:FS.rally.outB,rAppB=()=>RE()?eInB()+(FS.rally.arc?FS.rally.a.wait:0):RW()?FS.rally.w.send+.5:FS.appear;
 // [st33] 끝에서 오는 길(sg +1 = 오른쪽 끝 · −1 = 왼쪽 끝): 가로 등속 · 높이 h = hE + d(q·u + (1−q)·u²) — 들어올 때 이미 내려오는 중(멀리서 온 공) · u = 1 에 라켓 자리 · 안 치면 같은 길로 땅까지
 function edgeGeo(sg){const E=FG.edge,q=E.q,y0=FG.GY-FS.bead,C=sg>0?FG.H0:FG.H1,d=y0-C[1]-E.hE,A2=(1-q)*d,B2=q*d;return {sg,C,X0:sg>0?E.xr:E.xl,hE:E.hE,d,q,y0,uG:(-B2-Math.sqrt(B2*B2-4*A2*E.hE))/(2*A2)}}
 const edgeAt=(G,u)=>[G.X0+(G.C[0]-G.X0)*u,G.y0-(G.hE+G.d*(G.q*u+(1-G.q)*u*u))];
@@ -688,7 +703,7 @@ function edgeIn(s,n,tvb,T){const B=s.B,L=FS.rally,e=L.e,sg=faceA(s,n)?1:-1,G=edg
  if(u>=G.uG){const q=(u-G.uG)*e.in*B*1000;if(q>=L.missFade)return null;al=1-q/L.missFade;x=edgeAt(G,G.uG)[0]-sg*q*.02;y=G.y0;st='gone'}else[x,y]=edgeAt(G,u);
  return {x,y,sc:1,sx:1,sy:1,st,u,a:al,sg}}
 // [st33] 내가 보는 쪽: 가장 먼저 칠 공이 오는 쪽(없으면 흐린 본보기 공 쪽 · 치는 자세·누르는 동안은 그대로) — 치는 자리 FG.H 와 거기 매인 글 자리도 함께 옮김
-function edgeFace(s,tvb){const L=FS.rally,e=L.e,B=s.B;let d=0,bt=1e9;
+function edgeFace(s,tvb){const L=FS.rally,e={in:eInB()},B=s.B;let d=0,bt=1e9;
  if(FG.mdir&&(FH||FHR||(fxT-FME.t)*1000<L.hitMs+L.followMs))return;
  if(playing){for(const n of notes)if(!n.st&&n.t<bt&&tvb>=n.t-e.in*B){bt=n.t;d=faceA(s,n)?1:-1}
   if(!d)for(const n of notes){const sg=s.segs[n.c];if(sg.t_call==null)continue;const Tp=n.t-(sg.t_resp-sg.t_call);if(Tp<bt&&tvb>=Tp-e.in*B&&tvb<Tp+.08){bt=Tp;d=faceA(s,n)?1:-1}}}
@@ -728,7 +743,7 @@ function rallySendAng(){if(RE())return FS.rally.e.wave*Math.PI/180;if(RW()){cons
 function rallyPlan(n,j){const L=FS.rally,S=FS.S,Cp=FG.Cp,y0=FG.GY-FS.bead,Wl=RW(),D=(Wl&&!Wl.hz?Wl.x:Cp[0])-n.fx,dy=Cp[1]-n.fy;n.fg=null;
  if(RE()){const e=L.e,sg=n.fsg,X1=sg>0?FG.edge.xr+2:FG.edge.xl-2,W=Math.abs(X1-n.fx);   /* [st33] 온 쪽 화면 밖으로: PERFECT = 낮고 곧게(상대 머리를 넘는 가장 낮은 각) · GOOD = 높은 호 · BAD 일찍 = 깔림 · 늦게 = 뜸 */
   if(j==='bad'){const [fr,up]=n.fearly?L.bad.early:L.bad.late,w=Math.min(W,e.badD*S)*fr;n.fx1=n.fx+sg*w;n.fang=n.fearly?Math.atan2(-(y0-n.fy),w):Math.atan2(4*up*S-(y0-n.fy),w);n.farr=0;return}
-  const th=(j==='perfect'?FG.edge.ang:Math.min(e.goodMax,FG.edge.ang+e.goodAdd))*Math.PI/180,A=e.arc[j]*S;n.fA=A;n.fE=[X1,n.fy+4*A-W*Math.tan(th)];n.fob=e.out[j];n.fang=th;n.farr=0;return}
+  const th=(j==='perfect'?FG.edge.ang:Math.min(e.goodMax,FG.edge.ang+e.goodAdd))*Math.PI/180,A=e.arc[j]*S;n.fA=A;n.fE=[X1,n.fy+4*A-W*Math.tan(th)];n.fob=(L.arc?L.a.out:e.out)[j];n.fang=th;n.farr=0;n.fphy=L.arc?W*Math.tan(th):0;return}   /* [st34] fphy: 굽음을 실제 나는 시간과 중력으로 다시 셈(rallyOut) */
  if(Wl&&!(j==='bad'&&n.fearly)){wallPlan(n,j,Wl);return}
  if(j==='bad'){const [fr,up]=n.fearly?L.bad.early:L.bad.late;n.fx1=n.fx+D*fr;const w=n.fx1-n.fx;n.fang=n.fearly?Math.atan2(-(y0-n.fy),w):Math.atan2(4*up*S-(y0-n.fy),w);n.farr=0;return}
  const A=Math.max(S,Math.min(L.arcMax*S,(D*Math.tan(L.outAng[j]*Math.PI/180)+dy)/4));n.fA=A;n.fang=Math.atan2(4*A-dy,D);n.farr=Math.atan2(4*A+dy,D)}
@@ -748,7 +763,7 @@ function rallyRk(who,sw,th0,X,dx,dy){const L=FS.rally,R=L.rk,S=FS.S,dir=who==='m
  else if(sw==='scoop'){th=th0;hc=onBall(C,th0)}
  else{const p=L.pose[sw]||L.pose.idle;th=p[2]*Math.PI/180;hc=[X+dx+dir*p[0]*S,FG.GY-dy-p[1]*S]}
  return {hc,th}}
-function rallyPath(s,n,tvb,T){if(RE())return edgeIn(s,n,tvb,T);if(RW())return wallIn(s,n,tvb,T);const B=s.B,L=FS.rally,a=faceA(s,n),C=FG.H,Cp=FG.Cp,P4=FS.S,y0=FG.GY-FS.bead,hC=y0-C[1],hP=y0-Cp[1],t0=T-FS.appear*B;if(tvb<t0)return null;
+function rallyPath(s,n,tvb,T){if(RE())return FS.rally.arc?arcIn(s,n,tvb,T):edgeIn(s,n,tvb,T);if(RW())return wallIn(s,n,tvb,T);const B=s.B,L=FS.rally,a=faceA(s,n),C=FG.H,Cp=FG.Cp,P4=FS.S,y0=FG.GY-FS.bead,hC=y0-C[1],hP=y0-Cp[1],t0=T-FS.appear*B;if(tvb<t0)return null;
  const tS=T-L.send*B,tB=T-L.bounceAt*B,one=a&&!L.bounce;
  if(tvb<tS){const k=Math.min(1,(tvb-t0)/.08);return {x:a?Cp[0]:C[0]+L.serveX[0]*P4,y:a?Cp[1]:C[1],sc:.6*k,sx:1,sy:1,st:'hang',a:1}}
  let x,h,st,tG,xG,u;
@@ -764,7 +779,7 @@ function rallyPath(s,n,tvb,T){if(RE())return edgeIn(s,n,tvb,T);if(RW())return wa
 function rallyOut(n,s,tvb,tel){const L=FS.rally,B=s.B,q=(fxT-n.ff)*1000,j=n.fj,c=n.fc,Cp=FG.Cp,P4=FS.S,y0=FG.GY-FS.bead,ed=RE(),sgn=ed?n.fsg:1,E=n.fE||Cp,top=ed?-1e9:FG.GY-L.top*P4;
  if(q<=0){fBead(n.fx,n.fy,c,{sx:FS.hitSq[0],sy:FS.hitSq[1],white:j!=='bad'&&performance.now()-n.fn<34});return}
  if(n.ft0==null)n.ft0=tvb-q/1000;   // 날기는 멈추지 않는 시계로(다른 공의 멈춤이 도착을 늦추지 않게 · 제 멈춤이 끝난 뒤부터)
- if(n.fdur==null){const d=(n.t+(n.fob||rOutB())*B-n.ft0)*1000;n.fdur=Math.max(L.outMin,d);n.fmin=d<L.outMin}
+ if(n.fdur==null){const d=(n.t+(n.fob||rOutB())*B-n.ft0)*1000;n.fdur=Math.max(L.outMin,d);n.fmin=d<L.outMin;if(ed&&n.fphy&&n.fE){const F=arcF(B)*B,gg=2*ed.b/(F*F);n.fA=gg*(n.fdur/1000)**2/8;n.fE[1]=n.fy+4*n.fA-n.fphy}}   /* [st34] 친 공: 떠나는 각 그대로 + 들어오는 공과 같은 중력 */
  const q2=(tvb-n.ft0)*1000,u=q2/n.fdur,D=E[0]-n.fx,wg=n.fg,wpos=k=>k<n.fr1?wl1(wg,k/n.fr1):wl2(wg,(k-n.fr1)/(1-n.fr1));
  if(wg&&u>=n.fr1&&!n.fwm){n.fwm=1;FWALL.push({x:wg.W[0],y:wg.W[1],t:fxT});if(n.fden&&j!=='bad'){n.fa=2;for(let i=0;i<6;i++){const a=Math.random()*6.28;fx.push({x:wg.W[0],y:wg.W[1],vx:Math.cos(a)*1.2,vy:Math.sin(a)*1.2,life:18,c:[c,'#fff',c][i%3]})}return}}   /* [st32] 벽 자국 · 촘촘한 자리의 뒤 공은 벽에서 흩어짐 */
  if(j==='bad'){const bn=(n.fearly?L.bad.early:L.bad.late)[2],up=L.bad.late[1],x1=n.fx1;let x,y,a=1;
@@ -841,11 +856,16 @@ function faceDraw(dt,o){runEnsure();const s=S(),B=s.B,th=RUNTH(),tv=o.tv,tvb=tv+
   g.globalAlpha=ringA;fRing(H[0],H[1],FS.ringR*rsc,'#ffffff',o.resp&&ph*B<.1&&!RED||rsc>1?2:1);g.globalAlpha=1}
  for(const [p,n,faint] of draw){if(!faint&&p.st!=='hang'&&!(RY&&(!RL.ring||tvb>n.t))){const due=Math.max(0,n.t-tvb);if(due<=B){g.globalAlpha=1-.4*due/B;fRing(H[0],H[1],FS.ringR*(1+2.2*due/B),'#ffe066',2);g.globalAlpha=1}}}   // 금색 고리가 박 칸 고리와 같은 식으로 닫힘
  if(RE()){const e=RL.e,sd={};   // [st33] 박 눈금 고리: 공이 칠 박의 2박 전·1박 전에 지나는 자리(오는 쪽마다 한 벌) — 지나는 순간 금빛으로 커짐
-  for(const [p] of draw)if(p.sg&&p.st==='fly2'){const o=sd[p.sg]||(sd[p.sg]={});for(const k of e.tick){const q=(p.u-(e.in-k)/e.in)*e.in*B*1000;if(q>=0&&q<e.tickMs)o[k]=1}}
-  for(const sg in sd){const G=edgeGeo(+sg);for(const k of e.tick){const [x,y]=edgeAt(G,(e.in-k)/e.in),h=sd[sg][k]&&!RED;g.globalAlpha=h?1:.5;fRing(x,y,e.tickR[h?1:0],K,3);fRing(x,y,e.tickR[h?1:0],h?'#ffe066':'#ffffff',h?2:1);g.globalAlpha=1}}}
+  const IN=eInB(),AR=RL.arc;for(const [p] of draw)if(p.sg&&p.st==='fly2'){const o=sd[p.sg]||(sd[p.sg]={});for(const k of e.tick){const q=(p.u-(IN-k)/IN)*IN*B*1000;if(q>=0&&q<e.tickMs)o[k]=1}}
+  for(const sg in sd){const G=AR?arcGeo(+sg,0):edgeGeo(+sg);for(const k of e.tick){if(k>=IN)continue;const [x,y]=(AR?arcAt:edgeAt)(G,(IN-k)/IN),h=sd[sg][k]&&!RED;g.globalAlpha=h?1:.5;fRing(x,y,e.tickR[h?1:0],K,3);fRing(x,y,e.tickR[h?1:0],h?'#ffe066':'#ffffff',h?2:1);g.globalAlpha=1}}}
  const telW=p=>tel&&Math.abs(p.x-FG.telX)<=FS.tel.zone;
  for(const [p,n,faint] of draw){if(telW(p)&&!faint)FWIRE=Math.max(FWIRE,fxT-.02);if(RY&&p.tB!=null&&tvb>=p.tB){const k='fd'+faint;if(!n[k]&&!RED&&tvb<p.tB+.1){n[k]=1;for(const v of [-1,1])fx.push({x:p.x+v*4,y:FG.GY-2,vx:v*.7,vy:-.5,life:12,c:'#fff4e0'})}}   /* 바닥에 닿는 프레임: 먼지 2점 */
   if(RY&&p.tW!=null&&tvb>=p.tW){const k='fw'+faint;if(!n[k]&&!RED&&tvb<p.tW+.1){n[k]=1;FWALL.push({x:p.Wp[0],y:p.Wp[1],t:fxT,f:faint})}}   /* [st32] 벽에 닿는 프레임: 자국 */
+  if(p.arc&&p.st!=='gone'){const A=RL.a,E=FG.edge,hk=Math.min(1,p.hh/E.hT),w=Math.round(FS.bead*(1.1-.6*hk)),sa=A.shadow[0]+(A.shadow[1]-A.shadow[0])*Math.min(1,p.u)**2;   /* [st34] 땅 그림자: 높을수록 작고 · 라켓에 가까울수록 진함 */
+   g.fillStyle='rgba(20,10,30,'+(sa*(faint?.5:1)).toFixed(3)+')';g.fillRect(Math.round(p.x)-w,FG.GY,2*w,2);g.fillRect(Math.round(p.x)-w+2,FG.GY-1,2*w-4,1);g.fillRect(Math.round(p.x)-w+2,FG.GY+2,2*w-4,1);
+   if(!RED&&!faint&&p.tr)p.tr.forEach((q,i)=>fBead(q[0],q[1],faceCol(s,n),{a:A.trail[2]*(i+1)/(p.tr.length+1),sc:.55+.4*(i+1)/(p.tr.length+1)}));   /* 꼬리: 같은 시간 간격의 지난 자리 → 빠를수록 길게 */
+   const kl='fl'+faint;if(!n[kl]&&tvb<p.t0+.1){n[kl]=1;if(!RED)for(const v of [-1.2,-.4,.4,1.2])fx.push({x:p.L+v*3,y:FG.GY-2,vx:v*.6,vy:-.9,life:14,c:'#fff4e0'});   /* 발사: 흙먼지 + 작은 「퐁」 */
+    if(!faint&&A.pong&&actx&&!SHOT&&playing){try{tone(actx.currentTime,392,.07,A.pong*V.sfxVol,'triangle',784)}catch(e){}}}}
   fBead(p.x,p.y,faceCol(s,n),{sc:p.sc,sx:p.sx,sy:p.sy,faint,a:(faint?.55:1)*(p.a??1),hold:n.type==='hold',white:telW(p)&&!faint})}
  if(RY&&FKEEP){if(!live||tvb>=FKEEP.n2.t-rSendB()*B)FKEEP=null;else fBead(FG.Cp[0],FG.Cp[1]-RL.keepH*FS.S*Math.abs(Math.sin(Math.PI*(tvb-FKEEP.t0)/(RL.keepB*B))),FKEEP.c,{})}   // 한 공 랠리: 상대 라켓 위에서 통통
  // 「?」 고리(누르기 곡만): 누르기 구슬이 떠날 때(T−1박)부터 50% · 누르는 동안 100% · 떼는 박 반 박 전부터 깜빡 + 1.5 → 1배
@@ -928,7 +948,8 @@ function faceFit(){const pv=$('playv'),st=$('stage'),W=pv.clientWidth,H=pv.clien
  if(wm){const yT=(G.popTop+L.bub[two?1:0]+L.wallGap)/k;G.wall=wm==='side'&&land?{hz:0,x:(W-L.landCM[1])/k-FS.bead,top:yT}:{hz:1,y:yT+FS.bead,x0:wm==='side'?0:G.H[0]-3*FS.S,x1:wm==='side'?G.Wd:G.Cp[0]+3*FS.S}}
  if(em){const e=FS.rally.e,S4=FS.S,y0=G.GY-FS.bead,hC=y0-G.H[1],hT=y0-(G.popTop+L.bub[two?1:0]+e.gap)/k-FS.bead;   /* [st33] 들어오는 높이(말풍선 아래까지) · PERFECT 각(상대 머리를 넘게) · 전화 곡 칸막이는 나와 상대 사이로 */
   const hE=Math.max(hC+2*S4,Math.min(e.inH*S4,hT)),xr=G.Wd+FS.bead+2,uP=(xr-(G.PT-e.body*S4))/(xr-G.H[0]),q=Math.max(e.q[0],Math.min(e.q[1],((e.clear*S4-hE)/(hC-hE)-uP*uP)/(uP-uP*uP)));
-  G.H0=G.H;G.H1=[2*G.ME-G.H[0],G.H[1]];G.edge={hE,q,xr,xl:-FS.bead-2,ang:Math.max(e.ang[0],Math.min(e.ang[1],Math.atan2(e.clear*S4-hC,G.PT-e.body*S4-G.H[0])*180/Math.PI))};
+  const A=FS.rally.a,hA=Math.max(hC+6*S4,Math.min(A.top*S4,hT)),bb=2*hA-hC+2*Math.sqrt(hA*hA-hA*hC);
+  G.H0=G.H;G.H1=[2*G.ME-G.H[0],G.H[1]];G.edge={hT:hA,a:bb+hC,b:bb,lx:[(land?A.landLx:A.lx[0])*S4,A.lx[1]*S4],hE,q,xr,xl:-FS.bead-2,ang:Math.max(e.ang[0],Math.min(e.ang[1],Math.atan2(e.clear*S4-hC,G.PT-e.body*S4-G.H[0])*180/Math.PI))};
   G.telX=Math.round((G.H[0]+FS.bead+G.PT-e.body*S4)/2)}
  for(const id of ['padRel','fcue'])set(id,{left:(hx+FS.at.cue[0]*p-80)+'px',top:Math.max(2,hy-FS.at.cue[1]*p-22)+'px'})   /* 「떼기!」·예고: 치는 자리 위 5p(머리를 안 가리게 오른쪽으로 3p) */;
  set('spop',{left:hx+'px',top:(hy+FS.at.spop*p)+'px'});set('ftagM',{left:(G.sideL||em?px(G.ME):cM)+'px',bottom:Math.max(2,stH-px(G.GY)-24)+'px'});set('ftagP',{left:(G.sideL?px(G.PT):W-cM)+'px',bottom:Math.max(2,stH-px(G.GY)-24)+'px'});
@@ -980,7 +1001,7 @@ function faceShot(name){const mm=/^(face|big|land)_(?:(tel|min|low)_)?((?:rk_)?[
   if(k==='miss'){at(n1.t+.3*B);n1.st='miss';n1.fpass=1}
   if(k==='whiff'){at(n1.t-1.3*B);FME.free=fxT-.05}
   if(k==='keep'){done(L);at(L[L.length-1].t+.9*B);FKEEP={n2:{t:tv+9},t0:tv-.13*B,c:BCOL[1]}}
-  if(k==='edge')at(n1.t-1.2*B);if(k==='edgeb'){upto(2);at(N(2)[0].t-1.2*B)}   /* [st33] 끝에서 오는 공(상대 말 · 내 말) */
+  if(k==='edge')at(n1.t-(FS.rally.arc?.55:1.2)*B);if(k==='edgeb'){upto(2);at(N(2)[0].t-(FS.rally.arc?.55:1.2)*B)}   /* [st33] 끝에서 오는 공(상대 말 · 내 말) */
   if(k==='serve'||k==='sbounce'){upto(2);const b0=N(2)[0];at(k==='serve'?b0.t-.82*B:b0.t-B/2+.004)}
   if(k==='hold'||k==='scoop'){if(!hn)return false;upto(hn.c);N(hn.c).forEach(n=>{if(n.t<hn.t)done([n])});hn.st='grab';hn.hold='on';faceGrab(hn);at(k==='hold'?hn.t+.6*(hn.te-hn.t):hn.te);if(k==='scoop'){faceOnJudge(hn,'hold');hn.st='hold';hn.hold='ok';FHR.f0=fxT-.06}}}
  FSHOT={tv,press:nm==='face_press'};faceLamps(-1);
@@ -1092,7 +1113,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st33';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st34';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
