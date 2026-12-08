@@ -57,6 +57,8 @@ module.exports = [
       //   가로 장면(land_rk_bounce · land_rk_fly · land_rk_hold · land_low_rk_good)은 위와 같은 까닭으로 여기 넣지 않음
       ...['send', 'bounce', 'hit', 'fly', 'recv', 'keep', 'good', 'early', 'late', 'miss', 'whiff', 'serve', 'sbounce', 'ghost', 'hold', 'scoop'].map(k => 'face_rk_' + k).concat(['face_tel_rk_fly', 'big_min_rk_good'])
         .map(q => ({ q, root: '#playv', play: true, ready: true, qs: [''] })),
+      // 벽 랠리(st32 · 스쿼시처럼 벽 거쳐 오는 공): 벽에 맞는 순간(벽 자국) — 기본 구도(뒤 벽) · 견줄 구도(주소 꼬리 wall=side)
+      { q: 'face_rk_wall', root: '#playv', play: true, ready: true, qs: ['', 'wall=side'] },
       { q: 'face_res', root: '#result', ready: true, qs: [''], ignore: ['겹침 \\.sub×#rbig'] }],   // 결과 화면의 64px 큰 숫자 글자 상자가 윗줄을 4px 넘는 것(마주 보기와 무관 · 그림은 안 겹침)
     shotQs: ['', 'set=n4-gr-inyou', 'lang=en'] },   // 기본(유키와 보낸 토요일) · 10곡 세트 · 영어 화면(12-05)
   { name: 'v10',      file: 'beat-game/v10.html',      game: true, sw: true, hold: true, late: true,   // 새 판 시험(웹 세션 · 4막) — 상자 id 는 본편과 같음 · 4막 장면 고정 주소는 아직 없음
