@@ -148,13 +148,14 @@ function build(c,base,sw,o){let R=rowsOf(c);const shift=o.shift||0;
  else if(base==='vpose'){set(2,13,'c');add(0,12,'c');add(-1,11,'c');add(-1,10,'s')}
  else if(base==='tilt'){set(2,13,'c');add(0,12,'c');add(-1,11,'c');add(-1,10,'c');add(0,9,'s')}
  // 안쪽 손: 라켓
- if(sw&&base!=='bow'){if(sw.hand)set(9,13,'c');for(const [i,j] of sw.arm)add(i,j,'c');if(sw.hand)add(sw.hand[0],sw.hand[1],'s');const [gx,gy]=sw.grip;add(gx,gy,'G');
+ if(sw&&base!=='bow'&&o.bare){if(sw.hand)set(9,13,'c')}   // [st31 · 엔진] 라켓·팔 없는 몸(엔진이 라켓을 각도대로 그림 · 다리·표정은 자세 그대로)
+ else if(sw&&base!=='bow'){if(sw.hand)set(9,13,'c');for(const [i,j] of sw.arm)add(i,j,'c');if(sw.hand)add(sw.hand[0],sw.hand[1],'s');const [gx,gy]=sw.grip;add(gx,gy,'G');
   const t=RK[sw.rk],[x0,y0]=t.at(gx,gy);t.rows.forEach((r,j)=>r.split('').forEach((ch,i)=>{if(ch!=='.')add(x0+i,y0+j,ch)}))}
  if(o.mouth){set(5,9,'e');set(6,9,'e');set(5,8,'e');set(6,8,'e')}
  for(const [a,b] of added){if(G[b][a]==='k'||G[b][a]==='.')continue;for(const [u,v] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=a+u,y=b+v;if(x>=0&&y>=0&&x<FW&&y<FH&&G[y][x]==='.')G[y][x]='k'}}
  return G}
 const cache=new Map();
-function frameOf(key,base,swName,o){const ck=[key,base,swName,o.who,o.shift,o.phone?1:0,o.mouth?1:0].join('|');let cv=cache.get(ck);if(cv)return cv;
+function frameOf(key,base,swName,o){const ck=[key,base,swName,o.who,o.shift,o.phone?1:0,o.mouth?1:0,o.bare?1:0].join('|');let cv=cache.get(ck);if(cv)return cv;
  const c=charDef(key);if(!c)return null;const sw=swName?SW[swName]:null,G=build(c,base,sw,o),tp=Object.assign({},PHONE,(TOOLS.racket[o.who]||TOOLS.racket.me));
  cv=document.createElement('canvas');cv.width=FW;cv.height=FH;const x=cv.getContext('2d');
  G.forEach((row,j)=>row.forEach((ch,i)=>{if(ch==='.')return;x.fillStyle=ch==='k'?K:(c.pal[ch]||tp[ch]||'#f0f');x.fillRect(i,j,1,1)}));
@@ -182,10 +183,10 @@ function ptPose(base,rk){rk=rk||{};const q=rk.cue||{};
 function frame(sc,key,pose,mouth,rk){rk=rk||{};const who=rk.who||'me';let [b,sw]=who==='me'?mePose(pose,rk):ptPose(pose,rk);
  if(rk.sw&&sw!==null&&b!=='vpose'&&SW[rk.sw])sw=rk.sw;   // [st30 랠리] 엔진이 시각으로 고른 라켓 자세(rk.sw)가 있으면 그것 — 인사·만세는 그대로
  const up=sw&&SW[sw]&&SW[sw].rk==='UP'&&sc&&sc.tool,shift=up?0:b==='idleR'?1:b==='idleL'?-1:0;   // 머리 한 칸(dyn.js 와 같은 뜻) · 라켓을 세워 든 동안은 머리를 안 옮김(라켓 머리와 얼굴이 겹치지 않게)
- return frameOf(key,b,sc&&sc.tool?sw:null,{who,shift,phone:!!(sc&&sc.phone),mouth:!!mouth})}
+ return frameOf(key,b,sc&&sc.tool?sw:null,{who,shift,phone:!!(sc&&sc.phone),mouth:!!mouth,bare:!!rk.bare})}
 function bg(g,G,sc){const pl=PLACES[sc.place];if(!pl)return false;g.save();g.imageSmoothingEnabled=false;pl.draw(g,G,{time:sc.time});g.restore();return true}
 
-window.SCENE={pick,bg,frame,cues,mePose,ptPose,readyOf,PLACES,ROLES,TOOLS,SW,RK,ID_MAP,
+window.SCENE={pal:key=>{const c=charDef(key);return c?c.pal:null},pick,bg,frame,cues,mePose,ptPose,readyOf,PLACES,ROLES,TOOLS,SW,RK,ID_MAP,
  // 라켓 면 가운데(몸 가운데·발 줄 기준 p 단위 · 위가 +): 엔진이 구슬 도착점으로 씀
  CONTACT:{hit:[10,7.5],hold:[10,7.5],serve:[10,7.5],hitPartner:[-10,7.5]},_frameOf:frameOf};
 })();
