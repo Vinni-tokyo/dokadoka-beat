@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache"><meta http-equiv="Pragma" content="no-cache">
+<title>도카도카 비트 · 이야기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+/* 에피소드 1차(EPISODE_FLOW_SPEC_2026-12-09 · 웹 세션 파일) — 도입 컷 → words.html → 다리 컷 → stage.html → 마무리·예고 컷
+   주소: episode.html?set=n5-duo[&ep=1|2[&at=intro|bridge|song|end]] · ep 없으면 화 목록
+   그림: scene_art.js 기존 장소·캐릭터를 확대·반쪽·클로즈업·덧칠(새 그림 0) · 컷 소리: 나레이션 episode/narr/<컷>_<줄>[_s|_f].mp3 · 낱말 words/audio · 곡 첫 듣기 마디(속도 그대로 · 앞뒤 페이드만)
+   기록: dkbeat.ep.<set> · stage 결과 dkbeat.ep.ret(있으면 읽고 지움 · 없으면 「노래를 마쳤나요?」 수동 복귀)
+   장면 고정(점검용): ?shot=e1c1…e2c5 · e1c4s · e1c4f · e2c4s · e2c4f · short_intro · list · song (소리·저장 없음 · 1.5초 지점) */
+:root{--ink:#2b1d2e;--panel:#4a3b52;--panel2:#3a2e42;--gold:#f2c94c;--txt:#fff4e0;--sub:#cbb8d6;--sky:#9be7ff;--bg:#1d1624;--go:#3f7a4a;--go2:#2f5e39;--picH:440px;--mainH:72px;--ja:26px;--ko:18px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overscroll-behavior:none;background:var(--bg)}
+body{color:var(--txt);font-family:"DotGothic16",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+button{font-family:inherit;font-size:15px;color:var(--txt);background:var(--panel);border:3px solid var(--ink);box-shadow:inset 0 -3px 0 var(--panel2);border-radius:10px;padding:6px 10px;cursor:pointer;min-height:44px;touch-action:manipulation}
+button.go{background:var(--go);color:#fff;box-shadow:inset 0 -3px 0 var(--go2)}
+#app{position:relative;width:100%;max-width:520px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column}
+@media (max-height:700px){:root{--picH:min(330px,52vh);--mainH:60px;--ja:22px;--ko:16px}}
+/* 화 목록 */
+#list{padding:0 16px calc(10px + env(safe-area-inset-bottom))}
+.top{flex:none;height:48px;display:flex;align-items:center;gap:8px}
+.top .x{min-width:64px;height:40px;min-height:40px;padding:0 8px}
+#list h1{font-weight:normal;font-size:22px;color:var(--gold);margin:4px 0 2px}
+#lSum{font-size:15px;color:var(--sub);margin-bottom:10px}#lSum b{font-weight:normal;color:var(--txt)}
+#eps{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.ecard{border:3px solid var(--ink);background:var(--panel2);border-radius:12px;padding:10px 12px}
+.ecard .k{font-size:20px;color:#fff}.ecard .k small{font-size:14px;color:var(--gold);margin-left:6px}
+.ecard .m{font-size:14px;color:var(--sub);margin-top:4px}
+.ecard .row{display:flex;gap:8px;margin-top:8px}.ecard .row button{flex:1;min-height:52px;font-size:17px}.ecard .row button.sm{flex:none;font-size:13px;width:96px}
+.ecard.lock{opacity:.55}
+/* 컷 화면 */
+#cut{background:#000}
+#cTop{flex:none;height:48px;display:flex;align-items:center;gap:6px;padding:0 8px;background:var(--bg)}
+#dots{flex:1;display:flex;gap:6px;padding-left:6px}#dots i{width:10px;height:10px;border-radius:50%;background:#ffffff30;border:2px solid #ffffff40}#dots i.on{background:var(--gold);border-color:var(--gold)}#dots i.done{background:#ffffff80}
+#skip{min-width:112px;height:44px;font-size:15px}
+#pic{position:relative;flex:none;height:var(--picH);overflow:hidden;background:#000}
+#cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+#tint{position:absolute;inset:0;background:#ff9a5a;opacity:0;pointer-events:none}
+#wind{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#wind i{position:absolute;right:-40%;height:2px;width:30%;background:#ffffffc0;animation:wind .8s linear infinite}
+#wind i:nth-child(2){animation-delay:.27s}#wind i:nth-child(3){animation-delay:.53s}
+@keyframes wind{from{transform:translateX(0)}to{transform:translateX(-480px)}}
+#band{position:absolute;left:0;right:0;top:0;padding:8px 12px;text-align:center;font-size:22px;color:var(--gold);background:#2b1d2ee6;transform:translateY(-110%);transition:transform .2s;text-shadow:2px 2px 0 var(--ink)}
+#band.on{transform:none}
+#band small{display:block;font-size:13px;color:var(--sub)}
+#resl{position:absolute;right:8px;top:8px;font-size:16px;color:var(--ink);background:var(--gold);border-radius:8px;padding:3px 8px;opacity:0}
+#resl.on{opacity:1}
+.bub{position:absolute;background:#fff4e0;color:var(--ink);border:3px solid var(--ink);border-radius:8px;padding:3px 8px;font-size:18px;white-space:nowrap;transform:translate(-50%,-100%) scale(var(--bs,1));transform-origin:50% 100%;display:none;line-height:1.2;max-width:94%}
+.bub.pt{background:#dceeff;color:#17487f}
+.bub:after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--ink)}
+.bub.on{display:block;animation:bpop .22s ease-out}
+.bub.tel{transform:translate(-100%,0)}.bub.tel:after{display:none}
+@keyframes bpop{0%{--bs:.6;transform:translate(-50%,-100%) scale(.6)}70%{transform:translate(-50%,-100%) scale(1.08)}100%{transform:translate(-50%,-100%) scale(1)}}
+.bub.tel.on{animation:none}
+#note{position:absolute;font-size:28px;color:var(--gold);text-shadow:2px 2px 0 var(--ink);opacity:0;pointer-events:none}
+#bigChip{position:absolute;left:50%;top:18%;transform:translateX(-50%) scale(1);font-size:44px;background:var(--gold);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:2px 18px;display:none}
+#bigChip.on{display:block;animation:chip .5s ease-out}
+@keyframes chip{from{transform:translateX(-50%) scale(1.6)}to{transform:translateX(-50%) scale(1)}}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .2s}
+#txt{flex:1;min-height:0;background:var(--bg);padding:10px 16px 0;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+#tJa{font-size:var(--ja);color:#fff;line-height:1.25;min-height:1.25em}
+#tKo{font-size:var(--ko);color:var(--gold);min-height:1.2em}
+#tNarr{font-size:15px;color:var(--sub);line-height:1.45;max-height:2.9em;overflow:hidden}
+#chips{display:flex;flex-wrap:wrap;gap:6px}
+#chips span{font-size:16px;padding:2px 8px;border-radius:8px;background:#ffffff14;color:#ffffff70;border:2px solid #ffffff20;transition:all .2s}
+#chips span.on{background:var(--gold);color:var(--ink);border-color:var(--ink)}
+#cBtns{flex:none;background:var(--bg);padding:6px 16px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+#cBtns .main{min-height:var(--mainH);font-size:20px;width:100%}
+#cBtns .row{display:flex;gap:8px}#cBtns .row button{flex:1;font-size:15px;white-space:nowrap}
+#gate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:72px;font-size:22px;padding:8px 28px;z-index:3}
+.still *{animation:none!important;transition:none!important}
+</style></head><body>
+<div id="app">
+ <section id="list" class="scr" hidden>
+  <div class="top"><button class="x" id="lHome">← 홈</button></div>
+  <h1 id="lTitle">이야기</h1><div id="lSum"></div>
+  <div id="eps"></div>
+ </section>
+ <section id="cut" class="scr" hidden>
+  <div id="cTop"><div id="dots"></div><button id="skip">건너뛰기 ▶▶</button></div>
+  <div id="pic"><canvas id="cv"></canvas><div id="tint"></div><div id="wind" hidden><i style="top:22%"></i><i style="top:47%"></i><i style="top:68%"></i></div>
+   <div class="bub" id="bMe"></div><div class="bub pt" id="bPt"></div><div id="note">♪</div><div id="bigChip"></div>
+   <div id="band"></div><div id="resl"></div><div id="fade"></div><button class="go" id="gate" hidden>▶ 이어 보기</button></div>
+  <div id="txt"><div id="tJa"></div><div id="tKo"></div><div id="tNarr"></div><div id="chips"></div></div>
+  <div id="cBtns"></div>
+ </section>
+</div>
+<script src="scene_art.js?v=1"></script>
+<script src="episode/ep.js?v=1"></script>
+<script>
+'use strict';
+// ── 캐릭터 몸 틀 · 4인 · NPC: stage.html 994~1010행(12-09)에서 그대로 옮김 — scene_art.js 의 SCENE.frame 이 전역 BODY·CH·NPC 를 읽음(2차에 chars.js 로 합칠 것)
+const BODY=[
+"...kkkkkk...","..khhhhhhk..",".khhhhhhhhk.",".khhshhshhk.",".kssssssssk.",".ksessssesk.",
+".kssssssssk.","..kpsssspk..","...kkkkkk...","..kccaacck..",".kcccccccck.",".ksccccccsk.",
+"..kddddddk..","..kddkkddk..","..kbbkkbbk..","..kkk..kkk.."];
+const CH={
+ haru:{name:'하루',sub:'닌자',top:["............","............"],edit:{3:".kaaaaaaaak."},
+   pal:{h:'#3a3a5a',s:'#f3c9a0',e:'#2b1d2e',p:'#f29a9a',c:'#3f5f8f',a:'#d94b4b',d:'#2e3f66',b:'#5a3b2b'}},
+ tama:{name:'타마',sub:'고양이',top:[".kk......kk.",".khk....khk."],edit:{},
+   pal:{h:'#f2a65a',s:'#f9dcb5',e:'#2b1d2e',p:'#f29a9a',c:'#6bb36b',a:'#ffffff',d:'#4a8a4a',b:'#f2a65a'}},
+ yuki:{name:'유키',sub:'무녀',top:["............","....kaak...."],edit:{11:".kwccccccwk."},
+   pal:{h:'#2b2238',s:'#f6d2b5',e:'#2b1d2e',p:'#f29a9a',c:'#ffffff',a:'#d94b4b',d:'#d94b4b',b:'#f0e6d0',w:'#f6d2b5'}},
+ aka:{name:'아카',sub:'꼬마 오니',top:["...y....y...","..kyk..kyk.."],edit:{},
+   pal:{h:'#3b2a22',s:'#ef8a7a',e:'#2b1d2e',p:'#d9473b',c:'#f2c94c',a:'#2b1d2e',d:'#f2c94c',b:'#7a4a2a',y:'#fff1b0'}},
+};
+const NPC={top:["..kkkkkkkk..",".kaaaaaaaak."],edit:{2:".kaaaaaaaak."},
+   pal:{h:'#cfcfcf',s:'#f0c8a0',e:'#2b1d2e',p:'#f2a0a0',c:'#7a5a9a',a:'#8a5a3a',d:'#5a3f7a',b:'#4a3428'}};
+
+const $=id=>document.getElementById(id);
+const Q=new URLSearchParams(location.search);
+const SET=/^[a-z0-9-]+$/.test(Q.get('set')||'')?Q.get('set'):'n5-duo';
+const SHOT=Q.get('shot')||'';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const today=()=>new Date().toLocaleDateString('sv');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MEM={};
+const LS={get(k,d){try{const v=SHOT?MEM[k]:localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{const s=JSON.stringify(v);if(SHOT)MEM[k]=s;else localStorage.setItem(k,s)}catch(e){}},
+ del(k){try{if(SHOT)delete MEM[k];else localStorage.removeItem(k)}catch(e){}}};
+const D=window.EP_DATA;
+const RKEY='dkbeat.ep.'+SET;
+let REC=LS.get(RKEY,null);if(!REC||REC.v!==1)REC={v:1,cur:1,ep:{}};
+const erec=n=>REC.ep[n]||(REC.ep[n]={seen:0,step:'intro'});
+const save=()=>LS.set(RKEY,REC);
+const EP=n=>D.eps.find(e=>e.n===+n);
+const ME_CHAR=(()=>{const c=(LS.get('dkbeat.look',{})||{}).char;return CH[c]?c:'haru'})();
+const ptKey=e=>e.pt==='doctor'?'doctor:male':(SCENE.pick({id:e.song,parts:[{speaker:'partner',voice:'male'}]},ME_CHAR,CH)||{}).pt||'aka';
+window.EPLOG=[];
+
+// ── 소리: AudioContext 하나 · 파일 그대로(속도 그대로) · 없으면 글자만 보이고 시간대로
+let ac=null;
+function AC(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C()}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac}
+const BUF={};
+function loadBuf(url){if(SHOT)return Promise.resolve(null);if(BUF[url])return BUF[url];
+ return BUF[url]=fetch(url).then(r=>r.ok?r.arrayBuffer():null).then(a=>a&&AC()?new Promise(res=>AC().decodeAudioData(a,res,()=>res(null))):null).catch(()=>null)}
+let DAT=null;const datP=()=>DAT||(DAT=fetch('try/duo_n5_g2.dat').then(r=>r.json()).catch(()=>null));
+let WORDS=null;const wordsP=()=>WORDS||(WORDS=fetch(`words/${SET}.json`).then(r=>r.json()).catch(()=>null));
+// 줄 하나의 소리 → {buf, off, dur} 또는 null
+async function srcOf(l){
+ if(l.sp==='narr')return l.narr?{buf:await loadBuf(`episode/narr/${l.narr}.mp3`)}:null;
+ if(!l.src||l.src==='none')return null;
+ const [kind,a]=l.src.split(':');
+ if(kind==='word')return {buf:await loadBuf(`words/audio/${a}.mp3`)};
+ if(kind==='song'){const d=await datP(),s=d&&d[a];if(!s)return null;const sg=s.segments.find(x=>x.t_listen!=null)||s.segments[0];
+  return {buf:await loadBuf(s.src),off:sg.t_listen,dur:4*s.B,fade:true}}   // 곡 첫 듣기 마디 = t_listen 부터 4박(B 그대로 · 속도 손대지 않음)
+ return null}
+let live=[];
+function stopAll(){for(const s of live){try{s.onended=null;s.stop()}catch(e){}}live=[]}
+function playSrc(x){
+ if(!x||!x.buf||!ac)return null;
+ const s=ac.createBufferSource(),g=ac.createGain();s.buffer=x.buf;s.connect(g).connect(ac.destination);
+ const t=ac.currentTime+.02,dur=x.dur||x.buf.duration;
+ if(x.fade){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.02);g.gain.setValueAtTime(1,t+dur-.08);g.gain.linearRampToValueAtTime(0,t+dur)}   // 앞 20ms · 뒤 80ms 페이드(반주 끊김 소리만 막음)
+ s.start(t,x.off||0,dur);live.push(s);
+ return {dur,done:new Promise(r=>{s.onended=r;setTimeout(r,dur*1000+300)})}}
+function tick(){if(!ac||SHOT)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+.01;o.type='square';o.frequency.value=1760;g.gain.setValueAtTime(.03,t);g.gain.exponentialRampToValueAtTime(.0005,t+.05);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.06)}
+
+// ── 그림: 도트 공간(폭 288 · 높이 325 = 390×440 비율 · stage 세로 배치와 같은 몸 자리) → 화면 캔버스로 정수 아닌 확대(최근접 · 흐림 없음)
+const GD={Wd:288,Hd:325,GY:292,ME:40,PT:250,telX:144};   // 몸 자리는 stage 세로(29·260)보다 안쪽 — 그림 칸 끝에서 몸이 잘리지 않게
+const dot=document.createElement('canvas');dot.width=GD.Wd;dot.height=GD.Hd;const dg=dot.getContext('2d');
+const bgc=document.createElement('canvas');bgc.width=GD.Wd;bgc.height=GD.Hd;
+const cv=$('cv'),g=cv.getContext('2d');
+let SC=null;   // 지금 컷 그림 상태
+function cropOf(c){const W=GD.Wd,H=GD.Hd;
+ if(c.crop==='left')return {x:0,y:0,w:GD.telX,h:H,ax:.5};
+ if(c.crop==='right')return {x:GD.telX,y:0,w:W-GD.telX,h:H,ax:.5};
+ if(c.crop==='close')return {x:W/2-46,y:GD.GY-104,w:92,h:118,ax:.5};
+ return {x:0,y:0,w:W,h:H,ax:.5}}
+function prepScene(c,variant){
+ const e=EP(c.id[1]),x=bgc.getContext('2d');x.imageSmoothingEnabled=false;
+ if(c.place)SCENE.bg(x,GD,{place:c.place,time:'day'});else{x.fillStyle=c.bg||'#f6e3c4';x.fillRect(0,0,GD.Wd,GD.Hd);x.fillStyle='#00000014';x.fillRect(0,GD.GY-2,GD.Wd,GD.Hd)}
+ const pose=p=>p&&typeof p==='object'?(p[variant]||p.s):p;
+ SC={c,crop:cropOf(c),t0:performance.now(),len:c.len,
+  me:c.me?{key:ME_CHAR,pose:pose(c.me.pose),x:c.me.x!=null?c.me.x:c.crop==='close'?GD.Wd/2:GD.ME}:null,
+  pt:c.pt?{key:ptKey(e),pose:pose(c.pt.pose),x:c.pt.x!=null?c.pt.x:GD.PT}:null,
+  sc:{tool:null,phone:!!c.phone},talk:null,hopT:-1,shakeT:c.shake?0:-1,variant}}
+function charDraw(who,o,tv){
+ if(!o)return;let y=0;
+ const bob=SC.c.bob;if(bob&&who==='me')y-=Math.round((Math.sin(tv*Math.PI*2*bob[1])+1)/2*bob[0]);
+ if(who==='pt'&&SC.hopT>=0){const u=(tv-SC.hopT)/.3;if(u>=0&&u<=1)y-=Math.round(6*4*u*(1-u))}
+ const mouth=SC.talk===who&&Math.floor(tv*8)%2===0;
+ const f=SCENE.frame(SC.sc,o.key,o.pose,mouth,{who:who==='me'?'me':'pt'});if(!f)return;
+ const w=f.width*4,h=f.height*4;
+ dg.save();if(who==='pt'){dg.translate(Math.round(o.x),0);dg.scale(-1,1);dg.drawImage(f,-f.ox*4,GD.GY-f.oy*4+y,w,h)}else dg.drawImage(f,Math.round(o.x)-f.ox*4,GD.GY-f.oy*4+y,w,h);dg.restore()}
+let rafOn=false,FREEZE=-1;
+function draw(){
+ if(!SC)return;const tv=FREEZE>=0?FREEZE:(performance.now()-SC.t0)/1000;
+ dg.imageSmoothingEnabled=false;dg.drawImage(bgc,0,0);charDraw('me',SC.me,tv);charDraw('pt',SC.pt,tv);
+ // 화면 캔버스 크기 · 덮어 맞추기(cover) · 확대 1.00→1.06(ease-out · 컷 길이 동안)
+ const r=$('pic').getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ const u=Math.min(1,tv/SC.len),z=1+.06*(1-Math.pow(1-u,3));
+ const cr=SC.crop,s=Math.max(W/cr.w,H/cr.h)*z,sw=W/s,sh=H/s;
+ let sx=cr.x+(cr.w-sw)*cr.ax,sy=cr.y+(cr.h-sh)*.75;   // 가로 가운데 · 세로는 발 쪽(아래)으로 치우쳐 맞춤
+ sy=Math.min(GD.Hd-sh,Math.max(sy,GD.GY+14-sh));   // 발 줄 아래 14도트까지는 늘 보이게(반쪽 확대에서 다리가 잘리지 않게)
+ // 흔들림(전화 울림): ±2도트 · 60ms 간격 · 0.36초 × 2번(0.5초 쉬고)
+ if(SC.shakeT>=0){const q=tv-SC.shakeT;if((q>=0&&q<.36)||(q>=.86&&q<1.22))sx+=(Math.floor(q/.06)%2?2:-2)}
+ g.imageSmoothingEnabled=false;g.fillStyle='#000';g.fillRect(0,0,W,H);g.drawImage(dot,sx,sy,sw,sh,0,0,W,H);
+ SC.map={sx,sy,k:s/dpr};
+ placeBub('me');placeBub('pt');
+ if(SC.pt&&SC.hopT>=0){const n=$('note'),q=tv-SC.hopT;n.style.opacity=q>=0&&q<1.2?1:0;const p=dotToPx(SC.pt.x+10,GD.GY-80);n.style.left=p[0]+'px';n.style.top=(p[1]-q*20)+'px'}}
+const dotToPx=(x,y)=>[(x-SC.map.sx)*SC.map.k,(y-SC.map.sy)*SC.map.k];
+function placeBub(who){const b=who==='me'?$('bMe'):$('bPt');if(!b.classList.contains('on'))return;const o=who==='me'?SC.me:SC.pt,W=$('pic').clientWidth;
+ if(!o){b.classList.add('tel');b.style.left=(W-10)+'px';b.style.top='14%';return}
+ b.classList.remove('tel');const p=dotToPx(o.x,GD.GY-80);const bw=b.offsetWidth/2+6;b.style.left=Math.max(bw,Math.min(W-bw,p[0]))+'px';b.style.top=Math.max(b.offsetHeight+8,p[1])+'px'}
+function loop(){draw();if(rafOn)requestAnimationFrame(loop)}
+function startLoop(){if(!rafOn){rafOn=true;requestAnimationFrame(loop)}}
+
+// ── 컷 하나 돌리기
+let CUT_ABORT=null;   // 화면 탭 = 다음 컷
+function abortable(p){return Promise.race([p,new Promise(r=>{CUT_ABORT=r})])}
+function syllSec(s){return (String(s).match(/[가-힣]/g)||[]).length/5.5}
+function clearCutUI(){for(const id of ['bMe','bPt'])$(id).classList.remove('on');$('tJa').textContent='';$('tKo').textContent='';$('tNarr').textContent='';$('chips').innerHTML='';
+ $('band').classList.remove('on');$('bigChip').classList.remove('on');$('note').style.opacity=0;$('resl').classList.remove('on');$('fade').style.transition='opacity .2s'}
+function dotsUI(e,c){const d=$('dots');d.innerHTML=e.cuts.map(x=>`<i class="${x===c?'on':e.cuts.indexOf(x)<e.cuts.indexOf(c)?'done':''}"></i>`).join('')}
+function showLine(l){
+ if(l.sp==='narr'){$('tNarr').textContent=l.ko;return}
+ $('tJa').textContent=l.ja;$('tKo').textContent=l.ko;
+ const b=l.sp==='me'?$('bMe'):$('bPt');(l.sp==='me'?$('bPt'):$('bMe')).classList.remove('on');b.textContent=l.ja;/* 말풍선은 한 번에 하나(겹침 방지) */b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
+async function chipsOn(e){const d=await wordsP(),r=LS.get('dkbeat.words.'+SET,{w:{}})||{w:{}},ids=d&&d.songs[e.song]?d.songs[e.song].words:[];
+ const box=$('chips');box.innerHTML=ids.map(id=>{const w=d.words.find(x=>x.id===id);return `<span data-id="${id}">${esc(w?w.jp:id)}</span>`}).join('');
+ for(const sp of box.children){const w=(r.w||{})[sp.dataset.id];if(w&&w.s>=1){await sleep(250);sp.classList.add('on');tick()}}}
+async function runCut(e,c,opt){
+ const short=opt.short&&c.short,lines=(short?c.short.lines:c.lines).filter(l=>!l.v||l.v===opt.variant),len=short?c.short.len:c.len;
+ clearCutUI();dotsUI(e,c);prepScene(c,opt.variant);SC.len=len;startLoop();
+ const pic=$('pic');$('tint').style.opacity=c.tint==='eve'?.25:0;$('wind').hidden=!c.wind;
+ const log={id:c.id+(c.lines.some(l=>l.v)?opt.variant:'')+(short?'(짧은)':''),budget:len,t0:performance.now()};
+ if(opt.result&&c.g==='end'&&c===e.cuts.find(x=>x.g==='end')){const R=opt.result;$('resl').textContent=R.self?'(스스로 고름)':`활짝 ${R.big}/${R.of||16}`;$('resl').classList.add('on')}
+ if((short?c.short.title:c.title)){const b=$('band');b.innerHTML=`${e.n}화 · ${esc(e.title)}<small>${esc(D.series_ko)}</small>`;await sleep(30);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),1400)}
+ if(c.chips&&!short)chipsOn(e);
+ if(c.bigChip&&opt.variant==='s'&&!short){setTimeout(()=>{$('bigChip').textContent=c.bigChip;$('bigChip').classList.add('on')},300)}
+ if(SHOT){lines.forEach(showLine);FREEZE=1.5;SC.shakeT=-1;if(c.hop===opt.variant&&!short)SC.hopT=1.2;draw();return log}
+ const tEnd=performance.now()+len*1000;let lastEnd=0;
+ const seq=(async()=>{
+  await sleep(c.title&&!short?1400:500);
+  const srcs=lines.map(l=>srcOf(l));   // 미리 받기
+  for(let i=0;i<lines.length;i++){
+   const l=lines[i],x=await srcs[i];
+   showLine(l);
+   if(l.sp!=='narr'&&l.sp)SC.talk=l.sp==='me'?'me':'pt';
+   if(l.sp==='pt'&&c.hop===opt.variant&&!short)SC.hopT=(performance.now()-SC.t0)/1000;
+   if(c.shake&&l.sp!=='narr'&&i===0)SC.shakeT=(performance.now()-SC.t0)/1000;
+   const p=playSrc(x);
+   if(p)await p.done;else await sleep(l.sp==='narr'?syllSec(l.ko)*1000:(l.src&&l.src!=='none'?900:1200));   // 소리 없음 → 글자만 · 시간대로
+   SC.talk=null;lastEnd=performance.now();await sleep(300)}
+ })();
+ if(c.shake&&!c.lines.some(l=>l.sp!=='narr'&&l.src&&l.src!=='none'))SC.shakeT=0;
+ await abortable(seq.then(()=>sleep(Math.max(0,Math.max(tEnd,lastEnd+600)-performance.now()))));   // 넘김 = max(정한 길이, 마지막 소리 끝 + 0.6초) · 소리를 자르지 않음
+ log.real=+((performance.now()-log.t0)/1000).toFixed(2);log.cut=!!CUT_TAPPED;CUT_TAPPED=false;EPLOG.push(log);
+ stopAll();SC.talk=null;
+ if(c.fadeEnd&&!opt.short){$('fade').style.transition='opacity .8s';$('fade').style.opacity=1;await sleep(800);$('fade').style.transition='opacity .2s'}
+ return log}
+let CUT_TAPPED=false,tapLock=0;
+$('pic').addEventListener('click',()=>{if(!CUT_ABORT||performance.now()<tapLock)return;CUT_TAPPED=true;stopAll();const r=CUT_ABORT;CUT_ABORT=null;r()});
+$('txt').addEventListener('click',()=>$('pic').click());
+
+// ── 묶음(도입·다리·마무리) 돌리기
+let RUN=0,SKIP=false;
+async function runGroup(e,grp,opt){
+ const rid=++RUN;SKIP=false;
+ let cuts=e.cuts.filter(c=>c.g===grp);
+ if(opt.short){cuts=cuts.filter(c=>c.short);if(grp==='end'){const nx=e.next?EP(e.n+1):null;if(!nx||erec(nx.n).seen)cuts=cuts.filter(c=>!c.next)}}
+ if(grp==='end'&&!opt.result)cuts=cuts.filter(c=>c.next||opt.self);   // 결과 없음 = 마무리 컷 빼고 예고만(§6)
+ $('cBtns').innerHTML='';
+ for(const c of cuts){
+  if(SKIP||rid!==RUN)return;
+  $('fade').style.opacity=1;await sleep(200);if(SKIP||rid!==RUN)return;$('fade').style.opacity=0;
+  tapLock=performance.now()+600;await runCut(e,c,opt);if(SHOT)return}
+ if(rid===RUN&&!SKIP)groupEnd(e,grp,opt)}
+function btn(t,cls,fn){const b=document.createElement('button');b.textContent=t;if(cls)b.className=cls;b.onclick=fn;return b}
+function stageURL(e){return `stage.html?set=${SET}&voice=g2&play=face&song=${e.song}&ep=${e.n}`}
+function goWords(e){erec(e.n).step='words';save();location.href=`words.html?set=${SET}&song=${e.song}&ep=${e.n}`}
+function goStage(e){erec(e.n).step='song';save();history.replaceState(null,'',`?set=${SET}&ep=${e.n}&at=song`);location.href=stageURL(e)}
+function endSeen(e){const r=erec(e.n);if(!SEEN_DONE){SEEN_DONE=true;r.seen=(r.seen|0)+1;if(e.next&&EP(e.n+1))REC.cur=e.n+1;save()}}
+let SEEN_DONE=false;
+function groupEnd(e,grp,opt){
+ const B=$('cBtns');B.innerHTML='';CUT_ABORT=null;
+ if(grp==='intro')B.append(btn('낱말 익히러 ▶','main go',()=>goWords(e)));
+ else if(grp==='bridge')B.append(btn('말해 보기 ▶','main go',()=>goStage(e)));
+ else{endSeen(e);const nx=e.next?EP(e.n+1):null;
+  B.append(nx?btn(`다음 화 ▶ · ${nx.title}`,'main go',()=>{location.href=`episode.html?set=${SET}&ep=${nx.n}`}):btn('이야기 목록 ▶','main go',()=>{location.href=`episode.html?set=${SET}`}));
+  const row=document.createElement('div');row.className='row';row.append(btn('한 번 더 말하기',null,()=>goStage(e)),btn('이야기 목록',null,()=>{location.href=`episode.html?set=${SET}`}));B.append(row)}
+ window.EPSTATE={grp,ended:true}}
+$('skip').onclick=()=>{SKIP=true;RUN++;stopAll();CUT_ABORT=null;const e=CUR.e,grp=CUR.grp;EPLOG.push({id:'skip:'+grp,real:0});
+ if(grp==='intro')goWords(e);else if(grp==='bridge')goStage(e);else{$('cBtns').innerHTML='';groupEnd(e,'end',CUR.opt)}};
+
+// ── 화 열기
+let CUR={};
+function readRet(e){const r=LS.get('dkbeat.ep.ret',null);if(!r)return null;LS.del('dkbeat.ep.ret');
+ if(r.set!==SET||+r.ep!==e.n||r.song!==e.song||!(Date.now()-(r.at||0)<30*60e3))return null;return r}
+function openEp(e,at){
+ show('cut');const r=erec(e.n),short=(r.seen|0)>=1&&!Q.has('full');
+ let grp=at==='bridge'?'bridge':at==='end'?'end':at==='song'?'song':'intro';
+ let opt={short,variant:'s',result:null};
+ if(grp==='end'||grp==='song'){const ret=readRet(e);if(ret){grp='end';opt.result=ret;opt.variant=!ret.mash&&ret.big>=8?'s':'f';recResult(e,ret,opt.variant)}}
+ if(grp==='song')return songWait(e,opt);
+ r.step=grp;save();CUR={e,grp,opt};
+ const first=e.cuts.filter(c=>c.g===grp)[0];clearCutUI();dotsUI(e,first);prepScene(first,opt.variant);FREEZE=0;startLoop();
+ $('skip').hidden=false;
+ const gate=$('gate');gate.hidden=false;gate.textContent=grp==='intro'?`▶ ${e.n}화 보기`:'▶ 이어 보기';
+ gate.onclick=()=>{gate.hidden=true;AC();FREEZE=-1;runGroup(e,grp,opt)}}
+function recResult(e,ret,v){const r=erec(e.n);r.tries=(r.tries|0)+1;if(v==='s'){r.ok=1;r.okN=(r.okN|0)+1}
+ if(!r.best||ret.big>r.best.big)r.best={big:ret.big,of:ret.of||16};r.last={big:ret.big,ok:v==='s'?1:0,at:today()};save()}
+// stage 결과가 안 왔을 때(지금 stage 는 ep 꼬리를 모름) → 손으로 이어 가기
+function songWait(e,opt){
+ show('cut');CUR={e,grp:'song',opt};const c=e.cuts.find(x=>x.g==='bridge');clearCutUI();dotsUI(e,c);prepScene(c,'s');FREEZE=0;startLoop();
+ $('skip').hidden=true;$('tJa').textContent='노래를 마쳤나요?';$('tKo').textContent='';$('tNarr').textContent='노래 결과가 이 화면으로 아직 오지 않아요. 어땠는지 골라 이어 가요.';
+ const B=$('cBtns');B.innerHTML='';
+ const go=v=>{AC();$('skip').hidden=false;const o={short:opt.short,variant:v,result:{self:true},self:true};CUR={e,grp:'end',opt:o};erec(e.n).step='end';save();runGroup(e,'end',o)};
+ B.append(btn('▶ 이어 가기 · 잘 통했어요','main go',()=>go('s')));
+ const row=document.createElement('div');row.className='row';row.append(btn('조금 엇갈렸어요 ▶',null,()=>go('f')),btn('노래하러 가기',null,()=>goStage(e)));B.append(row)}
+
+// ── 화 목록
+function openList(){
+ show('list');$('lTitle').textContent='이야기 · '+D.series_ko;
+ const seen=D.eps.filter(e=>erec(e.n).seen).length,ok=D.eps.filter(e=>erec(e.n).ok).length;
+ $('lSum').innerHTML=`본 이야기 <b>${seen}/${D.eps.length}</b> · 통한 이야기 <b>${ok}/${D.eps.length}</b>`;
+ const box=$('eps');box.innerHTML='';
+ D.eps.forEach((e,i)=>{const r=erec(e.n),lock=i>0&&!erec(D.eps[i-1].n).seen,el=document.createElement('div');el.className='ecard'+(lock?' lock':'');
+  el.innerHTML=`<div class="k">${e.n}화 · ${esc(e.title)}${r.ok?'<small>통했다 ✓</small>':''}</div><div class="m">${lock?'앞 화를 끝까지 보면 열려요':r.best?`최고 활짝 ${r.best.big}/${r.best.of}`:r.seen?'본 이야기':'낱말 익히기 → 대화 곡 · 약 4분'}</div><div class="row"></div>`;
+  const row=el.querySelector('.row');
+  if(!lock){const st=r.step&&r.step!=='intro'&&!(r.seen&&r.step==='end')?r.step:'intro';
+   row.append(btn(st==='intro'?'▶ 보기':'▶ 이어 보기','go',()=>{location.href=`episode.html?set=${SET}&ep=${e.n}&at=${st}`}));
+   if(r.seen)row.append(btn('처음처럼 보기','sm',()=>{location.href=`episode.html?set=${SET}&ep=${e.n}&full=1`}))}
+  box.appendChild(el)})}
+$('lHome').onclick=()=>{location.href='home.html'};
+function show(id){for(const s of document.querySelectorAll('.scr'))s.hidden=s.id!==id}
+
+// ── 장면 고정
+function shotScene(s){
+ document.body.classList.add('still');
+ if(s==='list'){REC.ep={1:{seen:1,step:'end',ok:1,okN:1,tries:1,best:{big:12,of:16}},2:{seen:0,step:'words'}};return openList()}
+ const m=/^e([12])c([1-5])([sf]?)$/.exec(s);
+ if(s==='short_intro'){const e=EP(1);show('cut');CUR={e,grp:'intro'};return runCut(e,e.cuts[1],{short:true,variant:'s'})}
+ if(s==='song'){return songWait(EP(1),{short:false})}
+ if(m){const e=EP(m[1]),c=e.cuts[+m[2]-1],v=m[3]||'s';show('cut');CUR={e,grp:c.g};
+  const res=c.g==='end'&&c.lines.some(l=>l.v)?{big:v==='s'?11:5,of:16}:null;
+  runCut(e,c,{short:false,variant:v,result:res});
+  if(c.chips)setTimeout(()=>{for(const sp of $('chips').children)sp.classList.add('on')},300);return}
+ openList()}
+
+(async()=>{
+ if(!D||!window.SCENE){document.getElementById('app').innerHTML='<p style="padding:24px">이야기 자료를 못 읽었어요.</p>';return}
+ if(SHOT)return shotScene(SHOT);
+ const e=EP(Q.get('ep'));if(!e)return openList();
+ openEp(e,Q.get('at')||'intro')})();
+</script>
+</body></html>

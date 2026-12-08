@@ -57,6 +57,7 @@ button:disabled{opacity:.45;cursor:default}
 #cKo{font-size:24px;color:var(--gold);line-height:1.25}
 #cForm{font-size:15px;color:var(--sub)}#cForm b{font-weight:normal;color:#fff}
 #cKanji{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin-top:6px}
+.kj b.krj{background:#f2c94c;margin-left:-4px}
 .kj{display:flex;align-items:center;gap:8px;font-size:18px}
 .kj b{font-weight:normal;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;font-size:28px;border:3px solid var(--ink);background:var(--txt);color:var(--ink);border-radius:6px}
 .kj.ref b{background:#cbb8d6}
@@ -137,6 +138,7 @@ button:disabled{opacity:.45;cursor:default}
 const $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search);
 const SET=/^[a-z0-9-]+$/.test(Q.get('set')||'')?Q.get('set'):'n5-duo';
+const EPN=/^\d+$/.test(Q.get('ep')||'')?Q.get('ep'):'';   // [에피소드] episode.html 에서 왔으면 결과 큰 단추 = 이야기로 돌아가기
 const SHOT=Q.get('shot')||'';
 const today=()=>new Date().toLocaleDateString('sv');
 const addDay=(d,n)=>{const t=new Date(d+'T12:00:00');t.setDate(t.getDate()+n);return t.toLocaleDateString('sv')};
@@ -186,9 +188,12 @@ function vib(p){try{if(navigator.userActivation&&!navigator.userActivation.hasBe
 let D=null,WD={};
 const W=id=>WD[id];
 const isKanji=w=>!!(w.kanji&&w.kanji.length);
-const kType=w=>!isKanji(w)?0:(w.ko_hanja&&w.ko_hanja_used===true?5:4);   // 한자 칸: 한국어에서 쓰는 한자어가 있으면 ⑤ 없으면 ④
-const needT=w=>kType(w)?[1,2,kType(w)]:[1,2];
-const TNAME={1:'듣고 뜻 고르기',2:'뜻 보고 말 고르기',3:'글자 읽기',4:'한자 훈음',5:'한국 한자어로 짐작',6:'따라 말하기'};
+// [12-09 천자문 설계 §8 보완 1] 한국 한자 훈음이 목적 → 한자 낱말은 ④ 훈음이 늘 익힘 조건 · ⑤ 한국 한자어 짐작은 덤(익힘 조건 아님 · 맞으면 별에만)
+const needT=w=>isKanji(w)?[1,2,4]:[1,2];
+const hasBonus=w=>isKanji(w)&&!!w.ko_hanja&&w.ko_hanja_used===true;
+// [보완 3] 한국 정자체가 다른 글자(일본 신자체 → 한국 정자). 출처: kanji-cards/src/kyujitai.txt(遅·薬) · 駅→驛 은 설계 §8-3 과 데이터 eki.tip(그 목록에 없음)
+const KRJ={'遅':'遲','薬':'藥','駅':'驛'};
+const TNAME={1:'듣고 뜻 고르기',2:'뜻 보고 말 고르기',3:'글자 읽기',4:'한자 훈음',5:'덤 · 한국 한자어로 짐작',6:'따라 말하기'};
 const huneum=k=>k.hun+' '+k.eum;
 
 // ── 화면 전환
@@ -236,7 +241,10 @@ function openStart(sid,part){
 // ── 판 진행
 let RID=0;
 const ST={heard:0,said:0};
-function newStats(){return {q:0,first:0,firstOk:0,streak:0,maxStreak:0,learned:[],chkN:0,chkOk:0,P:{},retry:[],last:null,lastIx:{},pos:[],kIx:{},met:false,qlog:[]}}
+function newStats(){return {q:0,first:0,firstOk:0,streak:0,maxStreak:0,learned:[],chkN:0,chkOk:0,P:{},retry:[],last:null,lastIx:{},pos:[],kIx:{},kOk:new Set(),kChar:{},kAuto:[],bonus:[],met:false,qlog:[]}}
+// ④ 로 물을 글자: 이 판에서 이미 맞힌 글자(今·日 이 두 낱말에 나와도)는 다시 안 물음 · 남은 글자가 없으면 null(④ 저절로 통과)
+function kPick(w){const o=G.kChar[w.id];if(o&&!G.kOk.has(o.k))return o;const c=w.kanji.filter(k=>!G.kOk.has(k.k));if(!c.length)return null;return G.kChar[w.id]=c[(G.kIx[w.id]|0)%c.length]}
+function autoPass(w){if(nextT(w)===4&&!kPick(w)){(G.P[w.id]||(G.P[w.id]=[])).push(4);G.kAuto.push(w.id)}}
 let G=null;
 async function runRound(){
  const rid=++RID;G=newStats();ST.heard=0;ST.said=0;for(const k in HEARD)delete HEARD[k];
@@ -259,26 +267,29 @@ async function runRound(){
  G.met=true;finish()}
 const nextT=w=>needT(w).find(t=>!(G.P[w.id]||[]).includes(t));
 function pickNext(active){
- const lv=active.filter(w=>!G.learned.includes(w));if(!lv.length)return null;
+ const lv=active.filter(w=>!G.learned.includes(w));if(!lv.length&&!G.bonus.length)return null;
  const due=G.retry.filter(r=>r.at<=G.q&&r.w!==G.last);
  if(due.length){G.retry.splice(G.retry.indexOf(due[0]),1);return {w:due[0].w,t:due[0].t,re:true}}
  const free=lv.filter(w=>!G.retry.some(r=>r.w===w));
- let c=free.filter(w=>w!==G.last);
- if(c.length){c.sort((a,b)=>(G.lastIx[a.id]??-1)-(G.lastIx[b.id]??-1));return {w:c[0],t:nextT(c[0]),re:false}}
+ const c=[...free.map(w=>({w,t:nextT(w)})),...G.bonus.map(w=>({w,t:5,b:true}))].filter(x=>x.w!==G.last);   // 덤 ⑤ 는 익힌 뒤 한 번(틀려도 다시 안 냄)
+ if(c.length){c.sort((a,b)=>(G.lastIx[a.w.id]??-1)-(G.lastIx[b.w.id]??-1));const x=c[0];if(x.b)G.bonus.splice(G.bonus.indexOf(x.w),1);return {w:x.w,t:x.t,re:false,bonus:!!x.b}}
  // 남은 게 다시 묻기뿐 · 혹은 방금 낱말뿐 → 다시 묻기를 앞당김(남은 문제가 없으면 바로 다음)
  const r=G.retry.find(r=>r.w!==G.last)||G.retry[0];
  if(r){G.retry.splice(G.retry.indexOf(r),1);return {w:r.w,t:r.t,re:true}}
- return free.length?{w:free[0],t:nextT(free[0]),re:false}:null}
+ if(free.length)return {w:free[0],t:nextT(free[0]),re:false};
+ if(G.bonus.length){const w=G.bonus.shift();return {w,t:5,re:false,bonus:true}}
+ return null}
 async function block(active,alive){
  for(;;){
   if(G.q>=RD.cap)return;
   const n=pickNext(active);if(!n)return;
   G.q++;G.last=n.w;G.lastIx[n.w.id]=G.q;
-  const ok=await ask(n.w,n.t,{re:n.re});if(!alive())return;
-  if(ok){(G.P[n.w.id]||(G.P[n.w.id]=[])).push(n.t);
-   if(!nextT(n.w)){G.learned.push(n.w);learnRec(n.w);flyLearn();SFX.ding();vib(20);await sleep(350);if(!alive())return;await speak(n.w);if(!alive())return}}
+  const ok=await ask(n.w,n.t,{re:n.re,bonus:n.bonus});if(!alive())return;
+  if(n.bonus){if(ok){(G.P[n.w.id]||(G.P[n.w.id]=[])).push(5);const r=rec(n.w.id);if(r.ok&&!r.ok.includes('hanja'))r.ok.push('hanja');saveRec()}continue}
+  if(ok){(G.P[n.w.id]||(G.P[n.w.id]=[])).push(n.t);autoPass(n.w);
+   if(!nextT(n.w)){G.learned.push(n.w);if(hasBonus(n.w))G.bonus.push(n.w);learnRec(n.w);flyLearn();SFX.ding();vib(20);await sleep(350);if(!alive())return;await speak(n.w);if(!alive())return}}
   else{G.retry.push({w:n.w,t:n.t,at:G.q+2})}}}
-function learnRec(w){const r=rec(w.id);if(!(r.s>=1)){r.s=1;r.at=today();r.due=addDay(today(),1)}r.ok=needT(w).map(t=>({1:'listen',2:'say',4:'hun',5:'hanja'})[t]);saveRec()}
+function learnRec(w){const r=rec(w.id);if(!(r.s>=1)){r.s=1;r.at=today();r.due=addDay(today(),1)}r.ok=needT(w).map(t=>({1:'listen',2:'say',4:'hun'})[t]);saveRec()}
 function finish(){
  RID++;
  const pct=G.first?G.firstOk/G.first:0,star=G.met?(pct>=.9?3:pct>=.75?2:1):0;
@@ -293,10 +304,11 @@ function fillCard(w){
  $('cJp').textContent=w.jp;$('cKana').textContent=w.kana!==w.jp?w.kana:'';$('cKana').hidden=w.kana===w.jp;
  $('cKo').textContent=w.ko;
  $('cForm').innerHTML=w.form_in_song?`곡에서는 <b>${esc(w.form_in_song)}</b>`:'';$('cForm').hidden=!w.form_in_song;
- const ks=(w.kanji||[]).map(k=>`<span class="kj"><b>${esc(k.k)}</b>${esc(huneum(k))}</span>`);
+ const ks=(w.kanji||[]).map(k=>`<span class="kj"><b>${esc(k.k)}</b>${KRJ[k.k]?`<b class="krj">${KRJ[k.k]}</b>`:''}${esc(huneum(k))}${KRJ[k.k]?' <span class="sub">(한국 정자)</span>':''}</span>`);
  const kr=(w.kanji_ref||[]).map(k=>`<span class="kj ref"><b>${esc(k.k)}</b>${esc(huneum(k))} <span class="sub">(참고 한자)</span></span>`);
  $('cKanji').innerHTML=ks.concat(kr).join('');$('cKanji').hidden=!(ks.length+kr.length);
- const hj=w.ko_hanja?(w.ko_hanja_used?`한국어 한자어: ${w.ko_hanja}(${w.jp})`:`한자 소리로 읽으면 ${w.ko_hanja}(${w.jp}) · 한국어에선 잘 안 써요`):'';
+ const kj=[...w.jp].map(c=>KRJ[c]||c).join('');   // 한국 한자어는 한국 정자로(薬 → 藥)
+ const hj=w.ko_hanja?(w.ko_hanja_used?`한국어 한자어: ${w.ko_hanja}(${kj})`:`한자 소리로 읽으면 ${w.ko_hanja}(${kj}) · 한국어에선 잘 안 써요`):'';
  $('cHanja').textContent=hj;$('cHanja').hidden=!hj;
  $('cTip').textContent=w.tip||'';$('cTip').hidden=!w.tip}
 function cardScreen(w,head,label){
@@ -317,7 +329,7 @@ function options(w,t){
  let ans,dis,jp=false,sub=null;
  if(t===1){ans=w.ko;dis=distinct([...shuffle((w.distract_ko||[]).slice()),...others.map(x=>x.ko)],ans,3)}
  else if(t===2||t===3){ans=w.kana;jp=true;dis=distinct([...shuffle((w.distract_kana||[]).slice()),...others.map(x=>x.kana)],ans,3)}
- else if(t===4){const k=w.kanji[(G.kIx[w.id]|0)%w.kanji.length];ans=huneum(k);
+ else if(t===4){const k=kPick(w)||w.kanji[0];ans=huneum(k);
   const pool=[];for(const x of shuffle(all.slice()))for(const kk of x.kanji||[])if(kk.k!==k.k)pool.push(huneum(kk));
   dis=distinct(pool,ans,3)}
  else if(t===5){ans=w.jp;jp=true;const sp=shuffle(songPool.filter(x=>x!==w&&isKanji(x))),rest=others.filter(x=>isKanji(x));
@@ -330,7 +342,7 @@ function options(w,t){
 function ask(w,t,meta){
  return new Promise(res=>{
   show('quiz');topBar();
-  const O=options(w,t);
+  const O=options(w,t);let qK=null;
   const big=$('qBig'),main=$('qMain'),sub=$('qSub'),snd=$('qSnd');
   $('qType').textContent=(meta.check?'어제 익힌 말 확인 · ':'')+TNAME[t]+(meta.re?' · 다시':'');
   main.className='';sub.textContent='';main.textContent='';
@@ -338,12 +350,12 @@ function ask(w,t,meta){
   if(t===1){main.textContent='';sub.textContent='뜻을 골라요'}
   else if(t===2){main.textContent=w.ko;main.className='ko';sub.textContent='일본어로는?'}
   else if(t===3){main.textContent=w.jp;sub.textContent='어떻게 읽어요?'}
-  else if(t===4){const k=w.kanji[(G.kIx[w.id]|0)%w.kanji.length];main.textContent=k.k;main.className='kj';sub.textContent=(w.jp===k.k?'':`${w.jp}의 「${k.k}」 · `)+'한국 훈음은?'}
+  else if(t===4){const k=kPick(w)||w.kanji[0];main.textContent=k.k+(KRJ[k.k]?' → '+KRJ[k.k]:'');main.className='kj';sub.textContent=(w.jp===k.k?'':`${w.jp}의 「${k.k}」 · `)+(KRJ[k.k]?`한국 정자 ${KRJ[k.k]} · `:'')+'한국 훈음은?';qK=k.k}
   else if(t===5){main.textContent=w.ko_hanja;main.className='ko';sub.textContent='한국 한자어 · 같은 한자를 쓰는 일본어는?'}
   const box=$('opts');box.innerHTML='';
   const bs=O.opts.map((x,i)=>{const b=document.createElement('button');b.className='opt'+(O.jp?' jp':'')+(String(x).length>13?' long':'');
    b.innerHTML=esc(x)+(O.sub&&O.sub[x]&&O.sub[x]!==x?`<small>${esc(O.sub[x])}</small>`:'');b.disabled=true;b.dataset.i=i;box.appendChild(b);return b});
-  const cur={w:w.id,t,ans:O.ans,opts:O.opts,re:!!meta.re,check:!!meta.check};window.WG.cur=cur;
+  const cur={w:w.id,t,k:qK,ans:O.ans,opts:O.opts,re:!!meta.re,check:!!meta.check};window.WG.cur=cur;
   let done=false;
   const unlock=()=>{if(!done)bs.forEach(b=>b.disabled=false)};
   if(t===1){
@@ -354,8 +366,9 @@ function ask(w,t,meta){
   bs.forEach((b,i)=>b.onclick=async()=>{
    if(done||b.disabled)return;done=true;bs.forEach(x=>x.disabled=true);
    const ok=O.opts[i]===O.ans;cur.pick=O.opts[i];cur.ok=ok;
-   G.qlog.push({w:w.id,t,ok,re:!!meta.re,check:!!meta.check,n:bs.length,uniq:new Set(O.opts).size,ansIn:O.opts.filter(x=>x===O.ans).length});
-   if(!meta.re){G.first++;if(ok)G.firstOk++}
+   G.qlog.push({w:w.id,t,ok,k:cur.k,bonus:!!meta.bonus,re:!!meta.re,check:!!meta.check,n:bs.length,uniq:new Set(O.opts).size,ansIn:O.opts.filter(x=>x===O.ans).length});
+   if(t===4&&ok&&cur.k)G.kOk.add(cur.k);
+   if(!meta.re&&!(meta.bonus&&!ok)){G.first++;if(ok)G.firstOk++}   // 덤 ⑤ 는 맞을 때만 별 셈에
    if(ok){G.streak++;G.maxStreak=Math.max(G.maxStreak,G.streak);b.disabled=false;b.classList.add('ok');popAt(b,'+1');SFX.ok();vib(12);
     if([3,5,10].includes(G.streak)){streakChip(G.streak);if(G.streak>=5)setTimeout(SFX.hi,250)}}
    else{G.streak=0;b.disabled=false;b.classList.add('ng');const a=bs[O.opts.indexOf(O.ans)];a.disabled=false;a.classList.add('ans');SFX.ng();vib([25,40,25])}
@@ -388,8 +401,9 @@ function showResult(){
  $('rMore').onclick=()=>{openStart(RD.sid,autoPart(RD.sid));history.replaceState(null,'',`?set=${SET}&song=${RD.sid}`);startRound()};
  $('rAgain').onclick=()=>{openStart(RD.sid,RD.part);startRound()};
  $('rPick').onclick=()=>{history.replaceState(null,'',`?set=${SET}`);openPick()};
- $('rSing').onclick=()=>{location.href=`stage.html?set=${encodeURIComponent(SET)}&voice=g2&play=face&song=${encodeURIComponent(RD.sid)}`};
- window.WG.result={star:G.star,pct:G.pct,first:G.first,firstOk:G.firstOk,q:G.q,cap:RD.cap,learned:G.learned.map(w=>w.id),nw:RD.nw.map(w=>w.id),heard:ST.heard,said:ST.said,perWord:{...HEARD},qlog:G.qlog,maxStreak:G.maxStreak}}
+ $('rSing').textContent=EPN?'이야기 이어 가기 ▶':'이 말로 노래하기 ▶';
+ $('rSing').onclick=()=>{location.href=EPN?`episode.html?set=${encodeURIComponent(SET)}&ep=${EPN}&at=bridge`:`stage.html?set=${encodeURIComponent(SET)}&voice=g2&play=face&song=${encodeURIComponent(RD.sid)}`};
+ window.WG.result={star:G.star,pct:G.pct,first:G.first,firstOk:G.firstOk,q:G.q,cap:RD.cap,learned:G.learned.map(w=>w.id),nw:RD.nw.map(w=>w.id),heard:ST.heard,said:ST.said,perWord:{...HEARD},qlog:G.qlog,kAuto:G.kAuto.slice(),maxStreak:G.maxStreak}}
 
 function startRound(){AC();for(const w of [...RD.nw,...RD.checks,...RD.cards])loadBuf(w);runRound()}
 function quit(){if(!RD||!G)return;finish()}
