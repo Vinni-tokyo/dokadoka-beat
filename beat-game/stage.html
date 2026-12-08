@@ -634,7 +634,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st2v';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st2w';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -1843,7 +1843,8 @@ function pickOpen(id){const L=stSet(id),x0=SONGS[L[0]];pickF.c=catOf(x0);if(x0.l
 // ════════ 시작 ════════
 // [여정 N4~N1] 지도 5 + 보스 5 를 한 번에(없는 지역의 파일은 null → 그 지역은 칩에 안 나옴) · 지도 이름: N5 = journey_map.json · 그 외 journey_map_<lv>.json · 보스 = journey_audio/boss_<lv>.json
 const JMAP_FILES=REGIONS.map(r=>r==='N5'?'journey_map.json':`journey_map_${RLV(r)}.json`),BOSS_FILES=REGIONS.map(r=>`journey_audio/boss_${RLV(r)}.json`);
-Promise.all([...JMAP_FILES.map(getJ),getJ('set1/charts.json'),getJ('phrases.json'),...SET_LISTS.map(getJ),...BOSS_FILES.map(getJ),getJ('journey_audio/duo_n5.json'),getJ(PH_BANK),EMP]).then(A=>{EN_MAP=A.pop()||{};const QB=A.pop(),DJ=A.pop(),BJS=A.splice(-REGIONS.length),JMS=A.splice(0,REGIONS.length),[J,Q,...JS]=A;
+Promise.all([...JMAP_FILES.map(getJ),getJ('set1/charts.json'),getJ('phrases.json'),...SET_LISTS.map(getJ),...BOSS_FILES.map(getJ),getJ(/^g\d$/.test(new URLSearchParams(location.search).get('voice')||'')?'try/duo_n5_'+new URLSearchParams(location.search).get('voice')+'.dat':'journey_audio/duo_n5.json')   /* [12-08] 목소리 시험판: ?voice=g1 → try/duo_n5_g1.dat(내용은 JSON · 지금 판은 그대로 · 설치 때 받기 목록에 안 들어가게 .dat) */
+,getJ(PH_BANK),EMP]).then(A=>{EN_MAP=A.pop()||{};const QB=A.pop(),DJ=A.pop(),BJS=A.splice(-REGIONS.length),JMS=A.splice(0,REGIONS.length),[J,Q,...JS]=A;
  JMS.forEach((m,i)=>{if(m&&Array.isArray(m.chapters))JMAPS[REGIONS[i]]=m});
  if(!JMAPS[REG]&&JMAPS.N5)jRegion('N5',1);if(JMAPS[REG]){JMAP=JMAPS[REG];NCH=JMAP.chapters.length}else banner('여정 지도를 못 불러왔어요');   // [홈 W7]
 
