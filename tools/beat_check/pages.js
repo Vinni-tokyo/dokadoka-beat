@@ -35,7 +35,7 @@ module.exports = [
     pad: ['#pop', '#lamps', '#padk', '#padh', '#go'],
     board: ['#mean'],
     pop: ['perfect', 'PERFECT'], song: '반납구' },
-  { name: 'stage',    file: 'beat-game/stage.html',    game: true, sw: true, hold: true, late: true,   // 스테이지 모드(웹 세션 · 본편 엔진) — 공개 전엔 파일이 없어 생략됨
+  { name: 'stage',    file: 'beat-game/stage.html',    tail: 'play=classic', game: true, sw: true, hold: true, late: true,   // 스테이지 모드(웹 세션 · 본편 엔진) — 공개 전엔 파일이 없어 생략됨 · [st46] 기본이 랠리가 된 뒤 이 줄의 장면은 모두 예전 화면(play=classic)으로 — face_·big_·land_ 장면은 꼬리와 상관없이 랠리
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
     pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구',
@@ -76,6 +76,13 @@ module.exports = [
         .map(q => ({ q, root: '#playv', play: true, ready: true, qs: [''] })),
       { q: 'face_res', root: '#result', ready: true, qs: [''], ignore: ['겹침 \\.sub×#rbig'] }],   // 결과 화면의 64px 큰 숫자 글자 상자가 윗줄을 4px 넘는 것(마주 보기와 무관 · 그림은 안 겹침)
     shotQs: ['', 'set=n4-gr-inyou', 'lang=en'] },   // 기본(유키와 보낸 토요일) · 10곡 세트 · 영어 화면(12-05)
+  // [st46] 랠리 = 모든 곡의 기본 놀이(꼬리 없이 연 stage.html): 판 화면(한 곡 · 반납구) + 장면 고정 — 여정 곡 치는 중 · 여정 곡 듣기 마디 · 보스 곡 · 다시 들를 곳 판 · 한 곡만(식당) · 한 곡만 끝마디 · 결과
+  { name: 'stage_rl', file: 'beat-game/stage.html',    game: true, sw: true,
+    pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
+    board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
+    pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구',
+    shots: [...['rlj', 'rljc', 'rlboss', 'rldue', 'rlone', 'rlend'].map(q => ({ q, root: '#playv', play: true, ready: true, qs: [''] })),
+      { q: 'rlres', root: '#result', ready: true, qs: [''], ignore: ['겹침 \\.sub×#rbig'] }] },   // 결과 화면 큰 숫자 글자 상자(face_res 와 같은 까닭)
   { name: 'v10',      file: 'beat-game/v10.html',      game: true, sw: true, hold: true, late: true,   // 새 판 시험(웹 세션 · 4막) — 상자 id 는 본편과 같음 · 4막 장면 고정 주소는 아직 없음
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],

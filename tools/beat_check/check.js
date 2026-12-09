@@ -10,6 +10,7 @@ const ALL = require('./pages.js'), SIZES = ALL.SIZES;
 const PAGES = ALL.filter(p => fs.existsSync(path.join(ROOT, p.file))), SKIP = ALL.filter(p => !PAGES.includes(p)).map(p => p.name);   // 아직 공개 안 된 페이지는 생략
 const MODE = process.argv[2] || 'quick', PORT = process.env.PORT, OUT = process.env.OUT || path.join(__dirname, 'out');
 const BASE = `http://127.0.0.1:${PORT}/`;
+const URL_ = (pg, q = '') => BASE + pg.file + (pg.tail ? (q ? q + '&' : '?') + pg.tail : q);   // [st46] pages.js 의 tail = 모든 주소에 붙일 꼬리(stage 예전 화면 = play=classic)
 const LIM = { judgeMs: 10 };   // 판정 오차 한계(팀 규칙 §5: ≤ 10ms)
 let chromium;
 try { ({ chromium } = require('playwright')); } catch (e) {
@@ -33,7 +34,7 @@ async function openGame(br, pg, w, h, q = '') {
   const ctx = await br.newContext(ctxOpt(w, h));
   await ctx.addInitScript(() => { localStorage.setItem('dkbeat.feel.cur', '"bt"'); localStorage.setItem('dkbeat.feel.bt', JSON.stringify({ feelVer: 2, A: 0, autoFit: 0, Asrc: 'manual' })); });
   const p = await ctx.newPage(); const errs = watchErrors(p);
-  await p.goto(BASE + pg.file + q);
+  await p.goto(URL_(pg, q));
   if (pg.game !== false) await p.waitForFunction(() => typeof SONGS !== 'undefined' && SONGS.length > 0 && typeof info === 'function', null, { timeout: 20000 });   // 판이 없는 페이지(홈)는 곡 목록을 안 기다림
   if (pg.pre) { await p.evaluate(ex => (0, eval)(ex), pg.pre); await p.waitForFunction(() => SONGS.length > 0, null, { timeout: 20000 }); }   // 열자마자 돌릴 식(언어 고르기 등)
   await p.waitForTimeout(300);
@@ -74,7 +75,7 @@ function measure(p, pg) {
 // ── quick ① 4쪽 연기 시험(오류 · 가로 넘침 · 서비스 워커)
 async function smoke(br, pg) {
   const ctx = await br.newContext(ctxOpt(390, 844, true)); const p = await ctx.newPage(); const errs = watchErrors(p); const f = [];
-  await p.goto(BASE + pg.file); await p.waitForTimeout(1200);
+  await p.goto(URL_(pg)); await p.waitForTimeout(1200);
   // 설치 때 받기(5.8MB · 91개)를 11쪽이 한꺼번에 하면 바쁜 기계에선 5~7초 걸림(12-05 재어 봄) → 15초까지 기다림
   const sw = await p.evaluate(() => Promise.race([navigator.serviceWorker ? navigator.serviceWorker.ready.then(r => r.active ? r.active.state : 'none') : 'none', new Promise(r => setTimeout(() => r('none'), 15000))]));
   const w = await p.evaluate(() => document.documentElement.scrollWidth);
@@ -195,7 +196,7 @@ async function lateTap(br, pg, LATE) {
   const ctx = await br.newContext(ctxOpt(390, 844));
   await ctx.addInitScript(() => { localStorage.setItem('dkbeat.feel.cur', '"bt"'); localStorage.setItem('dkbeat.feel.bt', JSON.stringify({ feelVer: 2, A: 0, autoFit: 1, Asrc: 'manual' })); });
   const p = await ctx.newPage(); const errs = watchErrors(p); const f = [];
-  await p.goto(BASE + pg.file);
+  await p.goto(URL_(pg));
   await p.waitForFunction(() => typeof SONGS !== 'undefined' && SONGS.length > 0 && typeof info === 'function', null, { timeout: 20000 });
   if (pg.pre) { await p.evaluate(ex => (0, eval)(ex), pg.pre); await p.waitForFunction(() => SONGS.length > 0, null, { timeout: 20000 }); }
   await p.waitForTimeout(300);
