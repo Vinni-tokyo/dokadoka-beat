@@ -1,0 +1,993 @@
+{
+ "set": "cjm",
+ "day": 1,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p1",
+   "gu": [
+    "g1",
+    "g2"
+   ]
+  },
+  {
+   "id": "p2",
+   "gu": [
+    "g3",
+    "g4"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g1",
+   "han": "天地玄黃",
+   "hunum": "하늘 천 따 지 검을 현 누를 황",
+   "eum": "천지현황",
+   "ko": "하늘은 검고 땅은 누르다",
+   "rhyme": true,
+   "note": "하늘은 아득해서 검게, 땅은 흙빛이라 누렇게 보인다는 말. 『주역』 곤괘의 「天玄而地黃(하늘은 검고 땅은 누렇다)」에서 왔다.",
+   "src": "zhouyi · ws_kypark · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g2",
+   "han": "宇宙洪荒",
+   "hunum": "집 우 집 주 넓을 홍 거칠 황",
+   "eum": "우주홍황",
+   "ko": "우주는 넓고 거칠다",
+   "rhyme": true,
+   "note": "宇는 사방과 위아래(공간), 宙는 옛날부터 지금까지(시간) — 『회남자』. 세상이 처음 생겼을 때 끝없이 넓고 아직 다듬어지지 않았다는 뜻.",
+   "src": "huainan · ws_kypark · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g3",
+   "han": "日月盈昃",
+   "hunum": "날 일 달 월 찰 영 기울 측",
+   "eum": "일월영측",
+   "ko": "해와 달은 차고 기운다",
+   "rhyme": false,
+   "note": "달은 찼다가 이지러지고, 해는 한낮을 지나면 서쪽으로 기운다. 여기서 日은 「날」이 아니라 「해」.",
+   "src": "ws_kypark · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g4",
+   "han": "辰宿列張",
+   "hunum": "별 진 잘 숙 벌릴 렬 베풀 장",
+   "eum": "진수열장",
+   "ko": "별들이 줄지어 펼쳐져 있다",
+   "rhyme": true,
+   "note": "辰宿은 별과 별자리(이십팔수 二十八宿). 별자리 뜻이라 宿을 「수」로 읽어 소리 줄은 「진수열장」. 列은 모음 뒤라 「열」.",
+   "src": "ws_kypark(잘 숙 · 진수열장) · ws_trans · wikt 宿 · 28su · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c001",
+   "k": "天",
+   "hun": "하늘",
+   "eum": "천",
+   "hun_std": "하늘",
+   "strokes": 4,
+   "radical": "大",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "천국",
+     "han": "天國"
+    },
+    {
+     "w": "천재",
+     "han": "天才"
+    },
+    {
+     "w": "천사",
+     "han": "天使"
+    }
+   ],
+   "ja": {
+    "on": [
+     "テン"
+    ],
+    "kun": [
+     "あめ",
+     "あま"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "天気",
+     "kana": "てんき",
+     "ko": "날씨"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (천→テン)",
+   "distract_hun": [
+    "따",
+    "날",
+    "달"
+   ],
+   "distract_eum": [
+    "전",
+    "현",
+    "선"
+   ],
+   "audio": "hanja/audio/c001.mp3",
+   "src": {
+    "hun": "cards · edu1800 · ws_kypark",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "cards · unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c002",
+   "k": "地",
+   "hun": "따",
+   "eum": "지",
+   "hun_std": "땅",
+   "strokes": 6,
+   "radical": "土",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "지구",
+     "han": "地球"
+    },
+    {
+     "w": "지도",
+     "han": "地圖"
+    },
+    {
+     "w": "지하철",
+     "han": "地下鐵"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チ",
+     "ジ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "地図",
+     "kana": "ちず",
+     "ko": "지도"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (지→チ)",
+   "distract_hun": [
+    "하늘",
+    "집",
+    "별"
+   ],
+   "distract_eum": [
+    "시",
+    "치",
+    "주"
+   ],
+   "note": "「따」는 「땅」의 옛말. 가락은 전통대로 「따 지」, 현대 대표 훈은 「땅 지」 — 둘 다 정답.",
+   "audio": "hanja/audio/c002.mp3",
+   "src": {
+    "hun": "plan(따) · wikt_tta(따=땅의 옛말) · edu1800·cards(땅)",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "cards · unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c003",
+   "k": "玄",
+   "hun": "검을",
+   "eum": "현",
+   "hun_std": "검을",
+   "strokes": 5,
+   "radical": "玄",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "현관",
+     "han": "玄關"
+    },
+    {
+     "w": "현미",
+     "han": "玄米"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゲン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "玄関",
+     "kana": "げんかん",
+     "ko": "현관"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ·ガ행 (현→ゲン)",
+   "distract_hun": [
+    "누를",
+    "거칠",
+    "넓을"
+   ],
+   "distract_eum": [
+    "천",
+    "연",
+    "헌"
+   ],
+   "audio": "hanja/audio/c003.mp3",
+   "src": {
+    "hun": "cards · edu1800 · ws_kypark",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "cards · unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c004",
+   "k": "黃",
+   "hun": "누를",
+   "eum": "황",
+   "hun_std": "누를",
+   "strokes": 12,
+   "radical": "黃",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "황금",
+     "han": "黃金"
+    },
+    {
+     "w": "황토",
+     "han": "黃土"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ",
+     "オウ"
+    ],
+    "kun": [
+     "き",
+     "こ"
+    ],
+    "joyo": true,
+    "form": "黄",
+    "word": {
+     "jp": "黄色",
+     "kana": "きいろ",
+     "ko": "노란색"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ · ㅎ → カ행 (황→コウ)",
+   "distract_hun": [
+    "검을",
+    "넓을",
+    "찰"
+   ],
+   "distract_eum": [
+    "홍",
+    "왕",
+    "항"
+   ],
+   "note": "한국 정자 黃 은 12획. 일본 글자 黄(11획)과 모양이 다름. 「누르다」 = 누렇다.",
+   "audio": "hanja/audio/c004.mp3",
+   "src": {
+    "hun": "cards(黄 → 黃) · edu1800 · ws_kypark",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan 黃 kTotalStrokes 12 · wikt 黃 「총 12획」 (cards 의 11 은 일본 黄)",
+    "ja": "cards · unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c005",
+   "k": "宇",
+   "hun": "집",
+   "eum": "우",
+   "hun_std": "집",
+   "strokes": 6,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "우주",
+     "han": "宇宙"
+    },
+    {
+     "w": "우주선",
+     "han": "宇宙船"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "宇宙",
+     "kana": "うちゅう",
+     "ko": "우주"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (우→ウ)",
+   "distract_hun": [
+    "하늘",
+    "별",
+    "날"
+   ],
+   "distract_eum": [
+    "주",
+    "오",
+    "유"
+   ],
+   "audio": "hanja/audio/c005.mp3",
+   "src": {
+    "hun": "edu1800 · ws_kypark (cards 에 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c006",
+   "k": "宙",
+   "hun": "집",
+   "eum": "주",
+   "hun_std": "집",
+   "strokes": 8,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "우주",
+     "han": "宇宙"
+    },
+    {
+     "w": "우주인",
+     "han": "宇宙人"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チュウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "宇宙人",
+     "kana": "うちゅうじん",
+     "ko": "외계인"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "하늘",
+    "따",
+    "달"
+   ],
+   "distract_eum": [
+    "우",
+    "추",
+    "조"
+   ],
+   "note": "宇 와 훈이 같다(집 우 · 집 주) — 소리로 가른다.",
+   "audio": "hanja/audio/c006.mp3",
+   "src": {
+    "hun": "edu1800 · wikt · ws_kypark (cards 에 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · wikt",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c007",
+   "k": "洪",
+   "hun": "넓을",
+   "eum": "홍",
+   "hun_std": "넓을",
+   "alt": "큰물 홍 (교육용 목록에 「넓을/큰물」 둘 다)",
+   "strokes": 9,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "홍수",
+     "han": "洪水"
+    },
+    {
+     "w": "홍길동",
+     "han": "洪吉童"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "洪水",
+     "kana": "こうずい",
+     "ko": "홍수"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ · ㅎ → カ행 (홍→コウ)",
+   "distract_hun": [
+    "거칠",
+    "찰",
+    "검을"
+   ],
+   "distract_eum": [
+    "황",
+    "공",
+    "형"
+   ],
+   "audio": "hanja/audio/c007.mp3",
+   "src": {
+    "hun": "edu1800 · ws_kypark (cards 에 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · wikt",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접 · kowiki(洪吉童)",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c008",
+   "k": "荒",
+   "hun": "거칠",
+   "eum": "황",
+   "hun_std": "거칠",
+   "strokes": 10,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "황당",
+     "han": "荒唐"
+    },
+    {
+     "w": "황무지",
+     "han": "荒蕪地"
+    },
+    {
+     "w": "황폐",
+     "han": "荒廢"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [
+     "あらい",
+     "あれる",
+     "あらす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "荒い",
+     "kana": "あらい",
+     "ko": "거칠다"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ · ㅎ → カ행 (황→コウ)",
+   "distract_hun": [
+    "넓을",
+    "누를",
+    "기울"
+   ],
+   "distract_eum": [
+    "홍",
+    "왕",
+    "광"
+   ],
+   "note": "한국 사전은 艹 를 4획으로 세어 총 10획(일본·Unihan 은 9획).",
+   "audio": "hanja/audio/c008.mp3",
+   "src": {
+    "hun": "cards · edu1800 · ws_kypark",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "wikt 荒 「총 10획」 (unihan·cards 9 = 일본식)",
+    "ja": "cards · unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c009",
+   "k": "日",
+   "hun": "날",
+   "eum": "일",
+   "hun_std": "날",
+   "strokes": 4,
+   "radical": "日",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "일요일",
+     "han": "日曜日"
+    },
+    {
+     "w": "생일",
+     "han": "生日"
+    },
+    {
+     "w": "매일",
+     "han": "每日"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ニチ",
+     "ジツ"
+    ],
+    "kun": [
+     "ひ",
+     "か"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "日曜日",
+     "kana": "にちようび",
+     "ko": "일요일"
+    }
+   },
+   "ja_rule": "ㄹ받침 → チ (일→ニチ)",
+   "distract_hun": [
+    "달",
+    "별",
+    "하늘"
+   ],
+   "distract_eum": [
+    "월",
+    "인",
+    "실"
+   ],
+   "note": "천자문 이 구(日月盈昃)에선 「해」라는 뜻.",
+   "audio": "hanja/audio/c009.mp3",
+   "src": {
+    "hun": "cards · edu1800 · ws_kypark",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "cards · unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c010",
+   "k": "月",
+   "hun": "달",
+   "eum": "월",
+   "hun_std": "달",
+   "strokes": 4,
+   "radical": "月",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "월요일",
+     "han": "月曜日"
+    },
+    {
+     "w": "월급",
+     "han": "月給"
+    },
+    {
+     "w": "세월",
+     "han": "歲月"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゲツ",
+     "ガツ"
+    ],
+    "kun": [
+     "つき"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "月曜日",
+     "kana": "げつようび",
+     "ko": "월요일"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (월→ゲツ)",
+   "distract_hun": [
+    "날",
+    "별",
+    "찰"
+   ],
+   "distract_eum": [
+    "일",
+    "열",
+    "원"
+   ],
+   "audio": "hanja/audio/c010.mp3",
+   "src": {
+    "hun": "cards · edu1800 · ws_kypark",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "cards · unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c011",
+   "k": "盈",
+   "hun": "찰",
+   "eum": "영",
+   "hun_std": "찰",
+   "strokes": 9,
+   "radical": "皿",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "영덕",
+     "han": "盈德"
+    }
+   ],
+   "ja": {
+    "on": [
+     "エイ"
+    ],
+    "kun": [
+     "みちる"
+    ],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → イ (영→エイ)",
+   "distract_hun": [
+    "기울",
+    "넓을",
+    "벌릴"
+   ],
+   "distract_eum": [
+    "양",
+    "명",
+    "형"
+   ],
+   "note": "옛 글(교육용 1800·일본 상용한자 밖). 흔한 낱말이 적다 — 지명 영덕(盈德)이 가장 친숙.",
+   "audio": "hanja/audio/c011.mp3",
+   "src": {
+    "hun": "wikt 盈 · ws_kypark (cards·edu1800 에 없음)",
+    "eum": "unihan kHangul · wikt",
+    "strokes_radical": "unihan · wikt",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ko_words": "kowiki(盈德郡)",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c012",
+   "k": "昃",
+   "hun": "기울",
+   "eum": "측",
+   "hun_std": "기울",
+   "strokes": 8,
+   "radical": "日",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ソク",
+     "ショク"
+    ],
+    "kun": [
+     "かたむく"
+    ],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (측→ソク)",
+   "distract_hun": [
+    "찰",
+    "거칠",
+    "잘"
+   ],
+   "distract_eum": [
+    "즉",
+    "칙",
+    "색"
+   ],
+   "note": "옛 글(교육용 1800·일본 상용한자 밖). 흔한 한국어 한자어가 없어 낱말 칸을 비움.",
+   "audio": "hanja/audio/c012.mp3",
+   "src": {
+    "hun": "wikt 昃 · ws_kypark (cards·edu1800 에 없음)",
+    "eum": "unihan kHangul · wikt",
+    "strokes_radical": "unihan · wikt",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c013",
+   "k": "辰",
+   "hun": "별",
+   "eum": "진",
+   "hun_std": "별",
+   "alt": "때 신 — 생신(生辰)은 「신」",
+   "strokes": 7,
+   "radical": "辰",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "임진왜란",
+     "han": "壬辰倭亂"
+    },
+    {
+     "w": "생신",
+     "han": "生辰"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シン"
+    ],
+    "kun": [
+     "たつ"
+    ],
+    "joyo": false,
+    "jinmei": true,
+    "word": {
+     "jp": "辰年",
+     "kana": "たつどし",
+     "ko": "용의 해(용띠 해)"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (진→シン)",
+   "distract_hun": [
+    "달",
+    "날",
+    "잘"
+   ],
+   "distract_eum": [
+    "친",
+    "전",
+    "장"
+   ],
+   "note": "소리가 둘: 별 진(임진왜란 壬辰) · 때 신(생신 生辰). 일본어 たつ = 십이지의 용.",
+   "audio": "hanja/audio/c013.mp3",
+   "src": {
+    "hun": "edu1800 · wikt · ws_kypark (cards 에 없음)",
+    "eum": "unihan kHangul(진·신) · wikt",
+    "strokes_radical": "unihan · wikt",
+    "ja": "unihan kJapanese · kJinmeiyoKanji",
+    "ko_words": "직접 · kowiki(壬辰倭亂)",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c014",
+   "k": "宿",
+   "hun": "잘",
+   "eum": "숙",
+   "hun_std": "잘",
+   "alt": "별자리 수 — 이 구(辰宿)의 뜻",
+   "eum_in_verse": "수",
+   "strokes": 11,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "숙제",
+     "han": "宿題"
+    },
+    {
+     "w": "숙소",
+     "han": "宿所"
+    },
+    {
+     "w": "하숙",
+     "han": "下宿"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュク"
+    ],
+    "kun": [
+     "やど",
+     "やどる",
+     "やどす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "宿題",
+     "kana": "しゅくだい",
+     "ko": "숙제"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (숙→シュク)",
+   "distract_hun": [
+    "찰",
+    "베풀",
+    "기울"
+   ],
+   "distract_eum": [
+    "축",
+    "속",
+    "죽"
+   ],
+   "note": "별자리 뜻일 때는 「수」(이십팔수 二十八宿). 그래서 소리 줄은 「진수열장」. 가락(훈음)은 전통·교육용대로 「잘 숙」.",
+   "audio": "hanja/audio/c014.mp3",
+   "src": {
+    "hun": "cards · edu1800 · ws_kypark · wikt 宿(자다/별자리 · 숙/수) · 28su",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "cards · unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c015",
+   "k": "列",
+   "hun": "벌릴",
+   "eum": "렬",
+   "hun_std": "벌일",
+   "eum_in_verse": "열",
+   "strokes": 6,
+   "radical": "刀",
+   "radical_shape": "刂",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "열차",
+     "han": "列車"
+    },
+    {
+     "w": "행렬",
+     "han": "行列"
+    },
+    {
+     "w": "진열",
+     "han": "陳列"
+    }
+   ],
+   "ja": {
+    "on": [
+     "レツ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "列車",
+     "kana": "れっしゃ",
+     "ko": "열차"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (렬→レツ)",
+   "distract_hun": [
+    "베풀",
+    "찰",
+    "잘"
+   ],
+   "distract_eum": [
+    "련",
+    "률",
+    "령"
+   ],
+   "note": "가락은 「벌릴 렬」, 교육용 대표 훈은 「벌일 렬」(벌이다 = 늘어놓다). 소리 줄 「진수열장」에선 모음 뒤라 「열」. 열차(列車)·진열(陳列)은 「열」, 행렬(行列)은 「렬」.",
+   "audio": "hanja/audio/c015.mp3",
+   "src": {
+    "hun": "plan · cards(벌릴 렬) · edu1800(벌일 렬) · ws_kypark(벌일 열)",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "cards · unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c016",
+   "k": "張",
+   "hun": "베풀",
+   "eum": "장",
+   "hun_std": "베풀",
+   "strokes": 11,
+   "radical": "弓",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "주장",
+     "han": "主張"
+    },
+    {
+     "w": "긴장",
+     "han": "緊張"
+    },
+    {
+     "w": "출장",
+     "han": "出張"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョウ"
+    ],
+    "kun": [
+     "はる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "出張",
+     "kana": "しゅっちょう",
+     "ko": "출장"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (장→チョウ)",
+   "distract_hun": [
+    "벌릴",
+    "잘",
+    "넓을"
+   ],
+   "distract_eum": [
+    "정",
+    "창",
+    "쟁"
+   ],
+   "note": "이십팔수의 하나이기도 하다(장수 張宿).",
+   "audio": "hanja/audio/c016.mp3",
+   "src": {
+    "hun": "cards · edu1800 · ws_kypark",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "cards · unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)",
+    "note": "28su"
+   }
+  }
+ ],
+ "sources": {
+  "cards": "~/work/dokadoka-cards/kanji-cards/src/dict.json · Kanji1021-Cards.html (훈음·획수·부수·일본어 음훈)",
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJoyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (교육용 대표 훈음 — 현대 훈 hun_std 의 근거)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (구 훈음 줄 · 소리 줄 「진수열장」)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (소리 줄 「천지현황 … 진수열장」)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (宿 숙/수 · 荒 총 10획 · 黃 총 12획 · 盈·昃 훈음)",
+  "wikt_tta": "https://ko.wiktionary.org/wiki/따 (「'땅'의 옛말」)",
+  "28su": "https://ko.wikipedia.org/wiki/이십팔수 (二十八宿 · 장수 張宿)",
+  "zhouyi": "https://zh.wikisource.org/wiki/周易/坤 (「天玄而地黃」)",
+  "huainan": "https://zh.wikisource.org/wiki/淮南子/齊俗訓 (「往古來今謂之宙，四方上下謂之宇」)",
+  "kowiki": "https://ko.wikipedia.org/wiki/영덕군 · 홍길동전 · 임진왜란 (낱말 한자 확인)",
+  "plan": "CHEONJAMUN_GAME_PLAN_2026-12-09.md §7 (가락용 전통 훈 「따 지」 「벌릴 렬」)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·오답·규칙 문구·낱말 고르기)"
+ }
+}
