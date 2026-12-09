@@ -49,9 +49,9 @@ function clinic(g,G,o){const r=room(g,G,{col:CLINIC,time:o.time}),{W,GY,ft,wa}=r
 }
 
 // 전화 곡 왼쪽: 서둘러 가는 길(아침 거리 · 해 한 번 · 늦었음을 알리는 거리 시계)
-function street(g,G,o){const x0=o.x0,x1=o.x1,W=x1-x0,GY=G.GY,Hh=Math.ceil(G.Hd)+1,ME=G.ME,O='#6d5f78';
+function street(g,G,o){const dp=!!(o.deep&&G.deep),x0=o.x0,x1=o.x1,W=x1-x0,GY=dp?Math.round(G.deep.fy):G.GY,Hh=Math.ceil(G.Hd)+1,ME=G.ME,O='#6d5f78';
  const sk=['#8fd0f8','#a7dbfb','#c3e7fd','#ddf2ff'],hz=GY-58;P(g,sk[0],x0,0,W,Math.max(1,hz-60));for(let i=1;i<4;i++){const y=hz-60+(i-1)*15;P(g,sk[i],x0,y,W,i===3?GY-10-y:15)}
- const sy=Math.max(14,GY-150),sx=x0+Math.round(W*.72);disc(g,sx,sy,10,'#f5c46a');disc(g,sx,sy,8,'#ffe9a8');   // 해(한 번)
+ const sy=Math.max(dp?(G.band||0)/(G.k||1)+14:14,GY-150),sx=x0+Math.round(W*(dp?.5:.72));disc(g,sx,sy,10,'#f5c46a');disc(g,sx,sy,8,'#ffe9a8');   // 해(한 번)
  disc(g,x0+W*.22,sy+18,4,'#ffffff');disc(g,x0+W*.22+6,sy+16,5,'#ffffff');disc(g,x0+W*.22+12,sy+18,4,'#ffffff');
  // 집 줄(파스텔 · 지붕 2톤)
  const hs=[['#e2b98c','#c9644f'],['#b4cf9e','#5a86a8'],['#dca8a8','#7f62a0'],['#c3b5e0','#c9644f']];let x=x0-10+((ME*3)%14),i=0;
@@ -61,11 +61,12 @@ function street(g,G,o){const x0=o.x0,x1=o.x1,W=x1-x0,GY=G.GY,Hh=Math.ceil(G.Hd)+
  P(g,'#5f9a52',x0,GY-45,W,35);P(g,'#74b064',x0,GY-44,W,33);for(let xx=x0-4+((ME*5)%9);xx<x1;xx+=9){disc(g,xx,GY-45,4,'#74b064');P(g,'#86c174',xx-2,GY-47,3,1)}for(let xx=x0+((ME*3)%7),j=0;xx<x1;xx+=7,j++)P(g,'#679f59',xx,GY-38+(j%3)*8,2,2);P(g,'#5f9a52',x0,GY-12,W,2);
  // 보도 · 연석 · 차도(맨 아랫줄 한 가지 색)
  P(g,'#c7bba6',x0,GY-10,W,14);for(let xx=x0+((ME*2)%10);xx<x1;xx+=10)P(g,'#b7ab96',xx,GY-10,1,14);P(g,'#b7ab96',x0,GY-4,W,1);
- P(g,'#a59a8a',x0,GY+4,W,3);P(g,'#8f8b96',x0,GY+7,W,Hh-GY-7);for(let xx=x0+4;xx<x1;xx+=22)P(g,'#e9e6f0',xx,GY+20,10,2);P(g,'#8f8b96',x0,Hh-2,W,2);
+ if(dp){P(g,'#bdb5cc',x0,GY+4,W,Hh-GY-4);const yH=G.deep.yH;for(let k=1;k<40;k++){const y=Math.round(yH+(GY+4-yH)*Math.pow(1.18,k));if(y>=Hh)break;P(g,'#aea6bf',x0,y,W,1)}P(g,'#a59a8a',x0,GY+4,W,2)}   // [st44 원근 랠리] 상대가 선 먼 줄 뒤로 거리 · 앞은 광장 바닥(먼 줄부터 원근으로 벌어지는 타일 줄)
+ else{P(g,'#a59a8a',x0,GY+4,W,3);P(g,'#8f8b96',x0,GY+7,W,Hh-GY-7);for(let xx=x0+4;xx<x1;xx+=22)P(g,'#e9e6f0',xx,GY+20,10,2);P(g,'#8f8b96',x0,Hh-2,W,2)}
  // 거리 시계(바늘 10시 5분 · 전화선 바로 왼쪽 — 내 몸 바깥은 전화기 자리라 비움)
  const cx=x1-12;P(g,O,cx-1,GY-62,3,52);P(g,'#b9bfcc',cx,GY-62,1,52);disc(g,cx,GY-68,7,O);disc(g,cx,GY-68,6,'#ffffff');P(g,K,cx,GY-73,1,5);P(g,K,cx-4,GY-69,4,1);P(g,K,cx,GY-68,1,1);
  // 서두름 줄(내 등 뒤 · 흰 줄 3개)
- for(const [dy,w] of [[-40,10],[-30,14],[-20,8]])P(g,'#ffffffb0',Math.max(x0+2,ME-26-w),GY+dy,w,1)}
+ if(!dp)for(const [dy,w] of [[-40,10],[-30,14],[-20,8]])P(g,'#ffffffb0',Math.max(x0+2,ME-26-w),GY+dy,w,1)}
 
 // 전화 곡 오른쪽: 약속 장소 = 역 앞(서늘한 색 · 시계 · 기차 그림 간판)
 function station(g,G,o){const x0=o.x0,x1=o.x1,W=x1-x0,GY=G.GY,Hh=Math.ceil(G.Hd)+1,PT=G.PT,O='#8a84a8';
@@ -85,7 +86,7 @@ function station(g,G,o){const x0=o.x0,x1=o.x1,W=x1-x0,GY=G.GY,Hh=Math.ceil(G.Hd)
 
 const PLACES={
  clinic:{draw:(g,G,o)=>clinic(g,G,o)},
- phone:{draw:(g,G,o)=>{const m=Math.round(G.telX),W=Math.ceil(G.Wd)+1;
+ phone:{draw:(g,G,o)=>{const m=Math.round(G.telX),W=Math.ceil(G.Wd)+1;if(G.deep&&m>=W){street(g,G,{x0:0,x1:W,deep:1});return}   // [st44] 원근 랠리: 통화 창 없이 거리 한 장(먼 줄 = 상대 발)
   g.save();g.beginPath();g.rect(0,0,m,Math.ceil(G.Hd)+1);g.clip();street(g,G,{x0:0,x1:m});g.restore();
   g.save();g.beginPath();g.rect(m,0,W-m,Math.ceil(G.Hd)+1);g.clip();station(g,G,{x0:m,x1:W});g.restore()},two:true},
 };

@@ -71,6 +71,9 @@ module.exports = [
       // 진짜 랠리(st43 · 상대와 주고받기 · 게임 중 뒷모습 · 위 띠 한두 줄): 상대가 쳐 보내는 순간 · 공이 나에게 오는 중 · 내가 친 공이 상대에게 가는 중 · 좁은 간격(연타 공)
       ...['rally_send', 'rally_mid', 'rally_back', 'rally_short'].map(k => 'face_rk_' + k)
         .map(q => ({ q, root: '#playv', play: true, ready: true, qs: [''] })),
+      // 전화 곡 원근 랠리(st44 · 통화 창 대신 코트 깊은 곳에 친구 · 둘 다 귀에 휴대폰 · 거리 배경): 쳐 보냄 · 오는 중 · 내가 친 공
+      ...['rally_send', 'rally_mid', 'rally_back'].map(k => 'face_tel_rk_' + k)
+        .map(q => ({ q, root: '#playv', play: true, ready: true, qs: [''] })),
       { q: 'face_res', root: '#result', ready: true, qs: [''], ignore: ['겹침 \\.sub×#rbig'] }],   // 결과 화면의 64px 큰 숫자 글자 상자가 윗줄을 4px 넘는 것(마주 보기와 무관 · 그림은 안 겹침)
     shotQs: ['', 'set=n4-gr-inyou', 'lang=en'] },   // 기본(유키와 보낸 토요일) · 10곡 세트 · 영어 화면(12-05)
   { name: 'v10',      file: 'beat-game/v10.html',      game: true, sw: true, hold: true, late: true,   // 새 판 시험(웹 세션 · 4막) — 상자 id 는 본편과 같음 · 4막 장면 고정 주소는 아직 없음
