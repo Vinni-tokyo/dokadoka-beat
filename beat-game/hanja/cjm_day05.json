@@ -1,0 +1,996 @@
+{
+ "set": "cjm",
+ "day": 5,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p9",
+   "gu": [
+    "g17",
+    "g18"
+   ]
+  },
+  {
+   "id": "p10",
+   "gu": [
+    "g19",
+    "g20"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g17",
+   "han": "海鹹河淡",
+   "hunum": "바다 해 짤 함 물 하 맑을 담",
+   "eum": "해함하담",
+   "ko": "바닷물은 짜고 강물은 싱겁다",
+   "rhyme": false,
+   "note": "河는 본디 황하, 淡은 여기서 「싱겁다(짜지 않다)」. 짠 바다와 싱거운 강을 맞세웠다.",
+   "src": "ws_kypark(해함하담) · ws_trans · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g18",
+   "han": "鱗潛羽翔",
+   "hunum": "비늘 린 잠길 잠 깃 우 날 상",
+   "eum": "인잠우상",
+   "ko": "비늘 달린 물고기는 물속에 잠기고 깃 달린 새는 하늘을 난다",
+   "rhyme": true,
+   "note": "鱗(비늘)은 물고기, 羽(깃)은 새를 가리킨다. 구 머리 鱗은 「인」으로 읽어 소리 줄은 「인잠우상」.",
+   "src": "ws_kypark(인잠우상) · yuga · ws_trans · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g19",
+   "han": "龍師火帝",
+   "hunum": "용 룡 스승 사 불 화 임금 제",
+   "eum": "용사화제",
+   "ko": "용으로 벼슬 이름을 붙인 임금과 불의 임금",
+   "rhyme": false,
+   "note": "『좌전』: 태호(복희)는 용으로 벼슬 이름을 붙여 「용사」, 염제(신농)는 불로 붙여 「화사」라 했다. 그래서 龍師 = 복희, 火帝 = 신농으로 푸는 풀이가 많다.",
+   "src": "zuozhuan · ws_kypark(용사화제 · 복희·신농 주석) · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g20",
+   "han": "鳥官人皇",
+   "hunum": "새 조 벼슬 관 사람 인 임금 황",
+   "eum": "조관인황",
+   "ko": "새 이름으로 벼슬을 붙인 임금과 사람의 임금",
+   "rhyme": true,
+   "note": "『좌전』: 소호는 봉황이 날아온 해에 왕이 되어 새 이름으로 벼슬을 붙였다(鳥官). 人皇은 옛 세 임금(삼황)의 하나 — 누구인지는 풀이가 갈린다(위키문헌 번역은 황제 헌원).",
+   "src": "zuozhuan · ws_kypark(조관인황 · 소호·황제헌원 주석) · ws_trans · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c065",
+   "k": "海",
+   "hun": "바다",
+   "eum": "해",
+   "hun_std": "바다",
+   "strokes": 10,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "해외",
+     "han": "海外"
+    },
+    {
+     "w": "해변",
+     "han": "海邊"
+    },
+    {
+     "w": "해군",
+     "han": "海軍"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カイ"
+    ],
+    "kun": [
+     "うみ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "海外",
+     "kana": "かいがい",
+     "ko": "해외"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ행 (해→カイ)",
+   "distract_hun": [
+    "물",
+    "짤",
+    "비늘"
+   ],
+   "distract_eum": [
+    "하",
+    "회",
+    "혜"
+   ],
+   "audio": "hanja/audio/c065.mp3",
+   "src": {
+    "hun": "ws_seokbong(바다 ᄒᆡ) · edu1800 · cafe_hosieun",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c066",
+   "k": "鹹",
+   "hun": "짤",
+   "eum": "함",
+   "hun_std": "짤",
+   "strokes": 20,
+   "radical": "鹵",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "함수호",
+     "han": "鹹水湖"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン"
+    ],
+    "kun": [
+     "しおからい"
+    ],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅁ받침 → ン · ㅎ → カ행 (함→カン)",
+   "distract_hun": [
+    "맑을",
+    "바다",
+    "잠길"
+   ],
+   "distract_eum": [
+    "감",
+    "한",
+    "염"
+   ],
+   "note": "옛 글(교육용 1800·일본 상용한자 밖). 「짜다」는 뜻. 지리 낱말 함수호(鹹水湖 · 짠물 호수)에 남아 있다.",
+   "audio": "hanja/audio/c066.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄧᆞᆯ 함) · wikt 鹹(짜다) · cafe_hosieun",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ko_words": "wikt 鹹(鹹水湖)",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c067",
+   "k": "河",
+   "hun": "물",
+   "eum": "하",
+   "hun_std": "물",
+   "alt": "강 하 (위키낱말사전 훈 · 이 구의 뜻)",
+   "strokes": 8,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "하천",
+     "han": "河川"
+    },
+    {
+     "w": "운하",
+     "han": "運河"
+    },
+    {
+     "w": "은하",
+     "han": "銀河"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [
+     "かわ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "河川",
+     "kana": "かせん",
+     "ko": "하천"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ행 (하→カ)",
+   "distract_hun": [
+    "바다",
+    "맑을",
+    "깃"
+   ],
+   "distract_eum": [
+    "해",
+    "가",
+    "호"
+   ],
+   "note": "이 구에선 「강물」, 본디 황하(黃河). 석봉본 옛 새김은 「ᄀᆞᄅᆞᆷ(가람 = 강의 옛말) 하」.",
+   "audio": "hanja/audio/c067.mp3",
+   "src": {
+    "hun": "edu1800(물) · cafe_hosieun(물) · ws_seokbong(ᄀᆞᄅᆞᆷ) · wikt 河(강)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c068",
+   "k": "淡",
+   "hun": "맑을",
+   "eum": "담",
+   "hun_std": "맑을",
+   "alt": "묽을 담 (이 구의 뜻: 싱겁다)",
+   "strokes": 11,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "담수",
+     "han": "淡水"
+    },
+    {
+     "w": "냉담",
+     "han": "冷淡"
+    },
+    {
+     "w": "담백",
+     "han": "淡白"
+    }
+   ],
+   "ja": {
+    "on": [
+     "タン"
+    ],
+    "kun": [
+     "あわい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "冷淡",
+     "kana": "れいたん",
+     "ko": "냉담"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (담→タン)",
+   "distract_hun": [
+    "짤",
+    "물",
+    "날"
+   ],
+   "distract_eum": [
+    "함",
+    "단",
+    "남"
+   ],
+   "note": "이 구에선 「싱겁다(짜지 않다)」 — 짠 바다와 맞선다. 담수(淡水) = 민물.",
+   "audio": "hanja/audio/c068.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄆᆞᆯ글 담) · wikt 淡(맑다) · cafe_hosieun(묽다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c069",
+   "k": "鱗",
+   "hun": "비늘",
+   "eum": "린",
+   "hun_std": "비늘",
+   "eum_in_verse": "인",
+   "strokes": 23,
+   "radical": "魚",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "역린",
+     "han": "逆鱗"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リン"
+    ],
+    "kun": [
+     "うろこ"
+    ],
+    "joyo": false,
+    "jinmei": true,
+    "word": {
+     "jp": "鱗",
+     "kana": "うろこ",
+     "ko": "비늘"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (린→リン)",
+   "distract_hun": [
+    "깃",
+    "바다",
+    "새"
+   ],
+   "distract_eum": [
+    "란",
+    "륜",
+    "임"
+   ],
+   "note": "옛 글(교육용 1800 밖). 구 머리라 소리 줄은 「인잠우상」. 역린(逆鱗 · 용의 거꾸로 난 비늘)에 남아 있다.",
+   "audio": "hanja/audio/c069.mp3",
+   "src": {
+    "hun": "ws_seokbong(비ᄂᆞᆯ 린) · wikt 鱗 · cafe_hosieun",
+    "eum": "unihan kHangul(린·인) · ws_kypark·yuga(인잠우상)",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c070",
+   "k": "潛",
+   "hun": "잠길",
+   "eum": "잠",
+   "hun_std": "잠길",
+   "strokes": 15,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "잠수",
+     "han": "潛水"
+    },
+    {
+     "w": "잠재력",
+     "han": "潛在力"
+    },
+    {
+     "w": "잠복",
+     "han": "潛伏"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セン"
+    ],
+    "kun": [
+     "ひそむ"
+    ],
+    "joyo": true,
+    "form": "潜",
+    "word": {
+     "jp": "潜水",
+     "kana": "せんすい",
+     "ko": "잠수"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (잠→セン)",
+   "distract_hun": [
+    "날",
+    "짤",
+    "맑을"
+   ],
+   "distract_eum": [
+    "참",
+    "담",
+    "함"
+   ],
+   "audio": "hanja/audio/c070.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄌᆞᆷ길 ᄌᆞᆷ) · cafe_hosieun",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese (潛) · kJoyoKanji (潜)",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c071",
+   "k": "羽",
+   "hun": "깃",
+   "eum": "우",
+   "hun_std": "깃",
+   "strokes": 6,
+   "radical": "羽",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "우모",
+     "han": "羽毛"
+    },
+    {
+     "w": "우화",
+     "han": "羽化"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ウ"
+    ],
+    "kun": [
+     "は",
+     "はね"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "羽",
+     "kana": "はね",
+     "ko": "깃털 · 날개"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (우→ウ)",
+   "distract_hun": [
+    "비늘",
+    "날",
+    "새"
+   ],
+   "distract_eum": [
+    "오",
+    "유",
+    "수"
+   ],
+   "audio": "hanja/audio/c071.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(짓 우) · cafe_hosieun",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c072",
+   "k": "翔",
+   "hun": "날",
+   "eum": "상",
+   "hun_std": "날",
+   "strokes": 12,
+   "radical": "羽",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "비상",
+     "han": "飛翔"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [
+     "かける",
+     "とぶ"
+    ],
+    "joyo": false,
+    "jinmei": true,
+    "word": {
+     "jp": "飛翔",
+     "kana": "ひしょう",
+     "ko": "비상(높이 날아오름)"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (상→ショウ)",
+   "distract_hun": [
+    "깃",
+    "잠길",
+    "불"
+   ],
+   "distract_eum": [
+    "장",
+    "양",
+    "생"
+   ],
+   "note": "옛 글(교육용 1800 밖). 날개를 펴고 높이 난다는 뜻. 비상(飛翔)에 남아 있다.",
+   "audio": "hanja/audio/c072.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄂᆞᆯ 샹) · cafe_hosieun(높이 날다) · wikt 翔(날개)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c073",
+   "k": "龍",
+   "hun": "용",
+   "eum": "룡",
+   "hun_std": "용",
+   "eum_in_verse": "용",
+   "strokes": 16,
+   "radical": "龍",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "공룡",
+     "han": "恐龍"
+    },
+    {
+     "w": "용궁",
+     "han": "龍宮"
+    },
+    {
+     "w": "청룡",
+     "han": "靑龍"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リュウ"
+    ],
+    "kun": [
+     "たつ"
+    ],
+    "joyo": true,
+    "form": "竜",
+    "word": {
+     "jp": "恐竜",
+     "kana": "きょうりゅう",
+     "ko": "공룡"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (룡→リュウ)",
+   "distract_hun": [
+    "새",
+    "스승",
+    "불"
+   ],
+   "distract_eum": [
+    "롱",
+    "동",
+    "랑"
+   ],
+   "note": "석봉본 옛 새김은 「미르 룡」(미르 = 용의 옛말). 구 머리라 소리 줄은 「용사화제」. 일본 상용 글자는 竜.",
+   "audio": "hanja/audio/c073.mp3",
+   "src": {
+    "hun": "edu1800 · cafe_hosieun · ws_seokbong(미르 룡) · wikt 龍(용·미르)",
+    "eum": "unihan kHangul(룡·용) · ws_kypark·yuga(용사화제)",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese (龍) · kJoyoKanji (竜)",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c074",
+   "k": "師",
+   "hun": "스승",
+   "eum": "사",
+   "hun_std": "스승",
+   "strokes": 10,
+   "radical": "巾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "교사",
+     "han": "敎師"
+    },
+    {
+     "w": "의사",
+     "han": "醫師"
+    },
+    {
+     "w": "목사",
+     "han": "牧師"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "教師",
+     "kana": "きょうし",
+     "ko": "교사"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "임금",
+    "벼슬",
+    "사람"
+   ],
+   "distract_eum": [
+    "시",
+    "수",
+    "자"
+   ],
+   "note": "이 구에선 「벼슬 이름」 — 용 이름으로 벼슬을 붙였다(龍師).",
+   "audio": "hanja/audio/c074.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(스승 ᄉᆞ) · cafe_hosieun",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)",
+    "note": "zuozhuan"
+   }
+  },
+  {
+   "id": "c075",
+   "k": "火",
+   "hun": "불",
+   "eum": "화",
+   "hun_std": "불",
+   "strokes": 4,
+   "radical": "火",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "화요일",
+     "han": "火曜日"
+    },
+    {
+     "w": "화재",
+     "han": "火災"
+    },
+    {
+     "w": "소화기",
+     "han": "消火器"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [
+     "ひ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "火曜日",
+     "kana": "かようび",
+     "ko": "화요일"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ행 (화→カ)",
+   "distract_hun": [
+    "물",
+    "용",
+    "새"
+   ],
+   "distract_eum": [
+    "과",
+    "회",
+    "호"
+   ],
+   "audio": "hanja/audio/c075.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(블 화) · cafe_hosieun",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c076",
+   "k": "帝",
+   "hun": "임금",
+   "eum": "제",
+   "hun_std": "임금",
+   "strokes": 9,
+   "radical": "巾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "황제",
+     "han": "皇帝"
+    },
+    {
+     "w": "제국",
+     "han": "帝國"
+    }
+   ],
+   "ja": {
+    "on": [
+     "テイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "帝国",
+     "kana": "ていこく",
+     "ko": "제국"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅔ → エイ (제→テイ)",
+   "distract_hun": [
+    "스승",
+    "사람",
+    "벼슬"
+   ],
+   "distract_eum": [
+    "황",
+    "재",
+    "체"
+   ],
+   "note": "皇 과 훈이 같다(임금 제 · 임금 황) — 소리로 가른다.",
+   "audio": "hanja/audio/c076.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(님금 뎨) · cafe_hosieun",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c077",
+   "k": "鳥",
+   "hun": "새",
+   "eum": "조",
+   "hun_std": "새",
+   "strokes": 11,
+   "radical": "鳥",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "백조",
+     "han": "白鳥"
+    },
+    {
+     "w": "조류",
+     "han": "鳥類"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョウ"
+    ],
+    "kun": [
+     "とり"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "白鳥",
+     "kana": "はくちょう",
+     "ko": "백조"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "용",
+    "깃",
+    "불"
+   ],
+   "distract_eum": [
+    "주",
+    "도",
+    "초"
+   ],
+   "audio": "hanja/audio/c077.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(새 됴) · cafe_hosieun",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c078",
+   "k": "官",
+   "hun": "벼슬",
+   "eum": "관",
+   "hun_std": "벼슬",
+   "strokes": 8,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "경찰관",
+     "han": "警察官"
+    },
+    {
+     "w": "외교관",
+     "han": "外交官"
+    },
+    {
+     "w": "장관",
+     "han": "長官"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "警官",
+     "kana": "けいかん",
+     "ko": "경찰관"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (관→カン)",
+   "distract_hun": [
+    "임금",
+    "스승",
+    "새"
+   ],
+   "distract_eum": [
+    "곤",
+    "간",
+    "광"
+   ],
+   "audio": "hanja/audio/c078.mp3",
+   "src": {
+    "hun": "edu1800 · cafe_hosieun · ws_seokbong(구의 관 — 구의 = 관청)",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c079",
+   "k": "人",
+   "hun": "사람",
+   "eum": "인",
+   "hun_std": "사람",
+   "strokes": 2,
+   "radical": "人",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "인간",
+     "han": "人間"
+    },
+    {
+     "w": "한국인",
+     "han": "韓國人"
+    },
+    {
+     "w": "인기",
+     "han": "人氣"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジン",
+     "ニン"
+    ],
+    "kun": [
+     "ひと"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "日本人",
+     "kana": "にほんじん",
+     "ko": "일본 사람"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (인→ジン·ニン)",
+   "distract_hun": [
+    "벼슬",
+    "스승",
+    "임금"
+   ],
+   "distract_eum": [
+    "입",
+    "민",
+    "신"
+   ],
+   "audio": "hanja/audio/c079.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(사ᄅᆞᆷ 인) · cafe_hosieun",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c080",
+   "k": "皇",
+   "hun": "임금",
+   "eum": "황",
+   "hun_std": "임금",
+   "strokes": 9,
+   "radical": "白",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "황제",
+     "han": "皇帝"
+    },
+    {
+     "w": "교황",
+     "han": "敎皇"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ",
+     "オウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "皇帝",
+     "kana": "こうてい",
+     "ko": "황제"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ · ㅎ → カ행 (황→コウ)",
+   "distract_hun": [
+    "스승",
+    "벼슬",
+    "불"
+   ],
+   "distract_eum": [
+    "제",
+    "왕",
+    "항"
+   ],
+   "note": "帝 와 훈이 같다(임금 제 · 임금 황) — 소리로 가른다. 1일째 黃(누를 황)·荒(거칠 황)과 소리가 같다.",
+   "audio": "hanja/audio/c080.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(님금 황) · cafe_hosieun",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  }
+ ],
+ "sources": {
+  "cards": "~/work/dokadoka-cards/kanji-cards/src/dict.json (음 · 일본 신자체 대조)",
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (교육용 대표 훈음 — 현대 훈 hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김 「ᄧᆞᆯ 함」「미르 룡」「고ᄌᆞᆯ 공」 — 가락 훈을 현대 맞춤법으로 담당이 옮겨 적은 바탕)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (소리 줄 「해함하담 인잠우상」… · 이 범위는 구 훈음 줄이 비어 있음)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (소리 줄 대조)",
+  "yuga": "https://www.yugacrew.com/crewletter/cheonjamun-order-1000-chart (글자 꼴 始制 · 弔民 · 소리 줄 「인잠우상」「용사화제」 대조)",
+  "cafe_hosieun": "https://m.cafe.daum.net/hosieun/2vZX/51 (현대 훈음 목록 대조 — WebFetch 요약으로만 봄 · 원문 줄 직접 확인 못 함)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (교육용 밖 글자의 훈음 · 획수 — 鹹 짜다 · 鱗 비늘 · 翔 날개 · 虞 생각하다/근심하다 · 殷 성하다/은나라 · 拱 팔짱 끼다 · 陶 총 11획 · 龍 용/미르)",
+  "zuozhuan": "https://zh.wikisource.org/wiki/春秋左氏傳/昭公 (十七年 「炎帝氏以火紀，故為火師而火名…大皞氏以龍紀，故為龍師而龍名…少皞…紀於鳥，為鳥師而鳥名」)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·오답·규칙 문구·낱말 고르기)"
+ }
+}

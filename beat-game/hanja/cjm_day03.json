@@ -1,0 +1,1013 @@
+{
+ "set": "cjm",
+ "day": 3,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p5",
+   "gu": [
+    "g9",
+    "g10"
+   ]
+  },
+  {
+   "id": "p6",
+   "gu": [
+    "g11",
+    "g12"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g9",
+   "han": "雲騰致雨",
+   "hunum": "구름 운 오를 등 이를 치 비 우",
+   "eum": "운등치우",
+   "ko": "구름이 올라 비가 된다",
+   "rhyme": false,
+   "note": "김이 올라 구름이 되고, 구름이 비를 내리게 한다. 致는 「…에 이르게 하다」.",
+   "src": "ws_kypark · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g10",
+   "han": "露結爲霜",
+   "hunum": "이슬 로 맺을 결 할 위 서리 상",
+   "eum": "노결위상",
+   "ko": "이슬이 맺혀 서리가 된다",
+   "rhyme": true,
+   "note": "날이 추워지면 이슬이 얼어 서리가 된다. 露가 구 첫머리라 소리는 「노」.",
+   "src": "ws_kypark · ws_trans · ko·note 직접 · 원문 파일 為 → 爲(한국 판본)"
+  },
+  {
+   "id": "g11",
+   "han": "金生麗水",
+   "hunum": "쇠 금 날 생 고울 려 물 수",
+   "eum": "금생여수",
+   "ko": "금은 여수에서 난다",
+   "rhyme": false,
+   "note": "麗水(여수)는 금가루가 난다고 전하는 중국 남쪽의 강. 한국 여수시(麗水)와 글자가 같다.",
+   "src": "ws_kypark(금생여수) · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g12",
+   "han": "玉出崑岡",
+   "hunum": "구슬 옥 날 출 메 곤 메 강",
+   "eum": "옥출곤강",
+   "ko": "옥은 곤강에서 난다",
+   "rhyme": true,
+   "note": "崑岡은 좋은 옥이 난다는 곤륜산 언덕. 金↔玉 · 生↔出 · 麗水↔崑岡 이 서로 짝을 이룬다.",
+   "src": "ws_kypark(메 곤 메 강 · 옥출곤강) · ws_seokbong · ws_trans(昆岡) · ko·note 직접 · 원문 파일 崗 → 岡(한국 판본)"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c033",
+   "k": "雲",
+   "hun": "구름",
+   "eum": "운",
+   "hun_std": "구름",
+   "strokes": 12,
+   "radical": "雨",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "운해",
+     "han": "雲海"
+    },
+    {
+     "w": "성운",
+     "han": "星雲"
+    },
+    {
+     "w": "풍운",
+     "han": "風雲"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ウン"
+    ],
+    "kun": [
+     "くも"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "雨雲",
+     "kana": "あまぐも",
+     "ko": "비구름"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (운→ウン)",
+   "distract_hun": [
+    "비",
+    "이슬",
+    "서리"
+   ],
+   "distract_eum": [
+    "은",
+    "웅",
+    "군"
+   ],
+   "audio": "hanja/audio/c033.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c034",
+   "k": "騰",
+   "hun": "오를",
+   "eum": "등",
+   "hun_std": "오를",
+   "strokes": 20,
+   "radical": "馬",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "폭등",
+     "han": "暴騰"
+    },
+    {
+     "w": "급등",
+     "han": "急騰"
+    },
+    {
+     "w": "비등",
+     "han": "沸騰"
+    }
+   ],
+   "ja": {
+    "on": [
+     "トウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "沸騰",
+     "kana": "ふっとう",
+     "ko": "끓어오름"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (등→トウ)",
+   "distract_hun": [
+    "맺을",
+    "할",
+    "이를"
+   ],
+   "distract_eum": [
+    "동",
+    "증",
+    "능"
+   ],
+   "note": "석봉본 새김은 「날(ᄂᆞᆯ) 등」 — 날아오르다.",
+   "audio": "hanja/audio/c034.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong(날 등)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c035",
+   "k": "致",
+   "hun": "이를",
+   "eum": "치",
+   "hun_std": "이를",
+   "strokes": 10,
+   "radical": "至",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "일치",
+     "han": "一致"
+    },
+    {
+     "w": "유치",
+     "han": "誘致"
+    },
+    {
+     "w": "경치",
+     "han": "景致"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チ"
+    ],
+    "kun": [
+     "いたす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "一致",
+     "kana": "いっち",
+     "ko": "일치"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (치→チ)",
+   "distract_hun": [
+    "오를",
+    "맺을",
+    "할"
+   ],
+   "distract_eum": [
+    "차",
+    "취",
+    "시"
+   ],
+   "note": "「이르다」 = 어떤 데까지 닿다 · …하게 만들다. 여기서는 「비를 내리게 하다」. 석봉본은 「닐윌(이룰) 치」.",
+   "audio": "hanja/audio/c035.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong(닐윌 티)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c036",
+   "k": "雨",
+   "hun": "비",
+   "eum": "우",
+   "hun_std": "비",
+   "strokes": 8,
+   "radical": "雨",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "우산",
+     "han": "雨傘"
+    },
+    {
+     "w": "폭우",
+     "han": "暴雨"
+    },
+    {
+     "w": "강우",
+     "han": "降雨"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ウ"
+    ],
+    "kun": [
+     "あめ",
+     "あま"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "雨",
+     "kana": "あめ",
+     "ko": "비"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (우→ウ)",
+   "distract_hun": [
+    "구름",
+    "이슬",
+    "서리"
+   ],
+   "distract_eum": [
+    "오",
+    "유",
+    "주"
+   ],
+   "note": "일본어 훈독 あめ·あま 는 1일째 天의 훈독(あめ·あま)과 소리가 같다.",
+   "audio": "hanja/audio/c036.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c037",
+   "k": "露",
+   "hun": "이슬",
+   "eum": "로",
+   "hun_std": "이슬",
+   "eum_in_verse": "노",
+   "strokes": 21,
+   "radical": "雨",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "노출",
+     "han": "露出"
+    },
+    {
+     "w": "폭로",
+     "han": "暴露"
+    },
+    {
+     "w": "노천",
+     "han": "露天"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ロ",
+     "ロウ"
+    ],
+    "kun": [
+     "つゆ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "露天風呂",
+     "kana": "ろてんぶろ",
+     "ko": "노천탕"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (로→ロ)",
+   "distract_hun": [
+    "서리",
+    "구름",
+    "비"
+   ],
+   "distract_eum": [
+    "루",
+    "료",
+    "록"
+   ],
+   "note": "구 첫머리라 소리 줄은 「노결위상」(두음법칙). 노출(露出)도 「노」, 폭로(暴露)는 「로」.",
+   "audio": "hanja/audio/c037.mp3",
+   "src": {
+    "hun": "ws_kypark(이슬 로 · 노결위상) · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul(로·노)",
+    "strokes_radical": "unihan 21 (wikt 「획=20」 은 雨 8 + 路 13 과 안 맞아 따르지 않음)",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c038",
+   "k": "結",
+   "hun": "맺을",
+   "eum": "결",
+   "hun_std": "맺을",
+   "strokes": 12,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "결혼",
+     "han": "結婚"
+    },
+    {
+     "w": "결과",
+     "han": "結果"
+    },
+    {
+     "w": "연결",
+     "han": "連結"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケツ"
+    ],
+    "kun": [
+     "むすぶ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "結婚",
+     "kana": "けっこん",
+     "ko": "결혼"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (결→ケツ)",
+   "distract_hun": [
+    "오를",
+    "할",
+    "이를"
+   ],
+   "distract_eum": [
+    "걸",
+    "길",
+    "견"
+   ],
+   "audio": "hanja/audio/c038.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c039",
+   "k": "爲",
+   "hun": "할",
+   "eum": "위",
+   "hun_std": "할",
+   "strokes": 12,
+   "radical": "爪",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "행위",
+     "han": "行爲"
+    },
+    {
+     "w": "인위",
+     "han": "人爲"
+    },
+    {
+     "w": "위주",
+     "han": "爲主"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "為",
+    "word": {
+     "jp": "行為",
+     "kana": "こうい",
+     "ko": "행위"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (위→イ)",
+   "distract_hun": [
+    "맺을",
+    "이를",
+    "오를"
+   ],
+   "distract_eum": [
+    "의",
+    "유",
+    "귀"
+   ],
+   "note": "「하다·되다」. 여기서는 「(이슬이) 서리가 되다」. 일본 상용 글자는 為 — 원문 파일도 為 로 적혀 있으나 한국 판본·교육용 1800 은 爲.",
+   "audio": "hanja/audio/c039.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul (為 에는 kHangul 없음)",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese · 為 kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c040",
+   "k": "霜",
+   "hun": "서리",
+   "eum": "상",
+   "hun_std": "서리",
+   "strokes": 17,
+   "radical": "雨",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "풍상",
+     "han": "風霜"
+    },
+    {
+     "w": "상강",
+     "han": "霜降"
+    },
+    {
+     "w": "설상가상",
+     "han": "雪上加霜"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソウ"
+    ],
+    "kun": [
+     "しも"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "霜",
+     "kana": "しも",
+     "ko": "서리"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (상→ソウ)",
+   "distract_hun": [
+    "이슬",
+    "비",
+    "구름"
+   ],
+   "distract_eum": [
+    "장",
+    "송",
+    "산"
+   ],
+   "audio": "hanja/audio/c040.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c041",
+   "k": "金",
+   "hun": "쇠",
+   "eum": "금",
+   "hun_std": "쇠",
+   "alt": "성 김 — 김씨(金氏)",
+   "strokes": 8,
+   "radical": "金",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "금요일",
+     "han": "金曜日"
+    },
+    {
+     "w": "현금",
+     "han": "現金"
+    },
+    {
+     "w": "황금",
+     "han": "黃金"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キン",
+     "コン"
+    ],
+    "kun": [
+     "かね"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "お金",
+     "kana": "おかね",
+     "ko": "돈"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (금→キン)",
+   "distract_hun": [
+    "구슬",
+    "물",
+    "고울"
+   ],
+   "distract_eum": [
+    "근",
+    "감",
+    "음"
+   ],
+   "note": "소리가 둘: 쇠 금(금요일) · 성 김(김씨). 일본어는 ㅁ받침도 ン 이 된다.",
+   "audio": "hanja/audio/c041.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong · cards(금·김)",
+    "eum": "unihan kHangul(금·김) · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c042",
+   "k": "生",
+   "hun": "날",
+   "eum": "생",
+   "hun_std": "날",
+   "alt": "낳을 생 (위키문헌 KYPark 구 줄)",
+   "strokes": 5,
+   "radical": "生",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "생일",
+     "han": "生日"
+    },
+    {
+     "w": "학생",
+     "han": "學生"
+    },
+    {
+     "w": "생명",
+     "han": "生命"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セイ",
+     "ショウ"
+    ],
+    "kun": [
+     "いきる",
+     "うまれる",
+     "なま"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "先生",
+     "kana": "せんせい",
+     "ko": "선생님"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (생→セイ)",
+   "distract_hun": [
+    "물",
+    "고울",
+    "쇠"
+   ],
+   "distract_eum": [
+    "성",
+    "정",
+    "산"
+   ],
+   "note": "가락 훈은 석봉본·교육용 대표 훈의 「날 생」(여기 뜻도 「금이 나다」). 위키문헌 구 줄은 「낳을 생」 — 둘 다 정답. 짝 구의 出(날 출)과 훈이 같다.",
+   "audio": "hanja/audio/c042.mp3",
+   "src": {
+    "hun": "ws_seokbong(날 ᄉᆡᆼ) · edu1800(날 생) · ws_kypark(낳을 생)",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c043",
+   "k": "麗",
+   "hun": "고울",
+   "eum": "려",
+   "hun_std": "고울",
+   "eum_in_verse": "여",
+   "strokes": 19,
+   "radical": "鹿",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "화려",
+     "han": "華麗"
+    },
+    {
+     "w": "고려",
+     "han": "高麗"
+    },
+    {
+     "w": "수려",
+     "han": "秀麗"
+    }
+   ],
+   "ja": {
+    "on": [
+     "レイ"
+    ],
+    "kun": [
+     "うるわしい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "綺麗",
+     "kana": "きれい",
+     "ko": "예쁨·깨끗함"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "쇠",
+    "물",
+    "구슬"
+   ],
+   "distract_eum": [
+    "래",
+    "례",
+    "료"
+   ],
+   "note": "석봉본 새김은 「빛날 려」. 麗水는 금이 난다는 강 이름이라 땅 이름 첫머리 소리로 「여수」 — 소리 줄 「금생여수」. 고려(高麗)·화려(華麗)는 「려」.",
+   "audio": "hanja/audio/c043.mp3",
+   "src": {
+    "hun": "ws_kypark(고울 려 · 금생여수) · edu1800 · ws_seokbong(빛날 려)",
+    "eum": "unihan kHangul(려·여) · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c044",
+   "k": "水",
+   "hun": "물",
+   "eum": "수",
+   "hun_std": "물",
+   "strokes": 4,
+   "radical": "水",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "수요일",
+     "han": "水曜日"
+    },
+    {
+     "w": "수영",
+     "han": "水泳"
+    },
+    {
+     "w": "생수",
+     "han": "生水"
+    }
+   ],
+   "ja": {
+    "on": [
+     "スイ"
+    ],
+    "kun": [
+     "みず"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "水曜日",
+     "kana": "すいようび",
+     "ko": "수요일"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "쇠",
+    "구슬",
+    "고울"
+   ],
+   "distract_eum": [
+    "소",
+    "주",
+    "시"
+   ],
+   "audio": "hanja/audio/c044.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c045",
+   "k": "玉",
+   "hun": "구슬",
+   "eum": "옥",
+   "hun_std": "구슬",
+   "strokes": 5,
+   "radical": "玉",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "백옥",
+     "han": "白玉"
+    },
+    {
+     "w": "옥좌",
+     "han": "玉座"
+    },
+    {
+     "w": "주옥",
+     "han": "珠玉"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ギョク"
+    ],
+    "kun": [
+     "たま"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "玉ねぎ",
+     "kana": "たまねぎ",
+     "ko": "양파"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (옥→ギョク)",
+   "distract_hun": [
+    "쇠",
+    "메",
+    "물"
+   ],
+   "distract_eum": [
+    "욕",
+    "국",
+    "악"
+   ],
+   "audio": "hanja/audio/c045.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c046",
+   "k": "出",
+   "hun": "날",
+   "eum": "출",
+   "hun_std": "날",
+   "strokes": 5,
+   "radical": "凵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "출구",
+     "han": "出口"
+    },
+    {
+     "w": "출발",
+     "han": "出發"
+    },
+    {
+     "w": "외출",
+     "han": "外出"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュツ"
+    ],
+    "kun": [
+     "でる",
+     "だす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "出口",
+     "kana": "でぐち",
+     "ko": "출구"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (출→シュツ)",
+   "distract_hun": [
+    "물",
+    "메",
+    "고울"
+   ],
+   "distract_eum": [
+    "줄",
+    "철",
+    "술"
+   ],
+   "note": "「나다」 = 나오다. 짝 구의 生(날 생)과 훈이 같다 — 소리로 가른다.",
+   "audio": "hanja/audio/c046.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c047",
+   "k": "崑",
+   "hun": "메",
+   "eum": "곤",
+   "hun_std": "산 이름",
+   "strokes": 11,
+   "radical": "山",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "곤륜산",
+     "han": "崑崙山"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (곤→コン)",
+   "distract_hun": [
+    "구슬",
+    "물",
+    "쇠"
+   ],
+   "distract_eum": [
+    "군",
+    "곰",
+    "간"
+   ],
+   "note": "「메」 = 산의 옛말(뫼). 崑岡 = 곤륜산(崑崙山) 언덕 — 좋은 옥이 난다는 산. 옛 글(교육용 1800·일본 상용한자 밖).",
+   "audio": "hanja/audio/c047.mp3",
+   "src": {
+    "hun": "ws_kypark(메 곤) · ws_seokbong(뫼 곤) · wikt 崑(산 이름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · wikt",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ko_words": "직접 · wikt 崑",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c048",
+   "k": "岡",
+   "hun": "메",
+   "eum": "강",
+   "hun_std": "산등성이",
+   "strokes": 8,
+   "radical": "山",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [
+     "おか"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "福岡",
+     "kana": "ふくおか",
+     "ko": "후쿠오카(지명)"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (강→コウ)",
+   "distract_hun": [
+    "물",
+    "구슬",
+    "고울"
+   ],
+   "distract_eum": [
+    "장",
+    "공",
+    "경"
+   ],
+   "note": "崑(메 곤)과 훈이 같다 — 소리로 가른다. 석봉본 새김은 「묏부리(산봉우리) 강」. 원문 파일은 崗(같은 글자의 다른 꼴) — 한국 판본은 岡. 일본에선 지명(福岡·静岡)에 흔하다.",
+   "audio": "hanja/audio/c048.mp3",
+   "src": {
+    "hun": "ws_kypark(메 강) · ws_seokbong(묏부리 강) · wikt 岡(산등성이)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · wikt",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  }
+ ],
+ "sources": {
+  "cards": "~/work/dokadoka-cards/kanji-cards/src/dict.json (음 · 일본 신자체 대조)",
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — 현대 훈 hun_std 의 근거)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (구 훈음 줄 — 5~12구는 있음 · 13구부터 비어 있음 · 소리 줄)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 律呂 · 爲/為 · 昆岡 · 소리 줄 대조)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김 — 13~16구 가락 훈은 이 새김을 오늘 말로 옮겨 담당이 적음)",
+  "ws_gwangju": "https://ko.wikisource.org/wiki/광주_천자문 (1575 · PD-old · 판본마다 다른 새김 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 훈·음·획 — 교육용 밖 글자 · 한국 사전 획수)",
+  "plan": "CHEONJAMUN_GAME_PLAN_2026-12-09.md §1-2 · §7 (가락용 전통 훈 + 현대 대표 훈 병기 · 출처 규칙)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·오답·규칙 문구·낱말 고르기)"
+ }
+}

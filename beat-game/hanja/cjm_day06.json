@@ -1,0 +1,1013 @@
+{
+ "set": "cjm",
+ "day": 6,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p11",
+   "gu": [
+    "g21",
+    "g22"
+   ]
+  },
+  {
+   "id": "p12",
+   "gu": [
+    "g23",
+    "g24"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g21",
+   "han": "始制文字",
+   "hunum": "비로소 시 지을 제 글월 문 글자 자",
+   "eum": "시제문자",
+   "ko": "처음으로 글자를 만들었다",
+   "rhyme": false,
+   "note": "글자(문자)가 생긴 일. 원문 정본의 製를 한국 통용본(석봉본 등)대로 制로 적었다 — 뜻은 둘 다 「짓다」.",
+   "src": "ws_kypark(始制文字 · 시제문자) · ws_seokbong · kowiki_cjm · yuga · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g22",
+   "han": "乃服衣裳",
+   "hunum": "이에 내 옷 복 옷 의 치마 상",
+   "eum": "내복의상",
+   "ko": "이어서 윗옷과 아래옷을 지어 입었다",
+   "rhyme": true,
+   "note": "衣는 윗옷, 裳은 아래옷. 服은 여기서 「입다」. 글자와 옷 — 사람 사는 법이 처음 갖춰진 일을 말한다.",
+   "src": "ws_kypark(내복의상) · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g23",
+   "han": "推位讓國",
+   "hunum": "밀 추 자리 위 사양할 양 나라 국",
+   "eum": "추위양국",
+   "ko": "임금 자리를 남에게 넘기고 나라를 물려주었다",
+   "rhyme": false,
+   "note": "제 아들이 아니라 어진 사람에게 임금 자리를 넘긴 일(선양)을 말한다.",
+   "src": "ws_kypark(추위양국) · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g24",
+   "han": "有虞陶唐",
+   "hunum": "있을 유 헤아릴 우 질그릇 도 당나라 당",
+   "eum": "유우도당",
+   "ko": "그렇게 한 이가 순임금(유우)과 요임금(도당)이다",
+   "rhyme": true,
+   "note": "有虞는 순임금, 陶唐은 요임금의 나라 이름. 요가 순에게 자리를 물려주었다. 여기 唐은 뒷날의 당나라가 아니다.",
+   "src": "ws_kypark(유우도당) · ws_trans · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c081",
+   "k": "始",
+   "hun": "비로소",
+   "eum": "시",
+   "hun_std": "비로소",
+   "strokes": 8,
+   "radical": "女",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "시작",
+     "han": "始作"
+    },
+    {
+     "w": "개시",
+     "han": "開始"
+    },
+    {
+     "w": "원시",
+     "han": "原始"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [
+     "はじめる",
+     "はじまる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "開始",
+     "kana": "かいし",
+     "ko": "개시(시작)"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (시→シ)",
+   "distract_hun": [
+    "지을",
+    "이에",
+    "있을"
+   ],
+   "distract_eum": [
+    "사",
+    "치",
+    "지"
+   ],
+   "note": "「비로소」 = 그때 처음으로. 「처음 시」로도 많이 외운다.",
+   "audio": "hanja/audio/c081.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(비르솔 시) · wikt 始(비로소·처음) · cafe_hosieun(처음)",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c082",
+   "k": "制",
+   "hun": "지을",
+   "eum": "제",
+   "hun_std": "절제할",
+   "strokes": 8,
+   "radical": "刀",
+   "radical_shape": "刂",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "제도",
+     "han": "制度"
+    },
+    {
+     "w": "제한",
+     "han": "制限"
+    },
+    {
+     "w": "제복",
+     "han": "制服"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "制服",
+     "kana": "せいふく",
+     "ko": "교복 · 제복"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅔ → エイ (제→セイ)",
+   "distract_hun": [
+    "글월",
+    "비로소",
+    "밀"
+   ],
+   "distract_eum": [
+    "재",
+    "체",
+    "계"
+   ],
+   "note": "가락은 석봉본대로 「지을 제」(이 구의 뜻: 만들다), 교육용 대표 훈은 「절제할 제」. 원문 정본(구텐베르크 바탕)은 製(지을 제)로 적었으나 한국 통용본은 制 — 制로 바꿔 적음.",
+   "audio": "hanja/audio/c082.mp3",
+   "src": {
+    "hun": "ws_seokbong(지을 졔) · cafe_hosieun(짓다) · edu1800(절제할) · 글자 꼴: ws_seokbong·ws_kypark·kowiki_cjm·yuga 모두 制",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c083",
+   "k": "文",
+   "hun": "글월",
+   "eum": "문",
+   "hun_std": "글월",
+   "strokes": 4,
+   "radical": "文",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "문자",
+     "han": "文字"
+    },
+    {
+     "w": "문화",
+     "han": "文化"
+    },
+    {
+     "w": "문장",
+     "han": "文章"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ブン",
+     "モン"
+    ],
+    "kun": [
+     "ふみ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "文字",
+     "kana": "もじ",
+     "ko": "문자 · 글자"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (문→ブン·モン)",
+   "distract_hun": [
+    "글자",
+    "옷",
+    "자리"
+   ],
+   "distract_eum": [
+    "운",
+    "분",
+    "순"
+   ],
+   "audio": "hanja/audio/c083.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(글월 문) · cafe_hosieun",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c084",
+   "k": "字",
+   "hun": "글자",
+   "eum": "자",
+   "hun_std": "글자",
+   "strokes": 6,
+   "radical": "子",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "문자",
+     "han": "文字"
+    },
+    {
+     "w": "숫자",
+     "han": "數字"
+    },
+    {
+     "w": "한자",
+     "han": "漢字"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジ"
+    ],
+    "kun": [
+     "あざ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "漢字",
+     "kana": "かんじ",
+     "ko": "한자"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "글월",
+    "지을",
+    "치마"
+   ],
+   "distract_eum": [
+    "차",
+    "사",
+    "저"
+   ],
+   "audio": "hanja/audio/c084.mp3",
+   "src": {
+    "hun": "edu1800 · cafe_hosieun · ws_seokbong(글월 ᄌᆞ)",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c085",
+   "k": "乃",
+   "hun": "이에",
+   "eum": "내",
+   "hun_std": "이에",
+   "strokes": 2,
+   "radical": "丿",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "내지",
+     "han": "乃至"
+    },
+    {
+     "w": "인내천",
+     "han": "人乃天"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ダイ",
+     "ナイ"
+    ],
+    "kun": [
+     "すなわち"
+    ],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (내→ナイ)",
+   "distract_hun": [
+    "있을",
+    "비로소",
+    "밀"
+   ],
+   "distract_eum": [
+    "래",
+    "나",
+    "애"
+   ],
+   "note": "「이에」 = 그래서 · 곧. 앞 구(글자를 만들고)에 이어 「곧 옷을 입었다」.",
+   "audio": "hanja/audio/c085.mp3",
+   "src": {
+    "hun": "edu1800 · wikt 乃 · cafe_hosieun · ws_seokbong(사 내)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c086",
+   "k": "服",
+   "hun": "옷",
+   "eum": "복",
+   "hun_std": "옷",
+   "strokes": 8,
+   "radical": "月",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "교복",
+     "han": "校服"
+    },
+    {
+     "w": "양복",
+     "han": "洋服"
+    },
+    {
+     "w": "복용",
+     "han": "服用"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "洋服",
+     "kana": "ようふく",
+     "ko": "옷(양복)"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (복→フク)",
+   "distract_hun": [
+    "치마",
+    "자리",
+    "지을"
+   ],
+   "distract_eum": [
+    "의",
+    "북",
+    "목"
+   ],
+   "note": "衣 와 훈이 같다(옷 복 · 옷 의) — 소리로 가른다. 이 구에선 「입다」(석봉본 「니블 복」 = 입을 복).",
+   "audio": "hanja/audio/c086.mp3",
+   "src": {
+    "hun": "edu1800 · cafe_hosieun · wikt 服(옷) · ws_seokbong(니블 복)",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c087",
+   "k": "衣",
+   "hun": "옷",
+   "eum": "의",
+   "hun_std": "옷",
+   "strokes": 6,
+   "radical": "衣",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "의복",
+     "han": "衣服"
+    },
+    {
+     "w": "의류",
+     "han": "衣類"
+    },
+    {
+     "w": "상의",
+     "han": "上衣"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イ"
+    ],
+    "kun": [
+     "ころも"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "衣服",
+     "kana": "いふく",
+     "ko": "의복 · 옷"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (의→イ)",
+   "distract_hun": [
+    "치마",
+    "글자",
+    "밀"
+   ],
+   "distract_eum": [
+    "복",
+    "이",
+    "애"
+   ],
+   "note": "服 과 훈이 같다(옷 복 · 옷 의) — 소리로 가른다. 衣는 윗옷, 裳은 아래옷.",
+   "audio": "hanja/audio/c087.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(옷 의) · cafe_hosieun",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c088",
+   "k": "裳",
+   "hun": "치마",
+   "eum": "상",
+   "hun_std": "치마",
+   "strokes": 14,
+   "radical": "衣",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "의상",
+     "han": "衣裳"
+    },
+    {
+     "w": "녹의홍상",
+     "han": "綠衣紅裳"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [
+     "も"
+    ],
+    "joyo": false,
+    "jinmei": true,
+    "word": {
+     "jp": "衣裳",
+     "kana": "いしょう",
+     "ko": "의상"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (상→ショウ)",
+   "distract_hun": [
+    "자리",
+    "나라",
+    "질그릇"
+   ],
+   "distract_eum": [
+    "장",
+    "생",
+    "성"
+   ],
+   "note": "옛날 치마는 남녀 모두 입던 아래옷.",
+   "audio": "hanja/audio/c088.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(치마 샹) · cafe_hosieun",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c089",
+   "k": "推",
+   "hun": "밀",
+   "eum": "추",
+   "hun_std": "밀",
+   "strokes": 11,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "추천",
+     "han": "推薦"
+    },
+    {
+     "w": "추리",
+     "han": "推理"
+    },
+    {
+     "w": "추진",
+     "han": "推進"
+    }
+   ],
+   "ja": {
+    "on": [
+     "スイ"
+    ],
+    "kun": [
+     "おす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "推理",
+     "kana": "すいり",
+     "ko": "추리"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "자리",
+    "있을",
+    "사양할"
+   ],
+   "distract_eum": [
+    "주",
+    "초",
+    "수"
+   ],
+   "note": "이 구에선 「(자리를 남에게) 밀어 주다」. 퇴고(推敲)에선 「퇴」로도 읽는다.",
+   "audio": "hanja/audio/c089.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(밀 츄) · cafe_hosieun",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c090",
+   "k": "位",
+   "hun": "자리",
+   "eum": "위",
+   "hun_std": "자리",
+   "strokes": 7,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "위치",
+     "han": "位置"
+    },
+    {
+     "w": "순위",
+     "han": "順位"
+    },
+    {
+     "w": "단위",
+     "han": "單位"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イ"
+    ],
+    "kun": [
+     "くらい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "順位",
+     "kana": "じゅんい",
+     "ko": "순위"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (위→イ)",
+   "distract_hun": [
+    "나라",
+    "밀",
+    "글월"
+   ],
+   "distract_eum": [
+    "이",
+    "귀",
+    "외"
+   ],
+   "note": "이 구에선 「임금 자리」. 석봉본 옛 새김은 「벼슬 위」.",
+   "audio": "hanja/audio/c090.mp3",
+   "src": {
+    "hun": "edu1800 · cafe_hosieun · wikt 位 · ws_seokbong(벼솔 위)",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c091",
+   "k": "讓",
+   "hun": "사양할",
+   "eum": "양",
+   "hun_std": "사양할",
+   "strokes": 24,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "양보",
+     "han": "讓步"
+    },
+    {
+     "w": "사양",
+     "han": "辭讓"
+    },
+    {
+     "w": "분양",
+     "han": "分讓"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジョウ"
+    ],
+    "kun": [
+     "ゆずる"
+    ],
+    "joyo": true,
+    "form": "譲",
+    "word": {
+     "jp": "譲歩",
+     "kana": "じょうほ",
+     "ko": "양보"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (양→ジョウ)",
+   "distract_hun": [
+    "밀",
+    "있을",
+    "헤아릴"
+   ],
+   "distract_eum": [
+    "상",
+    "향",
+    "영"
+   ],
+   "note": "「사양하다」 = 남에게 양보하다. 일본 글자는 譲.",
+   "audio": "hanja/audio/c091.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄉᆞ양 양) · cafe_hosieun",
+    "eum": "unihan kHangul · cards(譲)",
+    "strokes_radical": "unihan",
+    "ja": "cards(譲) · unihan kJapanese (讓) · kJoyoKanji (譲)",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c092",
+   "k": "國",
+   "hun": "나라",
+   "eum": "국",
+   "hun_std": "나라",
+   "strokes": 11,
+   "radical": "囗",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "국가",
+     "han": "國家"
+    },
+    {
+     "w": "한국",
+     "han": "韓國"
+    },
+    {
+     "w": "외국",
+     "han": "外國"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コク"
+    ],
+    "kun": [
+     "くに"
+    ],
+    "joyo": true,
+    "form": "国",
+    "word": {
+     "jp": "外国",
+     "kana": "がいこく",
+     "ko": "외국"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (국→コク)",
+   "distract_hun": [
+    "자리",
+    "질그릇",
+    "글자"
+   ],
+   "distract_eum": [
+    "곡",
+    "극",
+    "궁"
+   ],
+   "note": "일본 글자는 国.",
+   "audio": "hanja/audio/c092.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(나라 국) · cafe_hosieun",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese (國) · kJoyoKanji (国)",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c093",
+   "k": "有",
+   "hun": "있을",
+   "eum": "유",
+   "hun_std": "있을",
+   "strokes": 6,
+   "radical": "月",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "유명",
+     "han": "有名"
+    },
+    {
+     "w": "소유",
+     "han": "所有"
+    },
+    {
+     "w": "유리",
+     "han": "有利"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ユウ",
+     "ウ"
+    ],
+    "kun": [
+     "ある"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "有名",
+     "kana": "ゆうめい",
+     "ko": "유명"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (유→ユウ)",
+   "distract_hun": [
+    "지을",
+    "밀",
+    "이에"
+   ],
+   "distract_eum": [
+    "우",
+    "요",
+    "육"
+   ],
+   "note": "이 구의 有는 나라 이름 앞에 붙는 말(有虞 = 우나라).",
+   "audio": "hanja/audio/c093.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(이실 유) · cafe_hosieun",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c094",
+   "k": "虞",
+   "hun": "헤아릴",
+   "eum": "우",
+   "hun_std": "헤아릴",
+   "strokes": 13,
+   "radical": "虍",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "グ"
+    ],
+    "kun": [
+     "おそれ"
+    ],
+    "joyo": true,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "있을",
+    "사양할",
+    "질그릇"
+   ],
+   "distract_eum": [
+    "오",
+    "유",
+    "구"
+   ],
+   "note": "옛 글(교육용 1800 밖). 이 구에선 순임금의 나라 이름(유우 有虞). 흔한 한국어 한자어가 없어 낱말 칸을 비움.",
+   "audio": "hanja/audio/c094.mp3",
+   "src": {
+    "hun": "ws_seokbong(헤아릴 우) · cafe_hosieun(헤아리다) · wikt 虞(생각하다·근심하다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · wikt",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c095",
+   "k": "陶",
+   "hun": "질그릇",
+   "eum": "도",
+   "hun_std": "질그릇",
+   "strokes": 11,
+   "radical": "阜",
+   "radical_shape": "阝",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "도자기",
+     "han": "陶瓷器"
+    },
+    {
+     "w": "도예",
+     "han": "陶藝"
+    },
+    {
+     "w": "도취",
+     "han": "陶醉"
+    }
+   ],
+   "ja": {
+    "on": [
+     "トウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "陶器",
+     "kana": "とうき",
+     "ko": "도자기"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "헤아릴",
+    "치마",
+    "나라"
+   ],
+   "distract_eum": [
+    "두",
+    "조",
+    "당"
+   ],
+   "note": "한국 사전은 총 11획(Unihan 10). 이 구에선 요임금의 나라 이름(도당 陶唐).",
+   "audio": "hanja/audio/c095.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(딜것 도 = 질그릇) · cafe_hosieun · wikt 陶",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 陶 「획=11」 (unihan 10)",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c096",
+   "k": "唐",
+   "hun": "당나라",
+   "eum": "당",
+   "hun_std": "당나라",
+   "strokes": 10,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "당황",
+     "han": "唐慌"
+    },
+    {
+     "w": "황당",
+     "han": "荒唐"
+    },
+    {
+     "w": "당면",
+     "han": "唐麵"
+    }
+   ],
+   "ja": {
+    "on": [
+     "トウ"
+    ],
+    "kun": [
+     "から"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "唐揚げ",
+     "kana": "からあげ",
+     "ko": "가라아게(닭튀김)"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (당→トウ)",
+   "distract_hun": [
+    "질그릇",
+    "있을",
+    "헤아릴"
+   ],
+   "distract_eum": [
+    "장",
+    "탕",
+    "동"
+   ],
+   "note": "이 구에선 당나라가 아니라 요임금의 나라 이름(도당 陶唐). 당황(唐慌)·황당(荒唐)에도 쓰인다.",
+   "audio": "hanja/audio/c096.mp3",
+   "src": {
+    "hun": "edu1800 · cafe_hosieun · ws_seokbong(대당 당)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  }
+ ],
+ "sources": {
+  "cards": "~/work/dokadoka-cards/kanji-cards/src/dict.json (음 · 일본 신자체 대조)",
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (교육용 대표 훈음 — 현대 훈 hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김 「ᄧᆞᆯ 함」「미르 룡」「고ᄌᆞᆯ 공」 — 가락 훈을 현대 맞춤법으로 담당이 옮겨 적은 바탕)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (소리 줄 「해함하담 인잠우상」… · 이 범위는 구 훈음 줄이 비어 있음)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (소리 줄 대조)",
+  "kowiki_cjm": "https://ko.wikipedia.org/wiki/천자문 (글자 꼴 始制 · 弔民 대조)",
+  "yuga": "https://www.yugacrew.com/crewletter/cheonjamun-order-1000-chart (글자 꼴 始制 · 弔民 · 소리 줄 「인잠우상」「용사화제」 대조)",
+  "cafe_hosieun": "https://m.cafe.daum.net/hosieun/2vZX/51 (현대 훈음 목록 대조 — WebFetch 요약으로만 봄 · 원문 줄 직접 확인 못 함)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (교육용 밖 글자의 훈음 · 획수 — 鹹 짜다 · 鱗 비늘 · 翔 날개 · 虞 생각하다/근심하다 · 殷 성하다/은나라 · 拱 팔짱 끼다 · 陶 총 11획 · 龍 용/미르)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·오답·규칙 문구·낱말 고르기)"
+ }
+}

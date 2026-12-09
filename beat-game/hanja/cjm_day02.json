@@ -1,0 +1,1029 @@
+{
+ "set": "cjm",
+ "day": 2,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p3",
+   "gu": [
+    "g5",
+    "g6"
+   ]
+  },
+  {
+   "id": "p4",
+   "gu": [
+    "g7",
+    "g8"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g5",
+   "han": "寒來暑往",
+   "hunum": "찰 한 올 래 더울 서 갈 왕",
+   "eum": "한래서왕",
+   "ko": "추위가 오면 더위는 간다",
+   "rhyme": false,
+   "note": "추위와 더위가 번갈아 오가며 철이 돈다.",
+   "src": "ws_kypark · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g6",
+   "han": "秋收冬藏",
+   "hunum": "가을 추 거둘 수 겨울 동 감출 장",
+   "eum": "추수동장",
+   "ko": "가을에 거두고 겨울에 갈무리한다",
+   "rhyme": true,
+   "note": "가을에 곡식을 거두어 겨울 동안 간직해 둔다. 「추수(秋收)」가 이 구에서 나온 두 글자다. 藏은 張(1일째)과 운이 맞는다.",
+   "src": "ws_kypark · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g7",
+   "han": "閏餘成歲",
+   "hunum": "윤달 윤 남을 여 이룰 성 해 세",
+   "eum": "윤여성세",
+   "ko": "남는 날을 윤달로 모아 한 해를 맞춘다",
+   "rhyme": false,
+   "note": "달로 센 한 해(약 354일)는 해로 센 한 해(약 365일)보다 짧다. 남는 날을 모아 몇 해마다 윤달을 넣어 한 해를 이룬다.",
+   "src": "ws_kypark · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g8",
+   "han": "律呂調陽",
+   "hunum": "법칙 률 음률 려 고를 조 볕 양",
+   "eum": "율려조양",
+   "ko": "율려로 음양을 고른다",
+   "rhyme": true,
+   "note": "律呂는 옛 음악의 열두 음. 옛사람은 이 열두 음을 열두 달에 맞춰 철의 기운(음양)을 고르게 한다고 여겼다. 律이 구 첫머리라 소리는 「율」.",
+   "src": "ws_kypark(율려조양 · 음률 려) · ws_seokbong(법측 률) · ws_trans(律呂) · ko·note 직접 · 원문 파일 召 → 呂(한국 판본)"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c017",
+   "k": "寒",
+   "hun": "찰",
+   "eum": "한",
+   "hun_std": "찰",
+   "strokes": 12,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "한파",
+     "han": "寒波"
+    },
+    {
+     "w": "한기",
+     "han": "寒氣"
+    },
+    {
+     "w": "방한",
+     "han": "防寒"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン"
+    ],
+    "kun": [
+     "さむい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "寒い",
+     "kana": "さむい",
+     "ko": "춥다"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ행 (한→カン)",
+   "distract_hun": [
+    "더울",
+    "올",
+    "갈"
+   ],
+   "distract_eum": [
+    "환",
+    "함",
+    "안"
+   ],
+   "note": "「차다」 = 차갑다. 1일째 盈(찰 영)의 「가득 차다」와 소리는 같고 뜻이 다르다.",
+   "audio": "hanja/audio/c017.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c018",
+   "k": "來",
+   "hun": "올",
+   "eum": "래",
+   "hun_std": "올",
+   "strokes": 8,
+   "radical": "人",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "내일",
+     "han": "來日"
+    },
+    {
+     "w": "미래",
+     "han": "未來"
+    },
+    {
+     "w": "왕래",
+     "han": "往來"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ライ"
+    ],
+    "kun": [
+     "くる"
+    ],
+    "joyo": true,
+    "form": "来",
+    "word": {
+     "jp": "来年",
+     "kana": "らいねん",
+     "ko": "내년"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (래→ライ)",
+   "distract_hun": [
+    "갈",
+    "거둘",
+    "이룰"
+   ],
+   "distract_eum": [
+    "랭",
+    "례",
+    "뢰"
+   ],
+   "note": "일본 상용 글자는 来. 낱말 첫머리에선 「내」(내일 來日 · 두음법칙).",
+   "audio": "hanja/audio/c018.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul(래·내)",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese · 来 kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c019",
+   "k": "暑",
+   "hun": "더울",
+   "eum": "서",
+   "hun_std": "더울",
+   "strokes": 13,
+   "radical": "日",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "피서",
+     "han": "避暑"
+    },
+    {
+     "w": "혹서",
+     "han": "酷暑"
+    },
+    {
+     "w": "처서",
+     "han": "處暑"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショ"
+    ],
+    "kun": [
+     "あつい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "暑い",
+     "kana": "あつい",
+     "ko": "덥다"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (서→ショ)",
+   "distract_hun": [
+    "찰",
+    "가을",
+    "겨울"
+   ],
+   "distract_eum": [
+    "시",
+    "저",
+    "사"
+   ],
+   "note": "한국 정자는 者에 점이 있어 13획(일본 글꼴·Unihan 은 12획).",
+   "audio": "hanja/audio/c019.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "wikt 暑 「획=13」 (unihan·cards 12 = 일본식)",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c020",
+   "k": "往",
+   "hun": "갈",
+   "eum": "왕",
+   "hun_std": "갈",
+   "strokes": 8,
+   "radical": "彳",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "왕복",
+     "han": "往復"
+    },
+    {
+     "w": "왕래",
+     "han": "往來"
+    },
+    {
+     "w": "왕진",
+     "han": "往診"
+    }
+   ],
+   "ja": {
+    "on": [
+     "オウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "往復",
+     "kana": "おうふく",
+     "ko": "왕복"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (왕→オウ)",
+   "distract_hun": [
+    "올",
+    "더울",
+    "감출"
+   ],
+   "distract_eum": [
+    "앙",
+    "광",
+    "완"
+   ],
+   "audio": "hanja/audio/c020.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c021",
+   "k": "秋",
+   "hun": "가을",
+   "eum": "추",
+   "hun_std": "가을",
+   "strokes": 9,
+   "radical": "禾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "추석",
+     "han": "秋夕"
+    },
+    {
+     "w": "추수",
+     "han": "秋收"
+    },
+    {
+     "w": "춘추",
+     "han": "春秋"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュウ"
+    ],
+    "kun": [
+     "あき"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "秋",
+     "kana": "あき",
+     "ko": "가을"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "겨울",
+    "거둘",
+    "해"
+   ],
+   "distract_eum": [
+    "초",
+    "주",
+    "축"
+   ],
+   "audio": "hanja/audio/c021.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c022",
+   "k": "收",
+   "hun": "거둘",
+   "eum": "수",
+   "hun_std": "거둘",
+   "strokes": 6,
+   "radical": "攴",
+   "radical_shape": "攵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "수입",
+     "han": "收入"
+    },
+    {
+     "w": "회수",
+     "han": "回收"
+    },
+    {
+     "w": "흡수",
+     "han": "吸收"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュウ"
+    ],
+    "kun": [
+     "おさめる"
+    ],
+    "joyo": true,
+    "form": "収",
+    "word": {
+     "jp": "収入",
+     "kana": "しゅうにゅう",
+     "ko": "수입"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "감출",
+    "남을",
+    "이룰"
+   ],
+   "distract_eum": [
+    "소",
+    "우",
+    "주"
+   ],
+   "note": "일본 글자는 収(収入 しゅうにゅう).",
+   "audio": "hanja/audio/c022.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong · cards(収 → 收)",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese · 収 kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c023",
+   "k": "冬",
+   "hun": "겨울",
+   "eum": "동",
+   "hun_std": "겨울",
+   "strokes": 5,
+   "radical": "冫",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "동지",
+     "han": "冬至"
+    },
+    {
+     "w": "동면",
+     "han": "冬眠"
+    },
+    {
+     "w": "엄동",
+     "han": "嚴冬"
+    }
+   ],
+   "ja": {
+    "on": [
+     "トウ"
+    ],
+    "kun": [
+     "ふゆ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "冬休み",
+     "kana": "ふゆやすみ",
+     "ko": "겨울 방학"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (동→トウ)",
+   "distract_hun": [
+    "가을",
+    "찰",
+    "볕"
+   ],
+   "distract_eum": [
+    "통",
+    "돈",
+    "종"
+   ],
+   "audio": "hanja/audio/c023.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c024",
+   "k": "藏",
+   "hun": "감출",
+   "eum": "장",
+   "hun_std": "감출",
+   "strokes": 18,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "저장",
+     "han": "貯藏"
+    },
+    {
+     "w": "냉장고",
+     "han": "冷藏庫"
+    },
+    {
+     "w": "소장",
+     "han": "所藏"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゾウ"
+    ],
+    "kun": [
+     "くら"
+    ],
+    "joyo": true,
+    "form": "蔵",
+    "word": {
+     "jp": "冷蔵庫",
+     "kana": "れいぞうこ",
+     "ko": "냉장고"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (장→ゾウ)",
+   "distract_hun": [
+    "거둘",
+    "남을",
+    "고를"
+   ],
+   "distract_eum": [
+    "정",
+    "상",
+    "잔"
+   ],
+   "note": "석봉본 새김은 「갈무리할(ᄀᆞᆯᄆᆞᆯ)」 = 거두어 간직하다. 일본 글자는 蔵. 한국 사전은 艹 를 4획으로 세어 18획.",
+   "audio": "hanja/audio/c024.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong(갈무리할)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 藏 「획=18」 (unihan 17 = 艹 3획)",
+    "ja": "unihan kJapanese · 蔵 kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c025",
+   "k": "閏",
+   "hun": "윤달",
+   "eum": "윤",
+   "hun_std": "윤달",
+   "strokes": 12,
+   "radical": "門",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "윤년",
+     "han": "閏年"
+    },
+    {
+     "w": "윤초",
+     "han": "閏秒"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジュン"
+    ],
+    "kun": [
+     "うるう"
+    ],
+    "joyo": false,
+    "jinmei": true,
+    "word": {
+     "jp": "閏年",
+     "kana": "うるうどし",
+     "ko": "윤년"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (윤→ジュン)",
+   "distract_hun": [
+    "해",
+    "남을",
+    "고를"
+   ],
+   "distract_eum": [
+    "운",
+    "연",
+    "균"
+   ],
+   "note": "윤달 = 몇 해마다 한 번 더 끼워 넣는 달. 석봉본은 「부를(붇다 = 불어나다) 윤」.",
+   "audio": "hanja/audio/c025.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong(부를)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c026",
+   "k": "餘",
+   "hun": "남을",
+   "eum": "여",
+   "hun_std": "남을",
+   "strokes": 16,
+   "radical": "食",
+   "radical_shape": "飠",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "여유",
+     "han": "餘裕"
+    },
+    {
+     "w": "여가",
+     "han": "餘暇"
+    },
+    {
+     "w": "여백",
+     "han": "餘白"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヨ"
+    ],
+    "kun": [
+     "あまる"
+    ],
+    "joyo": true,
+    "form": "余",
+    "word": {
+     "jp": "余裕",
+     "kana": "よゆう",
+     "ko": "여유"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (여→ヨ)",
+   "distract_hun": [
+    "이룰",
+    "해",
+    "볕"
+   ],
+   "distract_eum": [
+    "어",
+    "요",
+    "예"
+   ],
+   "note": "일본 상용 글자는 余(余裕 よゆう). 획수는 한국 사전 16(Unihan 15).",
+   "audio": "hanja/audio/c026.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 餘 「획=16」 (unihan 15)",
+    "ja": "unihan kJapanese · 余 kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c027",
+   "k": "成",
+   "hun": "이룰",
+   "eum": "성",
+   "hun_std": "이룰",
+   "strokes": 6,
+   "radical": "戈",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "성공",
+     "han": "成功"
+    },
+    {
+     "w": "완성",
+     "han": "完成"
+    },
+    {
+     "w": "성인",
+     "han": "成人"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セイ",
+     "ジョウ"
+    ],
+    "kun": [
+     "なる",
+     "なす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "成功",
+     "kana": "せいこう",
+     "ko": "성공"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (성→セイ)",
+   "distract_hun": [
+    "남을",
+    "고를",
+    "거둘"
+   ],
+   "distract_eum": [
+    "상",
+    "선",
+    "송"
+   ],
+   "audio": "hanja/audio/c027.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c028",
+   "k": "歲",
+   "hun": "해",
+   "eum": "세",
+   "hun_std": "해",
+   "strokes": 13,
+   "radical": "止",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "세월",
+     "han": "歲月"
+    },
+    {
+     "w": "연세",
+     "han": "年歲"
+    },
+    {
+     "w": "만세",
+     "han": "萬歲"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サイ",
+     "セイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "歳",
+    "word": {
+     "jp": "何歳",
+     "kana": "なんさい",
+     "ko": "몇 살"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (세→サイ)",
+   "distract_hun": [
+    "날",
+    "달",
+    "볕"
+   ],
+   "distract_eum": [
+    "새",
+    "시",
+    "체"
+   ],
+   "note": "「해」 = 한 해(年). 1일째 日(날 일)의 「해(태양)」와 다른 뜻. 일본 글자는 歳.",
+   "audio": "hanja/audio/c028.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong · cards(歳 → 歲)",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese · 歳 kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c029",
+   "k": "律",
+   "hun": "법칙",
+   "eum": "률",
+   "hun_std": "법",
+   "eum_in_verse": "율",
+   "strokes": 9,
+   "radical": "彳",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "법률",
+     "han": "法律"
+    },
+    {
+     "w": "규율",
+     "han": "規律"
+    },
+    {
+     "w": "선율",
+     "han": "旋律"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リツ",
+     "リチ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "法律",
+     "kana": "ほうりつ",
+     "ko": "법률"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (률→リツ)",
+   "distract_hun": [
+    "고를",
+    "볕",
+    "이룰"
+   ],
+   "distract_eum": [
+    "륜",
+    "렬",
+    "룡"
+   ],
+   "note": "가락 훈은 석봉본 「법측(법칙) 률」(위키문헌 KYPark 구 줄은 「락 률」로 글자가 빠져 있음). 교육용 대표 훈은 「법 률」. 구 첫머리라 소리 줄은 「율려조양」. 법률(法律)·규율(規律)은 「률」, 선율(旋律)은 「율」.",
+   "audio": "hanja/audio/c029.mp3",
+   "src": {
+    "hun": "ws_seokbong(법측 률) · edu1800(법 률) · ws_kypark(「락 률」 빠짐) · ws_trans(율려조양)",
+    "eum": "unihan kHangul(률·율) · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c030",
+   "k": "呂",
+   "hun": "음률",
+   "eum": "려",
+   "hun_std": "음률",
+   "alt": "법칙 려 (석봉본 · 위키낱말사전)",
+   "strokes": 7,
+   "radical": "口",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "율려",
+     "han": "律呂"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リョ",
+     "ロ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "風呂",
+     "kana": "ふろ",
+     "ko": "목욕(탕)"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (려→リョ)",
+   "distract_hun": [
+    "고를",
+    "볕",
+    "남을"
+   ],
+   "distract_eum": [
+    "로",
+    "류",
+    "례"
+   ],
+   "note": "律呂 = 옛 음악의 열두 음. 律 여섯은 양의 소리, 呂 여섯은 음의 소리. 성씨일 때는 「여(呂)씨」. 원문 파일(구텐베르크 바탕)은 召 로 잘못 적혀 있다 — 한국 판본은 모두 呂.",
+   "audio": "hanja/audio/c030.mp3",
+   "src": {
+    "hun": "ws_kypark(음률 려) · ws_seokbong(법측 려) · wikt 呂(성씨, 법칙) · ws_trans(律呂)",
+    "eum": "unihan kHangul(려·여)",
+    "strokes_radical": "unihan · wikt",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접 · wikt 呂",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c031",
+   "k": "調",
+   "hun": "고를",
+   "eum": "조",
+   "hun_std": "고를",
+   "strokes": 15,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "조절",
+     "han": "調節"
+    },
+    {
+     "w": "강조",
+     "han": "強調"
+    },
+    {
+     "w": "조사",
+     "han": "調査"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョウ"
+    ],
+    "kun": [
+     "しらべる",
+     "ととのう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "調子",
+     "kana": "ちょうし",
+     "ko": "상태·컨디션"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "볕",
+    "남을",
+    "이룰"
+   ],
+   "distract_eum": [
+    "초",
+    "도",
+    "종"
+   ],
+   "note": "여기서 「고르다」는 「고르게 맞추다」(숨을 고르다) — 「골라 뽑다」가 아니다.",
+   "audio": "hanja/audio/c031.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul(조·주) · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c032",
+   "k": "陽",
+   "hun": "볕",
+   "eum": "양",
+   "hun_std": "볕",
+   "strokes": 12,
+   "radical": "阜",
+   "radical_shape": "阝",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "태양",
+     "han": "太陽"
+    },
+    {
+     "w": "양지",
+     "han": "陽地"
+    },
+    {
+     "w": "음양",
+     "han": "陰陽"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヨウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "太陽",
+     "kana": "たいよう",
+     "ko": "태양"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (양→ヨウ)",
+   "distract_hun": [
+    "가을",
+    "고를",
+    "거둘"
+   ],
+   "distract_eum": [
+    "향",
+    "앙",
+    "용"
+   ],
+   "note": "「볕」 = 햇볕. 음양(陰陽)의 양 — 밝고 따뜻한 기운. 한국 사전은 阝를 3획으로 세어 12획(Unihan 11).",
+   "audio": "hanja/audio/c032.mp3",
+   "src": {
+    "hun": "ws_kypark · edu1800 · ws_seokbong",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "wikt 陽 「획=12」 (unihan·cards 11)",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  }
+ ],
+ "sources": {
+  "cards": "~/work/dokadoka-cards/kanji-cards/src/dict.json (음 · 일본 신자체 대조)",
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — 현대 훈 hun_std 의 근거)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (구 훈음 줄 — 5~12구는 있음 · 13구부터 비어 있음 · 소리 줄)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 律呂 · 爲/為 · 昆岡 · 소리 줄 대조)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김 — 13~16구 가락 훈은 이 새김을 오늘 말로 옮겨 담당이 적음)",
+  "ws_gwangju": "https://ko.wikisource.org/wiki/광주_천자문 (1575 · PD-old · 판본마다 다른 새김 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 훈·음·획 — 교육용 밖 글자 · 한국 사전 획수)",
+  "plan": "CHEONJAMUN_GAME_PLAN_2026-12-09.md §1-2 · §7 (가락용 전통 훈 + 현대 대표 훈 병기 · 출처 규칙)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·오답·규칙 문구·낱말 고르기)"
+ }
+}

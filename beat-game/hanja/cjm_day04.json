@@ -1,0 +1,993 @@
+{
+ "set": "cjm",
+ "day": 4,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p7",
+   "gu": [
+    "g13",
+    "g14"
+   ]
+  },
+  {
+   "id": "p8",
+   "gu": [
+    "g15",
+    "g16"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g13",
+   "han": "劍號巨闕",
+   "hunum": "칼 검 이름 호 클 거 대궐 궐",
+   "eum": "검호거궐",
+   "ko": "칼 가운데 으뜸은 거궐이라 부른다",
+   "rhyme": false,
+   "note": "巨闕(거궐)은 옛날 이름난 칼. 이 구부터 칼·구슬·과일·채소의 「으뜸」을 늘어놓는다.",
+   "src": "ws_kypark(검호거궐 · 구 훈음 줄 없음) · ws_seokbong · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g14",
+   "han": "珠稱夜光",
+   "hunum": "구슬 주 일컬을 칭 밤 야 빛 광",
+   "eum": "주칭야광",
+   "ko": "구슬 가운데 으뜸은 야광주라 일컫는다",
+   "rhyme": true,
+   "note": "夜光은 밤에도 빛난다는 구슬(야광주). 칼의 으뜸과 구슬의 으뜸을 짝지었다.",
+   "src": "ws_kypark(주칭야광) · ws_seokbong · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g15",
+   "han": "果珍李柰",
+   "hunum": "열매 과 보배 진 오얏 리 능금 내",
+   "eum": "과진이내",
+   "ko": "과일 가운데 보배는 자두와 능금이다",
+   "rhyme": false,
+   "note": "오얏은 자두, 柰는 능금(작은 사과). 李柰를 한 낱말로 읽어 소리는 「이내」.",
+   "src": "ws_kypark(과진이내) · ws_seokbong · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g16",
+   "han": "菜重芥薑",
+   "hunum": "나물 채 무거울 중 겨자 개 생강 강",
+   "eum": "채중개강",
+   "ko": "나물 가운데 겨자와 생강을 귀하게 친다",
+   "rhyme": true,
+   "note": "重은 여기서 「소중히 여기다」. 맛을 내는 겨자와 생강을 채소 가운데 귀하게 쳤다.",
+   "src": "ws_kypark(채중개강) · ws_seokbong · ws_trans · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c049",
+   "k": "劍",
+   "hun": "칼",
+   "eum": "검",
+   "hun_std": "칼",
+   "strokes": 15,
+   "radical": "刀",
+   "radical_shape": "刂",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "검도",
+     "han": "劍道"
+    },
+    {
+     "w": "검술",
+     "han": "劍術"
+    },
+    {
+     "w": "단검",
+     "han": "短劍"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケン"
+    ],
+    "kun": [
+     "つるぎ"
+    ],
+    "joyo": true,
+    "form": "剣",
+    "word": {
+     "jp": "剣道",
+     "kana": "けんどう",
+     "ko": "검도"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (검→ケン)",
+   "distract_hun": [
+    "구슬",
+    "이름",
+    "밤"
+   ],
+   "distract_eum": [
+    "겸",
+    "감",
+    "점"
+   ],
+   "note": "석봉본은 劒(같은 글자의 다른 꼴). 일본 상용 글자는 剣.",
+   "audio": "hanja/audio/c049.mp3",
+   "src": {
+    "hun": "ws_seokbong(칼 검) · edu1800 · wikt 劍",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese · 剣 kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c050",
+   "k": "號",
+   "hun": "이름",
+   "eum": "호",
+   "hun_std": "부르짖을",
+   "strokes": 13,
+   "radical": "虍",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "번호",
+     "han": "番號"
+    },
+    {
+     "w": "신호",
+     "han": "信號"
+    },
+    {
+     "w": "기호",
+     "han": "記號"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゴウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "号",
+    "word": {
+     "jp": "番号",
+     "kana": "ばんごう",
+     "ko": "번호"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ·ガ행 (호→ゴウ)",
+   "distract_hun": [
+    "칼",
+    "클",
+    "밤"
+   ],
+   "distract_eum": [
+    "오",
+    "고",
+    "허"
+   ],
+   "note": "가락 훈은 석봉본 「일훔(이름) 호」 — 여기서는 「…라고 부르다」. 교육용 대표 훈은 「부르짖을 호」 — 둘 다 정답. 일본 상용 글자는 号.",
+   "audio": "hanja/audio/c050.mp3",
+   "src": {
+    "hun": "ws_seokbong(일훔 호) · edu1800(부르짖을 호)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese · 号 kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c051",
+   "k": "巨",
+   "hun": "클",
+   "eum": "거",
+   "hun_std": "클",
+   "strokes": 5,
+   "radical": "工",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "거인",
+     "han": "巨人"
+    },
+    {
+     "w": "거대",
+     "han": "巨大"
+    },
+    {
+     "w": "거액",
+     "han": "巨額"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "巨大",
+     "kana": "きょだい",
+     "ko": "거대"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (거→キョ)",
+   "distract_hun": [
+    "칼",
+    "밤",
+    "빛"
+   ],
+   "distract_eum": [
+    "고",
+    "기",
+    "허"
+   ],
+   "note": "한국 사전은 5획(Unihan 4 = 중국식 셈).",
+   "audio": "hanja/audio/c051.mp3",
+   "src": {
+    "hun": "ws_seokbong(클 거) · edu1800",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "wikt 巨 「획=5」 (unihan·cards 4)",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c052",
+   "k": "闕",
+   "hun": "대궐",
+   "eum": "궐",
+   "hun_std": "대궐",
+   "alt": "집 궐 (석봉본)",
+   "strokes": 18,
+   "radical": "門",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "대궐",
+     "han": "大闕"
+    },
+    {
+     "w": "궁궐",
+     "han": "宮闕"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケツ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄹ받침 → ツ (궐→ケツ)",
+   "distract_hun": [
+    "클",
+    "칼",
+    "구슬"
+   ],
+   "distract_eum": [
+    "걸",
+    "결",
+    "권"
+   ],
+   "note": "석봉본 새김은 「집 궐」 — 임금이 사는 큰 집, 곧 대궐. 巨闕(거궐)은 옛날 이름난 칼의 이름. 옛 글(교육용 1800·일본 상용한자 밖).",
+   "audio": "hanja/audio/c052.mp3",
+   "src": {
+    "hun": "ws_seokbong(집 궐) · wikt 闕(대궐)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · wikt",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ko_words": "직접 · wikt 闕",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c053",
+   "k": "珠",
+   "hun": "구슬",
+   "eum": "주",
+   "hun_std": "구슬",
+   "strokes": 10,
+   "radical": "玉",
+   "radical_shape": "王",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "진주",
+     "han": "眞珠"
+    },
+    {
+     "w": "주옥",
+     "han": "珠玉"
+    },
+    {
+     "w": "염주",
+     "han": "念珠"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュ"
+    ],
+    "kun": [
+     "たま"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "真珠",
+     "kana": "しんじゅ",
+     "ko": "진주"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (주→シュ)",
+   "distract_hun": [
+    "밤",
+    "빛",
+    "이름"
+   ],
+   "distract_eum": [
+    "추",
+    "조",
+    "수"
+   ],
+   "note": "3일째 玉(구슬 옥)과 훈이 같다 — 珠는 둥근 구슬(진주), 玉은 돌 옥.",
+   "audio": "hanja/audio/c053.mp3",
+   "src": {
+    "hun": "ws_seokbong(구ᄉᆞᆯ 쥬) · edu1800 · wikt 珠",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c054",
+   "k": "稱",
+   "hun": "일컬을",
+   "eum": "칭",
+   "hun_std": "일컬을",
+   "strokes": 14,
+   "radical": "禾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "명칭",
+     "han": "名稱"
+    },
+    {
+     "w": "칭찬",
+     "han": "稱讚"
+    },
+    {
+     "w": "호칭",
+     "han": "呼稱"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "称",
+    "word": {
+     "jp": "名称",
+     "kana": "めいしょう",
+     "ko": "명칭"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (칭→ショウ)",
+   "distract_hun": [
+    "밤",
+    "빛",
+    "클"
+   ],
+   "distract_eum": [
+    "청",
+    "층",
+    "징"
+   ],
+   "note": "「일컫다」 = 이름 지어 부르다. 일본 상용 글자는 称.",
+   "audio": "hanja/audio/c054.mp3",
+   "src": {
+    "hun": "ws_seokbong(일ᄏᆞᄅᆞᆯ 칭) · edu1800 · cards(称 → 稱)",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese · 称 kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c055",
+   "k": "夜",
+   "hun": "밤",
+   "eum": "야",
+   "hun_std": "밤",
+   "strokes": 8,
+   "radical": "夕",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "야간",
+     "han": "夜間"
+    },
+    {
+     "w": "야경",
+     "han": "夜景"
+    },
+    {
+     "w": "야식",
+     "han": "夜食"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヤ"
+    ],
+    "kun": [
+     "よる",
+     "よ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "今夜",
+     "kana": "こんや",
+     "ko": "오늘 밤"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (야→ヤ)",
+   "distract_hun": [
+    "빛",
+    "클",
+    "구슬"
+   ],
+   "distract_eum": [
+    "아",
+    "여",
+    "냐"
+   ],
+   "audio": "hanja/audio/c055.mp3",
+   "src": {
+    "hun": "ws_seokbong(밤 야) · edu1800",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c056",
+   "k": "光",
+   "hun": "빛",
+   "eum": "광",
+   "hun_std": "빛",
+   "strokes": 6,
+   "radical": "儿",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "관광",
+     "han": "觀光"
+    },
+    {
+     "w": "영광",
+     "han": "榮光"
+    },
+    {
+     "w": "야광",
+     "han": "夜光"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [
+     "ひかり",
+     "ひかる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "観光",
+     "kana": "かんこう",
+     "ko": "관광"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (광→コウ)",
+   "distract_hun": [
+    "밤",
+    "칼",
+    "일컬을"
+   ],
+   "distract_eum": [
+    "공",
+    "곽",
+    "황"
+   ],
+   "audio": "hanja/audio/c056.mp3",
+   "src": {
+    "hun": "ws_seokbong(빗 광) · edu1800",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c057",
+   "k": "果",
+   "hun": "열매",
+   "eum": "과",
+   "hun_std": "열매",
+   "alt": "실과 과 (위키낱말사전)",
+   "strokes": 8,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "결과",
+     "han": "結果"
+    },
+    {
+     "w": "효과",
+     "han": "效果"
+    },
+    {
+     "w": "과수원",
+     "han": "果樹園"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [
+     "はたす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "果物",
+     "kana": "くだもの",
+     "ko": "과일"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (과→カ)",
+   "distract_hun": [
+    "나물",
+    "보배",
+    "겨자"
+   ],
+   "distract_eum": [
+    "고",
+    "화",
+    "괴"
+   ],
+   "note": "석봉본 새김 「여름」은 「열매」의 옛말. 「실과 과」로도 외운다.",
+   "audio": "hanja/audio/c057.mp3",
+   "src": {
+    "hun": "ws_seokbong(여름 과) · edu1800(열매 과) · wikt 果(실과)",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c058",
+   "k": "珍",
+   "hun": "보배",
+   "eum": "진",
+   "hun_std": "보배",
+   "strokes": 9,
+   "radical": "玉",
+   "radical_shape": "王",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "진귀",
+     "han": "珍貴"
+    },
+    {
+     "w": "진미",
+     "han": "珍味"
+    },
+    {
+     "w": "진품",
+     "han": "珍品"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チン"
+    ],
+    "kun": [
+     "めずらしい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "珍しい",
+     "kana": "めずらしい",
+     "ko": "드물다"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (진→チン)",
+   "distract_hun": [
+    "무거울",
+    "나물",
+    "오얏"
+   ],
+   "distract_eum": [
+    "친",
+    "신",
+    "전"
+   ],
+   "audio": "hanja/audio/c058.mp3",
+   "src": {
+    "hun": "ws_seokbong(보ᄇᆡ 딘) · edu1800",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c059",
+   "k": "李",
+   "hun": "오얏",
+   "eum": "리",
+   "hun_std": "오얏",
+   "eum_in_verse": "이",
+   "strokes": 7,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "이씨",
+     "han": "李氏"
+    },
+    {
+     "w": "이순신",
+     "han": "李舜臣"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リ"
+    ],
+    "kun": [
+     "すもも"
+    ],
+    "joyo": false,
+    "jinmei": true,
+    "word": {
+     "jp": "李",
+     "kana": "すもも",
+     "ko": "자두"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (리→リ)",
+   "distract_hun": [
+    "겨자",
+    "보배",
+    "나물"
+   ],
+   "distract_eum": [
+    "려",
+    "루",
+    "니"
+   ],
+   "note": "오얏 = 자두. 성씨 「이(李)」는 두음법칙으로 「이」. 李柰를 한 낱말로 읽어 소리 줄도 「과진이내」.",
+   "audio": "hanja/audio/c059.mp3",
+   "src": {
+    "hun": "ws_seokbong(외얏 니) · edu1800(오얏 리) · ws_kypark(과진이내 · 주석 「리(李)는 낱말 앞에서 이」)",
+    "eum": "unihan kHangul(리·이)",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c060",
+   "k": "柰",
+   "hun": "능금",
+   "eum": "내",
+   "hun_std": "능금",
+   "strokes": 9,
+   "radical": "木",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ナ",
+     "ダイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "오얏",
+    "겨자",
+    "생강"
+   ],
+   "distract_eum": [
+    "래",
+    "노",
+    "매"
+   ],
+   "note": "능금 = 작은 사과. 판본마다 새김이 다르다(석봉본 「벗 내」 · 광주본 「멋 내」 — 둘 다 奈 로 적음). 奈(어찌 내)와 모양이 비슷해 옛 책에서 섞어 썼다. 옛 글(교육용 1800·일본 상용한자 밖).",
+   "audio": "hanja/audio/c060.mp3",
+   "src": {
+    "hun": "ws_trans·ws_kypark(果珍李柰 · 과진이내) · ws_seokbong(벗 내) · ws_gwangju(멋 내) · 직접(능금 — 柰 의 뜻)",
+    "eum": "unihan kHangul(내·나)",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c061",
+   "k": "菜",
+   "hun": "나물",
+   "eum": "채",
+   "hun_std": "나물",
+   "strokes": 12,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "야채",
+     "han": "野菜"
+    },
+    {
+     "w": "채소",
+     "han": "菜蔬"
+    },
+    {
+     "w": "채식",
+     "han": "菜食"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サイ"
+    ],
+    "kun": [
+     "な"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "野菜",
+     "kana": "やさい",
+     "ko": "채소"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (채→サイ)",
+   "distract_hun": [
+    "겨자",
+    "무거울",
+    "열매"
+   ],
+   "distract_eum": [
+    "체",
+    "재",
+    "최"
+   ],
+   "note": "한국 사전은 艹 를 4획으로 세어 12획(Unihan 11).",
+   "audio": "hanja/audio/c061.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄂᆞᄆᆞᆯ ᄎᆡ) · edu1800",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "wikt 菜 「획=12」 (unihan 11)",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c062",
+   "k": "重",
+   "hun": "무거울",
+   "eum": "중",
+   "hun_std": "무거울",
+   "strokes": 9,
+   "radical": "里",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "중요",
+     "han": "重要"
+    },
+    {
+     "w": "체중",
+     "han": "體重"
+    },
+    {
+     "w": "귀중",
+     "han": "貴重"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジュウ",
+     "チョウ"
+    ],
+    "kun": [
+     "おもい",
+     "かさねる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "重い",
+     "kana": "おもい",
+     "ko": "무겁다"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (중→ジュウ)",
+   "distract_hun": [
+    "나물",
+    "보배",
+    "생강"
+   ],
+   "distract_eum": [
+    "종",
+    "증",
+    "정"
+   ],
+   "note": "여기서는 「소중히 여기다」(채소 가운데 겨자·생강을 귀하게 친다).",
+   "audio": "hanja/audio/c062.mp3",
+   "src": {
+    "hun": "ws_seokbong(므거울 듕) · edu1800",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c063",
+   "k": "芥",
+   "hun": "겨자",
+   "eum": "개",
+   "hun_std": "겨자",
+   "strokes": 8,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "초개",
+     "han": "草芥"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カイ",
+     "ケ"
+    ],
+    "kun": [
+     "からし",
+     "あくた"
+    ],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (개→カイ)",
+   "distract_hun": [
+    "생강",
+    "나물",
+    "오얏"
+   ],
+   "distract_eum": [
+    "계",
+    "갱",
+    "해"
+   ],
+   "note": "「겨자」라는 말 자체가 芥子(개자)에서 왔다. 하찮은 것을 「초개(草芥)」라 한다. 옛 글(교육용 1800·일본 상용한자 밖).",
+   "audio": "hanja/audio/c063.mp3",
+   "src": {
+    "hun": "ws_seokbong(계ᄌᆞ 개) · wikt 芥(겨자)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 芥 「획=8」 (unihan 7)",
+    "ja": "unihan kJapanese · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c064",
+   "k": "薑",
+   "hun": "생강",
+   "eum": "강",
+   "hun_std": "생강",
+   "strokes": 17,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "생강",
+     "han": "生薑"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョウ",
+     "コウ"
+    ],
+    "kun": [
+     "はじかみ"
+    ],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (강→キョウ)",
+   "distract_hun": [
+    "겨자",
+    "열매",
+    "무거울"
+   ],
+   "distract_eum": [
+    "장",
+    "경",
+    "공"
+   ],
+   "note": "생강 = 「生薑」(3일째 生). 일본은 생강을 生姜(しょうが)로 쓴다. 한국 사전 셈(艹 4획)으로 17획(Unihan 16). 옛 글(교육용 1800·일본 상용한자 밖).",
+   "audio": "hanja/audio/c064.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄉᆡᆼ양 강) · 직접(艹 4획 셈을 荒·菜·芥 와 같이)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan 16 + 1(艹 4획 셈 · 위키낱말사전 문서 없음)",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  }
+ ],
+ "sources": {
+  "cards": "~/work/dokadoka-cards/kanji-cards/src/dict.json (음 · 일본 신자체 대조)",
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — 현대 훈 hun_std 의 근거)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (구 훈음 줄 — 5~12구는 있음 · 13구부터 비어 있음 · 소리 줄)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 律呂 · 爲/為 · 昆岡 · 소리 줄 대조)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김 — 13~16구 가락 훈은 이 새김을 오늘 말로 옮겨 담당이 적음)",
+  "ws_gwangju": "https://ko.wikisource.org/wiki/광주_천자문 (1575 · PD-old · 판본마다 다른 새김 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 훈·음·획 — 교육용 밖 글자 · 한국 사전 획수)",
+  "plan": "CHEONJAMUN_GAME_PLAN_2026-12-09.md §1-2 · §7 (가락용 전통 훈 + 현대 대표 훈 병기 · 출처 규칙)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·오답·규칙 문구·낱말 고르기)"
+ }
+}

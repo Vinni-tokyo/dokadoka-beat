@@ -1,0 +1,1002 @@
+{
+ "set": "cjm",
+ "day": 7,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p13",
+   "gu": [
+    "g25",
+    "g26"
+   ]
+  },
+  {
+   "id": "p14",
+   "gu": [
+    "g27",
+    "g28"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g25",
+   "han": "弔民伐罪",
+   "hunum": "조상할 조 백성 민 칠 벌 허물 죄",
+   "eum": "조민벌죄",
+   "ko": "괴로운 백성을 위로하고 죄 지은 임금을 쳤다",
+   "rhyme": false,
+   "note": "弔는 여기서 「불쌍히 여겨 위로하다」. 폭군에게 시달린 백성을 구하려고 군사를 일으킨 일. 원문 정본의 吊를 한국 통용본대로 弔로 적었다.",
+   "src": "ws_kypark(弔民伐罪 · 조민벌죄) · ws_seokbong · kowiki_cjm · yuga · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g26",
+   "han": "周發殷湯",
+   "hunum": "두루 주 필 발 은나라 은 끓을 탕",
+   "eum": "주발은탕",
+   "ko": "그렇게 한 이가 주나라 무왕(발)과 은나라 탕왕이다",
+   "rhyme": true,
+   "note": "發은 주나라 무왕의 이름, 湯은 은나라를 세운 탕왕. 두 사람 모두 폭군(은 주왕 · 하 걸왕)을 쳤다.",
+   "src": "ws_kypark(주발은탕 · 발=무왕 주석) · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g27",
+   "han": "坐朝問道",
+   "hunum": "앉을 좌 아침 조 물을 문 길 도",
+   "eum": "좌조문도",
+   "ko": "조정에 앉아 나라 다스리는 길을 물었다",
+   "rhyme": false,
+   "note": "朝는 여기서 「아침」이 아니라 「조정」. 어진 임금은 신하에게 바른 길을 물었다는 말.",
+   "src": "ws_kypark(좌조문도) · ws_trans · ko·note 직접"
+  },
+  {
+   "id": "g28",
+   "han": "垂拱平章",
+   "hunum": "드리울 수 꽂을 공 평평할 평 글월 장",
+   "eum": "수공평장",
+   "ko": "옷자락을 드리우고 손을 모으고만 있어도 나라가 고르고 밝게 다스려졌다",
+   "rhyme": true,
+   "note": "垂拱은 『서경』 「垂拱而天下治(손을 모으고만 있어도 천하가 다스려졌다)」, 平章은 「平章百姓(백성을 고르게 밝혔다)」에서 왔다. 애쓰지 않아도 잘 다스려졌다는 뜻.",
+   "src": "shujing_wucheng · shujing_yao · ws_kypark(수공평장) · ws_trans · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c097",
+   "k": "弔",
+   "hun": "조상할",
+   "eum": "조",
+   "hun_std": "조상할",
+   "strokes": 4,
+   "radical": "弓",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "조문",
+     "han": "弔問"
+    },
+    {
+     "w": "조의",
+     "han": "弔意"
+    },
+    {
+     "w": "조화",
+     "han": "弔花"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョウ"
+    ],
+    "kun": [
+     "とむらう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "弔問",
+     "kana": "ちょうもん",
+     "ko": "조문"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "칠",
+    "백성",
+    "앉을"
+   ],
+   "distract_eum": [
+    "주",
+    "도",
+    "초"
+   ],
+   "note": "「조상하다」 = 남의 죽음을 슬퍼하며 위로하다. 이 구에선 「괴로운 백성을 위로하다」. 원문 정본(구텐베르크 바탕)은 속자 吊로 적었으나 한국 통용본은 弔 — 弔로 바꿔 적음. 朝(아침 조)와 소리가 같다.",
+   "audio": "hanja/audio/c097.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(됴문 됴) · cafe_hosieun(슬퍼하다) · 글자 꼴: ws_seokbong·ws_kypark·kowiki_cjm·yuga 모두 弔 (unihan 吊 kHangul = 적)",
+    "eum": "unihan kHangul · cards(吊 → 조)",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c098",
+   "k": "民",
+   "hun": "백성",
+   "eum": "민",
+   "hun_std": "백성",
+   "strokes": 5,
+   "radical": "氏",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "국민",
+     "han": "國民"
+    },
+    {
+     "w": "시민",
+     "han": "市民"
+    },
+    {
+     "w": "민주주의",
+     "han": "民主主義"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ミン"
+    ],
+    "kun": [
+     "たみ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "国民",
+     "kana": "こくみん",
+     "ko": "국민"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (민→ミン)",
+   "distract_hun": [
+    "허물",
+    "두루",
+    "길"
+   ],
+   "distract_eum": [
+    "문",
+    "면",
+    "빈"
+   ],
+   "audio": "hanja/audio/c098.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄇᆡᆨ셩 민) · cafe_hosieun",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c099",
+   "k": "伐",
+   "hun": "칠",
+   "eum": "벌",
+   "hun_std": "칠",
+   "strokes": 6,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "정벌",
+     "han": "征伐"
+    },
+    {
+     "w": "벌목",
+     "han": "伐木"
+    },
+    {
+     "w": "살벌",
+     "han": "殺伐"
+    }
+   ],
+   "ja": {
+    "on": [
+     "バツ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "伐採",
+     "kana": "ばっさい",
+     "ko": "벌채(나무 베기)"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (벌→バツ)",
+   "distract_hun": [
+    "조상할",
+    "허물",
+    "끓을"
+   ],
+   "distract_eum": [
+    "발",
+    "별",
+    "법"
+   ],
+   "note": "「치다」 = 군사로 공격하다. 나무를 베다(벌목)는 뜻도 있다(석봉본 「베힐 벌」).",
+   "audio": "hanja/audio/c099.mp3",
+   "src": {
+    "hun": "edu1800 · cafe_hosieun(치다) · ws_seokbong(베힐 벌)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c100",
+   "k": "罪",
+   "hun": "허물",
+   "eum": "죄",
+   "hun_std": "허물",
+   "strokes": 13,
+   "radical": "网",
+   "radical_shape": "罒",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "범죄",
+     "han": "犯罪"
+    },
+    {
+     "w": "사죄",
+     "han": "謝罪"
+    },
+    {
+     "w": "죄인",
+     "han": "罪人"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ザイ"
+    ],
+    "kun": [
+     "つみ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "犯罪",
+     "kana": "はんざい",
+     "ko": "범죄"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "칠",
+    "백성",
+    "물을"
+   ],
+   "distract_eum": [
+    "좌",
+    "재",
+    "최"
+   ],
+   "note": "「허물」 = 잘못 · 죄. 이 구에선 죄 지은 임금(폭군).",
+   "audio": "hanja/audio/c100.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(허믈 죄) · cafe_hosieun · wikt 罪",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c101",
+   "k": "周",
+   "hun": "두루",
+   "eum": "주",
+   "hun_std": "두루",
+   "strokes": 8,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "주변",
+     "han": "周邊"
+    },
+    {
+     "w": "주위",
+     "han": "周圍"
+    },
+    {
+     "w": "일주",
+     "han": "一周"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュウ"
+    ],
+    "kun": [
+     "まわり"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "一周",
+     "kana": "いっしゅう",
+     "ko": "한 바퀴(일주)"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "길",
+    "평평할",
+    "아침"
+   ],
+   "distract_eum": [
+    "조",
+    "수",
+    "추"
+   ],
+   "note": "이 구에선 주나라.",
+   "audio": "hanja/audio/c101.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(두루 쥬) · cafe_hosieun",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c102",
+   "k": "發",
+   "hun": "필",
+   "eum": "발",
+   "hun_std": "쏠",
+   "strokes": 12,
+   "radical": "癶",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "출발",
+     "han": "出發"
+    },
+    {
+     "w": "발표",
+     "han": "發表"
+    },
+    {
+     "w": "개발",
+     "han": "開發"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハツ",
+     "ホツ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "発",
+    "word": {
+     "jp": "出発",
+     "kana": "しゅっぱつ",
+     "ko": "출발"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (발→ハツ)",
+   "distract_hun": [
+    "칠",
+    "드리울",
+    "끓을"
+   ],
+   "distract_eum": [
+    "벌",
+    "반",
+    "팔"
+   ],
+   "note": "가락은 「필 발」(꽃이 피다), 교육용 대표 훈은 「쏠 발」. 이 구에선 주나라 무왕의 이름. 일본 글자는 発.",
+   "audio": "hanja/audio/c102.mp3",
+   "src": {
+    "hun": "cafe_hosieun(필) · wikt 發(쏘다·피다) · edu1800(쏠) · ws_seokbong(베플 발)",
+    "eum": "unihan kHangul · cards(発)",
+    "strokes_radical": "unihan",
+    "ja": "cards(発) · unihan kJapanese (發) · kJoyoKanji (発)",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c103",
+   "k": "殷",
+   "hun": "은나라",
+   "eum": "은",
+   "hun_std": "성할",
+   "strokes": 10,
+   "radical": "殳",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "イン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (은→イン)",
+   "distract_hun": [
+    "아침",
+    "백성",
+    "평평할"
+   ],
+   "distract_eum": [
+    "인",
+    "음",
+    "연"
+   ],
+   "note": "옛 글(교육용 1800 밖). 가락은 이 구의 뜻대로 「은나라 은」, 사전의 첫 훈은 「성할 은」(석봉본 「만ᄒᆞᆯ 은」). 흔한 한국어 한자어가 없어 낱말 칸을 비움.",
+   "audio": "hanja/audio/c103.mp3",
+   "src": {
+    "hun": "cafe_hosieun(나라이름) · wikt 殷(성하다·은나라) · ws_seokbong(만ᄒᆞᆯ 은)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c104",
+   "k": "湯",
+   "hun": "끓을",
+   "eum": "탕",
+   "hun_std": "끓일",
+   "strokes": 12,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "목욕탕",
+     "han": "沐浴湯"
+    },
+    {
+     "w": "탕약",
+     "han": "湯藥"
+    },
+    {
+     "w": "온탕",
+     "han": "溫湯"
+    }
+   ],
+   "ja": {
+    "on": [
+     "トウ"
+    ],
+    "kun": [
+     "ゆ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "お湯",
+     "kana": "おゆ",
+     "ko": "뜨거운 물"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (탕→トウ)",
+   "distract_hun": [
+    "두루",
+    "은나라",
+    "앉을"
+   ],
+   "distract_eum": [
+    "당",
+    "장",
+    "상"
+   ],
+   "note": "가락은 석봉본대로 「끓을 탕」, 교육용 대표 훈은 「끓일 탕」. 이 구에선 은나라를 세운 탕임금.",
+   "audio": "hanja/audio/c104.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄭᅳᆯ흘 탕) · cafe_hosieun(끓다) · edu1800(끓일)",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c105",
+   "k": "坐",
+   "hun": "앉을",
+   "eum": "좌",
+   "hun_std": "앉을",
+   "strokes": 7,
+   "radical": "土",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "좌선",
+     "han": "坐禪"
+    },
+    {
+     "w": "좌시",
+     "han": "坐視"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ザ"
+    ],
+    "kun": [
+     "すわる"
+    ],
+    "joyo": false,
+    "jinmei": true,
+    "word": {
+     "jp": "坐禅",
+     "kana": "ざぜん",
+     "ko": "좌선"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (좌→ザ)",
+   "distract_hun": [
+    "물을",
+    "드리울",
+    "칠"
+   ],
+   "distract_eum": [
+    "죄",
+    "자",
+    "주"
+   ],
+   "audio": "hanja/audio/c105.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(안ᄌᆞᆯ 좌) · cafe_hosieun · wikt 坐",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese · kJinmeiyoKanji",
+    "ko_words": "직접 · wikt 坐(坐禪)",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c106",
+   "k": "朝",
+   "hun": "아침",
+   "eum": "조",
+   "hun_std": "아침",
+   "strokes": 12,
+   "radical": "月",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "조식",
+     "han": "朝食"
+    },
+    {
+     "w": "조선",
+     "han": "朝鮮"
+    },
+    {
+     "w": "왕조",
+     "han": "王朝"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョウ"
+    ],
+    "kun": [
+     "あさ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "朝ご飯",
+     "kana": "あさごはん",
+     "ko": "아침밥"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "길",
+    "두루",
+    "백성"
+   ],
+   "distract_eum": [
+    "주",
+    "초",
+    "도"
+   ],
+   "note": "이 구에선 「조정」(임금이 신하와 일을 보는 곳). 弔(조상할 조)와 소리가 같다.",
+   "audio": "hanja/audio/c106.mp3",
+   "src": {
+    "hun": "edu1800 · cafe_hosieun · ws_seokbong(아ᄎᆞᆷ 됴)",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c107",
+   "k": "問",
+   "hun": "물을",
+   "eum": "문",
+   "hun_std": "물을",
+   "strokes": 11,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "질문",
+     "han": "質問"
+    },
+    {
+     "w": "문제",
+     "han": "問題"
+    },
+    {
+     "w": "방문",
+     "han": "訪問"
+    }
+   ],
+   "ja": {
+    "on": [
+     "モン"
+    ],
+    "kun": [
+     "とう",
+     "とい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "質問",
+     "kana": "しつもん",
+     "ko": "질문"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (문→モン)",
+   "distract_hun": [
+    "앉을",
+    "허물",
+    "글월"
+   ],
+   "distract_eum": [
+    "민",
+    "운",
+    "분"
+   ],
+   "audio": "hanja/audio/c107.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(무ᄅᆞᆯ 문) · cafe_hosieun",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c108",
+   "k": "道",
+   "hun": "길",
+   "eum": "도",
+   "hun_std": "길",
+   "strokes": 12,
+   "radical": "辵",
+   "radical_shape": "辶",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "도로",
+     "han": "道路"
+    },
+    {
+     "w": "수도",
+     "han": "水道"
+    },
+    {
+     "w": "태권도",
+     "han": "跆拳道"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ドウ",
+     "トウ"
+    ],
+    "kun": [
+     "みち"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "柔道",
+     "kana": "じゅうどう",
+     "ko": "유도"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "두루",
+    "아침",
+    "물을"
+   ],
+   "distract_eum": [
+    "조",
+    "두",
+    "동"
+   ],
+   "note": "이 구에선 「나라를 다스리는 바른 길」.",
+   "audio": "hanja/audio/c108.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(길 도) · cafe_hosieun",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c109",
+   "k": "垂",
+   "hun": "드리울",
+   "eum": "수",
+   "hun_std": "드리울",
+   "strokes": 8,
+   "radical": "土",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "수직",
+     "han": "垂直"
+    },
+    {
+     "w": "현수막",
+     "han": "懸垂幕"
+    }
+   ],
+   "ja": {
+    "on": [
+     "スイ"
+    ],
+    "kun": [
+     "たれる",
+     "たらす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "垂直",
+     "kana": "すいちょく",
+     "ko": "수직"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "꽂을",
+    "앉을",
+    "평평할"
+   ],
+   "distract_eum": [
+    "주",
+    "추",
+    "사"
+   ],
+   "note": "「드리우다」 = 아래로 늘어뜨리다.",
+   "audio": "hanja/audio/c109.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(드리울 슈) · cafe_hosieun · wikt 垂",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c110",
+   "k": "拱",
+   "hun": "꽂을",
+   "eum": "공",
+   "hun_std": "팔짱 낄",
+   "strokes": 9,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "공수",
+     "han": "拱手"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (공→キョウ)",
+   "distract_hun": [
+    "드리울",
+    "칠",
+    "앉을"
+   ],
+   "distract_eum": [
+    "궁",
+    "강",
+    "홍"
+   ],
+   "note": "옛 글(교육용 1800 밖). 가락은 석봉본 「고ᄌᆞᆯ 공」을 오늘 말로 옮긴 「꽂을 공」, 뜻은 「두 손을 맞잡다 · 팔짱 끼다」. 공수(拱手 · 두 손을 모아 잡는 절 자세)에 남아 있다.",
+   "audio": "hanja/audio/c110.mp3",
+   "src": {
+    "hun": "ws_seokbong(고ᄌᆞᆯ 공 → 꽂을) · wikt 拱(손을 마주 잡다·팔짱 끼다) · cafe_hosieun(껴안다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c111",
+   "k": "平",
+   "hun": "평평할",
+   "eum": "평",
+   "hun_std": "평평할",
+   "strokes": 5,
+   "radical": "干",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "평화",
+     "han": "平和"
+    },
+    {
+     "w": "평일",
+     "han": "平日"
+    },
+    {
+     "w": "공평",
+     "han": "公平"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヘイ",
+     "ビョウ"
+    ],
+    "kun": [
+     "たいら",
+     "ひら"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "平和",
+     "kana": "へいわ",
+     "ko": "평화"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (평→ヘイ)",
+   "distract_hun": [
+    "글월",
+    "두루",
+    "길"
+   ],
+   "distract_eum": [
+    "병",
+    "정",
+    "팽"
+   ],
+   "audio": "hanja/audio/c111.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(평ᄒᆞᆯ 평) · cafe_hosieun",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan · cards",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  },
+  {
+   "id": "c112",
+   "k": "章",
+   "hun": "글월",
+   "eum": "장",
+   "hun_std": "글",
+   "strokes": 11,
+   "radical": "立",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "문장",
+     "han": "文章"
+    },
+    {
+     "w": "훈장",
+     "han": "勳章"
+    },
+    {
+     "w": "인장",
+     "han": "印章"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "文章",
+     "kana": "ぶんしょう",
+     "ko": "문장"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (장→ショウ)",
+   "distract_hun": [
+    "평평할",
+    "드리울",
+    "길"
+   ],
+   "distract_eum": [
+    "상",
+    "정",
+    "창"
+   ],
+   "note": "가락은 석봉본대로 「글월 장」, 교육용 대표 훈은 「글 장」. 6일째 文(글월 문)과 훈이 같다. 이 구 平章은 「고르게 밝히다」.",
+   "audio": "hanja/audio/c112.mp3",
+   "src": {
+    "hun": "ws_seokbong(글월 쟝) · cafe_hosieun(글월) · edu1800(글) · wikt 章",
+    "eum": "unihan kHangul · cards",
+    "strokes_radical": "unihan(부수 音·立 둘 다) · wikt 章(立)",
+    "ja": "unihan kJapanese/kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "직접",
+    "ja_rule": "직접 (기획서 §3 표와 대조)"
+   }
+  }
+ ],
+ "sources": {
+  "cards": "~/work/dokadoka-cards/kanji-cards/src/dict.json (음 · 일본 신자체 대조)",
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (교육용 대표 훈음 — 현대 훈 hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김 「ᄧᆞᆯ 함」「미르 룡」「고ᄌᆞᆯ 공」 — 가락 훈을 현대 맞춤법으로 담당이 옮겨 적은 바탕)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (소리 줄 「해함하담 인잠우상」… · 이 범위는 구 훈음 줄이 비어 있음)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (소리 줄 대조)",
+  "kowiki_cjm": "https://ko.wikipedia.org/wiki/천자문 (글자 꼴 始制 · 弔民 대조)",
+  "yuga": "https://www.yugacrew.com/crewletter/cheonjamun-order-1000-chart (글자 꼴 始制 · 弔民 · 소리 줄 「인잠우상」「용사화제」 대조)",
+  "cafe_hosieun": "https://m.cafe.daum.net/hosieun/2vZX/51 (현대 훈음 목록 대조 — WebFetch 요약으로만 봄 · 원문 줄 직접 확인 못 함)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (교육용 밖 글자의 훈음 · 획수 — 鹹 짜다 · 鱗 비늘 · 翔 날개 · 虞 생각하다/근심하다 · 殷 성하다/은나라 · 拱 팔짱 끼다 · 陶 총 11획 · 龍 용/미르)",
+  "shujing_yao": "https://zh.wikisource.org/wiki/尚書/堯典 (「九族既睦，平章百姓」)",
+  "shujing_wucheng": "https://zh.wikisource.org/wiki/尚書/武成 (「垂拱而天下治」)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·오답·규칙 문구·낱말 고르기)"
+ }
+}
