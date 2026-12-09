@@ -95,7 +95,7 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
 #dlvRow{margin:2px 0 8px;padding:8px 10px;border:2px solid var(--gold);border-radius:10px;background:#f2c94c14;text-align:center}#dlvRow .st{display:flex;justify-content:center;gap:4px}
 #dlvRow .st button{font-size:34px;line-height:40px;width:48px;min-height:48px;padding:0;background:none!important;border:none!important;box-shadow:none!important;color:#fff4;cursor:pointer}#dlvRow .st button.on{color:var(--gold);text-shadow:0 2px 0 var(--ink)}
 #dlvRow .nm{font-size:14px;margin-top:2px}#dlvRow .rc{font-size:12px;opacity:.8;margin-top:2px}
-#rlv{font-size:16px}#rlv .dstar{font-size:20px}#rnext{min-height:40px;font-size:15px;padding:4px 14px;margin-top:4px}
+#rlv{font-size:16px;text-align:center}#rlv .dstar{font-size:20px}#rnext{min-height:40px;font-size:15px;padding:4px 14px;margin-top:4px}
 #lchunks .ch.say{border-style:dashed;border-color:#ffd9a0aa}   /* 공 없는 덩어리 = 점선 테(꼬리표 글은 말풍선에) */
 #bubN .say{display:block;font-style:normal;font-size:12px;line-height:14px;color:#a0602a}
 #flamps i.s{background:#ffb34740;border-style:dashed}
@@ -190,14 +190,14 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
 #rbtns div{width:100%;max-width:488px;display:flex;gap:8px}
 #rbtns button{min-height:64px;font-size:19px}#again{flex:2}#other{flex:1}
 /* [st37] 대화 곡 결과: 세 덩어리(등급·한 줄·점수 / 대화 두 줄 / 큰 단추 + 작은 글자 단추) · 글자 3단(22·16·13) · 색 3가지(금·흰·회) */
-#result.r37 .wrap{padding:28px 20px 156px;gap:24px;align-items:stretch}
-#r7top{display:flex;flex-direction:column;align-items:center;gap:10px}
-#result.r37 #rstamp{position:static;width:104px;height:104px;font-size:60px;margin-bottom:6px}
+#result.r37 .wrap{padding:16px 20px 156px;gap:14px;align-items:stretch}
+#r7top{display:flex;flex-direction:column;align-items:center;gap:6px}
+#result.r37 #rstamp{position:static;width:76px;height:76px;font-size:44px;margin-bottom:2px}
 #result.r37 #rface{font-size:22px;color:var(--gold)}
 #result.r37 .rsc{gap:6px}#result.r37 #rsN{font-size:16px}#result.r37 #rsB{font-size:16px;color:#fff}#result.r37 #rnew{font-size:13px;margin-left:6px;padding:1px 7px}#result.r37 #rnew.first{background:var(--gold)}
-#result.r37 .rcard{padding:16px 16px;display:flex;flex-direction:column;gap:16px}
+#result.r37 .rcard{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .r7l{display:flex;gap:10px;align-items:flex-start}.r7l>span{flex:none;width:34px;font-size:13px;color:var(--sub);padding-top:13px}
-.r7l .j{font-size:22px;color:#fff;line-height:1.7}.r7l .j>span{display:inline-block;white-space:nowrap}.r7l.me .j{color:var(--gold)}.r7l .j rt{font-size:11px;color:var(--sub)}.r7l .k{font-size:16px;color:var(--sub)}
+.r7l .j{font-size:20px;color:#fff;line-height:1.55}.r7l .j>span{display:inline-block;white-space:nowrap}.r7l.me .j{color:var(--gold)}.r7l .j rt{font-size:11px;color:var(--sub)}.r7l .k{font-size:16px;color:var(--sub)}
 #r7cnt{text-align:center;font-size:13px;color:var(--sub)}#r7cnt button{min-height:36px;margin-left:8px}
 #result.r37 #rbtns div{flex-wrap:wrap;justify-content:center;gap:2px 8px}#result.r37 #rbtns button.go{flex:1 0 100%}
 #result.r37 #rbtns button:not(.go){flex:none!important;min-height:44px;padding:0 14px;border:0;background:none;box-shadow:none;color:var(--sub);font-size:16px!important}
@@ -1312,7 +1312,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st41';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st42';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
