@@ -241,6 +241,8 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
    <!-- 12-06 h26 임시: 시제품 대화 곡 2곡 바로 가기(stage.html?set=n5-duo · 웹 세션 cfa7083) · 메뉴 줄로 넣으면 위 그림 칸이 줄어 도장이 말풍선과 겹쳐(beat_check home done) 설정 맨 위에 둠 · 쳐 본 결과가 나오면 뺀다 -->
    <div class="grp">써 보기</div>
    <button class="row" data-go="duo"><span class="rt">💬 대화 주고받기<small>시제품 · 2곡 · 묻고 답하며 쳐요</small></span><span class="ar">›</span></button>
+   <button class="row" data-go="epi"><span class="rt">📖 이야기로 배우기<small>시제품 · 컷→단어→대화 곡</small></span><span class="ar">›</span></button>
+   <button class="row" data-go="words"><span class="rt">🔤 낱말 익히기<small>시제품 · 뜻·소리·한자 훈음</small></span><span class="ar">›</span></button>
    <div class="grp">말</div>
    <div class="row"><div class="rt">설명 말<small>화면 글과 뜻풀이에 쓰는 말</small></div>
     <div class="seg nt" id="uiSeg"><button data-u="ko">한국어</button><button data-u="en">English</button></div></div>
@@ -301,7 +303,7 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
 </div>
 <script>
 'use strict';
-const VER = 'h45';   /* 12-09 · h45 = PV.stage st38(웹 3c836a7 마주 보기 받아 올리기→스매시) · h44 = PV.stage st37(웹 27dc67b 대화 곡 결과 화면 단순화 · 오른쪽 공 중력) · h43 = PV.stage st36(웹 8bc2cb6 마주 보기 파워샷·주인공 비중·전화 곡 통화 창) · h42 = PV.stage st35(웹 119fbdc 마주 보기 가짜 공 뺌 · song=/ep= 꼬리) · h41 = PV.stage st34(웹 b420cde 마주 보기 중력 포물선) · h40 = PV.stage st33(웹 3c19c09 마주 보기 끝에서 오는 공) · h39 = PV.stage st32(웹 c097bc0 마주 보기 벽 랠리) · h38 = PV.stage st31(웹 90d62b0 마주 보기 거리 넓힘 · 라켓 각) · h37 = PV.stage st30(웹 6f518c2 마주 보기 라켓 랠리) · h36 = PV.stage st2z(웹 d4e47d6 마주 보기 2차 그림 scene_art.js) · h35 = PV.stage st2y(웹 7867cfc 마주 보기 시제품 play=face · 대화 띠·패드 발음·뜻 · 스테이지 시작이 고른 곡) · h34 = PV.stage st2w(웹 3f68675 대화 새 목소리 시험판 voice=g1) · h33 = PV.stage st2v(웹 dabf6fa 점심 대화 v8 · 食べていません 칠 자리 せ · 띠 고침) · h32 = PV.stage st2u(웹 b106d86 대화 v7 · 통나무 타기) · h31 = PV.stage st2t(웹 455b7e7 대화 v6 · 듣기 1 → 치기 2) · h30 = PV.stage st2s(웹 53b340d 대화 v5 안내 삭제·18마디) · h29 = PV.stage st2r(웹 26f2c0f 대화 v4 카운트 삭제) · h28 = PV.stage st2q(웹 0249edf 대화 안내 마디·A 목소리) · h27 = PV.stage st2p(웹 8366b00 대화 2막 역할 바꾸기) · h26 = ⚙ 설정 맨 위에 임시 「대화 주고받기」 줄(stage.html?set=n5-duo · 시제품 2곡) · PV.stage st2o · h25 = JMAP 장·세트 이름을 장면 이름으로(journey_map·phrases_bank 와 맞춤) · h24 = 큰 단추 「오늘의 여정」은 판을 바로 시작하지 않고 여정 지도(장 목록) 화면으로 · h23 = 늘 stage 로(index 로 안 보냄) */
+const VER = 'h46';   /* 12-09 · h46 = 써 보기: 대화 주고받기에 voice=g2·play=face · 「이야기로 배우기」(episode)·「낱말 익히기」(words) 줄 더함 · h45 = PV.stage st38(웹 3c836a7 마주 보기 받아 올리기→스매시) · h44 = PV.stage st37(웹 27dc67b 대화 곡 결과 화면 단순화 · 오른쪽 공 중력) · h43 = PV.stage st36(웹 8bc2cb6 마주 보기 파워샷·주인공 비중·전화 곡 통화 창) · h42 = PV.stage st35(웹 119fbdc 마주 보기 가짜 공 뺌 · song=/ep= 꼬리) · h41 = PV.stage st34(웹 b420cde 마주 보기 중력 포물선) · h40 = PV.stage st33(웹 3c19c09 마주 보기 끝에서 오는 공) · h39 = PV.stage st32(웹 c097bc0 마주 보기 벽 랠리) · h38 = PV.stage st31(웹 90d62b0 마주 보기 거리 넓힘 · 라켓 각) · h37 = PV.stage st30(웹 6f518c2 마주 보기 라켓 랠리) · h36 = PV.stage st2z(웹 d4e47d6 마주 보기 2차 그림 scene_art.js) · h35 = PV.stage st2y(웹 7867cfc 마주 보기 시제품 play=face · 대화 띠·패드 발음·뜻 · 스테이지 시작이 고른 곡) · h34 = PV.stage st2w(웹 3f68675 대화 새 목소리 시험판 voice=g1) · h33 = PV.stage st2v(웹 dabf6fa 점심 대화 v8 · 食べていません 칠 자리 せ · 띠 고침) · h32 = PV.stage st2u(웹 b106d86 대화 v7 · 통나무 타기) · h31 = PV.stage st2t(웹 455b7e7 대화 v6 · 듣기 1 → 치기 2) · h30 = PV.stage st2s(웹 53b340d 대화 v5 안내 삭제·18마디) · h29 = PV.stage st2r(웹 26f2c0f 대화 v4 카운트 삭제) · h28 = PV.stage st2q(웹 0249edf 대화 안내 마디·A 목소리) · h27 = PV.stage st2p(웹 8366b00 대화 2막 역할 바꾸기) · h26 = ⚙ 설정 맨 위에 임시 「대화 주고받기」 줄(stage.html?set=n5-duo · 시제품 2곡) · PV.stage st2o · h25 = JMAP 장·세트 이름을 장면 이름으로(journey_map·phrases_bank 와 맞춤) · h24 = 큰 단추 「오늘의 여정」은 판을 바로 시작하지 않고 여정 지도(장 목록) 화면으로 · h23 = 늘 stage 로(index 로 안 보냄) */
 /* ════════ 0. 주소 값 ════════ */
 const QS = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -358,7 +360,7 @@ const EN = {
   '설명 말': 'Language for explanations', '배울 말': 'Language to learn', '일본어': 'Japanese', '한국어': 'Korean', '영어': 'English', '준비 중': 'coming soon', '다른 말은 준비 중이에요': 'More languages are coming',
   '알림 시각': 'Daily reminder', '앱에서만 울려요 · 웹에서는 기록만 해 둬요': 'Rings only in the app · the web version just remembers it', '안 받기': 'Off', '아침 8시': '8 am', '저녁 8시': '8 pm', '밤 10시': '10 pm',
   '이어폰 맞추기': 'Earphone sync', '지금 {p} · 맞춰 둠': 'Now {p} · synced', '아직 안 맞췄어요 · 소리가 늦으면 여기서': 'Not synced yet · tap here if the sound lags', '📱 스피커': '📱 Speaker', '🎧 유선': '🎧 Wired', '🎧 블루투스': '🎧 Bluetooth',
-  '써 보기': 'Try it', '💬 대화 주고받기': '💬 Dialogue practice', '말': 'Language', '하루': 'Daily', '소리·손맛': 'Sound & feel', '그 밖에': 'More',
+  '써 보기': 'Try it', '💬 대화 주고받기': '💬 Dialogue practice', '📖 이야기로 배우기': '📖 Learn by story', '시제품 · 컷→단어→대화 곡': 'Prototype · scenes → words → dialogue song', '🔤 낱말 익히기': '🔤 Word drill', '시제품 · 뜻·소리·한자 훈음': 'Prototype · meaning · sound · kanji readings', '말': 'Language', '하루': 'Daily', '소리·손맛': 'Sound & feel', '그 밖에': 'More',
   '손맛 · 효과음 · 진동': 'Feel · sounds · vibration', '홈 버튼·고리 소리와 진동 · 게임 손맛 세기': 'Home sounds and vibration · game feel level', '손맛 ›': 'Feel ›', '소리 켬': 'Sound on', '소리 끔': 'Sound off', '진동 켬': 'Vibe on', '진동 끔': 'Vibe off',
   '화면 색 🎨': 'Colors 🎨', '곡 고르기 화면의 색': 'Colors of the song list',
   '도움말': 'Help', '치는 법 · 판정 · 하트 · 이어폰': 'How to tap · judging · hearts · earphones',
@@ -495,10 +497,11 @@ function dueOf() { const M = window.DKMem; if (!M) return 0; try { return (STORE
 
 /* ════════ 3. 누르면 가는 곳(A) — 꼬리 from=home · go=1 · tab=map · cal=1 (받는 쪽 W1~W4) ════════
    ?v= = 각 판 파일의 메뉴 줄이 쓰는 값과 같게(예: index.html 메뉴의 baseball.html?v=10g) · 판 VER 이 바뀌면 이 한 곳만 고친다 */
-const PV = { index: '9f', stage: 'st38', mini: '1', v10: '10z', ml: 'ml5', book: 'bk10' };   /* 12-05 야구·먹의 박자는 mini.html(미니 게임 고르기)을 거쳐 감 */
+const PV = { index: '9f', stage: 'st38', mini: '1', v10: '10z', ml: 'ml5', book: 'bk10', episode: '1209', words: '1209' };   /* h46 episode·words 는 VER 상수가 없어 날짜값 */   /* 12-05 야구·먹의 박자는 mini.html(미니 게임 고르기)을 거쳐 감 */
 const pageUrl = (f, q) => f + '.html?v=' + PV[f] + '&from=home' + (q ? '&' + q : '');
 const LINKS = {
-  beat: pageUrl('index'), mini: pageUrl('mini'), book: pageUrl('book'), duo: pageUrl('stage', 'set=n5-duo'),   /* h26 임시 · 대화 시제품 바로 가기 */
+  beat: pageUrl('index'), mini: pageUrl('mini'), book: pageUrl('book'), duo: pageUrl('stage', 'set=n5-duo&voice=g2&play=face'),   /* h26 임시 · 대화 시제품 바로 가기 · h46 새 목소리·마주 보기 */
+  epi: pageUrl('episode', 'set=n5-duo'), words: pageUrl('words', 'set=n5-duo'),   /* h46 시제품 이야기·낱말 */
   map: pageUrl('stage', 'tab=map'), jgo: pageUrl('stage', 'go=1'),   /* jgo 는 처음 설정 끝의 「첫 판」만 씀(h24) */
   cal: pageUrl('index', 'cal=1'), feel: 'lab/feel_lab.html?from=home.html', look: pageUrl('index', 'look=1'), v10: pageUrl('v10'), ml: pageUrl('ml')
 };
