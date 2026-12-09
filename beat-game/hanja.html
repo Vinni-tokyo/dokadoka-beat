@@ -92,6 +92,7 @@ button:disabled{opacity:.45;cursor:default}
 #rBig{text-align:center;font-size:24px}#rBig b{font-weight:normal;color:var(--gold)}
 #rChars{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 #rChars span{font-size:28px;width:44px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--txt);color:var(--ink);border:3px solid var(--ink)}
+@media (max-height:700px){#rChars span{font-size:22px;width:34px;height:38px;border-width:2px}#rStat{font-size:13px;line-height:1.45}}   /* 360×640: 8자가 한 줄 · 계획 글이 버튼에 안 가림 */
 #rChars span.rev{background:#ffffff14;color:var(--txt);border-color:var(--ng)}
 #sheetW{display:flex;flex-direction:column;align-items:center;gap:4px}
 #sheet{image-rendering:pixelated;image-rendering:crisp-edges;border:3px solid var(--ink);background:#f6efe0}
@@ -194,19 +195,21 @@ function buildRound(){
  const pi=PART==='am'?0:1,pair=D.pairs[pi]||D.pairs[0];
  const gus=pair.gu,cs=gus.flatMap(guChars);
  const prev=PART==='pm'&&D.pairs[0]?shuffle(D.pairs[0].gu.flatMap(guChars)).slice(0,2):[];   // 저녁 = 아침 쌍 다시 보기 2문제(4문제면 저녁 판이 100초 · 12-09 실측)(빠른 복습 · 잠금 없음)
- return {pair,gus,cs,prev,bonusT:PART==='am'?'kw':'ja'}}
+ const t2=new Set(gus.flatMap(g=>shuffle(guChars(g)).slice(0,2)));   // 한 글자에 문제 하나 · 「훈음 듣고 글자」는 쌍마다 4자(구마다 2자) — 나머지 4자는 「글자 보고 훈음」
+ const og=[shuffle(gus.slice())[0]];   // 구 순서 놓기는 판마다 한 구
+ return {pair,gus,cs,prev,t2,og,bonusT:PART==='am'?'kw':'ja'}}
 function newStats(){return {done:0,first:0,firstOk:0,streak:0,maxStreak:0,P:{},retry:[],out:new Set(),learned:[],last:null,lastIx:{},q:0,pos:[],orderOk:0,qlog:[],bonusDone:false,met:false}}
 function openStart(){
  RD=buildRound();show('start');
  $('stTitle').textContent=`${DAY}일째 · ${PART==='am'?'아침 판':'저녁 판'}`;
  $('stGu').innerHTML=RD.gus.map(g=>`<div class="guline hj">${esc(g.han)}<small>${esc(g.hunum||'')} · ${esc(g.ko||'')}</small></div>`).join('');
  const dr=REC.days[DAY]||{};
- $('stInfo').innerHTML=`새 글자 <b>${RD.cs.length}자</b>${RD.prev.length?` · 아침 글자 다시 보기 ${RD.prev.length}문제`:''} · 약 1분 반<br><span class="sub">아침 판 ${dr.am?'✓':'○'} · 저녁 판 ${dr.pm?'✓':'○'} · 소리를 켜 주세요</span>`}
+ $('stInfo').innerHTML=`새 글자 <b>${RD.cs.length}자</b>${RD.prev.length?` · 아침 글자 다시 보기 ${RD.prev.length}문제`:''} · 약 1분<br><span class="sub">아침 판 ${dr.am?'✓':'○'} · 저녁 판 ${dr.pm?'✓':'○'} · 소리를 켜 주세요</span>`}
 
 // ── 진행
-const needT=()=>[1,2];
-const nextT=c=>needT().find(t=>!(G.P[c.id]||[]).includes(t));
-function remainQ(){let n=0;for(const c of RD.cs){if(G.learned.includes(c)||G.out.has(c))continue;n+=needT().filter(t=>!(G.P[c.id]||[]).includes(t)).length}return n+G.retry.length}
+const needT=c=>RD.t2.has(c)?[2]:[1];
+const nextT=c=>needT(c).find(t=>!(G.P[c.id]||[]).includes(t));
+function remainQ(){let n=0;for(const c of RD.cs){if(G.learned.includes(c)||G.out.has(c))continue;n+=needT(c).filter(t=>!(G.P[c.id]||[]).includes(t)).length}return n+G.retry.length}
 function pickNext(){
  const lv=RD.cs.filter(c=>!G.learned.includes(c)&&!G.out.has(c));
  const due=G.retry.filter(r=>r.at<=G.q&&r.c!==G.last);
@@ -226,7 +229,7 @@ async function runRound(){
   const ok=await ask(n.c,n.t,{re:n.re});if(!alive())return;
   if(ok){(G.P[n.c.id]||(G.P[n.c.id]=[])).push(n.t);if(!nextT(n.c)){G.learned.push(n.c);learn(n.c)}}
   else if(n.re){G.out.add(n.c);const r=crec(n.c.id);r.miss=(r.miss|0)+1}else G.retry.push({c:n.c,t:n.t,at:G.q+2})}
- for(const g of RD.gus){await order(g);if(!alive())return}
+ for(const g of RD.og){await order(g);if(!alive())return}
  const bc=shuffle(G.learned.filter(bonusOK))[0];
  if(bc){await ask(bc,RD.bonusT==='kw'?5:6,{bonus:true});if(!alive())return}
  G.met=true;finish()}
@@ -240,17 +243,17 @@ function listen(g){
   $('lChars').innerHTML=cs.map((c,i)=>`<span><b>${esc(c.k)}</b><small>${esc(parts[i])}</small></span>`).join('');$('lKo').textContent=g.ko||'';
   $('listen').onclick=()=>{if(!SHOT){try{curSrc&&curSrc.stop()}catch(e){}done()}};
   if(SHOT){$('lChars').children[1].classList.add('on');$('lChars').children[0].classList.add('past');return}
-  await sleep(400);const sp=[...$('lChars').children];
+  await sleep(250);const sp=[...$('lChars').children];
   const ga={id:g.id,audio:guAudio(g)},[gb,on]=await Promise.all([loadBuf(ga),guOnsets(g)]);if(skip)return;
   if(gb&&on&&on.length===cs.length){   // 구 소리 줄 한 번 · 글자는 발화 시작 시각(onsets)에 맞춰 켬 — 시계는 AudioContext
    $('lKo').textContent=`${g.eum||''} · ${g.ko||''}`;let raf=0;
    const r=await say(ga,0,t0=>{const tick=()=>{const t=ac.currentTime-t0;let k=-1;on.forEach((x,j)=>{if(t>=x)k=j});sp.forEach((s,j)=>{s.classList.toggle('on',j===k);s.classList.toggle('past',j<k)});if(!skip)raf=requestAnimationFrame(tick)};tick()});
-   cancelAnimationFrame(raf);if(skip)return;sp.forEach(s=>{s.classList.remove('on');s.classList.add('past')});await sleep(600);done();$('listen').onclick=null;return}
+   cancelAnimationFrame(raf);if(skip)return;sp.forEach(s=>{s.classList.remove('on');s.classList.add('past')});await sleep(300);done();$('listen').onclick=null;return}
   for(let i=0;i<cs.length&&!skip;i++){sp.forEach((s,j)=>{s.classList.toggle('on',j===i);if(j<i)s.classList.add('past')});
    const t0=performance.now(),r=await say(cs[i]);const el=performance.now()-t0;if(skip)return;await sleep(Math.max(r.played?80:0,700-el))}
   sp.forEach(s=>{s.classList.remove('on');s.classList.add('past')});
   if(g.eum&&!skip){$('lKo').textContent=`${g.eum} · ${g.ko||''}`;const r=await say({id:g.id,audio:guAudio(g)});if(skip)return;if(!r.played)await sleep(500)}   // 소리 줄(「천지현황」 · 구 소리 파일 있으면)
-  await sleep(600);done();$('listen').onclick=null})}
+  await sleep(300);done();$('listen').onclick=null})}
 
 // ── 글자 카드(저절로 넘김 · 탭하면 바로)
 function card(c,i,n){
@@ -278,7 +281,7 @@ function options(c,t){
  G.pos.push(o.indexOf(ans));return {ans,opts:o,grid}}
 const TN={1:'글자 보고 훈음',2:'훈음 듣고 글자',5:'덤 · 이 글자가 든 한국어 낱말',6:'덤 · 일본어 음독 짐작'};
 function topBar(ok,barId,comboId){
- const rem=remainQ()+(G.met?0:RD.gus.length),tot=G.done+rem;$(barId).style.width=(tot?Math.min(100,G.done/tot*100):0)+'%';
+ const rem=remainQ()+(G.met?0:RD.og.length),tot=G.done+rem;$(barId).style.width=(tot?Math.min(100,G.done/tot*100):0)+'%';
  if(ok){const b=$(barId);b.classList.remove('glow');void b.offsetWidth;b.classList.add('glow')}
  const c=$(comboId);c.textContent=G.streak>=2?G.streak+' 콤보':'';c.classList.toggle('on',G.streak>=2)}
 function judge(ok,meta,log){
@@ -314,7 +317,7 @@ function ask(c,t,meta){
 function order(g){
  return new Promise(async res=>{
   show('order');topBar(false,'oBar','oCombo');const cs=guChars(g);let k=0,miss=0;
-  $('oKo').textContent=g.ko||'';$('oType').innerHTML=(g===RD.gus[RD.gus.length-1]&&!SHOT?'<span class="lastq">마지막!</span> ':'')+'구 순서 놓기';$('oSlots').innerHTML=cs.map(()=>'<span></span>').join('');
+  $('oKo').textContent=g.ko||'';$('oType').innerHTML=(g===RD.og[RD.og.length-1]&&!SHOT?'<span class="lastq">마지막!</span> ':'')+'구 순서 놓기';$('oSlots').innerHTML=cs.map(()=>'<span></span>').join('');
   const pool=$('oPool');pool.innerHTML='';let mix=shuffle(cs.slice());if(mix.every((c,i)=>c===cs[i]))mix.reverse();
   const bs=mix.map(c=>{const b=document.createElement('button');b.textContent=c.k;b.disabled=true;pool.appendChild(b);return b});
   window.HG.cur={order:g.id,ans:cs.map(c=>c.k),opts:mix.map(c=>c.k)};
@@ -345,7 +348,7 @@ function showResult(){
  $('rChars').innerHTML=RD.cs.map(c=>`<span class="${G.learned.includes(c)?'':'rev'}">${esc(c.k)}</span>`).join('');
  drawSheet();
  const d=REC.days[DAY]||{},end=addDay(REC.start||today(),62);
- $('rStat').innerHTML=`처음 맞힘 <b>${G.firstOk}/${G.first}</b> · 구 순서 <b>${G.orderOk}/${RD.gus.length}</b> · 최대 <b>${G.maxStreak}</b> 콤보 · 들은 소리 <b>${heardN}</b>번<br>`+
+ $('rStat').innerHTML=`처음 맞힘 <b>${G.firstOk}/${G.first}</b> · 구 순서 <b>${G.orderOk}/${RD.og.length}</b> · 최대 <b>${G.maxStreak}</b> 콤보 · 들은 소리 <b>${heardN}</b>번<br>`+
   `아침 판 ${d.am?'✓':'○'} · 저녁 판 ${d.pm?'✓':'○'}<br>`+
   `두 달 계획: 하루 16자 · 63일째(${end}) 새 글자 끝 · 64일째부터 마스터 시험<br><span class="sub">쉰 날의 새 글자는 「빚」으로 적고, 하루 한 쌍씩만 더 갚아요(몰아 하지 않음)</span>`;
  const go=$('rGo');
@@ -367,7 +370,7 @@ function shotScene(s){
  if(s==='listen')return listen(RD.gus[0]);if(s==='card')return card(RD.cs[1],2,8);
  if(s==='q1')return ask(c,1,{});if(s==='q2')return ask(RD.cs[2],2,{});if(s==='order')return order(RD.gus[0]);
  if(s==='bonus')return ask(RD.cs.find(bonusOK)||c,PART==='am'?5:6,{bonus:true});
- if(s==='result'){for(const x of RD.cs.slice(0,7))REC.c[x.id]={s:1,at:today()};G.learned=RD.cs.slice(0,7);G.first=17;G.firstOk=15;G.orderOk=2;G.maxStreak=9;REC.days[DAY]={am:today()};return showResult()}
+ if(s==='result'){for(const x of RD.cs.slice(0,7))REC.c[x.id]={s:1,at:today()};G.learned=RD.cs.slice(0,7);G.first=9;G.firstOk=8;G.orderOk=1;G.maxStreak=6;REC.days[DAY]={am:today()};return showResult()}
  openStart()}
 
 fetch(`hanja/cjm_day${String(DAY).padStart(2,'0')}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
