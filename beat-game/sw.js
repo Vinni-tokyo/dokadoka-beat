@@ -18,7 +18,7 @@
 const CORE = 'dkbeat-core-v3', AUDIO = 'dkbeat-audio-v2', FONT = 'dkbeat-font-v1';   // audio v2(12-07): duo-hiru·duo-shashin mp3 를 같은 이름으로 다시 만듦(A 말 남자 목소리) → 옛 소리 비우기
 const KEEP = [CORE, AUDIO, FONT];
 // 미리 받기: 목록(precache.json · r = 목록 지문 · make_precache.py 가 고침)을 못 읽으면 홈과 그 딸린 파일만(12-04 홈 1단계 목록)
-const LIST = 'precache.json?r=4002e70004';
+const LIST = 'precache.json?r=98374b93e9';
 const PRE = ['home.html', 'pwa.js', 'mem.js', 'manifest.webmanifest', 'journey_map.json'];
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil((async () => {
