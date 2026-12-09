@@ -165,10 +165,10 @@ const audioOf=c=>c.audio||`hanja/audio/${c.id}.mp3`;
 function loadBuf(c){if(SHOT)return Promise.resolve(null);const u=audioOf(c),b=BUF[u];if(b&&(b.ok||Date.now()-b.t<15000))return b.p;
  const o={t:Date.now(),ok:false};o.p=fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.arrayBuffer():null).then(a=>a&&AC()?new Promise(res=>AC().decodeAudioData(a,res,()=>res(null))):null).then(x=>{if(x)o.ok=true;return x}).catch(()=>null);BUF[u]=o;return o.p}
 let curSrc=null;const HEARD={};let heardN=0;
-async function say(c,delay){const buf=await loadBuf(c);if(delay)await sleep(delay);if(!buf||!ac)return {played:false,dur:0};
+async function say(c,delay,onStart){const buf=await loadBuf(c);if(delay)await sleep(delay);if(!buf||!ac)return {played:false,dur:0};
  try{if(curSrc){curSrc.onended=null;curSrc.stop()}}catch(e){}
  const s=ac.createBufferSource();s.buffer=buf;s.connect(ac.destination);curSrc=s;HEARD[c.id]=(HEARD[c.id]|0)+1;heardN++;
- return new Promise(res=>{let d=false;const f=()=>{if(d)return;d=true;res({played:true,dur:buf.duration})};s.onended=f;s.start();setTimeout(f,buf.duration*1000+400)})}
+ return new Promise(res=>{let d=false;const f=()=>{if(d)return;d=true;res({played:true,dur:buf.duration})};s.onended=f;const t0=ac.currentTime+.03;s.start(t0);if(onStart)onStart(t0);setTimeout(f,buf.duration*1000+430)})}
 function afterFirst(c,fn){const t0=performance.now();sleep(300).then(()=>say(c)).then(r=>{if(r.played)fn();else setTimeout(fn,Math.max(0,1200-(performance.now()-t0)))})}
 function tone(seq,vol){if(SHOT||!ac)return;const t0=ac.currentTime+.01;for(const [f,st,du] of seq){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(vol,t0+st);g.gain.exponentialRampToValueAtTime(.0005,t0+st+du);o.connect(g).connect(ac.destination);o.start(t0+st);o.stop(t0+st+du+.02)}}
 const SFX={ok:()=>tone([[988,0,.07],[1319,.07,.08]],.05),ng:()=>tone([[147,0,.2]],.06),hi:()=>tone([[1319,0,.06],[1760,.06,.09]],.06),tick:()=>tone([[1760,0,.04]],.03)};
@@ -181,7 +181,8 @@ const jaOn=c=>{const o=c.ja&&c.ja.on;return Array.isArray(o)?o.join('・'):o||''
 const jaKun=c=>{const o=c.ja&&c.ja.kun;return Array.isArray(o)?o.join('・'):o||''};
 const onSet=c=>new Set([].concat((c.ja&&c.ja.on)||[]));
 const bonusOK=c=>c.edu!==false&&!!(c.ko_words&&c.ko_words.length)&&!!(c.ja&&c.ja.word);   // 盈·昃 처럼 낱말이 빈(옛 글) 글자는 덤에서 뺌
-const guAudio=g=>g.audio||`hanja/audio/${g.id}.mp3`;                           // 훈음(전통 · 가락용) 「하늘 천」
+const guAudio=g=>g.audio||`hanja/audio/${g.id}.mp3`;
+const ONS={};const guOnsets=g=>{if(g.onsets)return Promise.resolve(g.onsets);if(SHOT)return Promise.resolve(null);const u=guAudio(g).replace(/\.mp3$/,'.json');return ONS[u]||(ONS[u]=fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>j&&j.onsets||null).catch(()=>{delete ONS[u];return null}))};                           // 훈음(전통 · 가락용) 「하늘 천」
 const heStd=c=>c.hun_std&&c.hun_std!==c.hun?c.hun_std+' '+c.eum:null;   // 현대 대표 훈 「땅 지」 — 문제에선 둘 다 정답으로 침(보기엔 하나만)
 function guChars(g){const cs=[...g.han].map(ch=>D.chars.find(c=>c.k===ch||c.alt===ch)).filter(Boolean);return cs.length===4?cs:(g.chars||[]).map(id=>CH[id]).filter(Boolean)}
 function guParts(g,cs){const t=String(g.hunum||'').trim().split(/\s+/);return t.length===cs.length*2?cs.map((c,i)=>t[2*i]+' '+t[2*i+1]):cs.map(he)}   // 구 안 소리(宿 → 수)는 구 훈음 줄을 따름
@@ -240,6 +241,11 @@ function listen(g){
   $('listen').onclick=()=>{if(!SHOT){try{curSrc&&curSrc.stop()}catch(e){}done()}};
   if(SHOT){$('lChars').children[1].classList.add('on');$('lChars').children[0].classList.add('past');return}
   await sleep(400);const sp=[...$('lChars').children];
+  const ga={id:g.id,audio:guAudio(g)},[gb,on]=await Promise.all([loadBuf(ga),guOnsets(g)]);if(skip)return;
+  if(gb&&on&&on.length===cs.length){   // 구 소리 줄 한 번 · 글자는 발화 시작 시각(onsets)에 맞춰 켬 — 시계는 AudioContext
+   $('lKo').textContent=`${g.eum||''} · ${g.ko||''}`;let raf=0;
+   const r=await say(ga,0,t0=>{const tick=()=>{const t=ac.currentTime-t0;let k=-1;on.forEach((x,j)=>{if(t>=x)k=j});sp.forEach((s,j)=>{s.classList.toggle('on',j===k);s.classList.toggle('past',j<k)});if(!skip)raf=requestAnimationFrame(tick)};tick()});
+   cancelAnimationFrame(raf);if(skip)return;sp.forEach(s=>{s.classList.remove('on');s.classList.add('past')});await sleep(600);done();$('listen').onclick=null;return}
   for(let i=0;i<cs.length&&!skip;i++){sp.forEach((s,j)=>{s.classList.toggle('on',j===i);if(j<i)s.classList.add('past')});
    const t0=performance.now(),r=await say(cs[i]);const el=performance.now()-t0;if(skip)return;await sleep(Math.max(r.played?80:0,700-el))}
   sp.forEach(s=>{s.classList.remove('on');s.classList.add('past')});
@@ -255,7 +261,7 @@ function card(c,i,n){
   const ja=c.ja||{},on=jaOn(c),kun=jaKun(c);$('cJa').innerHTML=on||kun?`일본어 <span class="jpf">${esc([on,kun].filter(Boolean).join(' / '))}</span>`+(ja.form&&ja.form!==c.k?` · 일본 글자 <span class="jpf">${esc(ja.form)}</span>`:''):'';$('cJa').hidden=!(on||kun);
   let d=false;const next=()=>{if(d)return;d=true;$('cGo').onclick=null;$('cBody').onclick=null;res()};
   $('cSnd').onclick=e=>{e.stopPropagation();say(c)};$('cGo').onclick=next;$('cBody').onclick=()=>{if(!SHOT)next()};
-  if(!SHOT)afterFirst(c,()=>setTimeout(next,800))})}
+  if(!SHOT)afterFirst(c,()=>setTimeout(next,500))})}
 
 // ── 고르기 문제: 1 글자→훈음 · 2 훈음 소리(+글)→글자 · 5 덤 한국 한자어 · 6 덤 일본 음독 짐작
 function distinct(list,bad,n){const out=[],seen=new Set(bad);for(const x of list){if(x==null||x==='')continue;if(seen.has(x))continue;seen.add(x);out.push(x);if(out.length>=n)break}return out}
@@ -293,7 +299,7 @@ function ask(c,t,meta){
   const bs=O.opts.map(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x;if(t===6)b.classList.add('jpf');b.disabled=true;box.appendChild(b);return b});
   const cur={c:c.id,t,ans:O.ans,opts:O.opts,re:!!meta.re,fast:!!meta.fast,bonus:!!meta.bonus};window.HG.cur=cur;
   let done=false;const unlock=()=>{if(!done)bs.forEach(b=>b.disabled=false)};
-  if(t===2){big.onclick=()=>say(c);if(SHOT||meta.fast)unlock();else afterFirst(c,unlock);if(meta.fast)sleep(300).then(()=>say(c))}
+  if(t===2){big.onclick=()=>say(c);if(SHOT||meta.fast)unlock();else{afterFirst(c,()=>{});setTimeout(unlock,800)}   /* ② 은 훈음 글도 보이니 소리 시작 0.5초 뒤 풀림(소리 끝까지 안 기다림) */if(meta.fast)sleep(300).then(()=>say(c))}
   else setTimeout(unlock,SHOT||meta.fast?0:400);   // 빠른 복습(§12-1 나) = 잠금 없음
   bs.forEach((b,i)=>b.onclick=async()=>{
    if(done||b.disabled)return;done=true;bs.forEach(x=>x.disabled=true);
@@ -301,7 +307,7 @@ function ask(c,t,meta){
    judge(ok,meta,{c:c.id,t,ok,re:!!meta.re,fast:!!meta.fast,bonus:!!meta.bonus,n:O.opts.length,uniq:new Set(O.opts).size,ansIn:O.opts.filter(x=>x===O.ans).length,alt:t===1&&heStd(c)?O.opts.includes(he(c))&&O.opts.includes(heStd(c)):false});
    b.disabled=false;b.classList.add(ok?'ok':'ng');if(ok)popAt(b,G.streak>=2?G.streak+' 콤보!':'+1');else{const a=bs[O.opts.indexOf(O.ans)];a.disabled=false;a.classList.add('ans')}
    topBar(ok,'qBar','qCombo');if(SHOT)return;
-   if(ok){const sp=t===2?Promise.resolve():say(c,180);await Promise.all([sp,sleep(500)]);res(true)}   // 맞힘 = 0.5초(② 는 이미 들었으니 소리 없이)
+   if(ok){if(t!==2)say(c,120);await sleep(t===2?500:750);res(true)}   // 맞힘: ①은 소리 켜 두고 0.75초 뒤 넘김(소리는 이어 울림) · ②는 이미 들었으니 0.5초
    else{await say(c,180);await sleep(1000);res(false)}})})}
 
 // ── 구 순서 놓기: 섞인 4글자를 들은 차례대로
