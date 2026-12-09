@@ -1,0 +1,980 @@
+{
+ "set": "cjm",
+ "day": 22,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p43",
+   "gu": [
+    "g85",
+    "g86"
+   ]
+  },
+  {
+   "id": "p44",
+   "gu": [
+    "g87",
+    "g88"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g85",
+   "han": "外受傅訓",
+   "hunum": "바깥 외 받을 수 스승 부 가르칠 훈",
+   "eum": "외수부훈",
+   "ko": "밖에서는 스승의 가르침을 받고",
+   "rhyme": false,
+   "note": "傅는 스승. 바깥(학교)에서 배우는 것.",
+   "src": "ws_trans·ws_kypark(소리 줄 외수부훈) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g86",
+   "han": "入奉母儀",
+   "hunum": "들 입 받들 봉 어미 모 거동 의",
+   "eum": "입봉모의",
+   "ko": "집에 들어와서는 어머니의 본보기를 받든다",
+   "rhyme": true,
+   "note": "母儀는 어머니의 몸가짐과 본보기.",
+   "src": "ws_trans·ws_kypark(소리 줄 입봉모의) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g87",
+   "han": "諸姑伯叔",
+   "hunum": "모두 제 고모 고 맏 백 아저씨 숙",
+   "eum": "제고백숙",
+   "ko": "여러 고모와 큰아버지·작은아버지는",
+   "rhyme": false,
+   "note": "諸姑는 여러 고모, 伯叔은 큰아버지와 작은아버지.",
+   "src": "ws_trans·ws_kypark(소리 줄 제고백숙) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g88",
+   "han": "猶子比兒",
+   "hunum": "오히려 유 아들 자 견줄 비 아이 아",
+   "eum": "유자비아",
+   "ko": "(조카를) 자기 아들처럼 여겨 아이로 대한다",
+   "rhyme": true,
+   "note": "『예기』 단궁 「兄弟之子猶子也(형제의 아들은 아들과 같다)」에서 왔다. 그래서 조카를 「유자(猶子)」라고도 한다.",
+   "src": "liji_tangong · ws_trans·ws_kypark(소리 줄 유자비아) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c337",
+   "k": "外",
+   "hun": "바깥",
+   "eum": "외",
+   "hun_std": "바깥",
+   "strokes": 5,
+   "radical": "夕",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "외국",
+     "han": "外國"
+    },
+    {
+     "w": "해외",
+     "han": "海外"
+    },
+    {
+     "w": "예외",
+     "han": "例外"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ガイ",
+     "ゲ"
+    ],
+    "kun": [
+     "そと",
+     "ほか",
+     "はずす",
+     "はずれる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "外国",
+     "kana": "がいこく",
+     "ko": "외국"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "받을",
+    "스승",
+    "가르칠"
+   ],
+   "distract_eum": [
+    "회",
+    "와",
+    "위"
+   ],
+   "audio": "hanja/audio/c337.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(밧 외 — 밖)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c338",
+   "k": "受",
+   "hun": "받을",
+   "eum": "수",
+   "hun_std": "받을",
+   "strokes": 8,
+   "radical": "又",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "수용",
+     "han": "受容"
+    },
+    {
+     "w": "접수",
+     "han": "接受"
+    },
+    {
+     "w": "감수",
+     "han": "甘受"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジュ"
+    ],
+    "kun": [
+     "うける",
+     "うかる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "受験",
+     "kana": "じゅけん",
+     "ko": "수험"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (수→ジュ)",
+   "distract_hun": [
+    "스승",
+    "가르칠",
+    "들"
+   ],
+   "distract_eum": [
+    "숙",
+    "주",
+    "추"
+   ],
+   "audio": "hanja/audio/c338.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(바ᄃᆞᆯ 슈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c339",
+   "k": "傅",
+   "hun": "스승",
+   "eum": "부",
+   "hun_std": "스승",
+   "strokes": 12,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "사부",
+     "han": "師傅"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (부→フ)",
+   "distract_hun": [
+    "들",
+    "받들",
+    "어미"
+   ],
+   "distract_eum": [
+    "모",
+    "무",
+    "보"
+   ],
+   "note": "옛 글(교육용 밖). 師(스승 사)와 훈이 같다. 傳(전할 전)과 모양이 비슷하니 주의.",
+   "audio": "hanja/audio/c339.mp3",
+   "src": {
+    "hun": "wikt 傅(스승) · ws_seokbong(스승 부)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c340",
+   "k": "訓",
+   "hun": "가르칠",
+   "eum": "훈",
+   "hun_std": "가르칠",
+   "strokes": 10,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "교훈",
+     "han": "敎訓"
+    },
+    {
+     "w": "훈련",
+     "han": "訓練"
+    }
+   ],
+   "ja": {
+    "on": [
+     "クン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "訓練",
+     "kana": "くんれん",
+     "ko": "훈련"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ행 (훈→クン)",
+   "distract_hun": [
+    "들",
+    "받들",
+    "어미"
+   ],
+   "distract_eum": [
+    "운",
+    "혼",
+    "훙"
+   ],
+   "audio": "hanja/audio/c340.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄀᆞᄅᆞ칠 훈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c341",
+   "k": "入",
+   "hun": "들",
+   "eum": "입",
+   "hun_std": "들",
+   "strokes": 2,
+   "radical": "入",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "입학",
+     "han": "入學"
+    },
+    {
+     "w": "수입",
+     "han": "輸入"
+    },
+    {
+     "w": "입구",
+     "han": "入口"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ニュウ"
+    ],
+    "kun": [
+     "いる",
+     "いれる",
+     "はいる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "入口",
+     "kana": "いりぐち",
+     "ko": "입구"
+    }
+   },
+   "ja_rule": "ㅂ받침 → ウ (입→ニュウ)",
+   "distract_hun": [
+    "받들",
+    "어미",
+    "거동"
+   ],
+   "distract_eum": [
+    "읍",
+    "익",
+    "흡"
+   ],
+   "note": "「들다」 = 들어가다.",
+   "audio": "hanja/audio/c341.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(들 입)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c342",
+   "k": "奉",
+   "hun": "받들",
+   "eum": "봉",
+   "hun_std": "받들",
+   "strokes": 8,
+   "radical": "大",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "봉사",
+     "han": "奉仕"
+    },
+    {
+     "w": "신봉",
+     "han": "信奉"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ホウ"
+    ],
+    "kun": [
+     "たてまつる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "奉仕",
+     "kana": "ほうし",
+     "ko": "봉사"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (봉→ホウ)",
+   "distract_hun": [
+    "어미",
+    "거동",
+    "모두"
+   ],
+   "distract_eum": [
+    "몽",
+    "붕",
+    "본"
+   ],
+   "audio": "hanja/audio/c342.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(받들 봉)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c343",
+   "k": "母",
+   "hun": "어미",
+   "eum": "모",
+   "hun_std": "어미",
+   "strokes": 5,
+   "radical": "毋",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "모국",
+     "han": "母國"
+    },
+    {
+     "w": "부모",
+     "han": "父母"
+    },
+    {
+     "w": "모성",
+     "han": "母性"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ボ"
+    ],
+    "kun": [
+     "はは"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "母国",
+     "kana": "ぼこく",
+     "ko": "모국"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (모→ボ)",
+   "distract_hun": [
+    "거동",
+    "모두",
+    "고모"
+   ],
+   "distract_eum": [
+    "부",
+    "보",
+    "포"
+   ],
+   "note": "「어미」 = 어머니.",
+   "audio": "hanja/audio/c343.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(어미 모)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c344",
+   "k": "儀",
+   "hun": "거동",
+   "eum": "의",
+   "hun_std": "거동",
+   "strokes": 15,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "의식",
+     "han": "儀式"
+    },
+    {
+     "w": "의례",
+     "han": "儀禮"
+    },
+    {
+     "w": "예의",
+     "han": "禮儀"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ギ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "儀式",
+     "kana": "ぎしき",
+     "ko": "의식"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (의→ギ)",
+   "distract_hun": [
+    "모두",
+    "고모",
+    "맏"
+   ],
+   "distract_eum": [
+    "희",
+    "이",
+    "히"
+   ],
+   "note": "「거동」 = 몸가짐. 이 구의 母儀는 어머니의 본보기.",
+   "audio": "hanja/audio/c344.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(거동 의)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c345",
+   "k": "諸",
+   "hun": "모두",
+   "eum": "제",
+   "hun_std": "모두",
+   "strokes": 16,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "제군",
+     "han": "諸君"
+    },
+    {
+     "w": "제반",
+     "han": "諸般"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "諸国",
+     "kana": "しょこく",
+     "ko": "여러 나라"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "고모",
+    "맏",
+    "아저씨"
+   ],
+   "distract_eum": [
+    "체",
+    "세",
+    "재"
+   ],
+   "note": "이 구에선 「여러」.",
+   "audio": "hanja/audio/c345.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(모ᄃᆞᆯ 졔 — 모두)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=16」 · 부수+나머지 획 (unihan 15 = 중국식)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c346",
+   "k": "姑",
+   "hun": "고모",
+   "eum": "고",
+   "hun_std": "시어미",
+   "strokes": 8,
+   "radical": "女",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "고모",
+     "han": "姑母"
+    },
+    {
+     "w": "고부",
+     "han": "姑婦"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (고→コ)",
+   "distract_hun": [
+    "맏",
+    "아저씨",
+    "오히려"
+   ],
+   "distract_eum": [
+    "교",
+    "구",
+    "규"
+   ],
+   "note": "석봉본 새김 「할미」는 오늘 「할머니」로 읽혀 이 구(諸姑 = 여러 고모)와 어긋난다. 가락은 「고모 고」, 교육용 대표 훈은 「시어미 고」.",
+   "audio": "hanja/audio/c346.mp3",
+   "src": {
+    "hun": "직접(고모 — 이 구 諸姑의 뜻) · ws_seokbong(할미 고) · edu1800(시어미)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c347",
+   "k": "伯",
+   "hun": "맏",
+   "eum": "백",
+   "hun_std": "맏",
+   "strokes": 7,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "백부",
+     "han": "伯父"
+    },
+    {
+     "w": "백작",
+     "han": "伯爵"
+    },
+    {
+     "w": "화백",
+     "han": "畫伯"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "画伯",
+     "kana": "がはく",
+     "ko": "화백"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (백→ハク)",
+   "distract_hun": [
+    "아저씨",
+    "오히려",
+    "아들"
+   ],
+   "distract_eum": [
+    "맥",
+    "배",
+    "패"
+   ],
+   "note": "「맏」 = 첫째. 伯叔은 큰아버지와 작은아버지.",
+   "audio": "hanja/audio/c347.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄆᆞᆮ ᄇᆡᆨ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c348",
+   "k": "叔",
+   "hun": "아저씨",
+   "eum": "숙",
+   "hun_std": "아저씨",
+   "strokes": 8,
+   "radical": "又",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "숙부",
+     "han": "叔父"
+    },
+    {
+     "w": "숙모",
+     "han": "叔母"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "叔父",
+     "kana": "おじ",
+     "ko": "숙부 · 작은아버지"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (숙→シュク)",
+   "distract_hun": [
+    "오히려",
+    "아들",
+    "견줄"
+   ],
+   "distract_eum": [
+    "수",
+    "죽",
+    "축"
+   ],
+   "note": "옛말 「아재비」 = 아버지의 남동생.",
+   "audio": "hanja/audio/c348.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(아자비 슉 — 아재비)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c349",
+   "k": "猶",
+   "hun": "오히려",
+   "eum": "유",
+   "hun_std": "오히려",
+   "strokes": 12,
+   "radical": "犬",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "유예",
+     "han": "猶豫"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ユウ"
+    ],
+    "kun": [
+     "なお"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "猶予",
+     "kana": "ゆうよ",
+     "ko": "유예"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "아들",
+    "견줄",
+    "아이"
+   ],
+   "distract_eum": [
+    "휴",
+    "오",
+    "요"
+   ],
+   "note": "석봉본은 「같을 유」(이 구의 뜻 · 猶子 = 아들과 같다)이나 如·若(같을)과 겹쳐 교육용 대표 훈 「오히려 유」를 씀. 교육용 글자지만 오늘 낱말은 유예 정도뿐.",
+   "audio": "hanja/audio/c349.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄀᆞᄐᆞᆯ 유 — 같다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c350",
+   "k": "子",
+   "hun": "아들",
+   "eum": "자",
+   "hun_std": "아들",
+   "strokes": 3,
+   "radical": "子",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "자녀",
+     "han": "子女"
+    },
+    {
+     "w": "자손",
+     "han": "子孫"
+    },
+    {
+     "w": "전자",
+     "han": "電子"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ",
+     "ス"
+    ],
+    "kun": [
+     "こ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "子孫",
+     "kana": "しそん",
+     "ko": "자손"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "견줄",
+    "바깥",
+    "받을"
+   ],
+   "distract_eum": [
+    "차",
+    "사",
+    "저"
+   ],
+   "audio": "hanja/audio/c350.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(아ᄃᆞᆯ ᄌᆞ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c351",
+   "k": "比",
+   "hun": "견줄",
+   "eum": "비",
+   "hun_std": "견줄",
+   "strokes": 4,
+   "radical": "比",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "비교",
+     "han": "比較"
+    },
+    {
+     "w": "비율",
+     "han": "比率"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒ"
+    ],
+    "kun": [
+     "くらべる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "比較",
+     "kana": "ひかく",
+     "ko": "비교"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (비→ヒ)",
+   "distract_hun": [
+    "아이",
+    "바깥",
+    "받을"
+   ],
+   "distract_eum": [
+    "피",
+    "미",
+    "픽"
+   ],
+   "audio": "hanja/audio/c351.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(견줄 비)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c352",
+   "k": "兒",
+   "hun": "아이",
+   "eum": "아",
+   "hun_std": "아이",
+   "strokes": 8,
+   "radical": "儿",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "아동",
+     "han": "兒童"
+    },
+    {
+     "w": "육아",
+     "han": "育兒"
+    },
+    {
+     "w": "유아",
+     "han": "幼兒"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "児",
+    "word": {
+     "jp": "児童",
+     "kana": "じどう",
+     "ko": "아동"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "바깥",
+    "받을",
+    "스승"
+   ],
+   "distract_eum": [
+    "하",
+    "야",
+    "어"
+   ],
+   "note": "일본 글자는 児.",
+   "audio": "hanja/audio/c352.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(아ᄒᆡ ᄋᆞ — 아이)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 児 ← 兒) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "liji_tangong": "https://zh.wikisource.org/wiki/禮記/檀弓上 (「兄弟之子猶子也」)"
+ }
+}

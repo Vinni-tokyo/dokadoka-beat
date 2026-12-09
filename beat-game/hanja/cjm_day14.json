@@ -1,0 +1,1044 @@
+{
+ "set": "cjm",
+ "day": 14,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p27",
+   "gu": [
+    "g53",
+    "g54"
+   ]
+  },
+  {
+   "id": "p28",
+   "gu": [
+    "g55",
+    "g56"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g53",
+   "han": "德建名立",
+   "hunum": "큰 덕 세울 건 이름 명 설 립",
+   "eum": "덕건명립",
+   "ko": "덕이 서면 이름도 선다",
+   "rhyme": false,
+   "note": "덕을 쌓으면 이름(명예)은 저절로 따라온다는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 덕건명립) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g54",
+   "han": "形端表正",
+   "hunum": "모양 형 끝 단 겉 표 바를 정",
+   "eum": "형단표정",
+   "ko": "모습이 바르면 겉도 바르다",
+   "rhyme": true,
+   "note": "몸가짐이 바르면 밖으로 드러나는 것도 바르다는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 형단표정) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g55",
+   "han": "空谷傳聲",
+   "hunum": "빌 공 골 곡 전할 전 소리 성",
+   "eum": "공곡전성",
+   "ko": "빈 골짜기에서 소리가 퍼져 나간다",
+   "rhyme": false,
+   "note": "빈 골짜기의 메아리처럼, 말과 행동은 반드시 울려 퍼진다는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 공곡전성) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g56",
+   "han": "虛堂習聽",
+   "hunum": "빌 허 집 당 익힐 습 들을 청",
+   "eum": "허당습청",
+   "ko": "빈 집에서도 소리는 거듭 들린다",
+   "rhyme": true,
+   "note": "아무도 없는 듯한 곳에서 한 말도 남이 듣는다 — 혼자 있을 때도 말과 행동을 삼가라는 뜻.",
+   "src": "ws_trans·ws_kypark(소리 줄 허당습청) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c209",
+   "k": "德",
+   "hun": "큰",
+   "eum": "덕",
+   "hun_std": "클",
+   "strokes": 15,
+   "radical": "彳",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "도덕",
+     "han": "道德"
+    },
+    {
+     "w": "덕분",
+     "han": "德分"
+    },
+    {
+     "w": "미덕",
+     "han": "美德"
+    }
+   ],
+   "ja": {
+    "on": [
+     "トク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "徳",
+    "word": {
+     "jp": "道徳",
+     "kana": "どうとく",
+     "ko": "도덕"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (덕→トク)",
+   "distract_hun": [
+    "세울",
+    "이름",
+    "설"
+   ],
+   "distract_eum": [
+    "탁",
+    "터",
+    "다"
+   ],
+   "note": "가락은 석봉본 「큰 덕」(大 「큰 대」와 훈이 같음), 교육용 대표 훈은 「클 덕」. 일본 글자는 徳.",
+   "audio": "hanja/audio/c209.mp3",
+   "src": {
+    "hun": "ws_seokbong(큰 덕) · edu1800(클)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 徳 ← 德) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c210",
+   "k": "建",
+   "hun": "세울",
+   "eum": "건",
+   "hun_std": "세울",
+   "strokes": 9,
+   "radical": "廴",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "건설",
+     "han": "建設"
+    },
+    {
+     "w": "건물",
+     "han": "建物"
+    },
+    {
+     "w": "건국",
+     "han": "建國"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケン"
+    ],
+    "kun": [
+     "たてる",
+     "たつ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "建物",
+     "kana": "たてもの",
+     "ko": "건물"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (건→ケン)",
+   "distract_hun": [
+    "이름",
+    "설",
+    "모양"
+   ],
+   "distract_eum": [
+    "간",
+    "견",
+    "검"
+   ],
+   "audio": "hanja/audio/c210.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(셸 건)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=9」 · 부수+나머지 획 (unihan 8 = 중국식)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c211",
+   "k": "名",
+   "hun": "이름",
+   "eum": "명",
+   "hun_std": "이름",
+   "strokes": 6,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "성명",
+     "han": "姓名"
+    },
+    {
+     "w": "유명",
+     "han": "有名"
+    },
+    {
+     "w": "명함",
+     "han": "名銜"
+    }
+   ],
+   "ja": {
+    "on": [
+     "メイ",
+     "ミョウ"
+    ],
+    "kun": [
+     "な"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "有名",
+     "kana": "ゆうめい",
+     "ko": "유명"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (명→メイ)",
+   "distract_hun": [
+    "설",
+    "모양",
+    "끝"
+   ],
+   "distract_eum": [
+    "병",
+    "평",
+    "망"
+   ],
+   "audio": "hanja/audio/c211.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(일훔 명)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c212",
+   "k": "立",
+   "hun": "설",
+   "eum": "립",
+   "hun_std": "설",
+   "strokes": 5,
+   "radical": "立",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "독립",
+     "han": "獨立"
+    },
+    {
+     "w": "설립",
+     "han": "設立"
+    },
+    {
+     "w": "국립",
+     "han": "國立"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リツ"
+    ],
+    "kun": [
+     "たつ",
+     "たてる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "独立",
+     "kana": "どくりつ",
+     "ko": "독립"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "모양",
+    "끝",
+    "겉"
+   ],
+   "distract_eum": [
+    "닉",
+    "륵",
+    "리"
+   ],
+   "note": "구에선 「립」 그대로 읽는다(덕건명립).",
+   "audio": "hanja/audio/c212.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(셜 닙)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c213",
+   "k": "形",
+   "hun": "모양",
+   "eum": "형",
+   "hun_std": "모양",
+   "strokes": 7,
+   "radical": "彡",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "형태",
+     "han": "形態"
+    },
+    {
+     "w": "형식",
+     "han": "形式"
+    },
+    {
+     "w": "인형",
+     "han": "人形"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケイ",
+     "ギョウ"
+    ],
+    "kun": [
+     "かた",
+     "かたち"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "人形",
+     "kana": "にんぎょう",
+     "ko": "인형"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ · ㅎ → カ행 (형→ケイ)",
+   "distract_hun": [
+    "끝",
+    "겉",
+    "바를"
+   ],
+   "distract_eum": [
+    "영",
+    "항",
+    "향"
+   ],
+   "audio": "hanja/audio/c213.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(얼굴 형 — 옛말 얼굴 = 꼴 · 모습)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c214",
+   "k": "端",
+   "hun": "끝",
+   "eum": "단",
+   "hun_std": "끝",
+   "strokes": 14,
+   "radical": "立",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "단정",
+     "han": "端正"
+    },
+    {
+     "w": "극단",
+     "han": "極端"
+    },
+    {
+     "w": "발단",
+     "han": "發端"
+    }
+   ],
+   "ja": {
+    "on": [
+     "タン"
+    ],
+    "kun": [
+     "はし",
+     "は",
+     "はた"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "極端",
+     "kana": "きょくたん",
+     "ko": "극단"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (단→タン)",
+   "distract_hun": [
+    "겉",
+    "바를",
+    "빌"
+   ],
+   "distract_eum": [
+    "당",
+    "탄",
+    "담"
+   ],
+   "note": "이 구에선 「바르다 · 단정하다」.",
+   "audio": "hanja/audio/c214.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(귿 단)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c215",
+   "k": "表",
+   "hun": "겉",
+   "eum": "표",
+   "hun_std": "겉",
+   "strokes": 8,
+   "radical": "衣",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "표현",
+     "han": "表現"
+    },
+    {
+     "w": "발표",
+     "han": "發表"
+    },
+    {
+     "w": "대표",
+     "han": "代表"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒョウ"
+    ],
+    "kun": [
+     "おもて",
+     "あらわす",
+     "あらわれる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "発表",
+     "kana": "はっぴょう",
+     "ko": "발표"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "바를",
+    "빌",
+    "골"
+   ],
+   "distract_eum": [
+    "묘",
+    "포",
+    "보"
+   ],
+   "audio": "hanja/audio/c215.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(받 표 = 밖)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c216",
+   "k": "正",
+   "hun": "바를",
+   "eum": "정",
+   "hun_std": "바를",
+   "strokes": 5,
+   "radical": "止",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "정답",
+     "han": "正答"
+    },
+    {
+     "w": "정직",
+     "han": "正直"
+    },
+    {
+     "w": "공정",
+     "han": "公正"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セイ",
+     "ショウ"
+    ],
+    "kun": [
+     "ただしい",
+     "ただす",
+     "まさ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "正直",
+     "kana": "しょうじき",
+     "ko": "정직"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (정→セイ)",
+   "distract_hun": [
+    "빌",
+    "골",
+    "전할"
+   ],
+   "distract_eum": [
+    "전",
+    "청",
+    "성"
+   ],
+   "audio": "hanja/audio/c216.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(졍ᄒᆞᆯ 졍)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c217",
+   "k": "空",
+   "hun": "빌",
+   "eum": "공",
+   "hun_std": "빌",
+   "strokes": 8,
+   "radical": "穴",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "공기",
+     "han": "空氣"
+    },
+    {
+     "w": "공항",
+     "han": "空港"
+    },
+    {
+     "w": "공간",
+     "han": "空間"
+    }
+   ],
+   "ja": {
+    "on": [
+     "クウ"
+    ],
+    "kun": [
+     "そら",
+     "あく",
+     "あける",
+     "から"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "空港",
+     "kana": "くうこう",
+     "ko": "공항"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (공→クウ)",
+   "distract_hun": [
+    "골",
+    "전할",
+    "소리"
+   ],
+   "distract_eum": [
+    "궁",
+    "곤",
+    "군"
+   ],
+   "note": "虛(빌 허)와 훈이 같다.",
+   "audio": "hanja/audio/c217.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(뷜 공)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c218",
+   "k": "谷",
+   "hun": "골",
+   "eum": "곡",
+   "hun_std": "골",
+   "strokes": 7,
+   "radical": "谷",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "계곡",
+     "han": "溪谷"
+    },
+    {
+     "w": "협곡",
+     "han": "峽谷"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コク"
+    ],
+    "kun": [
+     "たに"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "渓谷",
+     "kana": "けいこく",
+     "ko": "계곡"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (곡→コク)",
+   "distract_hun": [
+    "전할",
+    "소리",
+    "빌"
+   ],
+   "distract_eum": [
+    "국",
+    "고",
+    "골"
+   ],
+   "note": "「골」 = 골짜기.",
+   "audio": "hanja/audio/c218.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(골 곡)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c219",
+   "k": "傳",
+   "hun": "전할",
+   "eum": "전",
+   "hun_std": "전할",
+   "strokes": 13,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "전달",
+     "han": "傳達"
+    },
+    {
+     "w": "전설",
+     "han": "傳說"
+    },
+    {
+     "w": "유전",
+     "han": "遺傳"
+    }
+   ],
+   "ja": {
+    "on": [
+     "デン"
+    ],
+    "kun": [
+     "つたわる",
+     "つたえる",
+     "つたう"
+    ],
+    "joyo": true,
+    "form": "伝",
+    "word": {
+     "jp": "伝説",
+     "kana": "でんせつ",
+     "ko": "전설"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (전→デン)",
+   "distract_hun": [
+    "소리",
+    "빌",
+    "집"
+   ],
+   "distract_eum": [
+    "성",
+    "천",
+    "선"
+   ],
+   "note": "일본 글자는 伝.",
+   "audio": "hanja/audio/c219.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(옴길 뎐 = 옮길)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈 · 伝 ← 傳) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c220",
+   "k": "聲",
+   "hun": "소리",
+   "eum": "성",
+   "hun_std": "소리",
+   "strokes": 17,
+   "radical": "耳",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "음성",
+     "han": "音聲"
+    },
+    {
+     "w": "성악",
+     "han": "聲樂"
+    },
+    {
+     "w": "명성",
+     "han": "名聲"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セイ"
+    ],
+    "kun": [
+     "こえ"
+    ],
+    "joyo": true,
+    "form": "声",
+    "word": {
+     "jp": "音声",
+     "kana": "おんせい",
+     "ko": "음성"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (성→セイ)",
+   "distract_hun": [
+    "빌",
+    "집",
+    "익힐"
+   ],
+   "distract_eum": [
+    "청",
+    "정",
+    "상"
+   ],
+   "note": "일본 글자는 声.",
+   "audio": "hanja/audio/c220.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(소ᄅᆡ 셩)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 声 ← 聲) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c221",
+   "k": "虛",
+   "hun": "빌",
+   "eum": "허",
+   "hun_std": "빌",
+   "strokes": 12,
+   "radical": "虍",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "허무",
+     "han": "虛無"
+    },
+    {
+     "w": "허위",
+     "han": "虛僞"
+    },
+    {
+     "w": "겸허",
+     "han": "謙虛"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "虚",
+    "word": {
+     "jp": "謙虚",
+     "kana": "けんきょ",
+     "ko": "겸허"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ행 (허→キョ)",
+   "distract_hun": [
+    "집",
+    "익힐",
+    "들을"
+   ],
+   "distract_eum": [
+    "어",
+    "하",
+    "아"
+   ],
+   "note": "空(빌 공)과 훈이 같다. 일본 글자는 虚.",
+   "audio": "hanja/audio/c221.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(뷜 허)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 虚 ← 虛) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c222",
+   "k": "堂",
+   "hun": "집",
+   "eum": "당",
+   "hun_std": "집",
+   "strokes": 11,
+   "radical": "土",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "식당",
+     "han": "食堂"
+    },
+    {
+     "w": "강당",
+     "han": "講堂"
+    },
+    {
+     "w": "당당",
+     "han": "堂堂"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ドウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "食堂",
+     "kana": "しょくどう",
+     "ko": "식당"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (당→ドウ)",
+   "distract_hun": [
+    "익힐",
+    "들을",
+    "큰"
+   ],
+   "distract_eum": [
+    "단",
+    "탕",
+    "담"
+   ],
+   "note": "宇·宙(집)와 훈이 같다.",
+   "audio": "hanja/audio/c222.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(집 당)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c223",
+   "k": "習",
+   "hun": "익힐",
+   "eum": "습",
+   "hun_std": "익힐",
+   "strokes": 11,
+   "radical": "羽",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "학습",
+     "han": "學習"
+    },
+    {
+     "w": "연습",
+     "han": "練習"
+    },
+    {
+     "w": "습관",
+     "han": "習慣"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュウ"
+    ],
+    "kun": [
+     "ならう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "練習",
+     "kana": "れんしゅう",
+     "ko": "연습"
+    }
+   },
+   "ja_rule": "ㅂ받침 → ウ (습→シュウ)",
+   "distract_hun": [
+    "들을",
+    "큰",
+    "세울"
+   ],
+   "distract_eum": [
+    "즙",
+    "십",
+    "집"
+   ],
+   "audio": "hanja/audio/c223.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(니길 습)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c224",
+   "k": "聽",
+   "hun": "들을",
+   "eum": "청",
+   "hun_std": "들을",
+   "strokes": 22,
+   "radical": "耳",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "청각",
+     "han": "聽覺"
+    },
+    {
+     "w": "시청",
+     "han": "視聽"
+    },
+    {
+     "w": "경청",
+     "han": "傾聽"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョウ"
+    ],
+    "kun": [
+     "きく"
+    ],
+    "joyo": true,
+    "form": "聴",
+    "word": {
+     "jp": "視聴",
+     "kana": "しちょう",
+     "ko": "시청"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (청→チョウ)",
+   "distract_hun": [
+    "큰",
+    "세울",
+    "이름"
+   ],
+   "distract_eum": [
+    "정",
+    "성",
+    "창"
+   ],
+   "note": "일본 글자는 聴.",
+   "audio": "hanja/audio/c224.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(드를 텽)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 聴 ← 聽) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

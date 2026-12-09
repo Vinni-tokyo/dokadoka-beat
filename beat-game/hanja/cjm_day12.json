@@ -1,0 +1,998 @@
+{
+ "set": "cjm",
+ "day": 12,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p23",
+   "gu": [
+    "g45",
+    "g46"
+   ]
+  },
+  {
+   "id": "p24",
+   "gu": [
+    "g47",
+    "g48"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g45",
+   "han": "罔談彼短",
+   "hunum": "없을 망 말씀 담 저 피 짧을 단",
+   "eum": "망담피단",
+   "ko": "남의 단점을 말하지 말고",
+   "rhyme": false,
+   "note": "罔은 「~하지 말라」. 彼短은 남의 모자란 점.",
+   "src": "ws_trans·ws_kypark(소리 줄 망담피단) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g46",
+   "han": "靡恃己長",
+   "hunum": "아닐 미 믿을 시 몸 기 긴 장",
+   "eum": "미시기장",
+   "ko": "자기의 장점을 믿고 뽐내지 말라",
+   "rhyme": true,
+   "note": "靡도 「~하지 말라」. 앞 구와 짝을 이룬다(남의 단점 ↔ 나의 장점).",
+   "src": "ws_trans·ws_kypark(소리 줄 미시기장) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g47",
+   "han": "信使可覆",
+   "hunum": "믿을 신 하여금 사 옳을 가 다시 복",
+   "eum": "신사가복",
+   "ko": "약속은 되풀이해 지킬 수 있게 하고",
+   "rhyme": false,
+   "note": "覆은 復과 같아 「되풀이하다」. 『논어』 학이 「信近於義 言可復也(약속이 옳음에 가까우면 그 말을 지킬 수 있다)」에서 왔다.",
+   "src": "lunyu_xueer · ws_trans·ws_kypark(소리 줄 신사가복) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g48",
+   "han": "器欲難量",
+   "hunum": "그릇 기 하고자 할 욕 어려울 난 헤아릴 량",
+   "eum": "기욕난량",
+   "ko": "사람의 그릇은 헤아리기 어려울 만큼 크고자 한다",
+   "rhyme": true,
+   "note": "器는 사람의 도량. 남이 다 헤아리지 못할 만큼 넓은 마음을 가지라는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 기욕난량) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c177",
+   "k": "罔",
+   "hun": "없을",
+   "eum": "망",
+   "hun_std": "그물",
+   "strokes": 8,
+   "radical": "网",
+   "radical_shape": "罒",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "망극",
+     "han": "罔極"
+    },
+    {
+     "w": "기망",
+     "han": "欺罔"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ボウ",
+     "モウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (망→ボウ)",
+   "distract_hun": [
+    "말씀",
+    "저",
+    "짧을"
+   ],
+   "distract_eum": [
+    "방",
+    "명",
+    "만"
+   ],
+   "note": "가락은 석봉본 「없을 망」(여기선 「~하지 말라」), 교육용 대표 훈은 「그물 망」. 망극 = 은혜가 그지없음.",
+   "audio": "hanja/audio/c177.mp3",
+   "src": {
+    "hun": "ws_seokbong(업슬 망) · edu1800(그물)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c178",
+   "k": "談",
+   "hun": "말씀",
+   "eum": "담",
+   "hun_std": "말씀",
+   "strokes": 15,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "상담",
+     "han": "相談"
+    },
+    {
+     "w": "농담",
+     "han": "弄談"
+    },
+    {
+     "w": "회담",
+     "han": "會談"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ダン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "相談",
+     "kana": "そうだん",
+     "ko": "상담"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (담→ダン)",
+   "distract_hun": [
+    "저",
+    "짧을",
+    "아닐"
+   ],
+   "distract_eum": [
+    "단",
+    "탐",
+    "당"
+   ],
+   "audio": "hanja/audio/c178.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(말ᄉᆞᆷ 담)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c179",
+   "k": "彼",
+   "hun": "저",
+   "eum": "피",
+   "hun_std": "저",
+   "strokes": 8,
+   "radical": "彳",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "피차",
+     "han": "彼此"
+    },
+    {
+     "w": "피안",
+     "han": "彼岸"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒ"
+    ],
+    "kun": [
+     "かれ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "彼女",
+     "kana": "かのじょ",
+     "ko": "그녀"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (피→ヒ)",
+   "distract_hun": [
+    "짧을",
+    "아닐",
+    "믿을"
+   ],
+   "distract_eum": [
+    "미",
+    "비",
+    "픽"
+   ],
+   "note": "「저」 = 저쪽 · 남. 此(이 차)와 짝.",
+   "audio": "hanja/audio/c179.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(뎌 피)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c180",
+   "k": "短",
+   "hun": "짧을",
+   "eum": "단",
+   "hun_std": "짧을",
+   "strokes": 12,
+   "radical": "矢",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "단점",
+     "han": "短點"
+    },
+    {
+     "w": "단기",
+     "han": "短期"
+    },
+    {
+     "w": "장단",
+     "han": "長短"
+    }
+   ],
+   "ja": {
+    "on": [
+     "タン"
+    ],
+    "kun": [
+     "みじかい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "短所",
+     "kana": "たんしょ",
+     "ko": "단점"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (단→タン)",
+   "distract_hun": [
+    "아닐",
+    "믿을",
+    "몸"
+   ],
+   "distract_eum": [
+    "담",
+    "탄",
+    "당"
+   ],
+   "note": "이 구에선 「(남의) 단점」.",
+   "audio": "hanja/audio/c180.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(뎌ᄅᆞᆯ 단)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c181",
+   "k": "靡",
+   "hun": "아닐",
+   "eum": "미",
+   "hun_std": "아닐",
+   "strokes": 19,
+   "radical": "非",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "풍미",
+     "han": "風靡"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ビ",
+     "ヒ",
+     "ミ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": {
+     "jp": "風靡",
+     "kana": "ふうび",
+     "ko": "풍미(휩쓺)"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (미→ビ)",
+   "distract_hun": [
+    "믿을",
+    "몸",
+    "긴"
+   ],
+   "distract_eum": [
+    "피",
+    "픽",
+    "밀"
+   ],
+   "note": "옛 글(교육용 밖). 罔처럼 「~하지 말라」. 오늘은 「풍미」(바람에 쓸리듯 휩쓺)에 남아 있다.",
+   "audio": "hanja/audio/c181.mp3",
+   "src": {
+    "hun": "ws_seokbong(아닐 미)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto · auto(겹침 고침)",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c182",
+   "k": "恃",
+   "hun": "믿을",
+   "eum": "시",
+   "hun_std": "믿을",
+   "strokes": 9,
+   "radical": "心",
+   "radical_shape": "忄",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ジ",
+     "シ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (시→ジ)",
+   "distract_hun": [
+    "몸",
+    "긴",
+    "하여금"
+   ],
+   "distract_eum": [
+    "지",
+    "치",
+    "식"
+   ],
+   "note": "옛 글(교육용 밖). 信(믿을 신)과 훈이 같다 — 恃는 「기대어 믿다 · 뽐내다」.",
+   "audio": "hanja/audio/c182.mp3",
+   "src": {
+    "hun": "wikt 恃(믿을) · ws_seokbong(미ᄃᆞᆯ 시)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c183",
+   "k": "己",
+   "hun": "몸",
+   "eum": "기",
+   "hun_std": "몸",
+   "strokes": 3,
+   "radical": "己",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "자기",
+     "han": "自己"
+    },
+    {
+     "w": "극기",
+     "han": "克己"
+    },
+    {
+     "w": "이기",
+     "han": "利己"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コ",
+     "キ"
+    ],
+    "kun": [
+     "おのれ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "自己",
+     "kana": "じこ",
+     "ko": "자기"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "긴",
+    "믿을",
+    "하여금"
+   ],
+   "distract_eum": [
+    "끽",
+    "극",
+    "길"
+   ],
+   "note": "「몸」 = 자기 자신. 體·身과 훈이 같다.",
+   "audio": "hanja/audio/c183.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(몸 긔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c184",
+   "k": "長",
+   "hun": "긴",
+   "eum": "장",
+   "hun_std": "길",
+   "strokes": 8,
+   "radical": "長",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "장점",
+     "han": "長點"
+    },
+    {
+     "w": "사장",
+     "han": "社長"
+    },
+    {
+     "w": "성장",
+     "han": "成長"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョウ"
+    ],
+    "kun": [
+     "ながい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "社長",
+     "kana": "しゃちょう",
+     "ko": "사장"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (장→チョウ)",
+   "distract_hun": [
+    "믿을",
+    "하여금",
+    "옳을"
+   ],
+   "distract_eum": [
+    "창",
+    "상",
+    "정"
+   ],
+   "note": "가락은 석봉본 「긴 장」, 교육용 대표 훈은 「길 장」(道 「길 도」의 길과 소리가 같음). 이 구에선 「(자기의) 장점」.",
+   "audio": "hanja/audio/c184.mp3",
+   "src": {
+    "hun": "ws_seokbong(긴 댱) · edu1800(길)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c185",
+   "k": "信",
+   "hun": "믿을",
+   "eum": "신",
+   "hun_std": "믿을",
+   "strokes": 9,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "신용",
+     "han": "信用"
+    },
+    {
+     "w": "자신",
+     "han": "自信"
+    },
+    {
+     "w": "통신",
+     "han": "通信"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "自信",
+     "kana": "じしん",
+     "ko": "자신"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (신→シン)",
+   "distract_hun": [
+    "하여금",
+    "옳을",
+    "다시"
+   ],
+   "distract_eum": [
+    "진",
+    "친",
+    "심"
+   ],
+   "audio": "hanja/audio/c185.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(미ᄃᆞᆯ 신)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c186",
+   "k": "使",
+   "hun": "하여금",
+   "eum": "사",
+   "hun_std": "부릴",
+   "strokes": 8,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "사용",
+     "han": "使用"
+    },
+    {
+     "w": "대사",
+     "han": "大使"
+    },
+    {
+     "w": "사명",
+     "han": "使命"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [
+     "つかう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "使用",
+     "kana": "しよう",
+     "ko": "사용"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "옳을",
+    "다시",
+    "그릇"
+   ],
+   "distract_eum": [
+    "자",
+    "차",
+    "서"
+   ],
+   "note": "가락은 흔히 외는 「하여금 사」, 석봉본은 「부릴 사」. 교육용 1800 은 둘 다 실음.",
+   "audio": "hanja/audio/c186.mp3",
+   "src": {
+    "hun": "edu1800(하여금/부릴) · ws_seokbong(브릴 ᄉᆞ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c187",
+   "k": "可",
+   "hun": "옳을",
+   "eum": "가",
+   "hun_std": "옳을",
+   "strokes": 5,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "가능",
+     "han": "可能"
+    },
+    {
+     "w": "허가",
+     "han": "許可"
+    },
+    {
+     "w": "가결",
+     "han": "可決"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "許可",
+     "kana": "きょか",
+     "ko": "허가"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (가→カ)",
+   "distract_hun": [
+    "다시",
+    "그릇",
+    "어려울"
+   ],
+   "distract_eum": [
+    "거",
+    "각",
+    "갹"
+   ],
+   "audio": "hanja/audio/c187.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(올ᄒᆞᆯ 가)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c188",
+   "k": "覆",
+   "hun": "다시",
+   "eum": "복",
+   "hun_std": "다시",
+   "alt": "덮을 부 — 덮다",
+   "strokes": 18,
+   "radical": "襾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "번복",
+     "han": "飜覆"
+    },
+    {
+     "w": "전복",
+     "han": "顚覆"
+    },
+    {
+     "w": "복면",
+     "han": "覆面"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フク"
+    ],
+    "kun": [
+     "おおう",
+     "くつがえす",
+     "くつがえる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "覆面",
+     "kana": "ふくめん",
+     "ko": "복면"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (복→フク)",
+   "distract_hun": [
+    "그릇",
+    "어려울",
+    "헤아릴"
+   ],
+   "distract_eum": [
+    "폭",
+    "목",
+    "북"
+   ],
+   "note": "「덮다」 뜻으로는 「덮을 부」로도 읽는다. 이 구에선 『논어』 「言可復也」의 復처럼 「되풀이해 지키다」.",
+   "audio": "hanja/audio/c188.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(다시 복)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c189",
+   "k": "器",
+   "hun": "그릇",
+   "eum": "기",
+   "hun_std": "그릇",
+   "strokes": 16,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "악기",
+     "han": "樂器"
+    },
+    {
+     "w": "무기",
+     "han": "武器"
+    },
+    {
+     "w": "용기",
+     "han": "容器"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キ"
+    ],
+    "kun": [
+     "うつわ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "楽器",
+     "kana": "がっき",
+     "ko": "악기"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (기→キ)",
+   "distract_hun": [
+    "어려울",
+    "헤아릴",
+    "없을"
+   ],
+   "distract_eum": [
+    "끽",
+    "극",
+    "길"
+   ],
+   "note": "이 구에선 「사람의 그릇(도량)」.",
+   "audio": "hanja/audio/c189.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(그듯 긔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c190",
+   "k": "欲",
+   "hun": "하고자 할",
+   "eum": "욕",
+   "hun_std": "하고자 할",
+   "strokes": 11,
+   "radical": "欠",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "욕심",
+     "han": "欲心"
+    },
+    {
+     "w": "욕망",
+     "han": "欲望"
+    },
+    {
+     "w": "의욕",
+     "han": "意欲"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヨク"
+    ],
+    "kun": [
+     "ほっする",
+     "ほしい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "意欲",
+     "kana": "いよく",
+     "ko": "의욕"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (욕→ヨク)",
+   "distract_hun": [
+    "어려울",
+    "헤아릴",
+    "없을"
+   ],
+   "distract_eum": [
+    "옥",
+    "욱",
+    "육"
+   ],
+   "note": "훈이 두 낱말(하고자 할)이라 구 훈음 줄이 띄어 쓴 9토막이 된다.",
+   "audio": "hanja/audio/c190.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄒᆞ고져ᄒᆞᆯ 욕)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c191",
+   "k": "難",
+   "hun": "어려울",
+   "eum": "난",
+   "hun_std": "어려울",
+   "strokes": 19,
+   "radical": "隹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "곤란",
+     "han": "困難"
+    },
+    {
+     "w": "난민",
+     "han": "難民"
+    },
+    {
+     "w": "비난",
+     "han": "非難"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ナン"
+    ],
+    "kun": [
+     "かたい",
+     "むずかしい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "困難",
+     "kana": "こんなん",
+     "ko": "곤란"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (난→ナン)",
+   "distract_hun": [
+    "헤아릴",
+    "없을",
+    "말씀"
+   ],
+   "distract_eum": [
+    "란",
+    "년",
+    "낭"
+   ],
+   "audio": "hanja/audio/c191.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(어려울 란)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c192",
+   "k": "量",
+   "hun": "헤아릴",
+   "eum": "량",
+   "hun_std": "헤아릴",
+   "strokes": 12,
+   "radical": "里",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "분량",
+     "han": "分量"
+    },
+    {
+     "w": "역량",
+     "han": "力量"
+    },
+    {
+     "w": "대량",
+     "han": "大量"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リョウ"
+    ],
+    "kun": [
+     "はかる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "大量",
+     "kana": "たいりょう",
+     "ko": "대량"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (량→リョウ)",
+   "distract_hun": [
+    "없을",
+    "말씀",
+    "저"
+   ],
+   "distract_eum": [
+    "랑",
+    "령",
+    "낭"
+   ],
+   "audio": "hanja/audio/c192.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(혜아릴 량)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "lunyu_xueer": "https://zh.wikisource.org/wiki/論語/學而第一 (「信近於義，言可復也」)"
+ }
+}

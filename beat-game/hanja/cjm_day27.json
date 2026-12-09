@@ -1,0 +1,959 @@
+{
+ "set": "cjm",
+ "day": 27,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p53",
+   "gu": [
+    "g105",
+    "g106"
+   ]
+  },
+  {
+   "id": "p54",
+   "gu": [
+    "g107",
+    "g108"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g105",
+   "han": "背邙面洛",
+   "hunum": "등 배 북망산 망 낯 면 낙수 락",
+   "eum": "배망면락",
+   "ko": "(낙양은) 북망산을 등지고 낙수를 바라보며",
+   "rhyme": false,
+   "note": "낙양 북쪽에 북망산, 남쪽에 낙수가 있다.",
+   "src": "ws_trans·ws_kypark(소리 줄 배망면락) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g106",
+   "han": "浮渭據涇",
+   "hunum": "뜰 부 위수 위 의거할 거 경수 경",
+   "eum": "부위거경",
+   "ko": "(장안은) 위수에 떠 있고 경수에 기대어 있다",
+   "rhyme": true,
+   "note": "장안은 위수와 경수 두 강 사이에 있다.",
+   "src": "ws_trans·ws_kypark(소리 줄 부위거경) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g107",
+   "han": "宮殿盤鬱",
+   "hunum": "집 궁 전각 전 서릴 반 울창할 울",
+   "eum": "궁전반울",
+   "ko": "궁전은 빽빽이 서려 있고",
+   "rhyme": false,
+   "note": "盤鬱은 빙 둘러 서리고 빽빽함.",
+   "src": "ws_trans·ws_kypark(소리 줄 궁전반울) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g108",
+   "han": "樓觀飛驚",
+   "hunum": "다락 루 볼 관 날 비 놀랄 경",
+   "eum": "누관비경",
+   "ko": "누각과 망루는 나는 듯 놀랍다",
+   "rhyme": true,
+   "note": "높이 솟은 누각이 날아갈 듯해 보는 이를 놀라게 한다는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 누관비경) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c417",
+   "k": "背",
+   "hun": "등",
+   "eum": "배",
+   "hun_std": "등",
+   "strokes": 9,
+   "radical": "肉",
+   "radical_shape": "月",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "배경",
+     "han": "背景"
+    },
+    {
+     "w": "배신",
+     "han": "背信"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハイ"
+    ],
+    "kun": [
+     "せ",
+     "せい",
+     "そむく",
+     "そむける"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "背景",
+     "kana": "はいけい",
+     "ko": "배경"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (배→ハイ)",
+   "distract_hun": [
+    "북망산",
+    "낯",
+    "낙수"
+   ],
+   "distract_eum": [
+    "패",
+    "매",
+    "백"
+   ],
+   "audio": "hanja/audio/c417.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(등 ᄇᆡ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c418",
+   "k": "邙",
+   "hun": "북망산",
+   "eum": "망",
+   "hun_std": "북망산",
+   "strokes": 6,
+   "radical": "邑",
+   "radical_shape": "⻏",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "북망산",
+     "han": "北邙山"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ボウ",
+     "モウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (망→ボウ)",
+   "distract_hun": [
+    "낯",
+    "낙수",
+    "뜰"
+   ],
+   "distract_eum": [
+    "면",
+    "방",
+    "명"
+   ],
+   "note": "옛 글(교육용 밖). 석봉본은 「터 망」이나 基(터 기)와 겹치고 뜻이 흐려, 산 이름으로 새김. 북망산은 옛 무덤이 많아 「죽어서 가는 곳」의 뜻으로도 쓴다.",
+   "audio": "hanja/audio/c418.mp3",
+   "src": {
+    "hun": "직접(북망산 — 낙양 북쪽 산 이름) · ws_seokbong(터 망)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "亡 3 + 阝(邑) 한국 셈 3 = 6 (unihan 5 = 중국식 · KanjiVG·wikt 문서 없음 · 12-09) · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c419",
+   "k": "面",
+   "hun": "낯",
+   "eum": "면",
+   "hun_std": "낯",
+   "strokes": 9,
+   "radical": "面",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "표면",
+     "han": "表面"
+    },
+    {
+     "w": "면접",
+     "han": "面接"
+    },
+    {
+     "w": "정면",
+     "han": "正面"
+    }
+   ],
+   "ja": {
+    "on": [
+     "メン"
+    ],
+    "kun": [
+     "おも",
+     "おもて",
+     "つら"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "表面",
+     "kana": "ひょうめん",
+     "ko": "표면"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (면→メン)",
+   "distract_hun": [
+    "낙수",
+    "뜰",
+    "위수"
+   ],
+   "distract_eum": [
+    "반",
+    "변",
+    "편"
+   ],
+   "note": "「낯」 = 얼굴. 이 구에선 「마주하다」.",
+   "audio": "hanja/audio/c419.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄂᆞᆺ 면)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c420",
+   "k": "洛",
+   "hun": "낙수",
+   "eum": "락",
+   "hun_std": "낙수",
+   "strokes": 9,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "낙양",
+     "han": "洛陽"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ラク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (락→ラク)",
+   "distract_hun": [
+    "뜰",
+    "위수",
+    "의거할"
+   ],
+   "distract_eum": [
+    "략",
+    "력",
+    "라"
+   ],
+   "note": "옛 글(교육용 밖). 낙수(洛水)는 낙양 남쪽을 흐르는 강.",
+   "audio": "hanja/audio/c420.mp3",
+   "src": {
+    "hun": "ws_seokbong(낙슈 낙 — 낙수) · wikt 洛(물 이름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획 (wikt 8 다름) · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c421",
+   "k": "浮",
+   "hun": "뜰",
+   "eum": "부",
+   "hun_std": "뜰",
+   "strokes": 10,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "부상",
+     "han": "浮上"
+    },
+    {
+     "w": "부력",
+     "han": "浮力"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フ"
+    ],
+    "kun": [
+     "うく",
+     "うかれる",
+     "うかぶ",
+     "うかべる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "浮力",
+     "kana": "ふりょく",
+     "ko": "부력"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (부→フ)",
+   "distract_hun": [
+    "위수",
+    "의거할",
+    "경수"
+   ],
+   "distract_eum": [
+    "무",
+    "보",
+    "북"
+   ],
+   "audio": "hanja/audio/c421.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄠᅳᆯ 부)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c422",
+   "k": "渭",
+   "hun": "위수",
+   "eum": "위",
+   "hun_std": "위수",
+   "strokes": 12,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "イ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (위→イ)",
+   "distract_hun": [
+    "의거할",
+    "경수",
+    "집"
+   ],
+   "distract_eum": [
+    "휘",
+    "와",
+    "외"
+   ],
+   "note": "옛 글(교육용 밖). 위수(渭水)는 장안(오늘 시안) 북쪽을 흐르는 강.",
+   "audio": "hanja/audio/c422.mp3",
+   "src": {
+    "hun": "ws_seokbong(위슈 위 — 위수)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획 · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c423",
+   "k": "據",
+   "hun": "의거할",
+   "eum": "거",
+   "hun_std": "의거할",
+   "strokes": 16,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "근거",
+     "han": "根據"
+    },
+    {
+     "w": "증거",
+     "han": "證據"
+    },
+    {
+     "w": "점거",
+     "han": "占據"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョ",
+     "コ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "拠",
+    "word": {
+     "jp": "根拠",
+     "kana": "こんきょ",
+     "ko": "근거"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (거→キョ)",
+   "distract_hun": [
+    "경수",
+    "집",
+    "전각"
+   ],
+   "distract_eum": [
+    "가",
+    "각",
+    "갹"
+   ],
+   "note": "「의거하다」 = 기대다. 일본 글자는 拠.",
+   "audio": "hanja/audio/c423.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(루를 거)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈 · 拠 ← 據) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c424",
+   "k": "涇",
+   "hun": "경수",
+   "eum": "경",
+   "hun_std": "경수",
+   "strokes": 10,
+   "radical": "水",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "キョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (경→キョウ)",
+   "distract_hun": [
+    "집",
+    "전각",
+    "서릴"
+   ],
+   "distract_eum": [
+    "강",
+    "견",
+    "겸"
+   ],
+   "note": "옛 글(교육용 밖). 경수(涇水)는 위수로 흘러드는 강.",
+   "audio": "hanja/audio/c424.mp3",
+   "src": {
+    "hun": "ws_seokbong(경슈 경 — 경수) · wikt 涇(물 이름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c425",
+   "k": "宮",
+   "hun": "집",
+   "eum": "궁",
+   "hun_std": "집",
+   "strokes": 10,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "궁궐",
+     "han": "宮闕"
+    },
+    {
+     "w": "왕궁",
+     "han": "王宮"
+    },
+    {
+     "w": "자궁",
+     "han": "子宮"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キュウ",
+     "グウ"
+    ],
+    "kun": [
+     "みや"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "宮殿",
+     "kana": "きゅうでん",
+     "ko": "궁전"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (궁→キュウ)",
+   "distract_hun": [
+    "서릴",
+    "울창할",
+    "다락"
+   ],
+   "distract_eum": [
+    "공",
+    "군",
+    "곤"
+   ],
+   "note": "宇·宙·舍(집)와 훈이 같다 — 宮은 임금의 큰 집.",
+   "audio": "hanja/audio/c425.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(집 궁)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c426",
+   "k": "殿",
+   "hun": "전각",
+   "eum": "전",
+   "hun_std": "전각",
+   "strokes": 13,
+   "radical": "殳",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "궁전",
+     "han": "宮殿"
+    },
+    {
+     "w": "전당",
+     "han": "殿堂"
+    }
+   ],
+   "ja": {
+    "on": [
+     "デン",
+     "テン"
+    ],
+    "kun": [
+     "との",
+     "どの"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "殿堂",
+     "kana": "でんどう",
+     "ko": "전당"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (전→デン)",
+   "distract_hun": [
+    "서릴",
+    "울창할",
+    "다락"
+   ],
+   "distract_eum": [
+    "천",
+    "선",
+    "잔"
+   ],
+   "note": "석봉본은 「집 전」이나 宮(집 궁)과 겹쳐 교육용 대표 훈 「전각 전」을 씀.",
+   "audio": "hanja/audio/c426.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(집 뎐)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c427",
+   "k": "盤",
+   "hun": "서릴",
+   "eum": "반",
+   "hun_std": "소반",
+   "strokes": 15,
+   "radical": "皿",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "기반",
+     "han": "基盤"
+    },
+    {
+     "w": "반석",
+     "han": "盤石"
+    },
+    {
+     "w": "원반",
+     "han": "圓盤"
+    }
+   ],
+   "ja": {
+    "on": [
+     "バン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "基盤",
+     "kana": "きばん",
+     "ko": "기반"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (반→バン)",
+   "distract_hun": [
+    "울창할",
+    "다락",
+    "볼"
+   ],
+   "distract_eum": [
+    "망",
+    "판",
+    "만"
+   ],
+   "note": "가락은 석봉본 「서릴 반」(이 구의 뜻: 빙 둘러 서림), 교육용 대표 훈은 「소반 반」.",
+   "audio": "hanja/audio/c427.mp3",
+   "src": {
+    "hun": "ws_seokbong(서릴 반) · edu1800(소반)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c428",
+   "k": "鬱",
+   "hun": "울창할",
+   "eum": "울",
+   "hun_std": "답답할",
+   "strokes": 29,
+   "radical": "鬯",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "우울",
+     "han": "憂鬱"
+    },
+    {
+     "w": "울창",
+     "han": "鬱蒼"
+    },
+    {
+     "w": "울분",
+     "han": "鬱憤"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ウツ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "憂鬱",
+     "kana": "ゆううつ",
+     "ko": "우울"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (울→ウツ)",
+   "distract_hun": [
+    "다락",
+    "볼",
+    "날"
+   ],
+   "distract_eum": [
+    "훌",
+    "올",
+    "율"
+   ],
+   "note": "옛 글(교육용 밖) · 29획. 가락은 이 구의 뜻 「울창할 울」, 대표 훈은 「답답할 울」.",
+   "audio": "hanja/audio/c428.mp3",
+   "src": {
+    "hun": "ws_seokbong(덥ᄭᅥ츨 울 — 우거지다) · wikt 鬱(답답하다, 울창하다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c429",
+   "k": "樓",
+   "hun": "다락",
+   "eum": "루",
+   "hun_std": "다락",
+   "eum_in_verse": "누",
+   "strokes": 15,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "누각",
+     "han": "樓閣"
+    },
+    {
+     "w": "망루",
+     "han": "望樓"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ロウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "楼",
+    "word": {
+     "jp": "楼閣",
+     "kana": "ろうかく",
+     "ko": "누각"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "볼",
+    "날",
+    "놀랄"
+   ],
+   "distract_eum": [
+    "로",
+    "료",
+    "류"
+   ],
+   "note": "「다락」 = 높은 집 · 누각. 일본 글자는 楼.",
+   "audio": "hanja/audio/c429.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(다락 누)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 楼 ← 樓) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c430",
+   "k": "觀",
+   "hun": "볼",
+   "eum": "관",
+   "hun_std": "볼",
+   "strokes": 25,
+   "radical": "見",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "관광",
+     "han": "觀光"
+    },
+    {
+     "w": "관객",
+     "han": "觀客"
+    },
+    {
+     "w": "객관",
+     "han": "客觀"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "観",
+    "word": {
+     "jp": "観光",
+     "kana": "かんこう",
+     "ko": "관광"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (관→カン)",
+   "distract_hun": [
+    "날",
+    "놀랄",
+    "등"
+   ],
+   "distract_eum": [
+    "권",
+    "광",
+    "굉"
+   ],
+   "note": "일본 글자는 観.",
+   "audio": "hanja/audio/c430.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(볼 관)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=25」 · 부수+나머지 획 (unihan 24 = 중국식)",
+    "ja": "joyo_wp(음훈 · 観 ← 觀) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c431",
+   "k": "飛",
+   "hun": "날",
+   "eum": "비",
+   "hun_std": "날",
+   "strokes": 9,
+   "radical": "飛",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "비행",
+     "han": "飛行"
+    },
+    {
+     "w": "비약",
+     "han": "飛躍"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒ"
+    ],
+    "kun": [
+     "とぶ",
+     "とばす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "飛行機",
+     "kana": "ひこうき",
+     "ko": "비행기"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (비→ヒ)",
+   "distract_hun": [
+    "놀랄",
+    "등",
+    "북망산"
+   ],
+   "distract_eum": [
+    "피",
+    "미",
+    "픽"
+   ],
+   "audio": "hanja/audio/c431.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄂᆞᆯ 비)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c432",
+   "k": "驚",
+   "hun": "놀랄",
+   "eum": "경",
+   "hun_std": "놀랄",
+   "strokes": 23,
+   "radical": "馬",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "경이",
+     "han": "驚異"
+    },
+    {
+     "w": "경악",
+     "han": "驚愕"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョウ"
+    ],
+    "kun": [
+     "おどろく",
+     "おどろかす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "驚異",
+     "kana": "きょうい",
+     "ko": "경이"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (경→キョウ)",
+   "distract_hun": [
+    "등",
+    "북망산",
+    "낯"
+   ],
+   "distract_eum": [
+    "강",
+    "견",
+    "겸"
+   ],
+   "audio": "hanja/audio/c432.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(놀랄 경)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=23」 · 부수+나머지 획 (unihan 22 = 중국식)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

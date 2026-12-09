@@ -1,0 +1,983 @@
+{
+ "set": "cjm",
+ "day": 26,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p51",
+   "gu": [
+    "g101",
+    "g102"
+   ]
+  },
+  {
+   "id": "p52",
+   "gu": [
+    "g103",
+    "g104"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g101",
+   "han": "堅持雅操",
+   "hunum": "굳을 견 가질 지 맑을 아 잡을 조",
+   "eum": "견지아조",
+   "ko": "바른 지조를 굳게 지키면",
+   "rhyme": false,
+   "note": "雅操는 바르고 깨끗한 지조.",
+   "src": "ws_trans·ws_kypark(소리 줄 견지아조) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g102",
+   "han": "好爵自縻",
+   "hunum": "좋을 호 벼슬 작 스스로 자 얽을 미",
+   "eum": "호작자미",
+   "ko": "좋은 벼슬이 저절로 얽혀 온다",
+   "rhyme": true,
+   "note": "『주역』 중부괘 「我有好爵 吾與爾靡之(내게 좋은 벼슬이 있으니 너와 함께 나누리라)」에서 왔다.",
+   "src": "zhouyi_zhongfu · ws_trans·ws_kypark(소리 줄 호작자미) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g103",
+   "han": "都邑華夏",
+   "hunum": "도읍 도 고을 읍 빛날 화 여름 하",
+   "eum": "도읍화하",
+   "ko": "중국의 도읍은",
+   "rhyme": false,
+   "note": "華夏는 옛 중국이 스스로를 부르던 이름. 여기서부터 도읍과 궁궐 이야기.",
+   "src": "ws_trans·ws_kypark(소리 줄 도읍화하) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g104",
+   "han": "東西二京",
+   "hunum": "동녘 동 서녘 서 두 이 서울 경",
+   "eum": "동서이경",
+   "ko": "동쪽과 서쪽 두 서울이다",
+   "rhyme": true,
+   "note": "東京은 낙양(뤄양), 西京은 장안(시안).",
+   "src": "ws_trans·ws_kypark(소리 줄 동서이경) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c401",
+   "k": "堅",
+   "hun": "굳을",
+   "eum": "견",
+   "hun_std": "굳을",
+   "strokes": 11,
+   "radical": "土",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "견고",
+     "han": "堅固"
+    },
+    {
+     "w": "중견",
+     "han": "中堅"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケン"
+    ],
+    "kun": [
+     "かたい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "中堅",
+     "kana": "ちゅうけん",
+     "ko": "중견"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (견→ケン)",
+   "distract_hun": [
+    "가질",
+    "맑을",
+    "잡을"
+   ],
+   "distract_eum": [
+    "경",
+    "간",
+    "건"
+   ],
+   "audio": "hanja/audio/c401.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(구들 견)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c402",
+   "k": "持",
+   "hun": "가질",
+   "eum": "지",
+   "hun_std": "가질",
+   "strokes": 9,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "유지",
+     "han": "維持"
+    },
+    {
+     "w": "지속",
+     "han": "持續"
+    },
+    {
+     "w": "지참",
+     "han": "持參"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジ"
+    ],
+    "kun": [
+     "もつ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "維持",
+     "kana": "いじ",
+     "ko": "유지"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (지→ジ)",
+   "distract_hun": [
+    "맑을",
+    "잡을",
+    "좋을"
+   ],
+   "distract_eum": [
+    "치",
+    "시",
+    "직"
+   ],
+   "audio": "hanja/audio/c402.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(가질 디)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c403",
+   "k": "雅",
+   "hun": "맑을",
+   "eum": "아",
+   "hun_std": "맑을",
+   "strokes": 12,
+   "radical": "隹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "우아",
+     "han": "優雅"
+    },
+    {
+     "w": "아량",
+     "han": "雅量"
+    },
+    {
+     "w": "고아",
+     "han": "高雅"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ガ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "優雅",
+     "kana": "ゆうが",
+     "ko": "우아"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (아→ガ)",
+   "distract_hun": [
+    "잡을",
+    "좋을",
+    "벼슬"
+   ],
+   "distract_eum": [
+    "하",
+    "야",
+    "어"
+   ],
+   "note": "교육용 둘째 훈은 「우아할 아」. 澄(맑을 징)과 훈이 같다.",
+   "audio": "hanja/audio/c403.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄆᆞᆯᄀᆞᆯ 아)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c404",
+   "k": "操",
+   "hun": "잡을",
+   "eum": "조",
+   "hun_std": "잡을",
+   "strokes": 16,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "체조",
+     "han": "體操"
+    },
+    {
+     "w": "조작",
+     "han": "操作"
+    },
+    {
+     "w": "지조",
+     "han": "志操"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソウ"
+    ],
+    "kun": [
+     "みさお",
+     "あやつる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "体操",
+     "kana": "たいそう",
+     "ko": "체조"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "좋을",
+    "벼슬",
+    "스스로"
+   ],
+   "distract_eum": [
+    "초",
+    "소",
+    "주"
+   ],
+   "note": "이 구 雅操는 「바른 지조」.",
+   "audio": "hanja/audio/c404.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(자ᄇᆞᆯ 조)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c405",
+   "k": "好",
+   "hun": "좋을",
+   "eum": "호",
+   "hun_std": "좋을",
+   "strokes": 6,
+   "radical": "女",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "호감",
+     "han": "好感"
+    },
+    {
+     "w": "선호",
+     "han": "選好"
+    },
+    {
+     "w": "우호",
+     "han": "友好"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [
+     "このむ",
+     "すく"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "好物",
+     "kana": "こうぶつ",
+     "ko": "좋아하는 음식"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "벼슬",
+    "스스로",
+    "얽을"
+   ],
+   "distract_eum": [
+    "오",
+    "효",
+    "후"
+   ],
+   "audio": "hanja/audio/c405.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(됴ᄒᆞᆯ 호)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c406",
+   "k": "爵",
+   "hun": "벼슬",
+   "eum": "작",
+   "hun_std": "벼슬",
+   "strokes": 18,
+   "radical": "爪",
+   "radical_shape": "⺤",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "작위",
+     "han": "爵位"
+    },
+    {
+     "w": "백작",
+     "han": "伯爵"
+    },
+    {
+     "w": "공작",
+     "han": "公爵"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シャク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "爵位",
+     "kana": "しゃくい",
+     "ko": "작위"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (작→シャク)",
+   "distract_hun": [
+    "스스로",
+    "얽을",
+    "도읍"
+   ],
+   "distract_eum": [
+    "자",
+    "착",
+    "삭"
+   ],
+   "note": "職(벼슬 직)과 훈이 같다.",
+   "audio": "hanja/audio/c406.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(벼ᄉᆞᆯ 쟉)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=18」 · 부수+나머지 획 (unihan 17 = 중국식) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c407",
+   "k": "自",
+   "hun": "스스로",
+   "eum": "자",
+   "hun_std": "스스로",
+   "strokes": 6,
+   "radical": "自",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "자유",
+     "han": "自由"
+    },
+    {
+     "w": "자연",
+     "han": "自然"
+    },
+    {
+     "w": "자동",
+     "han": "自動"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジ",
+     "シ"
+    ],
+    "kun": [
+     "みずから"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "自由",
+     "kana": "じゆう",
+     "ko": "자유"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "얽을",
+    "도읍",
+    "고을"
+   ],
+   "distract_eum": [
+    "서",
+    "차",
+    "사"
+   ],
+   "audio": "hanja/audio/c407.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(스스리 ᄌᆞ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c408",
+   "k": "縻",
+   "hun": "얽을",
+   "eum": "미",
+   "hun_std": "얽을",
+   "strokes": 17,
+   "radical": "糸",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ビ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (미→ビ)",
+   "distract_hun": [
+    "도읍",
+    "고을",
+    "빛날"
+   ],
+   "distract_eum": [
+    "비",
+    "피",
+    "픽"
+   ],
+   "note": "옛 글(교육용 밖). 「얽다」 = 매다 · 묶다. 好爵自縻 = 좋은 벼슬이 저절로 얽혀 온다.",
+   "audio": "hanja/audio/c408.mp3",
+   "src": {
+    "hun": "ws_seokbong(얼글 미 — 얽다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c409",
+   "k": "都",
+   "hun": "도읍",
+   "eum": "도",
+   "hun_std": "도읍",
+   "strokes": 12,
+   "radical": "邑",
+   "radical_shape": "⻏",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "도시",
+     "han": "都市"
+    },
+    {
+     "w": "수도",
+     "han": "首都"
+    },
+    {
+     "w": "도심",
+     "han": "都心"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ト",
+     "ツ"
+    ],
+    "kun": [
+     "みやこ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "都市",
+     "kana": "とし",
+     "ko": "도시"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (도→ト)",
+   "distract_hun": [
+    "빛날",
+    "여름",
+    "동녘"
+   ],
+   "distract_eum": [
+    "토",
+    "두",
+    "독"
+   ],
+   "note": "석봉본은 「모을 도」. 諸(모두 제)와 헷갈리지 않게 교육용 대표 훈 「도읍 도」를 씀.",
+   "audio": "hanja/audio/c409.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(모들 도 — 모이다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻏ 한국 셈 3 + 나머지 9 = 12 (unihan 10 · wikt 12) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c410",
+   "k": "邑",
+   "hun": "고을",
+   "eum": "읍",
+   "hun_std": "고을",
+   "strokes": 7,
+   "radical": "邑",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "읍내",
+     "han": "邑內"
+    },
+    {
+     "w": "도읍",
+     "han": "都邑"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ユウ",
+     "オウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅂ받침 → ウ (읍→ユウ)",
+   "distract_hun": [
+    "빛날",
+    "여름",
+    "동녘"
+   ],
+   "distract_eum": [
+    "흡",
+    "입",
+    "흑"
+   ],
+   "audio": "hanja/audio/c410.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(고을 읍)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c411",
+   "k": "華",
+   "hun": "빛날",
+   "eum": "화",
+   "hun_std": "빛날",
+   "strokes": 12,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "화려",
+     "han": "華麗"
+    },
+    {
+     "w": "호화",
+     "han": "豪華"
+    },
+    {
+     "w": "중화",
+     "han": "中華"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [
+     "はな"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "豪華",
+     "kana": "ごうか",
+     "ko": "호화"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ행 (화→カ)",
+   "distract_hun": [
+    "여름",
+    "동녘",
+    "서녘"
+   ],
+   "distract_eum": [
+    "와",
+    "회",
+    "휘"
+   ],
+   "note": "이 구 華夏는 옛 중국을 스스로 부르던 이름.",
+   "audio": "hanja/audio/c411.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(빋날 화)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 艹 한국 셈 4 + 나머지 8 = 12 (unihan 10 · wikt 14) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c412",
+   "k": "夏",
+   "hun": "여름",
+   "eum": "하",
+   "hun_std": "여름",
+   "strokes": 10,
+   "radical": "夊",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "하계",
+     "han": "夏季"
+    },
+    {
+     "w": "춘하추동",
+     "han": "春夏秋冬"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [
+     "なつ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "夏季",
+     "kana": "かき",
+     "ko": "하계"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ행 (하→カ)",
+   "distract_hun": [
+    "동녘",
+    "서녘",
+    "두"
+   ],
+   "distract_eum": [
+    "아",
+    "허",
+    "학"
+   ],
+   "audio": "hanja/audio/c412.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(녀ᄅᆞᆷ 하)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c413",
+   "k": "東",
+   "hun": "동녘",
+   "eum": "동",
+   "hun_std": "동녘",
+   "strokes": 8,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "동양",
+     "han": "東洋"
+    },
+    {
+     "w": "동해",
+     "han": "東海"
+    }
+   ],
+   "ja": {
+    "on": [
+     "トウ"
+    ],
+    "kun": [
+     "ひがし"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "東洋",
+     "kana": "とうよう",
+     "ko": "동양"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (동→トウ)",
+   "distract_hun": [
+    "서녘",
+    "두",
+    "서울"
+   ],
+   "distract_eum": [
+    "통",
+    "돈",
+    "퉁"
+   ],
+   "audio": "hanja/audio/c413.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(동녁 동)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c414",
+   "k": "西",
+   "hun": "서녘",
+   "eum": "서",
+   "hun_std": "서녘",
+   "strokes": 6,
+   "radical": "襾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "서양",
+     "han": "西洋"
+    },
+    {
+     "w": "서해",
+     "han": "西海"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セイ",
+     "サイ"
+    ],
+    "kun": [
+     "にし"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "西洋",
+     "kana": "せいよう",
+     "ko": "서양"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "두",
+    "서울",
+    "굳을"
+   ],
+   "distract_eum": [
+    "자",
+    "저",
+    "처"
+   ],
+   "audio": "hanja/audio/c414.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(션녁 셔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c415",
+   "k": "二",
+   "hun": "두",
+   "eum": "이",
+   "hun_std": "두",
+   "strokes": 2,
+   "radical": "二",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "이월",
+     "han": "二月"
+    },
+    {
+     "w": "이중",
+     "han": "二重"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ニ"
+    ],
+    "kun": [
+     "ふた",
+     "ふたつ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "二重",
+     "kana": "にじゅう",
+     "ko": "이중"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (이→ニ)",
+   "distract_hun": [
+    "서울",
+    "굳을",
+    "가질"
+   ],
+   "distract_eum": [
+    "히",
+    "의",
+    "익"
+   ],
+   "audio": "hanja/audio/c415.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(두 이)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c416",
+   "k": "京",
+   "hun": "서울",
+   "eum": "경",
+   "hun_std": "서울",
+   "strokes": 8,
+   "radical": "亠",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "상경",
+     "han": "上京"
+    },
+    {
+     "w": "북경",
+     "han": "北京"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョウ",
+     "ケイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "上京",
+     "kana": "じょうきょう",
+     "ko": "상경"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (경→キョウ)",
+   "distract_hun": [
+    "굳을",
+    "가질",
+    "맑을"
+   ],
+   "distract_eum": [
+    "견",
+    "강",
+    "겸"
+   ],
+   "audio": "hanja/audio/c416.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(셔울 경)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "zhouyi_zhongfu": "https://zh.wikisource.org/wiki/周易/中孚 (「我有好爵，吾與爾靡之」)"
+ }
+}

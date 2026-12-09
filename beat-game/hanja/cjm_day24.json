@@ -1,0 +1,949 @@
+{
+ "set": "cjm",
+ "day": 24,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p47",
+   "gu": [
+    "g93",
+    "g94"
+   ]
+  },
+  {
+   "id": "p48",
+   "gu": [
+    "g95",
+    "g96"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g93",
+   "han": "仁慈隱惻",
+   "hunum": "어질 인 사랑 자 숨을 은 슬퍼할 측",
+   "eum": "인자은측",
+   "ko": "어질고 사랑하며 남을 가엾게 여기는 마음은",
+   "rhyme": false,
+   "note": "隱惻은 측은(惻隱)과 같은 말 — 남의 아픔을 가엾게 여김.",
+   "src": "ws_trans·ws_kypark(소리 줄 인자은측) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g94",
+   "han": "造次弗離",
+   "hunum": "지을 조 버금 차 아닐 불 떠날 리",
+   "eum": "조차불리",
+   "ko": "아주 짧은 순간에도 떠나지 않는다",
+   "rhyme": true,
+   "note": "『논어』 이인 「造次必於是 顛沛必於是(급한 때도 반드시 인에 있고, 넘어지는 때도 반드시 인에 있다)」에서 왔다.",
+   "src": "lunyu_liren · ws_trans·ws_kypark(소리 줄 조차불리) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g95",
+   "han": "節義廉退",
+   "hunum": "마디 절 옳을 의 청렴할 렴 물러날 퇴",
+   "eum": "절의염퇴",
+   "ko": "절개와 의리, 청렴과 물러섬(겸양)은",
+   "rhyme": false,
+   "note": "사람이 지켜야 할 네 가지 몸가짐.",
+   "src": "ws_trans·ws_kypark(소리 줄 절의염퇴) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g96",
+   "han": "顚沛匪虧",
+   "hunum": "엎어질 전 자빠질 패 아닐 비 이지러질 휴",
+   "eum": "전패비휴",
+   "ko": "엎어지고 자빠지는 어려움 속에서도 이지러지지 않는다",
+   "rhyme": true,
+   "note": "顚沛는 넘어지고 자빠짐, 곧 어려운 처지. 94구와 같은 『논어』 이인 구절.",
+   "src": "lunyu_liren · ws_trans·ws_kypark(소리 줄 전패비휴) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c369",
+   "k": "仁",
+   "hun": "어질",
+   "eum": "인",
+   "hun_std": "어질",
+   "strokes": 4,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "인자",
+     "han": "仁慈"
+    },
+    {
+     "w": "인의",
+     "han": "仁義"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "仁義",
+     "kana": "じんぎ",
+     "ko": "인의"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (인→ジン)",
+   "distract_hun": [
+    "숨을",
+    "슬퍼할",
+    "지을"
+   ],
+   "distract_eum": [
+    "은",
+    "잉",
+    "임"
+   ],
+   "note": "석봉본은 「클 인」. 공자가 가장 높이 친 덕.",
+   "audio": "hanja/audio/c369.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(클 인)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c370",
+   "k": "慈",
+   "hun": "사랑",
+   "eum": "자",
+   "hun_std": "사랑",
+   "strokes": 13,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "자비",
+     "han": "慈悲"
+    },
+    {
+     "w": "자선",
+     "han": "慈善"
+    },
+    {
+     "w": "자애",
+     "han": "慈愛"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジ"
+    ],
+    "kun": [
+     "いつくしむ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "慈悲",
+     "kana": "じひ",
+     "ko": "자비"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "숨을",
+    "슬퍼할",
+    "지을"
+   ],
+   "distract_eum": [
+    "차",
+    "사",
+    "저"
+   ],
+   "note": "愛(사랑 애)와 훈이 같다.",
+   "audio": "hanja/audio/c370.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄌᆞ빋 ᄌᆞ — 자비)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c371",
+   "k": "隱",
+   "hun": "숨을",
+   "eum": "은",
+   "hun_std": "숨을",
+   "strokes": 17,
+   "radical": "阜",
+   "radical_shape": "⻖",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "은퇴",
+     "han": "隱退"
+    },
+    {
+     "w": "은폐",
+     "han": "隱蔽"
+    },
+    {
+     "w": "은신",
+     "han": "隱身"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イン"
+    ],
+    "kun": [
+     "かくす",
+     "かくれる"
+    ],
+    "joyo": true,
+    "form": "隠",
+    "word": {
+     "jp": "隠居",
+     "kana": "いんきょ",
+     "ko": "은거"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (은→イン)",
+   "distract_hun": [
+    "지을",
+    "버금",
+    "아닐"
+   ],
+   "distract_eum": [
+    "인",
+    "흔",
+    "응"
+   ],
+   "note": "이 구 隱惻은 「가엾게 여김(측은)」. 일본 글자는 隠.",
+   "audio": "hanja/audio/c371.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(수믈 은)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻖ 한국 셈 3 + 나머지 14 = 17 (unihan 16 · wikt 17) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈 · 隠 ← 隱) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c372",
+   "k": "惻",
+   "hun": "슬퍼할",
+   "eum": "측",
+   "hun_std": "슬퍼할",
+   "strokes": 12,
+   "radical": "心",
+   "radical_shape": "忄",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "측은",
+     "han": "惻隱"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソク",
+     "ショク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (측→ソク)",
+   "distract_hun": [
+    "지을",
+    "버금",
+    "아닐"
+   ],
+   "distract_eum": [
+    "즉",
+    "칙",
+    "직"
+   ],
+   "note": "옛 글(교육용 밖). 측은(惻隱) = 가엾고 불쌍함.",
+   "audio": "hanja/audio/c372.mp3",
+   "src": {
+    "hun": "ws_seokbong(슬흘 측 — 슬퍼하다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획 · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c373",
+   "k": "造",
+   "hun": "지을",
+   "eum": "조",
+   "hun_std": "지을",
+   "strokes": 11,
+   "radical": "辵",
+   "radical_shape": "⻌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "제조",
+     "han": "製造"
+    },
+    {
+     "w": "창조",
+     "han": "創造"
+    },
+    {
+     "w": "구조",
+     "han": "構造"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゾウ"
+    ],
+    "kun": [
+     "つくる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "構造",
+     "kana": "こうぞう",
+     "ko": "구조"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "버금",
+    "아닐",
+    "떠날"
+   ],
+   "distract_eum": [
+    "초",
+    "소",
+    "주"
+   ],
+   "note": "이 구 造次는 「아주 급한 짧은 때」.",
+   "audio": "hanja/audio/c373.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(지을 조)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻌ 한국 셈 4 + 나머지 7 = 11 (unihan 10 · wikt None) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c374",
+   "k": "次",
+   "hun": "버금",
+   "eum": "차",
+   "hun_std": "버금",
+   "strokes": 6,
+   "radical": "欠",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "목차",
+     "han": "目次"
+    },
+    {
+     "w": "차기",
+     "han": "次期"
+    },
+    {
+     "w": "차례",
+     "han": "次例"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジ",
+     "シ"
+    ],
+    "kun": [
+     "つぐ",
+     "つぎ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "目次",
+     "kana": "もくじ",
+     "ko": "목차"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "아닐",
+    "떠날",
+    "마디"
+   ],
+   "distract_eum": [
+    "자",
+    "사",
+    "처"
+   ],
+   "note": "「버금」 = 둘째.",
+   "audio": "hanja/audio/c374.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄀᆞᄋᆞᆷ ᄎᆞ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c375",
+   "k": "弗",
+   "hun": "아닐",
+   "eum": "불",
+   "hun_std": "아닐",
+   "strokes": 5,
+   "radical": "弓",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "フツ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄹ받침 → ツ (불→フツ)",
+   "distract_hun": [
+    "떠날",
+    "마디",
+    "옳을"
+   ],
+   "distract_eum": [
+    "물",
+    "볼",
+    "북"
+   ],
+   "note": "옛 글(교육용 밖). 석봉본은 「말 불」(~하지 말다). 不(아닐 불)과 훈음이 같으니 글자 모양으로 가른다. 달러 표시($)를 이 글자로 쓰기도 했다.",
+   "audio": "hanja/audio/c375.mp3",
+   "src": {
+    "hun": "wikt 弗(아니다) · ws_seokbong(말 블 — 말다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c376",
+   "k": "離",
+   "hun": "떠날",
+   "eum": "리",
+   "hun_std": "떠날",
+   "strokes": 19,
+   "radical": "隹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "이별",
+     "han": "離別"
+    },
+    {
+     "w": "거리",
+     "han": "距離"
+    },
+    {
+     "w": "분리",
+     "han": "分離"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リ"
+    ],
+    "kun": [
+     "はなれる",
+     "はなす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "距離",
+     "kana": "きょり",
+     "ko": "거리"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (리→リ)",
+   "distract_hun": [
+    "마디",
+    "옳을",
+    "청렴할"
+   ],
+   "distract_eum": [
+    "니",
+    "닉",
+    "륵"
+   ],
+   "audio": "hanja/audio/c376.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(여흴 리 — 여의다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=19」 · 부수+나머지 획 (unihan 18 = 중국식)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c377",
+   "k": "節",
+   "hun": "마디",
+   "eum": "절",
+   "hun_std": "마디",
+   "strokes": 13,
+   "radical": "竹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "계절",
+     "han": "季節"
+    },
+    {
+     "w": "절약",
+     "han": "節約"
+    },
+    {
+     "w": "예절",
+     "han": "禮節"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セツ"
+    ],
+    "kun": [
+     "ふし"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "季節",
+     "kana": "きせつ",
+     "ko": "계절"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (절→セツ)",
+   "distract_hun": [
+    "옳을",
+    "청렴할",
+    "물러날"
+   ],
+   "distract_eum": [
+    "철",
+    "설",
+    "적"
+   ],
+   "note": "寸(마디 촌)과 훈이 같다. 이 구에선 「절개」.",
+   "audio": "hanja/audio/c377.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄆᆞᄃᆡ 졀)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c378",
+   "k": "義",
+   "hun": "옳을",
+   "eum": "의",
+   "hun_std": "옳을",
+   "strokes": 13,
+   "radical": "羊",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "정의",
+     "han": "正義"
+    },
+    {
+     "w": "의무",
+     "han": "義務"
+    },
+    {
+     "w": "의리",
+     "han": "義理"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ギ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "義務",
+     "kana": "ぎむ",
+     "ko": "의무"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (의→ギ)",
+   "distract_hun": [
+    "청렴할",
+    "물러날",
+    "엎어질"
+   ],
+   "distract_eum": [
+    "희",
+    "이",
+    "히"
+   ],
+   "audio": "hanja/audio/c378.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(올ᄒᆞᆯ 의)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c379",
+   "k": "廉",
+   "hun": "청렴할",
+   "eum": "렴",
+   "hun_std": "청렴할",
+   "eum_in_verse": "염",
+   "strokes": 13,
+   "radical": "广",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "청렴",
+     "han": "淸廉"
+    },
+    {
+     "w": "염치",
+     "han": "廉恥"
+    },
+    {
+     "w": "저렴",
+     "han": "低廉"
+    }
+   ],
+   "ja": {
+    "on": [
+     "レン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "廉価",
+     "kana": "れんか",
+     "ko": "염가"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (렴→レン)",
+   "distract_hun": [
+    "물러날",
+    "엎어질",
+    "자빠질"
+   ],
+   "distract_eum": [
+    "념",
+    "람",
+    "련"
+   ],
+   "note": "「청렴하다」 = 욕심 없이 깨끗하다.",
+   "audio": "hanja/audio/c379.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(쳥념 념 — 청렴)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c380",
+   "k": "退",
+   "hun": "물러날",
+   "eum": "퇴",
+   "hun_std": "물러날",
+   "strokes": 10,
+   "radical": "辵",
+   "radical_shape": "⻌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "퇴근",
+     "han": "退勤"
+    },
+    {
+     "w": "은퇴",
+     "han": "隱退"
+    },
+    {
+     "w": "후퇴",
+     "han": "後退"
+    }
+   ],
+   "ja": {
+    "on": [
+     "タイ"
+    ],
+    "kun": [
+     "しりぞく",
+     "しりぞける"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "退院",
+     "kana": "たいいん",
+     "ko": "퇴원"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "엎어질",
+    "자빠질",
+    "아닐"
+   ],
+   "distract_eum": [
+    "전",
+    "패",
+    "비"
+   ],
+   "audio": "hanja/audio/c380.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(므를 퇴 — 물러나다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻌ 한국 셈 4 + 나머지 6 = 10 (unihan 9 · wikt 10) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c381",
+   "k": "顚",
+   "hun": "엎어질",
+   "eum": "전",
+   "hun_std": "엎어질",
+   "strokes": 19,
+   "radical": "頁",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "전복",
+     "han": "顚覆"
+    },
+    {
+     "w": "전도",
+     "han": "顚倒"
+    },
+    {
+     "w": "칠전팔기",
+     "han": "七顚八起"
+    }
+   ],
+   "ja": {
+    "on": [
+     "テン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (전→テン)",
+   "distract_hun": [
+    "아닐",
+    "이지러질",
+    "어질"
+   ],
+   "distract_eum": [
+    "천",
+    "선",
+    "잔"
+   ],
+   "note": "옛 글(교육용 밖). 정본은 顛 꼴이었으나 한국 정자 顚(12-09). 일본·중국 글자는 顛.",
+   "audio": "hanja/audio/c381.mp3",
+   "src": {
+    "hun": "ws_seokbong(업더딜 뎐 — 엎드러지다) · 직접(오늘 말 「엎어질」)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c382",
+   "k": "沛",
+   "hun": "자빠질",
+   "eum": "패",
+   "hun_std": "자빠질",
+   "strokes": 7,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ハイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (패→ハイ)",
+   "distract_hun": [
+    "아닐",
+    "이지러질",
+    "어질"
+   ],
+   "distract_eum": [
+    "배",
+    "매",
+    "폐"
+   ],
+   "note": "옛 글(교육용 밖). 顚沛는 「엎어지고 자빠짐」, 곧 아주 어려운 처지.",
+   "audio": "hanja/audio/c382.mp3",
+   "src": {
+    "hun": "ws_seokbong(졋ᄲᅡ딜 패 — 자빠지다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c383",
+   "k": "匪",
+   "hun": "아닐",
+   "eum": "비",
+   "hun_std": "아닐",
+   "strokes": 10,
+   "radical": "匚",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "비적",
+     "han": "匪賊"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (비→ヒ)",
+   "distract_hun": [
+    "이지러질",
+    "어질",
+    "사랑"
+   ],
+   "distract_eum": [
+    "피",
+    "픽",
+    "휴"
+   ],
+   "note": "옛 글(교육용 밖). 이 구에선 非와 같은 「아닐」. 非(아닐 비)와 훈음이 같으니 글자 모양으로 가른다. 오늘은 「비적(떼도둑)」 뜻으로 더 쓴다.",
+   "audio": "hanja/audio/c383.mp3",
+   "src": {
+    "hun": "ws_seokbong(아닐 비) · wikt 匪(비적)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c384",
+   "k": "虧",
+   "hun": "이지러질",
+   "eum": "휴",
+   "hun_std": "이지러질",
+   "strokes": 17,
+   "radical": "虍",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "キ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "어질",
+    "사랑",
+    "숨을"
+   ],
+   "distract_eum": [
+    "유",
+    "호",
+    "효"
+   ],
+   "note": "옛 글(교육용 밖). 「이지러지다」 = 한쪽이 떨어져 나가다.",
+   "audio": "hanja/audio/c384.mp3",
+   "src": {
+    "hun": "wikt 虧(이지러지다) · ws_seokbong(이ᄌᆞᆯ 휴)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "lunyu_liren": "https://zh.wikisource.org/wiki/論語/里仁第四 (「造次必於是，顛沛必於是」)"
+ }
+}

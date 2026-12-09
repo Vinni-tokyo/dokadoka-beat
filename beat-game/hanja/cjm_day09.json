@@ -1,0 +1,1025 @@
+{
+ "set": "cjm",
+ "day": 9,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p17",
+   "gu": [
+    "g33",
+    "g34"
+   ]
+  },
+  {
+   "id": "p18",
+   "gu": [
+    "g35",
+    "g36"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g33",
+   "han": "鳴鳳在樹",
+   "hunum": "울 명 봉황 봉 있을 재 나무 수",
+   "eum": "명봉재수",
+   "ko": "우는 봉황이 나무에 앉아 있다",
+   "rhyme": false,
+   "note": "봉황은 태평한 세상에만 나타난다고 여긴 새. 나라가 잘 다스려지는 모습.",
+   "src": "ws_trans·ws_kypark(소리 줄 명봉재수) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g34",
+   "han": "白駒食場",
+   "hunum": "흰 백 망아지 구 먹을 식 마당 장",
+   "eum": "백구식장",
+   "ko": "흰 망아지가 마당에서 풀을 뜯는다",
+   "rhyme": true,
+   "note": "『시경』 소아 「白駒」 편의 「皎皎白駒 食我場苗(희고 흰 망아지가 내 마당의 싹을 뜯네)」에서 왔다. 어진 손님이 머무는 평화로운 모습.",
+   "src": "shijing_baiju · ws_trans·ws_kypark(소리 줄 백구식장) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g35",
+   "han": "化被草木",
+   "hunum": "될 화 입을 피 풀 초 나무 목",
+   "eum": "화피초목",
+   "ko": "임금의 덕이 풀과 나무에까지 입혀진다",
+   "rhyme": false,
+   "note": "化는 덕으로 감화시킴. 사람뿐 아니라 풀·나무까지 그 덕을 입었다는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 화피초목) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g36",
+   "han": "賴及萬方",
+   "hunum": "힘입을 뢰 미칠 급 일만 만 모 방",
+   "eum": "뇌급만방",
+   "ko": "그 힘입음이 온 세상에 미친다",
+   "rhyme": true,
+   "note": "賴는 힘입음(은혜), 萬方은 온 세상 사방.",
+   "src": "ws_trans·ws_kypark(소리 줄 뇌급만방) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c129",
+   "k": "鳴",
+   "hun": "울",
+   "eum": "명",
+   "hun_std": "울",
+   "strokes": 14,
+   "radical": "鳥",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "공명",
+     "han": "共鳴"
+    },
+    {
+     "w": "비명",
+     "han": "悲鳴"
+    },
+    {
+     "w": "자명종",
+     "han": "自鳴鐘"
+    }
+   ],
+   "ja": {
+    "on": [
+     "メイ"
+    ],
+    "kun": [
+     "なく",
+     "なる",
+     "ならす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "悲鳴",
+     "kana": "ひめい",
+     "ko": "비명"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (명→メイ)",
+   "distract_hun": [
+    "봉황",
+    "있을",
+    "나무"
+   ],
+   "distract_eum": [
+    "만",
+    "병",
+    "평"
+   ],
+   "audio": "hanja/audio/c129.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(울 명)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c130",
+   "k": "鳳",
+   "hun": "봉황",
+   "eum": "봉",
+   "hun_std": "봉황새",
+   "strokes": 14,
+   "radical": "鳥",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "봉황",
+     "han": "鳳凰"
+    },
+    {
+     "w": "봉선화",
+     "han": "鳳仙花"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ホウ",
+     "フウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": {
+     "jp": "鳳凰",
+     "kana": "ほうおう",
+     "ko": "봉황"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (봉→ホウ)",
+   "distract_hun": [
+    "있을",
+    "나무",
+    "흰"
+   ],
+   "distract_eum": [
+    "몽",
+    "붕",
+    "본"
+   ],
+   "note": "상상 속의 상서로운 새. 鳳은 수컷, 凰은 암컷. 봉황이 나타나면 태평한 세상이라 여겼다.",
+   "audio": "hanja/audio/c130.mp3",
+   "src": {
+    "hun": "ws_seokbong(봉황 봉) · edu1800(봉황새)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c131",
+   "k": "在",
+   "hun": "있을",
+   "eum": "재",
+   "hun_std": "있을",
+   "strokes": 6,
+   "radical": "土",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "존재",
+     "han": "存在"
+    },
+    {
+     "w": "현재",
+     "han": "現在"
+    },
+    {
+     "w": "재학",
+     "han": "在學"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ザイ"
+    ],
+    "kun": [
+     "ある"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "現在",
+     "kana": "げんざい",
+     "ko": "현재"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (재→ザイ)",
+   "distract_hun": [
+    "나무",
+    "흰",
+    "망아지"
+   ],
+   "distract_eum": [
+    "채",
+    "새",
+    "제"
+   ],
+   "audio": "hanja/audio/c131.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(이실 ᄌᆡ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c132",
+   "k": "樹",
+   "hun": "나무",
+   "eum": "수",
+   "hun_std": "나무",
+   "strokes": 16,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "수목",
+     "han": "樹木"
+    },
+    {
+     "w": "가로수",
+     "han": "街路樹"
+    },
+    {
+     "w": "수립",
+     "han": "樹立"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジュ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "樹木",
+     "kana": "じゅもく",
+     "ko": "수목"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (수→ジュ)",
+   "distract_hun": [
+    "흰",
+    "망아지",
+    "먹을"
+   ],
+   "distract_eum": [
+    "초",
+    "주",
+    "추"
+   ],
+   "note": "木(나무 목)과 훈이 같다 — 樹는 「서 있는 나무 · 심다」.",
+   "audio": "hanja/audio/c132.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(나모 슈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c133",
+   "k": "白",
+   "hun": "흰",
+   "eum": "백",
+   "hun_std": "흰",
+   "strokes": 5,
+   "radical": "白",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "백색",
+     "han": "白色"
+    },
+    {
+     "w": "고백",
+     "han": "告白"
+    },
+    {
+     "w": "명백",
+     "han": "明白"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハク",
+     "ビャク"
+    ],
+    "kun": [
+     "しろ",
+     "しろい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "白鳥",
+     "kana": "はくちょう",
+     "ko": "백조"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (백→ハク)",
+   "distract_hun": [
+    "망아지",
+    "먹을",
+    "마당"
+   ],
+   "distract_eum": [
+    "맥",
+    "배",
+    "패"
+   ],
+   "audio": "hanja/audio/c133.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄒᆡᆫ ᄇᆡᆨ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c134",
+   "k": "駒",
+   "hun": "망아지",
+   "eum": "구",
+   "hun_std": "망아지",
+   "strokes": 15,
+   "radical": "馬",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [],
+    "kun": [
+     "こま"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "駒",
+     "kana": "こま",
+     "ko": "장기짝(말)"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "먹을",
+    "마당",
+    "될"
+   ],
+   "distract_eum": [
+    "고",
+    "교",
+    "규"
+   ],
+   "note": "옛 글(교육용 밖). 망아지 = 말의 새끼. 일본에선 장기짝을 이 글자로 쓴다.",
+   "audio": "hanja/audio/c134.mp3",
+   "src": {
+    "hun": "wikt 駒(망아지) · ws_seokbong(ᄆᆡ야지 구)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c135",
+   "k": "食",
+   "hun": "먹을",
+   "eum": "식",
+   "hun_std": "먹을",
+   "strokes": 9,
+   "radical": "食",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "식사",
+     "han": "食事"
+    },
+    {
+     "w": "음식",
+     "han": "飮食"
+    },
+    {
+     "w": "식당",
+     "han": "食堂"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショク"
+    ],
+    "kun": [
+     "くう",
+     "くらう",
+     "たべる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "食事",
+     "kana": "しょくじ",
+     "ko": "식사"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (식→ショク)",
+   "distract_hun": [
+    "마당",
+    "될",
+    "입을"
+   ],
+   "distract_eum": [
+    "직",
+    "칙",
+    "시"
+   ],
+   "audio": "hanja/audio/c135.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(머글 식)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c136",
+   "k": "場",
+   "hun": "마당",
+   "eum": "장",
+   "hun_std": "마당",
+   "strokes": 12,
+   "radical": "土",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "시장",
+     "han": "市場"
+    },
+    {
+     "w": "운동장",
+     "han": "運動場"
+    },
+    {
+     "w": "입장",
+     "han": "入場"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジョウ"
+    ],
+    "kun": [
+     "ば"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "駐車場",
+     "kana": "ちゅうしゃじょう",
+     "ko": "주차장"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (장→ジョウ)",
+   "distract_hun": [
+    "될",
+    "입을",
+    "풀"
+   ],
+   "distract_eum": [
+    "창",
+    "상",
+    "정"
+   ],
+   "audio": "hanja/audio/c136.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(맏 댱)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c137",
+   "k": "化",
+   "hun": "될",
+   "eum": "화",
+   "hun_std": "될",
+   "strokes": 4,
+   "radical": "匕",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "변화",
+     "han": "變化"
+    },
+    {
+     "w": "문화",
+     "han": "文化"
+    },
+    {
+     "w": "화학",
+     "han": "化學"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ",
+     "ケ"
+    ],
+    "kun": [
+     "ばける",
+     "ばかす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "文化",
+     "kana": "ぶんか",
+     "ko": "문화"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ행 (화→カ)",
+   "distract_hun": [
+    "입을",
+    "풀",
+    "나무"
+   ],
+   "distract_eum": [
+    "와",
+    "회",
+    "휘"
+   ],
+   "note": "이 구에선 「덕으로 감화시킴(교화)」.",
+   "audio": "hanja/audio/c137.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(될 화)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c138",
+   "k": "被",
+   "hun": "입을",
+   "eum": "피",
+   "hun_std": "입을",
+   "strokes": 10,
+   "radical": "衣",
+   "radical_shape": "衤",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "피해",
+     "han": "被害"
+    },
+    {
+     "w": "피고",
+     "han": "被告"
+    },
+    {
+     "w": "피복",
+     "han": "被服"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒ"
+    ],
+    "kun": [
+     "こうむる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "被害",
+     "kana": "ひがい",
+     "ko": "피해"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (피→ヒ)",
+   "distract_hun": [
+    "풀",
+    "나무",
+    "힘입을"
+   ],
+   "distract_eum": [
+    "비",
+    "미",
+    "픽"
+   ],
+   "note": "이 구에선 「(은혜가) 덮다 · 미치다」.",
+   "audio": "hanja/audio/c138.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(니블 피)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c139",
+   "k": "草",
+   "hun": "풀",
+   "eum": "초",
+   "hun_std": "풀",
+   "strokes": 10,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "초원",
+     "han": "草原"
+    },
+    {
+     "w": "화초",
+     "han": "花草"
+    },
+    {
+     "w": "초안",
+     "han": "草案"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソウ"
+    ],
+    "kun": [
+     "くさ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "草原",
+     "kana": "そうげん",
+     "ko": "초원"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "나무",
+    "힘입을",
+    "미칠"
+   ],
+   "distract_eum": [
+    "수",
+    "조",
+    "소"
+   ],
+   "audio": "hanja/audio/c139.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(플 초)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 艹 한국 셈 4 + 나머지 6 = 10 (unihan 9 · wikt 10) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c140",
+   "k": "木",
+   "hun": "나무",
+   "eum": "목",
+   "hun_std": "나무",
+   "strokes": 4,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "목요일",
+     "han": "木曜日"
+    },
+    {
+     "w": "목재",
+     "han": "木材"
+    },
+    {
+     "w": "목수",
+     "han": "木手"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ボク",
+     "モク"
+    ],
+    "kun": [
+     "き"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "木曜日",
+     "kana": "もくようび",
+     "ko": "목요일"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (목→ボク)",
+   "distract_hun": [
+    "힘입을",
+    "미칠",
+    "일만"
+   ],
+   "distract_eum": [
+    "복",
+    "폭",
+    "묵"
+   ],
+   "note": "樹(나무 수)와 훈이 같다.",
+   "audio": "hanja/audio/c140.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(나모 목)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c141",
+   "k": "賴",
+   "hun": "힘입을",
+   "eum": "뢰",
+   "hun_std": "의뢰할",
+   "eum_in_verse": "뇌",
+   "strokes": 16,
+   "radical": "貝",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "의뢰",
+     "han": "依賴"
+    },
+    {
+     "w": "신뢰",
+     "han": "信賴"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ライ"
+    ],
+    "kun": [
+     "たのむ",
+     "たのもしい",
+     "たよる"
+    ],
+    "joyo": true,
+    "form": "頼",
+    "word": {
+     "jp": "信頼",
+     "kana": "しんらい",
+     "ko": "신뢰"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "미칠",
+    "일만",
+    "모"
+   ],
+   "distract_eum": [
+    "급",
+    "만",
+    "방"
+   ],
+   "note": "가락은 석봉본 「힘입을 뢰」, 교육용 대표 훈은 「의뢰할 뢰」. 구에선 두음대로 「뇌」로 읽는다. 일본 글자는 頼.",
+   "audio": "hanja/audio/c141.mp3",
+   "src": {
+    "hun": "ws_seokbong(힘니블 뢰 = 힘입을) · edu1800(의뢰할)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 頼 ← 賴) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c142",
+   "k": "及",
+   "hun": "미칠",
+   "eum": "급",
+   "hun_std": "미칠",
+   "strokes": 4,
+   "radical": "又",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "보급",
+     "han": "普及"
+    },
+    {
+     "w": "언급",
+     "han": "言及"
+    },
+    {
+     "w": "파급",
+     "han": "波及"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キュウ"
+    ],
+    "kun": [
+     "およぶ",
+     "および",
+     "およぼす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "普及",
+     "kana": "ふきゅう",
+     "ko": "보급"
+    }
+   },
+   "ja_rule": "ㅂ받침 → ウ (급→キュウ)",
+   "distract_hun": [
+    "일만",
+    "모",
+    "울"
+   ],
+   "distract_eum": [
+    "극",
+    "글",
+    "만"
+   ],
+   "note": "「미치다」 = 닿다 · 이르다.",
+   "audio": "hanja/audio/c142.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(미ᄎᆞᆯ 급)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=4」 · 부수+나머지 획 (unihan 3 = 중국식)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c143",
+   "k": "萬",
+   "hun": "일만",
+   "eum": "만",
+   "hun_std": "일만",
+   "strokes": 13,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "만세",
+     "han": "萬歲"
+    },
+    {
+     "w": "만일",
+     "han": "萬一"
+    },
+    {
+     "w": "만물",
+     "han": "萬物"
+    }
+   ],
+   "ja": {
+    "on": [
+     "マン",
+     "バン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "万",
+    "word": {
+     "jp": "万一",
+     "kana": "まんいち",
+     "ko": "만일"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (만→マン)",
+   "distract_hun": [
+    "모",
+    "울",
+    "봉황"
+   ],
+   "distract_eum": [
+    "방",
+    "반",
+    "판"
+   ],
+   "note": "일본 글자는 万.",
+   "audio": "hanja/audio/c143.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(일만 만)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 艹 한국 셈 4 + 나머지 9 = 13 (unihan 12 · wikt 13) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈 · 万 ← 萬) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c144",
+   "k": "方",
+   "hun": "모",
+   "eum": "방",
+   "hun_std": "모",
+   "strokes": 4,
+   "radical": "方",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "방법",
+     "han": "方法"
+    },
+    {
+     "w": "지방",
+     "han": "地方"
+    },
+    {
+     "w": "방향",
+     "han": "方向"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ホウ"
+    ],
+    "kun": [
+     "かた"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "方法",
+     "kana": "ほうほう",
+     "ko": "방법"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (방→ホウ)",
+   "distract_hun": [
+    "울",
+    "봉황",
+    "있을"
+   ],
+   "distract_eum": [
+    "명",
+    "망",
+    "병"
+   ],
+   "note": "「모」 = 모서리 · 방향. 萬方 = 온 세상 사방.",
+   "audio": "hanja/audio/c144.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(모 방)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "shijing_baiju": "https://zh.wikisource.org/wiki/詩經/白駒 (「皎皎白駒，食我場苗」)"
+ }
+}

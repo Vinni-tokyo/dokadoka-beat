@@ -1,0 +1,958 @@
+{
+ "set": "cjm",
+ "day": 17,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p33",
+   "gu": [
+    "g65",
+    "g66"
+   ]
+  },
+  {
+   "id": "p34",
+   "gu": [
+    "g67",
+    "g68"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g65",
+   "han": "臨深履薄",
+   "hunum": "임할 림 깊을 심 밟을 리 엷을 박",
+   "eum": "임심리박",
+   "ko": "깊은 못에 다다른 듯, 얇은 얼음을 밟듯 조심하고",
+   "rhyme": false,
+   "note": "『시경』 소아 「小旻」 「戰戰兢兢 如臨深淵 如履薄冰(두려워 떨며 깊은 못에 다다른 듯 얇은 얼음을 밟는 듯)」에서 왔다. 부모가 주신 몸을 조심히 다루라는 뜻.",
+   "src": "shijing_xiaomin · ws_trans·ws_kypark(소리 줄 임심리박) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g66",
+   "han": "夙興溫凊",
+   "hunum": "이를 숙 일 흥 따뜻할 온 서늘할 정",
+   "eum": "숙흥온정",
+   "ko": "일찍 일어나 따뜻한지 서늘한지 살핀다",
+   "rhyme": true,
+   "note": "『예기』 곡례 「冬温而夏凊 昏定而晨省(겨울엔 따뜻하게 여름엔 서늘하게, 저녁엔 잠자리를 펴고 아침엔 문안한다)」에서 왔다.",
+   "src": "liji_quli · ws_trans·ws_kypark(소리 줄 숙흥온정) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g67",
+   "han": "似蘭斯馨",
+   "hunum": "닮을 사 난초 란 이 사 꽃다울 형",
+   "eum": "사란사형",
+   "ko": "난초처럼 향기롭고",
+   "rhyme": false,
+   "note": "군자의 덕을 난초 향기에 빗댄 말. 斯는 「이(것)」.",
+   "src": "ws_trans·ws_kypark(소리 줄 사란사형) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g68",
+   "han": "如松之盛",
+   "hunum": "같을 여 솔 송 갈 지 성할 성",
+   "eum": "여송지성",
+   "ko": "소나무처럼 무성하다",
+   "rhyme": true,
+   "note": "늘 푸른 소나무처럼 변치 않고 성한 덕.",
+   "src": "ws_trans·ws_kypark(소리 줄 여송지성) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c257",
+   "k": "臨",
+   "hun": "임할",
+   "eum": "림",
+   "hun_std": "임할",
+   "eum_in_verse": "임",
+   "strokes": 17,
+   "radical": "臣",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "임시",
+     "han": "臨時"
+    },
+    {
+     "w": "임박",
+     "han": "臨迫"
+    },
+    {
+     "w": "군림",
+     "han": "君臨"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リン"
+    ],
+    "kun": [
+     "のぞむ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "臨時",
+     "kana": "りんじ",
+     "ko": "임시"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (림→リン)",
+   "distract_hun": [
+    "깊을",
+    "밟을",
+    "엷을"
+   ],
+   "distract_eum": [
+    "름",
+    "린",
+    "늠"
+   ],
+   "note": "「임하다」 = 어떤 곳·때에 다다르다. 구 첫머리라 두음대로 「임」으로 읽는다.",
+   "audio": "hanja/audio/c257.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(디ᄂᆞᆯ 림 — 다다르다)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c258",
+   "k": "深",
+   "hun": "깊을",
+   "eum": "심",
+   "hun_std": "깊을",
+   "strokes": 11,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "심해",
+     "han": "深海"
+    },
+    {
+     "w": "심야",
+     "han": "深夜"
+    },
+    {
+     "w": "심각",
+     "han": "深刻"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シン"
+    ],
+    "kun": [
+     "ふかい",
+     "ふかまる",
+     "ふかめる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "深夜",
+     "kana": "しんや",
+     "ko": "심야"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (심→シン)",
+   "distract_hun": [
+    "밟을",
+    "엷을",
+    "이를"
+   ],
+   "distract_eum": [
+    "짐",
+    "침",
+    "신"
+   ],
+   "audio": "hanja/audio/c258.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(기ᄑᆞᆯ 심)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c259",
+   "k": "履",
+   "hun": "밟을",
+   "eum": "리",
+   "hun_std": "밟을",
+   "strokes": 15,
+   "radical": "尸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "이력",
+     "han": "履歷"
+    },
+    {
+     "w": "이행",
+     "han": "履行"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リ"
+    ],
+    "kun": [
+     "はく"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "履歴",
+     "kana": "りれき",
+     "ko": "이력"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (리→リ)",
+   "distract_hun": [
+    "엷을",
+    "이를",
+    "일"
+   ],
+   "distract_eum": [
+    "니",
+    "닉",
+    "륵"
+   ],
+   "note": "이 구에선 「밟다」, 이력(履歷)에선 「걸어온 길」.",
+   "audio": "hanja/audio/c259.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄇᆞᆯ불 니)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c260",
+   "k": "薄",
+   "hun": "엷을",
+   "eum": "박",
+   "hun_std": "엷을",
+   "strokes": 17,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "경박",
+     "han": "輕薄"
+    },
+    {
+     "w": "각박",
+     "han": "刻薄"
+    },
+    {
+     "w": "박리",
+     "han": "薄利"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハク"
+    ],
+    "kun": [
+     "うすい",
+     "うすめる",
+     "うすまる",
+     "うすらぐ",
+     "うすれる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "薄氷",
+     "kana": "はくひょう",
+     "ko": "살얼음"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (박→ハク)",
+   "distract_hun": [
+    "이를",
+    "일",
+    "따뜻할"
+   ],
+   "distract_eum": [
+    "막",
+    "벽",
+    "발"
+   ],
+   "note": "「엷다」 = 얇다. 이 구의 薄은 「얇은 얼음(薄冰)」.",
+   "audio": "hanja/audio/c260.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(열을 박 — 엷다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 艹 한국 셈 4 + 나머지 13 = 17 (unihan 16 · wikt 19) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c261",
+   "k": "夙",
+   "hun": "이를",
+   "eum": "숙",
+   "hun_std": "이를",
+   "strokes": 6,
+   "radical": "夕",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "숙원",
+     "han": "夙願"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (숙→シュク)",
+   "distract_hun": [
+    "일",
+    "따뜻할",
+    "서늘할"
+   ],
+   "distract_eum": [
+    "죽",
+    "축",
+    "속"
+   ],
+   "note": "옛 글(교육용 밖). 「이를」 = 일찍(이른 아침). 숙원은 「오래전부터 바라던 일」(宿願으로도 씀).",
+   "audio": "hanja/audio/c261.mp3",
+   "src": {
+    "hun": "ws_seokbong(이ᄅᆞᆯ 슉 — 이르다, 일찍)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c262",
+   "k": "興",
+   "hun": "일",
+   "eum": "흥",
+   "hun_std": "일",
+   "strokes": 16,
+   "radical": "臼",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "흥미",
+     "han": "興味"
+    },
+    {
+     "w": "부흥",
+     "han": "復興"
+    },
+    {
+     "w": "흥분",
+     "han": "興奮"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ",
+     "キョウ"
+    ],
+    "kun": [
+     "おこる",
+     "おこす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "興味",
+     "kana": "きょうみ",
+     "ko": "흥미"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ · ㅎ → カ행 (흥→コウ)",
+   "distract_hun": [
+    "따뜻할",
+    "서늘할",
+    "닮을"
+   ],
+   "distract_eum": [
+    "응",
+    "흔",
+    "흠"
+   ],
+   "note": "「일다」 = 일어나다 · 생겨나다.",
+   "audio": "hanja/audio/c262.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(닐 흥)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c263",
+   "k": "溫",
+   "hun": "따뜻할",
+   "eum": "온",
+   "hun_std": "따뜻할",
+   "strokes": 13,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "온도",
+     "han": "溫度"
+    },
+    {
+     "w": "체온",
+     "han": "體溫"
+    },
+    {
+     "w": "온천",
+     "han": "溫泉"
+    }
+   ],
+   "ja": {
+    "on": [
+     "オン"
+    ],
+    "kun": [
+     "あたたか",
+     "あたたかい",
+     "あたたまる",
+     "あたためる"
+    ],
+    "joyo": true,
+    "form": "温",
+    "word": {
+     "jp": "温泉",
+     "kana": "おんせん",
+     "ko": "온천"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (온→オン)",
+   "distract_hun": [
+    "서늘할",
+    "닮을",
+    "난초"
+   ],
+   "distract_eum": [
+    "혼",
+    "운",
+    "윤"
+   ],
+   "note": "일본 글자는 温.",
+   "audio": "hanja/audio/c263.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄃᆞᄉᆞᆯ 온 — 따스하다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈 · 温 ← 溫) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c264",
+   "k": "凊",
+   "hun": "서늘할",
+   "eum": "정",
+   "hun_std": "서늘할",
+   "strokes": 10,
+   "radical": "冫",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "セイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → イ (정→セイ)",
+   "distract_hun": [
+    "닮을",
+    "난초",
+    "이"
+   ],
+   "distract_eum": [
+    "성",
+    "장",
+    "전"
+   ],
+   "note": "옛 글(교육용 밖). 부모님 잠자리를 여름엔 서늘하게 해 드린다는 뜻(동온하정 冬溫夏凊). 석봉·광주본은 淸 꼴로 새겼지만 새김은 「서늘할/찰」이라 이 글자로 적는다(정본 12-09 정리). 淸(맑을 청)과 다른 글자.",
+   "audio": "hanja/audio/c264.mp3",
+   "src": {
+    "hun": "wikt 凊(서늘하다) · ws_seokbong(시글 졍) · 글자: 석봉 淸 → 정본 凊 (번역·KYPark·위키백과 凊(3:2) · 석봉 「시글 졍」·광주 「ᄎᆞᆯ 쳥」 새김이 모두 「서늘할/찰」 = 凊 뜻(冬溫夏凊 동온하정))",
+    "eum": "석봉 「시글 졍」 · 위키문헌 번역·KYPark 소리 줄 「숙흥온정」 · 동온하정(冬溫夏凊)",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c265",
+   "k": "似",
+   "hun": "닮을",
+   "eum": "사",
+   "hun_std": "닮을",
+   "strokes": 7,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "유사",
+     "han": "類似"
+    },
+    {
+     "w": "근사",
+     "han": "近似"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジ"
+    ],
+    "kun": [
+     "にる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "類似",
+     "kana": "るいじ",
+     "ko": "유사"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "난초",
+    "꽃다울",
+    "솔"
+   ],
+   "distract_eum": [
+    "자",
+    "차",
+    "서"
+   ],
+   "note": "석봉본은 「같을 사」이나 如(같을 여)·若(같을 약)과 겹쳐 교육용 대표 훈 「닮을」을 씀.",
+   "audio": "hanja/audio/c265.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄀᆞᄐᆞᆯ ᄉᆞ — 같다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=7」 · 부수+나머지 획 (unihan 6 = 중국식) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c266",
+   "k": "蘭",
+   "hun": "난초",
+   "eum": "란",
+   "hun_std": "난초",
+   "strokes": 21,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "난초",
+     "han": "蘭草"
+    },
+    {
+     "w": "목란",
+     "han": "木蘭"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ラン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": {
+     "jp": "胡蝶蘭",
+     "kana": "こちょうらん",
+     "ko": "호접란"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (란→ラン)",
+   "distract_hun": [
+    "이",
+    "꽃다울",
+    "같을"
+   ],
+   "distract_eum": [
+    "련",
+    "랑",
+    "람"
+   ],
+   "audio": "hanja/audio/c266.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(난초 난)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 艹 한국 셈 4 + 나머지 17 = 21 (unihan 20 · wikt 21) · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c267",
+   "k": "斯",
+   "hun": "이",
+   "eum": "사",
+   "hun_std": "이",
+   "strokes": 12,
+   "radical": "斤",
+   "edu": true,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "꽃다울",
+    "같을",
+    "솔"
+   ],
+   "distract_eum": [
+    "자",
+    "서",
+    "삭"
+   ],
+   "note": "「이(이것)」. 此(이 차)·是(이 시)와 훈이 같다. 교육용 글자지만 오늘 한국어 낱말에는 거의 안 쓰인다.",
+   "audio": "hanja/audio/c267.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(이 ᄉᆞ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c268",
+   "k": "馨",
+   "hun": "꽃다울",
+   "eum": "형",
+   "hun_std": "향기",
+   "strokes": 20,
+   "radical": "香",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ケイ",
+     "キョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → イ · ㅎ → カ행 (형→ケイ)",
+   "distract_hun": [
+    "같을",
+    "솔",
+    "갈"
+   ],
+   "distract_eum": [
+    "영",
+    "항",
+    "향"
+   ],
+   "note": "옛 글(교육용 밖). 「꽃답다」 = 향기롭다. 가락은 석봉본, 대표 훈은 「향기 형」.",
+   "audio": "hanja/audio/c268.mp3",
+   "src": {
+    "hun": "ws_seokbong(곳ᄯᅡ올 형 — 꽃답다) · 직접(향기 — 한자 사전 대표 훈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c269",
+   "k": "如",
+   "hun": "같을",
+   "eum": "여",
+   "hun_std": "같을",
+   "strokes": 6,
+   "radical": "女",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "여전",
+     "han": "如前"
+    },
+    {
+     "w": "결여",
+     "han": "缺如"
+    },
+    {
+     "w": "여의",
+     "han": "如意"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジョ",
+     "ニョ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "突如",
+     "kana": "とつじょ",
+     "ko": "갑자기"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (여→ジョ)",
+   "distract_hun": [
+    "솔",
+    "갈",
+    "성할"
+   ],
+   "distract_eum": [
+    "아",
+    "야",
+    "어"
+   ],
+   "note": "若(같을 약)과 훈이 같다.",
+   "audio": "hanja/audio/c269.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄀᆞᄐᆞᆯ 여)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c270",
+   "k": "松",
+   "hun": "솔",
+   "eum": "송",
+   "hun_std": "소나무",
+   "strokes": 8,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "송림",
+     "han": "松林"
+    },
+    {
+     "w": "송진",
+     "han": "松津"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [
+     "まつ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "松竹梅",
+     "kana": "しょうちくばい",
+     "ko": "송죽매"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (송→ショウ)",
+   "distract_hun": [
+    "갈",
+    "성할",
+    "임할"
+   ],
+   "distract_eum": [
+    "종",
+    "총",
+    "숭"
+   ],
+   "note": "가락은 석봉본 「솔 송」, 교육용 대표 훈은 「소나무 송」.",
+   "audio": "hanja/audio/c270.mp3",
+   "src": {
+    "hun": "ws_seokbong(솔 숑) · edu1800(소나무)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c271",
+   "k": "之",
+   "hun": "갈",
+   "eum": "지",
+   "hun_std": "갈",
+   "strokes": 4,
+   "radical": "丿",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "감지덕지",
+     "han": "感之德之"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (지→シ)",
+   "distract_hun": [
+    "성할",
+    "임할",
+    "깊을"
+   ],
+   "distract_eum": [
+    "치",
+    "시",
+    "직"
+   ],
+   "note": "「가다」가 본뜻이지만 이 구에선 「~의」. 오늘 한국어 낱말에는 거의 안 쓰인다. 往(갈 왕)·去(갈 거)와 훈이 같다.",
+   "audio": "hanja/audio/c271.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(갈 지)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=4」 · 부수+나머지 획 (unihan 3 = 중국식)",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c272",
+   "k": "盛",
+   "hun": "성할",
+   "eum": "성",
+   "hun_std": "성할",
+   "strokes": 11,
+   "radical": "皿",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "성대",
+     "han": "盛大"
+    },
+    {
+     "w": "왕성",
+     "han": "旺盛"
+    },
+    {
+     "w": "풍성",
+     "han": "豐盛"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セイ"
+    ],
+    "kun": [
+     "もる",
+     "さかる",
+     "さかん"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "盛大",
+     "kana": "せいだい",
+     "ko": "성대"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (성→セイ)",
+   "distract_hun": [
+    "임할",
+    "깊을",
+    "밟을"
+   ],
+   "distract_eum": [
+    "정",
+    "청",
+    "상"
+   ],
+   "note": "「성하다」 = 무성하다 · 한창이다.",
+   "audio": "hanja/audio/c272.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(셩ᄒᆞᆯ 셩)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획 (wikt 12 다름)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "shijing_xiaomin": "https://zh.wikisource.org/wiki/詩經/小旻 (「戰戰兢兢，如臨深淵，如履薄冰」)",
+  "liji_quli": "https://zh.wikisource.org/wiki/禮記/曲禮上 (「凡爲人子之禮，冬温而夏凊，昏定而晨省」)"
+ }
+}

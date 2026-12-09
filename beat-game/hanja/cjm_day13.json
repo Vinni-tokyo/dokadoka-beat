@@ -1,0 +1,1000 @@
+{
+ "set": "cjm",
+ "day": 13,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p25",
+   "gu": [
+    "g49",
+    "g50"
+   ]
+  },
+  {
+   "id": "p26",
+   "gu": [
+    "g51",
+    "g52"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g49",
+   "han": "墨悲絲染",
+   "hunum": "먹 묵 슬플 비 실 사 물들 염",
+   "eum": "묵비사염",
+   "ko": "묵자는 흰 실이 물드는 것을 슬퍼했다",
+   "rhyme": false,
+   "note": "『묵자』 「所染」 편에서 묵자가 실 물들이는 것을 보고 「푸른 물에 넣으면 푸르고 누런 물에 넣으면 누렇다」고 탄식했다. 사람도 사귀는 이에 따라 물든다는 뜻.",
+   "src": "mozi_suoran · ws_trans·ws_kypark(소리 줄 묵비사염) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g50",
+   "han": "詩讚羔羊",
+   "hunum": "글 시 기릴 찬 염소 고 양 양",
+   "eum": "시찬고양",
+   "ko": "『시경』은 「고양」 편에서 (깨끗한 관리를) 기렸다",
+   "rhyme": true,
+   "note": "『시경』 소남 「羔羊」 편 「羔羊之皮 素絲五紽」. 새끼 양 가죽옷에 흰 실 장식을 한 검소한 관리를 기린 노래.",
+   "src": "shijing_gaoyang · ws_trans·ws_kypark(소리 줄 시찬고양) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g51",
+   "han": "景行維賢",
+   "hunum": "볕 경 다닐 행 벼리 유 어질 현",
+   "eum": "경행유현",
+   "ko": "큰 길(훌륭한 행실)을 따르면 어진 사람이 되고",
+   "rhyme": false,
+   "note": "景行은 『시경』 소아 「車舝」 편 「高山仰止 景行行止(높은 산은 우러르고 큰 길은 따라 걷는다)」에서 왔다. 維는 「~이다」.",
+   "src": "shijing_chexia · ws_trans·ws_kypark(소리 줄 경행유현) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g52",
+   "han": "剋念作聖",
+   "hunum": "이길 극 생각 념 지을 작 성인 성",
+   "eum": "극념작성",
+   "ko": "생각을 이겨 잘 다스리면 성인이 된다",
+   "rhyme": true,
+   "note": "『서경』 「多方」 「惟聖罔念作狂 惟狂克念作聖(성인도 생각하지 않으면 미치광이가 되고, 미치광이도 생각을 이기면 성인이 된다)」에서 왔다.",
+   "src": "shujing_duofang · ws_trans·ws_kypark(소리 줄 극념작성) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c193",
+   "k": "墨",
+   "hun": "먹",
+   "eum": "묵",
+   "hun_std": "먹",
+   "strokes": 15,
+   "radical": "黑",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "수묵화",
+     "han": "水墨畫"
+    },
+    {
+     "w": "백묵",
+     "han": "白墨"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ボク"
+    ],
+    "kun": [
+     "すみ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "水墨画",
+     "kana": "すいぼくが",
+     "ko": "수묵화"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (묵→ボク)",
+   "distract_hun": [
+    "슬플",
+    "실",
+    "물들"
+   ],
+   "distract_eum": [
+    "북",
+    "목",
+    "무"
+   ],
+   "note": "이 구에선 묵자(墨子).",
+   "audio": "hanja/audio/c193.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(먹 믁)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c194",
+   "k": "悲",
+   "hun": "슬플",
+   "eum": "비",
+   "hun_std": "슬플",
+   "strokes": 12,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "비극",
+     "han": "悲劇"
+    },
+    {
+     "w": "비명",
+     "han": "悲鳴"
+    },
+    {
+     "w": "자비",
+     "han": "慈悲"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒ"
+    ],
+    "kun": [
+     "かなしい",
+     "かなしむ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "悲劇",
+     "kana": "ひげき",
+     "ko": "비극"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (비→ヒ)",
+   "distract_hun": [
+    "실",
+    "물들",
+    "글"
+   ],
+   "distract_eum": [
+    "피",
+    "미",
+    "픽"
+   ],
+   "audio": "hanja/audio/c194.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(슬ᄒᆞᆯ 비)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c195",
+   "k": "絲",
+   "hun": "실",
+   "eum": "사",
+   "hun_std": "실",
+   "strokes": 12,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "철사",
+     "han": "鐵絲"
+    },
+    {
+     "w": "일사불란",
+     "han": "一絲不亂"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [
+     "いと"
+    ],
+    "joyo": true,
+    "form": "糸",
+    "word": {
+     "jp": "糸",
+     "kana": "いと",
+     "ko": "실"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "물들",
+    "글",
+    "기릴"
+   ],
+   "distract_eum": [
+    "작",
+    "자",
+    "차"
+   ],
+   "note": "일본 글자는 糸.",
+   "audio": "hanja/audio/c195.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(실 ᄉᆞ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 糸 ← 絲) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c196",
+   "k": "染",
+   "hun": "물들",
+   "eum": "염",
+   "hun_std": "물들",
+   "strokes": 9,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "염색",
+     "han": "染色"
+    },
+    {
+     "w": "오염",
+     "han": "汚染"
+    },
+    {
+     "w": "감염",
+     "han": "感染"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セン"
+    ],
+    "kun": [
+     "そめる",
+     "そまる",
+     "しみる",
+     "しみ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "感染",
+     "kana": "かんせん",
+     "ko": "감염"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (염→セン)",
+   "distract_hun": [
+    "글",
+    "기릴",
+    "염소"
+   ],
+   "distract_eum": [
+    "양",
+    "혐",
+    "암"
+   ],
+   "audio": "hanja/audio/c196.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(믈들 염)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c197",
+   "k": "詩",
+   "hun": "글",
+   "eum": "시",
+   "hun_std": "시",
+   "strokes": 13,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "시인",
+     "han": "詩人"
+    },
+    {
+     "w": "시집",
+     "han": "詩集"
+    },
+    {
+     "w": "동시",
+     "han": "童詩"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "詩人",
+     "kana": "しじん",
+     "ko": "시인"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (시→シ)",
+   "distract_hun": [
+    "기릴",
+    "염소",
+    "양"
+   ],
+   "distract_eum": [
+    "지",
+    "치",
+    "식"
+   ],
+   "note": "가락은 석봉본 「글 시」, 교육용 대표 훈은 「시 시」. 이 구에선 『시경』.",
+   "audio": "hanja/audio/c197.mp3",
+   "src": {
+    "hun": "ws_seokbong(글 시) · edu1800(시)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c198",
+   "k": "讚",
+   "hun": "기릴",
+   "eum": "찬",
+   "hun_std": "기릴",
+   "strokes": 26,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "칭찬",
+     "han": "稱讚"
+    },
+    {
+     "w": "찬양",
+     "han": "讚揚"
+    },
+    {
+     "w": "찬송",
+     "han": "讚頌"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "賛",
+    "word": {
+     "jp": "賞賛",
+     "kana": "しょうさん",
+     "ko": "칭찬"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (찬→サン)",
+   "distract_hun": [
+    "염소",
+    "양",
+    "볕"
+   ],
+   "distract_eum": [
+    "잔",
+    "산",
+    "천"
+   ],
+   "note": "원문 정본은 贊(도울 찬), 석봉본·광주본·위키문헌은 讚 — 한국 판본을 따름. 일본 글자는 賛.",
+   "audio": "hanja/audio/c198.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(기릴 찬) · 글자 꼴: 정본 贊 → 한국 판본 讚 (석봉 「기릴 찬」 讚 · 광주본 讚 · 위키문헌 번역·KYPark 詩讚羔羊)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 賛 ← 讚) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c199",
+   "k": "羔",
+   "hun": "염소",
+   "eum": "고",
+   "hun_std": "새끼 양",
+   "strokes": 10,
+   "radical": "羊",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "양",
+    "볕",
+    "다닐"
+   ],
+   "distract_eum": [
+    "교",
+    "구",
+    "규"
+   ],
+   "note": "옛 글(교육용 밖). 가락은 석봉본 「염」을 오늘 말로 옮긴 「염소 고」, 뜻은 「새끼 양」. 羔羊은 『시경』 소남의 편 이름.",
+   "audio": "hanja/audio/c199.mp3",
+   "src": {
+    "hun": "ws_seokbong(염 고 — 「염」 = 염소의 옛말) · wikt 羔(새끼 양)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c200",
+   "k": "羊",
+   "hun": "양",
+   "eum": "양",
+   "hun_std": "양",
+   "strokes": 6,
+   "radical": "羊",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "양모",
+     "han": "羊毛"
+    },
+    {
+     "w": "산양",
+     "han": "山羊"
+    },
+    {
+     "w": "목양",
+     "han": "牧羊"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヨウ"
+    ],
+    "kun": [
+     "ひつじ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "羊毛",
+     "kana": "ようもう",
+     "ko": "양모"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (양→ヨウ)",
+   "distract_hun": [
+    "다닐",
+    "벼리",
+    "어질"
+   ],
+   "distract_eum": [
+    "염",
+    "향",
+    "앙"
+   ],
+   "audio": "hanja/audio/c200.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(양 양)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c201",
+   "k": "景",
+   "hun": "볕",
+   "eum": "경",
+   "hun_std": "볕",
+   "strokes": 12,
+   "radical": "日",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "경치",
+     "han": "景致"
+    },
+    {
+     "w": "풍경",
+     "han": "風景"
+    },
+    {
+     "w": "배경",
+     "han": "背景"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "風景",
+     "kana": "ふうけい",
+     "ko": "풍경"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (경→ケイ)",
+   "distract_hun": [
+    "다닐",
+    "벼리",
+    "어질"
+   ],
+   "distract_eum": [
+    "강",
+    "견",
+    "겸"
+   ],
+   "note": "이 구의 景行은 「큰 길 · 훌륭한 행실」.",
+   "audio": "hanja/audio/c201.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(볃 경)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c202",
+   "k": "行",
+   "hun": "다닐",
+   "eum": "행",
+   "hun_std": "다닐",
+   "alt": "항렬 항 — 항렬(行列)",
+   "strokes": 6,
+   "radical": "行",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "여행",
+     "han": "旅行"
+    },
+    {
+     "w": "행동",
+     "han": "行動"
+    },
+    {
+     "w": "은행",
+     "han": "銀行"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ",
+     "ギョウ"
+    ],
+    "kun": [
+     "いく",
+     "ゆく",
+     "おこなう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "旅行",
+     "kana": "りょこう",
+     "ko": "여행"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ · ㅎ → カ행 (행→コウ)",
+   "distract_hun": [
+    "벼리",
+    "어질",
+    "이길"
+   ],
+   "distract_eum": [
+    "앵",
+    "유",
+    "현"
+   ],
+   "note": "항렬(行列)에선 「항」으로 읽는다.",
+   "audio": "hanja/audio/c202.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(녈 ᄒᆡᆼ — 녀다 = 가다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c203",
+   "k": "維",
+   "hun": "벼리",
+   "eum": "유",
+   "hun_std": "벼리",
+   "strokes": 14,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "유지",
+     "han": "維持"
+    },
+    {
+     "w": "섬유",
+     "han": "纖維"
+    },
+    {
+     "w": "유신",
+     "han": "維新"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "維持",
+     "kana": "いじ",
+     "ko": "유지"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "어질",
+    "이길",
+    "생각"
+   ],
+   "distract_eum": [
+    "휴",
+    "오",
+    "요"
+   ],
+   "note": "「벼리」 = 그물 위쪽 굵은 줄, 일의 뼈대. 이 구에선 「~이다」(어조사).",
+   "audio": "hanja/audio/c203.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(얼글 유 = 얽을)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c204",
+   "k": "賢",
+   "hun": "어질",
+   "eum": "현",
+   "hun_std": "어질",
+   "strokes": 15,
+   "radical": "貝",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "현명",
+     "han": "賢明"
+    },
+    {
+     "w": "성현",
+     "han": "聖賢"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケン"
+    ],
+    "kun": [
+     "かしこい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "賢明",
+     "kana": "けんめい",
+     "ko": "현명"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ행 (현→ケン)",
+   "distract_hun": [
+    "이길",
+    "생각",
+    "지을"
+   ],
+   "distract_eum": [
+    "염",
+    "연",
+    "한"
+   ],
+   "note": "良(어질 량)과 훈이 같다.",
+   "audio": "hanja/audio/c204.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(어딜 현)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c205",
+   "k": "剋",
+   "hun": "이길",
+   "eum": "극",
+   "hun_std": "이길",
+   "strokes": 9,
+   "radical": "刀",
+   "radical_shape": "刂",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "상극",
+     "han": "相剋"
+    },
+    {
+     "w": "하극상",
+     "han": "下剋上"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": {
+     "jp": "下剋上",
+     "kana": "げこくじょう",
+     "ko": "하극상"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (극→コク)",
+   "distract_hun": [
+    "생각",
+    "지을",
+    "성인"
+   ],
+   "distract_eum": [
+    "글",
+    "급",
+    "끽"
+   ],
+   "note": "옛 글(교육용 밖). 克(이길 극)과 같은 뜻 — 『서경』 원문은 「克念作聖」.",
+   "audio": "hanja/audio/c205.mp3",
+   "src": {
+    "hun": "wikt 剋(이기다) · ws_seokbong(이긜 극)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c206",
+   "k": "念",
+   "hun": "생각",
+   "eum": "념",
+   "hun_std": "생각",
+   "strokes": 8,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "기념",
+     "han": "記念"
+    },
+    {
+     "w": "개념",
+     "han": "槪念"
+    },
+    {
+     "w": "염려",
+     "han": "念慮"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ネン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "記念",
+     "kana": "きねん",
+     "ko": "기념"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (념→ネン)",
+   "distract_hun": [
+    "지을",
+    "성인",
+    "먹"
+   ],
+   "distract_eum": [
+    "렴",
+    "남",
+    "년"
+   ],
+   "audio": "hanja/audio/c206.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(념ᄒᆞᆯ 념)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c207",
+   "k": "作",
+   "hun": "지을",
+   "eum": "작",
+   "hun_std": "지을",
+   "strokes": 7,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "작품",
+     "han": "作品"
+    },
+    {
+     "w": "작가",
+     "han": "作家"
+    },
+    {
+     "w": "제작",
+     "han": "製作"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サク",
+     "サ"
+    ],
+    "kun": [
+     "つくる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "作品",
+     "kana": "さくひん",
+     "ko": "작품"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (작→サク)",
+   "distract_hun": [
+    "성인",
+    "먹",
+    "슬플"
+   ],
+   "distract_eum": [
+    "사",
+    "착",
+    "삭"
+   ],
+   "audio": "hanja/audio/c207.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(지을 작)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c208",
+   "k": "聖",
+   "hun": "성인",
+   "eum": "성",
+   "hun_std": "거룩할",
+   "strokes": 13,
+   "radical": "耳",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "성인",
+     "han": "聖人"
+    },
+    {
+     "w": "신성",
+     "han": "神聖"
+    },
+    {
+     "w": "성지",
+     "han": "聖地"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "神聖",
+     "kana": "しんせい",
+     "ko": "신성"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (성→セイ)",
+   "distract_hun": [
+    "먹",
+    "슬플",
+    "실"
+   ],
+   "distract_eum": [
+    "정",
+    "청",
+    "상"
+   ],
+   "note": "가락은 석봉본 「성인 성」, 교육용 대표 훈은 「거룩할 성」.",
+   "audio": "hanja/audio/c208.mp3",
+   "src": {
+    "hun": "ws_seokbong(셩인 셩) · edu1800(거룩할)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "mozi_suoran": "https://zh.wikisource.org/wiki/墨子/所染 (「子墨子言見染絲者而歎，曰：染於蒼則蒼，染於黃則黃」)",
+  "shijing_chexia": "https://zh.wikisource.org/wiki/詩經/車舝 (「高山仰止，景行行止」)",
+  "shijing_gaoyang": "https://zh.wikisource.org/wiki/詩經/羔羊 (「羔羊之皮，素絲五紽」)",
+  "shujing_duofang": "https://zh.wikisource.org/wiki/尚書/多方 (「惟聖罔念作狂，惟狂克念作聖」)"
+ }
+}

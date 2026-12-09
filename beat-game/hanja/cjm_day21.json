@@ -1,0 +1,1039 @@
+{
+ "set": "cjm",
+ "day": 21,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p41",
+   "gu": [
+    "g81",
+    "g82"
+   ]
+  },
+  {
+   "id": "p42",
+   "gu": [
+    "g83",
+    "g84"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g81",
+   "han": "樂殊貴賤",
+   "hunum": "풍류 악 다를 수 귀할 귀 천할 천",
+   "eum": "악수귀천",
+   "ko": "음악은 귀하고 천함에 따라 다르고",
+   "rhyme": false,
+   "note": "옛날엔 신분에 따라 쓰는 음악이 달랐다. 樂은 여기서 「풍류 악」.",
+   "src": "ws_trans·ws_kypark(소리 줄 악수귀천) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g82",
+   "han": "禮別尊卑",
+   "hunum": "예도 례 다를 별 높을 존 낮을 비",
+   "eum": "예별존비",
+   "ko": "예절은 높고 낮음을 구별한다",
+   "rhyme": true,
+   "note": "앞 구와 짝 — 음악과 예절로 질서를 세운다는 옛 생각.",
+   "src": "ws_trans·ws_kypark(소리 줄 예별존비) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g83",
+   "han": "上和下睦",
+   "hunum": "위 상 화할 화 아래 하 화목할 목",
+   "eum": "상화하목",
+   "ko": "윗사람이 화목하면 아랫사람도 화목하고",
+   "rhyme": false,
+   "note": "위아래가 서로 사이좋게 지낸다는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 상화하목) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g84",
+   "han": "夫唱婦隨",
+   "hunum": "지아비 부 부를 창 며느리 부 따를 수",
+   "eum": "부창부수",
+   "ko": "남편이 이끌면 아내가 따른다",
+   "rhyme": true,
+   "note": "부창부수(夫唱婦隨). 옛 가르침이라 오늘의 생각과 다를 수 있다.",
+   "src": "ws_trans·ws_kypark(소리 줄 부창부수) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c321",
+   "k": "樂",
+   "hun": "풍류",
+   "eum": "악",
+   "hun_std": "노래",
+   "alt": "즐길 락 — 오락(娛樂) · 쾌락(快樂)",
+   "strokes": 15,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "음악",
+     "han": "音樂"
+    },
+    {
+     "w": "악기",
+     "han": "樂器"
+    },
+    {
+     "w": "국악",
+     "han": "國樂"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ガク",
+     "ラク"
+    ],
+    "kun": [
+     "たのしい",
+     "たのしむ"
+    ],
+    "joyo": true,
+    "form": "楽",
+    "word": {
+     "jp": "音楽",
+     "kana": "おんがく",
+     "ko": "음악"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (악→ガク)",
+   "distract_hun": [
+    "다를",
+    "귀할",
+    "천할"
+   ],
+   "distract_eum": [
+    "하",
+    "학",
+    "약"
+   ],
+   "note": "이 구에선 「음악」이라 「악」으로 읽는다. 「즐길 락」(오락·쾌락) · 「좋아할 요」로도 읽는다. 일본 글자는 楽.",
+   "audio": "hanja/audio/c321.mp3",
+   "src": {
+    "hun": "ws_seokbong(풍뉴 악 — 풍류) · edu1800 주석(노래 악)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 楽 ← 樂) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c322",
+   "k": "殊",
+   "hun": "다를",
+   "eum": "수",
+   "hun_std": "다를",
+   "strokes": 10,
+   "radical": "歹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "특수",
+     "han": "特殊"
+    },
+    {
+     "w": "수훈",
+     "han": "殊勳"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュ"
+    ],
+    "kun": [
+     "こと"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "特殊",
+     "kana": "とくしゅ",
+     "ko": "특수"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (수→シュ)",
+   "distract_hun": [
+    "귀할",
+    "천할",
+    "예도"
+   ],
+   "distract_eum": [
+    "주",
+    "추",
+    "소"
+   ],
+   "note": "別(다를 별)과 훈이 같다.",
+   "audio": "hanja/audio/c322.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(다ᄅᆞᆯ 슈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c323",
+   "k": "貴",
+   "hun": "귀할",
+   "eum": "귀",
+   "hun_std": "귀할",
+   "strokes": 12,
+   "radical": "貝",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "귀중",
+     "han": "貴重"
+    },
+    {
+     "w": "귀족",
+     "han": "貴族"
+    },
+    {
+     "w": "부귀",
+     "han": "富貴"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キ"
+    ],
+    "kun": [
+     "たっとい",
+     "とうとい",
+     "たっとぶ",
+     "とうとぶ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "貴重",
+     "kana": "きちょう",
+     "ko": "귀중"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (귀→キ)",
+   "distract_hun": [
+    "천할",
+    "예도",
+    "다를"
+   ],
+   "distract_eum": [
+    "과",
+    "괴",
+    "괘"
+   ],
+   "audio": "hanja/audio/c323.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(귀ᄒᆞᆯ 귀)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c324",
+   "k": "賤",
+   "hun": "천할",
+   "eum": "천",
+   "hun_std": "천할",
+   "strokes": 15,
+   "radical": "貝",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "귀천",
+     "han": "貴賤"
+    },
+    {
+     "w": "천민",
+     "han": "賤民"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セン",
+     "ゼン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (천→セン)",
+   "distract_hun": [
+    "예도",
+    "다를",
+    "높을"
+   ],
+   "distract_eum": [
+    "창",
+    "전",
+    "선"
+   ],
+   "note": "「천하다」 = 지위가 낮다.",
+   "audio": "hanja/audio/c324.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(쳔ᄒᆞᆯ 쳔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c325",
+   "k": "禮",
+   "hun": "예도",
+   "eum": "례",
+   "hun_std": "예도",
+   "eum_in_verse": "예",
+   "strokes": 18,
+   "radical": "示",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "예의",
+     "han": "禮儀"
+    },
+    {
+     "w": "경례",
+     "han": "敬禮"
+    },
+    {
+     "w": "혼례",
+     "han": "婚禮"
+    }
+   ],
+   "ja": {
+    "on": [
+     "レイ",
+     "ライ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "礼",
+    "word": {
+     "jp": "礼儀",
+     "kana": "れいぎ",
+     "ko": "예의"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅔ → エイ (례→レイ)",
+   "distract_hun": [
+    "다를",
+    "높을",
+    "낮을"
+   ],
+   "distract_eum": [
+    "래",
+    "내",
+    "별"
+   ],
+   "note": "「예도」 = 예의와 법도. 일본 글자는 礼.",
+   "audio": "hanja/audio/c325.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(녜도 녜)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt 「획=18」 · 부수+나머지 획 (unihan 17 = 중국식)",
+    "ja": "joyo_wp(음훈 · 礼 ← 禮) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c326",
+   "k": "別",
+   "hun": "다를",
+   "eum": "별",
+   "hun_std": "나눌",
+   "strokes": 7,
+   "radical": "刀",
+   "radical_shape": "刂",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "구별",
+     "han": "區別"
+    },
+    {
+     "w": "특별",
+     "han": "特別"
+    },
+    {
+     "w": "이별",
+     "han": "離別"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ベツ"
+    ],
+    "kun": [
+     "わかれる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "特別",
+     "kana": "とくべつ",
+     "ko": "특별"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (별→ベツ)",
+   "distract_hun": [
+    "높을",
+    "낮을",
+    "위"
+   ],
+   "distract_eum": [
+    "멸",
+    "발",
+    "벌"
+   ],
+   "note": "가락은 석봉본 「다를 별」, 교육용 대표 훈은 「나눌 별」. 殊(다를 수)와 가락 훈이 같다.",
+   "audio": "hanja/audio/c326.mp3",
+   "src": {
+    "hun": "ws_seokbong(다ᄅᆞᆯ 별) · edu1800(나눌)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c327",
+   "k": "尊",
+   "hun": "높을",
+   "eum": "존",
+   "hun_std": "높을",
+   "strokes": 12,
+   "radical": "寸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "존중",
+     "han": "尊重"
+    },
+    {
+     "w": "자존",
+     "han": "自尊"
+    },
+    {
+     "w": "존칭",
+     "han": "尊稱"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソン"
+    ],
+    "kun": [
+     "たっとい",
+     "とうとい",
+     "たっとぶ",
+     "とうとぶ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "尊重",
+     "kana": "そんちょう",
+     "ko": "존중"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (존→ソン)",
+   "distract_hun": [
+    "낮을",
+    "위",
+    "화할"
+   ],
+   "distract_eum": [
+    "촌",
+    "손",
+    "준"
+   ],
+   "audio": "hanja/audio/c327.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(노ᄑᆞᆯ 존)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c328",
+   "k": "卑",
+   "hun": "낮을",
+   "eum": "비",
+   "hun_std": "낮을",
+   "strokes": 8,
+   "radical": "十",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "비굴",
+     "han": "卑屈"
+    },
+    {
+     "w": "비열",
+     "han": "卑劣"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒ"
+    ],
+    "kun": [
+     "いやしい",
+     "いやしむ",
+     "いやしめる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "卑怯",
+     "kana": "ひきょう",
+     "ko": "비겁"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (비→ヒ)",
+   "distract_hun": [
+    "위",
+    "화할",
+    "아래"
+   ],
+   "distract_eum": [
+    "피",
+    "미",
+    "픽"
+   ],
+   "audio": "hanja/audio/c328.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄂᆞᄌᆞᆯ 비)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c329",
+   "k": "上",
+   "hun": "위",
+   "eum": "상",
+   "hun_std": "위",
+   "strokes": 3,
+   "radical": "一",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "상하",
+     "han": "上下"
+    },
+    {
+     "w": "정상",
+     "han": "頂上"
+    },
+    {
+     "w": "상승",
+     "han": "上昇"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジョウ"
+    ],
+    "kun": [
+     "うえ",
+     "かみ",
+     "あげる",
+     "あがる",
+     "のぼる",
+     "のぼせる",
+     "のぼす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "上手",
+     "kana": "じょうず",
+     "ko": "능숙함"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (상→ジョウ)",
+   "distract_hun": [
+    "화할",
+    "아래",
+    "화목할"
+   ],
+   "distract_eum": [
+    "창",
+    "장",
+    "성"
+   ],
+   "audio": "hanja/audio/c329.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(웃 샹 — 위)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c330",
+   "k": "和",
+   "hun": "화할",
+   "eum": "화",
+   "hun_std": "화할",
+   "strokes": 8,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "평화",
+     "han": "平和"
+    },
+    {
+     "w": "조화",
+     "han": "調和"
+    },
+    {
+     "w": "화해",
+     "han": "和解"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ワ"
+    ],
+    "kun": [
+     "やわらぐ",
+     "やわらげる",
+     "なごむ",
+     "なごやか"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "平和",
+     "kana": "へいわ",
+     "ko": "평화"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (화→ワ)",
+   "distract_hun": [
+    "아래",
+    "지아비",
+    "부를"
+   ],
+   "distract_eum": [
+    "와",
+    "회",
+    "휘"
+   ],
+   "note": "석봉본은 「고를 화」이나 調(고를 조)와 겹쳐 교육용 대표 훈 「화할 화」(사이좋다)를 씀.",
+   "audio": "hanja/audio/c330.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(고ᄅᆞᆯ 화 — 고르다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c331",
+   "k": "下",
+   "hun": "아래",
+   "eum": "하",
+   "hun_std": "아래",
+   "strokes": 3,
+   "radical": "一",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "지하",
+     "han": "地下"
+    },
+    {
+     "w": "하락",
+     "han": "下落"
+    },
+    {
+     "w": "하교",
+     "han": "下校"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ",
+     "ゲ"
+    ],
+    "kun": [
+     "した",
+     "しも",
+     "もと",
+     "さげる",
+     "さがる",
+     "くだる",
+     "くだす",
+     "くださる",
+     "おろす",
+     "おりる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "地下鉄",
+     "kana": "ちかてつ",
+     "ko": "지하철"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ행 (하→カ)",
+   "distract_hun": [
+    "화목할",
+    "지아비",
+    "부를"
+   ],
+   "distract_eum": [
+    "악",
+    "아",
+    "허"
+   ],
+   "audio": "hanja/audio/c331.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(아래 하)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c332",
+   "k": "睦",
+   "hun": "화목할",
+   "eum": "목",
+   "hun_std": "화목할",
+   "strokes": 13,
+   "radical": "目",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "화목",
+     "han": "和睦"
+    },
+    {
+     "w": "친목",
+     "han": "親睦"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ボク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "親睦",
+     "kana": "しんぼく",
+     "ko": "친목"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (목→ボク)",
+   "distract_hun": [
+    "지아비",
+    "부를",
+    "며느리"
+   ],
+   "distract_eum": [
+    "복",
+    "폭",
+    "묵"
+   ],
+   "audio": "hanja/audio/c332.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(화목 목)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c333",
+   "k": "夫",
+   "hun": "지아비",
+   "eum": "부",
+   "hun_std": "지아비",
+   "strokes": 4,
+   "radical": "大",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "부부",
+     "han": "夫婦"
+    },
+    {
+     "w": "농부",
+     "han": "農夫"
+    },
+    {
+     "w": "공부",
+     "han": "工夫"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フ"
+    ],
+    "kun": [
+     "おっと"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "夫婦",
+     "kana": "ふうふ",
+     "ko": "부부"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (부→フ)",
+   "distract_hun": [
+    "부를",
+    "따를",
+    "풍류"
+   ],
+   "distract_eum": [
+    "무",
+    "보",
+    "북"
+   ],
+   "note": "「지아비」 = 남편.",
+   "audio": "hanja/audio/c333.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(짓아비 부)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c334",
+   "k": "唱",
+   "hun": "부를",
+   "eum": "창",
+   "hun_std": "노래",
+   "strokes": 11,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "합창",
+     "han": "合唱"
+    },
+    {
+     "w": "제창",
+     "han": "提唱"
+    },
+    {
+     "w": "독창",
+     "han": "獨唱"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [
+     "となえる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "合唱",
+     "kana": "がっしょう",
+     "ko": "합창"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (창→ショウ)",
+   "distract_hun": [
+    "며느리",
+    "따를",
+    "다를"
+   ],
+   "distract_eum": [
+    "천",
+    "장",
+    "상"
+   ],
+   "note": "가락은 석봉본 「부를 창」(이끌다), 교육용 대표 훈은 「노래 창」.",
+   "audio": "hanja/audio/c334.mp3",
+   "src": {
+    "hun": "ws_seokbong(브를 챵) · edu1800(노래)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c335",
+   "k": "婦",
+   "hun": "며느리",
+   "eum": "부",
+   "hun_std": "며느리",
+   "strokes": 11,
+   "radical": "女",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "부부",
+     "han": "夫婦"
+    },
+    {
+     "w": "주부",
+     "han": "主婦"
+    },
+    {
+     "w": "신부",
+     "han": "新婦"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "主婦",
+     "kana": "しゅふ",
+     "ko": "주부"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (부→フ)",
+   "distract_hun": [
+    "따를",
+    "풍류",
+    "다를"
+   ],
+   "distract_eum": [
+    "무",
+    "보",
+    "북"
+   ],
+   "note": "교육용 1800 은 「며느리/아내 부」. 이 구에선 「아내」.",
+   "audio": "hanja/audio/c335.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(며ᄂᆞ리 부)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c336",
+   "k": "隨",
+   "hun": "따를",
+   "eum": "수",
+   "hun_std": "따를",
+   "strokes": 16,
+   "radical": "阜",
+   "radical_shape": "⻖",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "수필",
+     "han": "隨筆"
+    },
+    {
+     "w": "수행",
+     "han": "隨行"
+    },
+    {
+     "w": "부수",
+     "han": "附隨"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ズイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "随",
+    "word": {
+     "jp": "随筆",
+     "kana": "ずいひつ",
+     "ko": "수필"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "풍류",
+    "귀할",
+    "천할"
+   ],
+   "distract_eum": [
+    "주",
+    "추",
+    "소"
+   ],
+   "note": "석봉본은 「좇을 수」이나 從(좇을 종)과 겹쳐 교육용 대표 훈 「따를 수」를 씀. 일본 글자는 随.",
+   "audio": "hanja/audio/c336.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(조ᄎᆞᆯ 슈 — 좇다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻖ 한국 셈 3 + 나머지 13 = 16 (unihan 14 · wikt 16) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈 · 随 ← 隨) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

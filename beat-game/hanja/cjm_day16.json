@@ -1,0 +1,1007 @@
+{
+ "set": "cjm",
+ "day": 16,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p31",
+   "gu": [
+    "g61",
+    "g62"
+   ]
+  },
+  {
+   "id": "p32",
+   "gu": [
+    "g63",
+    "g64"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g61",
+   "han": "資父事君",
+   "hunum": "바탕 자 아비 부 섬길 사 임금 군",
+   "eum": "자부사군",
+   "ko": "아버지 섬기는 마음을 바탕으로 임금을 섬기니",
+   "rhyme": false,
+   "note": "『효경』 사장 「資於事父以事君 而敬同(아버지 섬기는 것을 바탕으로 임금을 섬기니 공경함은 같다)」에서 왔다.",
+   "src": "xiaojing_shi · ws_trans·ws_kypark(소리 줄 자부사군) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g62",
+   "han": "曰嚴與敬",
+   "hunum": "가로 왈 엄할 엄 더불 여 공경 경",
+   "eum": "왈엄여경",
+   "ko": "그것은 엄숙함과 공경함이다",
+   "rhyme": true,
+   "note": "曰은 「~라 한다」. 嚴與敬은 엄숙함과 공경함.",
+   "src": "ws_trans·ws_kypark(소리 줄 왈엄여경) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g63",
+   "han": "孝當竭力",
+   "hunum": "효도 효 마땅 당 다할 갈 힘 력",
+   "eum": "효당갈력",
+   "ko": "효도는 마땅히 힘을 다해야 하고",
+   "rhyme": false,
+   "note": "『논어』 학이 「事父母 能竭其力(부모를 섬길 때는 힘을 다할 수 있어야 한다)」과 같은 말.",
+   "src": "lunyu_xueer2 · ws_trans·ws_kypark(소리 줄 효당갈력) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g64",
+   "han": "忠則盡命",
+   "hunum": "충성 충 곧 즉 다할 진 목숨 명",
+   "eum": "충즉진명",
+   "ko": "충성은 곧 목숨을 다하는 것이다",
+   "rhyme": true,
+   "note": "則은 여기서 「곧 즉」. 『논어』 학이 「事君 能致其身(임금을 섬길 때는 몸을 바칠 수 있어야 한다)」과 짝을 이룬다.",
+   "src": "lunyu_xueer2 · ws_trans·ws_kypark(소리 줄 충즉진명) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c241",
+   "k": "資",
+   "hun": "바탕",
+   "eum": "자",
+   "hun_std": "재물",
+   "strokes": 13,
+   "radical": "貝",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "자원",
+     "han": "資源"
+    },
+    {
+     "w": "자격",
+     "han": "資格"
+    },
+    {
+     "w": "투자",
+     "han": "投資"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "資料",
+     "kana": "しりょう",
+     "ko": "자료"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "아비",
+    "섬길",
+    "임금"
+   ],
+   "distract_eum": [
+    "사",
+    "차",
+    "저"
+   ],
+   "note": "석봉본 「자뢰 자」는 「밑천으로 삼다」. 가락은 오늘 말 「바탕 자」(資質의 資), 교육용 대표 훈은 「재물 자」.",
+   "audio": "hanja/audio/c241.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄌᆞ뢰 ᄌᆞ — 자뢰(資賴), 바탕으로 삼다) · edu1800(재물)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c242",
+   "k": "父",
+   "hun": "아비",
+   "eum": "부",
+   "hun_std": "아비",
+   "strokes": 4,
+   "radical": "父",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "부모",
+     "han": "父母"
+    },
+    {
+     "w": "부자",
+     "han": "父子"
+    },
+    {
+     "w": "조부",
+     "han": "祖父"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フ"
+    ],
+    "kun": [
+     "ちち"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "祖父",
+     "kana": "そふ",
+     "ko": "할아버지"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (부→フ)",
+   "distract_hun": [
+    "섬길",
+    "임금",
+    "가로"
+   ],
+   "distract_eum": [
+    "무",
+    "보",
+    "북"
+   ],
+   "note": "「아비」 = 아버지.",
+   "audio": "hanja/audio/c242.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(아비 부)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c243",
+   "k": "事",
+   "hun": "섬길",
+   "eum": "사",
+   "hun_std": "일",
+   "strokes": 8,
+   "radical": "亅",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "사업",
+     "han": "事業"
+    },
+    {
+     "w": "사건",
+     "han": "事件"
+    },
+    {
+     "w": "행사",
+     "han": "行事"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジ"
+    ],
+    "kun": [
+     "こと"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "事件",
+     "kana": "じけん",
+     "ko": "사건"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "임금",
+    "가로",
+    "엄할"
+   ],
+   "distract_eum": [
+    "자",
+    "차",
+    "서"
+   ],
+   "note": "가락은 석봉본 「섬길 사」(이 구의 뜻), 교육용 대표 훈은 「일 사」.",
+   "audio": "hanja/audio/c243.mp3",
+   "src": {
+    "hun": "ws_seokbong(셤길 ᄉᆞ) · edu1800(일)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c244",
+   "k": "君",
+   "hun": "임금",
+   "eum": "군",
+   "hun_std": "임금",
+   "strokes": 7,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "군주",
+     "han": "君主"
+    },
+    {
+     "w": "군자",
+     "han": "君子"
+    }
+   ],
+   "ja": {
+    "on": [
+     "クン"
+    ],
+    "kun": [
+     "きみ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "君主",
+     "kana": "くんしゅ",
+     "ko": "군주"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (군→クン)",
+   "distract_hun": [
+    "가로",
+    "엄할",
+    "더불"
+   ],
+   "distract_eum": [
+    "곤",
+    "균",
+    "궁"
+   ],
+   "note": "王(임금 왕)·帝(임금 제)·皇(임금 황)과 훈이 같다.",
+   "audio": "hanja/audio/c244.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(님금 군)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c245",
+   "k": "曰",
+   "hun": "가로",
+   "eum": "왈",
+   "hun_std": "가로",
+   "strokes": 4,
+   "radical": "曰",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "왈가왈부",
+     "han": "曰可曰否"
+    }
+   ],
+   "ja": {
+    "on": [
+     "エツ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄹ받침 → ツ (왈→エツ)",
+   "distract_hun": [
+    "엄할",
+    "더불",
+    "공경"
+   ],
+   "distract_eum": [
+    "활",
+    "월",
+    "확"
+   ],
+   "note": "「가로되」 = 말하기를. 교육용 글자지만 오늘 한국어 낱말은 왈가왈부 정도뿐.",
+   "audio": "hanja/audio/c245.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄀᆞᆯ 왈 — 가로되)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c246",
+   "k": "嚴",
+   "hun": "엄할",
+   "eum": "엄",
+   "hun_std": "엄할",
+   "strokes": 20,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "엄격",
+     "han": "嚴格"
+    },
+    {
+     "w": "존엄",
+     "han": "尊嚴"
+    },
+    {
+     "w": "엄숙",
+     "han": "嚴肅"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゲン"
+    ],
+    "kun": [
+     "おごそか",
+     "きびしい"
+    ],
+    "joyo": true,
+    "form": "厳",
+    "word": {
+     "jp": "厳格",
+     "kana": "げんかく",
+     "ko": "엄격"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (엄→ゲン)",
+   "distract_hun": [
+    "더불",
+    "공경",
+    "효도"
+   ],
+   "distract_eum": [
+    "험",
+    "암",
+    "염"
+   ],
+   "note": "일본 글자는 厳.",
+   "audio": "hanja/audio/c246.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(싁싁ᄒᆞᆯ 엄 — 엄숙하다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=20」 · 부수+나머지 획 (unihan 19 = 중국식)",
+    "ja": "joyo_wp(음훈 · 厳 ← 嚴) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c247",
+   "k": "與",
+   "hun": "더불",
+   "eum": "여",
+   "hun_std": "줄",
+   "strokes": 14,
+   "radical": "臼",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "참여",
+     "han": "參與"
+    },
+    {
+     "w": "여당",
+     "han": "與黨"
+    },
+    {
+     "w": "증여",
+     "han": "贈與"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヨ"
+    ],
+    "kun": [
+     "あたえる"
+    ],
+    "joyo": true,
+    "form": "与",
+    "word": {
+     "jp": "与党",
+     "kana": "よとう",
+     "ko": "여당"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (여→ヨ)",
+   "distract_hun": [
+    "공경",
+    "효도",
+    "마땅"
+   ],
+   "distract_eum": [
+    "아",
+    "야",
+    "어"
+   ],
+   "note": "가락은 석봉본 「더불 여」(~과 함께), 교육용 대표 훈은 「줄 여」. 일본 글자는 与.",
+   "audio": "hanja/audio/c247.mp3",
+   "src": {
+    "hun": "ws_seokbong(더블 여 — 더불어) · edu1800(줄)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=14」 · 부수+나머지 획 (unihan 13 = 중국식)",
+    "ja": "joyo_wp(음훈 · 与 ← 與) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c248",
+   "k": "敬",
+   "hun": "공경",
+   "eum": "경",
+   "hun_std": "공경할",
+   "strokes": 12,
+   "radical": "攴",
+   "radical_shape": "攵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "존경",
+     "han": "尊敬"
+    },
+    {
+     "w": "경로",
+     "han": "敬老"
+    },
+    {
+     "w": "경례",
+     "han": "敬禮"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケイ"
+    ],
+    "kun": [
+     "うやまう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "尊敬",
+     "kana": "そんけい",
+     "ko": "존경"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (경→ケイ)",
+   "distract_hun": [
+    "효도",
+    "마땅",
+    "다할"
+   ],
+   "distract_eum": [
+    "강",
+    "견",
+    "겸"
+   ],
+   "audio": "hanja/audio/c248.mp3",
+   "src": {
+    "hun": "ws_seokbong(공경 경) · edu1800(공경할)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c249",
+   "k": "孝",
+   "hun": "효도",
+   "eum": "효",
+   "hun_std": "효도",
+   "strokes": 7,
+   "radical": "子",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "효도",
+     "han": "孝道"
+    },
+    {
+     "w": "효자",
+     "han": "孝子"
+    },
+    {
+     "w": "불효",
+     "han": "不孝"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "孝行",
+     "kana": "こうこう",
+     "ko": "효행 · 효도"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "마땅",
+    "다할",
+    "힘"
+   ],
+   "distract_eum": [
+    "요",
+    "호",
+    "후"
+   ],
+   "audio": "hanja/audio/c249.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(효도 효)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c250",
+   "k": "當",
+   "hun": "마땅",
+   "eum": "당",
+   "hun_std": "마땅",
+   "strokes": 13,
+   "radical": "田",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "당연",
+     "han": "當然"
+    },
+    {
+     "w": "당일",
+     "han": "當日"
+    },
+    {
+     "w": "담당",
+     "han": "擔當"
+    }
+   ],
+   "ja": {
+    "on": [
+     "トウ"
+    ],
+    "kun": [
+     "あたる",
+     "あてる"
+    ],
+    "joyo": true,
+    "form": "当",
+    "word": {
+     "jp": "当然",
+     "kana": "とうぜん",
+     "ko": "당연"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (당→トウ)",
+   "distract_hun": [
+    "다할",
+    "힘",
+    "충성"
+   ],
+   "distract_eum": [
+    "탕",
+    "단",
+    "담"
+   ],
+   "note": "宜(마땅 의)와 훈이 같다. 일본 글자는 当.",
+   "audio": "hanja/audio/c250.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(맛ᄯᅡᆼ 당)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 当 ← 當) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c251",
+   "k": "竭",
+   "hun": "다할",
+   "eum": "갈",
+   "hun_std": "다할",
+   "strokes": 14,
+   "radical": "立",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "고갈",
+     "han": "枯竭"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケツ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄹ받침 → ツ (갈→ケツ)",
+   "distract_hun": [
+    "힘",
+    "충성",
+    "곧"
+   ],
+   "distract_eum": [
+    "걸",
+    "결",
+    "각"
+   ],
+   "note": "옛 글(교육용 밖). 「다하다」 = 남김없이 쓰다. 같은 단계 盡(다할 진)과 훈이 같아 소리(갈·진)로 가른다.",
+   "audio": "hanja/audio/c251.mp3",
+   "src": {
+    "hun": "wikt 竭(다하다) · ws_seokbong(다ᄋᆞᆯ 갈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c252",
+   "k": "力",
+   "hun": "힘",
+   "eum": "력",
+   "hun_std": "힘",
+   "strokes": 2,
+   "radical": "力",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "노력",
+     "han": "努力"
+    },
+    {
+     "w": "능력",
+     "han": "能力"
+    },
+    {
+     "w": "체력",
+     "han": "體力"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リョク",
+     "リキ"
+    ],
+    "kun": [
+     "ちから"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "努力",
+     "kana": "どりょく",
+     "ko": "노력"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (력→リョク)",
+   "distract_hun": [
+    "충성",
+    "곧",
+    "다할"
+   ],
+   "distract_eum": [
+    "녁",
+    "락",
+    "략"
+   ],
+   "audio": "hanja/audio/c252.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(힘 녁)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c253",
+   "k": "忠",
+   "hun": "충성",
+   "eum": "충",
+   "hun_std": "충성",
+   "strokes": 8,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "충성",
+     "han": "忠誠"
+    },
+    {
+     "w": "충고",
+     "han": "忠告"
+    },
+    {
+     "w": "충실",
+     "han": "忠實"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チュウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "忠実",
+     "kana": "ちゅうじつ",
+     "ko": "충실"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (충→チュウ)",
+   "distract_hun": [
+    "곧",
+    "다할",
+    "목숨"
+   ],
+   "distract_eum": [
+    "중",
+    "숭",
+    "총"
+   ],
+   "audio": "hanja/audio/c253.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(튱셩 튱)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c254",
+   "k": "則",
+   "hun": "곧",
+   "eum": "즉",
+   "hun_std": "곧",
+   "alt": "법칙 칙 — 원칙(原則) · 법칙(法則)",
+   "strokes": 9,
+   "radical": "刀",
+   "radical_shape": "刂",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "원칙",
+     "han": "原則"
+    },
+    {
+     "w": "법칙",
+     "han": "法則"
+    },
+    {
+     "w": "반칙",
+     "han": "反則"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "原則",
+     "kana": "げんそく",
+     "ko": "원칙"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (즉→ソク)",
+   "distract_hun": [
+    "다할",
+    "목숨",
+    "바탕"
+   ],
+   "distract_eum": [
+    "측",
+    "직",
+    "즐"
+   ],
+   "note": "이 구(忠則盡命)에선 「곧 즉」으로 읽는다. 석봉본 새김은 「법칙 칙」이고, 낱말(원칙·법칙)에선 「칙」.",
+   "audio": "hanja/audio/c254.mp3",
+   "src": {
+    "hun": "edu1800 주석(곧 즉) · ws_seokbong(법측 측 — 법칙)",
+    "eum": "edu1800 주석 「'곧 즉'으로도 읽는다」 · 위키문헌 번역·KYPark 소리 줄 「충즉진명」",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c255",
+   "k": "盡",
+   "hun": "다할",
+   "eum": "진",
+   "hun_std": "다할",
+   "strokes": 14,
+   "radical": "皿",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "매진",
+     "han": "賣盡"
+    },
+    {
+     "w": "소진",
+     "han": "消盡"
+    },
+    {
+     "w": "무진장",
+     "han": "無盡藏"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジン"
+    ],
+    "kun": [
+     "つくす",
+     "つきる",
+     "つかす"
+    ],
+    "joyo": true,
+    "form": "尽",
+    "word": {
+     "jp": "尽力",
+     "kana": "じんりょく",
+     "ko": "진력 · 힘씀"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (진→ジン)",
+   "distract_hun": [
+    "목숨",
+    "바탕",
+    "아비"
+   ],
+   "distract_eum": [
+    "친",
+    "신",
+    "징"
+   ],
+   "note": "竭(다할 갈)과 훈이 같다. 일본 글자는 尽.",
+   "audio": "hanja/audio/c255.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(다ᄋᆞᆯ 진)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 尽 ← 盡) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c256",
+   "k": "命",
+   "hun": "목숨",
+   "eum": "명",
+   "hun_std": "목숨",
+   "strokes": 8,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "생명",
+     "han": "生命"
+    },
+    {
+     "w": "운명",
+     "han": "運命"
+    },
+    {
+     "w": "명령",
+     "han": "命令"
+    }
+   ],
+   "ja": {
+    "on": [
+     "メイ",
+     "ミョウ"
+    ],
+    "kun": [
+     "いのち"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "生命",
+     "kana": "せいめい",
+     "ko": "생명"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (명→メイ)",
+   "distract_hun": [
+    "바탕",
+    "아비",
+    "섬길"
+   ],
+   "distract_eum": [
+    "병",
+    "평",
+    "망"
+   ],
+   "audio": "hanja/audio/c256.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(목숨 명)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "xiaojing_shi": "https://zh.wikisource.org/wiki/今文孝經 士章 (「資於事父以事君而敬同」)",
+  "lunyu_xueer2": "https://zh.wikisource.org/wiki/論語/學而第一 (「事父母，能竭其力；事君，能致其身」)"
+ }
+}

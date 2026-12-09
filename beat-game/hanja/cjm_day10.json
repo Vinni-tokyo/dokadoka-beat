@@ -1,0 +1,984 @@
+{
+ "set": "cjm",
+ "day": 10,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p19",
+   "gu": [
+    "g37",
+    "g38"
+   ]
+  },
+  {
+   "id": "p20",
+   "gu": [
+    "g39",
+    "g40"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g37",
+   "han": "蓋此身髮",
+   "hunum": "덮을 개 이 차 몸 신 터럭 발",
+   "eum": "개차신발",
+   "ko": "무릇 이 몸과 머리털은",
+   "rhyme": false,
+   "note": "蓋는 「대개 · 무릇」(말을 여는 말). 다음 구와 이어지는 문장이고, 40구의 『효경』 구절로 이어진다.",
+   "src": "ws_trans·ws_kypark(소리 줄 개차신발) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g38",
+   "han": "四大五常",
+   "hunum": "넉 사 큰 대 다섯 오 떳떳할 상",
+   "eum": "사대오상",
+   "ko": "네 가지 큰 것과 다섯 가지 떳떳한 도리로 이루어져 있다",
+   "rhyme": true,
+   "note": "四大는 흔히 땅·물·불·바람으로, 五常은 인·의·예·지·신으로 푼다.",
+   "src": "ws_trans·ws_kypark(소리 줄 사대오상) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g39",
+   "han": "恭惟鞠養",
+   "hunum": "공손할 공 오직 유 기를 국 기를 양",
+   "eum": "공유국양",
+   "ko": "길러 주신 은혜를 삼가 생각하면",
+   "rhyme": false,
+   "note": "恭惟는 「삼가 생각하다」, 鞠養은 「(부모가) 길러 주심」.",
+   "src": "ws_trans·ws_kypark(소리 줄 공유국양) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g40",
+   "han": "豈敢毁傷",
+   "hunum": "어찌 기 감히 감 헐 훼 상할 상",
+   "eum": "기감훼상",
+   "ko": "어찌 감히 몸을 헐고 다치게 하겠는가",
+   "rhyme": true,
+   "note": "『효경』 「身體髮膚 受之父母 不敢毀傷 孝之始也(몸과 머리털과 살갗은 부모께 받은 것이니 감히 헐고 다치게 하지 않음이 효의 시작이다)」에서 왔다.",
+   "src": "xiaojing · ws_trans·ws_kypark(소리 줄 기감훼상) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c145",
+   "k": "蓋",
+   "hun": "덮을",
+   "eum": "개",
+   "hun_std": "덮을",
+   "strokes": 14,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "개연성",
+     "han": "蓋然性"
+    },
+    {
+     "w": "두개골",
+     "han": "頭蓋骨"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ガイ"
+    ],
+    "kun": [
+     "ふた"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "頭蓋骨",
+     "kana": "ずがいこつ",
+     "ko": "두개골"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (개→ガイ)",
+   "distract_hun": [
+    "이",
+    "몸",
+    "터럭"
+   ],
+   "distract_eum": [
+    "게",
+    "계",
+    "객"
+   ],
+   "note": "이 구에선 덮는다는 뜻이 아니라 「대개 · 무릇」(말을 여는 말).",
+   "audio": "hanja/audio/c145.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(두플 개)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 艹 한국 셈 4 + 나머지 10 = 14 (unihan 13 · wikt 14) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c146",
+   "k": "此",
+   "hun": "이",
+   "eum": "차",
+   "hun_std": "이",
+   "strokes": 6,
+   "radical": "止",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "차후",
+     "han": "此後"
+    },
+    {
+     "w": "피차",
+     "han": "彼此"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "몸",
+    "터럭",
+    "넉"
+   ],
+   "distract_eum": [
+    "자",
+    "처",
+    "착"
+   ],
+   "audio": "hanja/audio/c146.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(이 ᄎᆞ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto · auto(겹침 고침)",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c147",
+   "k": "身",
+   "hun": "몸",
+   "eum": "신",
+   "hun_std": "몸",
+   "strokes": 7,
+   "radical": "身",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "신체",
+     "han": "身體"
+    },
+    {
+     "w": "자신",
+     "han": "自身"
+    },
+    {
+     "w": "출신",
+     "han": "出身"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シン"
+    ],
+    "kun": [
+     "み"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "出身",
+     "kana": "しゅっしん",
+     "ko": "출신"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (신→シン)",
+   "distract_hun": [
+    "터럭",
+    "넉",
+    "큰"
+   ],
+   "distract_eum": [
+    "진",
+    "친",
+    "심"
+   ],
+   "note": "體(몸 체)와 훈이 같다.",
+   "audio": "hanja/audio/c147.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(몸 신)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c148",
+   "k": "髮",
+   "hun": "터럭",
+   "eum": "발",
+   "hun_std": "터럭",
+   "strokes": 15,
+   "radical": "髟",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "이발",
+     "han": "理髮"
+    },
+    {
+     "w": "백발",
+     "han": "白髮"
+    },
+    {
+     "w": "가발",
+     "han": "假髮"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハツ"
+    ],
+    "kun": [
+     "かみ"
+    ],
+    "joyo": true,
+    "form": "髪",
+    "word": {
+     "jp": "白髪",
+     "kana": "しらが",
+     "ko": "흰머리"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (발→ハツ)",
+   "distract_hun": [
+    "넉",
+    "큰",
+    "다섯"
+   ],
+   "distract_eum": [
+    "팔",
+    "말",
+    "벌"
+   ],
+   "note": "「터럭」 = 털. 身髮 = 몸과 머리털. 일본 글자는 髪.",
+   "audio": "hanja/audio/c148.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(터럭 발)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 髪 ← 髮) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c149",
+   "k": "四",
+   "hun": "넉",
+   "eum": "사",
+   "hun_std": "넉",
+   "strokes": 5,
+   "radical": "囗",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "사방",
+     "han": "四方"
+    },
+    {
+     "w": "사월",
+     "han": "四月"
+    },
+    {
+     "w": "사계",
+     "han": "四季"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [
+     "よ",
+     "よつ",
+     "よっつ",
+     "よん"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "四月",
+     "kana": "しがつ",
+     "ko": "사월"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "큰",
+    "다섯",
+    "떳떳할"
+   ],
+   "distract_eum": [
+    "차",
+    "자",
+    "서"
+   ],
+   "note": "「넉」 = 넷(넉 달처럼 쓰는 말).",
+   "audio": "hanja/audio/c149.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(넉 ᄉᆞ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c150",
+   "k": "大",
+   "hun": "큰",
+   "eum": "대",
+   "hun_std": "큰",
+   "strokes": 3,
+   "radical": "大",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "대학",
+     "han": "大學"
+    },
+    {
+     "w": "거대",
+     "han": "巨大"
+    },
+    {
+     "w": "대한민국",
+     "han": "大韓民國"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ダイ",
+     "タイ"
+    ],
+    "kun": [
+     "おお",
+     "おおきい",
+     "おおいに"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "大学",
+     "kana": "だいがく",
+     "ko": "대학"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (대→ダイ)",
+   "distract_hun": [
+    "다섯",
+    "떳떳할",
+    "공손할"
+   ],
+   "distract_eum": [
+    "태",
+    "댁",
+    "택"
+   ],
+   "audio": "hanja/audio/c150.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(큰 대)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c151",
+   "k": "五",
+   "hun": "다섯",
+   "eum": "오",
+   "hun_std": "다섯",
+   "strokes": 4,
+   "radical": "二",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "오월",
+     "han": "五月"
+    },
+    {
+     "w": "오곡",
+     "han": "五穀"
+    },
+    {
+     "w": "오륜",
+     "han": "五倫"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゴ"
+    ],
+    "kun": [
+     "いつ",
+     "いつつ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "五月",
+     "kana": "ごがつ",
+     "ko": "오월"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (오→ゴ)",
+   "distract_hun": [
+    "떳떳할",
+    "공손할",
+    "오직"
+   ],
+   "distract_eum": [
+    "유",
+    "호",
+    "요"
+   ],
+   "audio": "hanja/audio/c151.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(다ᄉᆞᆺ 오)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c152",
+   "k": "常",
+   "hun": "떳떳할",
+   "eum": "상",
+   "hun_std": "항상",
+   "strokes": 11,
+   "radical": "巾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "일상",
+     "han": "日常"
+    },
+    {
+     "w": "정상",
+     "han": "正常"
+    },
+    {
+     "w": "비상",
+     "han": "非常"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジョウ"
+    ],
+    "kun": [
+     "つね",
+     "とこ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "日常",
+     "kana": "にちじょう",
+     "ko": "일상"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (상→ジョウ)",
+   "distract_hun": [
+    "공손할",
+    "오직",
+    "기를"
+   ],
+   "distract_eum": [
+    "장",
+    "창",
+    "성"
+   ],
+   "note": "가락은 교육용 둘째 훈 「떳떳할 상」, 첫째 훈은 「항상 상」. 五常 = 사람이 늘 지킬 다섯 도리(인·의·예·지·신).",
+   "audio": "hanja/audio/c152.mp3",
+   "src": {
+    "hun": "edu1800(항상/떳떳할) · ws_seokbong(샹녯 샹 — 늘 · 언제나)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c153",
+   "k": "恭",
+   "hun": "공손할",
+   "eum": "공",
+   "hun_std": "공손할",
+   "strokes": 10,
+   "radical": "心",
+   "radical_shape": "⺗",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "공손",
+     "han": "恭遜"
+    },
+    {
+     "w": "공경",
+     "han": "恭敬"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョウ"
+    ],
+    "kun": [
+     "うやうやしい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "恭しい",
+     "kana": "うやうやしい",
+     "ko": "공손하다"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (공→キョウ)",
+   "distract_hun": [
+    "오직",
+    "기를",
+    "어찌"
+   ],
+   "distract_eum": [
+    "궁",
+    "곤",
+    "군"
+   ],
+   "audio": "hanja/audio/c153.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(온공 공)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c154",
+   "k": "惟",
+   "hun": "오직",
+   "eum": "유",
+   "hun_std": "생각할",
+   "strokes": 11,
+   "radical": "心",
+   "radical_shape": "忄",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "사유",
+     "han": "思惟"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イ",
+     "ユイ",
+     "ビ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "기를",
+    "어찌",
+    "감히"
+   ],
+   "distract_eum": [
+    "오",
+    "휴",
+    "요"
+   ],
+   "note": "가락은 석봉본 「오직 유」, 교육용 대표 훈은 「생각할 유」 — 이 구(恭惟)의 뜻도 「삼가 생각하다」. 오늘 한국어 낱말은 「사유」 정도뿐.",
+   "audio": "hanja/audio/c154.mp3",
+   "src": {
+    "hun": "ws_seokbong(오직 유) · edu1800(생각할) · wikt 惟(생각하다 · 오직)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c155",
+   "k": "鞠",
+   "hun": "기를",
+   "eum": "국",
+   "hun_std": "기를",
+   "strokes": 17,
+   "radical": "革",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "국궁",
+     "han": "鞠躬"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (국→キク)",
+   "distract_hun": [
+    "어찌",
+    "감히",
+    "헐"
+   ],
+   "distract_eum": [
+    "곡",
+    "구",
+    "굴"
+   ],
+   "note": "옛 글(교육용 밖). 鞠養 = 길러 주심. 育·養과 훈이 같다. 국궁 = 몸을 굽혀 공경함.",
+   "audio": "hanja/audio/c155.mp3",
+   "src": {
+    "hun": "wikt 鞠(기르다) · ws_seokbong(칠 국 — 치다 = 기르다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c156",
+   "k": "養",
+   "hun": "기를",
+   "eum": "양",
+   "hun_std": "기를",
+   "strokes": 15,
+   "radical": "食",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "영양",
+     "han": "營養"
+    },
+    {
+     "w": "교양",
+     "han": "敎養"
+    },
+    {
+     "w": "양육",
+     "han": "養育"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヨウ"
+    ],
+    "kun": [
+     "やしなう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "栄養",
+     "kana": "えいよう",
+     "ko": "영양"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (양→ヨウ)",
+   "distract_hun": [
+    "어찌",
+    "감히",
+    "헐"
+   ],
+   "distract_eum": [
+    "향",
+    "앙",
+    "영"
+   ],
+   "note": "育(기를 육)·鞠(기를 국)과 훈이 같다.",
+   "audio": "hanja/audio/c156.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(칠 양)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=15」 · 부수+나머지 획 (unihan 14 = 중국식)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c157",
+   "k": "豈",
+   "hun": "어찌",
+   "eum": "기",
+   "hun_std": "어찌",
+   "strokes": 10,
+   "radical": "豆",
+   "edu": true,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ガイ",
+     "キ",
+     "カイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "감히",
+    "헐",
+    "상할"
+   ],
+   "distract_eum": [
+    "끽",
+    "극",
+    "길"
+   ],
+   "note": "뒤의 敢과 이어 「어찌 감히」. 교육용 글자지만 오늘 한국어 낱말에 거의 안 쓰여 낱말 칸을 비움.",
+   "audio": "hanja/audio/c157.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(엇ᄯᅧ 긔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c158",
+   "k": "敢",
+   "hun": "감히",
+   "eum": "감",
+   "hun_std": "감히",
+   "strokes": 12,
+   "radical": "攴",
+   "radical_shape": "攵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "용감",
+     "han": "勇敢"
+    },
+    {
+     "w": "과감",
+     "han": "果敢"
+    },
+    {
+     "w": "감행",
+     "han": "敢行"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "勇敢",
+     "kana": "ゆうかん",
+     "ko": "용감"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (감→カン)",
+   "distract_hun": [
+    "헐",
+    "상할",
+    "덮을"
+   ],
+   "distract_eum": [
+    "검",
+    "겸",
+    "간"
+   ],
+   "audio": "hanja/audio/c158.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(구틸 감 — 구태여)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=12」 · 부수+나머지 획 (unihan 11 = 중국식) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c159",
+   "k": "毁",
+   "hun": "헐",
+   "eum": "훼",
+   "hun_std": "헐",
+   "strokes": 13,
+   "radical": "殳",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "훼손",
+     "han": "毁損"
+    },
+    {
+     "w": "훼방",
+     "han": "毁謗"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "毀",
+    "word": {
+     "jp": "毀損",
+     "kana": "きそん",
+     "ko": "훼손"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "상할",
+    "덮을",
+    "이"
+   ],
+   "distract_eum": [
+    "화",
+    "회",
+    "휘"
+   ],
+   "note": "「헐다」 = 부수다 · 다치게 하다. 원문 정본은 毀, 한국 판본·교육용은 같은 글자의 다른 꼴 毁. 일본 글자는 毀.",
+   "audio": "hanja/audio/c159.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(헐 훼) · 글자 꼴: 정본 毀 → 한국 판본 毁 (석봉 「헐 훼」 毁 · 위키문헌 번역·KYPark 豈敢毁傷 · 교육용 1800 毁 · Unihan 毁=K0 한국 표준 꼴(毀 는 K2))",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 毀 ← 毁) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c160",
+   "k": "傷",
+   "hun": "상할",
+   "eum": "상",
+   "hun_std": "상처",
+   "strokes": 13,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "부상",
+     "han": "負傷"
+    },
+    {
+     "w": "상처",
+     "han": "傷處"
+    },
+    {
+     "w": "화상",
+     "han": "火傷"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [
+     "きず",
+     "いたむ",
+     "いためる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "負傷",
+     "kana": "ふしょう",
+     "ko": "부상"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (상→ショウ)",
+   "distract_hun": [
+    "덮을",
+    "이",
+    "몸"
+   ],
+   "distract_eum": [
+    "장",
+    "창",
+    "성"
+   ],
+   "note": "석봉본은 「헐 샹」이나 바로 앞 毁(헐 훼)와 겹쳐, 가락은 「상할 상」, 교육용 대표 훈은 「상처 상」.",
+   "audio": "hanja/audio/c160.mp3",
+   "src": {
+    "hun": "wikt 傷(상하다 · 상처) · edu1800(상처) · ws_seokbong(헐 샹)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "xiaojing": "https://zh.wikisource.org/wiki/今文孝經 (「身體髮膚，受之父母，不敢毀傷，孝之始也」)"
+ }
+}

@@ -1,0 +1,1024 @@
+{
+ "set": "cjm",
+ "day": 15,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p29",
+   "gu": [
+    "g57",
+    "g58"
+   ]
+  },
+  {
+   "id": "p30",
+   "gu": [
+    "g59",
+    "g60"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g57",
+   "han": "禍因惡積",
+   "hunum": "재앙 화 인할 인 악할 악 쌓을 적",
+   "eum": "화인악적",
+   "ko": "재앙은 악이 쌓인 데서 오고",
+   "rhyme": false,
+   "note": "착하지 못한 일을 쌓으면 재앙이 따른다는 말. 다음 구와 짝.",
+   "src": "zhouyi_kun · ws_trans·ws_kypark(소리 줄 화인악적) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g58",
+   "han": "福緣善慶",
+   "hunum": "복 복 인연 연 착할 선 경사 경",
+   "eum": "복연선경",
+   "ko": "복은 착한 일로 생기는 경사에서 온다",
+   "rhyme": true,
+   "note": "『주역』 곤괘 문언 「積善之家 必有餘慶(착함을 쌓은 집에는 반드시 경사가 넘친다)」과 같은 생각.",
+   "src": "zhouyi_kun · ws_trans·ws_kypark(소리 줄 복연선경) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g59",
+   "han": "尺璧非寶",
+   "hunum": "자 척 구슬 벽 아닐 비 보배 보",
+   "eum": "척벽비보",
+   "ko": "한 자나 되는 구슬도 보배가 아니요",
+   "rhyme": false,
+   "note": "『회남자』 원도훈 「聖人不貴尺之璧 而重寸之陰(성인은 한 자 구슬을 귀히 여기지 않고 한 치의 시간을 소중히 여긴다)」에서 왔다.",
+   "src": "huainanzi · ws_trans·ws_kypark(소리 줄 척벽비보) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g60",
+   "han": "寸陰是競",
+   "hunum": "마디 촌 그늘 음 이 시 다툴 경",
+   "eum": "촌음시경",
+   "ko": "한 치의 짧은 시간을 다투어 아껴야 한다",
+   "rhyme": true,
+   "note": "寸陰은 해 그림자가 한 치 움직일 만큼의 아주 짧은 시간.",
+   "src": "huainanzi · ws_trans·ws_kypark(소리 줄 촌음시경) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c225",
+   "k": "禍",
+   "hun": "재앙",
+   "eum": "화",
+   "hun_std": "재앙",
+   "strokes": 14,
+   "radical": "示",
+   "radical_shape": "礻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "화근",
+     "han": "禍根"
+    },
+    {
+     "w": "재화",
+     "han": "災禍"
+    },
+    {
+     "w": "전화위복",
+     "han": "轉禍爲福"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "禍根",
+     "kana": "かこん",
+     "ko": "화근"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ행 (화→カ)",
+   "distract_hun": [
+    "인할",
+    "악할",
+    "쌓을"
+   ],
+   "distract_eum": [
+    "와",
+    "회",
+    "휘"
+   ],
+   "audio": "hanja/audio/c225.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄌᆡ화 화 — 재화(災禍))",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=14」 · 부수+나머지 획 (unihan 12 = 중국식) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c226",
+   "k": "因",
+   "hun": "인할",
+   "eum": "인",
+   "hun_std": "인할",
+   "strokes": 6,
+   "radical": "囗",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "원인",
+     "han": "原因"
+    },
+    {
+     "w": "인과",
+     "han": "因果"
+    },
+    {
+     "w": "요인",
+     "han": "要因"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イン"
+    ],
+    "kun": [
+     "よる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "原因",
+     "kana": "げんいん",
+     "ko": "원인"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (인→イン)",
+   "distract_hun": [
+    "악할",
+    "쌓을",
+    "복"
+   ],
+   "distract_eum": [
+    "음",
+    "은",
+    "잉"
+   ],
+   "note": "「인하다」 = 말미암다(어떤 일 때문에 생기다).",
+   "audio": "hanja/audio/c226.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(지ᄌᆞᆯ 인 — 말미암다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c227",
+   "k": "惡",
+   "hun": "악할",
+   "eum": "악",
+   "hun_std": "나쁠",
+   "alt": "미워할 오 — 증오(憎惡) · 혐오(嫌惡)",
+   "strokes": 12,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "악마",
+     "han": "惡魔"
+    },
+    {
+     "w": "선악",
+     "han": "善惡"
+    },
+    {
+     "w": "최악",
+     "han": "最惡"
+    }
+   ],
+   "ja": {
+    "on": [
+     "アク",
+     "オ"
+    ],
+    "kun": [
+     "わるい"
+    ],
+    "joyo": true,
+    "form": "悪",
+    "word": {
+     "jp": "最悪",
+     "kana": "さいあく",
+     "ko": "최악"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (악→アク)",
+   "distract_hun": [
+    "쌓을",
+    "복",
+    "인연"
+   ],
+   "distract_eum": [
+    "학",
+    "약",
+    "억"
+   ],
+   "note": "석봉본은 「모질 악」. 가락은 오늘 천자문에 흔한 「악할 악」, 교육용 대표 훈은 「나쁠 악」. 미워한다는 뜻일 땐 「오」로 읽는다. 일본 글자는 悪.",
+   "audio": "hanja/audio/c227.mp3",
+   "src": {
+    "hun": "edu1800(나쁠) · ws_seokbong(모딜 악 — 모질다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 悪 ← 惡) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c228",
+   "k": "積",
+   "hun": "쌓을",
+   "eum": "적",
+   "hun_std": "쌓을",
+   "strokes": 16,
+   "radical": "禾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "면적",
+     "han": "面積"
+    },
+    {
+     "w": "누적",
+     "han": "累積"
+    },
+    {
+     "w": "적금",
+     "han": "積金"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セキ"
+    ],
+    "kun": [
+     "つむ",
+     "つもる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "面積",
+     "kana": "めんせき",
+     "ko": "면적"
+    }
+   },
+   "ja_rule": "ㄱ받침 → キ (적→セキ)",
+   "distract_hun": [
+    "복",
+    "인연",
+    "착할"
+   ],
+   "distract_eum": [
+    "척",
+    "석",
+    "작"
+   ],
+   "audio": "hanja/audio/c228.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(사ᄒᆞᆯ 젹 — 쌓다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c229",
+   "k": "福",
+   "hun": "복",
+   "eum": "복",
+   "hun_std": "복",
+   "strokes": 14,
+   "radical": "示",
+   "radical_shape": "礻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "행복",
+     "han": "幸福"
+    },
+    {
+     "w": "축복",
+     "han": "祝福"
+    },
+    {
+     "w": "복지",
+     "han": "福祉"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "幸福",
+     "kana": "こうふく",
+     "ko": "행복"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (복→フク)",
+   "distract_hun": [
+    "인연",
+    "착할",
+    "자"
+   ],
+   "distract_eum": [
+    "보",
+    "폭",
+    "목"
+   ],
+   "audio": "hanja/audio/c229.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(복 복)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=14」 · 부수+나머지 획 (unihan 13 = 중국식) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c230",
+   "k": "緣",
+   "hun": "인연",
+   "eum": "연",
+   "hun_std": "인연",
+   "strokes": 15,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "인연",
+     "han": "因緣"
+    },
+    {
+     "w": "혈연",
+     "han": "血緣"
+    },
+    {
+     "w": "연분",
+     "han": "緣分"
+    }
+   ],
+   "ja": {
+    "on": [
+     "エン"
+    ],
+    "kun": [
+     "ふち"
+    ],
+    "joyo": true,
+    "form": "縁",
+    "word": {
+     "jp": "血縁",
+     "kana": "けつえん",
+     "ko": "혈연"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (연→エン)",
+   "distract_hun": [
+    "착할",
+    "경사",
+    "자"
+   ],
+   "distract_eum": [
+    "현",
+    "안",
+    "언"
+   ],
+   "note": "석봉본 「말미암을 연」. 이 구에선 「~에서 비롯된다」. 일본 글자는 縁.",
+   "audio": "hanja/audio/c230.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(말ᄆᆡ 연 — 말미암다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 縁 ← 緣) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c231",
+   "k": "善",
+   "hun": "착할",
+   "eum": "선",
+   "hun_std": "착할",
+   "strokes": 12,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "선악",
+     "han": "善惡"
+    },
+    {
+     "w": "개선",
+     "han": "改善"
+    },
+    {
+     "w": "최선",
+     "han": "最善"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゼン"
+    ],
+    "kun": [
+     "よい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "改善",
+     "kana": "かいぜん",
+     "ko": "개선"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (선→ゼン)",
+   "distract_hun": [
+    "경사",
+    "자",
+    "구슬"
+   ],
+   "distract_eum": [
+    "전",
+    "천",
+    "산"
+   ],
+   "note": "석봉본은 「어질 선」이나 仁(어질 인)과 겹쳐 교육용 대표 훈 「착할」을 씀.",
+   "audio": "hanja/audio/c231.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(어딜 션 — 어질다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c232",
+   "k": "慶",
+   "hun": "경사",
+   "eum": "경",
+   "hun_std": "경사",
+   "strokes": 15,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "경사",
+     "han": "慶事"
+    },
+    {
+     "w": "경축",
+     "han": "慶祝"
+    },
+    {
+     "w": "경조사",
+     "han": "慶弔事"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "慶事",
+     "kana": "けいじ",
+     "ko": "경사"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (경→ケイ)",
+   "distract_hun": [
+    "자",
+    "구슬",
+    "아닐"
+   ],
+   "distract_eum": [
+    "강",
+    "견",
+    "겸"
+   ],
+   "note": "「경사」 = 기쁘고 축하할 일.",
+   "audio": "hanja/audio/c232.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(경하 경 — 경하(慶賀))",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c233",
+   "k": "尺",
+   "hun": "자",
+   "eum": "척",
+   "hun_std": "자",
+   "strokes": 4,
+   "radical": "尸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "척도",
+     "han": "尺度"
+    },
+    {
+     "w": "축척",
+     "han": "縮尺"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シャク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "尺度",
+     "kana": "しゃくど",
+     "ko": "척도"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (척→シャク)",
+   "distract_hun": [
+    "구슬",
+    "아닐",
+    "보배"
+   ],
+   "distract_eum": [
+    "적",
+    "석",
+    "착"
+   ],
+   "note": "「자」 = 길이를 재는 단위(약 30cm) · 자막대기.",
+   "audio": "hanja/audio/c233.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(자 쳑)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c234",
+   "k": "璧",
+   "hun": "구슬",
+   "eum": "벽",
+   "hun_std": "구슬",
+   "strokes": 18,
+   "radical": "玉",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "완벽",
+     "han": "完璧"
+    },
+    {
+     "w": "쌍벽",
+     "han": "雙璧"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヘキ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "完璧",
+     "kana": "かんぺき",
+     "ko": "완벽"
+    }
+   },
+   "ja_rule": "ㄱ받침 → キ (벽→ヘキ)",
+   "distract_hun": [
+    "아닐",
+    "보배",
+    "마디"
+   ],
+   "distract_eum": [
+    "멱",
+    "박",
+    "별"
+   ],
+   "note": "옛 글(교육용 밖). 가운데 구멍이 뚫린 둥근 옥. 珠(구슬 주)와 훈이 같다. 완벽(完璧)은 「흠 없는 구슬」에서 온 말. 정본은 辟(임금 벽)이었으나 한국 판본 다섯이 모두 璧.",
+   "audio": "hanja/audio/c234.mp3",
+   "src": {
+    "hun": "ws_seokbong(구슬 벽) · wikt 璧(둥근 옥)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c235",
+   "k": "非",
+   "hun": "아닐",
+   "eum": "비",
+   "hun_std": "아닐",
+   "strokes": 8,
+   "radical": "非",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "비상",
+     "han": "非常"
+    },
+    {
+     "w": "시비",
+     "han": "是非"
+    },
+    {
+     "w": "비난",
+     "han": "非難"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "非常口",
+     "kana": "ひじょうぐち",
+     "ko": "비상구"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (비→ヒ)",
+   "distract_hun": [
+    "보배",
+    "마디",
+    "그늘"
+   ],
+   "distract_eum": [
+    "피",
+    "픽",
+    "보"
+   ],
+   "note": "不(아닐 불)·弗(아닐 불)·匪(아닐 비)와 훈이 같다. 匪(아닐 비)와는 훈음까지 같으니 글자 모양으로 가른다.",
+   "audio": "hanja/audio/c235.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(아닐 비)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c236",
+   "k": "寶",
+   "hun": "보배",
+   "eum": "보",
+   "hun_std": "보배",
+   "strokes": 20,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "보물",
+     "han": "寶物"
+    },
+    {
+     "w": "국보",
+     "han": "國寶"
+    },
+    {
+     "w": "보석",
+     "han": "寶石"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ホウ"
+    ],
+    "kun": [
+     "たから"
+    ],
+    "joyo": true,
+    "form": "宝",
+    "word": {
+     "jp": "宝石",
+     "kana": "ほうせき",
+     "ko": "보석"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "마디",
+    "그늘",
+    "이"
+   ],
+   "distract_eum": [
+    "복",
+    "포",
+    "모"
+   ],
+   "note": "일본 글자는 宝.",
+   "audio": "hanja/audio/c236.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(보ᄇᆡ 보)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 宝 ← 寶) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c237",
+   "k": "寸",
+   "hun": "마디",
+   "eum": "촌",
+   "hun_std": "마디",
+   "strokes": 3,
+   "radical": "寸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "촌수",
+     "han": "寸數"
+    },
+    {
+     "w": "삼촌",
+     "han": "三寸"
+    },
+    {
+     "w": "촌극",
+     "han": "寸劇"
+    }
+   ],
+   "ja": {
+    "on": [
+     "スン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "寸法",
+     "kana": "すんぽう",
+     "ko": "치수"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (촌→スン)",
+   "distract_hun": [
+    "그늘",
+    "이",
+    "다툴"
+   ],
+   "distract_eum": [
+    "존",
+    "손",
+    "춘"
+   ],
+   "note": "「마디」 = 한 치(약 3cm). 寸陰은 아주 짧은 시간. 節(마디 절)과 훈이 같다.",
+   "audio": "hanja/audio/c237.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄆᆞᄃᆡ 촌 — 마디)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c238",
+   "k": "陰",
+   "hun": "그늘",
+   "eum": "음",
+   "hun_std": "그늘",
+   "strokes": 11,
+   "radical": "阜",
+   "radical_shape": "⻖",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "음지",
+     "han": "陰地"
+    },
+    {
+     "w": "음력",
+     "han": "陰曆"
+    },
+    {
+     "w": "광음",
+     "han": "光陰"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イン"
+    ],
+    "kun": [
+     "かげ",
+     "かげる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "日陰",
+     "kana": "ひかげ",
+     "ko": "그늘 · 응달"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (음→イン)",
+   "distract_hun": [
+    "이",
+    "다툴",
+    "재앙"
+   ],
+   "distract_eum": [
+    "인",
+    "흠",
+    "임"
+   ],
+   "note": "이 구에선 「해 그림자 = 시간」(광음).",
+   "audio": "hanja/audio/c238.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(그늘 음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻖ 한국 셈 3 + 나머지 8 = 11 (unihan 10 · wikt 11) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c239",
+   "k": "是",
+   "hun": "이",
+   "eum": "시",
+   "hun_std": "옳을",
+   "strokes": 9,
+   "radical": "日",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "시비",
+     "han": "是非"
+    },
+    {
+     "w": "시정",
+     "han": "是正"
+    },
+    {
+     "w": "혹시",
+     "han": "或是"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゼ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "是非",
+     "kana": "ぜひ",
+     "ko": "꼭 · 부디"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "다툴",
+    "재앙",
+    "인할"
+   ],
+   "distract_eum": [
+    "지",
+    "치",
+    "식"
+   ],
+   "note": "가락은 석봉본 「이 시」(이것), 교육용 대표 훈은 「옳을 시」. 이 구 寸陰是競 의 是 는 「이것을」.",
+   "audio": "hanja/audio/c239.mp3",
+   "src": {
+    "hun": "ws_seokbong(잇 시 — 이것) · edu1800(옳을)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c240",
+   "k": "競",
+   "hun": "다툴",
+   "eum": "경",
+   "hun_std": "겨룰",
+   "strokes": 20,
+   "radical": "立",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "경쟁",
+     "han": "競爭"
+    },
+    {
+     "w": "경기",
+     "han": "競技"
+    },
+    {
+     "w": "경매",
+     "han": "競賣"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョウ",
+     "ケイ"
+    ],
+    "kun": [
+     "きそう",
+     "せる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "競争",
+     "kana": "きょうそう",
+     "ko": "경쟁"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (경→キョウ)",
+   "distract_hun": [
+    "재앙",
+    "인할",
+    "악할"
+   ],
+   "distract_eum": [
+    "강",
+    "견",
+    "겸"
+   ],
+   "note": "가락은 석봉본 「다툴 경」, 교육용 대표 훈은 「겨룰 경」.",
+   "audio": "hanja/audio/c240.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄃᆞ톨 경 — 다투다) · edu1800(겨룰)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "zhouyi_kun": "https://zh.wikisource.org/wiki/周易/坤 (「積善之家，必有餘慶；積不善之家，必有餘殃」)",
+  "huainanzi": "https://zh.wikisource.org/wiki/淮南子/原道訓 (「故聖人不貴尺之璧，而重寸之陰」)"
+ }
+}

@@ -1,0 +1,1000 @@
+{
+ "set": "cjm",
+ "day": 20,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p39",
+   "gu": [
+    "g77",
+    "g78"
+   ]
+  },
+  {
+   "id": "p40",
+   "gu": [
+    "g79",
+    "g80"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g77",
+   "han": "學優登仕",
+   "hunum": "배울 학 넉넉할 우 오를 등 벼슬할 사",
+   "eum": "학우등사",
+   "ko": "배움이 넉넉하면 벼슬에 오르고",
+   "rhyme": false,
+   "note": "『논어』 자장 「學而優則仕(배우고 여유가 있으면 벼슬한다)」에서 왔다.",
+   "src": "lunyu_zizhang2 · ws_trans·ws_kypark(소리 줄 학우등사) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g78",
+   "han": "攝職從政",
+   "hunum": "다스릴 섭 벼슬 직 좇을 종 정사 정",
+   "eum": "섭직종정",
+   "ko": "직책을 맡아 나랏일을 따른다",
+   "rhyme": true,
+   "note": "攝職은 직책을 맡음, 從政은 정치에 종사함.",
+   "src": "ws_trans·ws_kypark(소리 줄 섭직종정) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g79",
+   "han": "存以甘棠",
+   "hunum": "있을 존 써 이 달 감 아가위 당",
+   "eum": "존이감당",
+   "ko": "(소공은) 살아서는 팥배나무 아래에서 다스렸고",
+   "rhyme": false,
+   "note": "『시경』 소남 「甘棠」 「蔽芾甘棠 勿翦勿伐 召伯所茇(무성한 팥배나무를 자르지 마라, 소백께서 머무시던 곳이니)」 이야기.",
+   "src": "shijing_gantang · ws_trans·ws_kypark(소리 줄 존이감당) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g80",
+   "han": "去而益詠",
+   "hunum": "갈 거 말 이을 이 더할 익 읊을 영",
+   "eum": "거이익영",
+   "ko": "떠난 뒤에는 백성이 더욱 노래로 기렸다",
+   "rhyme": true,
+   "note": "소공이 떠난 뒤 백성이 그 나무를 아끼며 노래를 지어 불렀다는 말.",
+   "src": "shijing_gantang · ws_trans·ws_kypark(소리 줄 거이익영) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c305",
+   "k": "學",
+   "hun": "배울",
+   "eum": "학",
+   "hun_std": "배울",
+   "strokes": 16,
+   "radical": "子",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "학교",
+     "han": "學校"
+    },
+    {
+     "w": "과학",
+     "han": "科學"
+    },
+    {
+     "w": "학생",
+     "han": "學生"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ガク"
+    ],
+    "kun": [
+     "まなぶ"
+    ],
+    "joyo": true,
+    "form": "学",
+    "word": {
+     "jp": "学校",
+     "kana": "がっこう",
+     "ko": "학교"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク · ㅎ → カ·ガ행 (학→ガク)",
+   "distract_hun": [
+    "넉넉할",
+    "오를",
+    "벼슬할"
+   ],
+   "distract_eum": [
+    "악",
+    "혁",
+    "하"
+   ],
+   "note": "일본 글자는 学.",
+   "audio": "hanja/audio/c305.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄇᆡ홀 ᄒᆞᆨ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 学 ← 學) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c306",
+   "k": "優",
+   "hun": "넉넉할",
+   "eum": "우",
+   "hun_std": "넉넉할",
+   "strokes": 17,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "우수",
+     "han": "優秀"
+    },
+    {
+     "w": "우승",
+     "han": "優勝"
+    },
+    {
+     "w": "배우",
+     "han": "俳優"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ユウ"
+    ],
+    "kun": [
+     "やさしい",
+     "すぐれる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "優勝",
+     "kana": "ゆうしょう",
+     "ko": "우승"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "오를",
+    "벼슬할",
+    "다스릴"
+   ],
+   "distract_eum": [
+    "후",
+    "오",
+    "요"
+   ],
+   "note": "석봉본은 「나을 우」(낫다). 이 구 學優 는 「배움이 넉넉하면」이라 교육용 대표 훈을 씀.",
+   "audio": "hanja/audio/c306.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(나을 우 — 낫다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c307",
+   "k": "登",
+   "hun": "오를",
+   "eum": "등",
+   "hun_std": "오를",
+   "strokes": 12,
+   "radical": "癶",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "등산",
+     "han": "登山"
+    },
+    {
+     "w": "등장",
+     "han": "登場"
+    },
+    {
+     "w": "등록",
+     "han": "登錄"
+    }
+   ],
+   "ja": {
+    "on": [
+     "トウ",
+     "ト"
+    ],
+    "kun": [
+     "のぼる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "登山",
+     "kana": "とざん",
+     "ko": "등산"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (등→トウ)",
+   "distract_hun": [
+    "벼슬할",
+    "다스릴",
+    "벼슬"
+   ],
+   "distract_eum": [
+    "틈",
+    "사",
+    "섭"
+   ],
+   "audio": "hanja/audio/c307.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(오ᄅᆞᆯ 등)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c308",
+   "k": "仕",
+   "hun": "벼슬할",
+   "eum": "사",
+   "hun_std": "섬길",
+   "strokes": 5,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "봉사",
+     "han": "奉仕"
+    },
+    {
+     "w": "출사",
+     "han": "出仕"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [
+     "つかえる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "仕事",
+     "kana": "しごと",
+     "ko": "일 · 직업"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "다스릴",
+    "좇을",
+    "정사"
+   ],
+   "distract_eum": [
+    "자",
+    "차",
+    "서"
+   ],
+   "note": "석봉본은 「벼슬 사」. 職(벼슬 직)·爵(벼슬 작)과 겹치지 않게 가락은 「벼슬할 사」, 교육용 대표 훈은 「섬길 사」(事의 가락 훈 「섬길 사」와 같으니 글자로 가른다).",
+   "audio": "hanja/audio/c308.mp3",
+   "src": {
+    "hun": "ws_seokbong(벼슬 ᄉᆞ) · edu1800(섬길) · wikt 仕(벼슬하다, 섬기다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c309",
+   "k": "攝",
+   "hun": "다스릴",
+   "eum": "섭",
+   "hun_std": "다스릴",
+   "strokes": 21,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "섭취",
+     "han": "攝取"
+    },
+    {
+     "w": "섭씨",
+     "han": "攝氏"
+    },
+    {
+     "w": "섭정",
+     "han": "攝政"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セツ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "摂",
+    "word": {
+     "jp": "摂取",
+     "kana": "せっしゅ",
+     "ko": "섭취"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "벼슬",
+    "좇을",
+    "정사"
+   ],
+   "distract_eum": [
+    "접",
+    "첩",
+    "삽"
+   ],
+   "note": "석봉본은 「잡을 섭」이나 操(잡을 조)와 겹쳐 교육용 첫째 훈 「다스릴 섭」을 씀. 攝職은 「직책을 맡아 다스림」. 일본 글자는 摂.",
+   "audio": "hanja/audio/c309.mp3",
+   "src": {
+    "hun": "edu1800(다스릴/잡을) · ws_seokbong(자블 셥 — 잡다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈 · 摂 ← 攝) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c310",
+   "k": "職",
+   "hun": "벼슬",
+   "eum": "직",
+   "hun_std": "벼슬",
+   "strokes": 18,
+   "radical": "耳",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "직장",
+     "han": "職場"
+    },
+    {
+     "w": "취직",
+     "han": "就職"
+    },
+    {
+     "w": "직원",
+     "han": "職員"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "就職",
+     "kana": "しゅうしょく",
+     "ko": "취직"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (직→ショク)",
+   "distract_hun": [
+    "좇을",
+    "정사",
+    "있을"
+   ],
+   "distract_eum": [
+    "칙",
+    "식",
+    "즉"
+   ],
+   "note": "爵(벼슬 작)과 훈이 같다.",
+   "audio": "hanja/audio/c310.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(벼ᄉᆞᆯ 직)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c311",
+   "k": "從",
+   "hun": "좇을",
+   "eum": "종",
+   "hun_std": "좇을",
+   "strokes": 11,
+   "radical": "彳",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "복종",
+     "han": "服從"
+    },
+    {
+     "w": "종사",
+     "han": "從事"
+    },
+    {
+     "w": "순종",
+     "han": "順從"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジュウ"
+    ],
+    "kun": [
+     "したがう",
+     "したがえる"
+    ],
+    "joyo": true,
+    "form": "従",
+    "word": {
+     "jp": "服従",
+     "kana": "ふくじゅう",
+     "ko": "복종"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (종→ジュウ)",
+   "distract_hun": [
+    "정사",
+    "있을",
+    "써"
+   ],
+   "distract_eum": [
+    "존",
+    "총",
+    "송"
+   ],
+   "note": "「좇다」 = 따르다. 일본 글자는 従.",
+   "audio": "hanja/audio/c311.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(조ᄎᆞᆯ 죵)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 従 ← 從) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c312",
+   "k": "政",
+   "hun": "정사",
+   "eum": "정",
+   "hun_std": "정사",
+   "strokes": 9,
+   "radical": "攴",
+   "radical_shape": "攵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "정치",
+     "han": "政治"
+    },
+    {
+     "w": "정부",
+     "han": "政府"
+    },
+    {
+     "w": "행정",
+     "han": "行政"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セイ"
+    ],
+    "kun": [
+     "まつりごと"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "政治",
+     "kana": "せいじ",
+     "ko": "정치"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (정→セイ)",
+   "distract_hun": [
+    "있을",
+    "써",
+    "달"
+   ],
+   "distract_eum": [
+    "청",
+    "성",
+    "장"
+   ],
+   "note": "「정사」 = 나라를 다스리는 일.",
+   "audio": "hanja/audio/c312.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(셩ᄉᆞ 졍 — 정사(政事))",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c313",
+   "k": "存",
+   "hun": "있을",
+   "eum": "존",
+   "hun_std": "있을",
+   "strokes": 6,
+   "radical": "子",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "존재",
+     "han": "存在"
+    },
+    {
+     "w": "보존",
+     "han": "保存"
+    },
+    {
+     "w": "생존",
+     "han": "生存"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソン",
+     "ゾン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "保存",
+     "kana": "ほぞん",
+     "ko": "보존"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (존→ソン)",
+   "distract_hun": [
+    "써",
+    "달",
+    "아가위"
+   ],
+   "distract_eum": [
+    "종",
+    "촌",
+    "손"
+   ],
+   "note": "在(있을 재)와 훈이 같다.",
+   "audio": "hanja/audio/c313.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(이실 존)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c314",
+   "k": "以",
+   "hun": "써",
+   "eum": "이",
+   "hun_std": "써",
+   "strokes": 5,
+   "radical": "人",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "이상",
+     "han": "以上"
+    },
+    {
+     "w": "이하",
+     "han": "以下"
+    },
+    {
+     "w": "이전",
+     "han": "以前"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "以上",
+     "kana": "いじょう",
+     "ko": "이상"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (이→イ)",
+   "distract_hun": [
+    "달",
+    "아가위",
+    "갈"
+   ],
+   "distract_eum": [
+    "익",
+    "히",
+    "의"
+   ],
+   "note": "「써」 = ~로써(수단 · 까닭).",
+   "audio": "hanja/audio/c314.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄡᅥ 이)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=5」 · 부수+나머지 획 (unihan 4 = 중국식)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c315",
+   "k": "甘",
+   "hun": "달",
+   "eum": "감",
+   "hun_std": "달",
+   "strokes": 5,
+   "radical": "甘",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "감초",
+     "han": "甘草"
+    },
+    {
+     "w": "감미",
+     "han": "甘味"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン"
+    ],
+    "kun": [
+     "あまい",
+     "あまえる",
+     "あまやかす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "甘味",
+     "kana": "かんみ",
+     "ko": "단맛"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (감→カン)",
+   "distract_hun": [
+    "아가위",
+    "갈",
+    "더할"
+   ],
+   "distract_eum": [
+    "검",
+    "겸",
+    "간"
+   ],
+   "note": "「달다」 = 맛이 달다.",
+   "audio": "hanja/audio/c315.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄃᆞᆯ 감)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c316",
+   "k": "棠",
+   "hun": "아가위",
+   "eum": "당",
+   "hun_std": "아가위",
+   "strokes": 12,
+   "radical": "木",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "トウ",
+     "ドウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (당→トウ)",
+   "distract_hun": [
+    "갈",
+    "더할",
+    "읊을"
+   ],
+   "distract_eum": [
+    "탕",
+    "단",
+    "담"
+   ],
+   "note": "옛 글(교육용 밖). 甘棠은 팥배나무(아가위 무리). 주나라 소공이 이 나무 아래서 백성을 돌봤다는 『시경』 이야기.",
+   "audio": "hanja/audio/c316.mp3",
+   "src": {
+    "hun": "wikt 棠(아가위) · ws_seokbong(아가외 당)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c317",
+   "k": "去",
+   "hun": "갈",
+   "eum": "거",
+   "hun_std": "갈",
+   "strokes": 5,
+   "radical": "厶",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "과거",
+     "han": "過去"
+    },
+    {
+     "w": "제거",
+     "han": "除去"
+    },
+    {
+     "w": "거래",
+     "han": "去來"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョ",
+     "コ"
+    ],
+    "kun": [
+     "さる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "過去",
+     "kana": "かこ",
+     "ko": "과거"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (거→キョ)",
+   "distract_hun": [
+    "더할",
+    "읊을",
+    "배울"
+   ],
+   "distract_eum": [
+    "가",
+    "각",
+    "갹"
+   ],
+   "note": "往(갈 왕)·之(갈 지)와 훈이 같다.",
+   "audio": "hanja/audio/c317.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(갈 거)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c318",
+   "k": "而",
+   "hun": "말 이을",
+   "eum": "이",
+   "hun_std": "말 이을",
+   "strokes": 6,
+   "radical": "而",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "이립",
+     "han": "而立"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジ",
+     "ニ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (이→ジ)",
+   "distract_hun": [
+    "더할",
+    "읊을",
+    "배울"
+   ],
+   "distract_eum": [
+    "익",
+    "히",
+    "의"
+   ],
+   "note": "앞뒤 말을 잇는 글자(그리고 · ~하여도). 교육용 글자지만 오늘 한국어 낱말은 이립(서른 살) 정도뿐.",
+   "audio": "hanja/audio/c318.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(말리을 이)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c319",
+   "k": "益",
+   "hun": "더할",
+   "eum": "익",
+   "hun_std": "더할",
+   "strokes": 10,
+   "radical": "皿",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "이익",
+     "han": "利益"
+    },
+    {
+     "w": "수익",
+     "han": "收益"
+    },
+    {
+     "w": "공익",
+     "han": "公益"
+    }
+   ],
+   "ja": {
+    "on": [
+     "エキ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "利益",
+     "kana": "りえき",
+     "ko": "이익"
+    }
+   },
+   "ja_rule": "ㄱ받침 → キ (익→エキ)",
+   "distract_hun": [
+    "읊을",
+    "배울",
+    "넉넉할"
+   ],
+   "distract_eum": [
+    "이",
+    "일",
+    "입"
+   ],
+   "note": "이 구에선 「더욱」.",
+   "audio": "hanja/audio/c319.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(더을 익)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c320",
+   "k": "詠",
+   "hun": "읊을",
+   "eum": "영",
+   "hun_std": "읊을",
+   "strokes": 12,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "영탄",
+     "han": "詠歎"
+    },
+    {
+     "w": "음영",
+     "han": "吟詠"
+    }
+   ],
+   "ja": {
+    "on": [
+     "エイ"
+    ],
+    "kun": [
+     "よむ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "詠嘆",
+     "kana": "えいたん",
+     "ko": "영탄"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (영→エイ)",
+   "distract_hun": [
+    "배울",
+    "넉넉할",
+    "오를"
+   ],
+   "distract_eum": [
+    "형",
+    "앙",
+    "양"
+   ],
+   "note": "「읊다」 = 시를 소리 내어 노래하듯 외다.",
+   "audio": "hanja/audio/c320.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(으플 영)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "shijing_gantang": "https://zh.wikisource.org/wiki/詩經/甘棠 (「蔽芾甘棠，勿翦勿伐，召伯所茇」)",
+  "lunyu_zizhang2": "https://zh.wikisource.org/wiki/論語/子張第十九 (「仕而優則學，學而優則仕」)"
+ }
+}

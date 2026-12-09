@@ -1,0 +1,958 @@
+{
+ "set": "cjm",
+ "day": 28,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p55",
+   "gu": [
+    "g109",
+    "g110"
+   ]
+  },
+  {
+   "id": "p56",
+   "gu": [
+    "g111",
+    "g112"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g109",
+   "han": "圖寫禽獸",
+   "hunum": "그림 도 베낄 사 날짐승 금 짐승 수",
+   "eum": "도사금수",
+   "ko": "날짐승과 길짐승을 그려 놓았고",
+   "rhyme": false,
+   "note": "궁궐 벽에 새와 짐승을 그렸다는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 도사금수) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g110",
+   "han": "畫綵仙靈",
+   "hunum": "그림 화 채색 채 신선 선 신령 령",
+   "eum": "화채선령",
+   "ko": "신선과 신령을 채색하여 그렸다",
+   "rhyme": true,
+   "note": "畫綵는 빛깔을 칠해 그림.",
+   "src": "ws_trans·ws_kypark(소리 줄 화채선령) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g111",
+   "han": "丙舍傍啓",
+   "hunum": "남녘 병 집 사 곁 방 열 계",
+   "eum": "병사방계",
+   "ko": "곁채(병사)의 문은 곁으로 열려 있고",
+   "rhyme": false,
+   "note": "丙舍는 궁궐 정전 곁의 셋째 집.",
+   "src": "ws_trans·ws_kypark(소리 줄 병사방계) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g112",
+   "han": "甲帳對楹",
+   "hunum": "갑옷 갑 장막 장 대할 대 기둥 영",
+   "eum": "갑장대영",
+   "ko": "화려한 휘장(갑장)이 기둥을 마주하고 있다",
+   "rhyme": true,
+   "note": "甲帳은 한나라 무제가 보석으로 꾸몄다고 전하는 첫째 휘장. 楹은 기둥.",
+   "src": "ws_trans·ws_kypark(소리 줄 갑장대영) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c433",
+   "k": "圖",
+   "hun": "그림",
+   "eum": "도",
+   "hun_std": "그림",
+   "strokes": 14,
+   "radical": "囗",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "지도",
+     "han": "地圖"
+    },
+    {
+     "w": "의도",
+     "han": "意圖"
+    },
+    {
+     "w": "도서",
+     "han": "圖書"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ズ",
+     "ト"
+    ],
+    "kun": [
+     "はかる"
+    ],
+    "joyo": true,
+    "form": "図",
+    "word": {
+     "jp": "地図",
+     "kana": "ちず",
+     "ko": "지도"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "베낄",
+    "날짐승",
+    "짐승"
+   ],
+   "distract_eum": [
+    "토",
+    "두",
+    "독"
+   ],
+   "note": "畫(그림 화)와 훈이 같다. 일본 글자는 図.",
+   "audio": "hanja/audio/c433.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(그림 도)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 図 ← 圖) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c434",
+   "k": "寫",
+   "hun": "베낄",
+   "eum": "사",
+   "hun_std": "베낄",
+   "strokes": 15,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "묘사",
+     "han": "描寫"
+    },
+    {
+     "w": "복사",
+     "han": "複寫"
+    },
+    {
+     "w": "사본",
+     "han": "寫本"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シャ"
+    ],
+    "kun": [
+     "うつす",
+     "うつる"
+    ],
+    "joyo": true,
+    "form": "写",
+    "word": {
+     "jp": "描写",
+     "kana": "びょうしゃ",
+     "ko": "묘사"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (사→シャ)",
+   "distract_hun": [
+    "날짐승",
+    "짐승",
+    "채색"
+   ],
+   "distract_eum": [
+    "자",
+    "차",
+    "서"
+   ],
+   "note": "이 구에선 「그리다」. 일본 글자는 写.",
+   "audio": "hanja/audio/c434.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(슬 샤)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 写 ← 寫) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c435",
+   "k": "禽",
+   "hun": "날짐승",
+   "eum": "금",
+   "hun_std": "날짐승",
+   "strokes": 13,
+   "radical": "禸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "가금",
+     "han": "家禽"
+    },
+    {
+     "w": "맹금",
+     "han": "猛禽"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅁ받침 → ン (금→キン)",
+   "distract_hun": [
+    "그림",
+    "채색",
+    "신선"
+   ],
+   "distract_eum": [
+    "김",
+    "근",
+    "긍"
+   ],
+   "note": "석봉본은 「새 금」이나 鳥(새 조)와 겹쳐 교육용 대표 훈 「날짐승 금」을 씀.",
+   "audio": "hanja/audio/c435.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(새 금)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=13」 · 부수+나머지 획 (unihan 12 = 중국식)",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c436",
+   "k": "獸",
+   "hun": "짐승",
+   "eum": "수",
+   "hun_std": "짐승",
+   "strokes": 19,
+   "radical": "犬",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "맹수",
+     "han": "猛獸"
+    },
+    {
+     "w": "야수",
+     "han": "野獸"
+    },
+    {
+     "w": "수의사",
+     "han": "獸醫師"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジュウ"
+    ],
+    "kun": [
+     "けもの"
+    ],
+    "joyo": true,
+    "form": "獣",
+    "word": {
+     "jp": "怪獣",
+     "kana": "かいじゅう",
+     "ko": "괴수"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "그림",
+    "채색",
+    "신선"
+   ],
+   "distract_eum": [
+    "주",
+    "추",
+    "소"
+   ],
+   "note": "일본 글자는 獣.",
+   "audio": "hanja/audio/c436.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(즘승 슈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 獣 ← 獸) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c437",
+   "k": "畫",
+   "hun": "그림",
+   "eum": "화",
+   "hun_std": "그림",
+   "strokes": 12,
+   "radical": "田",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "화가",
+     "han": "畫家"
+    },
+    {
+     "w": "화면",
+     "han": "畫面"
+    },
+    {
+     "w": "만화",
+     "han": "漫畫"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ガ",
+     "カク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "画",
+    "word": {
+     "jp": "漫画",
+     "kana": "まんが",
+     "ko": "만화"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ·ガ행 (화→ガ)",
+   "distract_hun": [
+    "신선",
+    "신령",
+    "남녘"
+   ],
+   "distract_eum": [
+    "와",
+    "회",
+    "휘"
+   ],
+   "note": "「그을 획」으로도 읽는다(계획 計畫). 석봉·광주본은 畵 꼴이나 한국 정자(교육용 1800)는 畫(12-09). 圖(그림 도)와 훈이 같다. 일본 글자는 画.",
+   "audio": "hanja/audio/c437.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(그림 화) · 글자: 석봉 畵 → 정본 畫 (모양 차이 → 한국 정자: 교육용 1800 畫(그림 화))",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 画 ← 畫) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c438",
+   "k": "綵",
+   "hun": "채색",
+   "eum": "채",
+   "hun_std": "비단",
+   "strokes": 14,
+   "radical": "糸",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "サイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (채→サイ)",
+   "distract_hun": [
+    "신선",
+    "신령",
+    "남녘"
+   ],
+   "distract_eum": [
+    "재",
+    "새",
+    "체"
+   ],
+   "note": "옛 글(교육용 밖). 여러 빛깔로 물들인 비단. 정본은 彩(채색 채)였으나 한국 판본 넷이 綵(12-09).",
+   "audio": "hanja/audio/c438.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄎᆡᄉᆡᆨ ᄎᆡ — 채색) · 직접(비단 — 한자 사전 대표 훈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c439",
+   "k": "仙",
+   "hun": "신선",
+   "eum": "선",
+   "hun_std": "신선",
+   "strokes": 5,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "신선",
+     "han": "神仙"
+    },
+    {
+     "w": "선녀",
+     "han": "仙女"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "仙人",
+     "kana": "せんにん",
+     "ko": "신선"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (선→セン)",
+   "distract_hun": [
+    "남녘",
+    "집",
+    "곁"
+   ],
+   "distract_eum": [
+    "전",
+    "천",
+    "산"
+   ],
+   "audio": "hanja/audio/c439.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(션인 션 — 선인)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c440",
+   "k": "靈",
+   "hun": "신령",
+   "eum": "령",
+   "hun_std": "신령",
+   "strokes": 24,
+   "radical": "雨",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "영혼",
+     "han": "靈魂"
+    },
+    {
+     "w": "유령",
+     "han": "幽靈"
+    }
+   ],
+   "ja": {
+    "on": [
+     "レイ",
+     "リョウ"
+    ],
+    "kun": [
+     "たま"
+    ],
+    "joyo": true,
+    "form": "霊",
+    "word": {
+     "jp": "幽霊",
+     "kana": "ゆうれい",
+     "ko": "유령"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (령→レイ)",
+   "distract_hun": [
+    "남녘",
+    "집",
+    "곁"
+   ],
+   "distract_eum": [
+    "녕",
+    "랑",
+    "량"
+   ],
+   "note": "일본 글자는 霊.",
+   "audio": "hanja/audio/c440.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(녕ᄒᆞᆯ 녕 — 신령하다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 霊 ← 靈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c441",
+   "k": "丙",
+   "hun": "남녘",
+   "eum": "병",
+   "hun_std": "남녘",
+   "strokes": 5,
+   "radical": "一",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "병자호란",
+     "han": "丙子胡亂"
+    },
+    {
+     "w": "병인양요",
+     "han": "丙寅洋擾"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヘイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "甲乙丙",
+     "kana": "こうおつへい",
+     "ko": "갑을병"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (병→ヘイ)",
+   "distract_hun": [
+    "집",
+    "곁",
+    "열"
+   ],
+   "distract_eum": [
+    "방",
+    "평",
+    "명"
+   ],
+   "note": "천간의 셋째. 이 구 丙舍는 궁궐의 곁채(셋째 집).",
+   "audio": "hanja/audio/c441.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(남녁 병)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c442",
+   "k": "舍",
+   "hun": "집",
+   "eum": "사",
+   "hun_std": "집",
+   "strokes": 8,
+   "radical": "舌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "기숙사",
+     "han": "寄宿舍"
+    },
+    {
+     "w": "청사",
+     "han": "廳舍"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シャ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "舎",
+    "word": {
+     "jp": "校舎",
+     "kana": "こうしゃ",
+     "ko": "교사(학교 건물)"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (사→シャ)",
+   "distract_hun": [
+    "곁",
+    "열",
+    "갑옷"
+   ],
+   "distract_eum": [
+    "자",
+    "차",
+    "서"
+   ],
+   "note": "宮(집 궁)과 훈이 같다. 일본 글자는 舎.",
+   "audio": "hanja/audio/c442.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(집 샤)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 舎 ← 舍) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c443",
+   "k": "傍",
+   "hun": "곁",
+   "eum": "방",
+   "hun_std": "곁",
+   "strokes": 12,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "방관",
+     "han": "傍觀"
+    },
+    {
+     "w": "방청",
+     "han": "傍聽"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ボウ"
+    ],
+    "kun": [
+     "かたわら"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "傍観",
+     "kana": "ぼうかん",
+     "ko": "방관"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (방→ボウ)",
+   "distract_hun": [
+    "열",
+    "갑옷",
+    "장막"
+   ],
+   "distract_eum": [
+    "병",
+    "망",
+    "반"
+   ],
+   "audio": "hanja/audio/c443.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(겯 방)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c444",
+   "k": "啓",
+   "hun": "열",
+   "eum": "계",
+   "hun_std": "열",
+   "strokes": 11,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "계몽",
+     "han": "啓蒙"
+    },
+    {
+     "w": "계발",
+     "han": "啓發"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "啓発",
+     "kana": "けいはつ",
+     "ko": "계발"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅔ → エイ (계→ケイ)",
+   "distract_hun": [
+    "갑옷",
+    "장막",
+    "대할"
+   ],
+   "distract_eum": [
+    "개",
+    "게",
+    "객"
+   ],
+   "note": "정본은 啟 꼴이었으나 한국 정자 啓(12-09).",
+   "audio": "hanja/audio/c444.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(열 계)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c445",
+   "k": "甲",
+   "hun": "갑옷",
+   "eum": "갑",
+   "hun_std": "갑옷",
+   "strokes": 5,
+   "radical": "田",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "회갑",
+     "han": "回甲"
+    },
+    {
+     "w": "갑판",
+     "han": "甲板"
+    },
+    {
+     "w": "갑부",
+     "han": "甲富"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ",
+     "カン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "甲板",
+     "kana": "かんぱん",
+     "ko": "갑판"
+    }
+   },
+   "ja_rule": "ㅂ받침 → ウ (갑→コウ)",
+   "distract_hun": [
+    "장막",
+    "대할",
+    "기둥"
+   ],
+   "distract_eum": [
+    "겁",
+    "각",
+    "갹"
+   ],
+   "note": "천간의 첫째(갑을병정의 갑). 이 구 甲帳은 한 무제가 보석으로 꾸몄다고 전하는 첫째 휘장.",
+   "audio": "hanja/audio/c445.mp3",
+   "src": {
+    "hun": "wikt 甲(갑옷, 첫째 천간) · ws_seokbong(갑 갑) · 직접(갑옷 — 한자 사전 대표 훈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c446",
+   "k": "帳",
+   "hun": "장막",
+   "eum": "장",
+   "hun_std": "장막",
+   "strokes": 11,
+   "radical": "巾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "장부",
+     "han": "帳簿"
+    },
+    {
+     "w": "통장",
+     "han": "通帳"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "手帳",
+     "kana": "てちょう",
+     "ko": "수첩"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (장→チョウ)",
+   "distract_hun": [
+    "대할",
+    "기둥",
+    "그림"
+   ],
+   "distract_eum": [
+    "창",
+    "상",
+    "정"
+   ],
+   "audio": "hanja/audio/c446.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(댱 댱)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c447",
+   "k": "對",
+   "hun": "대할",
+   "eum": "대",
+   "hun_std": "대할",
+   "strokes": 14,
+   "radical": "寸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "대답",
+     "han": "對答"
+    },
+    {
+     "w": "반대",
+     "han": "反對"
+    },
+    {
+     "w": "대화",
+     "han": "對話"
+    }
+   ],
+   "ja": {
+    "on": [
+     "タイ",
+     "ツイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "対",
+    "word": {
+     "jp": "反対",
+     "kana": "はんたい",
+     "ko": "반대"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (대→タイ)",
+   "distract_hun": [
+    "기둥",
+    "그림",
+    "베낄"
+   ],
+   "distract_eum": [
+    "태",
+    "댁",
+    "택"
+   ],
+   "note": "석봉본은 「대답 대」. 일본 글자는 対.",
+   "audio": "hanja/audio/c447.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄃᆡ답 ᄃᆡ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 対 ← 對) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c448",
+   "k": "楹",
+   "hun": "기둥",
+   "eum": "영",
+   "hun_std": "기둥",
+   "strokes": 13,
+   "radical": "木",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "エイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → イ (영→エイ)",
+   "distract_hun": [
+    "그림",
+    "베낄",
+    "날짐승"
+   ],
+   "distract_eum": [
+    "형",
+    "앙",
+    "양"
+   ],
+   "note": "옛 글(교육용 밖). 집 앞쪽의 둥근 기둥.",
+   "audio": "hanja/audio/c448.mp3",
+   "src": {
+    "hun": "ws_seokbong(기동 영 — 기둥)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

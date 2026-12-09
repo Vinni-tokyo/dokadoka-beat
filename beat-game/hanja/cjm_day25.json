@@ -1,0 +1,1034 @@
+{
+ "set": "cjm",
+ "day": 25,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p49",
+   "gu": [
+    "g97",
+    "g98"
+   ]
+  },
+  {
+   "id": "p50",
+   "gu": [
+    "g99",
+    "g100"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g97",
+   "han": "性靜情逸",
+   "hunum": "성품 성 고요할 정 뜻 정 편안할 일",
+   "eum": "성정정일",
+   "ko": "성품이 고요하면 마음이 편안하고",
+   "rhyme": false,
+   "note": "性은 타고난 바탕, 情은 마음의 움직임.",
+   "src": "ws_trans·ws_kypark(소리 줄 성정정일) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g98",
+   "han": "心動神疲",
+   "hunum": "마음 심 움직일 동 귀신 신 지칠 피",
+   "eum": "심동신피",
+   "ko": "마음이 흔들리면 정신이 지친다",
+   "rhyme": true,
+   "note": "앞 구와 짝.",
+   "src": "ws_trans·ws_kypark(소리 줄 심동신피) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g99",
+   "han": "守眞志滿",
+   "hunum": "지킬 수 참 진 뜻 지 찰 만",
+   "eum": "수진지만",
+   "ko": "참됨을 지키면 뜻이 가득 차고",
+   "rhyme": false,
+   "note": "眞은 참된 본성.",
+   "src": "ws_trans·ws_kypark(소리 줄 수진지만) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g100",
+   "han": "逐物意移",
+   "hunum": "쫓을 축 물건 물 뜻 의 옮길 이",
+   "eum": "축물의이",
+   "ko": "물건(욕심)을 쫓으면 뜻이 옮겨 간다",
+   "rhyme": true,
+   "note": "바깥 물건을 탐내면 마음이 흔들린다는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 축물의이) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c385",
+   "k": "性",
+   "hun": "성품",
+   "eum": "성",
+   "hun_std": "성품",
+   "strokes": 8,
+   "radical": "心",
+   "radical_shape": "忄",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "성격",
+     "han": "性格"
+    },
+    {
+     "w": "성질",
+     "han": "性質"
+    },
+    {
+     "w": "남성",
+     "han": "男性"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セイ",
+     "ショウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "性格",
+     "kana": "せいかく",
+     "ko": "성격"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (성→セイ)",
+   "distract_hun": [
+    "고요할",
+    "뜻",
+    "편안할"
+   ],
+   "distract_eum": [
+    "정",
+    "청",
+    "상"
+   ],
+   "audio": "hanja/audio/c385.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(셩 셩)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c386",
+   "k": "靜",
+   "hun": "고요할",
+   "eum": "정",
+   "hun_std": "고요할",
+   "strokes": 16,
+   "radical": "靑",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "냉정",
+     "han": "冷靜"
+    },
+    {
+     "w": "정숙",
+     "han": "靜肅"
+    },
+    {
+     "w": "안정",
+     "han": "安靜"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セイ"
+    ],
+    "kun": [
+     "しず",
+     "しずか",
+     "しずまる",
+     "しずめる"
+    ],
+    "joyo": true,
+    "form": "静",
+    "word": {
+     "jp": "冷静",
+     "kana": "れいせい",
+     "ko": "냉정"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (정→セイ)",
+   "distract_hun": [
+    "마음",
+    "움직일",
+    "귀신"
+   ],
+   "distract_eum": [
+    "성",
+    "청",
+    "장"
+   ],
+   "note": "일본 글자는 静.",
+   "audio": "hanja/audio/c386.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(고요ᄒᆞᆯ 졍)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 静 ← 靜) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c387",
+   "k": "情",
+   "hun": "뜻",
+   "eum": "정",
+   "hun_std": "뜻",
+   "strokes": 11,
+   "radical": "心",
+   "radical_shape": "忄",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "감정",
+     "han": "感情"
+    },
+    {
+     "w": "정보",
+     "han": "情報"
+    },
+    {
+     "w": "인정",
+     "han": "人情"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジョウ"
+    ],
+    "kun": [
+     "なさけ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "感情",
+     "kana": "かんじょう",
+     "ko": "감정"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (정→ジョウ)",
+   "distract_hun": [
+    "편안할",
+    "움직일",
+    "귀신"
+   ],
+   "distract_eum": [
+    "성",
+    "청",
+    "장"
+   ],
+   "note": "志(뜻 지)·意(뜻 의)와 훈이 같다 — 情은 「마음 · 느낌」 쪽.",
+   "audio": "hanja/audio/c387.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄠᅳᆮ 졍)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c388",
+   "k": "逸",
+   "hun": "편안할",
+   "eum": "일",
+   "hun_std": "편안할",
+   "strokes": 12,
+   "radical": "辵",
+   "radical_shape": "⻌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "안일",
+     "han": "安逸"
+    },
+    {
+     "w": "일화",
+     "han": "逸話"
+    },
+    {
+     "w": "일탈",
+     "han": "逸脫"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イツ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "逸話",
+     "kana": "いつわ",
+     "ko": "일화"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (일→イツ)",
+   "distract_hun": [
+    "마음",
+    "움직일",
+    "귀신"
+   ],
+   "distract_eum": [
+    "이",
+    "힐",
+    "을"
+   ],
+   "note": "「달아나다 · 뛰어나다」 뜻도 있다(일탈·일품).",
+   "audio": "hanja/audio/c388.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(편안ᄒᆞᆯ 일)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻌ 한국 셈 4 + 나머지 8 = 12 (unihan 11 · wikt 12) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c389",
+   "k": "心",
+   "hun": "마음",
+   "eum": "심",
+   "hun_std": "마음",
+   "strokes": 4,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "중심",
+     "han": "中心"
+    },
+    {
+     "w": "심리",
+     "han": "心理"
+    },
+    {
+     "w": "관심",
+     "han": "關心"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シン"
+    ],
+    "kun": [
+     "こころ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "中心",
+     "kana": "ちゅうしん",
+     "ko": "중심"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (심→シン)",
+   "distract_hun": [
+    "움직일",
+    "귀신",
+    "지칠"
+   ],
+   "distract_eum": [
+    "신",
+    "짐",
+    "침"
+   ],
+   "audio": "hanja/audio/c389.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄆᆞᄋᆞᆷ 심)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c390",
+   "k": "動",
+   "hun": "움직일",
+   "eum": "동",
+   "hun_std": "움직일",
+   "strokes": 11,
+   "radical": "力",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "운동",
+     "han": "運動"
+    },
+    {
+     "w": "활동",
+     "han": "活動"
+    },
+    {
+     "w": "감동",
+     "han": "感動"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ドウ"
+    ],
+    "kun": [
+     "うごく",
+     "うごかす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "運動",
+     "kana": "うんどう",
+     "ko": "운동"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (동→ドウ)",
+   "distract_hun": [
+    "귀신",
+    "지칠",
+    "지킬"
+   ],
+   "distract_eum": [
+    "통",
+    "돈",
+    "퉁"
+   ],
+   "audio": "hanja/audio/c390.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(뮐 동 — 움직이다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c391",
+   "k": "神",
+   "hun": "귀신",
+   "eum": "신",
+   "hun_std": "귀신",
+   "strokes": 10,
+   "radical": "示",
+   "radical_shape": "礻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "정신",
+     "han": "精神"
+    },
+    {
+     "w": "신화",
+     "han": "神話"
+    },
+    {
+     "w": "신비",
+     "han": "神秘"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シン",
+     "ジン"
+    ],
+    "kun": [
+     "かみ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "神話",
+     "kana": "しんわ",
+     "ko": "신화"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (신→シン)",
+   "distract_hun": [
+    "지칠",
+    "지킬",
+    "참"
+   ],
+   "distract_eum": [
+    "진",
+    "친",
+    "심"
+   ],
+   "note": "석봉본은 「신령 신」이나 靈(신령 령)과 겹쳐 교육용 대표 훈 「귀신 신」을 씀. 이 구에선 「정신」.",
+   "audio": "hanja/audio/c391.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(신령 신)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=10」 · 부수+나머지 획 (unihan 9 = 중국식) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c392",
+   "k": "疲",
+   "hun": "지칠",
+   "eum": "피",
+   "hun_std": "지칠",
+   "strokes": 10,
+   "radical": "疒",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "피로",
+     "han": "疲勞"
+    },
+    {
+     "w": "피곤",
+     "han": "疲困"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒ"
+    ],
+    "kun": [
+     "つかれる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "疲労",
+     "kana": "ひろう",
+     "ko": "피로"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (피→ヒ)",
+   "distract_hun": [
+    "지킬",
+    "참",
+    "뜻"
+   ],
+   "distract_eum": [
+    "비",
+    "미",
+    "픽"
+   ],
+   "audio": "hanja/audio/c392.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄀᆞᆺᄇᆞᆯ 피 — 가쁘다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c393",
+   "k": "守",
+   "hun": "지킬",
+   "eum": "수",
+   "hun_std": "지킬",
+   "strokes": 6,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "수비",
+     "han": "守備"
+    },
+    {
+     "w": "보수",
+     "han": "保守"
+    },
+    {
+     "w": "준수",
+     "han": "遵守"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュ"
+    ],
+    "kun": [
+     "まもる",
+     "もり"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "保守",
+     "kana": "ほしゅ",
+     "ko": "보수"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (수→シュ)",
+   "distract_hun": [
+    "참",
+    "뜻",
+    "찰"
+   ],
+   "distract_eum": [
+    "축",
+    "주",
+    "추"
+   ],
+   "audio": "hanja/audio/c393.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(디킐 슈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c394",
+   "k": "眞",
+   "hun": "참",
+   "eum": "진",
+   "hun_std": "참",
+   "strokes": 10,
+   "radical": "目",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "진실",
+     "han": "眞實"
+    },
+    {
+     "w": "사진",
+     "han": "寫眞"
+    },
+    {
+     "w": "진리",
+     "han": "眞理"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シン"
+    ],
+    "kun": [
+     "ま"
+    ],
+    "joyo": true,
+    "form": "真",
+    "word": {
+     "jp": "写真",
+     "kana": "しゃしん",
+     "ko": "사진"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (진→シン)",
+   "distract_hun": [
+    "뜻",
+    "찰",
+    "쫓을"
+   ],
+   "distract_eum": [
+    "심",
+    "친",
+    "신"
+   ],
+   "note": "정본은 真 꼴이었으나 한국 정자 眞(12-09). 일본 글자는 真.",
+   "audio": "hanja/audio/c394.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄎᆞᆷ 진)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 真 ← 眞) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c395",
+   "k": "志",
+   "hun": "뜻",
+   "eum": "지",
+   "hun_std": "뜻",
+   "strokes": 7,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "의지",
+     "han": "意志"
+    },
+    {
+     "w": "지원",
+     "han": "志願"
+    },
+    {
+     "w": "동지",
+     "han": "同志"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [
+     "こころざす",
+     "こころざし"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "志望",
+     "kana": "しぼう",
+     "ko": "지망"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (지→シ)",
+   "distract_hun": [
+    "찰",
+    "쫓을",
+    "물건"
+   ],
+   "distract_eum": [
+    "치",
+    "시",
+    "직"
+   ],
+   "note": "정본은 誌(기록할 지)였으나 한국 판본 다섯이 모두 志(12-09).",
+   "audio": "hanja/audio/c395.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄠᅳᆮ 지)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c396",
+   "k": "滿",
+   "hun": "찰",
+   "eum": "만",
+   "hun_std": "찰",
+   "strokes": 14,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "만족",
+     "han": "滿足"
+    },
+    {
+     "w": "불만",
+     "han": "不滿"
+    },
+    {
+     "w": "만점",
+     "han": "滿點"
+    }
+   ],
+   "ja": {
+    "on": [
+     "マン"
+    ],
+    "kun": [
+     "みちる",
+     "みたす"
+    ],
+    "joyo": true,
+    "form": "満",
+    "word": {
+     "jp": "満足",
+     "kana": "まんぞく",
+     "ko": "만족"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (만→マン)",
+   "distract_hun": [
+    "쫓을",
+    "물건",
+    "뜻"
+   ],
+   "distract_eum": [
+    "반",
+    "판",
+    "면"
+   ],
+   "note": "일본 글자는 満.",
+   "audio": "hanja/audio/c396.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄎᆞᆯ 만)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈 · 満 ← 滿) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c397",
+   "k": "逐",
+   "hun": "쫓을",
+   "eum": "축",
+   "hun_std": "쫓을",
+   "strokes": 11,
+   "radical": "辵",
+   "radical_shape": "⻌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "축출",
+     "han": "逐出"
+    },
+    {
+     "w": "각축",
+     "han": "角逐"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "逐一",
+     "kana": "ちくいち",
+     "ko": "하나하나"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (축→チク)",
+   "distract_hun": [
+    "물건",
+    "뜻",
+    "옮길"
+   ],
+   "distract_eum": [
+    "수",
+    "죽",
+    "숙"
+   ],
+   "audio": "hanja/audio/c397.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄧᅩᄎᆞᆯ 튝)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻌ 한국 셈 4 + 나머지 7 = 11 (unihan 10 · wikt 11) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c398",
+   "k": "物",
+   "hun": "물건",
+   "eum": "물",
+   "hun_std": "물건",
+   "strokes": 8,
+   "radical": "牛",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "동물",
+     "han": "動物"
+    },
+    {
+     "w": "인물",
+     "han": "人物"
+    },
+    {
+     "w": "물건",
+     "han": "物件"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ブツ",
+     "モツ"
+    ],
+    "kun": [
+     "もの"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "動物",
+     "kana": "どうぶつ",
+     "ko": "동물"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (물→ブツ)",
+   "distract_hun": [
+    "뜻",
+    "옮길",
+    "성품"
+   ],
+   "distract_eum": [
+    "불",
+    "몰",
+    "묵"
+   ],
+   "note": "석봉본은 「것 물」.",
+   "audio": "hanja/audio/c398.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(것 믈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c399",
+   "k": "意",
+   "hun": "뜻",
+   "eum": "의",
+   "hun_std": "뜻",
+   "strokes": 13,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "의미",
+     "han": "意味"
+    },
+    {
+     "w": "의견",
+     "han": "意見"
+    },
+    {
+     "w": "주의",
+     "han": "注意"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "意味",
+     "kana": "いみ",
+     "ko": "의미"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (의→イ)",
+   "distract_hun": [
+    "옮길",
+    "성품",
+    "고요할"
+   ],
+   "distract_eum": [
+    "이",
+    "희",
+    "히"
+   ],
+   "note": "志(뜻 지)·情(뜻 정)과 훈이 같다.",
+   "audio": "hanja/audio/c399.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄠᅳᆮ 의)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c400",
+   "k": "移",
+   "hun": "옮길",
+   "eum": "이",
+   "hun_std": "옮길",
+   "strokes": 11,
+   "radical": "禾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "이동",
+     "han": "移動"
+    },
+    {
+     "w": "이민",
+     "han": "移民"
+    },
+    {
+     "w": "이전",
+     "han": "移轉"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イ"
+    ],
+    "kun": [
+     "うつる",
+     "うつす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "移動",
+     "kana": "いどう",
+     "ko": "이동"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (이→イ)",
+   "distract_hun": [
+    "성품",
+    "고요할",
+    "뜻"
+   ],
+   "distract_eum": [
+    "일",
+    "히",
+    "의"
+   ],
+   "audio": "hanja/audio/c400.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(옴길 이)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

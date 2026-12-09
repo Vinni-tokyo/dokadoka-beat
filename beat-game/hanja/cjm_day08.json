@@ -1,0 +1,944 @@
+{
+ "set": "cjm",
+ "day": 8,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p15",
+   "gu": [
+    "g29",
+    "g30"
+   ]
+  },
+  {
+   "id": "p16",
+   "gu": [
+    "g31",
+    "g32"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g29",
+   "han": "愛育黎首",
+   "hunum": "사랑 애 기를 육 검을 려 머리 수",
+   "eum": "애육여수",
+   "ko": "백성을 사랑하고 기른다",
+   "rhyme": false,
+   "note": "黎首는 검은 머리, 곧 백성. 앞 구들의 어진 임금이 백성을 아끼고 길렀다는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 애육여수) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g30",
+   "han": "臣伏戎羌",
+   "hunum": "신하 신 엎드릴 복 오랑캐 융 오랑캐 강",
+   "eum": "신복융강",
+   "ko": "먼 오랑캐들까지 신하로 엎드린다",
+   "rhyme": true,
+   "note": "戎·羌은 옛 중국 서쪽의 이민족. 덕으로 다스리니 이민족도 스스로 복종했다는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 신복융강) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g31",
+   "han": "遐邇壹體",
+   "hunum": "멀 하 가까울 이 한 일 몸 체",
+   "eum": "하이일체",
+   "ko": "먼 곳과 가까운 곳이 한 몸이 된다",
+   "rhyme": false,
+   "note": "遐邇는 먼 곳과 가까운 곳. 온 나라가 하나로 어우러졌다는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 하이일체) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g32",
+   "han": "率賓歸王",
+   "hunum": "거느릴 솔 손 빈 돌아갈 귀 임금 왕",
+   "eum": "솔빈귀왕",
+   "ko": "서로 이끌고 손님으로 와서 임금께 돌아온다",
+   "rhyme": true,
+   "note": "率賓은 「거느리고 와서 손님이 되다」. 사방 사람들이 임금 아래로 모여들었다는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 솔빈귀왕) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c113",
+   "k": "愛",
+   "hun": "사랑",
+   "eum": "애",
+   "hun_std": "사랑",
+   "strokes": 13,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "애정",
+     "han": "愛情"
+    },
+    {
+     "w": "애국",
+     "han": "愛國"
+    },
+    {
+     "w": "연애",
+     "han": "戀愛"
+    }
+   ],
+   "ja": {
+    "on": [
+     "アイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "愛情",
+     "kana": "あいじょう",
+     "ko": "애정"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (애→アイ)",
+   "distract_hun": [
+    "기를",
+    "검을",
+    "머리"
+   ],
+   "distract_eum": [
+    "해",
+    "에",
+    "예"
+   ],
+   "audio": "hanja/audio/c113.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄉᆞ랑 ᄋᆡ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c114",
+   "k": "育",
+   "hun": "기를",
+   "eum": "육",
+   "hun_std": "기를",
+   "strokes": 8,
+   "radical": "肉",
+   "radical_shape": "月",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "교육",
+     "han": "敎育"
+    },
+    {
+     "w": "체육",
+     "han": "體育"
+    },
+    {
+     "w": "육아",
+     "han": "育兒"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イク"
+    ],
+    "kun": [
+     "そだつ",
+     "そだてる",
+     "はぐくむ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "教育",
+     "kana": "きょういく",
+     "ko": "교육"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (육→イク)",
+   "distract_hun": [
+    "검을",
+    "머리",
+    "신하"
+   ],
+   "distract_eum": [
+    "옥",
+    "욕",
+    "욱"
+   ],
+   "note": "석봉본 새김은 「칠 육」(옛말 「치다」 = 기르다). 오늘 「칠」은 伐(칠 벌)과 헷갈려 교육용 대표 훈 「기를」을 가락에 씀.",
+   "audio": "hanja/audio/c114.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(칠 육 — 치다 = 기르다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c115",
+   "k": "黎",
+   "hun": "검을",
+   "eum": "려",
+   "hun_std": "검을",
+   "eum_in_verse": "여",
+   "strokes": 15,
+   "radical": "黍",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "여명",
+     "han": "黎明"
+    }
+   ],
+   "ja": {
+    "on": [
+     "レイ",
+     "リ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": {
+     "jp": "黎明",
+     "kana": "れいめい",
+     "ko": "여명(새벽)"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "머리",
+    "신하",
+    "엎드릴"
+   ],
+   "distract_eum": [
+    "녀",
+    "라",
+    "력"
+   ],
+   "note": "옛 글(교육용 1800 밖). 黎首 = 검은 머리, 곧 관을 쓰지 않은 백성. 玄(검을 현)과 훈이 같다. 구에선 두음대로 「여」로 읽는다.",
+   "audio": "hanja/audio/c115.mp3",
+   "src": {
+    "hun": "wikt 黎(검다 · 무리) · ws_seokbong(가ᄆᆞᆯ 려 — 가물다 = 검다)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c116",
+   "k": "首",
+   "hun": "머리",
+   "eum": "수",
+   "hun_std": "머리",
+   "strokes": 9,
+   "radical": "首",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "수도",
+     "han": "首都"
+    },
+    {
+     "w": "수석",
+     "han": "首席"
+    },
+    {
+     "w": "원수",
+     "han": "元首"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュ"
+    ],
+    "kun": [
+     "くび"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "首相",
+     "kana": "しゅしょう",
+     "ko": "수상(총리)"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (수→シュ)",
+   "distract_hun": [
+    "신하",
+    "엎드릴",
+    "오랑캐"
+   ],
+   "distract_eum": [
+    "주",
+    "추",
+    "소"
+   ],
+   "audio": "hanja/audio/c116.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(머리 슈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c117",
+   "k": "臣",
+   "hun": "신하",
+   "eum": "신",
+   "hun_std": "신하",
+   "strokes": 6,
+   "radical": "臣",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "신하",
+     "han": "臣下"
+    },
+    {
+     "w": "충신",
+     "han": "忠臣"
+    },
+    {
+     "w": "대신",
+     "han": "大臣"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シン",
+     "ジン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "大臣",
+     "kana": "だいじん",
+     "ko": "대신(장관)"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (신→シン)",
+   "distract_hun": [
+    "엎드릴",
+    "오랑캐",
+    "멀"
+   ],
+   "distract_eum": [
+    "진",
+    "친",
+    "심"
+   ],
+   "audio": "hanja/audio/c117.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(신하 신)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c118",
+   "k": "伏",
+   "hun": "엎드릴",
+   "eum": "복",
+   "hun_std": "엎드릴",
+   "strokes": 6,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "항복",
+     "han": "降伏"
+    },
+    {
+     "w": "복병",
+     "han": "伏兵"
+    },
+    {
+     "w": "기복",
+     "han": "起伏"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フク"
+    ],
+    "kun": [
+     "ふせる",
+     "ふす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "降伏",
+     "kana": "こうふく",
+     "ko": "항복"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (복→フク)",
+   "distract_hun": [
+    "오랑캐",
+    "멀",
+    "가까울"
+   ],
+   "distract_eum": [
+    "폭",
+    "목",
+    "북"
+   ],
+   "audio": "hanja/audio/c118.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(굿ᄲᅳᆯ 복 — 굽혀 엎드리다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c119",
+   "k": "戎",
+   "hun": "오랑캐",
+   "eum": "융",
+   "hun_std": "오랑캐",
+   "strokes": 6,
+   "radical": "戈",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ジュウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (융→ジュウ)",
+   "distract_hun": [
+    "멀",
+    "가까울",
+    "한"
+   ],
+   "distract_eum": [
+    "흉",
+    "옹",
+    "용"
+   ],
+   "note": "옛 글(교육용 밖). 戎·羌은 옛 중국 서쪽의 이민족. 바로 뒤 羌과 훈이 같아 소리(융·강)로 가른다.",
+   "audio": "hanja/audio/c119.mp3",
+   "src": {
+    "hun": "wikt 戎(병장기 · 오랑캐) · ws_seokbong(되 융 — 「되」 = 오랑캐의 옛말)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c120",
+   "k": "羌",
+   "hun": "오랑캐",
+   "eum": "강",
+   "hun_std": "오랑캐",
+   "strokes": 7,
+   "radical": "羊",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "キョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (강→キョウ)",
+   "distract_hun": [
+    "멀",
+    "가까울",
+    "한"
+   ],
+   "distract_eum": [
+    "경",
+    "간",
+    "감"
+   ],
+   "note": "옛 글(교육용 밖). 戎(오랑캐 융)과 훈이 같다.",
+   "audio": "hanja/audio/c120.mp3",
+   "src": {
+    "hun": "wikt 羌(오랑캐) · ws_seokbong(되 강)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c121",
+   "k": "遐",
+   "hun": "멀",
+   "eum": "하",
+   "hun_std": "멀",
+   "strokes": 13,
+   "radical": "辵",
+   "radical_shape": "辶",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ행 (하→カ)",
+   "distract_hun": [
+    "가까울",
+    "한",
+    "몸"
+   ],
+   "distract_eum": [
+    "아",
+    "허",
+    "학"
+   ],
+   "note": "옛 글(교육용 밖). 遐邇 = 먼 곳과 가까운 곳.",
+   "audio": "hanja/audio/c121.mp3",
+   "src": {
+    "hun": "wikt 遐(멀다) · ws_seokbong(멀 하)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 辶 한국 셈 4 + 나머지 9 = 13 (unihan 12 · wikt 12) · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c122",
+   "k": "邇",
+   "hun": "가까울",
+   "eum": "이",
+   "hun_std": "가까울",
+   "strokes": 18,
+   "radical": "辵",
+   "radical_shape": "辶",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ジ",
+     "ニ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (이→ジ)",
+   "distract_hun": [
+    "한",
+    "몸",
+    "거느릴"
+   ],
+   "distract_eum": [
+    "일",
+    "히",
+    "의"
+   ],
+   "note": "옛 글(교육용 밖). 석봉본 「갓ᄭᅡ올」 = 가까울.",
+   "audio": "hanja/audio/c122.mp3",
+   "src": {
+    "hun": "wikt 邇(가깝다) · ws_seokbong(갓ᄭᅡ올 이)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 辶 한국 셈 4 + 나머지 14 = 18 (unihan 17 · wikt 18) · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c123",
+   "k": "壹",
+   "hun": "한",
+   "eum": "일",
+   "hun_std": "한",
+   "strokes": 12,
+   "radical": "士",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "イチ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "壱",
+    "word": {
+     "jp": "壱万円",
+     "kana": "いちまんえん",
+     "ko": "1만 엔(돈 액수에 쓰는 글자)"
+    }
+   },
+   "ja_rule": "ㄹ받침 → チ (일→イチ)",
+   "distract_hun": [
+    "몸",
+    "거느릴",
+    "손"
+   ],
+   "distract_eum": [
+    "이",
+    "힐",
+    "을"
+   ],
+   "note": "一(한 일)의 갖은자 — 고쳐 쓰지 못하게 돈 액수 등에 쓰는 글자. 일본 글자는 壱.",
+   "audio": "hanja/audio/c123.mp3",
+   "src": {
+    "hun": "wikt 壹(하나) · ws_seokbong(ᄒᆞᆫ 일)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 壱 ← 壹) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c124",
+   "k": "體",
+   "hun": "몸",
+   "eum": "체",
+   "hun_std": "몸",
+   "strokes": 23,
+   "radical": "骨",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "체육",
+     "han": "體育"
+    },
+    {
+     "w": "신체",
+     "han": "身體"
+    },
+    {
+     "w": "단체",
+     "han": "團體"
+    }
+   ],
+   "ja": {
+    "on": [
+     "タイ",
+     "テイ"
+    ],
+    "kun": [
+     "からだ"
+    ],
+    "joyo": true,
+    "form": "体",
+    "word": {
+     "jp": "体育",
+     "kana": "たいいく",
+     "ko": "체육"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "거느릴",
+    "손",
+    "돌아갈"
+   ],
+   "distract_eum": [
+    "제",
+    "세",
+    "채"
+   ],
+   "note": "일본 글자는 体.",
+   "audio": "hanja/audio/c124.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(몸 톄)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=23」 · 부수+나머지 획 (unihan 22 = 중국식)",
+    "ja": "joyo_wp(음훈 · 体 ← 體) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c125",
+   "k": "率",
+   "hun": "거느릴",
+   "eum": "솔",
+   "hun_std": "거느릴",
+   "alt": "비율 률 — 확률(確率) · 비율(比率)",
+   "strokes": 11,
+   "radical": "玄",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "통솔",
+     "han": "統率"
+    },
+    {
+     "w": "인솔",
+     "han": "引率"
+    },
+    {
+     "w": "솔직",
+     "han": "率直"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソツ",
+     "リツ"
+    ],
+    "kun": [
+     "ひきいる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "率直",
+     "kana": "そっちょく",
+     "ko": "솔직"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (솔→ソツ)",
+   "distract_hun": [
+    "손",
+    "돌아갈",
+    "임금"
+   ],
+   "distract_eum": [
+    "졸",
+    "술",
+    "속"
+   ],
+   "note": "이 구에선 「거느릴 솔」. 비율·확률에선 「률」로 읽는다(교육용 1800 은 「헤아릴 률」만 실음).",
+   "audio": "hanja/audio/c125.mp3",
+   "src": {
+    "hun": "wikt 率(거느리다) · ws_seokbong(ᄃᆞ릴 솔 — 데릴/거느릴) · edu1800(헤아릴 률 — 다른 읽기)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c126",
+   "k": "賓",
+   "hun": "손",
+   "eum": "빈",
+   "hun_std": "손",
+   "strokes": 14,
+   "radical": "貝",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "귀빈",
+     "han": "貴賓"
+    },
+    {
+     "w": "내빈",
+     "han": "來賓"
+    },
+    {
+     "w": "영빈관",
+     "han": "迎賓館"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "来賓",
+     "kana": "らいひん",
+     "ko": "내빈"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (빈→ヒン)",
+   "distract_hun": [
+    "돌아갈",
+    "임금",
+    "사랑"
+   ],
+   "distract_eum": [
+    "민",
+    "빙",
+    "귀"
+   ],
+   "note": "「손」 = 손님.",
+   "audio": "hanja/audio/c126.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(손 빈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c127",
+   "k": "歸",
+   "hun": "돌아갈",
+   "eum": "귀",
+   "hun_std": "돌아갈",
+   "strokes": 18,
+   "radical": "止",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "귀국",
+     "han": "歸國"
+    },
+    {
+     "w": "귀가",
+     "han": "歸家"
+    },
+    {
+     "w": "복귀",
+     "han": "復歸"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キ"
+    ],
+    "kun": [
+     "かえる",
+     "かえす"
+    ],
+    "joyo": true,
+    "form": "帰",
+    "word": {
+     "jp": "帰国",
+     "kana": "きこく",
+     "ko": "귀국"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (귀→キ)",
+   "distract_hun": [
+    "임금",
+    "사랑",
+    "기를"
+   ],
+   "distract_eum": [
+    "과",
+    "괴",
+    "괘"
+   ],
+   "note": "일본 글자는 帰.",
+   "audio": "hanja/audio/c127.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(도라갈 귀)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 帰 ← 歸) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c128",
+   "k": "王",
+   "hun": "임금",
+   "eum": "왕",
+   "hun_std": "임금",
+   "strokes": 4,
+   "radical": "玉",
+   "radical_shape": "王",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "왕자",
+     "han": "王子"
+    },
+    {
+     "w": "국왕",
+     "han": "國王"
+    },
+    {
+     "w": "왕국",
+     "han": "王國"
+    }
+   ],
+   "ja": {
+    "on": [
+     "オウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "王様",
+     "kana": "おうさま",
+     "ko": "임금님"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (왕→オウ)",
+   "distract_hun": [
+    "사랑",
+    "기를",
+    "검을"
+   ],
+   "distract_eum": [
+    "완",
+    "횡",
+    "환"
+   ],
+   "note": "帝(임금 제)·皇(임금 황)과 훈이 같다.",
+   "audio": "hanja/audio/c128.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(님금 왕)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}
