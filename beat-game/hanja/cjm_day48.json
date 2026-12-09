@@ -1,0 +1,922 @@
+{
+ "set": "cjm",
+ "day": 48,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p95",
+   "gu": [
+    "g189",
+    "g190"
+   ]
+  },
+  {
+   "id": "p96",
+   "gu": [
+    "g191",
+    "g192"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g189",
+   "han": "渠荷的歷",
+   "hunum": "개천 거 연꽃 하 과녁 적 지날 력",
+   "eum": "거하적력",
+   "ko": "개울의 연꽃은 또렷하게 빛나고",
+   "rhyme": false,
+   "note": "的歷은 빛이 또렷한 모양. 여기서부터 계절과 자연 이야기.",
+   "src": "ws_trans·ws_kypark(소리 줄 거하적력) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g190",
+   "han": "園莽抽條",
+   "hunum": "동산 원 풀 망 뽑을 추 가지 조",
+   "eum": "원망추조",
+   "ko": "동산의 풀은 가지를 뻗는다",
+   "rhyme": true,
+   "note": "抽條는 (새) 가지가 돋아남.",
+   "src": "ws_trans·ws_kypark(소리 줄 원망추조) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g191",
+   "han": "枇杷晩翠",
+   "hunum": "비파나무 비 비파나무 파 늦을 만 푸를 취",
+   "eum": "비파만취",
+   "ko": "비파나무는 늦게까지 푸르고",
+   "rhyme": false,
+   "note": "비파나무는 겨울에도 잎이 푸르다.",
+   "src": "ws_trans·ws_kypark(소리 줄 비파만취) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g192",
+   "han": "梧桐早凋",
+   "hunum": "오동나무 오 오동나무 동 이를 조 시들 조",
+   "eum": "오동조조",
+   "ko": "오동나무는 일찍 시든다",
+   "rhyme": true,
+   "note": "오동잎은 가을에 가장 먼저 떨어진다.",
+   "src": "ws_trans·ws_kypark(소리 줄 오동조조) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c753",
+   "k": "渠",
+   "hun": "개천",
+   "eum": "거",
+   "hun_std": "도랑",
+   "strokes": 12,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "キョ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (거→キョ)",
+   "distract_hun": [
+    "연꽃",
+    "과녁",
+    "지날"
+   ],
+   "distract_eum": [
+    "가",
+    "각",
+    "갹"
+   ],
+   "note": "옛 글(교육용 밖). 도랑 · 개울. 渠荷는 개울의 연꽃.",
+   "audio": "hanja/audio/c753.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄀᆡ쳔 거 — 개천) · wikt 渠(도랑)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=12」 · 부수+나머지 획 (unihan 11 = 중국식) · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c754",
+   "k": "荷",
+   "hun": "연꽃",
+   "eum": "하",
+   "hun_std": "멜",
+   "strokes": 11,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "하중",
+     "han": "荷重"
+    },
+    {
+     "w": "부하",
+     "han": "負荷"
+    },
+    {
+     "w": "출하",
+     "han": "出荷"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [
+     "に"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "荷物",
+     "kana": "にもつ",
+     "ko": "짐"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ행 (하→カ)",
+   "distract_hun": [
+    "과녁",
+    "지날",
+    "동산"
+   ],
+   "distract_eum": [
+    "아",
+    "허",
+    "학"
+   ],
+   "note": "가락은 석봉본 「년(연) 하」(연꽃), 교육용 대표 훈은 「멜 하」(짐을 지다).",
+   "audio": "hanja/audio/c754.mp3",
+   "src": {
+    "hun": "ws_seokbong(년 하 — 연) · edu1800(멜)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 艹 한국 셈 4 + 나머지 7 = 11 (unihan 10 · wikt 11) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c755",
+   "k": "的",
+   "hun": "과녁",
+   "eum": "적",
+   "hun_std": "과녁",
+   "strokes": 8,
+   "radical": "白",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "목적",
+     "han": "目的"
+    },
+    {
+     "w": "적중",
+     "han": "的中"
+    },
+    {
+     "w": "표적",
+     "han": "標的"
+    }
+   ],
+   "ja": {
+    "on": [
+     "テキ"
+    ],
+    "kun": [
+     "まと"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "目的",
+     "kana": "もくてき",
+     "ko": "목적"
+    }
+   },
+   "ja_rule": "ㄱ받침 → キ (적→テキ)",
+   "distract_hun": [
+    "지날",
+    "동산",
+    "풀"
+   ],
+   "distract_eum": [
+    "척",
+    "석",
+    "작"
+   ],
+   "note": "석봉본은 「마ᄌᆞᆯ(맞을) 적」. 이 구의 的歷은 또렷하게 빛나는 모양.",
+   "audio": "hanja/audio/c755.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(마ᄌᆞᆯ 뎍)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c756",
+   "k": "歷",
+   "hun": "지날",
+   "eum": "력",
+   "hun_std": "지날",
+   "strokes": 16,
+   "radical": "止",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "역사",
+     "han": "歷史"
+    },
+    {
+     "w": "경력",
+     "han": "經歷"
+    },
+    {
+     "w": "이력",
+     "han": "履歷"
+    }
+   ],
+   "ja": {
+    "on": [
+     "レキ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "歴",
+    "word": {
+     "jp": "経歴",
+     "kana": "けいれき",
+     "ko": "경력"
+    }
+   },
+   "ja_rule": "ㄱ받침 → キ (력→レキ)",
+   "distract_hun": [
+    "동산",
+    "풀",
+    "뽑을"
+   ],
+   "distract_eum": [
+    "녁",
+    "락",
+    "략"
+   ],
+   "note": "석봉본 「디날(지날) 력」. 過(지날 과)와 훈이 같다. 낱말 첫머리에선 「역」. 일본 글자는 歴.",
+   "audio": "hanja/audio/c756.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(디날 력)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 歴 ← 歷) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c757",
+   "k": "園",
+   "hun": "동산",
+   "eum": "원",
+   "hun_std": "동산",
+   "strokes": 13,
+   "radical": "囗",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "공원",
+     "han": "公園"
+    },
+    {
+     "w": "정원",
+     "han": "庭園"
+    },
+    {
+     "w": "농원",
+     "han": "農園"
+    }
+   ],
+   "ja": {
+    "on": [
+     "エン"
+    ],
+    "kun": [
+     "その"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "公園",
+     "kana": "こうえん",
+     "ko": "공원"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (원→エン)",
+   "distract_hun": [
+    "풀",
+    "뽑을",
+    "가지"
+   ],
+   "distract_eum": [
+    "훤",
+    "완",
+    "환"
+   ],
+   "audio": "hanja/audio/c757.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(동산 원)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c758",
+   "k": "莽",
+   "hun": "풀",
+   "eum": "망",
+   "hun_std": "우거질",
+   "strokes": 11,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ボウ",
+     "モウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (망→ボウ)",
+   "distract_hun": [
+    "뽑을",
+    "가지",
+    "비파나무"
+   ],
+   "distract_eum": [
+    "만",
+    "방",
+    "명"
+   ],
+   "note": "옛 글(교육용 밖). 우거진 풀. 草(풀 초)와 가락 훈이 같다.",
+   "audio": "hanja/audio/c758.mp3",
+   "src": {
+    "hun": "ws_seokbong(플 망 — 풀) · wikt 莽(우거질)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 艹 한국 셈 4 + 나머지 7 = 11 (unihan 10 · wikt 11) · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c759",
+   "k": "抽",
+   "hun": "뽑을",
+   "eum": "추",
+   "hun_std": "뽑을",
+   "strokes": 8,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "추출",
+     "han": "抽出"
+    },
+    {
+     "w": "추상",
+     "han": "抽象"
+    },
+    {
+     "w": "추첨",
+     "han": "抽籤"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チュウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "抽象",
+     "kana": "ちゅうしょう",
+     "ko": "추상"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "가지",
+    "비파나무",
+    "늦을"
+   ],
+   "distract_eum": [
+    "조",
+    "주",
+    "수"
+   ],
+   "note": "석봉본 「ᄲᅡ일(빼일) 추」. 이 구에선 「(가지가) 돋아나다」.",
+   "audio": "hanja/audio/c759.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄲᅡ일 튜)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c760",
+   "k": "條",
+   "hun": "가지",
+   "eum": "조",
+   "hun_std": "가지",
+   "strokes": 11,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "조건",
+     "han": "條件"
+    },
+    {
+     "w": "조약",
+     "han": "條約"
+    },
+    {
+     "w": "조항",
+     "han": "條項"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジョウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "条",
+    "word": {
+     "jp": "条件",
+     "kana": "じょうけん",
+     "ko": "조건"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "비파나무",
+    "늦을",
+    "푸를"
+   ],
+   "distract_eum": [
+    "추",
+    "초",
+    "소"
+   ],
+   "note": "석봉본 「올(가닥) 조」. 枝(가지 지)와 훈이 같다. 일본 글자는 条.",
+   "audio": "hanja/audio/c760.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(올 됴)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=11」 · 부수+나머지 획 (unihan 10 = 중국식)",
+    "ja": "joyo_wp(음훈 · 条 ← 條) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c761",
+   "k": "枇",
+   "hun": "비파나무",
+   "eum": "비",
+   "hun_std": "비파나무",
+   "strokes": 8,
+   "radical": "木",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "비파",
+     "han": "枇杷"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ビ",
+     "ヒ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (비→ビ)",
+   "distract_hun": [
+    "늦을",
+    "푸를",
+    "오동나무"
+   ],
+   "distract_eum": [
+    "피",
+    "미",
+    "픽"
+   ],
+   "note": "옛 글(교육용 밖). 비파나무(枇杷) — 겨울에도 잎이 푸른 늘푸른나무. 악기 비파(琵琶)와 소리가 같다.",
+   "audio": "hanja/audio/c761.mp3",
+   "src": {
+    "hun": "ws_seokbong(나모 비 — 나무) · wikt 枇(비파나무)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c762",
+   "k": "杷",
+   "hun": "비파나무",
+   "eum": "파",
+   "hun_std": "비파나무",
+   "strokes": 8,
+   "radical": "木",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "비파",
+     "han": "枇杷"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (파→ハ)",
+   "distract_hun": [
+    "늦을",
+    "푸를",
+    "오동나무"
+   ],
+   "distract_eum": [
+    "마",
+    "박",
+    "막"
+   ],
+   "note": "옛 글(교육용 밖). 같은 구 枇(비파나무 비)와 두 글자가 한 나무 이름.",
+   "audio": "hanja/audio/c762.mp3",
+   "src": {
+    "hun": "ws_seokbong(나모 파 — 나무) · wikt 杷(비파나무)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c763",
+   "k": "晩",
+   "hun": "늦을",
+   "eum": "만",
+   "hun_std": "늦을",
+   "strokes": 11,
+   "radical": "日",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "만년",
+     "han": "晩年"
+    },
+    {
+     "w": "만찬",
+     "han": "晩餐"
+    },
+    {
+     "w": "조만간",
+     "han": "早晩間"
+    }
+   ],
+   "ja": {
+    "on": [
+     "バン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "晩年",
+     "kana": "ばんねん",
+     "ko": "만년"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (만→バン)",
+   "distract_hun": [
+    "푸를",
+    "오동나무",
+    "이를"
+   ],
+   "distract_eum": [
+    "망",
+    "반",
+    "판"
+   ],
+   "note": "석봉본 「느즐(늦을) 만」. 정본 晚 → 한국 정자 晩.",
+   "audio": "hanja/audio/c763.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(느즐 만)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=11」 · 부수+나머지 획 (unihan 12 = 중국식)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c764",
+   "k": "翠",
+   "hun": "푸를",
+   "eum": "취",
+   "hun_std": "푸를",
+   "strokes": 14,
+   "radical": "羽",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "비취",
+     "han": "翡翠"
+    }
+   ],
+   "ja": {
+    "on": [
+     "スイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "오동나무",
+    "이를",
+    "시들"
+   ],
+   "distract_eum": [
+    "쉬",
+    "최",
+    "췌"
+   ],
+   "note": "옛 글(교육용 밖). 짙은 푸른빛(비취색). 靑(푸를 청)과 훈이 같다.",
+   "audio": "hanja/audio/c764.mp3",
+   "src": {
+    "hun": "ws_seokbong(푸를 취) · wikt 翠(물총새)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c765",
+   "k": "梧",
+   "hun": "오동나무",
+   "eum": "오",
+   "hun_std": "오동나무",
+   "strokes": 11,
+   "radical": "木",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "오동",
+     "han": "梧桐"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゴ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (오→ゴ)",
+   "distract_hun": [
+    "이를",
+    "시들",
+    "개천"
+   ],
+   "distract_eum": [
+    "호",
+    "요",
+    "우"
+   ],
+   "note": "옛 글(교육용 밖). 오동나무. 석봉본 「머귀」는 오동나무의 옛말.",
+   "audio": "hanja/audio/c765.mp3",
+   "src": {
+    "hun": "ws_seokbong(머귀 오 — 머귀 = 오동나무의 옛말) · 직접(오동나무)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c766",
+   "k": "桐",
+   "hun": "오동나무",
+   "eum": "동",
+   "hun_std": "오동나무",
+   "strokes": 10,
+   "radical": "木",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "오동",
+     "han": "梧桐"
+    }
+   ],
+   "ja": {
+    "on": [
+     "トウ",
+     "ドウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (동→トウ)",
+   "distract_hun": [
+    "이를",
+    "시들",
+    "개천"
+   ],
+   "distract_eum": [
+    "통",
+    "돈",
+    "퉁"
+   ],
+   "note": "옛 글(교육용 밖). 같은 구 梧(오동나무 오)와 훈이 같다 — 梧桐(오동).",
+   "audio": "hanja/audio/c766.mp3",
+   "src": {
+    "hun": "ws_seokbong(머귀 동) · wikt 桐(오동나무)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c767",
+   "k": "早",
+   "hun": "이를",
+   "eum": "조",
+   "hun_std": "이를",
+   "strokes": 6,
+   "radical": "日",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "조기",
+     "han": "早期"
+    },
+    {
+     "w": "조속",
+     "han": "早速"
+    },
+    {
+     "w": "조퇴",
+     "han": "早退"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソウ"
+    ],
+    "kun": [
+     "はやい",
+     "はやまる",
+     "はやめる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "早朝",
+     "kana": "そうちょう",
+     "ko": "이른 아침"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "개천",
+    "연꽃",
+    "과녁"
+   ],
+   "distract_eum": [
+    "추",
+    "초",
+    "소"
+   ],
+   "note": "夙(이를 숙)과 훈이 같다.",
+   "audio": "hanja/audio/c767.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(이ᄅᆞᆯ 조)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c768",
+   "k": "凋",
+   "hun": "시들",
+   "eum": "조",
+   "hun_std": "시들",
+   "strokes": 10,
+   "radical": "冫",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "조락",
+     "han": "凋落"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "개천",
+    "연꽃",
+    "과녁"
+   ],
+   "distract_eum": [
+    "추",
+    "초",
+    "소"
+   ],
+   "note": "옛 글(교육용 밖). 잎이 시들어 떨어지다. 석봉·광주본은 彫 꼴.",
+   "audio": "hanja/audio/c768.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄠᅥ러딜 조 — 떨어질) · wikt 凋(시들다) · 직접(시들 — 落 떨어질 락과 가름) · 글자: 석봉 彫 → 정본 凋 (번역·KYPark·위키백과 凋(3:2) · 석봉 새김 「ᄠᅥ러딜」 = 凋 뜻)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

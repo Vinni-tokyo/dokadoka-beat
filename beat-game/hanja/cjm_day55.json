@@ -1,0 +1,925 @@
+{
+ "set": "cjm",
+ "day": 55,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p109",
+   "gu": [
+    "g217",
+    "g218"
+   ]
+  },
+  {
+   "id": "p110",
+   "gu": [
+    "g219",
+    "g220"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g217",
+   "han": "嫡後嗣續",
+   "hunum": "정실 적 뒤 후 이을 사 이을 속",
+   "eum": "적후사속",
+   "ko": "맏아들은 뒤를 이어 대를 잇고",
+   "rhyme": false,
+   "note": "嫡後는 본처가 낳은 맏아들. 여기서부터 제사와 예절 이야기.",
+   "src": "ws_trans·ws_kypark(소리 줄 적후사속) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g218",
+   "han": "祭祀烝嘗",
+   "hunum": "제사 제 제사 사 찔 증 맛볼 상",
+   "eum": "제사증상",
+   "ko": "겨울 제사와 가을 제사를 지낸다",
+   "rhyme": true,
+   "note": "烝은 겨울 제사, 嘗은 가을 제사 — 철마다 조상께 제사 지냄.",
+   "src": "ws_trans·ws_kypark(소리 줄 제사증상) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g219",
+   "han": "稽顙再拜",
+   "hunum": "조아릴 계 이마 상 두 재 절 배",
+   "eum": "계상재배",
+   "ko": "이마를 조아려 두 번 절하고",
+   "rhyme": false,
+   "note": "稽顙은 이마를 땅에 대고 절함.",
+   "src": "ws_trans·ws_kypark(소리 줄 계상재배) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g220",
+   "han": "悚懼恐惶",
+   "hunum": "두려울 송 두려워할 구 두려울 공 두려울 황",
+   "eum": "송구공황",
+   "ko": "두려워하고 삼가며 황공해한다",
+   "rhyme": true,
+   "note": "네 글자 모두 「두려워함」 — 제사 때의 공경하는 마음.",
+   "src": "ws_trans·ws_kypark(소리 줄 송구공황) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c865",
+   "k": "嫡",
+   "hun": "정실",
+   "eum": "적",
+   "hun_std": "정실",
+   "strokes": 14,
+   "radical": "女",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "적자",
+     "han": "嫡子"
+    },
+    {
+     "w": "적통",
+     "han": "嫡統"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チャク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "嫡子",
+     "kana": "ちゃくし",
+     "ko": "적자(맏아들)"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (적→チャク)",
+   "distract_hun": [
+    "뒤",
+    "이을",
+    "제사"
+   ],
+   "distract_eum": [
+    "척",
+    "석",
+    "작"
+   ],
+   "note": "교육용 밖. 본처(정실) · 본처가 낳은 맏아들. 嫡後는 맏아들이 뒤를 이음.",
+   "audio": "hanja/audio/c865.mp3",
+   "src": {
+    "hun": "ws_seokbong(뎍실 적 — 적실, 본처) · wikt 嫡(정실, 본처)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c866",
+   "k": "後",
+   "hun": "뒤",
+   "eum": "후",
+   "hun_std": "뒤",
+   "strokes": 9,
+   "radical": "彳",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "이후",
+     "han": "以後"
+    },
+    {
+     "w": "후배",
+     "han": "後輩"
+    },
+    {
+     "w": "최후",
+     "han": "最後"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゴ",
+     "コウ"
+    ],
+    "kun": [
+     "のち",
+     "うしろ",
+     "あと",
+     "おくれる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "午後",
+     "kana": "ごご",
+     "ko": "오후"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "이을",
+    "제사",
+    "찔"
+   ],
+   "distract_eum": [
+    "우",
+    "호",
+    "효"
+   ],
+   "audio": "hanja/audio/c866.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(뒤 후)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c867",
+   "k": "嗣",
+   "hun": "이을",
+   "eum": "사",
+   "hun_std": "이을",
+   "strokes": 13,
+   "radical": "口",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "후사",
+     "han": "後嗣"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "찔",
+    "맛볼",
+    "조아릴"
+   ],
+   "distract_eum": [
+    "자",
+    "차",
+    "서"
+   ],
+   "note": "교육용 밖. 대를 잇다. 같은 구 續(이을 속)과 훈이 같다. 후사(後嗣)는 대를 이을 아들.",
+   "audio": "hanja/audio/c867.mp3",
+   "src": {
+    "hun": "ws_seokbong(니을 사 — 이을) · wikt 嗣(대를 잇다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c868",
+   "k": "續",
+   "hun": "이을",
+   "eum": "속",
+   "hun_std": "이을",
+   "strokes": 21,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "계속",
+     "han": "繼續"
+    },
+    {
+     "w": "연속",
+     "han": "連續"
+    },
+    {
+     "w": "접속",
+     "han": "接續"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゾク"
+    ],
+    "kun": [
+     "つづく",
+     "つづける"
+    ],
+    "joyo": true,
+    "form": "続",
+    "word": {
+     "jp": "連続",
+     "kana": "れんぞく",
+     "ko": "연속"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (속→ゾク)",
+   "distract_hun": [
+    "제사",
+    "찔",
+    "맛볼"
+   ],
+   "distract_eum": [
+    "족",
+    "촉",
+    "숙"
+   ],
+   "note": "석봉본 「니ᄋᆞᆯ(이을) 속」. 일본 글자는 続.",
+   "audio": "hanja/audio/c868.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(니ᄋᆞᆯ 쇽)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 続 ← 續) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c869",
+   "k": "祭",
+   "hun": "제사",
+   "eum": "제",
+   "hun_std": "제사",
+   "strokes": 11,
+   "radical": "示",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "축제",
+     "han": "祝祭"
+    },
+    {
+     "w": "제사",
+     "han": "祭祀"
+    },
+    {
+     "w": "제물",
+     "han": "祭物"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サイ"
+    ],
+    "kun": [
+     "まつる",
+     "まつり"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "文化祭",
+     "kana": "ぶんかさい",
+     "ko": "학교 축제"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "찔",
+    "맛볼",
+    "조아릴"
+   ],
+   "distract_eum": [
+    "재",
+    "체",
+    "세"
+   ],
+   "audio": "hanja/audio/c869.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(졔ᄉᆞ 졔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c870",
+   "k": "祀",
+   "hun": "제사",
+   "eum": "사",
+   "hun_std": "제사",
+   "strokes": 8,
+   "radical": "示",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "제사",
+     "han": "祭祀"
+    },
+    {
+     "w": "고사",
+     "han": "告祀"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ",
+     "ジ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "찔",
+    "맛볼",
+    "조아릴"
+   ],
+   "distract_eum": [
+    "자",
+    "차",
+    "서"
+   ],
+   "note": "같은 구 祭(제사 제)와 훈이 같다.",
+   "audio": "hanja/audio/c870.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(졔ᄉᆞ ᄉᆞ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=8」 · 부수+나머지 획 (unihan 7 = 중국식)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c871",
+   "k": "烝",
+   "hun": "찔",
+   "eum": "증",
+   "hun_std": "찔",
+   "strokes": 10,
+   "radical": "火",
+   "radical_shape": "灬",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ジョウ",
+     "ショウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (증→ジョウ)",
+   "distract_hun": [
+    "맛볼",
+    "조아릴",
+    "이마"
+   ],
+   "distract_eum": [
+    "층",
+    "승",
+    "징"
+   ],
+   "note": "옛 글(교육용 밖). 찌다(蒸과 같은 뜻). 이 구에선 겨울 제사 이름 — 嘗(가을 제사)과 짝. 석봉·광주본은 蒸 꼴.",
+   "audio": "hanja/audio/c871.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄠᅵᆯ 증 — 찔) · wikt 烝(김 오를) · 글자: 석봉 蒸 → 정본 烝 (번역·KYPark·위키백과 烝(3:2))",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c872",
+   "k": "嘗",
+   "hun": "맛볼",
+   "eum": "상",
+   "hun_std": "맛볼",
+   "strokes": 14,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ショウ",
+     "ジョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (상→ショウ)",
+   "distract_hun": [
+    "조아릴",
+    "두",
+    "절"
+   ],
+   "distract_eum": [
+    "장",
+    "창",
+    "성"
+   ],
+   "note": "이 구에선 가을 제사 이름 — 햇곡식을 맛보아 바치는 제사. 오늘 쓰는 낱말은 와신상담(臥薪嘗膽) 정도.",
+   "audio": "hanja/audio/c872.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(맛볼 샹)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c873",
+   "k": "稽",
+   "hun": "조아릴",
+   "eum": "계",
+   "hun_std": "상고할",
+   "strokes": 15,
+   "radical": "禾",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "골계",
+     "han": "滑稽"
+    },
+    {
+     "w": "계고",
+     "han": "稽古"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケイ"
+    ],
+    "kun": [
+     "かんがえる",
+     "とどめる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "稽古",
+     "kana": "けいこ",
+     "ko": "연습 · 익힘"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅔ → エイ (계→ケイ)",
+   "distract_hun": [
+    "이마",
+    "두",
+    "두려울"
+   ],
+   "distract_eum": [
+    "개",
+    "게",
+    "객"
+   ],
+   "note": "교육용 밖. 稽顙은 이마를 땅에 대고 절함. 오늘은 「상고할 계」(옛일을 살핌)로 더 쓴다.",
+   "audio": "hanja/audio/c873.mp3",
+   "src": {
+    "hun": "ws_seokbong(조ᄋᆞᆯ 계 — 조아릴) · wikt 稽(상고하다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획 (wikt 16 다름)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c874",
+   "k": "顙",
+   "hun": "이마",
+   "eum": "상",
+   "hun_std": "이마",
+   "strokes": 19,
+   "radical": "頁",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ソウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (상→ソウ)",
+   "distract_hun": [
+    "두",
+    "절",
+    "두려울"
+   ],
+   "distract_eum": [
+    "장",
+    "창",
+    "성"
+   ],
+   "note": "옛 글(교육용 밖). 이마. 稽顙(계상)은 이마를 조아려 절함.",
+   "audio": "hanja/audio/c874.mp3",
+   "src": {
+    "hun": "ws_seokbong(니마 상 — 이마) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c875",
+   "k": "再",
+   "hun": "두",
+   "eum": "재",
+   "hun_std": "두",
+   "strokes": 6,
+   "radical": "冂",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "재개",
+     "han": "再開"
+    },
+    {
+     "w": "재생",
+     "han": "再生"
+    },
+    {
+     "w": "재회",
+     "han": "再會"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サイ"
+    ],
+    "kun": [
+     "ふたたび"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "再生",
+     "kana": "さいせい",
+     "ko": "재생"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (재→サイ)",
+   "distract_hun": [
+    "절",
+    "두려울",
+    "두려워할"
+   ],
+   "distract_eum": [
+    "제",
+    "채",
+    "새"
+   ],
+   "note": "석봉본 「두(두 번) 재」. 二(두 이)·兩(두 량)과 훈이 같다. 오늘은 「다시 재」로 더 읽는다.",
+   "audio": "hanja/audio/c875.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(두 ᄌᆡ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c876",
+   "k": "拜",
+   "hun": "절",
+   "eum": "배",
+   "hun_std": "절",
+   "strokes": 9,
+   "radical": "手",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "숭배",
+     "han": "崇拜"
+    },
+    {
+     "w": "참배",
+     "han": "參拜"
+    },
+    {
+     "w": "세배",
+     "han": "歲拜"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハイ"
+    ],
+    "kun": [
+     "おがむ"
+    ],
+    "joyo": true,
+    "form": "拝",
+    "word": {
+     "jp": "参拝",
+     "kana": "さんぱい",
+     "ko": "참배"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (배→ハイ)",
+   "distract_hun": [
+    "두려울",
+    "두려워할",
+    "정실"
+   ],
+   "distract_eum": [
+    "패",
+    "매",
+    "백"
+   ],
+   "note": "일본 글자는 拝.",
+   "audio": "hanja/audio/c876.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(절 ᄇᆡ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 拝 ← 拜) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c877",
+   "k": "悚",
+   "hun": "두려울",
+   "eum": "송",
+   "hun_std": "두려울",
+   "strokes": 10,
+   "radical": "心",
+   "radical_shape": "忄",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "송구",
+     "han": "悚懼"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (송→ショウ)",
+   "distract_hun": [
+    "정실",
+    "뒤",
+    "이을"
+   ],
+   "distract_eum": [
+    "종",
+    "총",
+    "숭"
+   ],
+   "note": "옛 글(교육용 밖). 두려워 몸을 움츠리다. 송구(悚懼)하다는 이 구의 悚懼.",
+   "audio": "hanja/audio/c877.mp3",
+   "src": {
+    "hun": "ws_seokbong(두릴 송 — 두려울) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획 · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c878",
+   "k": "懼",
+   "hun": "두려워할",
+   "eum": "구",
+   "hun_std": "두려워할",
+   "strokes": 21,
+   "radical": "心",
+   "radical_shape": "忄",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "송구",
+     "han": "悚懼"
+    },
+    {
+     "w": "의구",
+     "han": "疑懼"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ク",
+     "グ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (구→ク)",
+   "distract_hun": [
+    "정실",
+    "뒤",
+    "이을"
+   ],
+   "distract_eum": [
+    "고",
+    "교",
+    "규"
+   ],
+   "note": "석봉본 「두릴(두려워할) 구」. 畏(두려워할 외)와 훈이 같다.",
+   "audio": "hanja/audio/c878.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(두릴 구)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c879",
+   "k": "恐",
+   "hun": "두려울",
+   "eum": "공",
+   "hun_std": "두려울",
+   "strokes": 10,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "공포",
+     "han": "恐怖"
+    },
+    {
+     "w": "공룡",
+     "han": "恐龍"
+    },
+    {
+     "w": "공황",
+     "han": "恐慌"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョウ"
+    ],
+    "kun": [
+     "おそれる",
+     "おそろしい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "恐怖",
+     "kana": "きょうふ",
+     "ko": "공포"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (공→キョウ)",
+   "distract_hun": [
+    "정실",
+    "뒤",
+    "이을"
+   ],
+   "distract_eum": [
+    "궁",
+    "곤",
+    "군"
+   ],
+   "note": "석봉본 「저흘(두려워할) 공」.",
+   "audio": "hanja/audio/c879.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(저흘 공)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c880",
+   "k": "惶",
+   "hun": "두려울",
+   "eum": "황",
+   "hun_std": "두려울",
+   "strokes": 12,
+   "radical": "心",
+   "radical_shape": "忄",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "황공",
+     "han": "惶恐"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ · ㅎ → カ행 (황→コウ)",
+   "distract_hun": [
+    "정실",
+    "뒤",
+    "이을"
+   ],
+   "distract_eum": [
+    "왕",
+    "횡",
+    "환"
+   ],
+   "note": "옛 글(교육용 밖). 두려워 어쩔 줄 모르다. 황공(惶恐)은 이 구의 恐·惶. 이 구 네 글자가 모두 「두려워함」.",
+   "audio": "hanja/audio/c880.mp3",
+   "src": {
+    "hun": "ws_seokbong(저흘 황 — 두려워할) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획 · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

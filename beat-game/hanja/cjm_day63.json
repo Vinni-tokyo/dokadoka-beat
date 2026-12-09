@@ -1,0 +1,468 @@
+{
+ "set": "cjm",
+ "day": 63,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p125",
+   "gu": [
+    "g249",
+    "g250"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g249",
+   "han": "謂語助者",
+   "hunum": "이를 위 말씀 어 도울 조 놈 자",
+   "eum": "위어조자",
+   "ko": "어조사라 이르는 것은",
+   "rhyme": false,
+   "note": "語助는 말을 돕는 글자(어조사).",
+   "src": "ws_trans·ws_kypark(소리 줄 위어조자) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g250",
+   "han": "焉哉乎也",
+   "hunum": "어조사 언 어조사 재 어조사 호 어조사 야",
+   "eum": "언재호야",
+   "ko": "언 · 재 · 호 · 야이다",
+   "rhyme": true,
+   "note": "천자문의 마지막 구. 뜻 없이 말끝에 붙는 글자 넷을 들어 끝맺는다.",
+   "src": "ws_trans·ws_kypark(소리 줄 언재호야) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c993",
+   "k": "謂",
+   "hun": "이를",
+   "eum": "위",
+   "hun_std": "이를",
+   "strokes": 16,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "소위",
+     "han": "所謂"
+    },
+    {
+     "w": "가위",
+     "han": "可謂"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (위→イ)",
+   "distract_hun": [
+    "말씀",
+    "도울",
+    "놈"
+   ],
+   "distract_eum": [
+    "휘",
+    "와",
+    "외"
+   ],
+   "note": "「이르다」 = 말하다. 云(이를 운)과 훈이 같다.",
+   "audio": "hanja/audio/c993.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(니ᄅᆞᆯ 위)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c994",
+   "k": "語",
+   "hun": "말씀",
+   "eum": "어",
+   "hun_std": "말씀",
+   "strokes": 14,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "언어",
+     "han": "言語"
+    },
+    {
+     "w": "단어",
+     "han": "單語"
+    },
+    {
+     "w": "국어",
+     "han": "國語"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゴ"
+    ],
+    "kun": [
+     "かたる",
+     "かたらう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "言語",
+     "kana": "げんご",
+     "ko": "언어"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (어→ゴ)",
+   "distract_hun": [
+    "도울",
+    "놈",
+    "이를"
+   ],
+   "distract_eum": [
+    "야",
+    "허",
+    "아"
+   ],
+   "note": "석봉본 「말ᄉᆞᆷ(말씀) 어」. 言(말씀 언)과 훈이 같다.",
+   "audio": "hanja/audio/c994.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(말ᄉᆞᆷ 어)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c995",
+   "k": "助",
+   "hun": "도울",
+   "eum": "조",
+   "hun_std": "도울",
+   "strokes": 7,
+   "radical": "力",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "원조",
+     "han": "援助"
+    },
+    {
+     "w": "조언",
+     "han": "助言"
+    },
+    {
+     "w": "보조",
+     "han": "補助"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジョ"
+    ],
+    "kun": [
+     "たすける",
+     "たすかる",
+     "すけ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "助言",
+     "kana": "じょげん",
+     "ko": "조언"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (조→ジョ)",
+   "distract_hun": [
+    "놈",
+    "어조사",
+    "말씀"
+   ],
+   "distract_eum": [
+    "초",
+    "소",
+    "주"
+   ],
+   "note": "佐(도울 좌)와 훈이 같다.",
+   "audio": "hanja/audio/c995.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(도ᄋᆞᆯ 조)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c996",
+   "k": "者",
+   "hun": "놈",
+   "eum": "자",
+   "hun_std": "놈",
+   "strokes": 8,
+   "radical": "老",
+   "radical_shape": "耂",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "학자",
+     "han": "學者"
+    },
+    {
+     "w": "기자",
+     "han": "記者"
+    },
+    {
+     "w": "작자",
+     "han": "作者"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シャ"
+    ],
+    "kun": [
+     "もの"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "記者",
+     "kana": "きしゃ",
+     "ko": "기자"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (자→シャ)",
+   "distract_hun": [
+    "어조사",
+    "이를",
+    "말씀"
+   ],
+   "distract_eum": [
+    "차",
+    "사",
+    "저"
+   ],
+   "note": "「놈」은 옛날엔 그냥 「사람」을 뜻했다. 이 구의 語助者는 「말을 돕는 것(어조사)」.",
+   "audio": "hanja/audio/c996.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(놈 쟈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획 (wikt 9 다름) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c997",
+   "k": "焉",
+   "hun": "어조사",
+   "eum": "언",
+   "hun_std": "어찌",
+   "strokes": 11,
+   "radical": "火",
+   "radical_shape": "灬",
+   "edu": true,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "エン",
+     "イ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (언→エン)",
+   "distract_hun": [
+    "이를",
+    "도울",
+    "놈"
+   ],
+   "distract_eum": [
+    "헌",
+    "안",
+    "연"
+   ],
+   "note": "석봉본 「입겻 언」 — 「입겿」은 어조사(말끝에 붙어 뜻을 돕는 글자)의 옛말. 교육용 대표 훈은 「어찌 언」. 마지막 구 넷이 모두 어조사라 소리로 가른다. 오늘 쓰는 한자어 낱말은 거의 없다.",
+   "audio": "hanja/audio/c997.mp3",
+   "src": {
+    "hun": "ws_seokbong(입겻 언 — 입겿, 어조사) · edu1800(어찌)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c998",
+   "k": "哉",
+   "hun": "어조사",
+   "eum": "재",
+   "hun_std": "비롯할",
+   "strokes": 9,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "쾌재",
+     "han": "快哉"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (재→サイ)",
+   "distract_hun": [
+    "이를",
+    "말씀",
+    "도울"
+   ],
+   "distract_eum": [
+    "채",
+    "새",
+    "제"
+   ],
+   "note": "석봉본 「입겻 재」. 교육용 대표 훈은 「비롯할 재」. 「~구나」(감탄)를 나타낸다. 오늘 쓰는 낱말은 쾌재(快哉) 정도.",
+   "audio": "hanja/audio/c998.mp3",
+   "src": {
+    "hun": "ws_seokbong(입겻 재 — 어조사) · edu1800(비롯할)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c999",
+   "k": "乎",
+   "hun": "어조사",
+   "eum": "호",
+   "hun_std": "어조사",
+   "strokes": 5,
+   "radical": "丿",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "단호",
+     "han": "斷乎"
+    },
+    {
+     "w": "확호",
+     "han": "確乎"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ행 (호→コ)",
+   "distract_hun": [
+    "이를",
+    "말씀",
+    "도울"
+   ],
+   "distract_eum": [
+    "오",
+    "효",
+    "후"
+   ],
+   "note": "석봉본은 「온 호」. 「~인가(물음) · ~에」를 나타내는 어조사. 於(어조사 어)와 훈이 같다.",
+   "audio": "hanja/audio/c999.mp3",
+   "src": {
+    "hun": "ws_seokbong(온 호) · edu1800(어조사)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c1000",
+   "k": "也",
+   "hun": "어조사",
+   "eum": "야",
+   "hun_std": "어조사",
+   "strokes": 3,
+   "radical": "乙",
+   "edu": true,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ヤ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 그대로 (야→ヤ)",
+   "distract_hun": [
+    "이를",
+    "말씀",
+    "도울"
+   ],
+   "distract_eum": [
+    "아",
+    "여",
+    "약"
+   ],
+   "note": "석봉본 「입겻 야」. 문장 끝에서 「~이다」를 나타낸다. 천자문의 마지막 글자. 오늘 쓰는 한자어 낱말은 거의 없다.",
+   "audio": "hanja/audio/c1000.mp3",
+   "src": {
+    "hun": "ws_seokbong(입겻 야 — 어조사) · edu1800(어조사)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

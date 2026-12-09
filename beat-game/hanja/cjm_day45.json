@@ -1,0 +1,967 @@
+{
+ "set": "cjm",
+ "day": 45,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p89",
+   "gu": [
+    "g177",
+    "g178"
+   ]
+  },
+  {
+   "id": "p90",
+   "gu": [
+    "g179",
+    "g180"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g177",
+   "han": "省躬譏誡",
+   "hunum": "살필 성 몸 궁 나무랄 기 경계할 계",
+   "eum": "성궁기계",
+   "ko": "자기 몸을 살펴 나무람과 경계를 (새기고)",
+   "rhyme": false,
+   "note": "남이 나무라고 타이르면 자기를 돌아봄.",
+   "src": "ws_trans·ws_kypark(소리 줄 성궁기계) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g178",
+   "han": "寵增抗極",
+   "hunum": "사랑할 총 더할 증 겨룰 항 다할 극",
+   "eum": "총증항극",
+   "ko": "총애가 더할수록 (교만이) 끝까지 가지 않게 막으라",
+   "rhyme": true,
+   "note": "윗사람의 사랑이 커지면 교만이 끝까지 가기 쉬우니 맞서 막으라는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 총증항극) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g179",
+   "han": "殆辱近恥",
+   "hunum": "위태할 태 욕될 욕 가까울 근 부끄러울 치",
+   "eum": "태욕근치",
+   "ko": "위태로움과 욕됨은 부끄러움에 가까우니",
+   "rhyme": false,
+   "note": "총애를 믿고 지나치면 위태롭고 욕되어 부끄러운 일이 가까워진다.",
+   "src": "ws_trans·ws_kypark(소리 줄 태욕근치) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g180",
+   "han": "林皐幸卽",
+   "hunum": "수풀 림 언덕 고 다행 행 나아갈 즉",
+   "eum": "임고행즉",
+   "ko": "숲과 물가 언덕으로 기꺼이 나아간다",
+   "rhyme": true,
+   "note": "林皐는 벼슬을 떠나 사는 시골. 幸卽은 다행으로 여겨 나아감.",
+   "src": "ws_trans·ws_kypark(소리 줄 임고행즉) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c705",
+   "k": "省",
+   "hun": "살필",
+   "eum": "성",
+   "hun_std": "살필",
+   "strokes": 9,
+   "radical": "目",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "반성",
+     "han": "反省"
+    },
+    {
+     "w": "성찰",
+     "han": "省察"
+    },
+    {
+     "w": "귀성",
+     "han": "歸省"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セイ",
+     "ショウ"
+    ],
+    "kun": [
+     "かえりみる",
+     "はぶく"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "反省",
+     "kana": "はんせい",
+     "ko": "반성"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (성→セイ)",
+   "distract_hun": [
+    "몸",
+    "나무랄",
+    "경계할"
+   ],
+   "distract_eum": [
+    "정",
+    "청",
+    "상"
+   ],
+   "note": "察(살필 찰)과 훈이 같다. 「덜 생」으로도 읽는다(생략 省略).",
+   "audio": "hanja/audio/c705.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄉᆞᆯ필 셩)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c706",
+   "k": "躬",
+   "hun": "몸",
+   "eum": "궁",
+   "hun_std": "몸",
+   "strokes": 10,
+   "radical": "身",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "キュウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (궁→キュウ)",
+   "distract_hun": [
+    "나무랄",
+    "경계할",
+    "사랑할"
+   ],
+   "distract_eum": [
+    "공",
+    "군",
+    "곤"
+   ],
+   "note": "옛 글(교육용 밖). 자기 몸 · 몸소. 身(몸 신)과 훈이 같다.",
+   "audio": "hanja/audio/c706.mp3",
+   "src": {
+    "hun": "ws_seokbong(몸 궁) · wikt 躬(몸소, 스스로)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c707",
+   "k": "譏",
+   "hun": "나무랄",
+   "eum": "기",
+   "hun_std": "나무랄",
+   "strokes": 19,
+   "radical": "言",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "キ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (기→キ)",
+   "distract_hun": [
+    "사랑할",
+    "더할",
+    "겨룰"
+   ],
+   "distract_eum": [
+    "극",
+    "끽",
+    "길"
+   ],
+   "note": "옛 글(교육용 밖). 헐뜯어 나무라다. 석봉본 「기롱(譏弄)」은 남을 비웃고 놀림.",
+   "audio": "hanja/audio/c707.mp3",
+   "src": {
+    "hun": "ws_seokbong(긔롱 기 — 기롱, 헐뜯을) · wikt 譏(나무라다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c708",
+   "k": "誡",
+   "hun": "경계할",
+   "eum": "계",
+   "hun_std": "경계할",
+   "strokes": 14,
+   "radical": "言",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "훈계",
+     "han": "訓誡"
+    },
+    {
+     "w": "계명",
+     "han": "誡命"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "사랑할",
+    "더할",
+    "겨룰"
+   ],
+   "distract_eum": [
+    "개",
+    "게",
+    "객"
+   ],
+   "note": "옛 글(교육용 밖). 타일러 조심시키다. 箴(경계 잠)과 뜻이 가깝다.",
+   "audio": "hanja/audio/c708.mp3",
+   "src": {
+    "hun": "ws_seokbong(경곗 계 — 경계) · wikt 誡(경계하다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c709",
+   "k": "寵",
+   "hun": "사랑할",
+   "eum": "총",
+   "hun_std": "사랑할",
+   "strokes": 19,
+   "radical": "宀",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "총애",
+     "han": "寵愛"
+    },
+    {
+     "w": "은총",
+     "han": "恩寵"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (총→チョウ)",
+   "distract_hun": [
+    "더할",
+    "겨룰",
+    "다할"
+   ],
+   "distract_eum": [
+    "종",
+    "송",
+    "충"
+   ],
+   "note": "옛 글(교육용 밖). 윗사람이 아껴 사랑함(총애). 석봉본 「괼」은 「사랑하다」의 옛말.",
+   "audio": "hanja/audio/c709.mp3",
+   "src": {
+    "hun": "ws_seokbong(괼 총 — 괴다, 사랑하다) · wikt 寵(사랑할)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c710",
+   "k": "增",
+   "hun": "더할",
+   "eum": "증",
+   "hun_std": "더할",
+   "strokes": 15,
+   "radical": "土",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "증가",
+     "han": "增加"
+    },
+    {
+     "w": "증진",
+     "han": "增進"
+    },
+    {
+     "w": "급증",
+     "han": "急增"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゾウ"
+    ],
+    "kun": [
+     "ます",
+     "ふえる",
+     "ふやす"
+    ],
+    "joyo": true,
+    "form": "増",
+    "word": {
+     "jp": "増加",
+     "kana": "ぞうか",
+     "ko": "증가"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (증→ゾウ)",
+   "distract_hun": [
+    "겨룰",
+    "다할",
+    "위태할"
+   ],
+   "distract_eum": [
+    "층",
+    "승",
+    "징"
+   ],
+   "note": "석봉본 「더을(더할) 증」. 益(더할 익)과 훈이 같다. 일본 글자는 増.",
+   "audio": "hanja/audio/c710.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(더을 증)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 増 ← 增) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c711",
+   "k": "抗",
+   "hun": "겨룰",
+   "eum": "항",
+   "hun_std": "겨룰",
+   "strokes": 7,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "저항",
+     "han": "抵抗"
+    },
+    {
+     "w": "항의",
+     "han": "抗議"
+    },
+    {
+     "w": "대항",
+     "han": "對抗"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "抵抗",
+     "kana": "ていこう",
+     "ko": "저항"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ · ㅎ → カ행 (항→コウ)",
+   "distract_hun": [
+    "다할",
+    "위태할",
+    "욕될"
+   ],
+   "distract_eum": [
+    "앙",
+    "향",
+    "형"
+   ],
+   "note": "석봉본 「결울(겨룰) 항」. 이 구에선 「막다 · 맞서다」.",
+   "audio": "hanja/audio/c711.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(결울 항)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c712",
+   "k": "極",
+   "hun": "다할",
+   "eum": "극",
+   "hun_std": "다할",
+   "strokes": 13,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "남극",
+     "han": "南極"
+    },
+    {
+     "w": "극단",
+     "han": "極端"
+    },
+    {
+     "w": "적극",
+     "han": "積極"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョク",
+     "ゴク"
+    ],
+    "kun": [
+     "きわめる",
+     "きわまる",
+     "きわみ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "南極",
+     "kana": "なんきょく",
+     "ko": "남극"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (극→キョク)",
+   "distract_hun": [
+    "위태할",
+    "욕될",
+    "가까울"
+   ],
+   "distract_eum": [
+    "기",
+    "글",
+    "급"
+   ],
+   "note": "석봉본 「ᄀᆞ재(끝 · 가장자리) 극」. 竭(다할 갈)·盡(다할 진)과 훈이 같다.",
+   "audio": "hanja/audio/c712.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄀᆞ재 극)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=13」 · 부수+나머지 획 (unihan 12 = 중국식)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c713",
+   "k": "殆",
+   "hun": "위태할",
+   "eum": "태",
+   "hun_std": "거의",
+   "strokes": 9,
+   "radical": "歹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "위태",
+     "han": "危殆"
+    },
+    {
+     "w": "태반",
+     "han": "殆半"
+    }
+   ],
+   "ja": {
+    "on": [
+     "タイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (태→タイ)",
+   "distract_hun": [
+    "욕될",
+    "가까울",
+    "부끄러울"
+   ],
+   "distract_eum": [
+    "대",
+    "택",
+    "댁"
+   ],
+   "note": "가락은 「위태할 태」(석봉본 「바드라올」 = 위태롭다), 교육용 대표 훈은 「거의 태」(태반).",
+   "audio": "hanja/audio/c713.mp3",
+   "src": {
+    "hun": "ws_seokbong(바드라올 태 — 위태로울) · edu1800(거의)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c714",
+   "k": "辱",
+   "hun": "욕될",
+   "eum": "욕",
+   "hun_std": "욕될",
+   "strokes": 10,
+   "radical": "辰",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "치욕",
+     "han": "恥辱"
+    },
+    {
+     "w": "모욕",
+     "han": "侮辱"
+    },
+    {
+     "w": "굴욕",
+     "han": "屈辱"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジョク"
+    ],
+    "kun": [
+     "はずかしめる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "侮辱",
+     "kana": "ぶじょく",
+     "ko": "모욕"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (욕→ジョク)",
+   "distract_hun": [
+    "가까울",
+    "수풀",
+    "언덕"
+   ],
+   "distract_eum": [
+    "옥",
+    "욱",
+    "육"
+   ],
+   "note": "석봉본은 「욕할 욕」.",
+   "audio": "hanja/audio/c714.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(욕ᄒᆞᆯ 욕)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c715",
+   "k": "近",
+   "hun": "가까울",
+   "eum": "근",
+   "hun_std": "가까울",
+   "strokes": 8,
+   "radical": "辵",
+   "radical_shape": "⻌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "근처",
+     "han": "近處"
+    },
+    {
+     "w": "최근",
+     "han": "最近"
+    },
+    {
+     "w": "접근",
+     "han": "接近"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キン"
+    ],
+    "kun": [
+     "ちかい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "最近",
+     "kana": "さいきん",
+     "ko": "최근"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (근→キン)",
+   "distract_hun": [
+    "부끄러울",
+    "수풀",
+    "언덕"
+   ],
+   "distract_eum": [
+    "긴",
+    "긍",
+    "금"
+   ],
+   "note": "邇(가까울 이)와 훈이 같다.",
+   "audio": "hanja/audio/c715.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(갓ᄭᅡ올 근)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻌ 한국 셈 4 + 나머지 4 = 8 (unihan 7 · wikt 8) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c716",
+   "k": "恥",
+   "hun": "부끄러울",
+   "eum": "치",
+   "hun_std": "부끄러울",
+   "strokes": 10,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "수치",
+     "han": "羞恥"
+    },
+    {
+     "w": "염치",
+     "han": "廉恥"
+    },
+    {
+     "w": "치욕",
+     "han": "恥辱"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チ"
+    ],
+    "kun": [
+     "はじる",
+     "はじ",
+     "はじらう",
+     "はずかしい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "羞恥心",
+     "kana": "しゅうちしん",
+     "ko": "수치심"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (치→チ)",
+   "distract_hun": [
+    "수풀",
+    "언덕",
+    "다행"
+   ],
+   "distract_eum": [
+    "지",
+    "시",
+    "칙"
+   ],
+   "note": "석봉본 「붓그릴(부끄러울) 치」.",
+   "audio": "hanja/audio/c716.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(붓그릴 티)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c717",
+   "k": "林",
+   "hun": "수풀",
+   "eum": "림",
+   "hun_std": "수풀",
+   "eum_in_verse": "임",
+   "strokes": 8,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "산림",
+     "han": "山林"
+    },
+    {
+     "w": "밀림",
+     "han": "密林"
+    },
+    {
+     "w": "임업",
+     "han": "林業"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リン"
+    ],
+    "kun": [
+     "はやし"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "森林",
+     "kana": "しんりん",
+     "ko": "삼림"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (림→リン)",
+   "distract_hun": [
+    "언덕",
+    "다행",
+    "나아갈"
+   ],
+   "distract_eum": [
+    "름",
+    "린",
+    "늠"
+   ],
+   "note": "낱말 첫머리에선 「임」.",
+   "audio": "hanja/audio/c717.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(수플 림)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c718",
+   "k": "皐",
+   "hun": "언덕",
+   "eum": "고",
+   "hun_std": "언덕",
+   "strokes": 11,
+   "radical": "白",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "다행",
+    "나아갈",
+    "살필"
+   ],
+   "distract_eum": [
+    "교",
+    "구",
+    "규"
+   ],
+   "note": "옛 글(교육용 밖). 물가의 언덕. 林皐는 숲과 물가 언덕 — 벼슬을 떠나 사는 시골. 阿(언덕 아)와 훈이 같다. 정본 皋 → 한국 정자 皐.",
+   "audio": "hanja/audio/c718.mp3",
+   "src": {
+    "hun": "ws_seokbong(두던 고 — 두둑, 언덕) · wikt 皐(언덕) · 글자: 석봉 睾 → 정본 皐 (皋·睾 → 한국 정자 皐(KS X 1001 · 두던 고). 睾 는 오늘 「고환 고」)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c719",
+   "k": "幸",
+   "hun": "다행",
+   "eum": "행",
+   "hun_std": "다행",
+   "strokes": 8,
+   "radical": "干",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "행복",
+     "han": "幸福"
+    },
+    {
+     "w": "다행",
+     "han": "多幸"
+    },
+    {
+     "w": "불행",
+     "han": "不幸"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [
+     "さいわい",
+     "さち",
+     "しあわせ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "幸福",
+     "kana": "こうふく",
+     "ko": "행복"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ · ㅎ → カ행 (행→コウ)",
+   "distract_hun": [
+    "나아갈",
+    "살필",
+    "몸"
+   ],
+   "distract_eum": [
+    "앵",
+    "즉",
+    "성"
+   ],
+   "note": "석봉본은 「행혀(행여) 행」. 이 구에선 「다행으로 여겨 (나아가다)」.",
+   "audio": "hanja/audio/c719.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄒᆡᆼ혀 ᄒᆡᆼ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c720",
+   "k": "卽",
+   "hun": "나아갈",
+   "eum": "즉",
+   "hun_std": "나아갈",
+   "alt": "곧 즉 — 교육용 대표 훈 · 則(곧 즉)과 같아 뒤로",
+   "strokes": 9,
+   "radical": "卩",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "즉시",
+     "han": "卽時"
+    },
+    {
+     "w": "즉석",
+     "han": "卽席"
+    },
+    {
+     "w": "즉위",
+     "han": "卽位"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "即",
+    "word": {
+     "jp": "即席",
+     "kana": "そくせき",
+     "ko": "즉석"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (즉→ソク)",
+   "distract_hun": [
+    "살필",
+    "몸",
+    "나무랄"
+   ],
+   "distract_eum": [
+    "측",
+    "직",
+    "즐"
+   ],
+   "note": "가락은 「나아갈 즉」(이 구의 뜻 · 즉위 卽位). 교육용 대표 훈은 「곧 즉」인데 則(곧 즉)과 훈음이 같아 뒤로 둔다. 일본 글자는 即.",
+   "audio": "hanja/audio/c720.mp3",
+   "src": {
+    "hun": "ws_seokbong(즉제 즉 — 즉시) · 직접(나아갈 — 이 구의 뜻 · 즉위 卽位) · edu1800(곧)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 即 ← 卽) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

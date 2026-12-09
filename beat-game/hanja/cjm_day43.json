@@ -1,0 +1,965 @@
+{
+ "set": "cjm",
+ "day": 43,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p85",
+   "gu": [
+    "g169",
+    "g170"
+   ]
+  },
+  {
+   "id": "p86",
+   "gu": [
+    "g171",
+    "g172"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g169",
+   "han": "孟軻敦素",
+   "hunum": "맏 맹 수레 가 도타울 돈 흴 소",
+   "eum": "맹가돈소",
+   "ko": "맹자는 바탕을 도탑게 하였고",
+   "rhyme": false,
+   "note": "孟軻는 맹자(이름이 가). 素는 꾸밈없는 본바탕.",
+   "src": "ws_trans·ws_kypark(소리 줄 맹가돈소) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g170",
+   "han": "史魚秉直",
+   "hunum": "사기 사 고기 어 잡을 병 곧을 직",
+   "eum": "사어병직",
+   "ko": "사어는 곧음을 지켰다",
+   "rhyme": true,
+   "note": "史魚는 위나라 사관 사추(자가 자어). 『논어』 위령공 「直哉史魚(곧도다, 사어여)」에서 왔다.",
+   "src": "lunyu_weilinggong · ws_trans·ws_kypark(소리 줄 사어병직) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g171",
+   "han": "庶幾中庸",
+   "hunum": "여러 서 거의 기 가운데 중 떳떳할 용",
+   "eum": "서기중용",
+   "ko": "(사람은) 중용에 가깝기를 바라니",
+   "rhyme": false,
+   "note": "庶幾는 「거의 ~에 가깝다 · 바라건대」. 中庸은 치우치지 않고 늘 한결같음.",
+   "src": "ws_trans·ws_kypark(소리 줄 서기중용) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g172",
+   "han": "勞謙謹勅",
+   "hunum": "수고로울 로 겸손 겸 삼갈 근 경계할 칙",
+   "eum": "노겸근칙",
+   "ko": "애쓰고 겸손하며 삼가고 스스로 바로잡아야 한다",
+   "rhyme": true,
+   "note": "『주역』 겸괘 「勞謙君子 有終吉(애쓰면서도 겸손한 군자는 끝이 좋다)」에서 온 勞謙.",
+   "src": "zhouyi_qian · ws_trans·ws_kypark(소리 줄 노겸근칙) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c673",
+   "k": "孟",
+   "hun": "맏",
+   "eum": "맹",
+   "hun_std": "맏",
+   "strokes": 8,
+   "radical": "子",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "맹자",
+     "han": "孟子"
+    },
+    {
+     "w": "맹춘",
+     "han": "孟春"
+    }
+   ],
+   "ja": {
+    "on": [
+     "モウ",
+     "マン",
+     "ミョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (맹→モウ)",
+   "distract_hun": [
+    "수레",
+    "도타울",
+    "흴"
+   ],
+   "distract_eum": [
+    "팽",
+    "가",
+    "돈"
+   ],
+   "note": "이 구에선 맹자(孟子) — 이름이 軻(가). 伯(맏 백)·昆(맏 곤)과 훈이 같다.",
+   "audio": "hanja/audio/c673.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄆᆞᆮ ᄆᆡᆼ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c674",
+   "k": "軻",
+   "hun": "수레",
+   "eum": "가",
+   "hun_std": "수레",
+   "strokes": 12,
+   "radical": "車",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (가→カ)",
+   "distract_hun": [
+    "도타울",
+    "흴",
+    "사기"
+   ],
+   "distract_eum": [
+    "각",
+    "갹",
+    "격"
+   ],
+   "note": "옛 글(교육용 밖). 맹자의 이름(맹가 孟軻). 車(수레 거)와 훈이 같다.",
+   "audio": "hanja/audio/c674.mp3",
+   "src": {
+    "hun": "ws_seokbong(술위 가 — 수레) · wikt 軻(가기 힘들다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c675",
+   "k": "敦",
+   "hun": "도타울",
+   "eum": "돈",
+   "hun_std": "도타울",
+   "strokes": 12,
+   "radical": "攴",
+   "radical_shape": "攵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "돈독",
+     "han": "敦篤"
+    },
+    {
+     "w": "돈후",
+     "han": "敦厚"
+    }
+   ],
+   "ja": {
+    "on": [
+     "トン",
+     "ダン",
+     "チョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (돈→トン)",
+   "distract_hun": [
+    "흴",
+    "사기",
+    "고기"
+   ],
+   "distract_eum": [
+    "톤",
+    "둔",
+    "동"
+   ],
+   "note": "석봉본은 「두터울 돈」(도탑다 = 두텁다). 篤(도타울 독)과 훈이 같다 — 돈독(敦篤).",
+   "audio": "hanja/audio/c675.mp3",
+   "src": {
+    "hun": "ws_seokbong(두터울 돈) · edu1800(도타울)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c676",
+   "k": "素",
+   "hun": "흴",
+   "eum": "소",
+   "hun_std": "본디",
+   "strokes": 10,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "소박",
+     "han": "素朴"
+    },
+    {
+     "w": "요소",
+     "han": "要素"
+    },
+    {
+     "w": "소재",
+     "han": "素材"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソ",
+     "ス"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "素材",
+     "kana": "そざい",
+     "ko": "소재"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (소→ソ)",
+   "distract_hun": [
+    "사기",
+    "고기",
+    "잡을"
+   ],
+   "distract_eum": [
+    "조",
+    "초",
+    "수"
+   ],
+   "note": "가락은 석봉본 「흴 소」(희다), 교육용 대표 훈은 「본디 소」. 이 구에선 「꾸밈없는 바탕」.",
+   "audio": "hanja/audio/c676.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄒᆡᆯ 소 — 흴) · edu1800(본디)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c677",
+   "k": "史",
+   "hun": "사기",
+   "eum": "사",
+   "hun_std": "사기",
+   "strokes": 5,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "역사",
+     "han": "歷史"
+    },
+    {
+     "w": "국사",
+     "han": "國史"
+    },
+    {
+     "w": "사기",
+     "han": "史記"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "歴史",
+     "kana": "れきし",
+     "ko": "역사"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "고기",
+    "잡을",
+    "곧을"
+   ],
+   "distract_eum": [
+    "서",
+    "자",
+    "차"
+   ],
+   "note": "「사기」 = 역사를 적은 글. 이 구에선 사람 — 위나라 사관 사어(史魚).",
+   "audio": "hanja/audio/c677.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄉᆞ긔 ᄉᆞ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c678",
+   "k": "魚",
+   "hun": "고기",
+   "eum": "어",
+   "hun_std": "물고기",
+   "strokes": 11,
+   "radical": "魚",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "인어",
+     "han": "人魚"
+    },
+    {
+     "w": "어류",
+     "han": "魚類"
+    },
+    {
+     "w": "어항",
+     "han": "魚缸"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ギョ"
+    ],
+    "kun": [
+     "うお",
+     "さかな"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "金魚",
+     "kana": "きんぎょ",
+     "ko": "금붕어"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (어→ギョ)",
+   "distract_hun": [
+    "잡을",
+    "곧을",
+    "여러"
+   ],
+   "distract_eum": [
+    "허",
+    "아",
+    "야"
+   ],
+   "note": "가락은 석봉본 「고기 어」, 교육용 대표 훈은 「물고기 어」.",
+   "audio": "hanja/audio/c678.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(고기 어)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c679",
+   "k": "秉",
+   "hun": "잡을",
+   "eum": "병",
+   "hun_std": "잡을",
+   "strokes": 8,
+   "radical": "禾",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ヘイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → イ (병→ヘイ)",
+   "distract_hun": [
+    "곧을",
+    "여러",
+    "거의"
+   ],
+   "distract_eum": [
+    "평",
+    "명",
+    "방"
+   ],
+   "note": "옛 글(교육용 밖). 손에 쥐다. 이 구에선 「(곧음을) 지키다」. 執(잡을 집)과 훈이 같다.",
+   "audio": "hanja/audio/c679.mp3",
+   "src": {
+    "hun": "ws_seokbong(자블 병 — 잡을) · wikt 秉(잡다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c680",
+   "k": "直",
+   "hun": "곧을",
+   "eum": "직",
+   "hun_std": "곧을",
+   "strokes": 8,
+   "radical": "目",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "정직",
+     "han": "正直"
+    },
+    {
+     "w": "직접",
+     "han": "直接"
+    },
+    {
+     "w": "직선",
+     "han": "直線"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョク",
+     "ジキ"
+    ],
+    "kun": [
+     "ただちに",
+     "なおす",
+     "なおる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "正直",
+     "kana": "しょうじき",
+     "ko": "정직"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (직→チョク)",
+   "distract_hun": [
+    "여러",
+    "거의",
+    "가운데"
+   ],
+   "distract_eum": [
+    "칙",
+    "식",
+    "즉"
+   ],
+   "note": "貞(곧을 정)과 훈이 같다.",
+   "audio": "hanja/audio/c680.mp3",
+   "src": {
+    "hun": "ws_seokbong(고ᄃᆞᆫ 직 — 곧은) · edu1800",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c681",
+   "k": "庶",
+   "hun": "여러",
+   "eum": "서",
+   "hun_std": "여러",
+   "strokes": 11,
+   "radical": "广",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "서민",
+     "han": "庶民"
+    },
+    {
+     "w": "서자",
+     "han": "庶子"
+    },
+    {
+     "w": "서무",
+     "han": "庶務"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "庶民",
+     "kana": "しょみん",
+     "ko": "서민"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (서→ショ)",
+   "distract_hun": [
+    "거의",
+    "가운데",
+    "떳떳할"
+   ],
+   "distract_eum": [
+    "사",
+    "저",
+    "처"
+   ],
+   "note": "석봉본 「믈(뭇 · 여러) 서」. 이 구의 庶幾는 「거의 ~에 가깝기를 바람」.",
+   "audio": "hanja/audio/c681.mp3",
+   "src": {
+    "hun": "ws_seokbong(믈 서 — 뭇, 여러) · edu1800",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c682",
+   "k": "幾",
+   "hun": "거의",
+   "eum": "기",
+   "hun_std": "기미",
+   "alt": "몇 기 — 흔히 쓰는 훈(幾何 · 몇)",
+   "strokes": 12,
+   "radical": "幺",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "기하",
+     "han": "幾何"
+    },
+    {
+     "w": "기미",
+     "han": "幾微"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キ"
+    ],
+    "kun": [
+     "いく"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "幾何学",
+     "kana": "きかがく",
+     "ko": "기하학"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (기→キ)",
+   "distract_hun": [
+    "가운데",
+    "떳떳할",
+    "수고로울"
+   ],
+   "distract_eum": [
+    "끽",
+    "극",
+    "길"
+   ],
+   "note": "가락은 석봉본 「거의 기」, 교육용 대표 훈은 「기미 기」(낌새). 흔히 「몇 기」로도 읽는다.",
+   "audio": "hanja/audio/c682.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(거의 긔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c683",
+   "k": "中",
+   "hun": "가운데",
+   "eum": "중",
+   "hun_std": "가운데",
+   "strokes": 4,
+   "radical": "丨",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "중심",
+     "han": "中心"
+    },
+    {
+     "w": "중앙",
+     "han": "中央"
+    },
+    {
+     "w": "집중",
+     "han": "集中"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チュウ"
+    ],
+    "kun": [
+     "なか"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "中心",
+     "kana": "ちゅうしん",
+     "ko": "중심"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (중→チュウ)",
+   "distract_hun": [
+    "떳떳할",
+    "수고로울",
+    "겸손"
+   ],
+   "distract_eum": [
+    "충",
+    "숭",
+    "종"
+   ],
+   "note": "석봉본 「가온대(가운데) 중」. 이 구의 中庸은 치우치지 않고 늘 한결같음.",
+   "audio": "hanja/audio/c683.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(가온대 듕)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c684",
+   "k": "庸",
+   "hun": "떳떳할",
+   "eum": "용",
+   "hun_std": "떳떳할",
+   "strokes": 11,
+   "radical": "广",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "중용",
+     "han": "中庸"
+    },
+    {
+     "w": "용렬",
+     "han": "庸劣"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヨウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "中庸",
+     "kana": "ちゅうよう",
+     "ko": "중용"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (용→ヨウ)",
+   "distract_hun": [
+    "수고로울",
+    "겸손",
+    "삼갈"
+   ],
+   "distract_eum": [
+    "옹",
+    "웅",
+    "융"
+   ],
+   "note": "석봉본은 「샹녜(늘 · 보통) 용」. 常(떳떳할 상)과 훈이 같다.",
+   "audio": "hanja/audio/c684.mp3",
+   "src": {
+    "hun": "ws_seokbong(샹녜 용 — 상례, 늘 · 보통) · edu1800",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c685",
+   "k": "勞",
+   "hun": "수고로울",
+   "eum": "로",
+   "hun_std": "일할",
+   "eum_in_verse": "노",
+   "strokes": 12,
+   "radical": "力",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "노동",
+     "han": "勞動"
+    },
+    {
+     "w": "피로",
+     "han": "疲勞"
+    },
+    {
+     "w": "근로",
+     "han": "勤勞"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ロウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "労",
+    "word": {
+     "jp": "労働",
+     "kana": "ろうどう",
+     "ko": "노동"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "겸손",
+    "삼갈",
+    "경계할"
+   ],
+   "distract_eum": [
+    "료",
+    "루",
+    "류"
+   ],
+   "note": "가락은 「수고로울 로」(석봉본 「잇블」 = 고단하다), 교육용 대표 훈은 「일할 로」. 낱말 첫머리에선 「노」. 일본 글자는 労.",
+   "audio": "hanja/audio/c685.mp3",
+   "src": {
+    "hun": "ws_seokbong(잇ᄲᅳᆯ 로 — 고단할, 수고로울) · edu1800(일할)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 労 ← 勞) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c686",
+   "k": "謙",
+   "hun": "겸손",
+   "eum": "겸",
+   "hun_std": "겸손할",
+   "strokes": 17,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "겸손",
+     "han": "謙遜"
+    },
+    {
+     "w": "겸양",
+     "han": "謙讓"
+    },
+    {
+     "w": "겸허",
+     "han": "謙虛"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "謙虚",
+     "kana": "けんきょ",
+     "ko": "겸허"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (겸→ケン)",
+   "distract_hun": [
+    "경계할",
+    "맏",
+    "수레"
+   ],
+   "distract_eum": [
+    "감",
+    "검",
+    "견"
+   ],
+   "audio": "hanja/audio/c686.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(겸손 겸)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c687",
+   "k": "謹",
+   "hun": "삼갈",
+   "eum": "근",
+   "hun_std": "삼갈",
+   "strokes": 18,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "근신",
+     "han": "謹愼"
+    },
+    {
+     "w": "근조",
+     "han": "謹弔"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キン"
+    ],
+    "kun": [
+     "つつしむ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "謹慎",
+     "kana": "きんしん",
+     "ko": "근신"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (근→キン)",
+   "distract_hun": [
+    "맏",
+    "수레",
+    "도타울"
+   ],
+   "distract_eum": [
+    "긴",
+    "긍",
+    "금"
+   ],
+   "note": "愼(삼갈 신)과 훈이 같다.",
+   "audio": "hanja/audio/c687.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(삼갈 근)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c688",
+   "k": "勅",
+   "hun": "경계할",
+   "eum": "칙",
+   "hun_std": "조서",
+   "strokes": 9,
+   "radical": "力",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "칙령",
+     "han": "勅令"
+    },
+    {
+     "w": "칙서",
+     "han": "勅書"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "勅令",
+     "kana": "ちょくれい",
+     "ko": "칙령"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (칙→チョク)",
+   "distract_hun": [
+    "맏",
+    "수레",
+    "도타울"
+   ],
+   "distract_eum": [
+    "직",
+    "식",
+    "측"
+   ],
+   "note": "교육용 밖. 본뜻은 임금의 명령(칙서 · 칙령). 이 구에선 「스스로 삼가 바로잡다」. 정본 敕 → 한국 정자 勅.",
+   "audio": "hanja/audio/c688.mp3",
+   "src": {
+    "hun": "ws_seokbong(졍히ᄒᆞᆯ 칙 — 바로잡을, 삼갈) · wikt 勅(조서) · 직접(경계할 — 이 구의 뜻)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "lunyu_weilinggong": "https://zh.wikisource.org/wiki/論語/衛靈公第十五 (「直哉史魚！」)",
+  "zhouyi_qian": "https://zh.wikisource.org/wiki/周易/謙 (「九三：勞謙君子，有終吉。」)"
+ }
+}

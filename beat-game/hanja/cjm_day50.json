@@ -1,0 +1,904 @@
+{
+ "set": "cjm",
+ "day": 50,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p99",
+   "gu": [
+    "g197",
+    "g198"
+   ]
+  },
+  {
+   "id": "p100",
+   "gu": [
+    "g199",
+    "g200"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g197",
+   "han": "耽讀翫市",
+   "hunum": "즐길 탐 읽을 독 구경할 완 저자 시",
+   "eum": "탐독완시",
+   "ko": "글 읽기를 즐겨 저자에서 (책을) 구경하니",
+   "rhyme": false,
+   "note": "한나라 왕충은 가난해 책을 못 사서 저자의 책방에서 책을 읽어 외웠다고 전한다.",
+   "src": "ws_trans·ws_kypark(소리 줄 탐독완시) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g198",
+   "han": "寓目囊箱",
+   "hunum": "붙일 우 눈 목 주머니 낭 상자 상",
+   "eum": "우목낭상",
+   "ko": "한 번 눈을 붙이면 주머니와 상자에 넣어 두듯 (잊지 않는다)",
+   "rhyme": true,
+   "note": "寓目은 눈여겨봄. 본 것을 주머니나 상자에 넣어 두듯 간직함.",
+   "src": "ws_trans·ws_kypark(소리 줄 우목낭상) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g199",
+   "han": "易輶攸畏",
+   "hunum": "바꿀 역 가벼울 유 바 유 두려워할 외",
+   "eum": "역유유외",
+   "ko": "말을 가볍게 하는 것은 두려워할 바이니",
+   "rhyme": false,
+   "note": "『시경』 소아 「小弁」 「君子無易由言(군자는 말을 쉽게 하지 말라)」과 같은 뜻.",
+   "src": "shijing_xiaopan · ws_trans·ws_kypark(소리 줄 역유유외) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g200",
+   "han": "屬耳垣墻",
+   "hunum": "붙일 속 귀 이 담 원 담 장",
+   "eum": "속이원장",
+   "ko": "담에도 귀가 붙어 있다",
+   "rhyme": true,
+   "note": "『시경』 소아 「小弁」 「耳屬于垣(담에 귀가 붙어 있다)」에서 왔다 — 말조심.",
+   "src": "shijing_xiaopan · ws_trans·ws_kypark(소리 줄 속이원장) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c785",
+   "k": "耽",
+   "hun": "즐길",
+   "eum": "탐",
+   "hun_std": "즐길",
+   "strokes": 10,
+   "radical": "耳",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "탐독",
+     "han": "耽讀"
+    },
+    {
+     "w": "탐닉",
+     "han": "耽溺"
+    }
+   ],
+   "ja": {
+    "on": [
+     "タン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅁ받침 → ン (탐→タン)",
+   "distract_hun": [
+    "읽을",
+    "구경할",
+    "저자"
+   ],
+   "distract_eum": [
+    "담",
+    "탄",
+    "탕"
+   ],
+   "note": "옛 글(교육용 밖). 빠져서 즐기다. 耽讀은 즐겨 읽음(탐독). 歡(즐길 환)과 가락 훈이 같다.",
+   "audio": "hanja/audio/c785.mp3",
+   "src": {
+    "hun": "ws_seokbong(즐길 탐) · wikt 耽(즐기다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c786",
+   "k": "讀",
+   "hun": "읽을",
+   "eum": "독",
+   "hun_std": "읽을",
+   "strokes": 22,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "독서",
+     "han": "讀書"
+    },
+    {
+     "w": "낭독",
+     "han": "朗讀"
+    },
+    {
+     "w": "해독",
+     "han": "解讀"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ドク",
+     "トク"
+    ],
+    "kun": [
+     "よむ"
+    ],
+    "joyo": true,
+    "form": "読",
+    "word": {
+     "jp": "購読",
+     "kana": "こうどく",
+     "ko": "구독"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (독→ドク)",
+   "distract_hun": [
+    "구경할",
+    "저자",
+    "붙일"
+   ],
+   "distract_eum": [
+    "도",
+    "돌",
+    "토"
+   ],
+   "note": "석봉본 「닐글(읽을) 독」. 「구절 두」로도 읽는다(이두 吏讀). 일본 글자는 読.",
+   "audio": "hanja/audio/c786.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(닐글 독)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 読 ← 讀) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c787",
+   "k": "翫",
+   "hun": "구경할",
+   "eum": "완",
+   "hun_std": "희롱할",
+   "strokes": 15,
+   "radical": "羽",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ガン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (완→ガン)",
+   "distract_hun": [
+    "저자",
+    "붙일",
+    "눈"
+   ],
+   "distract_eum": [
+    "원",
+    "환",
+    "왕"
+   ],
+   "note": "옛 글(교육용 밖). 즐겨 구경하다 · 가지고 놀다. 정본 玩 → 한국 판본 翫.",
+   "audio": "hanja/audio/c787.mp3",
+   "src": {
+    "hun": "ws_seokbong(구경 완) · wikt 翫(희롱하다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c788",
+   "k": "市",
+   "hun": "저자",
+   "eum": "시",
+   "hun_std": "저자",
+   "strokes": 5,
+   "radical": "巾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "시장",
+     "han": "市場"
+    },
+    {
+     "w": "도시",
+     "han": "都市"
+    },
+    {
+     "w": "시민",
+     "han": "市民"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [
+     "いち"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "市場",
+     "kana": "いちば",
+     "ko": "시장"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (시→シ)",
+   "distract_hun": [
+    "붙일",
+    "눈",
+    "주머니"
+   ],
+   "distract_eum": [
+    "지",
+    "치",
+    "식"
+   ],
+   "note": "「저자」 = 시장. 석봉본 「져제(저자) 시」.",
+   "audio": "hanja/audio/c788.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(져제 시)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c789",
+   "k": "寓",
+   "hun": "붙일",
+   "eum": "우",
+   "hun_std": "붙일",
+   "strokes": 12,
+   "radical": "宀",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "우화",
+     "han": "寓話"
+    },
+    {
+     "w": "우의",
+     "han": "寓意"
+    }
+   ],
+   "ja": {
+    "on": [
+     "グウ",
+     "ギョ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "눈",
+    "주머니",
+    "상자"
+   ],
+   "distract_eum": [
+    "유",
+    "후",
+    "오"
+   ],
+   "note": "옛 글(교육용 밖). 붙이다 · 맡기다. 寓目은 눈을 붙임(눈여겨봄). 우화(寓話)는 뜻을 다른 이야기에 붙여 말함.",
+   "audio": "hanja/audio/c789.mp3",
+   "src": {
+    "hun": "ws_seokbong(브틸 우 — 붙일) · wikt 寓(붙어 살다, 곁붙다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c790",
+   "k": "目",
+   "hun": "눈",
+   "eum": "목",
+   "hun_std": "눈",
+   "strokes": 5,
+   "radical": "目",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "목적",
+     "han": "目的"
+    },
+    {
+     "w": "제목",
+     "han": "題目"
+    },
+    {
+     "w": "목표",
+     "han": "目標"
+    }
+   ],
+   "ja": {
+    "on": [
+     "モク"
+    ],
+    "kun": [
+     "め"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "目標",
+     "kana": "もくひょう",
+     "ko": "목표"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (목→モク)",
+   "distract_hun": [
+    "주머니",
+    "상자",
+    "바꿀"
+   ],
+   "distract_eum": [
+    "복",
+    "폭",
+    "묵"
+   ],
+   "audio": "hanja/audio/c790.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(눈 목)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c791",
+   "k": "囊",
+   "hun": "주머니",
+   "eum": "낭",
+   "hun_std": "주머니",
+   "strokes": 22,
+   "radical": "口",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "배낭",
+     "han": "背囊"
+    },
+    {
+     "w": "행낭",
+     "han": "行囊"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ノウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (낭→ノウ)",
+   "distract_hun": [
+    "상자",
+    "바꿀",
+    "가벼울"
+   ],
+   "distract_eum": [
+    "랑",
+    "녕",
+    "난"
+   ],
+   "note": "옛 글(교육용 밖). 자루 · 주머니. 囊箱은 책을 넣는 주머니와 상자.",
+   "audio": "hanja/audio/c791.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄂᆞᄆᆞᆺ 낭 — 주머니) · wikt 囊(주머니)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c792",
+   "k": "箱",
+   "hun": "상자",
+   "eum": "상",
+   "hun_std": "상자",
+   "strokes": 15,
+   "radical": "竹",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "상자",
+     "han": "箱子"
+    }
+   ],
+   "ja": {
+    "on": [],
+    "kun": [
+     "はこ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "箱",
+     "kana": "はこ",
+     "ko": "상자"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "바꿀",
+    "가벼울",
+    "바"
+   ],
+   "distract_eum": [
+    "장",
+    "창",
+    "성"
+   ],
+   "note": "교육용 밖. 물건을 넣는 상자.",
+   "audio": "hanja/audio/c792.mp3",
+   "src": {
+    "hun": "ws_seokbong(샹ᄌᆞ 상 — 상자) · wikt 箱(상자)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c793",
+   "k": "易",
+   "hun": "바꿀",
+   "eum": "역",
+   "hun_std": "바꿀",
+   "strokes": 8,
+   "radical": "日",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "무역",
+     "han": "貿易"
+    },
+    {
+     "w": "교역",
+     "han": "交易"
+    },
+    {
+     "w": "주역",
+     "han": "周易"
+    }
+   ],
+   "ja": {
+    "on": [
+     "エキ",
+     "イ"
+    ],
+    "kun": [
+     "やさしい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "貿易",
+     "kana": "ぼうえき",
+     "ko": "무역"
+    }
+   },
+   "ja_rule": "ㄱ받침 → キ (역→エキ)",
+   "distract_hun": [
+    "가벼울",
+    "바",
+    "두려워할"
+   ],
+   "distract_eum": [
+    "혁",
+    "악",
+    "약"
+   ],
+   "note": "석봉본 「밧골(바꿀) 역」. 「쉬울 이」로도 읽는다(용이 容易). 이 구의 뜻은 「가볍게(쉽게) 여김」이지만 한국 독송은 「역」.",
+   "audio": "hanja/audio/c793.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(밧골 역)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c794",
+   "k": "輶",
+   "hun": "가벼울",
+   "eum": "유",
+   "hun_std": "가벼울",
+   "strokes": 16,
+   "radical": "車",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ユウ",
+     "ユ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "두려워할",
+    "붙일",
+    "귀"
+   ],
+   "distract_eum": [
+    "우",
+    "휴",
+    "오"
+   ],
+   "note": "옛 글(교육용 밖). 가벼운 수레 · 가볍다. 輕(가벼울 경)과 훈이 같다.",
+   "audio": "hanja/audio/c794.mp3",
+   "src": {
+    "hun": "ws_seokbong(가ᄇᆡ야올 유 — 가벼울) · 직접(wikt 문서 없음)",
+    "eum": "석봉 「가ᄇᆡ야올 유」 · 위키문헌 번역·KYPark 소리 줄 「역유유외」 · Unihan 에 kHangul 칸이 없음(12-10)",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c795",
+   "k": "攸",
+   "hun": "바",
+   "eum": "유",
+   "hun_std": "바",
+   "strokes": 7,
+   "radical": "攴",
+   "radical_shape": "攵",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ユウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "두려워할",
+    "붙일",
+    "귀"
+   ],
+   "distract_eum": [
+    "우",
+    "휴",
+    "오"
+   ],
+   "note": "옛 글(교육용 밖). 「~하는 바」. 所(바 소)와 훈이 같다. 攸畏는 「두려워할 바」.",
+   "audio": "hanja/audio/c795.mp3",
+   "src": {
+    "hun": "ws_seokbong(바 유) · wikt 攸(바)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c796",
+   "k": "畏",
+   "hun": "두려워할",
+   "eum": "외",
+   "hun_std": "두려워할",
+   "strokes": 9,
+   "radical": "田",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "외경",
+     "han": "畏敬"
+    },
+    {
+     "w": "경외",
+     "han": "敬畏"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イ"
+    ],
+    "kun": [
+     "おそれる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "畏敬",
+     "kana": "いけい",
+     "ko": "외경"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "붙일",
+    "귀",
+    "담"
+   ],
+   "distract_eum": [
+    "회",
+    "와",
+    "위"
+   ],
+   "note": "석봉본 「저흘(저허할 · 두려워할) 외」.",
+   "audio": "hanja/audio/c796.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(저흘 외)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c797",
+   "k": "屬",
+   "hun": "붙일",
+   "eum": "속",
+   "hun_std": "무리",
+   "strokes": 21,
+   "radical": "尸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "소속",
+     "han": "所屬"
+    },
+    {
+     "w": "금속",
+     "han": "金屬"
+    },
+    {
+     "w": "부속",
+     "han": "附屬"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゾク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "属",
+    "word": {
+     "jp": "金属",
+     "kana": "きんぞく",
+     "ko": "금속"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (속→ゾク)",
+   "distract_hun": [
+    "귀",
+    "담",
+    "즐길"
+   ],
+   "distract_eum": [
+    "족",
+    "촉",
+    "숙"
+   ],
+   "note": "가락은 석봉본 「브틸(붙일) 속」(屬耳 = 귀를 담에 붙임), 교육용 대표 훈은 「무리 속」. 같은 단계 寓(붙일 우)와 가락 훈이 같다. 일본 글자는 属.",
+   "audio": "hanja/audio/c797.mp3",
+   "src": {
+    "hun": "ws_seokbong(브틸 속 — 붙일) · edu1800(무리)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 属 ← 屬) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c798",
+   "k": "耳",
+   "hun": "귀",
+   "eum": "이",
+   "hun_std": "귀",
+   "strokes": 6,
+   "radical": "耳",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "이목",
+     "han": "耳目"
+    },
+    {
+     "w": "내이",
+     "han": "內耳"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジ"
+    ],
+    "kun": [
+     "みみ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "耳鼻科",
+     "kana": "じびか",
+     "ko": "이비인후과"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (이→ジ)",
+   "distract_hun": [
+    "담",
+    "즐길",
+    "읽을"
+   ],
+   "distract_eum": [
+    "히",
+    "의",
+    "익"
+   ],
+   "audio": "hanja/audio/c798.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(귀 이)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c799",
+   "k": "垣",
+   "hun": "담",
+   "eum": "원",
+   "hun_std": "담",
+   "strokes": 9,
+   "radical": "土",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [],
+    "kun": [
+     "かき"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "垣根",
+     "kana": "かきね",
+     "ko": "울타리"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "즐길",
+    "읽을",
+    "구경할"
+   ],
+   "distract_eum": [
+    "완",
+    "훤",
+    "환"
+   ],
+   "note": "교육용 밖. 낮은 담. 같은 구 墻(담 장)과 훈이 같다.",
+   "audio": "hanja/audio/c799.mp3",
+   "src": {
+    "hun": "ws_seokbong(담 원) · wikt 垣(담)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획 (wikt 7 다름)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c800",
+   "k": "墻",
+   "hun": "담",
+   "eum": "장",
+   "hun_std": "담",
+   "strokes": 16,
+   "radical": "土",
+   "edu": true,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (장→ショウ)",
+   "distract_hun": [
+    "즐길",
+    "읽을",
+    "구경할"
+   ],
+   "distract_eum": [
+    "상",
+    "창",
+    "정"
+   ],
+   "note": "「담장」의 「장」. 같은 구 垣(담 원)과 훈이 같다. 정본 牆 → 한국 판본 墻. 오늘 쓰는 한자어 낱말은 드물다.",
+   "audio": "hanja/audio/c800.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(담 쟝)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "shijing_xiaopan": "https://zh.wikisource.org/wiki/詩經/小弁 (「君子無易由言，耳屬于垣。」)"
+ }
+}

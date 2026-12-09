@@ -1,0 +1,974 @@
+{
+ "set": "cjm",
+ "day": 56,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p111",
+   "gu": [
+    "g221",
+    "g222"
+   ]
+  },
+  {
+   "id": "p112",
+   "gu": [
+    "g223",
+    "g224"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g221",
+   "han": "牋牒簡要",
+   "hunum": "종이 전 글월 첩 간략할 간 요긴할 요",
+   "eum": "전첩간요",
+   "ko": "편지와 글은 간략하고 요긴하게",
+   "rhyme": false,
+   "note": "牋牒은 편지와 문서.",
+   "src": "ws_trans·ws_kypark(소리 줄 전첩간요) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g222",
+   "han": "顧答審詳",
+   "hunum": "돌아볼 고 대답 답 살필 심 자세할 상",
+   "eum": "고답심상",
+   "ko": "돌아보아 답할 때는 살펴서 자세하게",
+   "rhyme": true,
+   "note": "윗사람에게 답할 때는 꼼꼼히 살펴 자세히 함.",
+   "src": "ws_trans·ws_kypark(소리 줄 고답심상) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g223",
+   "han": "骸垢想浴",
+   "hunum": "뼈 해 때 구 생각할 상 목욕할 욕",
+   "eum": "해구상욕",
+   "ko": "몸에 때가 끼면 목욕할 생각을 하고",
+   "rhyme": false,
+   "note": "骸垢는 몸의 때.",
+   "src": "ws_trans·ws_kypark(소리 줄 해구상욕) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g224",
+   "han": "執熱願涼",
+   "hunum": "잡을 집 더울 열 원할 원 서늘할 량",
+   "eum": "집열원량",
+   "ko": "뜨거운 것을 쥐면 서늘하기를 바란다",
+   "rhyme": true,
+   "note": "『시경』 대아 「桑柔」 「誰能執熱(누가 뜨거운 것을 쥐고서)」에서 온 執熱.",
+   "src": "shijing_sangrou · ws_trans·ws_kypark(소리 줄 집열원량) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c881",
+   "k": "牋",
+   "hun": "종이",
+   "eum": "전",
+   "hun_std": "편지",
+   "strokes": 12,
+   "radical": "片",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "セン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (전→セン)",
+   "distract_hun": [
+    "간략할",
+    "요긴할",
+    "돌아볼"
+   ],
+   "distract_eum": [
+    "천",
+    "선",
+    "잔"
+   ],
+   "note": "옛 글(교육용 밖). 글 쓰는 종이 · 편지. 정본 箋 → 한국 판본 牋.",
+   "audio": "hanja/audio/c881.mp3",
+   "src": {
+    "hun": "ws_seokbong(죠ᄒᆡ 전 — 종이) · 직접(편지 — 글 쓰는 종이)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c882",
+   "k": "牒",
+   "hun": "글월",
+   "eum": "첩",
+   "hun_std": "글월",
+   "strokes": 13,
+   "radical": "片",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "통첩",
+     "han": "通牒"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョウ",
+     "ジョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅂ받침 → ウ (첩→チョウ)",
+   "distract_hun": [
+    "간략할",
+    "요긴할",
+    "돌아볼"
+   ],
+   "distract_eum": [
+    "접",
+    "섭",
+    "척"
+   ],
+   "note": "옛 글(교육용 밖). 글을 적은 나뭇조각 · 공문서. 文(글월 문)과 훈이 같다.",
+   "audio": "hanja/audio/c882.mp3",
+   "src": {
+    "hun": "ws_seokbong(글월 첩) · wikt 牒(글 쓴 나무판, 장부)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c883",
+   "k": "簡",
+   "hun": "간략할",
+   "eum": "간",
+   "hun_std": "대쪽",
+   "strokes": 18,
+   "radical": "竹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "간단",
+     "han": "簡單"
+    },
+    {
+     "w": "서간",
+     "han": "書簡"
+    },
+    {
+     "w": "간편",
+     "han": "簡便"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "簡単",
+     "kana": "かんたん",
+     "ko": "간단"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (간→カン)",
+   "distract_hun": [
+    "요긴할",
+    "돌아볼",
+    "대답"
+   ],
+   "distract_eum": [
+    "건",
+    "견",
+    "강"
+   ],
+   "note": "가락은 석봉본 「간략할 간」, 교육용 대표 훈은 「대쪽 간」(글을 적던 대나무 조각).",
+   "audio": "hanja/audio/c883.mp3",
+   "src": {
+    "hun": "ws_seokbong(갈략 간 — 간략) · edu1800(대쪽)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c884",
+   "k": "要",
+   "hun": "요긴할",
+   "eum": "요",
+   "hun_std": "요긴할",
+   "strokes": 9,
+   "radical": "襾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "필요",
+     "han": "必要"
+    },
+    {
+     "w": "중요",
+     "han": "重要"
+    },
+    {
+     "w": "요약",
+     "han": "要約"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヨウ"
+    ],
+    "kun": [
+     "かなめ",
+     "いる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "必要",
+     "kana": "ひつよう",
+     "ko": "필요"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "돌아볼",
+    "대답",
+    "살필"
+   ],
+   "distract_eum": [
+    "욕",
+    "효",
+    "오"
+   ],
+   "note": "석봉본 「종요(요긴할) 요」.",
+   "audio": "hanja/audio/c884.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(종요 요)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c885",
+   "k": "顧",
+   "hun": "돌아볼",
+   "eum": "고",
+   "hun_std": "돌아볼",
+   "strokes": 21,
+   "radical": "頁",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "회고",
+     "han": "回顧"
+    },
+    {
+     "w": "고객",
+     "han": "顧客"
+    },
+    {
+     "w": "고문",
+     "han": "顧問"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コ"
+    ],
+    "kun": [
+     "かえりみる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "顧客",
+     "kana": "こきゃく",
+     "ko": "고객"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (고→コ)",
+   "distract_hun": [
+    "대답",
+    "살필",
+    "자세할"
+   ],
+   "distract_eum": [
+    "구",
+    "교",
+    "규"
+   ],
+   "audio": "hanja/audio/c885.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(도라볼 고)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c886",
+   "k": "答",
+   "hun": "대답",
+   "eum": "답",
+   "hun_std": "대답",
+   "strokes": 12,
+   "radical": "竹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "정답",
+     "han": "正答"
+    },
+    {
+     "w": "답장",
+     "han": "答狀"
+    },
+    {
+     "w": "문답",
+     "han": "問答"
+    }
+   ],
+   "ja": {
+    "on": [
+     "トウ"
+    ],
+    "kun": [
+     "こたえる",
+     "こたえ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "回答",
+     "kana": "かいとう",
+     "ko": "회답"
+    }
+   },
+   "ja_rule": "ㅂ받침 → ウ (답→トウ)",
+   "distract_hun": [
+    "살필",
+    "자세할",
+    "뼈"
+   ],
+   "distract_eum": [
+    "탑",
+    "탁",
+    "덕"
+   ],
+   "audio": "hanja/audio/c886.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄃᆡ답 답)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c887",
+   "k": "審",
+   "hun": "살필",
+   "eum": "심",
+   "hun_std": "살필",
+   "strokes": 15,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "심사",
+     "han": "審査"
+    },
+    {
+     "w": "심판",
+     "han": "審判"
+    },
+    {
+     "w": "심의",
+     "han": "審議"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "審判",
+     "kana": "しんぱん",
+     "ko": "심판"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (심→シン)",
+   "distract_hun": [
+    "뼈",
+    "때",
+    "생각할"
+   ],
+   "distract_eum": [
+    "짐",
+    "침",
+    "신"
+   ],
+   "note": "察(살필 찰)·省(살필 성)과 훈이 같다.",
+   "audio": "hanja/audio/c887.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄉᆞᆯ필 씸)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c888",
+   "k": "詳",
+   "hun": "자세할",
+   "eum": "상",
+   "hun_std": "자세할",
+   "strokes": 13,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "상세",
+     "han": "詳細"
+    },
+    {
+     "w": "미상",
+     "han": "未詳"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [
+     "くわしい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "詳細",
+     "kana": "しょうさい",
+     "ko": "상세"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (상→ショウ)",
+   "distract_hun": [
+    "뼈",
+    "때",
+    "목욕할"
+   ],
+   "distract_eum": [
+    "장",
+    "창",
+    "성"
+   ],
+   "note": "석봉본 「ᄌᆞ셰(자세) 상」.",
+   "audio": "hanja/audio/c888.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄌᆞ셰 샹)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c889",
+   "k": "骸",
+   "hun": "뼈",
+   "eum": "해",
+   "hun_std": "뼈",
+   "strokes": 16,
+   "radical": "骨",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "해골",
+     "han": "骸骨"
+    },
+    {
+     "w": "잔해",
+     "han": "殘骸"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ガイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "残骸",
+     "kana": "ざんがい",
+     "ko": "잔해"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ · ㅎ → カ·ガ행 (해→ガイ)",
+   "distract_hun": [
+    "때",
+    "생각할",
+    "목욕할"
+   ],
+   "distract_eum": [
+    "애",
+    "혜",
+    "핵"
+   ],
+   "note": "교육용 밖. 뼈 · 몸. 骸垢는 몸의 때.",
+   "audio": "hanja/audio/c889.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄲᅧ 해 — 뼈) · wikt 骸(뼈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=16」 · 부수+나머지 획 (unihan 15 = 중국식)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c890",
+   "k": "垢",
+   "hun": "때",
+   "eum": "구",
+   "hun_std": "때",
+   "strokes": 9,
+   "radical": "土",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "コウ",
+     "ク",
+     "キク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "생각할",
+    "목욕할",
+    "잡을"
+   ],
+   "distract_eum": [
+    "고",
+    "교",
+    "규"
+   ],
+   "note": "옛 글(교육용 밖). 몸에 낀 때. 時(때 시)의 「때」와는 다른 말.",
+   "audio": "hanja/audio/c890.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄠᆡ 구 — 때) · wikt 垢(때)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c891",
+   "k": "想",
+   "hun": "생각할",
+   "eum": "상",
+   "hun_std": "생각할",
+   "strokes": 13,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "사상",
+     "han": "思想"
+    },
+    {
+     "w": "상상",
+     "han": "想像"
+    },
+    {
+     "w": "감상",
+     "han": "感想"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "感想",
+     "kana": "かんそう",
+     "ko": "감상"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (상→ソウ)",
+   "distract_hun": [
+    "목욕할",
+    "잡을",
+    "더울"
+   ],
+   "distract_eum": [
+    "장",
+    "창",
+    "성"
+   ],
+   "note": "석봉본 「스칠 상」 — 「스치다」는 「생각하다」의 옛말. 慮(생각할 려)와 훈이 같다.",
+   "audio": "hanja/audio/c891.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(스칠 샹)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c892",
+   "k": "浴",
+   "hun": "목욕할",
+   "eum": "욕",
+   "hun_std": "목욕할",
+   "strokes": 10,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "목욕",
+     "han": "沐浴"
+    },
+    {
+     "w": "욕실",
+     "han": "浴室"
+    },
+    {
+     "w": "해수욕",
+     "han": "海水浴"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヨク"
+    ],
+    "kun": [
+     "あびる",
+     "あびせる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "浴室",
+     "kana": "よくしつ",
+     "ko": "욕실"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (욕→ヨク)",
+   "distract_hun": [
+    "잡을",
+    "더울",
+    "원할"
+   ],
+   "distract_eum": [
+    "요",
+    "옥",
+    "욱"
+   ],
+   "note": "석봉본 「목욕 욕」.",
+   "audio": "hanja/audio/c892.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(목욕 욕)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c893",
+   "k": "執",
+   "hun": "잡을",
+   "eum": "집",
+   "hun_std": "잡을",
+   "strokes": 11,
+   "radical": "土",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "집착",
+     "han": "執着"
+    },
+    {
+     "w": "고집",
+     "han": "固執"
+    },
+    {
+     "w": "집행",
+     "han": "執行"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シツ",
+     "シュウ"
+    ],
+    "kun": [
+     "とる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "執筆",
+     "kana": "しっぴつ",
+     "ko": "집필"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "더울",
+    "원할",
+    "서늘할"
+   ],
+   "distract_eum": [
+    "칩",
+    "십",
+    "즙"
+   ],
+   "audio": "hanja/audio/c893.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(자ᄇᆞᆯ 집)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c894",
+   "k": "熱",
+   "hun": "더울",
+   "eum": "열",
+   "hun_std": "더울",
+   "strokes": 15,
+   "radical": "火",
+   "radical_shape": "灬",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "열정",
+     "han": "熱情"
+    },
+    {
+     "w": "가열",
+     "han": "加熱"
+    },
+    {
+     "w": "열심",
+     "han": "熱心"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ネツ"
+    ],
+    "kun": [
+     "あつい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "熱心",
+     "kana": "ねっしん",
+     "ko": "열심"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (열→ネツ)",
+   "distract_hun": [
+    "원할",
+    "서늘할",
+    "종이"
+   ],
+   "distract_eum": [
+    "혈",
+    "알",
+    "얼"
+   ],
+   "note": "暑(더울 서)와 훈이 같다.",
+   "audio": "hanja/audio/c894.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(더울 열)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c895",
+   "k": "願",
+   "hun": "원할",
+   "eum": "원",
+   "hun_std": "원할",
+   "strokes": 19,
+   "radical": "頁",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "소원",
+     "han": "所願"
+    },
+    {
+     "w": "지원",
+     "han": "志願"
+    },
+    {
+     "w": "원서",
+     "han": "願書"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ガン"
+    ],
+    "kun": [
+     "ねがう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "志願",
+     "kana": "しがん",
+     "ko": "지원"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (원→ガン)",
+   "distract_hun": [
+    "서늘할",
+    "종이",
+    "글월"
+   ],
+   "distract_eum": [
+    "훤",
+    "완",
+    "환"
+   ],
+   "audio": "hanja/audio/c895.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(원ᄒᆞᆯ 원)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c896",
+   "k": "涼",
+   "hun": "서늘할",
+   "eum": "량",
+   "hun_std": "서늘할",
+   "strokes": 11,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "청량",
+     "han": "淸涼"
+    },
+    {
+     "w": "납량",
+     "han": "納涼"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リョウ"
+    ],
+    "kun": [
+     "すずしい",
+     "すずむ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "清涼",
+     "kana": "せいりょう",
+     "ko": "청량"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (량→リョウ)",
+   "distract_hun": [
+    "종이",
+    "글월",
+    "간략할"
+   ],
+   "distract_eum": [
+    "랑",
+    "령",
+    "낭"
+   ],
+   "note": "석봉본 「서늘 량」. 凊(서늘할 정)과 훈이 같다. 석봉·광주본은 凉 꼴.",
+   "audio": "hanja/audio/c896.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(서늘 낭) · 글자: 석봉 凉 → 정본 涼 (모양 차이 → 교육용 1800 涼(서늘할 량))",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "shijing_sangrou": "https://zh.wikisource.org/wiki/詩經/桑柔 (「誰能執熱，逝不以濯」)"
+ }
+}

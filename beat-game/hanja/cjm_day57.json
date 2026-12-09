@@ -1,0 +1,932 @@
+{
+ "set": "cjm",
+ "day": 57,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p113",
+   "gu": [
+    "g225",
+    "g226"
+   ]
+  },
+  {
+   "id": "p114",
+   "gu": [
+    "g227",
+    "g228"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g225",
+   "han": "驢騾犢特",
+   "hunum": "나귀 려 노새 라 송아지 독 소 특",
+   "eum": "여라독특",
+   "ko": "나귀 · 노새 · 송아지 · 황소가",
+   "rhyme": false,
+   "note": "집에서 기르는 짐승들.",
+   "src": "ws_trans·ws_kypark(소리 줄 여라독특) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g226",
+   "han": "駭躍超驤",
+   "hunum": "놀랄 해 뛸 약 뛰어넘을 초 달릴 양",
+   "eum": "해약초양",
+   "ko": "놀라 뛰고 뛰어넘으며 내달린다",
+   "rhyme": true,
+   "note": "짐승들이 신나게 뛰노는 모습.",
+   "src": "ws_trans·ws_kypark(소리 줄 해약초양) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g227",
+   "han": "誅斬賊盜",
+   "hunum": "벨 주 벨 참 도적 적 도적 도",
+   "eum": "주참적도",
+   "ko": "도적은 베어 죽이고",
+   "rhyme": false,
+   "note": "誅斬은 베어 죽임.",
+   "src": "ws_trans·ws_kypark(소리 줄 주참적도) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g228",
+   "han": "捕獲叛亡",
+   "hunum": "잡을 포 얻을 획 배반할 반 망할 망",
+   "eum": "포획반망",
+   "ko": "배반하고 달아난 자는 잡아들인다",
+   "rhyme": true,
+   "note": "叛亡은 배반하고 달아남.",
+   "src": "ws_trans·ws_kypark(소리 줄 포획반망) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c897",
+   "k": "驢",
+   "hun": "나귀",
+   "eum": "려",
+   "hun_std": "나귀",
+   "eum_in_verse": "여",
+   "strokes": 26,
+   "radical": "馬",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ロ",
+     "リョ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (려→ロ)",
+   "distract_hun": [
+    "노새",
+    "송아지",
+    "소"
+   ],
+   "distract_eum": [
+    "라",
+    "녀",
+    "력"
+   ],
+   "note": "옛 글(교육용 밖). 당나귀. 낱말 첫머리에선 「여」.",
+   "audio": "hanja/audio/c897.mp3",
+   "src": {
+    "hun": "ws_seokbong(나귀 려) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c898",
+   "k": "騾",
+   "hun": "노새",
+   "eum": "라",
+   "hun_std": "노새",
+   "strokes": 21,
+   "radical": "馬",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ラ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 그대로 (라→ラ)",
+   "distract_hun": [
+    "송아지",
+    "소",
+    "놀랄"
+   ],
+   "distract_eum": [
+    "려",
+    "나",
+    "락"
+   ],
+   "note": "옛 글(교육용 밖). 수나귀와 암말 사이에서 난 짐승(노새).",
+   "audio": "hanja/audio/c898.mp3",
+   "src": {
+    "hun": "ws_seokbong(로새 라 — 노새) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c899",
+   "k": "犢",
+   "hun": "송아지",
+   "eum": "독",
+   "hun_std": "송아지",
+   "strokes": 19,
+   "radical": "牛",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "トク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (독→トク)",
+   "distract_hun": [
+    "소",
+    "놀랄",
+    "뛸"
+   ],
+   "distract_eum": [
+    "도",
+    "돌",
+    "토"
+   ],
+   "note": "옛 글(교육용 밖). 어린 소.",
+   "audio": "hanja/audio/c899.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄉᆈ야지 독 — 송아지) · wikt 犢(송아지)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c900",
+   "k": "特",
+   "hun": "소",
+   "eum": "특",
+   "hun_std": "특별할",
+   "strokes": 10,
+   "radical": "牛",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "특별",
+     "han": "特別"
+    },
+    {
+     "w": "특징",
+     "han": "特徵"
+    },
+    {
+     "w": "독특",
+     "han": "獨特"
+    }
+   ],
+   "ja": {
+    "on": [
+     "トク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "特別",
+     "kana": "とくべつ",
+     "ko": "특별"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (특→トク)",
+   "distract_hun": [
+    "놀랄",
+    "뛸",
+    "뛰어넘을"
+   ],
+   "distract_eum": [
+    "득",
+    "해",
+    "약"
+   ],
+   "note": "가락은 석봉본 「쇼(소) 특」(수소 · 황소), 교육용 대표 훈은 「특별할 특」.",
+   "audio": "hanja/audio/c900.mp3",
+   "src": {
+    "hun": "ws_seokbong(쇼 특 — 소, 수소) · edu1800(특별할)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c901",
+   "k": "駭",
+   "hun": "놀랄",
+   "eum": "해",
+   "hun_std": "놀랄",
+   "strokes": 16,
+   "radical": "馬",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "해괴",
+     "han": "駭怪"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ガイ",
+     "カイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ · ㅎ → カ·ガ행 (해→ガイ)",
+   "distract_hun": [
+    "뛸",
+    "뛰어넘을",
+    "달릴"
+   ],
+   "distract_eum": [
+    "애",
+    "혜",
+    "핵"
+   ],
+   "note": "옛 글(교육용 밖). 깜짝 놀라다. 驚(놀랄 경)과 훈이 같다. 이 구에선 짐승들이 놀라 날뜀.",
+   "audio": "hanja/audio/c901.mp3",
+   "src": {
+    "hun": "ws_seokbong(놀랄 해) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c902",
+   "k": "躍",
+   "hun": "뛸",
+   "eum": "약",
+   "hun_std": "뛸",
+   "strokes": 21,
+   "radical": "足",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "도약",
+     "han": "跳躍"
+    },
+    {
+     "w": "활약",
+     "han": "活躍"
+    },
+    {
+     "w": "약진",
+     "han": "躍進"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヤク"
+    ],
+    "kun": [
+     "おどる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "活躍",
+     "kana": "かつやく",
+     "ko": "활약"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (약→ヤク)",
+   "distract_hun": [
+    "달릴",
+    "벨",
+    "도적"
+   ],
+   "distract_eum": [
+    "악",
+    "억",
+    "역"
+   ],
+   "note": "석봉본 「ᄠᅱᆯ(뛸) 약」.",
+   "audio": "hanja/audio/c902.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄠᅱᆯ 약)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c903",
+   "k": "超",
+   "hun": "뛰어넘을",
+   "eum": "초",
+   "hun_std": "넘을",
+   "strokes": 12,
+   "radical": "走",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "초과",
+     "han": "超過"
+    },
+    {
+     "w": "초월",
+     "han": "超越"
+    },
+    {
+     "w": "초인",
+     "han": "超人"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョウ"
+    ],
+    "kun": [
+     "こえる",
+     "こす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "超過",
+     "kana": "ちょうか",
+     "ko": "초과"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "달릴",
+    "벨",
+    "도적"
+   ],
+   "distract_eum": [
+    "주",
+    "조",
+    "소"
+   ],
+   "note": "가락은 「뛰어넘을 초」(석봉본은 躍과 같이 「ᄠᅱᆯ(뛸)」), 교육용 대표 훈은 「넘을 초」.",
+   "audio": "hanja/audio/c903.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄠᅱᆯ 초 — 뛸) · wikt 超(뛰어넘다) · edu1800(넘을)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c904",
+   "k": "驤",
+   "hun": "달릴",
+   "eum": "양",
+   "hun_std": "달릴",
+   "strokes": 27,
+   "radical": "馬",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ジョウ",
+     "ショウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (양→ジョウ)",
+   "distract_hun": [
+    "벨",
+    "도적",
+    "잡을"
+   ],
+   "distract_eum": [
+    "향",
+    "앙",
+    "영"
+   ],
+   "note": "옛 글(교육용 밖). 말이 머리를 들고 내닫다. 馳(달릴 치)와 훈이 같다.",
+   "audio": "hanja/audio/c904.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄃᆞᆯ일 양 — 달릴) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c905",
+   "k": "誅",
+   "hun": "벨",
+   "eum": "주",
+   "hun_std": "벨",
+   "strokes": 13,
+   "radical": "言",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "주살",
+     "han": "誅殺"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チュウ",
+     "チュ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "도적",
+    "잡을",
+    "얻을"
+   ],
+   "distract_eum": [
+    "초",
+    "추",
+    "수"
+   ],
+   "note": "옛 글(교육용 밖). 죄인을 베어 죽이다(주살 誅殺).",
+   "audio": "hanja/audio/c905.mp3",
+   "src": {
+    "hun": "ws_seokbong(버힐 주 — 벨) · wikt 誅(벨)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c906",
+   "k": "斬",
+   "hun": "벨",
+   "eum": "참",
+   "hun_std": "벨",
+   "strokes": 11,
+   "radical": "斤",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "참수",
+     "han": "斬首"
+    },
+    {
+     "w": "참신",
+     "han": "斬新"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ザン"
+    ],
+    "kun": [
+     "きる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "斬新",
+     "kana": "ざんしん",
+     "ko": "참신"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (참→ザン)",
+   "distract_hun": [
+    "도적",
+    "잡을",
+    "얻을"
+   ],
+   "distract_eum": [
+    "잠",
+    "삼",
+    "첨"
+   ],
+   "note": "교육용 밖. 칼로 베다. 같은 구 誅(벨 주)와 훈이 같다. 참신(斬新)은 「새롭게 베어 냄」 — 아주 새로움.",
+   "audio": "hanja/audio/c906.mp3",
+   "src": {
+    "hun": "ws_seokbong(버힐 참 — 벨) · wikt 斬(벨)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c907",
+   "k": "賊",
+   "hun": "도적",
+   "eum": "적",
+   "hun_std": "도적",
+   "strokes": 13,
+   "radical": "貝",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "도적",
+     "han": "盜賊"
+    },
+    {
+     "w": "해적",
+     "han": "海賊"
+    },
+    {
+     "w": "역적",
+     "han": "逆賊"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゾク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "海賊",
+     "kana": "かいぞく",
+     "ko": "해적"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (적→ゾク)",
+   "distract_hun": [
+    "잡을",
+    "얻을",
+    "배반할"
+   ],
+   "distract_eum": [
+    "척",
+    "석",
+    "작"
+   ],
+   "audio": "hanja/audio/c907.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(도적 적)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c908",
+   "k": "盜",
+   "hun": "도적",
+   "eum": "도",
+   "hun_std": "훔칠",
+   "strokes": 12,
+   "radical": "皿",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "도난",
+     "han": "盜難"
+    },
+    {
+     "w": "강도",
+     "han": "强盜"
+    },
+    {
+     "w": "절도",
+     "han": "竊盜"
+    }
+   ],
+   "ja": {
+    "on": [
+     "トウ"
+    ],
+    "kun": [
+     "ぬすむ"
+    ],
+    "joyo": true,
+    "form": "盗",
+    "word": {
+     "jp": "盗難",
+     "kana": "とうなん",
+     "ko": "도난"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "잡을",
+    "얻을",
+    "배반할"
+   ],
+   "distract_eum": [
+    "독",
+    "토",
+    "두"
+   ],
+   "note": "가락은 석봉본 「도적 도」, 교육용 대표 훈은 「훔칠 도」. 같은 구 賊(도적 적)과 가락 훈이 같다. 일본 글자는 盗.",
+   "audio": "hanja/audio/c908.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(도적 도)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 盗 ← 盜) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c909",
+   "k": "捕",
+   "hun": "잡을",
+   "eum": "포",
+   "hun_std": "잡을",
+   "strokes": 10,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "체포",
+     "han": "逮捕"
+    },
+    {
+     "w": "포획",
+     "han": "捕獲"
+    },
+    {
+     "w": "포수",
+     "han": "捕手"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ホ"
+    ],
+    "kun": [
+     "とらえる",
+     "とらわれる",
+     "とる",
+     "つかまえる",
+     "つかまる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "逮捕",
+     "kana": "たいほ",
+     "ko": "체포"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (포→ホ)",
+   "distract_hun": [
+    "배반할",
+    "망할",
+    "나귀"
+   ],
+   "distract_eum": [
+    "보",
+    "모",
+    "표"
+   ],
+   "note": "석봉본 「자블(잡을) 포」. 執(잡을 집)과 훈이 같다.",
+   "audio": "hanja/audio/c909.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(자블 포)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c910",
+   "k": "獲",
+   "hun": "얻을",
+   "eum": "획",
+   "hun_std": "얻을",
+   "strokes": 17,
+   "radical": "犬",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "획득",
+     "han": "獲得"
+    },
+    {
+     "w": "포획",
+     "han": "捕獲"
+    },
+    {
+     "w": "어획",
+     "han": "漁獲"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カク"
+    ],
+    "kun": [
+     "える"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "獲得",
+     "kana": "かくとく",
+     "ko": "획득"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク · ㅎ → カ행 (획→カク)",
+   "distract_hun": [
+    "배반할",
+    "망할",
+    "나귀"
+   ],
+   "distract_eum": [
+    "확",
+    "회",
+    "외"
+   ],
+   "note": "석봉본 「어들(얻을) 획」. 得(얻을 득)과 훈이 같다. 이 구에선 「사로잡다」.",
+   "audio": "hanja/audio/c910.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(어들 획)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 17 (unihan 16 · 부수+나머지 18)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c911",
+   "k": "叛",
+   "hun": "배반할",
+   "eum": "반",
+   "hun_std": "배반할",
+   "strokes": 9,
+   "radical": "又",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "반란",
+     "han": "叛亂"
+    },
+    {
+     "w": "반역",
+     "han": "叛逆"
+    },
+    {
+     "w": "배반",
+     "han": "背叛"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハン",
+     "バン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (반→ハン)",
+   "distract_hun": [
+    "망할",
+    "나귀",
+    "노새"
+   ],
+   "distract_eum": [
+    "망",
+    "판",
+    "만"
+   ],
+   "note": "석봉본 「ᄇᆡ반(배반) 반」.",
+   "audio": "hanja/audio/c911.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄇᆡ반 반)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c912",
+   "k": "亡",
+   "hun": "망할",
+   "eum": "망",
+   "hun_std": "망할",
+   "alt": "없을 망 — 석봉본 새김 · 罔(없을 망)과 같아 뒤로",
+   "strokes": 3,
+   "radical": "亠",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "사망",
+     "han": "死亡"
+    },
+    {
+     "w": "도망",
+     "han": "逃亡"
+    },
+    {
+     "w": "멸망",
+     "han": "滅亡"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ボウ"
+    ],
+    "kun": [
+     "ない"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "死亡",
+     "kana": "しぼう",
+     "ko": "사망"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (망→ボウ)",
+   "distract_hun": [
+    "나귀",
+    "노새",
+    "송아지"
+   ],
+   "distract_eum": [
+    "반",
+    "방",
+    "명"
+   ],
+   "note": "석봉본은 「업슬(없을) 망」인데 罔(없을 망)과 훈음이 같아 교육용 대표 훈 「망할 망」으로 적는다. 이 구에선 「달아나다(도망 逃亡)」.",
+   "audio": "hanja/audio/c912.mp3",
+   "src": {
+    "hun": "ws_seokbong(업슬 망 — 없을) · edu1800(망할 — 罔 없을 망과 훈음이 같아 이쪽)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

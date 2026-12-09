@@ -1,0 +1,997 @@
+{
+ "set": "cjm",
+ "day": 46,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p91",
+   "gu": [
+    "g181",
+    "g182"
+   ]
+  },
+  {
+   "id": "p92",
+   "gu": [
+    "g183",
+    "g184"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g181",
+   "han": "兩疏見機",
+   "hunum": "두 량 트일 소 볼 견 틀 기",
+   "eum": "양소견기",
+   "ko": "두 소씨는 (물러날) 때를 보았으니",
+   "rhyme": false,
+   "note": "한나라 소광과 조카 소수는 높은 벼슬에 있을 때 스스로 물러났다. 機는 낌새 · 때.",
+   "src": "ws_trans·ws_kypark(소리 줄 양소견기) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g182",
+   "han": "解組誰逼",
+   "hunum": "풀 해 인끈 조 누구 수 닥칠 핍",
+   "eum": "해조수핍",
+   "ko": "인끈을 풀어 놓으니 누가 몰아붙이랴",
+   "rhyme": true,
+   "note": "解組는 도장 끈을 풀어 놓음 — 벼슬을 내놓음.",
+   "src": "ws_trans·ws_kypark(소리 줄 해조수핍) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g183",
+   "han": "索居閑處",
+   "hunum": "찾을 색 살 거 겨를 한 곳 처",
+   "eum": "색거한처",
+   "ko": "홀로 살며 한가로이 지내니",
+   "rhyme": false,
+   "note": "索居는 무리를 떠나 쓸쓸히 혼자 삶.",
+   "src": "ws_trans·ws_kypark(소리 줄 색거한처) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g184",
+   "han": "沈默寂寥",
+   "hunum": "잠길 침 잠잠할 묵 고요할 적 쓸쓸할 요",
+   "eum": "침묵적요",
+   "ko": "말없이 고요하고 쓸쓸하다",
+   "rhyme": true,
+   "note": "沈默은 입을 다묾, 寂寥는 고요하고 쓸쓸함.",
+   "src": "ws_trans·ws_kypark(소리 줄 침묵적요) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c721",
+   "k": "兩",
+   "hun": "두",
+   "eum": "량",
+   "hun_std": "두",
+   "eum_in_verse": "양",
+   "strokes": 8,
+   "radical": "入",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "양반",
+     "han": "兩班"
+    },
+    {
+     "w": "양국",
+     "han": "兩國"
+    },
+    {
+     "w": "양면",
+     "han": "兩面"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リョウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "両",
+    "word": {
+     "jp": "両親",
+     "kana": "りょうしん",
+     "ko": "부모"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (량→リョウ)",
+   "distract_hun": [
+    "트일",
+    "볼",
+    "틀"
+   ],
+   "distract_eum": [
+    "랑",
+    "령",
+    "낭"
+   ],
+   "note": "이 구의 兩疏는 한나라 소광·소수(숙부와 조카). 二(두 이)와 훈이 같다. 낱말 첫머리에선 「양」. 일본 글자는 両.",
+   "audio": "hanja/audio/c721.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(두 냥)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 両 ← 兩) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c722",
+   "k": "疏",
+   "hun": "트일",
+   "eum": "소",
+   "hun_std": "트일",
+   "strokes": 12,
+   "radical": "疋",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "소통",
+     "han": "疏通"
+    },
+    {
+     "w": "소홀",
+     "han": "疏忽"
+    },
+    {
+     "w": "소원",
+     "han": "疏遠"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソ",
+     "ショ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (소→ソ)",
+   "distract_hun": [
+    "볼",
+    "틀",
+    "풀"
+   ],
+   "distract_eum": [
+    "조",
+    "초",
+    "수"
+   ],
+   "note": "석봉본은 「소통할 소」. 이 구에선 사람 성 — 소광(疏廣)과 조카 소수(疏受). 석봉·광주본은 疎 꼴.",
+   "audio": "hanja/audio/c722.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(소통ᄒᆞᆯ 소) · 글자: 석봉 疎 → 정본 疏 (번역·KYPark·위키백과 疏 · 모양 차이 → 교육용 1800 疏 · 兩疏(소광·소수 성씨))",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c723",
+   "k": "見",
+   "hun": "볼",
+   "eum": "견",
+   "hun_std": "볼",
+   "strokes": 7,
+   "radical": "見",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "의견",
+     "han": "意見"
+    },
+    {
+     "w": "발견",
+     "han": "發見"
+    },
+    {
+     "w": "견학",
+     "han": "見學"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケン"
+    ],
+    "kun": [
+     "みる",
+     "みえる",
+     "みせる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "意見",
+     "kana": "いけん",
+     "ko": "의견"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (견→ケン)",
+   "distract_hun": [
+    "틀",
+    "풀",
+    "인끈"
+   ],
+   "distract_eum": [
+    "간",
+    "건",
+    "경"
+   ],
+   "note": "觀(볼 관)과 훈이 같다. 「뵐 현」으로도 읽는다.",
+   "audio": "hanja/audio/c723.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(볼 견)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c724",
+   "k": "機",
+   "hun": "틀",
+   "eum": "기",
+   "hun_std": "틀",
+   "strokes": 16,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "기계",
+     "han": "機械"
+    },
+    {
+     "w": "기회",
+     "han": "機會"
+    },
+    {
+     "w": "위기",
+     "han": "危機"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キ"
+    ],
+    "kun": [
+     "はた"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "機会",
+     "kana": "きかい",
+     "ko": "기회"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (기→キ)",
+   "distract_hun": [
+    "풀",
+    "인끈",
+    "누구"
+   ],
+   "distract_eum": [
+    "끽",
+    "극",
+    "길"
+   ],
+   "note": "이 구에선 「낌새 · 때」.",
+   "audio": "hanja/audio/c724.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(틀 긔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c725",
+   "k": "解",
+   "hun": "풀",
+   "eum": "해",
+   "hun_std": "풀",
+   "strokes": 13,
+   "radical": "角",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "해결",
+     "han": "解決"
+    },
+    {
+     "w": "이해",
+     "han": "理解"
+    },
+    {
+     "w": "해석",
+     "han": "解釋"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カイ",
+     "ゲ"
+    ],
+    "kun": [
+     "とく",
+     "とかす",
+     "とける"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "理解",
+     "kana": "りかい",
+     "ko": "이해"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ · ㅎ → カ행 (해→カイ)",
+   "distract_hun": [
+    "인끈",
+    "누구",
+    "닥칠"
+   ],
+   "distract_eum": [
+    "애",
+    "혜",
+    "핵"
+   ],
+   "note": "석봉본 「그ᄅᆞᆯ(끄를 · 풀) 해」.",
+   "audio": "hanja/audio/c725.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(그ᄅᆞᆯ ᄒᆡ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c726",
+   "k": "組",
+   "hun": "인끈",
+   "eum": "조",
+   "hun_std": "끈",
+   "strokes": 11,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "조직",
+     "han": "組織"
+    },
+    {
+     "w": "조합",
+     "han": "組合"
+    },
+    {
+     "w": "조립",
+     "han": "組立"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソ"
+    ],
+    "kun": [
+     "くむ",
+     "くみ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "組織",
+     "kana": "そしき",
+     "ko": "조직"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (조→ソ)",
+   "distract_hun": [
+    "누구",
+    "닥칠",
+    "찾을"
+   ],
+   "distract_eum": [
+    "수",
+    "초",
+    "소"
+   ],
+   "note": "가락은 석봉본 「인끈 조」(벼슬아치가 도장을 매어 차던 끈), 교육용 대표 훈은 「끈 조」. 解組는 인끈을 풀어 놓음 — 벼슬을 내놓음.",
+   "audio": "hanja/audio/c726.mp3",
+   "src": {
+    "hun": "ws_seokbong(인ᄭᅵᆫ 조 — 인끈) · edu1800(끈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c727",
+   "k": "誰",
+   "hun": "누구",
+   "eum": "수",
+   "hun_std": "누구",
+   "strokes": 15,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [],
+   "ja": {
+    "on": [],
+    "kun": [
+     "だれ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "誰",
+     "kana": "だれ",
+     "ko": "누구"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "닥칠",
+    "찾을",
+    "살"
+   ],
+   "distract_eum": [
+    "소",
+    "주",
+    "추"
+   ],
+   "note": "孰(누구 숙)과 훈이 같다. 오늘 쓰는 한자어 낱말은 드물다.",
+   "audio": "hanja/audio/c727.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(누구 슈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c728",
+   "k": "逼",
+   "hun": "닥칠",
+   "eum": "핍",
+   "hun_std": "핍박할",
+   "strokes": 13,
+   "radical": "辵",
+   "radical_shape": "辶",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "핍박",
+     "han": "逼迫"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒツ",
+     "ヒョク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "찾을",
+    "살",
+    "겨를"
+   ],
+   "distract_eum": [
+    "픽",
+    "피",
+    "필"
+   ],
+   "note": "옛 글(교육용 밖). 바짝 다가와 몰아붙이다. 誰逼은 「누가 몰아붙이랴」.",
+   "audio": "hanja/audio/c728.mp3",
+   "src": {
+    "hun": "ws_seokbong(갓ᄭᅡ올 핍 — 가까이 닥칠) · wikt 逼(핍박할) · 직접(닥칠)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 辶 한국 셈 4 + 나머지 9 = 13 (unihan 12 · wikt 13) · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c729",
+   "k": "索",
+   "hun": "찾을",
+   "eum": "색",
+   "hun_std": "찾을",
+   "strokes": 10,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "검색",
+     "han": "檢索"
+    },
+    {
+     "w": "모색",
+     "han": "摸索"
+    },
+    {
+     "w": "색인",
+     "han": "索引"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "検索",
+     "kana": "けんさく",
+     "ko": "검색"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (색→サク)",
+   "distract_hun": [
+    "살",
+    "겨를",
+    "곳"
+   ],
+   "distract_eum": [
+    "책",
+    "새",
+    "재"
+   ],
+   "note": "석봉본은 「노(새끼줄) 삭」. 尋(찾을 심)과 훈이 같다. 이 구의 索居는 무리를 떠나 쓸쓸히 혼자 삶.",
+   "audio": "hanja/audio/c729.mp3",
+   "src": {
+    "hun": "ws_seokbong(노 삭 — 새끼줄 · 「삭」으로 읽을 때의 뜻) · edu1800(찾을)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c730",
+   "k": "居",
+   "hun": "살",
+   "eum": "거",
+   "hun_std": "살",
+   "strokes": 8,
+   "radical": "尸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "거주",
+     "han": "居住"
+    },
+    {
+     "w": "동거",
+     "han": "同居"
+    },
+    {
+     "w": "별거",
+     "han": "別居"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョ"
+    ],
+    "kun": [
+     "いる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "住居",
+     "kana": "じゅうきょ",
+     "ko": "주거"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (거→キョ)",
+   "distract_hun": [
+    "겨를",
+    "곳",
+    "잠길"
+   ],
+   "distract_eum": [
+    "가",
+    "각",
+    "갹"
+   ],
+   "audio": "hanja/audio/c730.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(살 거)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c731",
+   "k": "閑",
+   "hun": "겨를",
+   "eum": "한",
+   "hun_std": "한가할",
+   "strokes": 12,
+   "radical": "門",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "한가",
+     "han": "閑暇"
+    },
+    {
+     "w": "한산",
+     "han": "閑散"
+    },
+    {
+     "w": "등한",
+     "han": "等閑"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "閑散",
+     "kana": "かんさん",
+     "ko": "한산"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ행 (한→カン)",
+   "distract_hun": [
+    "곳",
+    "잠길",
+    "잠잠할"
+   ],
+   "distract_eum": [
+    "안",
+    "헌",
+    "현"
+   ],
+   "note": "가락은 석봉본 「겨를 한」(틈), 교육용 대표 훈은 「한가할 한」. 정본 閒 → 이 뜻의 한국 정자 閑.",
+   "audio": "hanja/audio/c731.mp3",
+   "src": {
+    "hun": "ws_seokbong(겨ᄅᆞ 한 — 겨를) · edu1800(한가할)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c732",
+   "k": "處",
+   "hun": "곳",
+   "eum": "처",
+   "hun_std": "곳",
+   "strokes": 11,
+   "radical": "虍",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "처리",
+     "han": "處理"
+    },
+    {
+     "w": "처지",
+     "han": "處地"
+    },
+    {
+     "w": "대처",
+     "han": "對處"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "処",
+    "word": {
+     "jp": "処理",
+     "kana": "しょり",
+     "ko": "처리"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (처→ショ)",
+   "distract_hun": [
+    "잠길",
+    "잠잠할",
+    "고요할"
+   ],
+   "distract_eum": [
+    "적",
+    "저",
+    "서"
+   ],
+   "note": "석봉본 「곧(곳) 처」. 이 구에선 「머물러 살다」. 일본 글자는 処.",
+   "audio": "hanja/audio/c732.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(곧 쳐)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 処 ← 處) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c733",
+   "k": "沈",
+   "hun": "잠길",
+   "eum": "침",
+   "hun_std": "가라앉을",
+   "strokes": 7,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "침묵",
+     "han": "沈默"
+    },
+    {
+     "w": "침몰",
+     "han": "沈沒"
+    },
+    {
+     "w": "침착",
+     "han": "沈着"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チン"
+    ],
+    "kun": [
+     "しずむ",
+     "しずめる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "沈黙",
+     "kana": "ちんもく",
+     "ko": "침묵"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (침→チン)",
+   "distract_hun": [
+    "고요할",
+    "쓸쓸할",
+    "두"
+   ],
+   "distract_eum": [
+    "짐",
+    "친",
+    "칭"
+   ],
+   "note": "가락은 「잠길 침」, 교육용 대표 훈은 「가라앉을 침」. 潛(잠길 잠)과 가락 훈이 같다. 성으로는 「심」.",
+   "audio": "hanja/audio/c733.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄃᆞᄆᆞᆯ 침 — 담글, 잠길) · edu1800(가라앉을)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c734",
+   "k": "默",
+   "hun": "잠잠할",
+   "eum": "묵",
+   "hun_std": "잠잠할",
+   "strokes": 16,
+   "radical": "黑",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "묵념",
+     "han": "默念"
+    },
+    {
+     "w": "묵인",
+     "han": "默認"
+    },
+    {
+     "w": "과묵",
+     "han": "寡默"
+    }
+   ],
+   "ja": {
+    "on": [
+     "モク"
+    ],
+    "kun": [
+     "だまる"
+    ],
+    "joyo": true,
+    "form": "黙",
+    "word": {
+     "jp": "黙認",
+     "kana": "もくにん",
+     "ko": "묵인"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (묵→モク)",
+   "distract_hun": [
+    "두",
+    "트일",
+    "볼"
+   ],
+   "distract_eum": [
+    "북",
+    "목",
+    "무"
+   ],
+   "note": "석봉본 「ᄌᆞᆷᄌᆞᆷ(잠잠) 묵」. 석봉·광주본은 黙 꼴(일본 글꼴) — 한국 정자는 默. 일본 글자는 黙.",
+   "audio": "hanja/audio/c734.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄌᆞᆷᄌᆞᆷ 믁) · 글자: 석봉 黙 → 정본 默 (黙 는 일본 글꼴 · 한국 정자 默(교육용 1800 · KS X 1001))",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 黙 ← 默) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c735",
+   "k": "寂",
+   "hun": "고요할",
+   "eum": "적",
+   "hun_std": "고요할",
+   "strokes": 11,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "적막",
+     "han": "寂寞"
+    },
+    {
+     "w": "정적",
+     "han": "靜寂"
+    },
+    {
+     "w": "한적",
+     "han": "閑寂"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジャク"
+    ],
+    "kun": [
+     "さび",
+     "さびしい",
+     "さびれる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "静寂",
+     "kana": "せいじゃく",
+     "ko": "정적"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (적→ジャク)",
+   "distract_hun": [
+    "두",
+    "트일",
+    "볼"
+   ],
+   "distract_eum": [
+    "처",
+    "척",
+    "석"
+   ],
+   "note": "석봉본 「괴오(고요) 적」. 靜(고요할 정)과 훈이 같다.",
+   "audio": "hanja/audio/c735.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(괴오 젹)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c736",
+   "k": "寥",
+   "hun": "쓸쓸할",
+   "eum": "요",
+   "hun_std": "쓸쓸할",
+   "strokes": 14,
+   "radical": "宀",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "적요",
+     "han": "寂寥"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "두",
+    "트일",
+    "볼"
+   ],
+   "distract_eum": [
+    "효",
+    "오",
+    "우"
+   ],
+   "note": "옛 글(교육용 밖). 텅 비어 쓸쓸하다. 석봉본은 寂과 같이 「괴오(고요)」. 寂寥(적요)는 고요하고 쓸쓸함.",
+   "audio": "hanja/audio/c736.mp3",
+   "src": {
+    "hun": "ws_seokbong(괴오 료 — 고요) · 직접(쓸쓸할 — 같은 구 寂 고요할 적과 가름 · 寂寥 적요)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

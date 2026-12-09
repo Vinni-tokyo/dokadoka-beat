@@ -1,0 +1,940 @@
+{
+ "set": "cjm",
+ "day": 53,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p105",
+   "gu": [
+    "g209",
+    "g210"
+   ]
+  },
+  {
+   "id": "p106",
+   "gu": [
+    "g211",
+    "g212"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g209",
+   "han": "紈扇圓潔",
+   "hunum": "깁 환 부채 선 둥글 원 깨끗할 결",
+   "eum": "환선원결",
+   "ko": "깁부채는 둥글고 깨끗하며",
+   "rhyme": false,
+   "note": "紈扇은 흰 깁으로 만든 둥근 부채.",
+   "src": "ws_trans·ws_kypark(소리 줄 환선원결) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g210",
+   "han": "銀燭煒煌",
+   "hunum": "은 은 촛불 촉 빛날 위 빛날 황",
+   "eum": "은촉위황",
+   "ko": "은 촛대의 불은 환히 빛난다",
+   "rhyme": true,
+   "note": "煒煌은 환히 빛남.",
+   "src": "ws_trans·ws_kypark(소리 줄 은촉위황) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g211",
+   "han": "晝眠夕寐",
+   "hunum": "낮 주 졸 면 저녁 석 잘 매",
+   "eum": "주면석매",
+   "ko": "낮에 졸고 저녁에 잠드니",
+   "rhyme": false,
+   "note": "한가로운 살림.",
+   "src": "ws_trans·ws_kypark(소리 줄 주면석매) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g212",
+   "han": "藍筍象床",
+   "hunum": "쪽 람 죽순 순 코끼리 상 상 상",
+   "eum": "남순상상",
+   "ko": "쪽빛 대자리와 상아 침상(에서다)",
+   "rhyme": true,
+   "note": "藍筍은 푸른 대껍질로 엮은 자리, 象床은 상아로 꾸민 침상.",
+   "src": "ws_trans·ws_kypark(소리 줄 남순상상) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c833",
+   "k": "紈",
+   "hun": "깁",
+   "eum": "환",
+   "hun_std": "깁",
+   "strokes": 9,
+   "radical": "糸",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ガン",
+     "カン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ·ガ행 (환→ガン)",
+   "distract_hun": [
+    "부채",
+    "깨끗할",
+    "은"
+   ],
+   "distract_eum": [
+    "원",
+    "완",
+    "훤"
+   ],
+   "note": "옛 글(교육용 밖). 희고 고운 비단(깁). 紈扇은 깁으로 만든 둥근 부채.",
+   "audio": "hanja/audio/c833.mp3",
+   "src": {
+    "hun": "ws_seokbong(깁 환) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto · auto(겹침 고침)",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c834",
+   "k": "扇",
+   "hun": "부채",
+   "eum": "선",
+   "hun_std": "부채",
+   "strokes": 10,
+   "radical": "戶",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "선풍기",
+     "han": "扇風機"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セン"
+    ],
+    "kun": [
+     "おうぎ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "扇風機",
+     "kana": "せんぷうき",
+     "ko": "선풍기"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (선→セン)",
+   "distract_hun": [
+    "둥글",
+    "깨끗할",
+    "은"
+   ],
+   "distract_eum": [
+    "상",
+    "전",
+    "천"
+   ],
+   "note": "교육용 밖. 부채.",
+   "audio": "hanja/audio/c834.mp3",
+   "src": {
+    "hun": "ws_seokbong(부체 선 — 부채) · wikt 扇(부채)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c835",
+   "k": "圓",
+   "hun": "둥글",
+   "eum": "원",
+   "hun_std": "둥글",
+   "strokes": 13,
+   "radical": "囗",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "원만",
+     "han": "圓滿"
+    },
+    {
+     "w": "원형",
+     "han": "圓形"
+    },
+    {
+     "w": "일원",
+     "han": "一圓"
+    }
+   ],
+   "ja": {
+    "on": [
+     "エン"
+    ],
+    "kun": [
+     "まるい"
+    ],
+    "joyo": true,
+    "form": "円",
+    "word": {
+     "jp": "円形",
+     "kana": "えんけい",
+     "ko": "원형"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (원→エン)",
+   "distract_hun": [
+    "깨끗할",
+    "은",
+    "촛불"
+   ],
+   "distract_eum": [
+    "훤",
+    "완",
+    "왕"
+   ],
+   "note": "석봉본 「두렫(두렷 · 둥글) 원」. 일본 글자는 円(돈 단위 「엔」).",
+   "audio": "hanja/audio/c835.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(두렫 원)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 円 ← 圓) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto · auto(겹침 고침)",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c836",
+   "k": "潔",
+   "hun": "깨끗할",
+   "eum": "결",
+   "hun_std": "깨끗할",
+   "strokes": 15,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "청결",
+     "han": "淸潔"
+    },
+    {
+     "w": "순결",
+     "han": "純潔"
+    },
+    {
+     "w": "간결",
+     "han": "簡潔"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケツ"
+    ],
+    "kun": [
+     "いさぎよい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "清潔",
+     "kana": "せいけつ",
+     "ko": "청결"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (결→ケツ)",
+   "distract_hun": [
+    "은",
+    "촛불",
+    "빛날"
+   ],
+   "distract_eum": [
+    "갈",
+    "걸",
+    "격"
+   ],
+   "note": "석봉본 「조ᄒᆞᆯ(깨끗할) 결」.",
+   "audio": "hanja/audio/c836.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(조ᄒᆞᆯ 결)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c837",
+   "k": "銀",
+   "hun": "은",
+   "eum": "은",
+   "hun_std": "은",
+   "strokes": 14,
+   "radical": "金",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "은행",
+     "han": "銀行"
+    },
+    {
+     "w": "수은",
+     "han": "水銀"
+    },
+    {
+     "w": "금은",
+     "han": "金銀"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ギン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "銀行",
+     "kana": "ぎんこう",
+     "ko": "은행"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (은→ギン)",
+   "distract_hun": [
+    "촛불",
+    "빛날",
+    "낮"
+   ],
+   "distract_eum": [
+    "흔",
+    "인",
+    "응"
+   ],
+   "audio": "hanja/audio/c837.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(은 은)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c838",
+   "k": "燭",
+   "hun": "촛불",
+   "eum": "촉",
+   "hun_std": "촛불",
+   "strokes": 17,
+   "radical": "火",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "촉광",
+     "han": "燭光"
+    },
+    {
+     "w": "화촉",
+     "han": "華燭"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショク",
+     "ソク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (촉→ショク)",
+   "distract_hun": [
+    "빛날",
+    "낮",
+    "졸"
+   ],
+   "distract_eum": [
+    "족",
+    "속",
+    "축"
+   ],
+   "note": "석봉본 「쵸(초) 촉」.",
+   "audio": "hanja/audio/c838.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(쵸 쵹)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c839",
+   "k": "煒",
+   "hun": "빛날",
+   "eum": "위",
+   "hun_std": "빛날",
+   "strokes": 13,
+   "radical": "火",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "イ",
+     "キ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (위→イ)",
+   "distract_hun": [
+    "낮",
+    "졸",
+    "저녁"
+   ],
+   "distract_eum": [
+    "와",
+    "외",
+    "왜"
+   ],
+   "note": "옛 글(교육용 밖). 붉게 빛나다. 같은 구 煌(빛날 황)과 훈이 같다.",
+   "audio": "hanja/audio/c839.mp3",
+   "src": {
+    "hun": "ws_seokbong(빗날 위 — 빛날) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c840",
+   "k": "煌",
+   "hun": "빛날",
+   "eum": "황",
+   "hun_std": "빛날",
+   "strokes": 13,
+   "radical": "火",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "휘황",
+     "han": "輝煌"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ · ㅎ → カ행 (황→コウ)",
+   "distract_hun": [
+    "낮",
+    "졸",
+    "저녁"
+   ],
+   "distract_eum": [
+    "환",
+    "왕",
+    "횡"
+   ],
+   "note": "옛 글(교육용 밖). 환히 빛나다. 華(빛날 화)와 훈이 같다.",
+   "audio": "hanja/audio/c840.mp3",
+   "src": {
+    "hun": "ws_seokbong(빗날 황 — 빛날) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c841",
+   "k": "晝",
+   "hun": "낮",
+   "eum": "주",
+   "hun_std": "낮",
+   "strokes": 11,
+   "radical": "日",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "주간",
+     "han": "晝間"
+    },
+    {
+     "w": "백주",
+     "han": "白晝"
+    },
+    {
+     "w": "주야",
+     "han": "晝夜"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チュウ"
+    ],
+    "kun": [
+     "ひる"
+    ],
+    "joyo": true,
+    "form": "昼",
+    "word": {
+     "jp": "昼食",
+     "kana": "ちゅうしょく",
+     "ko": "점심"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "졸",
+    "저녁",
+    "잘"
+   ],
+   "distract_eum": [
+    "추",
+    "수",
+    "조"
+   ],
+   "note": "일본 글자는 昼.",
+   "audio": "hanja/audio/c841.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(낫 듀)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 昼 ← 晝) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c842",
+   "k": "眠",
+   "hun": "졸",
+   "eum": "면",
+   "hun_std": "잘",
+   "strokes": 10,
+   "radical": "目",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "수면",
+     "han": "睡眠"
+    },
+    {
+     "w": "동면",
+     "han": "冬眠"
+    },
+    {
+     "w": "불면",
+     "han": "不眠"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ミン"
+    ],
+    "kun": [
+     "ねむる",
+     "ねむい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "睡眠",
+     "kana": "すいみん",
+     "ko": "수면"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (면→ミン)",
+   "distract_hun": [
+    "저녁",
+    "쪽",
+    "죽순"
+   ],
+   "distract_eum": [
+    "변",
+    "편",
+    "만"
+   ],
+   "note": "가락은 석봉본 「조ᄋᆞᆯ(졸) 면」, 교육용 대표 훈은 「잘 면」.",
+   "audio": "hanja/audio/c842.mp3",
+   "src": {
+    "hun": "ws_seokbong(조ᄋᆞᆯ 면 — 졸) · edu1800(잘)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c843",
+   "k": "夕",
+   "hun": "저녁",
+   "eum": "석",
+   "hun_std": "저녁",
+   "strokes": 3,
+   "radical": "夕",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "석양",
+     "han": "夕陽"
+    },
+    {
+     "w": "추석",
+     "han": "秋夕"
+    },
+    {
+     "w": "조석",
+     "han": "朝夕"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セキ"
+    ],
+    "kun": [
+     "ゆう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "夕方",
+     "kana": "ゆうがた",
+     "ko": "저녁때"
+    }
+   },
+   "ja_rule": "ㄱ받침 → キ (석→セキ)",
+   "distract_hun": [
+    "잘",
+    "쪽",
+    "죽순"
+   ],
+   "distract_eum": [
+    "적",
+    "척",
+    "삭"
+   ],
+   "note": "석봉본 「나죄(저녁) 석」.",
+   "audio": "hanja/audio/c843.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(나죄 셕)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c844",
+   "k": "寐",
+   "hun": "잘",
+   "eum": "매",
+   "hun_std": "잘",
+   "strokes": 12,
+   "radical": "宀",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "오매",
+     "han": "寤寐"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ビ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "쪽",
+    "죽순",
+    "코끼리"
+   ],
+   "distract_eum": [
+    "배",
+    "패",
+    "몌"
+   ],
+   "note": "옛 글(교육용 밖). 잠들다. 宿(잘 숙)과 훈이 같다. 오매불망(寤寐不忘)의 매.",
+   "audio": "hanja/audio/c844.mp3",
+   "src": {
+    "hun": "ws_seokbong(잘 매)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c845",
+   "k": "藍",
+   "hun": "쪽",
+   "eum": "람",
+   "hun_std": "쪽",
+   "eum_in_verse": "남",
+   "strokes": 18,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "남색",
+     "han": "藍色"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ラン"
+    ],
+    "kun": [
+     "あい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "藍色",
+     "kana": "あいいろ",
+     "ko": "쪽빛"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (람→ラン)",
+   "distract_hun": [
+    "죽순",
+    "코끼리",
+    "상"
+   ],
+   "distract_eum": [
+    "렴",
+    "란",
+    "랑"
+   ],
+   "note": "교육용 밖. 푸른 물감을 뽑는 풀(쪽) · 쪽빛. 낱말 첫머리에선 「남」.",
+   "audio": "hanja/audio/c845.mp3",
+   "src": {
+    "hun": "ws_seokbong(족 람 — 쪽) · wikt 藍(쪽빛)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "부수 艹 한국 셈 4 + 나머지 14 = 18 (unihan 17 · wikt 18) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c846",
+   "k": "筍",
+   "hun": "죽순",
+   "eum": "순",
+   "hun_std": "죽순",
+   "strokes": 12,
+   "radical": "竹",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "죽순",
+     "han": "竹筍"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジュン",
+     "シュン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (순→ジュン)",
+   "distract_hun": [
+    "코끼리",
+    "상",
+    "깁"
+   ],
+   "distract_eum": [
+    "준",
+    "춘",
+    "손"
+   ],
+   "note": "옛 글(교육용 밖). 대나무의 어린 싹. 이 구에선 대껍질로 엮은 자리.",
+   "audio": "hanja/audio/c846.mp3",
+   "src": {
+    "hun": "ws_seokbong(듁슌 순 — 죽순) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c847",
+   "k": "象",
+   "hun": "코끼리",
+   "eum": "상",
+   "hun_std": "코끼리",
+   "strokes": 12,
+   "radical": "豕",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "현상",
+     "han": "現象"
+    },
+    {
+     "w": "인상",
+     "han": "印象"
+    },
+    {
+     "w": "대상",
+     "han": "對象"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ",
+     "ゾウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "印象",
+     "kana": "いんしょう",
+     "ko": "인상"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (상→ショウ)",
+   "distract_hun": [
+    "깁",
+    "부채",
+    "둥글"
+   ],
+   "distract_eum": [
+    "선",
+    "장",
+    "창"
+   ],
+   "note": "석봉본 「고키리(코끼리) 상」. 이 구의 象床은 상아로 꾸민 침상. 「모양 상」(현상 現象)으로도 쓴다.",
+   "audio": "hanja/audio/c847.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(고키리 샹)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=12」 · 부수+나머지 획 (unihan 11 = 중국식)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c848",
+   "k": "床",
+   "hun": "상",
+   "eum": "상",
+   "hun_std": "상",
+   "strokes": 7,
+   "radical": "广",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "침상",
+     "han": "寢床"
+    },
+    {
+     "w": "병상",
+     "han": "病床"
+    },
+    {
+     "w": "기상",
+     "han": "起床"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [
+     "とこ",
+     "ゆか"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "起床",
+     "kana": "きしょう",
+     "ko": "기상(잠에서 일어남)"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (상→ショウ)",
+   "distract_hun": [
+    "깁",
+    "부채",
+    "둥글"
+   ],
+   "distract_eum": [
+    "선",
+    "장",
+    "창"
+   ],
+   "note": "앉거나 눕는 상(평상).",
+   "audio": "hanja/audio/c848.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(상 상)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

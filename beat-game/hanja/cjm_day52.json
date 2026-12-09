@@ -1,0 +1,992 @@
+{
+ "set": "cjm",
+ "day": 52,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p103",
+   "gu": [
+    "g205",
+    "g206"
+   ]
+  },
+  {
+   "id": "p104",
+   "gu": [
+    "g207",
+    "g208"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g205",
+   "han": "親戚故舊",
+   "hunum": "친할 친 겨레 척 연고 고 예 구",
+   "eum": "친척고구",
+   "ko": "친척과 오랜 벗(을 대접할 때는)",
+   "rhyme": false,
+   "note": "故舊는 오래 사귄 벗.",
+   "src": "ws_trans·ws_kypark(소리 줄 친척고구) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g206",
+   "han": "老少異糧",
+   "hunum": "늙을 로 젊을 소 다를 이 양식 량",
+   "eum": "노소이량",
+   "ko": "늙은이와 젊은이의 음식을 달리한다",
+   "rhyme": true,
+   "note": "노인에게는 부드러운 음식을 드린다.",
+   "src": "ws_trans·ws_kypark(소리 줄 노소이량) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g207",
+   "han": "妾御績紡",
+   "hunum": "첩 첩 모실 어 길쌈 적 길쌈 방",
+   "eum": "첩어적방",
+   "ko": "아내와 첩은 길쌈을 하고",
+   "rhyme": false,
+   "note": "御는 「모시는 이」. 績紡은 실을 뽑아 길쌈함.",
+   "src": "ws_trans·ws_kypark(소리 줄 첩어적방) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g208",
+   "han": "侍巾帷房",
+   "hunum": "모실 시 수건 건 휘장 유 방 방",
+   "eum": "시건유방",
+   "ko": "휘장 친 방에서 수건을 받들어 모신다",
+   "rhyme": true,
+   "note": "집안 여자들의 일을 말함(옛 생활).",
+   "src": "ws_trans·ws_kypark(소리 줄 시건유방) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c817",
+   "k": "親",
+   "hun": "친할",
+   "eum": "친",
+   "hun_std": "친할",
+   "strokes": 16,
+   "radical": "見",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "친절",
+     "han": "親切"
+    },
+    {
+     "w": "양친",
+     "han": "兩親"
+    },
+    {
+     "w": "친척",
+     "han": "親戚"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シン"
+    ],
+    "kun": [
+     "おや",
+     "したしい",
+     "したしむ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "親切",
+     "kana": "しんせつ",
+     "ko": "친절"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (친→シン)",
+   "distract_hun": [
+    "연고",
+    "예",
+    "늙을"
+   ],
+   "distract_eum": [
+    "진",
+    "신",
+    "칭"
+   ],
+   "audio": "hanja/audio/c817.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(친ᄒᆞᆯ 친)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c818",
+   "k": "戚",
+   "hun": "겨레",
+   "eum": "척",
+   "hun_std": "친척",
+   "strokes": 11,
+   "radical": "戈",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "친척",
+     "han": "親戚"
+    },
+    {
+     "w": "인척",
+     "han": "姻戚"
+    },
+    {
+     "w": "외척",
+     "han": "外戚"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セキ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "親戚",
+     "kana": "しんせき",
+     "ko": "친척"
+    }
+   },
+   "ja_rule": "ㄱ받침 → キ (척→セキ)",
+   "distract_hun": [
+    "연고",
+    "예",
+    "늙을"
+   ],
+   "distract_eum": [
+    "첩",
+    "적",
+    "석"
+   ],
+   "note": "가락은 「겨레 척」(석봉본 「아ᄋᆞᆷ」 = 친척), 교육용 대표 훈은 「친척 척」. 47단계 慼(슬플 척)과 소리가 같다.",
+   "audio": "hanja/audio/c818.mp3",
+   "src": {
+    "hun": "ws_seokbong(아ᄋᆞᆷ 척 — 겨레, 친척) · edu1800(친척)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c819",
+   "k": "故",
+   "hun": "연고",
+   "eum": "고",
+   "hun_std": "연고",
+   "alt": "옛 고 — 교육용 대표 훈 · 古(옛 고)와 같아 뒤로",
+   "strokes": 9,
+   "radical": "攴",
+   "radical_shape": "攵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "고향",
+     "han": "故鄕"
+    },
+    {
+     "w": "사고",
+     "han": "事故"
+    },
+    {
+     "w": "고장",
+     "han": "故障"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コ"
+    ],
+    "kun": [
+     "ゆえ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "事故",
+     "kana": "じこ",
+     "ko": "사고"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (고→コ)",
+   "distract_hun": [
+    "늙을",
+    "젊을",
+    "다를"
+   ],
+   "distract_eum": [
+    "구",
+    "교",
+    "규"
+   ],
+   "note": "교육용 대표 훈은 「옛 고」인데 47단계 古(옛 고)와 훈음이 같아 「연고 고」로 적는다. 이 구의 故舊는 오래 사귄 벗.",
+   "audio": "hanja/audio/c819.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄂᆞᆯ글 고 — 낡을, 오랠) · wikt 故(연고) · edu1800(옛 — 古 옛 고와 훈음이 같아 뒤로)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c820",
+   "k": "舊",
+   "hun": "예",
+   "eum": "구",
+   "hun_std": "예",
+   "strokes": 18,
+   "radical": "臼",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "친구",
+     "han": "親舊"
+    },
+    {
+     "w": "복구",
+     "han": "復舊"
+    },
+    {
+     "w": "구식",
+     "han": "舊式"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キュウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "旧",
+    "word": {
+     "jp": "旧式",
+     "kana": "きゅうしき",
+     "ko": "구식"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "늙을",
+    "젊을",
+    "다를"
+   ],
+   "distract_eum": [
+    "고",
+    "교",
+    "규"
+   ],
+   "note": "석봉본 「녜(예) 구」. 친구(親舊)는 이 구의 親·舊. 일본 글자는 旧.",
+   "audio": "hanja/audio/c820.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(녜 구)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=18」 · 부수+나머지 획 (unihan 17 = 중국식)",
+    "ja": "joyo_wp(음훈 · 旧 ← 舊) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c821",
+   "k": "老",
+   "hun": "늙을",
+   "eum": "로",
+   "hun_std": "늙을",
+   "eum_in_verse": "노",
+   "strokes": 6,
+   "radical": "老",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "노인",
+     "han": "老人"
+    },
+    {
+     "w": "경로",
+     "han": "敬老"
+    },
+    {
+     "w": "노후",
+     "han": "老後"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ロウ"
+    ],
+    "kun": [
+     "おいる",
+     "ふける"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "老人",
+     "kana": "ろうじん",
+     "ko": "노인"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "젊을",
+    "다를",
+    "양식"
+   ],
+   "distract_eum": [
+    "료",
+    "루",
+    "류"
+   ],
+   "note": "낱말 첫머리에선 「노」.",
+   "audio": "hanja/audio/c821.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(늘글 로)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c822",
+   "k": "少",
+   "hun": "젊을",
+   "eum": "소",
+   "hun_std": "적을",
+   "strokes": 4,
+   "radical": "小",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "소년",
+     "han": "少年"
+    },
+    {
+     "w": "감소",
+     "han": "減少"
+    },
+    {
+     "w": "다소",
+     "han": "多少"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [
+     "すくない",
+     "すこし"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "少年",
+     "kana": "しょうねん",
+     "ko": "소년"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "다를",
+    "양식",
+    "첩"
+   ],
+   "distract_eum": [
+    "조",
+    "초",
+    "수"
+   ],
+   "note": "가락은 석봉본 「져믈(젊을) 소」(老少 = 늙은이와 젊은이), 교육용 대표 훈은 「적을 소」.",
+   "audio": "hanja/audio/c822.mp3",
+   "src": {
+    "hun": "ws_seokbong(져믈 소 — 젊을, 어릴) · edu1800(적을)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c823",
+   "k": "異",
+   "hun": "다를",
+   "eum": "이",
+   "hun_std": "다를",
+   "strokes": 11,
+   "radical": "田",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "이상",
+     "han": "異常"
+    },
+    {
+     "w": "차이",
+     "han": "差異"
+    },
+    {
+     "w": "이견",
+     "han": "異見"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イ"
+    ],
+    "kun": [
+     "こと"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "異常",
+     "kana": "いじょう",
+     "ko": "이상"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (이→イ)",
+   "distract_hun": [
+    "양식",
+    "첩",
+    "모실"
+   ],
+   "distract_eum": [
+    "히",
+    "의",
+    "익"
+   ],
+   "note": "殊(다를 수)·別(다를 별)과 훈이 같다.",
+   "audio": "hanja/audio/c823.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(다ᄅᆞᆯ 이)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c824",
+   "k": "糧",
+   "hun": "양식",
+   "eum": "량",
+   "hun_std": "양식",
+   "strokes": 18,
+   "radical": "米",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "식량",
+     "han": "食糧"
+    },
+    {
+     "w": "양곡",
+     "han": "糧穀"
+    },
+    {
+     "w": "군량",
+     "han": "軍糧"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リョウ"
+    ],
+    "kun": [
+     "かて"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "食糧",
+     "kana": "しょくりょう",
+     "ko": "식량"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (량→リョウ)",
+   "distract_hun": [
+    "첩",
+    "모실",
+    "길쌈"
+   ],
+   "distract_eum": [
+    "랑",
+    "령",
+    "낭"
+   ],
+   "note": "낱말 첫머리에선 「양」.",
+   "audio": "hanja/audio/c824.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(냥식 냥)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c825",
+   "k": "妾",
+   "hun": "첩",
+   "eum": "첩",
+   "hun_std": "첩",
+   "strokes": 8,
+   "radical": "女",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "처첩",
+     "han": "妻妾"
+    },
+    {
+     "w": "애첩",
+     "han": "愛妾"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅂ받침 → ウ (첩→ショウ)",
+   "distract_hun": [
+    "모실",
+    "길쌈",
+    "수건"
+   ],
+   "distract_eum": [
+    "적",
+    "접",
+    "섭"
+   ],
+   "note": "이 구에선 「집안 여자들」.",
+   "audio": "hanja/audio/c825.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(쳡 쳡)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c826",
+   "k": "御",
+   "hun": "모실",
+   "eum": "어",
+   "hun_std": "어거할",
+   "strokes": 12,
+   "radical": "彳",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "제어",
+     "han": "制御"
+    },
+    {
+     "w": "어명",
+     "han": "御命"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ギョ",
+     "ゴ"
+    ],
+    "kun": [
+     "おん"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "制御",
+     "kana": "せいぎょ",
+     "ko": "제어"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (어→ギョ)",
+   "distract_hun": [
+    "길쌈",
+    "수건",
+    "휘장"
+   ],
+   "distract_eum": [
+    "허",
+    "아",
+    "야"
+   ],
+   "note": "가락은 석봉본 「뫼실(모실) 어」, 교육용 대표 훈은 「어거할 어」(말·수레를 부림). 같은 단계 侍(모실 시)와 가락 훈이 같다.",
+   "audio": "hanja/audio/c826.mp3",
+   "src": {
+    "hun": "ws_seokbong(뫼실 어 — 모실) · edu1800(어거할)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c827",
+   "k": "績",
+   "hun": "길쌈",
+   "eum": "적",
+   "hun_std": "길쌈할",
+   "strokes": 17,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "성적",
+     "han": "成績"
+    },
+    {
+     "w": "실적",
+     "han": "實績"
+    },
+    {
+     "w": "업적",
+     "han": "業績"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セキ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "成績",
+     "kana": "せいせき",
+     "ko": "성적"
+    }
+   },
+   "ja_rule": "ㄱ받침 → キ (적→セキ)",
+   "distract_hun": [
+    "모실",
+    "수건",
+    "휘장"
+   ],
+   "distract_eum": [
+    "척",
+    "석",
+    "작"
+   ],
+   "note": "석봉본 「질삼(길쌈) 적」. 오늘은 「쌓은 공」(업적 業績)으로 더 쓴다.",
+   "audio": "hanja/audio/c827.mp3",
+   "src": {
+    "hun": "ws_seokbong(질삼 적 — 길쌈) · edu1800(길쌈할)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c828",
+   "k": "紡",
+   "hun": "길쌈",
+   "eum": "방",
+   "hun_std": "길쌈",
+   "strokes": 10,
+   "radical": "糸",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "방적",
+     "han": "紡績"
+    },
+    {
+     "w": "방직",
+     "han": "紡織"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ボウ"
+    ],
+    "kun": [
+     "つむぐ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "紡績",
+     "kana": "ぼうせき",
+     "ko": "방적"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (방→ボウ)",
+   "distract_hun": [
+    "모실",
+    "수건",
+    "휘장"
+   ],
+   "distract_eum": [
+    "망",
+    "병",
+    "반"
+   ],
+   "note": "교육용 밖. 실을 뽑아 잣다. 같은 구 績(길쌈 적)과 훈이 같다.",
+   "audio": "hanja/audio/c828.mp3",
+   "src": {
+    "hun": "ws_seokbong(질삼 방 — 길쌈) · wikt 紡(길쌈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c829",
+   "k": "侍",
+   "hun": "모실",
+   "eum": "시",
+   "hun_std": "모실",
+   "strokes": 8,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "시종",
+     "han": "侍從"
+    },
+    {
+     "w": "내시",
+     "han": "內侍"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジ"
+    ],
+    "kun": [
+     "さむらい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "侍",
+     "kana": "さむらい",
+     "ko": "사무라이(무사)"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (시→ジ)",
+   "distract_hun": [
+    "수건",
+    "휘장",
+    "방"
+   ],
+   "distract_eum": [
+    "지",
+    "치",
+    "식"
+   ],
+   "note": "陪(모실 배)와 훈이 같다.",
+   "audio": "hanja/audio/c829.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(뫼실 시)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c830",
+   "k": "巾",
+   "hun": "수건",
+   "eum": "건",
+   "hun_std": "수건",
+   "strokes": 3,
+   "radical": "巾",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "두건",
+     "han": "頭巾"
+    },
+    {
+     "w": "수건",
+     "han": "手巾"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "頭巾",
+     "kana": "ずきん",
+     "ko": "두건"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (건→キン)",
+   "distract_hun": [
+    "휘장",
+    "방",
+    "친할"
+   ],
+   "distract_eum": [
+    "간",
+    "견",
+    "검"
+   ],
+   "note": "교육용 밖. 이 구의 侍巾은 수건을 받들어 모심(시중듦).",
+   "audio": "hanja/audio/c830.mp3",
+   "src": {
+    "hun": "ws_seokbong(슈건 건 — 수건) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c831",
+   "k": "帷",
+   "hun": "휘장",
+   "eum": "유",
+   "hun_std": "휘장",
+   "strokes": 11,
+   "radical": "巾",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "イ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "방",
+    "친할",
+    "겨레"
+   ],
+   "distract_eum": [
+    "휴",
+    "오",
+    "요"
+   ],
+   "note": "옛 글(교육용 밖). 둘러치는 천(휘장). 帳(장막 장)과 뜻이 가깝다.",
+   "audio": "hanja/audio/c831.mp3",
+   "src": {
+    "hun": "ws_seokbong(댱 유 — 장, 휘장) · wikt 帷(휘장)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c832",
+   "k": "房",
+   "hun": "방",
+   "eum": "방",
+   "hun_std": "방",
+   "strokes": 8,
+   "radical": "戶",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "냉방",
+     "han": "冷房"
+    },
+    {
+     "w": "난방",
+     "han": "暖房"
+    },
+    {
+     "w": "공방",
+     "han": "工房"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ボウ"
+    ],
+    "kun": [
+     "ふさ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "暖房",
+     "kana": "だんぼう",
+     "ko": "난방"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (방→ボウ)",
+   "distract_hun": [
+    "친할",
+    "겨레",
+    "연고"
+   ],
+   "distract_eum": [
+    "망",
+    "병",
+    "반"
+   ],
+   "audio": "hanja/audio/c832.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(방 방)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

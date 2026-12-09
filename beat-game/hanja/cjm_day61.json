@@ -1,0 +1,938 @@
+{
+ "set": "cjm",
+ "day": 61,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p121",
+   "gu": [
+    "g241",
+    "g242"
+   ]
+  },
+  {
+   "id": "p122",
+   "gu": [
+    "g243",
+    "g244"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g241",
+   "han": "指薪修祐",
+   "hunum": "가리킬 지 섶 신 닦을 수 복 우",
+   "eum": "지신수우",
+   "ko": "땔나무는 다 타도 불이 이어지듯 복을 닦으면",
+   "rhyme": false,
+   "note": "『장자』 양생주 「指窮於爲薪 火傳也(땔나무는 다 타도 불은 전해진다)」에서 왔다.",
+   "src": "zhuangzi_yangsheng · ws_trans·ws_kypark(소리 줄 지신수우) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g242",
+   "han": "永綏吉劭",
+   "hunum": "길 영 편안할 수 길할 길 높을 소",
+   "eum": "영수길소",
+   "ko": "길이 편안하고 길하며 아름답다",
+   "rhyme": true,
+   "note": "永綏는 길이 편안함.",
+   "src": "ws_trans·ws_kypark(소리 줄 영수길소) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g243",
+   "han": "矩步引領",
+   "hunum": "모날 구 걸음 보 끌 인 옷깃 령",
+   "eum": "구보인령",
+   "ko": "법도에 맞게 걷고 옷깃을 바로 하여",
+   "rhyme": false,
+   "note": "矩步는 반듯한 걸음, 引領은 목(옷깃)을 바로 함.",
+   "src": "ws_trans·ws_kypark(소리 줄 구보인령) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g244",
+   "han": "俯仰廊廟",
+   "hunum": "굽을 부 우러를 앙 행랑 랑 사당 묘",
+   "eum": "부앙낭묘",
+   "ko": "조정에서 몸가짐을 바르게 한다",
+   "rhyme": true,
+   "note": "俯仰은 숙이고 우러름 — 몸가짐. 廊廟는 조정.",
+   "src": "ws_trans·ws_kypark(소리 줄 부앙낭묘) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c961",
+   "k": "指",
+   "hun": "가리킬",
+   "eum": "지",
+   "hun_std": "손가락",
+   "strokes": 9,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "지시",
+     "han": "指示"
+    },
+    {
+     "w": "지도",
+     "han": "指導"
+    },
+    {
+     "w": "지적",
+     "han": "指摘"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [
+     "ゆび",
+     "さす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "指示",
+     "kana": "しじ",
+     "ko": "지시"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (지→シ)",
+   "distract_hun": [
+    "섶",
+    "닦을",
+    "복"
+   ],
+   "distract_eum": [
+    "치",
+    "시",
+    "직"
+   ],
+   "note": "가락은 「가리킬 지」(석봉본 「ᄀᆞᄅᆞ칠」), 교육용 대표 훈은 「손가락 지」.",
+   "audio": "hanja/audio/c961.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄀᆞᄅᆞ칠 지 — 가리킬) · edu1800(손가락)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c962",
+   "k": "薪",
+   "hun": "섶",
+   "eum": "신",
+   "hun_std": "땔나무",
+   "strokes": 17,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "신탄",
+     "han": "薪炭"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シン"
+    ],
+    "kun": [
+     "たきぎ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "薪",
+     "kana": "たきぎ",
+     "ko": "땔나무"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (신→シン)",
+   "distract_hun": [
+    "닦을",
+    "복",
+    "길"
+   ],
+   "distract_eum": [
+    "진",
+    "친",
+    "심"
+   ],
+   "note": "교육용 밖. 땔나무(섶). 指薪은 땔나무가 다 타도 불이 이어짐.",
+   "audio": "hanja/audio/c962.mp3",
+   "src": {
+    "hun": "ws_seokbong(섭 신 — 섶) · wikt 薪(섶)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 艹 한국 셈 4 + 나머지 13 = 17 (unihan 16 · wikt 17) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c963",
+   "k": "修",
+   "hun": "닦을",
+   "eum": "수",
+   "hun_std": "닦을",
+   "strokes": 10,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "수리",
+     "han": "修理"
+    },
+    {
+     "w": "수정",
+     "han": "修正"
+    },
+    {
+     "w": "연수",
+     "han": "硏修"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュウ"
+    ],
+    "kun": [
+     "おさめる",
+     "おさまる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "修理",
+     "kana": "しゅうり",
+     "ko": "수리"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "복",
+    "길",
+    "길할"
+   ],
+   "distract_eum": [
+    "소",
+    "주",
+    "추"
+   ],
+   "note": "석봉본 「닷ᄭᆞᆯ(닦을) 수」. 석봉·광주본은 脩 꼴.",
+   "audio": "hanja/audio/c963.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(닷ᄭᆞᆯ 슈) · 글자: 석봉 脩 → 정본 修 (번역·KYPark·위키백과 修(3:2) · 석봉 새김 「닷ᄭᆞᆯ(닦을)」 = 修 뜻)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=10」 · 부수+나머지 획 (unihan 9 = 중국식) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c964",
+   "k": "祐",
+   "hun": "복",
+   "eum": "우",
+   "hun_std": "도울",
+   "strokes": 10,
+   "radical": "示",
+   "radical_shape": "礻",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "천우",
+     "han": "天祐"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ユウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "길",
+    "편안할",
+    "높을"
+   ],
+   "distract_eum": [
+    "후",
+    "오",
+    "요"
+   ],
+   "note": "옛 글(교육용 밖). 하늘이 돕는 복. 福(복 복)과 가락 훈이 같다. 정본 祜 → 한국 판본 祐(소리 「우」).",
+   "audio": "hanja/audio/c964.mp3",
+   "src": {
+    "hun": "ws_seokbong(복 우) · wikt 祐(돕다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=10」 · 부수+나머지 획 (unihan 9 = 중국식) · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c965",
+   "k": "永",
+   "hun": "길",
+   "eum": "영",
+   "hun_std": "길",
+   "strokes": 5,
+   "radical": "水",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "영원",
+     "han": "永遠"
+    },
+    {
+     "w": "영구",
+     "han": "永久"
+    },
+    {
+     "w": "영주",
+     "han": "永住"
+    }
+   ],
+   "ja": {
+    "on": [
+     "エイ"
+    ],
+    "kun": [
+     "ながい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "永遠",
+     "kana": "えいえん",
+     "ko": "영원"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (영→エイ)",
+   "distract_hun": [
+    "편안할",
+    "길할",
+    "높을"
+   ],
+   "distract_eum": [
+    "앙",
+    "형",
+    "양"
+   ],
+   "note": "「길다 · 오래다」의 길. 道(길 도)의 「길」과는 다른 말.",
+   "audio": "hanja/audio/c965.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(길 영)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c966",
+   "k": "綏",
+   "hun": "편안할",
+   "eum": "수",
+   "hun_std": "편안할",
+   "strokes": 13,
+   "radical": "糸",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "スイ",
+     "タ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "길할",
+    "높을",
+    "모날"
+   ],
+   "distract_eum": [
+    "소",
+    "주",
+    "추"
+   ],
+   "note": "옛 글(교육용 밖). 편안하게 하다.",
+   "audio": "hanja/audio/c966.mp3",
+   "src": {
+    "hun": "ws_seokbong(편안 유 — 소리 줄은 「수」) · wikt 綏(편안하다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c967",
+   "k": "吉",
+   "hun": "길할",
+   "eum": "길",
+   "hun_std": "길할",
+   "strokes": 6,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "길흉",
+     "han": "吉凶"
+    },
+    {
+     "w": "길일",
+     "han": "吉日"
+    },
+    {
+     "w": "불길",
+     "han": "不吉"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キチ",
+     "キツ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "吉日",
+     "kana": "きちじつ",
+     "ko": "길일"
+    }
+   },
+   "ja_rule": "ㄹ받침 → チ (길→キチ)",
+   "distract_hun": [
+    "높을",
+    "모날",
+    "걸음"
+   ],
+   "distract_eum": [
+    "글",
+    "끽",
+    "극"
+   ],
+   "audio": "hanja/audio/c967.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(길ᄒᆞᆯ 길)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c968",
+   "k": "劭",
+   "hun": "높을",
+   "eum": "소",
+   "hun_std": "힘쓸",
+   "strokes": 7,
+   "radical": "力",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "모날",
+    "걸음",
+    "끌"
+   ],
+   "distract_eum": [
+    "수",
+    "조",
+    "속"
+   ],
+   "note": "옛 글(교육용 밖). 아름답고 높다 · 힘쓰다. 석봉·광주본은 邵 꼴. 高(높을 고)와 가락 훈이 같다.",
+   "audio": "hanja/audio/c968.mp3",
+   "src": {
+    "hun": "ws_seokbong(노ᄑᆞᆯ 소 — 높을) · 광주본(힘ᄡᅳᆯ 쇼 — 힘쓸) · 글자: 석봉 邵 → 정본 劭 (번역·KYPark·위키백과 劭(3:2) · 광주 새김 「힘ᄡᅳᆯ 쇼」 = 劭 뜻)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c969",
+   "k": "矩",
+   "hun": "모날",
+   "eum": "구",
+   "hun_std": "곱자",
+   "strokes": 10,
+   "radical": "矢",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (구→ク)",
+   "distract_hun": [
+    "걸음",
+    "끌",
+    "옷깃"
+   ],
+   "distract_eum": [
+    "고",
+    "교",
+    "규"
+   ],
+   "note": "옛 글(교육용 밖). 네모를 그리는 자(곱자) · 법도. 矩步는 법도에 맞는 걸음걸이.",
+   "audio": "hanja/audio/c969.mp3",
+   "src": {
+    "hun": "ws_seokbong(모날 구) · wikt 矩(곱자)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=10」 · 부수+나머지 획 (unihan 9 = 중국식)",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c970",
+   "k": "步",
+   "hun": "걸음",
+   "eum": "보",
+   "hun_std": "걸음",
+   "strokes": 7,
+   "radical": "止",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "보행",
+     "han": "步行"
+    },
+    {
+     "w": "진보",
+     "han": "進步"
+    },
+    {
+     "w": "산보",
+     "han": "散步"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ホ",
+     "ブ"
+    ],
+    "kun": [
+     "あるく",
+     "あゆむ"
+    ],
+    "joyo": true,
+    "form": "歩",
+    "word": {
+     "jp": "進歩",
+     "kana": "しんぽ",
+     "ko": "진보"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (보→ホ)",
+   "distract_hun": [
+    "끌",
+    "옷깃",
+    "굽을"
+   ],
+   "distract_eum": [
+    "부",
+    "포",
+    "모"
+   ],
+   "note": "석봉본 「거름(걸음) 보」. 일본 글자는 歩.",
+   "audio": "hanja/audio/c970.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(거름 보)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 歩 ← 步) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c971",
+   "k": "引",
+   "hun": "끌",
+   "eum": "인",
+   "hun_std": "끌",
+   "strokes": 4,
+   "radical": "弓",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "인상",
+     "han": "引上"
+    },
+    {
+     "w": "인용",
+     "han": "引用"
+    },
+    {
+     "w": "할인",
+     "han": "割引"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イン"
+    ],
+    "kun": [
+     "ひく",
+     "ひける"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "割引",
+     "kana": "わりびき",
+     "ko": "할인"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (인→イン)",
+   "distract_hun": [
+    "옷깃",
+    "굽을",
+    "우러를"
+   ],
+   "distract_eum": [
+    "은",
+    "잉",
+    "임"
+   ],
+   "note": "석봉본 「혈 인」 — 「혀다」는 「끌다」의 옛말.",
+   "audio": "hanja/audio/c971.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(혈 인)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c972",
+   "k": "領",
+   "hun": "옷깃",
+   "eum": "령",
+   "hun_std": "거느릴",
+   "strokes": 14,
+   "radical": "頁",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "영토",
+     "han": "領土"
+    },
+    {
+     "w": "요령",
+     "han": "要領"
+    },
+    {
+     "w": "영수",
+     "han": "領收"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リョウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "領土",
+     "kana": "りょうど",
+     "ko": "영토"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (령→リョウ)",
+   "distract_hun": [
+    "굽을",
+    "우러를",
+    "행랑"
+   ],
+   "distract_eum": [
+    "랑",
+    "녕",
+    "량"
+   ],
+   "note": "가락은 석봉본 「깃(옷깃 · 목) 령」(引領 = 목을 길게 뺌), 교육용 대표 훈은 「거느릴 령」. 낱말 첫머리에선 「영」.",
+   "audio": "hanja/audio/c972.mp3",
+   "src": {
+    "hun": "ws_seokbong(깃 령 — 옷깃) · edu1800(거느릴)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c973",
+   "k": "俯",
+   "hun": "굽을",
+   "eum": "부",
+   "hun_std": "숙일",
+   "strokes": 10,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "부감",
+     "han": "俯瞰"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (부→フ)",
+   "distract_hun": [
+    "우러를",
+    "행랑",
+    "사당"
+   ],
+   "distract_eum": [
+    "묘",
+    "무",
+    "보"
+   ],
+   "note": "옛 글(교육용 밖). 고개를 숙이다. 俯仰은 숙였다 우러렀다 — 몸가짐. 曲(굽을 곡)과 가락 훈이 같다.",
+   "audio": "hanja/audio/c973.mp3",
+   "src": {
+    "hun": "ws_seokbong(구블 부 — 굽을) · wikt 俯(숙이다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c974",
+   "k": "仰",
+   "hun": "우러를",
+   "eum": "앙",
+   "hun_std": "우러를",
+   "strokes": 6,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "신앙",
+     "han": "信仰"
+    },
+    {
+     "w": "추앙",
+     "han": "推仰"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ギョウ"
+    ],
+    "kun": [
+     "あおぐ",
+     "おおせ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "信仰",
+     "kana": "しんこう",
+     "ko": "신앙"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (앙→ギョウ)",
+   "distract_hun": [
+    "행랑",
+    "사당",
+    "가리킬"
+   ],
+   "distract_eum": [
+    "영",
+    "항",
+    "양"
+   ],
+   "note": "석봉본 「울얼(우러를) 앙」.",
+   "audio": "hanja/audio/c974.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(울얼 앙)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c975",
+   "k": "廊",
+   "hun": "행랑",
+   "eum": "랑",
+   "hun_std": "사랑채",
+   "eum_in_verse": "낭",
+   "strokes": 13,
+   "radical": "广",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "화랑",
+     "han": "畫廊"
+    },
+    {
+     "w": "회랑",
+     "han": "回廊"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ロウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "画廊",
+     "kana": "がろう",
+     "ko": "화랑"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (랑→ロウ)",
+   "distract_hun": [
+    "사당",
+    "가리킬",
+    "섶"
+   ],
+   "distract_eum": [
+    "령",
+    "량",
+    "란"
+   ],
+   "note": "가락은 석봉본 「행랑 랑」(대문 곁 방), 교육용 대표 훈은 「사랑채 랑」. 廊廟는 조정(나라 일을 보는 곳). 낱말 첫머리에선 「낭」.",
+   "audio": "hanja/audio/c975.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄒᆡᆼ낭 랑 — 행랑) · edu1800(사랑채)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt 13 (unihan 11 · 부수+나머지 12)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c976",
+   "k": "廟",
+   "hun": "사당",
+   "eum": "묘",
+   "hun_std": "사당",
+   "strokes": 15,
+   "radical": "广",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "종묘",
+     "han": "宗廟"
+    },
+    {
+     "w": "묘당",
+     "han": "廟堂"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ビョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "가리킬",
+    "섶",
+    "닦을"
+   ],
+   "distract_eum": [
+    "보",
+    "표",
+    "모"
+   ],
+   "note": "석봉본 「종묘 묘」 — 임금의 조상을 모신 사당.",
+   "audio": "hanja/audio/c976.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(종묘 묘)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "zhuangzi_yangsheng": "https://zh.wikisource.org/wiki/莊子/養生主 (「指窮於為薪，火傳也，不知其盡也。」)"
+ }
+}

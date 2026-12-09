@@ -1,0 +1,917 @@
+{
+ "set": "cjm",
+ "day": 51,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p101",
+   "gu": [
+    "g201",
+    "g202"
+   ]
+  },
+  {
+   "id": "p102",
+   "gu": [
+    "g203",
+    "g204"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g201",
+   "han": "具膳飡飯",
+   "hunum": "갖출 구 반찬 선 밥 손 밥 반",
+   "eum": "구선손반",
+   "ko": "반찬을 갖추어 밥을 먹으니",
+   "rhyme": false,
+   "note": "여기서부터 먹고 사는 살림 이야기.",
+   "src": "ws_trans·ws_kypark(소리 줄 구선손반) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g202",
+   "han": "適口充腸",
+   "hunum": "맞을 적 입 구 찰 충 창자 장",
+   "eum": "적구충장",
+   "ko": "입에 맞으면 배를 채운다",
+   "rhyme": true,
+   "note": "腸은 창자 — 배.",
+   "src": "ws_trans·ws_kypark(소리 줄 적구충장) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g203",
+   "han": "飽飫烹宰",
+   "hunum": "배부를 포 물릴 어 삶을 팽 벨 재",
+   "eum": "포어팽재",
+   "ko": "배부르면 삶은 고기도 물리고",
+   "rhyme": false,
+   "note": "烹宰는 삶고 잡은 좋은 고기.",
+   "src": "ws_trans·ws_kypark(소리 줄 포어팽재) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g204",
+   "han": "飢厭糟糠",
+   "hunum": "주릴 기 싫을 염 지게미 조 겨 강",
+   "eum": "기염조강",
+   "ko": "굶주리면 지게미와 겨도 달게 먹는다",
+   "rhyme": true,
+   "note": "厭은 여기서 「배불리 먹다 · 만족하다」. 굶주리면 거친 음식도 달다.",
+   "src": "ws_trans·ws_kypark(소리 줄 기염조강) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c801",
+   "k": "具",
+   "hun": "갖출",
+   "eum": "구",
+   "hun_std": "갖출",
+   "strokes": 8,
+   "radical": "八",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "도구",
+     "han": "道具"
+    },
+    {
+     "w": "가구",
+     "han": "家具"
+    },
+    {
+     "w": "구체",
+     "han": "具體"
+    }
+   ],
+   "ja": {
+    "on": [
+     "グ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "道具",
+     "kana": "どうぐ",
+     "ko": "도구"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (구→グ)",
+   "distract_hun": [
+    "반찬",
+    "밥",
+    "맞을"
+   ],
+   "distract_eum": [
+    "고",
+    "교",
+    "규"
+   ],
+   "note": "석봉본 「ᄀᆞ촐(갖출) 구」.",
+   "audio": "hanja/audio/c801.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄀᆞ촐 구)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c802",
+   "k": "膳",
+   "hun": "반찬",
+   "eum": "선",
+   "hun_std": "반찬",
+   "strokes": 16,
+   "radical": "肉",
+   "radical_shape": "月",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ゼン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "配膳",
+     "kana": "はいぜん",
+     "ko": "상 차림"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (선→ゼン)",
+   "distract_hun": [
+    "맞을",
+    "입",
+    "찰"
+   ],
+   "distract_eum": [
+    "전",
+    "천",
+    "산"
+   ],
+   "note": "교육용 밖. 차려 낸 음식. 석봉본 「차반」은 잘 차린 음식.",
+   "audio": "hanja/audio/c802.mp3",
+   "src": {
+    "hun": "ws_seokbong(차반 선 — 잘 차린 음식) · 직접(반찬 — 한자 사전에 흔한 훈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획 · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c803",
+   "k": "飡",
+   "hun": "밥",
+   "eum": "손",
+   "hun_std": "밥",
+   "strokes": 11,
+   "radical": "食",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "サン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (손→サン)",
+   "distract_hun": [
+    "맞을",
+    "입",
+    "찰"
+   ],
+   "distract_eum": [
+    "존",
+    "촌",
+    "순"
+   ],
+   "note": "옛 글(교육용 밖). 밥 · 물에 만 밥. 같은 구 飯(밥 반)과 훈이 같다. 정본 餐 → 한국 판본 飡(소리 줄 「손」).",
+   "audio": "hanja/audio/c803.mp3",
+   "src": {
+    "hun": "ws_seokbong(밥 손)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c804",
+   "k": "飯",
+   "hun": "밥",
+   "eum": "반",
+   "hun_std": "밥",
+   "strokes": 13,
+   "radical": "食",
+   "radical_shape": "飠",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "백반",
+     "han": "白飯"
+    },
+    {
+     "w": "반찬",
+     "han": "飯饌"
+    },
+    {
+     "w": "잔반",
+     "han": "殘飯"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハン"
+    ],
+    "kun": [
+     "めし"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "ご飯",
+     "kana": "ごはん",
+     "ko": "밥"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (반→ハン)",
+   "distract_hun": [
+    "맞을",
+    "입",
+    "찰"
+   ],
+   "distract_eum": [
+    "판",
+    "만",
+    "번"
+   ],
+   "audio": "hanja/audio/c804.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(밥 반)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=13」 · 부수+나머지 획 (unihan 12 = 중국식) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c805",
+   "k": "適",
+   "hun": "맞을",
+   "eum": "적",
+   "hun_std": "맞을",
+   "strokes": 15,
+   "radical": "辵",
+   "radical_shape": "⻌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "적당",
+     "han": "適當"
+    },
+    {
+     "w": "적응",
+     "han": "適應"
+    },
+    {
+     "w": "쾌적",
+     "han": "快適"
+    }
+   ],
+   "ja": {
+    "on": [
+     "テキ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "快適",
+     "kana": "かいてき",
+     "ko": "쾌적"
+    }
+   },
+   "ja_rule": "ㄱ받침 → キ (적→テキ)",
+   "distract_hun": [
+    "입",
+    "찰",
+    "창자"
+   ],
+   "distract_eum": [
+    "척",
+    "석",
+    "작"
+   ],
+   "note": "석봉본 「마ᄌᆞᆯ(맞을) 적」.",
+   "audio": "hanja/audio/c805.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(마ᄌᆞᆯ 뎍)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻌ 한국 셈 4 + 나머지 11 = 15 (unihan 14 · wikt 15) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c806",
+   "k": "口",
+   "hun": "입",
+   "eum": "구",
+   "hun_std": "입",
+   "strokes": 3,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "인구",
+     "han": "人口"
+    },
+    {
+     "w": "출구",
+     "han": "出口"
+    },
+    {
+     "w": "입구",
+     "han": "入口"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ",
+     "ク"
+    ],
+    "kun": [
+     "くち"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "出口",
+     "kana": "でぐち",
+     "ko": "출구"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "찰",
+    "창자",
+    "배부를"
+   ],
+   "distract_eum": [
+    "고",
+    "교",
+    "규"
+   ],
+   "audio": "hanja/audio/c806.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(입 구)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c807",
+   "k": "充",
+   "hun": "찰",
+   "eum": "충",
+   "hun_std": "채울",
+   "strokes": 6,
+   "radical": "儿",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "충분",
+     "han": "充分"
+    },
+    {
+     "w": "보충",
+     "han": "補充"
+    },
+    {
+     "w": "충전",
+     "han": "充電"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジュウ"
+    ],
+    "kun": [
+     "あてる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "充電",
+     "kana": "じゅうでん",
+     "ko": "충전"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (충→ジュウ)",
+   "distract_hun": [
+    "창자",
+    "물릴",
+    "삶을"
+   ],
+   "distract_eum": [
+    "중",
+    "숭",
+    "총"
+   ],
+   "note": "가락은 석봉본 「찰 충」, 교육용 대표 훈은 「채울 충」. 滿(찰 만)과 가락 훈이 같다.",
+   "audio": "hanja/audio/c807.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄎᆞᆯ 충 — 찰) · edu1800(채울)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획 (wikt 5 다름)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c808",
+   "k": "腸",
+   "hun": "창자",
+   "eum": "장",
+   "hun_std": "창자",
+   "strokes": 13,
+   "radical": "肉",
+   "radical_shape": "月",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "대장",
+     "han": "大腸"
+    },
+    {
+     "w": "위장",
+     "han": "胃腸"
+    },
+    {
+     "w": "소장",
+     "han": "小腸"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "胃腸",
+     "kana": "いちょう",
+     "ko": "위장"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (장→チョウ)",
+   "distract_hun": [
+    "배부를",
+    "물릴",
+    "삶을"
+   ],
+   "distract_eum": [
+    "창",
+    "상",
+    "정"
+   ],
+   "note": "석봉본 「애 장」 — 「애」는 창자의 옛말(애가 타다).",
+   "audio": "hanja/audio/c808.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(애 댱)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c809",
+   "k": "飽",
+   "hun": "배부를",
+   "eum": "포",
+   "hun_std": "배부를",
+   "strokes": 14,
+   "radical": "食",
+   "radical_shape": "飠",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "포만",
+     "han": "飽滿"
+    },
+    {
+     "w": "포화",
+     "han": "飽和"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ホウ"
+    ],
+    "kun": [
+     "あきる",
+     "あかす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "飽和",
+     "kana": "ほうわ",
+     "ko": "포화"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "삶을",
+    "벨",
+    "주릴"
+   ],
+   "distract_eum": [
+    "보",
+    "모",
+    "표"
+   ],
+   "audio": "hanja/audio/c809.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄇᆡ브ᄅᆞᆯ 포)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=14」 · 부수+나머지 획 (unihan 13 = 중국식) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c810",
+   "k": "飫",
+   "hun": "물릴",
+   "eum": "어",
+   "hun_std": "물릴",
+   "strokes": 12,
+   "radical": "食",
+   "radical_shape": "⻞",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ヨ",
+     "オ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (어→ヨ)",
+   "distract_hun": [
+    "삶을",
+    "벨",
+    "주릴"
+   ],
+   "distract_eum": [
+    "허",
+    "아",
+    "야"
+   ],
+   "note": "옛 글(교육용 밖). 실컷 먹어 물리다(질리다). 같은 구 飽(배부를 포)와 짝.",
+   "audio": "hanja/audio/c810.mp3",
+   "src": {
+    "hun": "ws_seokbong(슬믤 어 — 싫증 날) · 직접(물릴 — 실컷 먹어 싫증 남 · wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan (wikt 문서 없음) · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c811",
+   "k": "烹",
+   "hun": "삶을",
+   "eum": "팽",
+   "hun_std": "삶을",
+   "strokes": 11,
+   "radical": "火",
+   "radical_shape": "灬",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ホウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (팽→ホウ)",
+   "distract_hun": [
+    "벨",
+    "주릴",
+    "싫을"
+   ],
+   "distract_eum": [
+    "맹",
+    "재",
+    "기"
+   ],
+   "note": "옛 글(교육용 밖). 삶다 · 익히다. 토사구팽(兎死狗烹)의 팽.",
+   "audio": "hanja/audio/c811.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄉᆞᆯᄆᆞᆯ 팽 — 삶을) · wikt 烹(삶다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c812",
+   "k": "宰",
+   "hun": "벨",
+   "eum": "재",
+   "hun_std": "재상",
+   "strokes": 10,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "주재",
+     "han": "主宰"
+    },
+    {
+     "w": "재상",
+     "han": "宰相"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "主宰",
+     "kana": "しゅさい",
+     "ko": "주재"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (재→サイ)",
+   "distract_hun": [
+    "주릴",
+    "싫을",
+    "지게미"
+   ],
+   "distract_eum": [
+    "채",
+    "새",
+    "제"
+   ],
+   "note": "가락은 석봉본 「버힐(벨) 재」(짐승을 잡아 고기를 냄), 교육용 대표 훈은 「재상 재」.",
+   "audio": "hanja/audio/c812.mp3",
+   "src": {
+    "hun": "ws_seokbong(버힐 재 — 벨) · edu1800(재상)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c813",
+   "k": "飢",
+   "hun": "주릴",
+   "eum": "기",
+   "hun_std": "주릴",
+   "strokes": 11,
+   "radical": "食",
+   "radical_shape": "飠",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "기아",
+     "han": "飢餓"
+    },
+    {
+     "w": "기근",
+     "han": "飢饉"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キ"
+    ],
+    "kun": [
+     "うえる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "飢餓",
+     "kana": "きが",
+     "ko": "기아"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (기→キ)",
+   "distract_hun": [
+    "싫을",
+    "지게미",
+    "겨"
+   ],
+   "distract_eum": [
+    "끽",
+    "극",
+    "길"
+   ],
+   "note": "정본 饑 → 한국 판본 飢.",
+   "audio": "hanja/audio/c813.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(주릴 긔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=11」 · 부수+나머지 획 (unihan 10 = 중국식) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c814",
+   "k": "厭",
+   "hun": "싫을",
+   "eum": "염",
+   "hun_std": "싫을",
+   "strokes": 14,
+   "radical": "厂",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "염증",
+     "han": "厭症"
+    },
+    {
+     "w": "염세",
+     "han": "厭世"
+    }
+   ],
+   "ja": {
+    "on": [
+     "エン",
+     "ヨウ",
+     "オウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅁ받침 → ン (염→エン)",
+   "distract_hun": [
+    "지게미",
+    "겨",
+    "갖출"
+   ],
+   "distract_eum": [
+    "혐",
+    "암",
+    "엄"
+   ],
+   "note": "옛 글(교육용 밖). 싫증 나다. 이 구에선 거꾸로 「배불리 먹다 · 만족하다」(饜과 같은 뜻).",
+   "audio": "hanja/audio/c814.mp3",
+   "src": {
+    "hun": "ws_seokbong(슬ᄒᆞᆯ 염 — 싫을) · wikt 厭(싫다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c815",
+   "k": "糟",
+   "hun": "지게미",
+   "eum": "조",
+   "hun_std": "지게미",
+   "strokes": 17,
+   "radical": "米",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "조강",
+     "han": "糟糠"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "갖출",
+    "반찬",
+    "밥"
+   ],
+   "distract_eum": [
+    "초",
+    "소",
+    "주"
+   ],
+   "note": "옛 글(교육용 밖). 술을 거르고 남은 찌꺼기. 糟糠(조강)은 지게미와 겨 — 가난할 때의 거친 음식(조강지처).",
+   "audio": "hanja/audio/c815.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄌᆡ강 조 — 재강, 지게미) · wikt 糟(지게미)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c816",
+   "k": "糠",
+   "hun": "겨",
+   "eum": "강",
+   "hun_std": "겨",
+   "strokes": 17,
+   "radical": "米",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "조강",
+     "han": "糟糠"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (강→コウ)",
+   "distract_hun": [
+    "갖출",
+    "반찬",
+    "밥"
+   ],
+   "distract_eum": [
+    "경",
+    "간",
+    "감"
+   ],
+   "note": "옛 글(교육용 밖). 벼·보리 따위를 찧을 때 나오는 껍질 가루.",
+   "audio": "hanja/audio/c816.mp3",
+   "src": {
+    "hun": "ws_seokbong(겨 강) · wikt 糠(겨)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

@@ -1,0 +1,980 @@
+{
+ "set": "cjm",
+ "day": 47,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p93",
+   "gu": [
+    "g185",
+    "g186"
+   ]
+  },
+  {
+   "id": "p94",
+   "gu": [
+    "g187",
+    "g188"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g185",
+   "han": "求古尋論",
+   "hunum": "구할 구 옛 고 찾을 심 논할 론",
+   "eum": "구고심론",
+   "ko": "옛것을 구하고 옛 의논을 찾으며",
+   "rhyme": false,
+   "note": "옛 책과 옛사람의 말을 찾아 읽음.",
+   "src": "ws_trans·ws_kypark(소리 줄 구고심론) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g186",
+   "han": "散慮逍遙",
+   "hunum": "흩을 산 생각할 려 노닐 소 노닐 요",
+   "eum": "산려소요",
+   "ko": "근심을 흩어 버리고 한가로이 거닌다",
+   "rhyme": true,
+   "note": "逍遙는 슬슬 거닐며 노닒.",
+   "src": "ws_trans·ws_kypark(소리 줄 산려소요) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g187",
+   "han": "欣奏累遣",
+   "hunum": "기쁠 흔 아뢸 주 묶을 루 보낼 견",
+   "eum": "흔주루견",
+   "ko": "기쁨은 모여들고 얽매임은 떠나가며",
+   "rhyme": false,
+   "note": "奏는 「모여들다」, 遣은 「떠나보내다」.",
+   "src": "ws_trans·ws_kypark(소리 줄 흔주루견) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g188",
+   "han": "慼謝歡招",
+   "hunum": "슬플 척 사례할 사 즐길 환 부를 초",
+   "eum": "척사환초",
+   "ko": "슬픔은 물러가고 즐거움이 부른다",
+   "rhyme": true,
+   "note": "謝는 「물러가다」, 招는 「부르다」.",
+   "src": "ws_trans·ws_kypark(소리 줄 척사환초) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c737",
+   "k": "求",
+   "hun": "구할",
+   "eum": "구",
+   "hun_std": "구할",
+   "strokes": 7,
+   "radical": "水",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "요구",
+     "han": "要求"
+    },
+    {
+     "w": "추구",
+     "han": "追求"
+    },
+    {
+     "w": "청구",
+     "han": "請求"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キュウ"
+    ],
+    "kun": [
+     "もとめる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "要求",
+     "kana": "ようきゅう",
+     "ko": "요구"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "옛",
+    "논할",
+    "흩을"
+   ],
+   "distract_eum": [
+    "고",
+    "교",
+    "규"
+   ],
+   "audio": "hanja/audio/c737.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(구ᄒᆞᆯ 구)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c738",
+   "k": "古",
+   "hun": "옛",
+   "eum": "고",
+   "hun_std": "옛",
+   "strokes": 5,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "고대",
+     "han": "古代"
+    },
+    {
+     "w": "고전",
+     "han": "古典"
+    },
+    {
+     "w": "중고",
+     "han": "中古"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コ"
+    ],
+    "kun": [
+     "ふるい",
+     "ふるす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "古代",
+     "kana": "こだい",
+     "ko": "고대"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (고→コ)",
+   "distract_hun": [
+    "찾을",
+    "논할",
+    "흩을"
+   ],
+   "distract_eum": [
+    "구",
+    "교",
+    "규"
+   ],
+   "note": "석봉본 「녜(예) 고」. 舊(예 구)와 뜻이 같다.",
+   "audio": "hanja/audio/c738.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(녜 고)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c739",
+   "k": "尋",
+   "hun": "찾을",
+   "eum": "심",
+   "hun_std": "찾을",
+   "strokes": 12,
+   "radical": "寸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "심상",
+     "han": "尋常"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジン"
+    ],
+    "kun": [
+     "たずねる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "尋問",
+     "kana": "じんもん",
+     "ko": "심문"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (심→ジン)",
+   "distract_hun": [
+    "논할",
+    "흩을",
+    "생각할"
+   ],
+   "distract_eum": [
+    "짐",
+    "침",
+    "신"
+   ],
+   "note": "索(찾을 색)과 훈이 같다. 오늘 쓰는 낱말은 심상(尋常 · 예사로움) 정도.",
+   "audio": "hanja/audio/c739.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄎᆞᄌᆞᆯ 심)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c740",
+   "k": "論",
+   "hun": "논할",
+   "eum": "론",
+   "hun_std": "논할",
+   "strokes": 15,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "토론",
+     "han": "討論"
+    },
+    {
+     "w": "논문",
+     "han": "論文"
+    },
+    {
+     "w": "여론",
+     "han": "輿論"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ロン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "議論",
+     "kana": "ぎろん",
+     "ko": "의논"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (론→ロン)",
+   "distract_hun": [
+    "흩을",
+    "생각할",
+    "노닐"
+   ],
+   "distract_eum": [
+    "륜",
+    "롱",
+    "눈"
+   ],
+   "note": "석봉본은 「의논 론」.",
+   "audio": "hanja/audio/c740.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(의논 논)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c741",
+   "k": "散",
+   "hun": "흩을",
+   "eum": "산",
+   "hun_std": "흩어질",
+   "strokes": 12,
+   "radical": "攴",
+   "radical_shape": "攵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "산책",
+     "han": "散策"
+    },
+    {
+     "w": "분산",
+     "han": "分散"
+    },
+    {
+     "w": "해산",
+     "han": "解散"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サン"
+    ],
+    "kun": [
+     "ちる",
+     "ちらす",
+     "ちらかす",
+     "ちらかる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "散歩",
+     "kana": "さんぽ",
+     "ko": "산책"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (산→サン)",
+   "distract_hun": [
+    "생각할",
+    "노닐",
+    "기쁠"
+   ],
+   "distract_eum": [
+    "잔",
+    "찬",
+    "선"
+   ],
+   "note": "가락은 석봉본 「흩을 산」, 교육용 대표 훈은 「흩어질 산」.",
+   "audio": "hanja/audio/c741.mp3",
+   "src": {
+    "hun": "ws_seokbong(흐틀 산 — 흩을) · edu1800(흩어질)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c742",
+   "k": "慮",
+   "hun": "생각할",
+   "eum": "려",
+   "hun_std": "생각할",
+   "strokes": 15,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "고려",
+     "han": "考慮"
+    },
+    {
+     "w": "배려",
+     "han": "配慮"
+    },
+    {
+     "w": "우려",
+     "han": "憂慮"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リョ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "配慮",
+     "kana": "はいりょ",
+     "ko": "배려"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (려→リョ)",
+   "distract_hun": [
+    "노닐",
+    "기쁠",
+    "아뢸"
+   ],
+   "distract_eum": [
+    "녀",
+    "라",
+    "력"
+   ],
+   "note": "석봉본 「ᄉᆞ념(사념 · 생각) 려」. 이 구의 散慮는 걱정을 흩어 버림.",
+   "audio": "hanja/audio/c742.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄉᆞ념 녀)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c743",
+   "k": "逍",
+   "hun": "노닐",
+   "eum": "소",
+   "hun_std": "노닐",
+   "strokes": 11,
+   "radical": "辵",
+   "radical_shape": "辶",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "소요",
+     "han": "逍遙"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "기쁠",
+    "아뢸",
+    "묶을"
+   ],
+   "distract_eum": [
+    "주",
+    "조",
+    "초"
+   ],
+   "note": "옛 글(교육용 밖). 한가롭게 이리저리 거닐다. 逍遙(소요)는 슬슬 거닐며 노닒. 같은 구 遙(노닐 요)와 훈이 같다.",
+   "audio": "hanja/audio/c743.mp3",
+   "src": {
+    "hun": "ws_seokbong(노닐 소) · wikt 逍(거닐다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 辶 한국 셈 4 + 나머지 7 = 11 (unihan 10 · wikt 11) · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c744",
+   "k": "遙",
+   "hun": "노닐",
+   "eum": "요",
+   "hun_std": "멀",
+   "strokes": 14,
+   "radical": "辵",
+   "radical_shape": "辶",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "소요",
+     "han": "逍遙"
+    },
+    {
+     "w": "요원",
+     "han": "遙遠"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヨウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "기쁠",
+    "아뢸",
+    "묶을"
+   ],
+   "distract_eum": [
+    "효",
+    "오",
+    "우"
+   ],
+   "note": "가락은 석봉본 「노닐 요」(逍遙 소요), 교육용 대표 훈은 「멀 요」.",
+   "audio": "hanja/audio/c744.mp3",
+   "src": {
+    "hun": "ws_seokbong(노닐 요) · edu1800(멀)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 辶 한국 셈 4 + 나머지 10 = 14 (unihan 13 · wikt 14) · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c745",
+   "k": "欣",
+   "hun": "기쁠",
+   "eum": "흔",
+   "hun_std": "기쁠",
+   "strokes": 8,
+   "radical": "欠",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "흔쾌",
+     "han": "欣快"
+    },
+    {
+     "w": "흔연",
+     "han": "欣然"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キン",
+     "ゴン",
+     "コン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ행 (흔→キン)",
+   "distract_hun": [
+    "아뢸",
+    "묶을",
+    "보낼"
+   ],
+   "distract_eum": [
+    "은",
+    "흥",
+    "흠"
+   ],
+   "note": "옛 글(교육용 밖). 기뻐하다. 歡(기쁠 환)·悅(기쁠 열)과 훈이 같다.",
+   "audio": "hanja/audio/c745.mp3",
+   "src": {
+    "hun": "ws_seokbong(깃ᄭᅳᆯ 흔 — 기뻐할) · wikt 欣(기쁘다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c746",
+   "k": "奏",
+   "hun": "아뢸",
+   "eum": "주",
+   "hun_std": "아뢸",
+   "strokes": 9,
+   "radical": "大",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "연주",
+     "han": "演奏"
+    },
+    {
+     "w": "합주",
+     "han": "合奏"
+    },
+    {
+     "w": "독주",
+     "han": "獨奏"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソウ"
+    ],
+    "kun": [
+     "かなでる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "演奏",
+     "kana": "えんそう",
+     "ko": "연주"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "묶을",
+    "보낼",
+    "슬플"
+   ],
+   "distract_eum": [
+    "초",
+    "추",
+    "수"
+   ],
+   "note": "석봉본 「ᄉᆞᆯ올(사뢸) 주」 = 아뢰다. 이 구에선 「(기쁨이) 모여들다」.",
+   "audio": "hanja/audio/c746.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄉᆞᆯ올 주)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c747",
+   "k": "累",
+   "hun": "묶을",
+   "eum": "루",
+   "hun_std": "묶을",
+   "strokes": 11,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "누적",
+     "han": "累積"
+    },
+    {
+     "w": "누계",
+     "han": "累計"
+    },
+    {
+     "w": "연루",
+     "han": "連累"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ルイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "累計",
+     "kana": "るいけい",
+     "ko": "누계"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "보낼",
+    "슬플",
+    "사례할"
+   ],
+   "distract_eum": [
+    "로",
+    "료",
+    "류"
+   ],
+   "note": "석봉본은 「더러일(누를 끼칠) 루」. 이 구의 累遣은 얽매임이 떠나감. 「여러 루」(누적 累積)로도 쓴다.",
+   "audio": "hanja/audio/c747.mp3",
+   "src": {
+    "hun": "ws_seokbong(더러일 루 — 누를 끼칠) · edu1800(묶을)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c748",
+   "k": "遣",
+   "hun": "보낼",
+   "eum": "견",
+   "hun_std": "보낼",
+   "strokes": 14,
+   "radical": "辵",
+   "radical_shape": "⻌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "파견",
+     "han": "派遣"
+    },
+    {
+     "w": "분견",
+     "han": "分遣"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケン"
+    ],
+    "kun": [
+     "つかう",
+     "つかわす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "派遣",
+     "kana": "はけん",
+     "ko": "파견"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (견→ケン)",
+   "distract_hun": [
+    "슬플",
+    "사례할",
+    "즐길"
+   ],
+   "distract_eum": [
+    "간",
+    "건",
+    "경"
+   ],
+   "note": "이 구에선 「떠나가다」.",
+   "audio": "hanja/audio/c748.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(보낼 견)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻌ 한국 셈 4 + 나머지 10 = 14 (unihan 13 · wikt 14) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c749",
+   "k": "慼",
+   "hun": "슬플",
+   "eum": "척",
+   "hun_std": "슬플",
+   "strokes": 15,
+   "radical": "心",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "シャク",
+     "シュク",
+     "セキ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (척→シャク)",
+   "distract_hun": [
+    "사례할",
+    "즐길",
+    "부를"
+   ],
+   "distract_eum": [
+    "적",
+    "석",
+    "착"
+   ],
+   "note": "옛 글(교육용 밖). 근심하여 슬퍼하다. 悲(슬플 비)와 훈이 같다. 석봉·광주본은 戚 꼴(戚은 52단계에 「겨레 척」으로 따로 나옴).",
+   "audio": "hanja/audio/c749.mp3",
+   "src": {
+    "hun": "ws_seokbong(슬플 척 — 戚 꼴) · 글자: 석봉 戚 → 정본 慼 (번역·KYPark·위키백과 慼(3:2) · 석봉 새김 「슬플 쳑」 = 慼 뜻)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c750",
+   "k": "謝",
+   "hun": "사례할",
+   "eum": "사",
+   "hun_std": "사례할",
+   "strokes": 17,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "감사",
+     "han": "感謝"
+    },
+    {
+     "w": "사과",
+     "han": "謝過"
+    },
+    {
+     "w": "사례",
+     "han": "謝禮"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シャ"
+    ],
+    "kun": [
+     "あやまる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "感謝",
+     "kana": "かんしゃ",
+     "ko": "감사"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (사→シャ)",
+   "distract_hun": [
+    "즐길",
+    "부를",
+    "구할"
+   ],
+   "distract_eum": [
+    "자",
+    "차",
+    "서"
+   ],
+   "note": "석봉본 「샤례(사례) 사」. 이 구에선 「물러가다」.",
+   "audio": "hanja/audio/c750.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(샤례 샤)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c751",
+   "k": "歡",
+   "hun": "즐길",
+   "eum": "환",
+   "hun_std": "기쁠",
+   "strokes": 22,
+   "radical": "欠",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "환영",
+     "han": "歡迎"
+    },
+    {
+     "w": "환호",
+     "han": "歡呼"
+    },
+    {
+     "w": "환희",
+     "han": "歡喜"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "歓",
+    "word": {
+     "jp": "歓迎",
+     "kana": "かんげい",
+     "ko": "환영"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ행 (환→カン)",
+   "distract_hun": [
+    "부를",
+    "구할",
+    "옛"
+   ],
+   "distract_eum": [
+    "완",
+    "훤",
+    "황"
+   ],
+   "note": "가락은 석봉본 「즐길 환」, 교육용 대표 훈은 「기쁠 환」. 일본 글자는 歓.",
+   "audio": "hanja/audio/c751.mp3",
+   "src": {
+    "hun": "ws_seokbong(즐길 환) · edu1800(기쁠)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=22」 · 부수+나머지 획 (unihan 21 = 중국식)",
+    "ja": "joyo_wp(음훈 · 歓 ← 歡) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c752",
+   "k": "招",
+   "hun": "부를",
+   "eum": "초",
+   "hun_std": "부를",
+   "strokes": 8,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "초대",
+     "han": "招待"
+    },
+    {
+     "w": "초청",
+     "han": "招請"
+    },
+    {
+     "w": "초빙",
+     "han": "招聘"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [
+     "まねく"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "招待",
+     "kana": "しょうたい",
+     "ko": "초대"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "구할",
+    "옛",
+    "찾을"
+   ],
+   "distract_eum": [
+    "소",
+    "조",
+    "추"
+   ],
+   "note": "唱(부를 창)과 훈이 같다.",
+   "audio": "hanja/audio/c752.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(브를 툐)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

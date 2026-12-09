@@ -1,0 +1,918 @@
+{
+ "set": "cjm",
+ "day": 60,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p119",
+   "gu": [
+    "g237",
+    "g238"
+   ]
+  },
+  {
+   "id": "p120",
+   "gu": [
+    "g239",
+    "g240"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g237",
+   "han": "年矢每催",
+   "hunum": "해 년 살 시 매양 매 재촉할 최",
+   "eum": "연시매최",
+   "ko": "세월은 화살처럼 늘 재촉하는데",
+   "rhyme": false,
+   "note": "年矢는 화살같이 빠른 세월.",
+   "src": "ws_trans·ws_kypark(소리 줄 연시매최) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g238",
+   "han": "曦暉朗曜",
+   "hunum": "햇빛 희 빛 휘 밝을 랑 비칠 요",
+   "eum": "희휘낭요",
+   "ko": "햇빛은 밝게 빛난다",
+   "rhyme": true,
+   "note": "曦暉는 햇빛.",
+   "src": "ws_trans·ws_kypark(소리 줄 희휘낭요) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g239",
+   "han": "璇璣懸斡",
+   "hunum": "구슬 선 구슬 기 매달 현 돌 알",
+   "eum": "선기현알",
+   "ko": "선기(천문 기구)는 매달려 돌고",
+   "rhyme": false,
+   "note": "璇璣는 하늘의 움직임을 본뜬 기구(혼천의). 북두칠성을 가리킨다는 풀이도 있다.",
+   "src": "ws_trans·ws_kypark(소리 줄 선기현알) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g240",
+   "han": "晦魄環照",
+   "hunum": "그믐 회 넋 백 고리 환 비출 조",
+   "eum": "회백환조",
+   "ko": "그믐에 어두워진 달은 다시 돌아 비춘다",
+   "rhyme": true,
+   "note": "晦魄은 그믐달. 달이 차고 기울기를 되풀이함.",
+   "src": "ws_trans·ws_kypark(소리 줄 회백환조) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c945",
+   "k": "年",
+   "hun": "해",
+   "eum": "년",
+   "hun_std": "해",
+   "eum_in_verse": "연",
+   "strokes": 6,
+   "radical": "干",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "연말",
+     "han": "年末"
+    },
+    {
+     "w": "청년",
+     "han": "靑年"
+    },
+    {
+     "w": "내년",
+     "han": "來年"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ネン"
+    ],
+    "kun": [
+     "とし"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "来年",
+     "kana": "らいねん",
+     "ko": "내년"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (년→ネン)",
+   "distract_hun": [
+    "살",
+    "매양",
+    "재촉할"
+   ],
+   "distract_eum": [
+    "련",
+    "난",
+    "녕"
+   ],
+   "note": "歲(해 세)와 훈이 같다. 낱말 첫머리에선 「연」.",
+   "audio": "hanja/audio/c945.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄒᆡ 년)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c946",
+   "k": "矢",
+   "hun": "살",
+   "eum": "시",
+   "hun_std": "화살",
+   "strokes": 5,
+   "radical": "矢",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "효시",
+     "han": "嚆矢"
+    },
+    {
+     "w": "궁시",
+     "han": "弓矢"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [
+     "や"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "矢印",
+     "kana": "やじるし",
+     "ko": "화살표"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (시→シ)",
+   "distract_hun": [
+    "매양",
+    "재촉할",
+    "햇빛"
+   ],
+   "distract_eum": [
+    "지",
+    "치",
+    "식"
+   ],
+   "note": "가락은 석봉본 「살 시」, 교육용 대표 훈은 「화살 시」. 年矢는 화살처럼 빠른 세월.",
+   "audio": "hanja/audio/c946.mp3",
+   "src": {
+    "hun": "ws_seokbong(살 시) · edu1800(화살)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c947",
+   "k": "每",
+   "hun": "매양",
+   "eum": "매",
+   "hun_std": "매양",
+   "strokes": 7,
+   "radical": "毋",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "매일",
+     "han": "每日"
+    },
+    {
+     "w": "매년",
+     "han": "每年"
+    },
+    {
+     "w": "매번",
+     "han": "每番"
+    }
+   ],
+   "ja": {
+    "on": [
+     "マイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "毎",
+    "word": {
+     "jp": "毎日",
+     "kana": "まいにち",
+     "ko": "매일"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (매→マイ)",
+   "distract_hun": [
+    "재촉할",
+    "햇빛",
+    "빛"
+   ],
+   "distract_eum": [
+    "백",
+    "배",
+    "패"
+   ],
+   "note": "「매양」 = 늘 · 마다. 일본 글자는 毎.",
+   "audio": "hanja/audio/c947.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄆᆡ양 ᄆᆡ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 毎 ← 每) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c948",
+   "k": "催",
+   "hun": "재촉할",
+   "eum": "최",
+   "hun_std": "재촉할",
+   "strokes": 13,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "개최",
+     "han": "開催"
+    },
+    {
+     "w": "주최",
+     "han": "主催"
+    },
+    {
+     "w": "최면",
+     "han": "催眠"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サイ"
+    ],
+    "kun": [
+     "もよおす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "開催",
+     "kana": "かいさい",
+     "ko": "개최"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "햇빛",
+    "빛",
+    "밝을"
+   ],
+   "distract_eum": [
+    "죄",
+    "쇠",
+    "취"
+   ],
+   "note": "석봉본 「뵈알(재촉할) 최」.",
+   "audio": "hanja/audio/c948.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(뵈알 최)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c949",
+   "k": "曦",
+   "hun": "햇빛",
+   "eum": "희",
+   "hun_std": "햇빛",
+   "strokes": 20,
+   "radical": "日",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ギ",
+     "キ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ·ガ행 (희→ギ)",
+   "distract_hun": [
+    "구슬",
+    "매달",
+    "돌"
+   ],
+   "distract_eum": [
+    "의",
+    "히",
+    "이"
+   ],
+   "note": "옛 글(교육용 밖). 아침 햇빛. 석봉본 「ᄒᆡᆺ귀」는 해가 처음 솟을 때의 빛. 석봉·광주본은 羲 꼴.",
+   "audio": "hanja/audio/c949.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄒᆡᆺ귀 희 — 햇귀, 햇빛) · 직접(햇빛 — wikt 문서 없음) · 글자: 석봉 羲 → 정본 曦 (번역·KYPark·위키백과 曦(3:2) · 석봉·광주 새김 「ᄒᆡᆺ귀(햇빛)」 = 曦 뜻)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c950",
+   "k": "暉",
+   "hun": "빛",
+   "eum": "휘",
+   "hun_std": "빛",
+   "strokes": 13,
+   "radical": "日",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "キ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ행 (휘→キ)",
+   "distract_hun": [
+    "구슬",
+    "매달",
+    "돌"
+   ],
+   "distract_eum": [
+    "회",
+    "위",
+    "화"
+   ],
+   "note": "옛 글(교육용 밖). 햇빛 · 빛나다. 석봉본은 曦와 같이 「ᄒᆡᆺ귀」. 光(빛 광)과 훈이 같다.",
+   "audio": "hanja/audio/c950.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄒᆡᆺ귀 휘 — 햇빛) · wikt 暉(빛, 빛나다) · 직접(빛 — 같은 구 曦 햇빛 희와 가름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c951",
+   "k": "朗",
+   "hun": "밝을",
+   "eum": "랑",
+   "hun_std": "밝을",
+   "eum_in_verse": "낭",
+   "strokes": 11,
+   "radical": "月",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "낭독",
+     "han": "朗讀"
+    },
+    {
+     "w": "명랑",
+     "han": "明朗"
+    },
+    {
+     "w": "낭보",
+     "han": "朗報"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ロウ"
+    ],
+    "kun": [
+     "ほがらか"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "明朗",
+     "kana": "めいろう",
+     "ko": "명랑"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (랑→ロウ)",
+   "distract_hun": [
+    "구슬",
+    "매달",
+    "돌"
+   ],
+   "distract_eum": [
+    "량",
+    "령",
+    "란"
+   ],
+   "note": "明(밝을 명)과 훈이 같다. 낱말 첫머리에선 「낭」.",
+   "audio": "hanja/audio/c951.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄇᆞᆯᄀᆞᆯ 랑 — 밝을) · wikt 朗(밝다)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt 「획=11」 · 부수+나머지 획 (unihan 10 = 중국식)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c952",
+   "k": "曜",
+   "hun": "비칠",
+   "eum": "요",
+   "hun_std": "빛날",
+   "strokes": 18,
+   "radical": "日",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "요일",
+     "han": "曜日"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヨウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "曜日",
+     "kana": "ようび",
+     "ko": "요일"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "구슬",
+    "매달",
+    "돌"
+   ],
+   "distract_eum": [
+    "효",
+    "오",
+    "우"
+   ],
+   "note": "교육용 밖. 해·달·별의 빛. 「요일(曜日)」의 요 — 해·달과 다섯 별(일곱 曜)에서 왔다. 映(비칠 영)과 가락 훈이 같다.",
+   "audio": "hanja/audio/c952.mp3",
+   "src": {
+    "hun": "ws_seokbong(비췰 요 — 비칠) · wikt 曜(빛나다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c953",
+   "k": "璇",
+   "hun": "구슬",
+   "eum": "선",
+   "hun_std": "구슬",
+   "strokes": 15,
+   "radical": "玉",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "セン",
+     "ゼン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (선→セン)",
+   "distract_hun": [
+    "매달",
+    "돌",
+    "그믐"
+   ],
+   "distract_eum": [
+    "전",
+    "천",
+    "산"
+   ],
+   "note": "옛 글(교육용 밖). 아름다운 옥. 璇璣(선기)는 옥으로 꾸민 천문 기구(혼천의).",
+   "audio": "hanja/audio/c953.mp3",
+   "src": {
+    "hun": "ws_seokbong(구슬 선) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan (wikt 문서 없음)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c954",
+   "k": "璣",
+   "hun": "구슬",
+   "eum": "기",
+   "hun_std": "구슬",
+   "strokes": 16,
+   "radical": "玉",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "キ",
+     "ケ",
+     "ギ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (기→キ)",
+   "distract_hun": [
+    "매달",
+    "돌",
+    "그믐"
+   ],
+   "distract_eum": [
+    "끽",
+    "극",
+    "길"
+   ],
+   "note": "옛 글(교육용 밖). 둥글지 않은 구슬 · 천문 기구. 같은 구 璇(구슬 선)과 훈이 같다.",
+   "audio": "hanja/audio/c954.mp3",
+   "src": {
+    "hun": "ws_seokbong(구슬 기) · wikt 璣(구슬)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c955",
+   "k": "懸",
+   "hun": "매달",
+   "eum": "현",
+   "hun_std": "매달",
+   "strokes": 20,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "현안",
+     "han": "懸案"
+    },
+    {
+     "w": "현상금",
+     "han": "懸賞金"
+    },
+    {
+     "w": "현수막",
+     "han": "懸垂幕"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケン"
+    ],
+    "kun": [
+     "かける",
+     "かかる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "懸命",
+     "kana": "けんめい",
+     "ko": "필사적임"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ행 (현→ケン)",
+   "distract_hun": [
+    "돌",
+    "그믐",
+    "넋"
+   ],
+   "distract_eum": [
+    "연",
+    "한",
+    "헌"
+   ],
+   "note": "석봉본 「ᄃᆞᆯ(달) 현」 = 매달다.",
+   "audio": "hanja/audio/c955.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄃᆞᆯ 현 — 달, 매달) · edu1800(매달)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c956",
+   "k": "斡",
+   "hun": "돌",
+   "eum": "알",
+   "hun_std": "돌",
+   "strokes": 14,
+   "radical": "斗",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "알선",
+     "han": "斡旋"
+    }
+   ],
+   "ja": {
+    "on": [
+     "アツ",
+     "カン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄹ받침 → ツ (알→アツ)",
+   "distract_hun": [
+    "그믐",
+    "넋",
+    "고리"
+   ],
+   "distract_eum": [
+    "할",
+    "얼",
+    "열"
+   ],
+   "note": "옛 글(교육용 밖). 빙빙 돌다 · 돌리다. 알선(斡旋)의 알. 石(돌 석)의 「돌」과는 다른 말.",
+   "audio": "hanja/audio/c956.mp3",
+   "src": {
+    "hun": "ws_seokbong(돌 알) · wikt 斡(돌다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c957",
+   "k": "晦",
+   "hun": "그믐",
+   "eum": "회",
+   "hun_std": "그믐",
+   "strokes": 11,
+   "radical": "日",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "カイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "넋",
+    "고리",
+    "비출"
+   ],
+   "distract_eum": [
+    "휘",
+    "외",
+    "화"
+   ],
+   "note": "옛 글(교육용 밖). 음력 달의 마지막 날 · 어둡다. 晦魄은 그믐에 어두워진 달.",
+   "audio": "hanja/audio/c957.mp3",
+   "src": {
+    "hun": "ws_seokbong(그뭄 회 — 그믐) · wikt 晦(그믐)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c958",
+   "k": "魄",
+   "hun": "넋",
+   "eum": "백",
+   "hun_std": "넋",
+   "strokes": 15,
+   "radical": "鬼",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "기백",
+     "han": "氣魄"
+    },
+    {
+     "w": "혼백",
+     "han": "魂魄"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハク",
+     "バク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (백→ハク)",
+   "distract_hun": [
+    "고리",
+    "비출",
+    "해"
+   ],
+   "distract_eum": [
+    "매",
+    "맥",
+    "배"
+   ],
+   "note": "옛 글(교육용 밖). 넋. 이 구에선 달의 어두운 부분.",
+   "audio": "hanja/audio/c958.mp3",
+   "src": {
+    "hun": "ws_seokbong(넉 백 — 넋) · wikt 魄(넋)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=15」 · 부수+나머지 획 (unihan 14 = 중국식)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c959",
+   "k": "環",
+   "hun": "고리",
+   "eum": "환",
+   "hun_std": "고리",
+   "strokes": 17,
+   "radical": "玉",
+   "radical_shape": "王",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "환경",
+     "han": "環境"
+    },
+    {
+     "w": "순환",
+     "han": "循環"
+    },
+    {
+     "w": "일환",
+     "han": "一環"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "環境",
+     "kana": "かんきょう",
+     "ko": "환경"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ행 (환→カン)",
+   "distract_hun": [
+    "비출",
+    "해",
+    "살"
+   ],
+   "distract_eum": [
+    "완",
+    "훤",
+    "황"
+   ],
+   "note": "석봉본 「골회(고리) 환」.",
+   "audio": "hanja/audio/c959.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(골회 환)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c960",
+   "k": "照",
+   "hun": "비출",
+   "eum": "조",
+   "hun_std": "비출",
+   "strokes": 13,
+   "radical": "火",
+   "radical_shape": "灬",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "참조",
+     "han": "參照"
+    },
+    {
+     "w": "대조",
+     "han": "對照"
+    },
+    {
+     "w": "조명",
+     "han": "照明"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [
+     "てる",
+     "てらす",
+     "てれる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "照明",
+     "kana": "しょうめい",
+     "ko": "조명"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "해",
+    "살",
+    "매양"
+   ],
+   "distract_eum": [
+    "초",
+    "소",
+    "주"
+   ],
+   "note": "석봉본 「비췰(비칠) 조」.",
+   "audio": "hanja/audio/c960.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(비췰 죠)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

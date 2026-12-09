@@ -1,0 +1,985 @@
+{
+ "set": "cjm",
+ "day": 59,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p117",
+   "gu": [
+    "g233",
+    "g234"
+   ]
+  },
+  {
+   "id": "p118",
+   "gu": [
+    "g235",
+    "g236"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g233",
+   "han": "釋紛利俗",
+   "hunum": "풀 석 어지러울 분 이로울 리 풍속 속",
+   "eum": "석분리속",
+   "ko": "어지러움을 풀어 세상을 이롭게 하였으니",
+   "rhyme": false,
+   "note": "앞의 재주꾼들이 세상에 도움을 줌.",
+   "src": "ws_trans·ws_kypark(소리 줄 석분리속) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g234",
+   "han": "竝皆佳妙",
+   "hunum": "나란히 병 다 개 아름다울 가 묘할 묘",
+   "eum": "병개가묘",
+   "ko": "모두 다 아름답고 묘하다",
+   "rhyme": true,
+   "note": "竝皆는 「나란히 모두」.",
+   "src": "ws_trans·ws_kypark(소리 줄 병개가묘) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g235",
+   "han": "毛施淑姿",
+   "hunum": "터럭 모 베풀 시 맑을 숙 맵시 자",
+   "eum": "모시숙자",
+   "ko": "모장과 서시는 맵시가 고와",
+   "rhyme": false,
+   "note": "毛는 모장, 施는 서시 — 옛 미인.",
+   "src": "ws_trans·ws_kypark(소리 줄 모시숙자) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g236",
+   "han": "工顰姸笑",
+   "hunum": "장인 공 찡그릴 빈 고울 연 웃음 소",
+   "eum": "공빈연소",
+   "ko": "찡그림도 곱고 웃음도 예뻤다",
+   "rhyme": true,
+   "note": "서시가 아파 찡그린 모습마저 아름다워 남들이 흉내 냈다는 이야기(효빈 效顰).",
+   "src": "ws_trans·ws_kypark(소리 줄 공빈연소) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c929",
+   "k": "釋",
+   "hun": "풀",
+   "eum": "석",
+   "hun_std": "풀",
+   "strokes": 20,
+   "radical": "釆",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "해석",
+     "han": "解釋"
+    },
+    {
+     "w": "석방",
+     "han": "釋放"
+    },
+    {
+     "w": "석가",
+     "han": "釋迦"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シャク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "釈",
+    "word": {
+     "jp": "解釈",
+     "kana": "かいしゃく",
+     "ko": "해석"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (석→シャク)",
+   "distract_hun": [
+    "어지러울",
+    "이로울",
+    "풍속"
+   ],
+   "distract_eum": [
+    "적",
+    "척",
+    "삭"
+   ],
+   "note": "석봉본 「그ᄅᆞᆯ(끄를 · 풀) 석」. 解(풀 해)와 훈이 같다. 일본 글자는 釈.",
+   "audio": "hanja/audio/c929.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(그ᄅᆞᆯ 셕)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 釈 ← 釋) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c930",
+   "k": "紛",
+   "hun": "어지러울",
+   "eum": "분",
+   "hun_std": "어지러울",
+   "strokes": 10,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "분쟁",
+     "han": "紛爭"
+    },
+    {
+     "w": "분실",
+     "han": "紛失"
+    },
+    {
+     "w": "분란",
+     "han": "紛亂"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フン"
+    ],
+    "kun": [
+     "まぎれる",
+     "まぎらす",
+     "まぎらわす",
+     "まぎらわしい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "紛失",
+     "kana": "ふんしつ",
+     "ko": "분실"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (분→フン)",
+   "distract_hun": [
+    "이로울",
+    "풍속",
+    "나란히"
+   ],
+   "distract_eum": [
+    "문",
+    "본",
+    "붕"
+   ],
+   "audio": "hanja/audio/c930.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(어즈러울 분)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c931",
+   "k": "利",
+   "hun": "이로울",
+   "eum": "리",
+   "hun_std": "이로울",
+   "strokes": 7,
+   "radical": "刀",
+   "radical_shape": "刂",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "이익",
+     "han": "利益"
+    },
+    {
+     "w": "편리",
+     "han": "便利"
+    },
+    {
+     "w": "권리",
+     "han": "權利"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リ"
+    ],
+    "kun": [
+     "きく"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "便利",
+     "kana": "べんり",
+     "ko": "편리"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (리→リ)",
+   "distract_hun": [
+    "풍속",
+    "나란히",
+    "다"
+   ],
+   "distract_eum": [
+    "니",
+    "닉",
+    "륵"
+   ],
+   "note": "석봉본 「니ᄒᆞᆯ(이할 · 이롭게 할) 리」. 낱말 첫머리에선 「이」.",
+   "audio": "hanja/audio/c931.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(니ᄒᆞᆯ 리)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c932",
+   "k": "俗",
+   "hun": "풍속",
+   "eum": "속",
+   "hun_std": "풍속",
+   "strokes": 9,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "풍속",
+     "han": "風俗"
+    },
+    {
+     "w": "속담",
+     "han": "俗談"
+    },
+    {
+     "w": "민속",
+     "han": "民俗"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゾク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "民俗",
+     "kana": "みんぞく",
+     "ko": "민속"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (속→ゾク)",
+   "distract_hun": [
+    "나란히",
+    "다",
+    "아름다울"
+   ],
+   "distract_eum": [
+    "숙",
+    "족",
+    "촉"
+   ],
+   "audio": "hanja/audio/c932.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(풍쇽 쇽)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c933",
+   "k": "竝",
+   "hun": "나란히",
+   "eum": "병",
+   "hun_std": "나란히",
+   "alt": "아우를 병 — 교육용 대표 훈 · 幷(아우를 병)과 같아 뒤로",
+   "strokes": 10,
+   "radical": "立",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "병행",
+     "han": "竝行"
+    },
+    {
+     "w": "병렬",
+     "han": "竝列"
+    },
+    {
+     "w": "병립",
+     "han": "竝立"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ホウ",
+     "ヘイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (병→ホウ)",
+   "distract_hun": [
+    "다",
+    "아름다울",
+    "묘할"
+   ],
+   "distract_eum": [
+    "평",
+    "명",
+    "방"
+   ],
+   "note": "가락은 「나란히 병」(석봉본 「ᄀᆞᆯ올」 = 나란히 하다). 교육용 대표 훈은 「아우를 병」인데 幷(아우를 병)과 훈음이 같아 뒤로 둔다. 정본 並 → 한국 정자 竝.",
+   "audio": "hanja/audio/c933.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄀᆞᆯ올 병 — 나란히 할) · 직접(나란히 — 幷 아우를 병과 가름) · edu1800(아우를)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c934",
+   "k": "皆",
+   "hun": "다",
+   "eum": "개",
+   "hun_std": "다",
+   "strokes": 9,
+   "radical": "白",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "개근",
+     "han": "皆勤"
+    },
+    {
+     "w": "개병",
+     "han": "皆兵"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カイ"
+    ],
+    "kun": [
+     "みな"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "皆勤",
+     "kana": "かいきん",
+     "ko": "개근"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (개→カイ)",
+   "distract_hun": [
+    "아름다울",
+    "묘할",
+    "터럭"
+   ],
+   "distract_eum": [
+    "게",
+    "계",
+    "객"
+   ],
+   "audio": "hanja/audio/c934.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(다 ᄀᆡ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c935",
+   "k": "佳",
+   "hun": "아름다울",
+   "eum": "가",
+   "hun_std": "아름다울",
+   "strokes": 8,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "가작",
+     "han": "佳作"
+    },
+    {
+     "w": "가인",
+     "han": "佳人"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "佳作",
+     "kana": "かさく",
+     "ko": "가작"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (가→カ)",
+   "distract_hun": [
+    "터럭",
+    "베풀",
+    "맑을"
+   ],
+   "distract_eum": [
+    "거",
+    "각",
+    "갹"
+   ],
+   "note": "美(아름다울 미)와 훈이 같다.",
+   "audio": "hanja/audio/c935.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(아ᄅᆞᆷ다올 가)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c936",
+   "k": "妙",
+   "hun": "묘할",
+   "eum": "묘",
+   "hun_std": "묘할",
+   "strokes": 7,
+   "radical": "女",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "미묘",
+     "han": "微妙"
+    },
+    {
+     "w": "교묘",
+     "han": "巧妙"
+    },
+    {
+     "w": "묘기",
+     "han": "妙技"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ミョウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "微妙",
+     "kana": "びみょう",
+     "ko": "미묘"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "터럭",
+    "베풀",
+    "맑을"
+   ],
+   "distract_eum": [
+    "모",
+    "표",
+    "무"
+   ],
+   "audio": "hanja/audio/c936.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(묘ᄒᆞᆯ 묘)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c937",
+   "k": "毛",
+   "hun": "터럭",
+   "eum": "모",
+   "hun_std": "털",
+   "strokes": 4,
+   "radical": "毛",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "모발",
+     "han": "毛髮"
+    },
+    {
+     "w": "모피",
+     "han": "毛皮"
+    },
+    {
+     "w": "불모",
+     "han": "不毛"
+    }
+   ],
+   "ja": {
+    "on": [
+     "モウ"
+    ],
+    "kun": [
+     "け"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "羊毛",
+     "kana": "ようもう",
+     "ko": "양털"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "베풀",
+    "맑을",
+    "맵시"
+   ],
+   "distract_eum": [
+    "묘",
+    "보",
+    "포"
+   ],
+   "note": "가락은 석봉본 「터럭 모」, 교육용 대표 훈은 「털 모」. 이 구에선 사람 — 미인 모장(毛嬙). 髮(터럭 발)과 가락 훈이 같다.",
+   "audio": "hanja/audio/c937.mp3",
+   "src": {
+    "hun": "ws_seokbong(터럭 모) · edu1800(털)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c938",
+   "k": "施",
+   "hun": "베풀",
+   "eum": "시",
+   "hun_std": "베풀",
+   "strokes": 9,
+   "radical": "方",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "시설",
+     "han": "施設"
+    },
+    {
+     "w": "실시",
+     "han": "實施"
+    },
+    {
+     "w": "시행",
+     "han": "施行"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ",
+     "セ"
+    ],
+    "kun": [
+     "ほどこす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "実施",
+     "kana": "じっし",
+     "ko": "실시"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (시→シ)",
+   "distract_hun": [
+    "맑을",
+    "맵시",
+    "장인"
+   ],
+   "distract_eum": [
+    "지",
+    "치",
+    "식"
+   ],
+   "note": "이 구에선 사람 — 미인 서시(西施).",
+   "audio": "hanja/audio/c938.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(베플 시)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c939",
+   "k": "淑",
+   "hun": "맑을",
+   "eum": "숙",
+   "hun_std": "맑을",
+   "strokes": 11,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "정숙",
+     "han": "貞淑"
+    },
+    {
+     "w": "숙녀",
+     "han": "淑女"
+    },
+    {
+     "w": "사숙",
+     "han": "私淑"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "淑女",
+     "kana": "しゅくじょ",
+     "ko": "숙녀"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (숙→シュク)",
+   "distract_hun": [
+    "맵시",
+    "장인",
+    "찡그릴"
+   ],
+   "distract_eum": [
+    "소",
+    "죽",
+    "축"
+   ],
+   "note": "석봉본 「ᄆᆞᆯᄀᆞᆯ(맑을) 숙」. 이 구에선 「착하고 얌전함」.",
+   "audio": "hanja/audio/c939.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄆᆞᆯ글 슉)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c940",
+   "k": "姿",
+   "hun": "맵시",
+   "eum": "자",
+   "hun_std": "맵시",
+   "strokes": 9,
+   "radical": "女",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "자세",
+     "han": "姿勢"
+    },
+    {
+     "w": "자태",
+     "han": "姿態"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [
+     "すがた"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "姿勢",
+     "kana": "しせい",
+     "ko": "자세"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "장인",
+    "찡그릴",
+    "웃음"
+   ],
+   "distract_eum": [
+    "차",
+    "사",
+    "저"
+   ],
+   "note": "석봉본 「양ᄌᆞ(양자 · 모습) 자」.",
+   "audio": "hanja/audio/c940.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(양ᄌᆞ ᄌᆞ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c941",
+   "k": "工",
+   "hun": "장인",
+   "eum": "공",
+   "hun_std": "장인",
+   "strokes": 3,
+   "radical": "工",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "공장",
+     "han": "工場"
+    },
+    {
+     "w": "공사",
+     "han": "工事"
+    },
+    {
+     "w": "인공",
+     "han": "人工"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ",
+     "ク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "工場",
+     "kana": "こうじょう",
+     "ko": "공장"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (공→コウ)",
+   "distract_hun": [
+    "찡그릴",
+    "고울",
+    "웃음"
+   ],
+   "distract_eum": [
+    "궁",
+    "곤",
+    "군"
+   ],
+   "note": "석봉본 「바치 공」 — 「바치」는 기술자를 이르는 옛말. 이 구에선 「잘하다 · 솜씨 좋다」.",
+   "audio": "hanja/audio/c941.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(바치 공)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c942",
+   "k": "顰",
+   "hun": "찡그릴",
+   "eum": "빈",
+   "hun_std": "찡그릴",
+   "strokes": 24,
+   "radical": "頁",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "빈축",
+     "han": "顰蹙"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒン",
+     "ビン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (빈→ヒン)",
+   "distract_hun": [
+    "고울",
+    "웃음",
+    "풀"
+   ],
+   "distract_eum": [
+    "민",
+    "빙",
+    "연"
+   ],
+   "note": "옛 글(교육용 밖). 얼굴을 찡그리다. 빈축(顰蹙)을 산다의 빈. 석봉·광주본은 嚬 꼴.",
+   "audio": "hanja/audio/c942.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄧᅵᆼ긜 빈 — 찡그릴) · 직접(wikt 문서 없음) · 글자: 석봉 嚬 → 정본 顰 (번역·KYPark·위키백과 顰(3:2))",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c943",
+   "k": "姸",
+   "hun": "고울",
+   "eum": "연",
+   "hun_std": "고울",
+   "strokes": 9,
+   "radical": "女",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ケン",
+     "ゲン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (연→ケン)",
+   "distract_hun": [
+    "웃음",
+    "풀",
+    "어지러울"
+   ],
+   "distract_eum": [
+    "현",
+    "안",
+    "언"
+   ],
+   "note": "옛 글(교육용 밖). 곱다 · 예쁘다. 麗(고울 려)와 훈이 같다. 정본 妍 → 한국 정자 姸.",
+   "audio": "hanja/audio/c943.mp3",
+   "src": {
+    "hun": "ws_seokbong(고ᄋᆞᆯ 연 — 고울) · wikt 姸(곱다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c944",
+   "k": "笑",
+   "hun": "웃음",
+   "eum": "소",
+   "hun_std": "웃을",
+   "strokes": 10,
+   "radical": "竹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "미소",
+     "han": "微笑"
+    },
+    {
+     "w": "폭소",
+     "han": "爆笑"
+    },
+    {
+     "w": "담소",
+     "han": "談笑"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [
+     "わらう",
+     "えむ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "微笑",
+     "kana": "びしょう",
+     "ko": "미소"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "풀",
+    "어지러울",
+    "이로울"
+   ],
+   "distract_eum": [
+    "속",
+    "조",
+    "초"
+   ],
+   "note": "가락은 석봉본 「우움(웃음) 소」, 교육용 대표 훈은 「웃을 소」.",
+   "audio": "hanja/audio/c944.mp3",
+   "src": {
+    "hun": "ws_seokbong(우움 소 — 웃음) · edu1800(웃을)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

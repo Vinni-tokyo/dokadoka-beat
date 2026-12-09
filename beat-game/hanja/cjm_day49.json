@@ -1,0 +1,920 @@
+{
+ "set": "cjm",
+ "day": 49,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p97",
+   "gu": [
+    "g193",
+    "g194"
+   ]
+  },
+  {
+   "id": "p98",
+   "gu": [
+    "g195",
+    "g196"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g193",
+   "han": "陳根委翳",
+   "hunum": "묵을 진 뿌리 근 버릴 위 가릴 예",
+   "eum": "진근위예",
+   "ko": "묵은 뿌리는 시들어 버려지고",
+   "rhyme": false,
+   "note": "委翳는 시들어 말라 버려짐.",
+   "src": "ws_trans·ws_kypark(소리 줄 진근위예) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g194",
+   "han": "落葉飄颻",
+   "hunum": "떨어질 락 잎 엽 나부낄 표 나부낄 요",
+   "eum": "낙엽표요",
+   "ko": "떨어진 잎은 바람에 나부낀다",
+   "rhyme": true,
+   "note": "飄颻는 바람에 펄럭이며 날림.",
+   "src": "ws_trans·ws_kypark(소리 줄 낙엽표요) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g195",
+   "han": "遊鵾獨運",
+   "hunum": "노닐 유 새 곤 홀로 독 옮길 운",
+   "eum": "유곤독운",
+   "ko": "노니는 곤새는 홀로 날아 돌다가",
+   "rhyme": false,
+   "note": "鵾은 큰 새(곤계). 運은 「날아 돌다」.",
+   "src": "ws_trans·ws_kypark(소리 줄 유곤독운) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g196",
+   "han": "凌摩絳霄",
+   "hunum": "오를 릉 만질 마 붉을 강 하늘 소",
+   "eum": "능마강소",
+   "ko": "붉은 하늘까지 치솟아 닿는다",
+   "rhyme": true,
+   "note": "絳霄는 붉게 물든 높은 하늘.",
+   "src": "ws_trans·ws_kypark(소리 줄 능마강소) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c769",
+   "k": "陳",
+   "hun": "묵을",
+   "eum": "진",
+   "hun_std": "베풀",
+   "strokes": 11,
+   "radical": "阜",
+   "radical_shape": "⻖",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "진열",
+     "han": "陳列"
+    },
+    {
+     "w": "진술",
+     "han": "陳述"
+    },
+    {
+     "w": "진부",
+     "han": "陳腐"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "陳列",
+     "kana": "ちんれつ",
+     "ko": "진열"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (진→チン)",
+   "distract_hun": [
+    "뿌리",
+    "버릴",
+    "가릴"
+   ],
+   "distract_eum": [
+    "친",
+    "신",
+    "징"
+   ],
+   "note": "가락은 석봉본 「무글(묵을) 진」(陳根 = 묵은 뿌리), 교육용 대표 훈은 「베풀 진」.",
+   "audio": "hanja/audio/c769.mp3",
+   "src": {
+    "hun": "ws_seokbong(무글 진 — 묵을) · edu1800(베풀)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻖ 한국 셈 3 + 나머지 8 = 11 (unihan 10 · wikt 11) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c770",
+   "k": "根",
+   "hun": "뿌리",
+   "eum": "근",
+   "hun_std": "뿌리",
+   "strokes": 10,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "근본",
+     "han": "根本"
+    },
+    {
+     "w": "근거",
+     "han": "根據"
+    },
+    {
+     "w": "근원",
+     "han": "根源"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コン"
+    ],
+    "kun": [
+     "ね"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "根拠",
+     "kana": "こんきょ",
+     "ko": "근거"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (근→コン)",
+   "distract_hun": [
+    "버릴",
+    "가릴",
+    "떨어질"
+   ],
+   "distract_eum": [
+    "긴",
+    "긍",
+    "금"
+   ],
+   "note": "석봉본 「불휘(뿌리) 근」.",
+   "audio": "hanja/audio/c770.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(불휘 근)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c771",
+   "k": "委",
+   "hun": "버릴",
+   "eum": "위",
+   "hun_std": "맡길",
+   "strokes": 8,
+   "radical": "女",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "위원",
+     "han": "委員"
+    },
+    {
+     "w": "위임",
+     "han": "委任"
+    },
+    {
+     "w": "위탁",
+     "han": "委託"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イ"
+    ],
+    "kun": [
+     "ゆだねる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "委員",
+     "kana": "いいん",
+     "ko": "위원"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (위→イ)",
+   "distract_hun": [
+    "가릴",
+    "떨어질",
+    "잎"
+   ],
+   "distract_eum": [
+    "휘",
+    "와",
+    "외"
+   ],
+   "note": "가락은 석봉본 「ᄇᆞ릴(버릴) 위」(委翳 = 시들어 버려짐), 교육용 대표 훈은 「맡길 위」.",
+   "audio": "hanja/audio/c771.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄇᆞ릴 위 — 버릴) · edu1800(맡길)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c772",
+   "k": "翳",
+   "hun": "가릴",
+   "eum": "예",
+   "hun_std": "가릴",
+   "strokes": 17,
+   "radical": "羽",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "エイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 · ㅔ → エイ (예→エイ)",
+   "distract_hun": [
+    "떨어질",
+    "잎",
+    "나부낄"
+   ],
+   "distract_eum": [
+    "혜",
+    "애",
+    "에"
+   ],
+   "note": "옛 글(교육용 밖). 덮어 가리다 · 시들어 말라 버리다.",
+   "audio": "hanja/audio/c772.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄀᆞ릴 예 — 가릴) · wikt 翳(깃 일산)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c773",
+   "k": "落",
+   "hun": "떨어질",
+   "eum": "락",
+   "hun_std": "떨어질",
+   "eum_in_verse": "낙",
+   "strokes": 13,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "낙엽",
+     "han": "落葉"
+    },
+    {
+     "w": "탈락",
+     "han": "脫落"
+    },
+    {
+     "w": "하락",
+     "han": "下落"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ラク"
+    ],
+    "kun": [
+     "おちる",
+     "おとす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "落下",
+     "kana": "らっか",
+     "ko": "낙하"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (락→ラク)",
+   "distract_hun": [
+    "잎",
+    "나부낄",
+    "노닐"
+   ],
+   "distract_eum": [
+    "략",
+    "력",
+    "라"
+   ],
+   "note": "석봉본 「딜(질) 락」. 낱말 첫머리에선 「낙」.",
+   "audio": "hanja/audio/c773.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(딜 낙)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "부수 艹 한국 셈 4 + 나머지 9 = 13 (unihan 12 · wikt 13) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c774",
+   "k": "葉",
+   "hun": "잎",
+   "eum": "엽",
+   "hun_std": "잎",
+   "strokes": 13,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "낙엽",
+     "han": "落葉"
+    },
+    {
+     "w": "엽서",
+     "han": "葉書"
+    },
+    {
+     "w": "중엽",
+     "han": "中葉"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヨウ"
+    ],
+    "kun": [
+     "は"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "言葉",
+     "kana": "ことば",
+     "ko": "말"
+    }
+   },
+   "ja_rule": "ㅂ받침 → ウ (엽→ヨウ)",
+   "distract_hun": [
+    "나부낄",
+    "노닐",
+    "새"
+   ],
+   "distract_eum": [
+    "협",
+    "압",
+    "업"
+   ],
+   "note": "석봉본 「닙(잎) 엽」.",
+   "audio": "hanja/audio/c774.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(닙 엽)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 艹 한국 셈 4 + 나머지 9 = 13 (unihan 12 · wikt 13) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c775",
+   "k": "飄",
+   "hun": "나부낄",
+   "eum": "표",
+   "hun_std": "나부낄",
+   "strokes": 20,
+   "radical": "風",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "표연",
+     "han": "飄然"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "노닐",
+    "새",
+    "홀로"
+   ],
+   "distract_eum": [
+    "묘",
+    "포",
+    "보"
+   ],
+   "note": "옛 글(교육용 밖). 바람에 날리다. 飄颻(표요)는 바람에 펄럭이며 날림.",
+   "audio": "hanja/audio/c775.mp3",
+   "src": {
+    "hun": "ws_seokbong(부칠 표) · wikt 飄(나부끼다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c776",
+   "k": "颻",
+   "hun": "나부낄",
+   "eum": "요",
+   "hun_std": "나부낄",
+   "strokes": 19,
+   "radical": "風",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ヨウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "새",
+    "홀로",
+    "옮길"
+   ],
+   "distract_eum": [
+    "유",
+    "효",
+    "오"
+   ],
+   "note": "옛 글(교육용 밖). 바람에 흔들려 날리다. 같은 구 飄(나부낄 표)와 훈이 같다. 정본 颯 → 한국 판본 颻.",
+   "audio": "hanja/audio/c776.mp3",
+   "src": {
+    "hun": "ws_seokbong(부칠 요) · 직접(나부낄 — 같은 구 飄와 같은 뜻 · wikt 문서 없음)",
+    "eum": "석봉 「부칠 요」 · 위키문헌 번역·KYPark 소리 줄 「낙엽표요」 · Unihan 에 kHangul 칸이 없음(12-10)",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c777",
+   "k": "遊",
+   "hun": "노닐",
+   "eum": "유",
+   "hun_std": "놀",
+   "strokes": 13,
+   "radical": "辵",
+   "radical_shape": "⻌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "유람",
+     "han": "遊覽"
+    },
+    {
+     "w": "유희",
+     "han": "遊戲"
+    },
+    {
+     "w": "외유",
+     "han": "外遊"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ユウ"
+    ],
+    "kun": [
+     "あそぶ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "遊園地",
+     "kana": "ゆうえんち",
+     "ko": "놀이공원"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "새",
+    "홀로",
+    "옮길"
+   ],
+   "distract_eum": [
+    "휴",
+    "오",
+    "우"
+   ],
+   "note": "가락은 석봉본 「노닐 유」, 교육용 대표 훈은 「놀 유」. 정본 游 → 한국 판본 遊.",
+   "audio": "hanja/audio/c777.mp3",
+   "src": {
+    "hun": "ws_seokbong(노닐 유) · edu1800(놀)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻌ 한국 셈 4 + 나머지 9 = 13 (unihan 12 · wikt 13) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c778",
+   "k": "鵾",
+   "hun": "새",
+   "eum": "곤",
+   "hun_std": "곤계",
+   "strokes": 19,
+   "radical": "鳥",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "コン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (곤→コン)",
+   "distract_hun": [
+    "홀로",
+    "옮길",
+    "오를"
+   ],
+   "distract_eum": [
+    "군",
+    "균",
+    "공"
+   ],
+   "note": "옛 글(교육용 밖). 곤계(鵾雞) — 학 비슷한 큰 새. 鳥(새 조)와 가락 훈이 같다. 정본 鯤(물고기) → 한국 판본 鵾.",
+   "audio": "hanja/audio/c778.mp3",
+   "src": {
+    "hun": "ws_seokbong(새 곤) · 직접(곤계 — 새 이름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c779",
+   "k": "獨",
+   "hun": "홀로",
+   "eum": "독",
+   "hun_std": "홀로",
+   "strokes": 16,
+   "radical": "犬",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "독립",
+     "han": "獨立"
+    },
+    {
+     "w": "독신",
+     "han": "獨身"
+    },
+    {
+     "w": "단독",
+     "han": "單獨"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ドク"
+    ],
+    "kun": [
+     "ひとり"
+    ],
+    "joyo": true,
+    "form": "独",
+    "word": {
+     "jp": "独立",
+     "kana": "どくりつ",
+     "ko": "독립"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (독→ドク)",
+   "distract_hun": [
+    "옮길",
+    "오를",
+    "만질"
+   ],
+   "distract_eum": [
+    "도",
+    "돌",
+    "토"
+   ],
+   "note": "석봉본 「홀 독」. 일본 글자는 独.",
+   "audio": "hanja/audio/c779.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(홀 독)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 独 ← 獨) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c780",
+   "k": "運",
+   "hun": "옮길",
+   "eum": "운",
+   "hun_std": "옮길",
+   "strokes": 13,
+   "radical": "辵",
+   "radical_shape": "⻌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "운동",
+     "han": "運動"
+    },
+    {
+     "w": "운명",
+     "han": "運命"
+    },
+    {
+     "w": "행운",
+     "han": "幸運"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ウン"
+    ],
+    "kun": [
+     "はこぶ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "運動",
+     "kana": "うんどう",
+     "ko": "운동"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (운→ウン)",
+   "distract_hun": [
+    "오를",
+    "만질",
+    "붉을"
+   ],
+   "distract_eum": [
+    "훈",
+    "온",
+    "윤"
+   ],
+   "note": "석봉본 「옴길(옮길) 운」. 移(옮길 이)와 훈이 같다. 이 구에선 「(혼자) 날아 돌다」.",
+   "audio": "hanja/audio/c780.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(옴길 운)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻌ 한국 셈 4 + 나머지 9 = 13 (unihan 12 · wikt 12) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c781",
+   "k": "凌",
+   "hun": "오를",
+   "eum": "릉",
+   "hun_std": "업신여길",
+   "eum_in_verse": "능",
+   "strokes": 10,
+   "radical": "冫",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "능가",
+     "han": "凌駕"
+    },
+    {
+     "w": "능멸",
+     "han": "凌蔑"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (릉→リョウ)",
+   "distract_hun": [
+    "만질",
+    "붉을",
+    "하늘"
+   ],
+   "distract_eum": [
+    "름",
+    "늠",
+    "린"
+   ],
+   "note": "옛 글(교육용 밖). 높이 솟아오르다. 오늘은 「업신여길 릉」(능멸 凌蔑)으로 더 쓴다. 낱말 첫머리에선 「능」.",
+   "audio": "hanja/audio/c781.mp3",
+   "src": {
+    "hun": "ws_seokbong(오ᄅᆞᆯ 릉 — 오를) · wikt 凌(업신여기다)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c782",
+   "k": "摩",
+   "hun": "만질",
+   "eum": "마",
+   "hun_std": "문지를",
+   "strokes": 15,
+   "radical": "手",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "마찰",
+     "han": "摩擦"
+    },
+    {
+     "w": "안마",
+     "han": "按摩"
+    }
+   ],
+   "ja": {
+    "on": [
+     "マ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "摩擦",
+     "kana": "まさつ",
+     "ko": "마찰"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (마→マ)",
+   "distract_hun": [
+    "붉을",
+    "하늘",
+    "묵을"
+   ],
+   "distract_eum": [
+    "파",
+    "막",
+    "박"
+   ],
+   "note": "교육용 밖. 만지고 문지르다. 이 구에선 「닿을 듯 가까이 가다」. 磨(갈 마)와 소리·뜻이 가깝다.",
+   "audio": "hanja/audio/c782.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄆᆞᆫ질 마 — 만질) · wikt 摩(갈다) · 직접(문지를 — 磨 갈 마와 가름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c783",
+   "k": "絳",
+   "hun": "붉을",
+   "eum": "강",
+   "hun_std": "붉을",
+   "strokes": 12,
+   "radical": "糸",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (강→コウ)",
+   "distract_hun": [
+    "하늘",
+    "묵을",
+    "뿌리"
+   ],
+   "distract_eum": [
+    "경",
+    "간",
+    "감"
+   ],
+   "note": "옛 글(교육용 밖). 짙게 붉다. 絳霄는 붉게 물든 하늘. 丹(붉을 단)·赤(붉을 적)과 훈이 같다.",
+   "audio": "hanja/audio/c783.mp3",
+   "src": {
+    "hun": "ws_seokbong(블글 강 — 붉을) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c784",
+   "k": "霄",
+   "hun": "하늘",
+   "eum": "소",
+   "hun_std": "하늘",
+   "strokes": 15,
+   "radical": "雨",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "묵을",
+    "뿌리",
+    "버릴"
+   ],
+   "distract_eum": [
+    "조",
+    "초",
+    "수"
+   ],
+   "note": "옛 글(교육용 밖). 높은 하늘. 天(하늘 천)과 훈이 같다.",
+   "audio": "hanja/audio/c784.mp3",
+   "src": {
+    "hun": "ws_seokbong(하ᄂᆞᆯ 소 — 하늘) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

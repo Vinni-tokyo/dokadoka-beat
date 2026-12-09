@@ -1,0 +1,953 @@
+{
+ "set": "cjm",
+ "day": 54,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p107",
+   "gu": [
+    "g213",
+    "g214"
+   ]
+  },
+  {
+   "id": "p108",
+   "gu": [
+    "g215",
+    "g216"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g213",
+   "han": "絃歌酒讌",
+   "hunum": "줄 현 노래 가 술 주 잔치 연",
+   "eum": "현가주연",
+   "ko": "거문고 타며 노래하는 술잔치에서",
+   "rhyme": false,
+   "note": "絃歌는 거문고를 타며 부르는 노래.",
+   "src": "ws_trans·ws_kypark(소리 줄 현가주연) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g214",
+   "han": "接杯擧觴",
+   "hunum": "이을 접 잔 배 들 거 잔 상",
+   "eum": "접배거상",
+   "ko": "잔을 주고받고 술잔을 든다",
+   "rhyme": true,
+   "note": "接杯는 잔을 주고받음.",
+   "src": "ws_trans·ws_kypark(소리 줄 접배거상) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g215",
+   "han": "矯手頓足",
+   "hunum": "들 교 손 수 구를 돈 발 족",
+   "eum": "교수돈족",
+   "ko": "손을 들고 발을 구르며 (춤추니)",
+   "rhyme": false,
+   "note": "矯手頓足은 손을 들고 발을 구름 — 신나게 춤춤.",
+   "src": "ws_trans·ws_kypark(소리 줄 교수돈족) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g216",
+   "han": "悅豫且康",
+   "hunum": "기쁠 열 즐길 예 또 차 편안 강",
+   "eum": "열예차강",
+   "ko": "기쁘고 즐거우며 또 편안하다",
+   "rhyme": true,
+   "note": "悅豫는 기뻐하고 즐김.",
+   "src": "ws_trans·ws_kypark(소리 줄 열예차강) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c849",
+   "k": "絃",
+   "hun": "줄",
+   "eum": "현",
+   "hun_std": "줄",
+   "strokes": 11,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "현악",
+     "han": "絃樂"
+    },
+    {
+     "w": "관현악",
+     "han": "管絃樂"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゲン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ·ガ행 (현→ゲン)",
+   "distract_hun": [
+    "노래",
+    "술",
+    "잔치"
+   ],
+   "distract_eum": [
+    "연",
+    "한",
+    "헌"
+   ],
+   "note": "석봉본 「시울(줄) 현」. 정본 弦 → 한국 판본 絃. 絃歌는 거문고를 타며 노래함.",
+   "audio": "hanja/audio/c849.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(시울 현)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c850",
+   "k": "歌",
+   "hun": "노래",
+   "eum": "가",
+   "hun_std": "노래",
+   "strokes": 14,
+   "radical": "欠",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "가요",
+     "han": "歌謠"
+    },
+    {
+     "w": "가수",
+     "han": "歌手"
+    },
+    {
+     "w": "국가",
+     "han": "國歌"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [
+     "うた",
+     "うたう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "歌手",
+     "kana": "かしゅ",
+     "ko": "가수"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (가→カ)",
+   "distract_hun": [
+    "술",
+    "잔치",
+    "이을"
+   ],
+   "distract_eum": [
+    "거",
+    "각",
+    "갹"
+   ],
+   "note": "석봉본 「놀애(노래) 가」.",
+   "audio": "hanja/audio/c850.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(놀애 가)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c851",
+   "k": "酒",
+   "hun": "술",
+   "eum": "주",
+   "hun_std": "술",
+   "strokes": 10,
+   "radical": "酉",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "음주",
+     "han": "飮酒"
+    },
+    {
+     "w": "주류",
+     "han": "酒類"
+    },
+    {
+     "w": "맥주",
+     "han": "麥酒"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュ"
+    ],
+    "kun": [
+     "さけ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "日本酒",
+     "kana": "にほんしゅ",
+     "ko": "일본 술"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (주→シュ)",
+   "distract_hun": [
+    "잔치",
+    "이을",
+    "잔"
+   ],
+   "distract_eum": [
+    "수",
+    "추",
+    "조"
+   ],
+   "audio": "hanja/audio/c851.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(술 쥬)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c852",
+   "k": "讌",
+   "hun": "잔치",
+   "eum": "연",
+   "hun_std": "잔치",
+   "strokes": 23,
+   "radical": "言",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "エン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (연→エン)",
+   "distract_hun": [
+    "이을",
+    "잔",
+    "들"
+   ],
+   "distract_eum": [
+    "현",
+    "안",
+    "언"
+   ],
+   "note": "옛 글(교육용 밖). 잔치(宴과 같은 뜻). 석봉본 「이바디」는 잔치의 옛말. 정본 宴 → 한국 판본 讌.",
+   "audio": "hanja/audio/c852.mp3",
+   "src": {
+    "hun": "ws_seokbong(이바디 연 — 잔치) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c853",
+   "k": "接",
+   "hun": "이을",
+   "eum": "접",
+   "hun_std": "이을",
+   "strokes": 11,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "접촉",
+     "han": "接觸"
+    },
+    {
+     "w": "직접",
+     "han": "直接"
+    },
+    {
+     "w": "접수",
+     "han": "接受"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セツ"
+    ],
+    "kun": [
+     "つぐ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "直接",
+     "kana": "ちょくせつ",
+     "ko": "직접"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "잔",
+    "들",
+    "손"
+   ],
+   "distract_eum": [
+    "첩",
+    "섭",
+    "잡"
+   ],
+   "note": "석봉본 「브틀(붙을) 접」. 이 구에선 「(잔을) 주고받다」.",
+   "audio": "hanja/audio/c853.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(브틀 졉)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c854",
+   "k": "杯",
+   "hun": "잔",
+   "eum": "배",
+   "hun_std": "잔",
+   "strokes": 8,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "건배",
+     "han": "乾杯"
+    },
+    {
+     "w": "축배",
+     "han": "祝杯"
+    },
+    {
+     "w": "고배",
+     "han": "苦杯"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハイ"
+    ],
+    "kun": [
+     "さかずき"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "乾杯",
+     "kana": "かんぱい",
+     "ko": "건배"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (배→ハイ)",
+   "distract_hun": [
+    "들",
+    "손",
+    "구를"
+   ],
+   "distract_eum": [
+    "패",
+    "매",
+    "백"
+   ],
+   "audio": "hanja/audio/c854.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(잔 ᄇᆡ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c855",
+   "k": "擧",
+   "hun": "들",
+   "eum": "거",
+   "hun_std": "들",
+   "strokes": 18,
+   "radical": "手",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "선거",
+     "han": "選擧"
+    },
+    {
+     "w": "거수",
+     "han": "擧手"
+    },
+    {
+     "w": "열거",
+     "han": "列擧"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョ"
+    ],
+    "kun": [
+     "あげる",
+     "あがる"
+    ],
+    "joyo": true,
+    "form": "挙",
+    "word": {
+     "jp": "選挙",
+     "kana": "せんきょ",
+     "ko": "선거"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (거→キョ)",
+   "distract_hun": [
+    "잔",
+    "손",
+    "구를"
+   ],
+   "distract_eum": [
+    "가",
+    "각",
+    "갹"
+   ],
+   "note": "일본 글자는 挙.",
+   "audio": "hanja/audio/c855.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(들 거)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=18」 · 부수+나머지 획 (unihan 17 = 중국식)",
+    "ja": "joyo_wp(음훈 · 挙 ← 擧) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c856",
+   "k": "觴",
+   "hun": "잔",
+   "eum": "상",
+   "hun_std": "술잔",
+   "strokes": 18,
+   "radical": "角",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (상→ショウ)",
+   "distract_hun": [
+    "들",
+    "손",
+    "구를"
+   ],
+   "distract_eum": [
+    "장",
+    "창",
+    "성"
+   ],
+   "note": "옛 글(교육용 밖). 뿔로 만든 술잔. 같은 구 杯(잔 배)와 훈이 같다.",
+   "audio": "hanja/audio/c856.mp3",
+   "src": {
+    "hun": "ws_seokbong(잔 상) · wikt 觴(술잔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c857",
+   "k": "矯",
+   "hun": "들",
+   "eum": "교",
+   "hun_std": "바로잡을",
+   "strokes": 17,
+   "radical": "矢",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "교정",
+     "han": "矯正"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョウ"
+    ],
+    "kun": [
+     "ためる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "矯正",
+     "kana": "きょうせい",
+     "ko": "교정"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "손",
+    "구를",
+    "발"
+   ],
+   "distract_eum": [
+    "고",
+    "구",
+    "규"
+   ],
+   "note": "가락은 석봉본 「들 교」(矯手 = 손을 들어 올림), 교육용 대표 훈은 「바로잡을 교」. 같은 단계 擧(들 거)와 가락 훈이 같다. 오늘 쓰는 낱말은 교정(矯正) 정도.",
+   "audio": "hanja/audio/c857.mp3",
+   "src": {
+    "hun": "ws_seokbong(들 교) · edu1800(바로잡을)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c858",
+   "k": "手",
+   "hun": "손",
+   "eum": "수",
+   "hun_std": "손",
+   "strokes": 4,
+   "radical": "手",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "선수",
+     "han": "選手"
+    },
+    {
+     "w": "수단",
+     "han": "手段"
+    },
+    {
+     "w": "박수",
+     "han": "拍手"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュ"
+    ],
+    "kun": [
+     "て"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "拍手",
+     "kana": "はくしゅ",
+     "ko": "박수"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (수→シュ)",
+   "distract_hun": [
+    "구를",
+    "발",
+    "기쁠"
+   ],
+   "distract_eum": [
+    "주",
+    "추",
+    "소"
+   ],
+   "audio": "hanja/audio/c858.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(손 슈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c859",
+   "k": "頓",
+   "hun": "구를",
+   "eum": "돈",
+   "hun_std": "조아릴",
+   "strokes": 13,
+   "radical": "頁",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "정돈",
+     "han": "整頓"
+    }
+   ],
+   "ja": {
+    "on": [
+     "トン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "整頓",
+     "kana": "せいとん",
+     "ko": "정돈"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (돈→トン)",
+   "distract_hun": [
+    "발",
+    "기쁠",
+    "즐길"
+   ],
+   "distract_eum": [
+    "톤",
+    "둔",
+    "동"
+   ],
+   "note": "교육용 밖. 頓足은 발을 구름(구르며 춤춤). 오늘은 「갑자기 · 가지런히 하다」로 쓴다(정돈 整頓). 轉(구를 전)과 가락 훈이 같다.",
+   "audio": "hanja/audio/c859.mp3",
+   "src": {
+    "hun": "ws_seokbong(구를 돈) · wikt 頓(조아리다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c860",
+   "k": "足",
+   "hun": "발",
+   "eum": "족",
+   "hun_std": "발",
+   "strokes": 7,
+   "radical": "足",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "만족",
+     "han": "滿足"
+    },
+    {
+     "w": "부족",
+     "han": "不足"
+    },
+    {
+     "w": "수족",
+     "han": "手足"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソク"
+    ],
+    "kun": [
+     "あし",
+     "たりる",
+     "たる",
+     "たす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "満足",
+     "kana": "まんぞく",
+     "ko": "만족"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (족→ソク)",
+   "distract_hun": [
+    "기쁠",
+    "즐길",
+    "또"
+   ],
+   "distract_eum": [
+    "주",
+    "촉",
+    "속"
+   ],
+   "audio": "hanja/audio/c860.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(발 죡)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c861",
+   "k": "悅",
+   "hun": "기쁠",
+   "eum": "열",
+   "hun_std": "기쁠",
+   "strokes": 10,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "희열",
+     "han": "喜悅"
+    },
+    {
+     "w": "열락",
+     "han": "悅樂"
+    }
+   ],
+   "ja": {
+    "on": [
+     "エツ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "悦",
+    "word": {
+     "jp": "喜悦",
+     "kana": "きえつ",
+     "ko": "희열"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (열→エツ)",
+   "distract_hun": [
+    "또",
+    "편안",
+    "줄"
+   ],
+   "distract_eum": [
+    "혈",
+    "알",
+    "얼"
+   ],
+   "note": "석봉본 「깃ᄭᅳᆯ(기쁠) 열」. 일본 글자는 悦.",
+   "audio": "hanja/audio/c861.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(깃ᄭᅳᆯ 열)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 悦 ← 悅) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c862",
+   "k": "豫",
+   "hun": "즐길",
+   "eum": "예",
+   "hun_std": "미리",
+   "strokes": 16,
+   "radical": "豕",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "예정",
+     "han": "豫定"
+    },
+    {
+     "w": "예약",
+     "han": "豫約"
+    },
+    {
+     "w": "예방",
+     "han": "豫防"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヨ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "予",
+    "word": {
+     "jp": "予定",
+     "kana": "よてい",
+     "ko": "예정"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "또",
+    "편안",
+    "줄"
+   ],
+   "distract_eum": [
+    "혜",
+    "애",
+    "에"
+   ],
+   "note": "가락은 석봉본 「즐길 예」(悅豫 = 기뻐하고 즐김), 교육용 대표 훈은 「미리 예」. 일본 글자는 予.",
+   "audio": "hanja/audio/c862.mp3",
+   "src": {
+    "hun": "ws_seokbong(즐길 예) · edu1800(미리)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=16」 · 부수+나머지 획 (unihan 15 = 중국식)",
+    "ja": "joyo_wp(음훈 · 予 ← 豫) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c863",
+   "k": "且",
+   "hun": "또",
+   "eum": "차",
+   "hun_std": "또",
+   "strokes": 5,
+   "radical": "一",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "차치",
+     "han": "且置"
+    }
+   ],
+   "ja": {
+    "on": [],
+    "kun": [
+     "かつ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "且つ",
+     "kana": "かつ",
+     "ko": "또한"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "편안",
+    "줄",
+    "노래"
+   ],
+   "distract_eum": [
+    "자",
+    "사",
+    "처"
+   ],
+   "note": "亦(또 역)과 훈이 같다. 오늘 쓰는 낱말은 차치(且置 · 내버려 둠) 정도.",
+   "audio": "hanja/audio/c863.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄯᅩ 챠)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c864",
+   "k": "康",
+   "hun": "편안",
+   "eum": "강",
+   "hun_std": "편안할",
+   "strokes": 11,
+   "radical": "广",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "건강",
+     "han": "健康"
+    },
+    {
+     "w": "강녕",
+     "han": "康寧"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "健康",
+     "kana": "けんこう",
+     "ko": "건강"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (강→コウ)",
+   "distract_hun": [
+    "줄",
+    "노래",
+    "술"
+   ],
+   "distract_eum": [
+    "경",
+    "간",
+    "감"
+   ],
+   "note": "석봉본 「편안 강」. 安(편안 안)과 가락 훈이 같다.",
+   "audio": "hanja/audio/c864.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(편안 강)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

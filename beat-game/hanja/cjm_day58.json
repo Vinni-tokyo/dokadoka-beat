@@ -1,0 +1,926 @@
+{
+ "set": "cjm",
+ "day": 58,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p115",
+   "gu": [
+    "g229",
+    "g230"
+   ]
+  },
+  {
+   "id": "p116",
+   "gu": [
+    "g231",
+    "g232"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g229",
+   "han": "布射遼丸",
+   "hunum": "베 포 쏠 사 멀 료 탄알 환",
+   "eum": "포사료환",
+   "ko": "여포의 활쏘기와 웅의료의 탄알 놀리기",
+   "rhyme": false,
+   "note": "布는 활 잘 쏜 여포, 遼는 탄알(공) 여러 개를 놀린 웅의료. 여기서부터 재주꾼 이야기.",
+   "src": "ws_trans·ws_kypark(소리 줄 포사료환) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g230",
+   "han": "嵇琴阮嘯",
+   "hunum": "성씨 혜 거문고 금 성씨 완 휘파람 소",
+   "eum": "혜금완소",
+   "ko": "혜강의 거문고와 완적의 휘파람",
+   "rhyme": true,
+   "note": "죽림칠현의 혜강은 거문고, 완적은 휘파람으로 이름났다.",
+   "src": "ws_trans·ws_kypark(소리 줄 혜금완소) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g231",
+   "han": "恬筆倫紙",
+   "hunum": "편안할 념 붓 필 무리 륜 종이 지",
+   "eum": "염필윤지",
+   "ko": "몽염의 붓과 채륜의 종이",
+   "rhyme": false,
+   "note": "몽염은 붓을, 채륜은 종이를 처음 만들었다고 전한다.",
+   "src": "ws_trans·ws_kypark(소리 줄 염필윤지) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g232",
+   "han": "鈞巧任釣",
+   "hunum": "무거울 균 공교할 교 맡을 임 낚을 조",
+   "eum": "균교임조",
+   "ko": "마균의 재주와 임공자의 낚시",
+   "rhyme": true,
+   "note": "鈞은 지남거를 만든 마균, 任은 큰 낚시로 큰 고기를 낚았다는 임공자.",
+   "src": "ws_trans·ws_kypark(소리 줄 균교임조) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c913",
+   "k": "布",
+   "hun": "베",
+   "eum": "포",
+   "hun_std": "베",
+   "strokes": 5,
+   "radical": "巾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "분포",
+     "han": "分布"
+    },
+    {
+     "w": "배포",
+     "han": "配布"
+    },
+    {
+     "w": "공포",
+     "han": "公布"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フ"
+    ],
+    "kun": [
+     "ぬの"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "毛布",
+     "kana": "もうふ",
+     "ko": "담요"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "쏠",
+    "멀",
+    "탄알"
+   ],
+   "distract_eum": [
+    "보",
+    "모",
+    "표"
+   ],
+   "note": "석봉본 「뵈(베) 포」. 이 구에선 사람 — 활 잘 쏜 여포(呂布).",
+   "audio": "hanja/audio/c913.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(뵈 포)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c914",
+   "k": "射",
+   "hun": "쏠",
+   "eum": "사",
+   "hun_std": "쏠",
+   "strokes": 10,
+   "radical": "寸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "발사",
+     "han": "發射"
+    },
+    {
+     "w": "주사",
+     "han": "注射"
+    },
+    {
+     "w": "반사",
+     "han": "反射"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シャ"
+    ],
+    "kun": [
+     "いる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "注射",
+     "kana": "ちゅうしゃ",
+     "ko": "주사"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (사→シャ)",
+   "distract_hun": [
+    "멀",
+    "탄알",
+    "성씨"
+   ],
+   "distract_eum": [
+    "자",
+    "차",
+    "서"
+   ],
+   "note": "석봉본 「ᄡᅩᆯ(쏠) 사」.",
+   "audio": "hanja/audio/c914.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄡᅩᆯ 샤)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c915",
+   "k": "遼",
+   "hun": "멀",
+   "eum": "료",
+   "hun_std": "멀",
+   "strokes": 16,
+   "radical": "辵",
+   "radical_shape": "⻌",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "요원",
+     "han": "遼遠"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "탄알",
+    "성씨",
+    "거문고"
+   ],
+   "distract_eum": [
+    "뇨",
+    "로",
+    "루"
+   ],
+   "note": "옛 글(교육용 밖). 아득히 멀다. 이 구에선 사람 — 탄알(공) 놀리기를 잘한 웅의료(熊宜僚). 遠(멀 원)과 훈이 같다. 정본 僚 → 한국 판본 遼.",
+   "audio": "hanja/audio/c915.mp3",
+   "src": {
+    "hun": "ws_seokbong(멀 료) · wikt 遼(멀다, 나라 이름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻌ 한국 셈 4 + 나머지 12 = 16 (unihan 15 · wikt 16) · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c916",
+   "k": "丸",
+   "hun": "탄알",
+   "eum": "환",
+   "hun_std": "둥글",
+   "strokes": 3,
+   "radical": "丶",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "탄환",
+     "han": "彈丸"
+    },
+    {
+     "w": "환약",
+     "han": "丸藥"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ガン"
+    ],
+    "kun": [
+     "まる",
+     "まるい",
+     "まるめる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "弾丸",
+     "kana": "だんがん",
+     "ko": "탄환"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ·ガ행 (환→ガン)",
+   "distract_hun": [
+    "성씨",
+    "거문고",
+    "휘파람"
+   ],
+   "distract_eum": [
+    "완",
+    "훤",
+    "황"
+   ],
+   "note": "가락은 「탄알 환」(석봉본 「탄ᄌᆞ」 = 탄알 · 둥근 알), 교육용 대표 훈은 「둥글 환」 — 圓(둥글 원)과 훈이 같다.",
+   "audio": "hanja/audio/c916.mp3",
+   "src": {
+    "hun": "ws_seokbong(탄ᄌᆞ 환 — 탄자, 탄알) · edu1800(둥글)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c917",
+   "k": "嵇",
+   "hun": "성씨",
+   "eum": "혜",
+   "hun_std": "성씨",
+   "strokes": 12,
+   "radical": "山",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ケイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 · ㅔ → エイ · ㅎ → カ행 (혜→ケイ)",
+   "distract_hun": [
+    "거문고",
+    "휘파람",
+    "편안할"
+   ],
+   "distract_eum": [
+    "예",
+    "해",
+    "애"
+   ],
+   "note": "옛 글(교육용 밖). 사람 성 — 거문고를 잘 탄 혜강(嵇康). 석봉본 「ᄒᆡ가」는 「혜씨」. 소리는 소리 줄 「혜금완소」를 따름.",
+   "audio": "hanja/audio/c917.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄒᆡ가 해 — 혜씨) · 직접(성씨 — wikt 문서 없음)",
+    "eum": "위키문헌 번역·KYPark 소리 줄 「혜금완소」(석봉 「ᄒᆡ가 ᄒᆡ」) · Unihan 에 kHangul 칸이 없음(12-10)",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c918",
+   "k": "琴",
+   "hun": "거문고",
+   "eum": "금",
+   "hun_std": "거문고",
+   "strokes": 12,
+   "radical": "玉",
+   "radical_shape": "王",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "해금",
+     "han": "奚琴"
+    },
+    {
+     "w": "풍금",
+     "han": "風琴"
+    },
+    {
+     "w": "금슬",
+     "han": "琴瑟"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キン"
+    ],
+    "kun": [
+     "こと"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "木琴",
+     "kana": "もっきん",
+     "ko": "실로폰"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (금→キン)",
+   "distract_hun": [
+    "성씨",
+    "휘파람",
+    "편안할"
+   ],
+   "distract_eum": [
+    "김",
+    "근",
+    "긍"
+   ],
+   "audio": "hanja/audio/c918.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(거믄고 금)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c919",
+   "k": "阮",
+   "hun": "성씨",
+   "eum": "완",
+   "hun_std": "성씨",
+   "strokes": 7,
+   "radical": "阜",
+   "radical_shape": "⻖",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ゲン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (완→ゲン)",
+   "distract_hun": [
+    "휘파람",
+    "편안할",
+    "붓"
+   ],
+   "distract_eum": [
+    "환",
+    "왕",
+    "훤"
+   ],
+   "note": "옛 글(교육용 밖). 사람 성 — 휘파람을 잘 분 완적(阮籍). 같은 구 嵇(성씨 혜)와 훈이 같다.",
+   "audio": "hanja/audio/c919.mp3",
+   "src": {
+    "hun": "ws_seokbong(완가 완 — 완씨) · wikt 阮(성씨, 나라 이름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻖ 한국 셈 3 + 나머지 4 = 7 (unihan 6 · wikt 7) · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c920",
+   "k": "嘯",
+   "hun": "휘파람",
+   "eum": "소",
+   "hun_std": "휘파람",
+   "strokes": 16,
+   "radical": "口",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ショウ",
+     "シツ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "편안할",
+    "붓",
+    "무리"
+   ],
+   "distract_eum": [
+    "조",
+    "초",
+    "수"
+   ],
+   "note": "옛 글(교육용 밖). 휘파람(을 불다) · 읊조리다.",
+   "audio": "hanja/audio/c920.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄑᆞ람 소 — 휘파람) · wikt 嘯(휘파람 불다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c921",
+   "k": "恬",
+   "hun": "편안할",
+   "eum": "념",
+   "hun_std": "편안할",
+   "eum_in_verse": "염",
+   "strokes": 9,
+   "radical": "心",
+   "radical_shape": "忄",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "テン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅁ받침 → ン (념→テン)",
+   "distract_hun": [
+    "붓",
+    "무리",
+    "종이"
+   ],
+   "distract_eum": [
+    "렴",
+    "남",
+    "년"
+   ],
+   "note": "옛 글(교육용 밖). 이 구에선 사람 — 붓을 처음 만들었다는 진나라 장수 몽염(蒙恬). 본뜻은 마음이 편안하고 고요함. 낱말 첫머리에선 「염」.",
+   "audio": "hanja/audio/c921.mp3",
+   "src": {
+    "hun": "ws_seokbong(안졍 념 — 안정, 편안) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "unihan · 부수+나머지 획 · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c922",
+   "k": "筆",
+   "hun": "붓",
+   "eum": "필",
+   "hun_std": "붓",
+   "strokes": 12,
+   "radical": "竹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "필기",
+     "han": "筆記"
+    },
+    {
+     "w": "연필",
+     "han": "鉛筆"
+    },
+    {
+     "w": "수필",
+     "han": "隨筆"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒツ"
+    ],
+    "kun": [
+     "ふで"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "鉛筆",
+     "kana": "えんぴつ",
+     "ko": "연필"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (필→ヒツ)",
+   "distract_hun": [
+    "무리",
+    "종이",
+    "무거울"
+   ],
+   "distract_eum": [
+    "밀",
+    "픽",
+    "피"
+   ],
+   "note": "석봉본 「붇(붓) 필」.",
+   "audio": "hanja/audio/c922.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(붇 필)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c923",
+   "k": "倫",
+   "hun": "무리",
+   "eum": "륜",
+   "hun_std": "인륜",
+   "eum_in_verse": "윤",
+   "strokes": 10,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "윤리",
+     "han": "倫理"
+    },
+    {
+     "w": "인륜",
+     "han": "人倫"
+    },
+    {
+     "w": "불륜",
+     "han": "不倫"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "倫理",
+     "kana": "りんり",
+     "ko": "윤리"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (륜→リン)",
+   "distract_hun": [
+    "종이",
+    "무거울",
+    "공교할"
+   ],
+   "distract_eum": [
+    "론",
+    "륭",
+    "논"
+   ],
+   "note": "가락은 석봉본 「믈(뭇 · 무리) 륜」, 교육용 대표 훈은 「인륜 륜」. 이 구에선 사람 — 종이를 만든 채륜(蔡倫). 낱말 첫머리에선 「윤」.",
+   "audio": "hanja/audio/c923.mp3",
+   "src": {
+    "hun": "ws_seokbong(믈 륜 — 뭇, 무리) · edu1800(인륜)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c924",
+   "k": "紙",
+   "hun": "종이",
+   "eum": "지",
+   "hun_std": "종이",
+   "strokes": 10,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "편지",
+     "han": "便紙"
+    },
+    {
+     "w": "지폐",
+     "han": "紙幣"
+    },
+    {
+     "w": "한지",
+     "han": "韓紙"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [
+     "かみ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "手紙",
+     "kana": "てがみ",
+     "ko": "편지"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (지→シ)",
+   "distract_hun": [
+    "무거울",
+    "공교할",
+    "맡을"
+   ],
+   "distract_eum": [
+    "치",
+    "시",
+    "직"
+   ],
+   "note": "석봉본 「죠ᄒᆡ(종이) 지」.",
+   "audio": "hanja/audio/c924.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(죠ᄒᆡ 지)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c925",
+   "k": "鈞",
+   "hun": "무거울",
+   "eum": "균",
+   "hun_std": "무거울",
+   "strokes": 12,
+   "radical": "金",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "キン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (균→キン)",
+   "distract_hun": [
+    "공교할",
+    "맡을",
+    "낚을"
+   ],
+   "distract_eum": [
+    "곤",
+    "군",
+    "공"
+   ],
+   "note": "옛 글(교육용 밖). 서른 근의 무게 · 무겁다. 이 구에선 사람 — 지남거를 만든 마균(馬鈞). 重(무거울 중)과 훈이 같다.",
+   "audio": "hanja/audio/c925.mp3",
+   "src": {
+    "hun": "ws_seokbong(므거울 균 — 무거울) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c926",
+   "k": "巧",
+   "hun": "공교할",
+   "eum": "교",
+   "hun_std": "공교할",
+   "strokes": 5,
+   "radical": "工",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "정교",
+     "han": "精巧"
+    },
+    {
+     "w": "기교",
+     "han": "技巧"
+    },
+    {
+     "w": "교묘",
+     "han": "巧妙"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [
+     "たくみ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "精巧",
+     "kana": "せいこう",
+     "ko": "정교"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "맡을",
+    "낚을",
+    "베"
+   ],
+   "distract_eum": [
+    "고",
+    "구",
+    "규"
+   ],
+   "note": "「공교하다」 = 솜씨가 재치 있고 교묘하다. 석봉본은 「공굣(공교) 교」.",
+   "audio": "hanja/audio/c926.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(공굣 교)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c927",
+   "k": "任",
+   "hun": "맡을",
+   "eum": "임",
+   "hun_std": "맡길",
+   "strokes": 6,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "책임",
+     "han": "責任"
+    },
+    {
+     "w": "임무",
+     "han": "任務"
+    },
+    {
+     "w": "담임",
+     "han": "擔任"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ニン"
+    ],
+    "kun": [
+     "まかせる",
+     "まかす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "責任",
+     "kana": "せきにん",
+     "ko": "책임"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (임→ニン)",
+   "distract_hun": [
+    "낚을",
+    "베",
+    "쏠"
+   ],
+   "distract_eum": [
+    "음",
+    "인",
+    "잉"
+   ],
+   "note": "가락은 석봉본 「맛들(맡을) 임」, 교육용 대표 훈은 「맡길 임」. 이 구에선 사람 — 낚시를 잘한 임공자(任公子).",
+   "audio": "hanja/audio/c927.mp3",
+   "src": {
+    "hun": "ws_seokbong(맛들 임 — 맡을) · edu1800(맡길)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c928",
+   "k": "釣",
+   "hun": "낚을",
+   "eum": "조",
+   "hun_std": "낚을",
+   "strokes": 11,
+   "radical": "金",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "조어",
+     "han": "釣魚"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョウ"
+    ],
+    "kun": [
+     "つる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "釣り",
+     "kana": "つり",
+     "ko": "낚시"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "베",
+    "쏠",
+    "멀"
+   ],
+   "distract_eum": [
+    "소",
+    "초",
+    "주"
+   ],
+   "note": "교육용 밖. 낚시로 고기를 낚다.",
+   "audio": "hanja/audio/c928.mp3",
+   "src": {
+    "hun": "ws_seokbong(랏ᄭᆞᆯ 조 — 낚을) · wikt 釣(낚시)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

@@ -41,6 +41,11 @@ button:disabled{opacity:.45;cursor:default}
 #stGu{display:flex;flex-direction:column;gap:6px}
 .guline{font-size:34px;letter-spacing:6px;color:#fff}.guline small{display:block;font-size:14px;letter-spacing:0;color:var(--sub);font-family:"DotGothic16",system-ui,sans-serif}
 #stInfo{font-size:16px;line-height:1.5}#stInfo b{font-weight:normal;color:var(--gold)}
+/* 단계 고르기(12-10 사용자: 「천자문 학습 단계는 랜덤으로 선택 가능해야 돼」) — 1~63 아무 단계나 · 🎲 */
+#stPickRow{display:flex;gap:8px}#stPickRow button{flex:1;min-height:44px;font-size:15px}
+#stPick{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#stPick button{min-height:40px;height:40px;padding:0;font-size:14px;border-width:2px;border-radius:8px}
+#stPick button.done{background:var(--go);color:#fff}#stPick button.half{box-shadow:inset 0 -6px 0 var(--go)}#stPick button.now{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 /* 구 듣기 */
 #lBody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
 #lChars{display:flex;gap:8px}
@@ -103,7 +108,9 @@ button:disabled{opacity:.45;cursor:default}
  <section id="start" class="scr" hidden>
   <div class="top"><button class="x" id="sHome">← 홈</button><span class="ttl">천자문 · 글자 카드</span></div>
   <h1 id="stTitle"></h1>
-  <div id="stBody"><div id="stGu"></div><div id="stInfo"></div></div>
+  <div id="stBody"><div id="stGu"></div><div id="stInfo"></div>
+   <div id="stPickRow"><button id="stPickT">단계 고르기 ▾</button><button id="stRand">🎲 아무 단계나</button></div>
+   <div id="stPick" hidden></div></div>
   <button class="mainb go" id="stGo">시작</button>
  </section>
  <section id="listen" class="scr" hidden>
@@ -239,7 +246,7 @@ async function runRound(){
  if(bc){await ask(bc,RD.bonusT==='kw'?5:6,{bonus:true});if(!alive())return}
  G.met=true;finish()}
 function learn(c){const r=crec(c.id);if(!(r.s>=1)){r.s=1;r.at=today();r.due=addDay(today(),1)}save()}
-function finish(){RID++;const d=REC.days[DAY]||(REC.days[DAY]={});if(G.met)d[PART]=today();REC.day=Math.max(REC.day|0,DAY);save();showResult()}
+function finish(){RID++;const d=REC.days[DAY]||(REC.days[DAY]={});if(G.met)d[PART]=today();if(G.met&&D.pairs.length<2)d.pm=d.am;REC.day=Math.max(REC.day|0,DAY);save();showResult()}
 
 // ── 구 듣기: 글자 4개가 차례로 불 켜지며 소리(소리 없으면 0.7초 박자)
 function listen(g){
@@ -350,7 +357,7 @@ function showResult(){
  show('result');for(const e of document.querySelectorAll('.pop'))e.remove();
  $('rHead').textContent=`${DAY}단계 · ${partName(PART)} · 결과`;
  const dayIds=D.chars.map(c=>c.id),todayN=dayIds.filter(id=>REC.c[id]&&REC.c[id].s>=1).length;
- $('rBig').innerHTML=`이 단계 16자 중 <b>${todayN}자</b>`;
+ $('rBig').innerHTML=`이 단계 ${D.chars.length}자 중 <b>${todayN}자</b>`;
  $('rChars').innerHTML=RD.cs.map(c=>`<span class="${G.learned.includes(c)?'':'rev'}">${esc(c.k)}</span>`).join('');
  drawSheet();
  const d=REC.days[DAY]||{},allN=Object.values(REC.c).filter(r=>r.s>=1).length;
@@ -358,7 +365,7 @@ function showResult(){
   `앞 쌍 ${d.am?'✓':'○'} · 뒤 쌍 ${d.pm?'✓':'○'} · 지금까지 <b>${allN}/1000자</b><br>`+
   `<span class="sub">하루 양 제한 없이 원하는 만큼 이어서 해요 · 권장 속도는 하루 16자(두 달이면 1000자)</span>`;
  const go=$('rGo');
- if(PART==='am'){go.textContent='바로 이어서 · 뒤 쌍 ▶';go.onclick=()=>{location.href=`hanja.html?day=${DAY}&part=pm`}}
+ if(PART==='am'&&D.pairs.length>1){go.textContent='바로 이어서 · 뒤 쌍 ▶';go.onclick=()=>{location.href=`hanja.html?day=${DAY}&part=pm`}}
  else if(DAY>=MAXDAY){go.textContent='천자문 끝! 홈으로 ▶';go.onclick=()=>{location.href='home.html'}}
  else{go.textContent=`바로 이어서 · ${DAY+1}단계 ▶`;go.onclick=()=>{location.href=`hanja.html?day=${DAY+1}&part=am`};   // 다음 단계 자료가 아직 없으면 알려 줌
   if(!SHOT)fetch(dayFile(DAY+1),{method:'HEAD',cache:'no-cache'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{go.textContent=`${DAY+1}단계 글자는 준비 중 · 처음부터 다시 ▶`;go.onclick=()=>{location.href='hanja.html?day=1&part=am'}})}
@@ -366,6 +373,12 @@ function showResult(){
 
 function quit(){if(!RD||!G)return;finish()}
 for(const b of document.querySelectorAll('.qx'))b.onclick=e=>{e.stopPropagation();quit()};
+// 단계 고르기: 63칸(✓ 앞·뒤 쌍 다 함 · 반쯤 = 한 쪽만) · 🎲 = 아직 안 끝난 단계 중 아무거나(다 끝났으면 전체에서)
+const goDay=d=>{location.href=`hanja.html?day=${d}&part=${REC.days[d]&&REC.days[d].am&&!REC.days[d].pm?'pm':'am'}`};
+function drawPick(){const box=$('stPick');box.innerHTML='';for(let d=1;d<=MAXDAY;d++){const r=REC.days[d]||{},b=document.createElement('button');b.textContent=d;
+ b.className=(r.am&&r.pm?'done':r.am||r.pm?'half':'')+(d===DAY?' now':'');b.onclick=()=>goDay(d);box.appendChild(b)}}
+$('stPickT').onclick=()=>{const b=$('stPick');b.hidden=!b.hidden;if(!b.hidden){drawPick();b.scrollIntoView({block:'nearest'})}};
+$('stRand').onclick=()=>{const all=Array.from({length:MAXDAY},(_,i)=>i+1).filter(d=>d!==DAY),left=all.filter(d=>!(REC.days[d]&&REC.days[d].am&&REC.days[d].pm));const L=left.length?left:all;goDay(L[Math.random()*L.length|0])};
 $('stGo').onclick=()=>{AC();for(const c of [...RD.prev,...RD.cs])loadBuf(c);runRound()};
 $('sHome').onclick=()=>{location.href='home.html'};
 addEventListener('keydown',e=>{if(e.repeat)return;const v=document.querySelector('.scr:not([hidden])');if(!v)return;
@@ -385,6 +398,7 @@ fetch(dayFile(DAY),{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()
  D=d;for(const c of d.chars)CH[c.id]=c;
  for(const p of d.pairs)p.gu=(p.gu||[]).map(g=>typeof g==='string'?(d.gu||[]).find(x=>x.id===g):g).filter(Boolean);   // 실제 파일: pairs[].gu = ["g1","g2"]
  if(!d.pairs||!d.pairs.length)throw 0;
+ if(d.pairs.length<2)PART='am';   // 63단계(焉哉乎也)는 쌍 하나 · 구 2개 · 8자 — 뒤 쌍 판 없음
  if(SHOT)return shotScene(SHOT);openStart()
 }).catch(()=>{$('app').innerHTML=`<p style="padding:24px;line-height:1.6">${DAY}단계 글자는 아직 준비 중이에요.<br><span class="sub">${dayFile(DAY)}</span><br><br><a href="hanja.html?day=1&part=am" style="color:#f2c94c">1단계부터 다시 ▶</a></p>`});
 </script>

@@ -1,0 +1,912 @@
+{
+ "set": "cjm",
+ "day": 44,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p87",
+   "gu": [
+    "g173",
+    "g174"
+   ]
+  },
+  {
+   "id": "p88",
+   "gu": [
+    "g175",
+    "g176"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g173",
+   "han": "聆音察理",
+   "hunum": "들을 령 소리 음 살필 찰 다스릴 리",
+   "eum": "영음찰리",
+   "ko": "소리를 듣고 이치를 살피며",
+   "rhyme": false,
+   "note": "말소리를 듣고 그 속의 이치를 헤아림.",
+   "src": "ws_trans·ws_kypark(소리 줄 영음찰리) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g174",
+   "han": "鑑貌辨色",
+   "hunum": "거울 감 모양 모 분별할 변 빛 색",
+   "eum": "감모변색",
+   "ko": "모습을 보고 낯빛을 가린다",
+   "rhyme": true,
+   "note": "얼굴 모습과 낯빛을 보고 마음을 알아챔.",
+   "src": "ws_trans·ws_kypark(소리 줄 감모변색) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g175",
+   "han": "貽厥嘉猷",
+   "hunum": "줄 이 그 궐 기릴 가 꾀 유",
+   "eum": "이궐가유",
+   "ko": "그 좋은 꾀(가르침)를 남겨 주니",
+   "rhyme": false,
+   "note": "嘉猷는 훌륭한 꾀 · 좋은 가르침. 후손에게 물려줌.",
+   "src": "ws_trans·ws_kypark(소리 줄 이궐가유) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g176",
+   "han": "勉其祗植",
+   "hunum": "힘쓸 면 그 기 공경 지 심을 식",
+   "eum": "면기지식",
+   "ko": "공경히 (덕을) 심도록 힘쓰라",
+   "rhyme": true,
+   "note": "祗植은 삼가 받들어 (덕을) 심음.",
+   "src": "ws_trans·ws_kypark(소리 줄 면기지식) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c689",
+   "k": "聆",
+   "hun": "들을",
+   "eum": "령",
+   "hun_std": "들을",
+   "eum_in_verse": "영",
+   "strokes": 11,
+   "radical": "耳",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "レイ",
+     "リョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → イ (령→レイ)",
+   "distract_hun": [
+    "소리",
+    "살필",
+    "다스릴"
+   ],
+   "distract_eum": [
+    "녕",
+    "랑",
+    "량"
+   ],
+   "note": "옛 글(교육용 밖). 귀 기울여 듣다. 聽(들을 청)·聞(들을 문)과 훈이 같다.",
+   "audio": "hanja/audio/c689.mp3",
+   "src": {
+    "hun": "ws_seokbong(드ᄅᆞᆯ 령 — 들을) · wikt 聆(듣다)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c690",
+   "k": "音",
+   "hun": "소리",
+   "eum": "음",
+   "hun_std": "소리",
+   "strokes": 9,
+   "radical": "音",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "음악",
+     "han": "音樂"
+    },
+    {
+     "w": "발음",
+     "han": "發音"
+    },
+    {
+     "w": "소음",
+     "han": "騷音"
+    }
+   ],
+   "ja": {
+    "on": [
+     "オン",
+     "イン"
+    ],
+    "kun": [
+     "おと",
+     "ね"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "音楽",
+     "kana": "おんがく",
+     "ko": "음악"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (음→オン)",
+   "distract_hun": [
+    "살필",
+    "다스릴",
+    "거울"
+   ],
+   "distract_eum": [
+    "흠",
+    "임",
+    "은"
+   ],
+   "note": "聲(소리 성)과 훈이 같다.",
+   "audio": "hanja/audio/c690.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(소ᄅᆡ 음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c691",
+   "k": "察",
+   "hun": "살필",
+   "eum": "찰",
+   "hun_std": "살필",
+   "strokes": 14,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "관찰",
+     "han": "觀察"
+    },
+    {
+     "w": "경찰",
+     "han": "警察"
+    },
+    {
+     "w": "고찰",
+     "han": "考察"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サツ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "警察",
+     "kana": "けいさつ",
+     "ko": "경찰"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (찰→サツ)",
+   "distract_hun": [
+    "다스릴",
+    "거울",
+    "모양"
+   ],
+   "distract_eum": [
+    "살",
+    "철",
+    "착"
+   ],
+   "audio": "hanja/audio/c691.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄉᆞᆯ필 찰)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c692",
+   "k": "理",
+   "hun": "다스릴",
+   "eum": "리",
+   "hun_std": "다스릴",
+   "strokes": 11,
+   "radical": "玉",
+   "radical_shape": "王",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "이유",
+     "han": "理由"
+    },
+    {
+     "w": "이해",
+     "han": "理解"
+    },
+    {
+     "w": "원리",
+     "han": "原理"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "理由",
+     "kana": "りゆう",
+     "ko": "이유"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (리→リ)",
+   "distract_hun": [
+    "거울",
+    "모양",
+    "분별할"
+   ],
+   "distract_eum": [
+    "니",
+    "닉",
+    "륵"
+   ],
+   "note": "이 구에선 「이치」. 낱말 첫머리에선 「이」.",
+   "audio": "hanja/audio/c692.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(다ᄉᆞ릴 리)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c693",
+   "k": "鑑",
+   "hun": "거울",
+   "eum": "감",
+   "hun_std": "거울",
+   "strokes": 22,
+   "radical": "金",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "감상",
+     "han": "鑑賞"
+    },
+    {
+     "w": "감정",
+     "han": "鑑定"
+    },
+    {
+     "w": "귀감",
+     "han": "龜鑑"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン"
+    ],
+    "kun": [
+     "かんがみる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "鑑賞",
+     "kana": "かんしょう",
+     "ko": "감상"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (감→カン)",
+   "distract_hun": [
+    "모양",
+    "분별할",
+    "빛"
+   ],
+   "distract_eum": [
+    "검",
+    "겸",
+    "간"
+   ],
+   "note": "석봉본 「거우루(거울) 감」. 이 구에선 「비추어 보다 · 살피다」. 정본 鑒 → 한국 정자 鑑.",
+   "audio": "hanja/audio/c693.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(거우루 감)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c694",
+   "k": "貌",
+   "hun": "모양",
+   "eum": "모",
+   "hun_std": "모양",
+   "strokes": 14,
+   "radical": "豸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "외모",
+     "han": "外貌"
+    },
+    {
+     "w": "면모",
+     "han": "面貌"
+    },
+    {
+     "w": "전모",
+     "han": "全貌"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ボウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "全貌",
+     "kana": "ぜんぼう",
+     "ko": "전모"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "분별할",
+    "빛",
+    "줄"
+   ],
+   "distract_eum": [
+    "보",
+    "포",
+    "묘"
+   ],
+   "note": "석봉본은 「양ᄌᆞᆺ(모습) 모」. 形(모양 형)과 훈이 같다.",
+   "audio": "hanja/audio/c694.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(양ᄌᆞᆮ 모)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c695",
+   "k": "辨",
+   "hun": "분별할",
+   "eum": "변",
+   "hun_std": "분별할",
+   "strokes": 16,
+   "radical": "辛",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "변별",
+     "han": "辨別"
+    },
+    {
+     "w": "변명",
+     "han": "辨明"
+    },
+    {
+     "w": "변상",
+     "han": "辨償"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ベン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "弁",
+    "word": {
+     "jp": "弁別",
+     "kana": "べんべつ",
+     "ko": "변별"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (변→ベン)",
+   "distract_hun": [
+    "빛",
+    "줄",
+    "그"
+   ],
+   "distract_eum": [
+    "면",
+    "편",
+    "반"
+   ],
+   "note": "석봉본 「ᄀᆞᆯᄒᆡᆯ(가를 · 분별할) 변」. 일본 글자는 弁(辯·瓣과 한 글자로 합침).",
+   "audio": "hanja/audio/c695.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄀᆞᆯᄒᆡᆯ 변)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 弁 ← 辨) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c696",
+   "k": "色",
+   "hun": "빛",
+   "eum": "색",
+   "hun_std": "빛",
+   "strokes": 6,
+   "radical": "色",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "색채",
+     "han": "色彩"
+    },
+    {
+     "w": "안색",
+     "han": "顔色"
+    },
+    {
+     "w": "특색",
+     "han": "特色"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショク",
+     "シキ"
+    ],
+    "kun": [
+     "いろ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "景色",
+     "kana": "けしき",
+     "ko": "경치"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (색→ショク)",
+   "distract_hun": [
+    "줄",
+    "그",
+    "기릴"
+   ],
+   "distract_eum": [
+    "책",
+    "새",
+    "재"
+   ],
+   "note": "光(빛 광)과 훈이 같다. 이 구에선 「낯빛」.",
+   "audio": "hanja/audio/c696.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(빗 ᄉᆡᆨ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c697",
+   "k": "貽",
+   "hun": "줄",
+   "eum": "이",
+   "hun_std": "끼칠",
+   "strokes": 12,
+   "radical": "貝",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "イ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 그대로 (이→イ)",
+   "distract_hun": [
+    "그",
+    "기릴",
+    "꾀"
+   ],
+   "distract_eum": [
+    "히",
+    "의",
+    "익"
+   ],
+   "note": "옛 글(교육용 밖). 남겨 주다 · 물려주다. 給(줄 급)과 가락 훈이 같다.",
+   "audio": "hanja/audio/c697.mp3",
+   "src": {
+    "hun": "ws_seokbong(줄 이) · wikt 貽(주다, 끼치다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c698",
+   "k": "厥",
+   "hun": "그",
+   "eum": "궐",
+   "hun_std": "그",
+   "strokes": 12,
+   "radical": "厂",
+   "edu": true,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "クツ",
+     "ケツ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄹ받침 → ツ (궐→クツ)",
+   "distract_hun": [
+    "기릴",
+    "꾀",
+    "힘쓸"
+   ],
+   "distract_eum": [
+    "괄",
+    "곽",
+    "괵"
+   ],
+   "note": "옛 글의 「그(사람 · 것)」. 같은 단계 其(그 기)와 훈이 같다. 오늘 쓰는 한자어 낱말은 거의 없다.",
+   "audio": "hanja/audio/c698.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(그 궐)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c699",
+   "k": "嘉",
+   "hun": "기릴",
+   "eum": "가",
+   "hun_std": "기릴",
+   "alt": "아름다울 가 — 석봉본 새김 · 佳(아름다울 가)와 같아 뒤로",
+   "strokes": 14,
+   "radical": "口",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "가상",
+     "han": "嘉尙"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (가→カ)",
+   "distract_hun": [
+    "꾀",
+    "힘쓸",
+    "그"
+   ],
+   "distract_eum": [
+    "거",
+    "각",
+    "갹"
+   ],
+   "note": "옛 글(교육용 밖). 좋다 · 기리다(칭찬하다). 석봉본은 「아름다울 가」인데 59단계 佳(아름다울 가)와 훈음이 똑같아 「기릴 가」로 적는다(가상하다 嘉尙).",
+   "audio": "hanja/audio/c699.mp3",
+   "src": {
+    "hun": "ws_seokbong(아ᄅᆞᆷ다올 가 — 아름다울) · wikt 嘉(아름답다) · 직접(기릴 — 佳 아름다울 가와 가름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c700",
+   "k": "猷",
+   "hun": "꾀",
+   "eum": "유",
+   "hun_std": "꾀",
+   "strokes": 13,
+   "radical": "犬",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ユウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "힘쓸",
+    "그",
+    "공경"
+   ],
+   "distract_eum": [
+    "휴",
+    "오",
+    "요"
+   ],
+   "note": "옛 글(교육용 밖). 좋은 계책 · 가르침. 嘉猷는 훌륭한 꾀. 策(꾀 책)과 훈이 같다.",
+   "audio": "hanja/audio/c700.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄭᅬ 유 — 꾀) · 직접(wikt 문서 없음)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c701",
+   "k": "勉",
+   "hun": "힘쓸",
+   "eum": "면",
+   "hun_std": "힘쓸",
+   "strokes": 9,
+   "radical": "力",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "근면",
+     "han": "勤勉"
+    },
+    {
+     "w": "면학",
+     "han": "勉學"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ベン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "勉強",
+     "kana": "べんきょう",
+     "ko": "공부"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (면→ベン)",
+   "distract_hun": [
+    "그",
+    "공경",
+    "심을"
+   ],
+   "distract_eum": [
+    "변",
+    "편",
+    "만"
+   ],
+   "note": "務(힘쓸 무)와 훈이 같다. 일본어 勉強은 「공부」.",
+   "audio": "hanja/audio/c701.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(힘ᄡᅳᆯ 면)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c702",
+   "k": "其",
+   "hun": "그",
+   "eum": "기",
+   "hun_std": "그",
+   "strokes": 8,
+   "radical": "八",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "기타",
+     "han": "其他"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キ",
+     "ギ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (기→キ)",
+   "distract_hun": [
+    "공경",
+    "심을",
+    "들을"
+   ],
+   "distract_eum": [
+    "끽",
+    "극",
+    "길"
+   ],
+   "note": "같은 단계 厥(그 궐)과 훈이 같다. 오늘 쓰는 낱말은 기타(其他) 정도.",
+   "audio": "hanja/audio/c702.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(그 기)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c703",
+   "k": "祗",
+   "hun": "공경",
+   "eum": "지",
+   "hun_std": "공경할",
+   "strokes": 10,
+   "radical": "示",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (지→シ)",
+   "distract_hun": [
+    "심을",
+    "들을",
+    "소리"
+   ],
+   "distract_eum": [
+    "식",
+    "치",
+    "시"
+   ],
+   "note": "옛 글(교육용 밖). 삼가 받들다. 敬(공경 경)과 훈이 같다. 祇(땅귀신 기)와 모양이 닮았다.",
+   "audio": "hanja/audio/c703.mp3",
+   "src": {
+    "hun": "ws_seokbong(공경 지) · wikt 祗(공경하다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=10」 · 부수+나머지 획 (unihan 9 = 중국식)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c704",
+   "k": "植",
+   "hun": "심을",
+   "eum": "식",
+   "hun_std": "심을",
+   "strokes": 12,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "식물",
+     "han": "植物"
+    },
+    {
+     "w": "이식",
+     "han": "移植"
+    },
+    {
+     "w": "식목",
+     "han": "植木"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショク"
+    ],
+    "kun": [
+     "うえる",
+     "うわる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "植物",
+     "kana": "しょくぶつ",
+     "ko": "식물"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (식→ショク)",
+   "distract_hun": [
+    "들을",
+    "소리",
+    "살필"
+   ],
+   "distract_eum": [
+    "지",
+    "직",
+    "칙"
+   ],
+   "note": "석봉본 「시믈(심을) 식」. 稼(심을 가)와 훈이 같다. 이 구에선 「(덕을) 세우다」.",
+   "audio": "hanja/audio/c704.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(시믈 식)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}
