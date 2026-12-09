@@ -186,7 +186,64 @@ function frame(sc,key,pose,mouth,rk){rk=rk||{};const who=rk.who||'me';let [b,sw]
  return frameOf(key,b,sc&&sc.tool?sw:null,{who,shift,phone:!!(sc&&sc.phone),mouth:!!mouth,bare:!!rk.bare})}
 function bg(g,G,sc){const pl=PLACES[sc.place];if(!pl)return false;g.save();g.imageSmoothingEnabled=false;pl.draw(g,G,{time:sc.time});g.restore();return true}
 
+// ═════════ 뒷모습(원근 랠리 · 카메라가 주인공 뒤 약간 위 · 12-09) ═════════
+// 게임 중 = 뒤통수와 옆얼굴 윤곽만(눈코입 없음) · 쉬거나 끝나면 엔진이 정면(frame)으로. 격자는 정면과 같은 12×18(발 = 18줄 · 몸 가운데 = 6칸 왼끝).
+// 그리는 기준은 dir=1(오른쪽을 봄 = 라켓 팔이 화면 오른쪽) · dir=-1 은 통째로 좌우 뒤집음.
+// 글자: h 머리 · H 머리 빛 · n 머리 그늘 · s 살 · c 옷 · C 옷 그늘 · a 장식 · A 장식 그늘 · d 아래옷 · b 신 · 그 밖은 캐릭터 팔레트
+const BK_BODY=[
+"...kkkkkk...","..khhHHhhk..",".khHHhhhhhk.",".khhhhhhhhk.",".khhhhhhhhk.",".khhhhhhhhk.",
+".knhhhhhhnk.","..knnnnnnk..","...kkkkkk...","..kccccCck..",".kcccccccCk.",".kscccccCCk.",
+"..kddddddk..","..kddkkddk..","..kbbkkbbk..","..kkk..kkk.."];
+const BK_LEGS_WIDE=[".kddddddddk.",".kddk..kddk.",".kbbk..kbbk.",".kkkk..kkkk."];
+// 캐릭터별 뒷모습 고침(줄 번호 = 위 2줄 포함 0~17) · fx(set,add,pose) = 자세 따라 붙는 것(머리띠 꼬리 · 꼬리 · 땋은 머리)
+const BACK={
+ haru:{rows:{5:".kaaaaaaaak."},fx:(set,add,p)=>{set(4,5,'A');set(5,5,'A');   // 머리띠 뒤 매듭(가운데) + 꼬리 두 가닥: 기다림 = 늘어짐 · 휘두름 = 바깥으로 휙 · 따라 = 더 높이
+  if(p==='ready'){set(3,6,'a');set(2,7,'a');set(4,6,'A');set(3,7,'A')}
+  else if(p==='swing'){set(3,6,'a');set(2,6,'a');add(0,6,'a');add(-1,6,'a');add(-1,7,'A')}
+  else{set(3,5,'A');set(2,4,'a');add(0,4,'a');add(-1,3,'a');add(-1,4,'A')}}},
+ tama:{rows:{11:"..kaaaaaak..",12:".kcaaaaaaCk."},fx:(set,add,p)=>{   // 세일러 깃 뒤판(흰) · 고양이 꼬리(허리에서 바깥으로 · 휘두르면 반대로 튐)
+  if(p==='follow'){add(1,14,'h');add(0,13,'h');add(-1,12,'h');add(-1,11,'a')}else{add(1,14,'h');add(0,14,'h');add(-1,13,'h');add(-1,12,'a')}}},
+ yuki:{rows:{},fx:(set,add,p)=>{   // 뒤로 묶은 긴 머리(빨간 끈) — 휘두르면 바깥으로 살짝
+  const dx=p==='ready'?0:-1;set(5,10,'h');set(6,10,'h');for(const [j,ch] of [[11,'a'],[12,'h'],[13,'n']]){set(5+dx,j,ch);set(6+dx,j,ch)}}},   // 옆 외곽선 없이(흰 옷 위 바둑판 방지) · 끈 = 리본 빨강
+ aka:{rows:{11:".kcacccaCCk.",12:"..kdaddadk.."},fx:()=>{}},   // 범 무늬(옷 · 아래옷)
+};
+// 자세 표: 오른팔 칸(c) · 손(s) · 얼굴 옆선(side: 2 = 볼·귀 · 1 = 귀만 · 0 = 없음) · 몸통 좁힘(narrow = 몸이 안쪽으로 돎) · 왼손 · 다리
+const BK_POSE={
+ ready: {arm:[[10,12],[11,13]],hand:[12,14],side:2,legs:'wide',left:[[2,13]]},           // 라켓을 아래 뒤로 · 공 오는 쪽(오른쪽)을 봄
+ swing: {arm:[[10,11],[11,11],[12,10]],hand:[13,9],side:1,legs:'wide',narrow:1,left:[]},   // 아래에서 위로 휘두르는 중: 팔이 옆으로 올라옴 · 왼손은 몸 앞(안 보임)
+ follow:{arm:[[10,10],[11,9],[11,8],[11,7]],hand:[11,6],side:0,narrow:1,left:[[1,13],[0,12]]},    // 휘두른 뒤: 팔이 머리 옆 위로 · 왼팔은 뒤로 벌려 균형
+};
+const BX=3,BY=1,BW=BX+12+4,BH=BY+19;
+function mixC(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+const bkCache=new Map();
+function backFrame(char,pose){const ck=char+'|'+pose;if(bkCache.has(ck))return bkCache.get(ck);
+ const B=BACK[char],c=typeof CH!=='undefined'&&CH[char],P=BK_POSE[pose];if(!B||!c||!P){bkCache.set(ck,null);return null}
+ let R=c.top.concat(BK_BODY).map((r,j)=>(B.rows[j]||r).split(''));
+ if(P.legs==='wide')for(let j=0;j<4;j++)R[14+j]=BK_LEGS_WIDE[j].split('');
+ const G=[];for(let j=0;j<BH;j++)G.push(Array(BW).fill('.'));R.forEach((row,j)=>row.forEach((ch,i)=>{G[j+BY][i+BX]=ch}));
+ const added=[],set=(i,j,ch)=>{const a=i+BX,b=j+BY;if(a>=0&&b>=0&&a<BW&&b<BH)G[b][a]=ch},add=(i,j,ch)=>{set(i,j,ch);added.push([i+BX,j+BY])};
+ // 옆얼굴 윤곽(오른쪽 끝 · 눈코입 없음): 귀 하나 + 볼 선
+ if(P.side>=1){set(9,7,'s');set(9,8,'p')}
+ if(P.side>=2){set(9,9,'s');set(8,9,'s')}
+ if(P.narrow){for(const j of [11,12,13])set(9,j,'C');set(10,12,'k');set(10,13,'k')}
+ B.fx(set,add,pose);
+ // 오른팔(라켓 팔) · 왼손
+ set(9,13,'C');for(const [i,j] of P.arm)add(i,j,'c');add(P.hand[0],P.hand[1],'s');
+ if(!P.left.length)set(2,13,'c');else for(const [i,j] of P.left){add(i,j,i===P.left[P.left.length-1][0]&&j===P.left[P.left.length-1][1]?'s':'c')}
+ for(const [a,b] of added){if(G[b][a]==='k'||G[b][a]==='.')continue;for(const [u,v] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=a+u,y=b+v;if(x>=0&&y>=0&&x<BW&&y<BH&&G[y][x]==='.')G[y][x]='k'}}
+ const pl=c.pal,col=Object.assign({H:mixC(pl.h,'#ffffff',.3),n:mixC(pl.h,K,.4),C:mixC(pl.c,K,.22),A:mixC(pl.a,K,.3)},pl);
+ const cv=document.createElement('canvas');cv.width=BW;cv.height=BH;const x=cv.getContext('2d');
+ G.forEach((row,j)=>row.forEach((ch,i)=>{if(ch==='.')return;x.fillStyle=ch==='k'?K:(col[ch]||'#f0f');x.fillRect(i,j,1,1)}));
+ cv.ox=BX+6;cv.oy=BY+18;cv.hand=[P.hand[0]+.5-6,18-(P.hand[1]+.5)];bkCache.set(ck,cv);return cv}
+// 계약: draw(g, char, pose, x, footY, scale, dir, t) → {hand:[x,y]} 또는 null(뒷모습 없는 캐릭터 → 엔진이 정면으로)
+//  x = 발 가운데(= fChr 의 X+dx) · footY = 발바닥 줄(= fChr 의 FG.GY+1−dy) · scale = 격자 한 칸 크기(= FS.S) · dir = 1 오른쪽 / −1 왼쪽 · t = 지금 안 씀
+//  hand = 라켓 쥘 점(손 칸 가운데 · 화면 좌표). 팔은 이 그림이 그리므로 엔진은 손에서 라켓만 그린다. 그림자는 그리지 않음(엔진 몫).
+function backDraw(g,char,pose,x,footY,scale,dir,t){const fr=backFrame(char,BK_POSE[pose]?pose:'ready');if(!fr)return null;const d=dir<0?-1:1;
+ g.save();g.imageSmoothingEnabled=false;g.translate(x,footY);g.scale(d,1);g.drawImage(fr,-fr.ox*scale,-fr.oy*scale,fr.width*scale,fr.height*scale);g.restore();
+ return {hand:[x+d*fr.hand[0]*scale,footY-fr.hand[1]*scale]}}
+
 window.SCENE={pal:key=>{const c=charDef(key);return c?c.pal:null},pick,bg,frame,cues,mePose,ptPose,readyOf,PLACES,ROLES,TOOLS,SW,RK,ID_MAP,
  // 라켓 면 가운데(몸 가운데·발 줄 기준 p 단위 · 위가 +): 엔진이 구슬 도착점으로 씀
- CONTACT:{hit:[10,7.5],hold:[10,7.5],serve:[10,7.5],hitPartner:[-10,7.5]},_frameOf:frameOf};
+ CONTACT:{hit:[10,7.5],hold:[10,7.5],serve:[10,7.5],hitPartner:[-10,7.5]},_frameOf:frameOf,
+ back:{draw:backDraw,poses:['ready','swing','follow'],_frame:backFrame}};
 })();
