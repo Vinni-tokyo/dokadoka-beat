@@ -1,0 +1,1046 @@
+{
+ "set": "bushu",
+ "ver": 1,
+ "note": "천자문 1000자에 많이 쓰인 부수 20개(Unihan kRSUnicode 셈) · 5개씩 4판. 예 글자는 모두 천자문 안. 훈음·자리 이름·일본 이름·합체 부품은 직접 적고 Unihan kHangul·kJapanese 로 대조. · 판 순서는 천자문 첫 주에 많이 나오는 차례(HANJA_BEST_GAME_2026-12-09 §5 권고).",
+ "sources": {
+  "unihan": "Unicode Unihan — kRSUnicode(부수 번호) · kHangul(한국 음) · kJapanese(일본 음독 대조)",
+  "직접": "부수 훈음·자리 이름(한국 통용)·일본 이름·합체 부품 나눔·훈은 담당이 직접 씀",
+  "kanjivg": "KanjiVG (CC BY-SA 3.0 · Ulrich Apel) — 예 글자 안에 든 다른 부수를 찾아 「글자 속 부수」 문제 오답에서 뺌(avoid). 모양 자료 자체는 싣지 않음"
+ },
+ "sets": [
+  [
+   "r85",
+   "r40",
+   "r140",
+   "r30",
+   "r09"
+  ],
+  [
+   "r32",
+   "r72",
+   "r96",
+   "r75",
+   "r115"
+  ],
+  [
+   "r149",
+   "r170",
+   "r86",
+   "r64",
+   "r66"
+  ],
+  [
+   "r120",
+   "r38",
+   "r162",
+   "r61",
+   "r118"
+  ]
+ ],
+ "radicals": [
+  {
+   "id": "r09",
+   "shape": "亻",
+   "orig": "人",
+   "kangxi": 9,
+   "name": "사람 인",
+   "pos": "사람인변",
+   "ja_name": "にんべん",
+   "mean": "사람",
+   "cjm_n": 40,
+   "ex": [
+    {
+     "k": "信",
+     "he": "믿을 신",
+     "on": "シン",
+     "part": "言",
+     "part_he": "말씀 언",
+     "part_on": "ゲン",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r149",
+      "r30"
+     ]
+    },
+    {
+     "k": "作",
+     "he": "지을 작",
+     "on": "サク",
+     "part": "乍",
+     "part_he": "잠깐 사",
+     "part_on": "サ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": []
+    },
+    {
+     "k": "使",
+     "he": "하여금 사",
+     "on": "シ",
+     "part": "吏",
+     "part_he": "벼슬아치 리",
+     "part_on": "リ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r30"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r85",
+   "shape": "氵",
+   "orig": "水",
+   "kangxi": 85,
+   "name": "물 수",
+   "pos": "삼수변",
+   "ja_name": "さんずい",
+   "mean": "물",
+   "cjm_n": 39,
+   "ex": [
+    {
+     "k": "河",
+     "he": "물 하",
+     "on": "カ",
+     "part": "可",
+     "part_he": "옳을 가",
+     "part_on": "カ",
+     "ko_same": false,
+     "ja_same": true,
+     "avoid": [
+      "r30"
+     ]
+    },
+    {
+     "k": "淡",
+     "he": "맑을 담",
+     "on": "タン",
+     "part": "炎",
+     "part_he": "불꽃 염",
+     "part_on": "エン",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r86"
+     ]
+    },
+    {
+     "k": "海",
+     "he": "바다 해",
+     "on": "カイ",
+     "part": "每",
+     "part_he": "매양 매",
+     "part_on": "マイ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": []
+    }
+   ]
+  },
+  {
+   "id": "r61",
+   "shape": "忄",
+   "orig": "心",
+   "kangxi": 61,
+   "name": "마음 심",
+   "pos": "심방변",
+   "ja_name": "りっしんべん",
+   "mean": "마음",
+   "cjm_n": 36,
+   "ex": [
+    {
+     "k": "情",
+     "he": "뜻 정",
+     "on": "ジョウ",
+     "part": "青",
+     "part_he": "푸를 청",
+     "part_on": "セイ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r32"
+     ]
+    },
+    {
+     "k": "性",
+     "he": "성품 성",
+     "on": "セイ",
+     "part": "生",
+     "part_he": "날 생",
+     "part_on": "セイ",
+     "ko_same": false,
+     "ja_same": true,
+     "avoid": [
+      "r32"
+     ]
+    },
+    {
+     "k": "恃",
+     "he": "믿을 시",
+     "on": "ジ",
+     "part": "寺",
+     "part_he": "절 사",
+     "part_on": "ジ",
+     "ko_same": false,
+     "ja_same": true,
+     "avoid": [
+      "r32"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r75",
+   "shape": "木",
+   "orig": "木",
+   "kangxi": 75,
+   "name": "나무 목",
+   "pos": "나무목변",
+   "ja_name": "きへん",
+   "mean": "나무",
+   "cjm_n": 34,
+   "ex": [
+    {
+     "k": "松",
+     "he": "소나무 송",
+     "on": "ショウ",
+     "part": "公",
+     "part_he": "공평할 공",
+     "part_on": "コウ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": []
+    },
+    {
+     "k": "樹",
+     "he": "나무 수",
+     "on": "ジュ",
+     "part": "尌",
+     "part_he": "세울 주",
+     "part_on": "ジュ",
+     "ko_same": false,
+     "ja_same": true,
+     "avoid": [
+      "r30",
+      "r32"
+     ]
+    },
+    {
+     "k": "枝",
+     "he": "가지 지",
+     "on": "シ",
+     "part": "支",
+     "part_he": "지탱할 지",
+     "part_on": "シ",
+     "ko_same": true,
+     "ja_same": true,
+     "avoid": []
+    }
+   ]
+  },
+  {
+   "id": "r40",
+   "shape": "宀",
+   "orig": "宀",
+   "kangxi": 40,
+   "name": "집 면",
+   "pos": "갓머리",
+   "ja_name": "うかんむり",
+   "mean": "지붕·집",
+   "cjm_n": 32,
+   "ex": [
+    {
+     "k": "宇",
+     "he": "집 우",
+     "on": "ウ",
+     "part": "于",
+     "part_he": "어조사 우",
+     "part_on": "ウ",
+     "ko_same": true,
+     "ja_same": true,
+     "avoid": []
+    },
+    {
+     "k": "宙",
+     "he": "집 주",
+     "on": "チュウ",
+     "part": "由",
+     "part_he": "말미암을 유",
+     "part_on": "ユ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r72"
+     ]
+    },
+    {
+     "k": "安",
+     "he": "편안 안",
+     "on": "アン",
+     "part": "女",
+     "part_he": "계집 녀",
+     "part_on": "ジョ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r38"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r30",
+   "shape": "口",
+   "orig": "口",
+   "kangxi": 30,
+   "name": "입 구",
+   "pos": "입구변",
+   "ja_name": "くちへん",
+   "mean": "입·말",
+   "cjm_n": 28,
+   "ex": [
+    {
+     "k": "問",
+     "he": "물을 문",
+     "on": "モン",
+     "part": "門",
+     "part_he": "문 문",
+     "part_on": "モン",
+     "ko_same": true,
+     "ja_same": true,
+     "avoid": []
+    },
+    {
+     "k": "和",
+     "he": "화할 화",
+     "on": "ワ",
+     "part": "禾",
+     "part_he": "벼 화",
+     "part_on": "カ",
+     "ko_same": true,
+     "ja_same": false,
+     "avoid": [
+      "r115",
+      "r75"
+     ]
+    },
+    {
+     "k": "名",
+     "he": "이름 명",
+     "on": "メイ",
+     "part": "夕",
+     "part_he": "저녁 석",
+     "part_on": "セキ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": []
+    }
+   ]
+  },
+  {
+   "id": "r120",
+   "shape": "糸",
+   "orig": "糸",
+   "kangxi": 120,
+   "name": "실 사",
+   "pos": "실사변",
+   "ja_name": "いとへん",
+   "mean": "실",
+   "cjm_n": 28,
+   "ex": [
+    {
+     "k": "結",
+     "he": "맺을 결",
+     "on": "ケツ",
+     "part": "吉",
+     "part_he": "길할 길",
+     "part_on": "キチ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r30",
+      "r32"
+     ]
+    },
+    {
+     "k": "終",
+     "he": "마칠 종",
+     "on": "シュウ",
+     "part": "冬",
+     "part_he": "겨울 동",
+     "part_on": "トウ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": []
+    },
+    {
+     "k": "紙",
+     "he": "종이 지",
+     "on": "シ",
+     "part": "氏",
+     "part_he": "각시 씨",
+     "part_on": "シ",
+     "ko_same": false,
+     "ja_same": true,
+     "avoid": []
+    }
+   ]
+  },
+  {
+   "id": "r149",
+   "shape": "言",
+   "orig": "言",
+   "kangxi": 149,
+   "name": "말씀 언",
+   "pos": "말씀언변",
+   "ja_name": "ごんべん",
+   "mean": "말",
+   "cjm_n": 26,
+   "ex": [
+    {
+     "k": "詩",
+     "he": "시 시",
+     "on": "シ",
+     "part": "寺",
+     "part_he": "절 사",
+     "part_on": "ジ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r30",
+      "r32"
+     ]
+    },
+    {
+     "k": "談",
+     "he": "말씀 담",
+     "on": "ダン",
+     "part": "炎",
+     "part_he": "불꽃 염",
+     "part_on": "エン",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r30",
+      "r86"
+     ]
+    },
+    {
+     "k": "誠",
+     "he": "정성 성",
+     "on": "セイ",
+     "part": "成",
+     "part_he": "이룰 성",
+     "part_on": "セイ",
+     "ko_same": true,
+     "ja_same": true,
+     "avoid": [
+      "r30"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r140",
+   "shape": "艹",
+   "orig": "艸",
+   "kangxi": 140,
+   "name": "풀 초",
+   "pos": "초두머리",
+   "ja_name": "くさかんむり",
+   "mean": "풀",
+   "cjm_n": 24,
+   "ex": [
+    {
+     "k": "草",
+     "he": "풀 초",
+     "on": "ソウ",
+     "part": "早",
+     "part_he": "이를 조",
+     "part_on": "ソウ",
+     "ko_same": false,
+     "ja_same": true,
+     "avoid": [
+      "r72"
+     ]
+    },
+    {
+     "k": "菜",
+     "he": "나물 채",
+     "on": "サイ",
+     "part": "采",
+     "part_he": "캘 채",
+     "part_on": "サイ",
+     "ko_same": true,
+     "ja_same": true,
+     "avoid": [
+      "r75"
+     ]
+    },
+    {
+     "k": "荒",
+     "he": "거칠 황",
+     "on": "コウ",
+     "part": "巟",
+     "part_he": "망할 황",
+     "part_on": "コウ",
+     "ko_same": true,
+     "ja_same": true,
+     "avoid": []
+    }
+   ]
+  },
+  {
+   "id": "r162",
+   "shape": "辶",
+   "orig": "辵",
+   "kangxi": 162,
+   "name": "쉬엄쉬엄 갈 착",
+   "pos": "책받침",
+   "ja_name": "しんにょう",
+   "mean": "가다·길",
+   "cjm_n": 23,
+   "ex": [
+    {
+     "k": "道",
+     "he": "길 도",
+     "on": "ドウ",
+     "part": "首",
+     "part_he": "머리 수",
+     "part_on": "シュ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r72"
+     ]
+    },
+    {
+     "k": "通",
+     "he": "통할 통",
+     "on": "ツウ",
+     "part": "甬",
+     "part_he": "길 용",
+     "part_on": "ヨウ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": []
+    },
+    {
+     "k": "過",
+     "he": "지날 과",
+     "on": "カ",
+     "part": "咼",
+     "part_he": "입 비뚤어질 와",
+     "part_on": "カ",
+     "ko_same": false,
+     "ja_same": true,
+     "avoid": [
+      "r30"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r72",
+   "shape": "日",
+   "orig": "日",
+   "kangxi": 72,
+   "name": "날 일",
+   "pos": "날일변",
+   "ja_name": "ひへん",
+   "mean": "해·날",
+   "cjm_n": 21,
+   "ex": [
+    {
+     "k": "時",
+     "he": "때 시",
+     "on": "ジ",
+     "part": "寺",
+     "part_he": "절 사",
+     "part_on": "ジ",
+     "ko_same": false,
+     "ja_same": true,
+     "avoid": [
+      "r32"
+     ]
+    },
+    {
+     "k": "明",
+     "he": "밝을 명",
+     "on": "メイ",
+     "part": "月",
+     "part_he": "달 월",
+     "part_on": "ゲツ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": []
+    },
+    {
+     "k": "映",
+     "he": "비칠 영",
+     "on": "エイ",
+     "part": "央",
+     "part_he": "가운데 앙",
+     "part_on": "オウ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": []
+    }
+   ]
+  },
+  {
+   "id": "r64",
+   "shape": "扌",
+   "orig": "手",
+   "kangxi": 64,
+   "name": "손 수",
+   "pos": "재방변",
+   "ja_name": "てへん",
+   "mean": "손",
+   "cjm_n": 20,
+   "ex": [
+    {
+     "k": "持",
+     "he": "가질 지",
+     "on": "ジ",
+     "part": "寺",
+     "part_he": "절 사",
+     "part_on": "ジ",
+     "ko_same": false,
+     "ja_same": true,
+     "avoid": [
+      "r32"
+     ]
+    },
+    {
+     "k": "投",
+     "he": "던질 투",
+     "on": "トウ",
+     "part": "殳",
+     "part_he": "몽둥이 수",
+     "part_on": "シュ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": []
+    },
+    {
+     "k": "推",
+     "he": "밀 추",
+     "on": "スイ",
+     "part": "隹",
+     "part_he": "새 추",
+     "part_on": "スイ",
+     "ko_same": true,
+     "ja_same": true,
+     "avoid": [
+      "r09"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r32",
+   "shape": "土",
+   "orig": "土",
+   "kangxi": 32,
+   "name": "흙 토",
+   "pos": "흙토변",
+   "ja_name": "つちへん",
+   "mean": "흙·땅",
+   "cjm_n": 18,
+   "ex": [
+    {
+     "k": "地",
+     "he": "따 지",
+     "on": "チ",
+     "part": "也",
+     "part_he": "어조사 야",
+     "part_on": "ヤ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": []
+    },
+    {
+     "k": "場",
+     "he": "마당 장",
+     "on": "ジョウ",
+     "part": "昜",
+     "part_he": "볕 양",
+     "part_on": "ヨウ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r72"
+     ]
+    },
+    {
+     "k": "城",
+     "he": "재 성",
+     "on": "ジョウ",
+     "part": "成",
+     "part_he": "이룰 성",
+     "part_on": "セイ",
+     "ko_same": true,
+     "ja_same": false,
+     "avoid": []
+    }
+   ]
+  },
+  {
+   "id": "r118",
+   "shape": "⺮",
+   "orig": "竹",
+   "kangxi": 118,
+   "name": "대 죽",
+   "pos": "대죽머리",
+   "ja_name": "たけかんむり",
+   "mean": "대나무",
+   "cjm_n": 15,
+   "ex": [
+    {
+     "k": "答",
+     "he": "대답 답",
+     "on": "トウ",
+     "part": "合",
+     "part_he": "합할 합",
+     "part_on": "ゴウ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r09",
+      "r30"
+     ]
+    },
+    {
+     "k": "節",
+     "he": "마디 절",
+     "on": "セツ",
+     "part": "即",
+     "part_he": "곧 즉",
+     "part_on": "ソク",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": []
+    },
+    {
+     "k": "箱",
+     "he": "상자 상",
+     "on": "ソウ",
+     "part": "相",
+     "part_he": "서로 상",
+     "part_on": "ソウ",
+     "ko_same": true,
+     "ja_same": true,
+     "avoid": [
+      "r72",
+      "r75"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r170",
+   "shape": "阝",
+   "orig": "阜",
+   "kangxi": 170,
+   "name": "언덕 부",
+   "pos": "좌부변",
+   "ja_name": "こざとへん",
+   "mean": "언덕",
+   "cjm_n": 14,
+   "ex": [
+    {
+     "k": "陽",
+     "he": "볕 양",
+     "on": "ヨウ",
+     "part": "昜",
+     "part_he": "볕 양",
+     "part_on": "ヨウ",
+     "ko_same": true,
+     "ja_same": true,
+     "avoid": [
+      "r72"
+     ]
+    },
+    {
+     "k": "陰",
+     "he": "그늘 음",
+     "on": "イン",
+     "part": "侌",
+     "part_he": "그늘 음",
+     "part_on": "イン",
+     "ko_same": true,
+     "ja_same": true,
+     "avoid": [
+      "r09"
+     ]
+    },
+    {
+     "k": "階",
+     "he": "섬돌 계",
+     "on": "カイ",
+     "part": "皆",
+     "part_he": "다 개",
+     "part_on": "カイ",
+     "ko_same": false,
+     "ja_same": true,
+     "avoid": [
+      "r72"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r86",
+   "shape": "灬",
+   "orig": "火",
+   "kangxi": 86,
+   "name": "불 화",
+   "pos": "연화발",
+   "ja_name": "れんが",
+   "mean": "불",
+   "cjm_n": 14,
+   "ex": [
+    {
+     "k": "熱",
+     "he": "더울 열",
+     "on": "ネツ",
+     "part": "埶",
+     "part_he": "심을 예",
+     "part_on": "ゲイ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r32"
+     ]
+    },
+    {
+     "k": "無",
+     "he": "없을 무",
+     "on": "ム",
+     "avoid": []
+    },
+    {
+     "k": "照",
+     "he": "비칠 조",
+     "on": "ショウ",
+     "part": "昭",
+     "part_he": "밝을 소",
+     "part_on": "ショウ",
+     "ko_same": false,
+     "ja_same": true,
+     "avoid": [
+      "r30",
+      "r72"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r38",
+   "shape": "女",
+   "orig": "女",
+   "kangxi": 38,
+   "name": "계집 녀",
+   "pos": "계집녀변",
+   "ja_name": "おんなへん",
+   "mean": "여자",
+   "cjm_n": 13,
+   "ex": [
+    {
+     "k": "好",
+     "he": "좋을 호",
+     "on": "コウ",
+     "part": "子",
+     "part_he": "아들 자",
+     "part_on": "シ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": []
+    },
+    {
+     "k": "婦",
+     "he": "며느리 부",
+     "on": "フ",
+     "part": "帚",
+     "part_he": "비 추",
+     "part_on": "ソウ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": []
+    },
+    {
+     "k": "始",
+     "he": "비로소 시",
+     "on": "シ",
+     "part": "台",
+     "part_he": "별 태",
+     "part_on": "タイ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r30"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r115",
+   "shape": "禾",
+   "orig": "禾",
+   "kangxi": 115,
+   "name": "벼 화",
+   "pos": "벼화변",
+   "ja_name": "のぎへん",
+   "mean": "벼·곡식",
+   "cjm_n": 12,
+   "ex": [
+    {
+     "k": "秋",
+     "he": "가을 추",
+     "on": "シュウ",
+     "part": "火",
+     "part_he": "불 화",
+     "part_on": "カ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r75",
+      "r86"
+     ]
+    },
+    {
+     "k": "移",
+     "he": "옮길 이",
+     "on": "イ",
+     "part": "多",
+     "part_he": "많을 다",
+     "part_on": "タ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r75"
+     ]
+    },
+    {
+     "k": "稱",
+     "he": "일컬을 칭",
+     "on": "ショウ",
+     "part": "爯",
+     "part_he": "들 칭",
+     "part_on": "ショウ",
+     "ko_same": true,
+     "ja_same": true,
+     "avoid": [
+      "r32",
+      "r75"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r66",
+   "shape": "攵",
+   "orig": "攴",
+   "kangxi": 66,
+   "name": "칠 복",
+   "pos": "등글월문",
+   "ja_name": "のぶん",
+   "mean": "치다·하게 하다",
+   "cjm_n": 12,
+   "ex": [
+    {
+     "k": "政",
+     "he": "정사 정",
+     "on": "セイ",
+     "part": "正",
+     "part_he": "바를 정",
+     "part_on": "セイ",
+     "ko_same": true,
+     "ja_same": true,
+     "avoid": []
+    },
+    {
+     "k": "敬",
+     "he": "공경 경",
+     "on": "ケイ",
+     "part": "苟",
+     "part_he": "진실로 구",
+     "part_on": "コウ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": [
+      "r140",
+      "r30"
+     ]
+    },
+    {
+     "k": "改",
+     "he": "고칠 개",
+     "on": "カイ",
+     "part": "己",
+     "part_he": "몸 기",
+     "part_on": "コ",
+     "ko_same": false,
+     "ja_same": false,
+     "avoid": []
+    }
+   ]
+  },
+  {
+   "id": "r96",
+   "shape": "王",
+   "orig": "玉",
+   "kangxi": 96,
+   "name": "구슬 옥",
+   "pos": "구슬옥변",
+   "ja_name": "おうへん",
+   "mean": "구슬",
+   "cjm_n": 12,
+   "ex": [
+    {
+     "k": "理",
+     "he": "다스릴 리",
+     "on": "リ",
+     "part": "里",
+     "part_he": "마을 리",
+     "part_on": "リ",
+     "ko_same": true,
+     "ja_same": true,
+     "avoid": [
+      "r32",
+      "r72"
+     ]
+    },
+    {
+     "k": "珠",
+     "he": "구슬 주",
+     "on": "シュ",
+     "part": "朱",
+     "part_he": "붉을 주",
+     "part_on": "シュ",
+     "ko_same": true,
+     "ja_same": true,
+     "avoid": [
+      "r75"
+     ]
+    },
+    {
+     "k": "琴",
+     "he": "거문고 금",
+     "on": "キン",
+     "part": "今",
+     "part_he": "이제 금",
+     "part_on": "コン",
+     "ko_same": true,
+     "ja_same": false,
+     "avoid": [
+      "r09"
+     ]
+    }
+   ]
+  }
+ ]
+}
