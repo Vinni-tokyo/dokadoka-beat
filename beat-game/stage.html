@@ -175,6 +175,19 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
 #rbtns{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:#1d1624;padding:8px 16px calc(8px + env(safe-area-inset-bottom));z-index:21}
 #rbtns div{width:100%;max-width:488px;display:flex;gap:8px}
 #rbtns button{min-height:64px;font-size:19px}#again{flex:2}#other{flex:1}
+/* [st37] 대화 곡 결과: 세 덩어리(등급·한 줄·점수 / 대화 두 줄 / 큰 단추 + 작은 글자 단추) · 글자 3단(22·16·13) · 색 3가지(금·흰·회) */
+#result.r37 .wrap{padding:28px 20px 156px;gap:24px;align-items:stretch}
+#r7top{display:flex;flex-direction:column;align-items:center;gap:10px}
+#result.r37 #rstamp{position:static;width:104px;height:104px;font-size:60px;margin-bottom:6px}
+#result.r37 #rface{font-size:22px;color:var(--gold)}
+#result.r37 .rsc{gap:6px}#result.r37 #rsN{font-size:16px}#result.r37 #rsB{font-size:16px;color:#fff}#result.r37 #rnew{font-size:13px;margin-left:6px;padding:1px 7px}#result.r37 #rnew.first{background:var(--gold)}
+#result.r37 .rcard{padding:16px 16px;display:flex;flex-direction:column;gap:16px}
+.r7l{display:flex;gap:10px;align-items:flex-start}.r7l>span{flex:none;width:34px;font-size:13px;color:var(--sub);padding-top:13px}
+.r7l .j{font-size:22px;color:#fff;line-height:1.7}.r7l .j>span{display:inline-block;white-space:nowrap}.r7l.me .j{color:var(--gold)}.r7l .j rt{font-size:11px;color:var(--sub)}.r7l .k{font-size:16px;color:var(--sub)}
+#r7cnt{text-align:center;font-size:13px;color:var(--sub)}#r7cnt button{min-height:36px;margin-left:8px}
+#result.r37 #rbtns div{flex-wrap:wrap;justify-content:center;gap:2px 8px}#result.r37 #rbtns button.go{flex:1 0 100%}
+#result.r37 #rbtns button:not(.go){flex:none!important;min-height:44px;padding:0 14px;border:0;background:none;box-shadow:none;color:var(--sub);font-size:16px!important}
+@media(orientation:landscape) and (max-height:480px){#result.r37 .wrap{max-width:720px;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;padding:14px 20px 128px;align-items:center}#result.r37 #rstamp{width:80px;height:80px;font-size:46px}#r7cnt{grid-column:1/3}#result.r37 #rbtns button.go{min-height:52px}}
 /* 3-2 타이밍 맞추기 (전체 화면 · 패드 ≥50%) */
 #cal{flex-direction:column;background:#1d1624}
 #cal .head{flex:none;height:160px;padding:8px 16px;text-align:center;position:relative}
@@ -695,9 +708,8 @@ const rallyBx=()=>{const L=FS.rally,S=FS.S;return Math.max(L.bounceX[0]*S,Math.m
 // [st31] 상대가 쳐 보낼 때 공이 떠나는 각(= 상대 라켓 면 법선 · 0 = 내 쪽 수평 · 위가 +)
 const RE=()=>RLY()&&FS.rally.edge&&FG.edge?FG.edge:null,arcF=B=>B>=FS.rally.a.fB?2:3,eInB=()=>FS.rally.arc?arcF(S().B):FS.rally.e.in,NOG=()=>!!(RE()&&FS.rally.arc&&!FS.rally.a.ghost),PWR=()=>!!(RE()&&FS.rally.arc&&FS.rally.pw.on);
 // [st34] 포물선(u = 발사 뒤 지난 몫 0~1): x = L + (C−L)·u · h = a·u − b·u² (a − b = 라켓 높이 · a²/4b = 꼭대기 높이 → 중력 g = 2b/(F·B)² 도트/초²). den = 촘촘한 자리의 뒤 공(더 바깥에서 쏨 → 꼭대기에서 앞 공과 안 겹침)
-function arcGeo(sg,den){const E=FG.edge,y0=FG.GY-FS.bead,C=sg>0?FG.H0:FG.H1,m=E.lx[0]-(den|0)*(E.lx[0]-E.lx[1]),W=sg>0&&FG.win,L=sg>0?FG.Wd-m:m;   /* [st36] 내가 커져 길이 좁아짐 → 화면 끝에서 쏘고 · 촘촘한 뒤 공은 화면 밖에서(lx 음수) */
- if(sg<0||!FG.far)return {sg,C,L,a:E.a,b:E.b,y0,hL:0,uG:E.a/E.b};
- const hC=y0-C[1],hU=W?y0-(W.y+W.r+FS.bead+2*FS.S):0,un=hU>=hC+6*FS.S,hL=W?(un?hU:y0-W.y):FG.far.lift,M=un?2*FS.S:Math.max(E.hT,hL+2*FS.S)-hL,d=hC-hL,b=2*M-d+2*Math.sqrt(M*M-M*d),a=b+d;return {sg,C,L,a,b,y0,hL,uG:(a+Math.sqrt(a*a+4*b*hL))/(2*b)}}   /* [st36] 상대 쪽 공: 먼 땅선 높이 hL 에서 발사(같은 꼭대기 · 같은 식) · 통화 창이면 창 바로 아래에서 살짝 떴다 떨어짐(창에 가려지지 않게 · 하늘이 낮은 가로 화면은 창 뒤에서 솟아 나옴) */
+function arcGeo(sg,den){const E=FG.edge,y0=FG.GY-FS.bead,C=sg>0?FG.H0:FG.H1,m=E.lx[0]-(den|0)*(E.lx[0]-E.lx[1]),L=sg>0?FG.Wd-m:m;   /* [st36] 내가 커져 길이 좁아짐 → 화면 끝에서 쏘고 · 촘촘한 뒤 공은 화면 밖에서(lx 음수) */
+ return {sg,C,L,a:E.a,b:E.b,y0,hL:0,uG:E.a/E.b}}   /* [st37] 오른쪽(상대 쪽) 공도 왼쪽과 똑같이: 화면 끝 땅에서 쏘아 올려 같은 꼭대기 · 같은 중력(먼 땅선·통화 창 높이 발사는 없앰) */
 const arcAt=(G,u)=>[G.L+(G.C[0]-G.L)*u,G.y0-Math.max(0,G.hL+G.a*u-G.b*u*u)];
 function arcIn(s,n,tvb,T){const B=s.B,L=FS.rally,A=L.a,hd=n.type==='hold'&&L.pw.on?n.te-n.t:0,F=arcF(B)*B+hd,sg=faceA(s,n)?1:-1;T+=hd;const t0=T-F;   /* [st36] 길게 누르기: 발사 때는 같고 더 오래·느리게 날아 뗄 박에 닿음 */if(tvb<t0-A.wait*B)return null;
  if(n.fden==null){const p=notes[notes.indexOf(n)-1],sp=k=>{const g=arcGeo(sg,k);return Math.abs(g.C[0]-g.L)},du=p?(n.t-p.t)/F:9,m=2*FS.bead+1;let k=0;if(p&&faceA(s,p)===faceA(s,n)){const s0=sp(p.fden|0),g0=arcGeo(sg,0),ua=1-g0.a/(2*g0.b);while(k<4&&(sp(k)+s0)/2*du+(sp(k)-s0)*ua<m)k++}n.fden=k}   /* [st36] 줄 0·1·2…(바깥으로 갈수록 화면 밖): 앞 공 줄을 보고 지름 넘게 떨어지는 가장 안쪽 줄 */   /* 꼭대기 언저리(같은 높이가 되는 때)에서 앞 공과 공 지름 넘게 떨어지게: 안쪽에서 쏘면 겹칠 때만 바깥에서 */
@@ -705,7 +717,7 @@ function arcIn(s,n,tvb,T){const B=s.B,L=FS.rally,A=L.a,hd=n.type==='hold'&&L.pw.
  if(u<0){const k=Math.min(1,(tvb-(t0-A.wait*B))/.1),w=tvb>t0-.12?1+.25*(1-(t0-tvb)/.12):1;return {x:G.L,y:G.y0-G.hL,sc:.5+.5*k,sx:w,sy:2-w,st:'hang',u,a:1,sg}}   /* 발사 전 반 박: 땅에 놓여 있다가 움찔(눌림) → 발사 */
  if(u>=uG){const q=(u-uG)*F*1000;if(q>=L.missFade)return null;al=1-q/L.missFade;x=arcAt(G,uG)[0]-sg*q*.02;y=G.y0;st='gone'}
  else{[x,y]=arcAt(G,u);v=(G.a-2*G.b*u)/(2*G.b-G.a);tr=[];for(let i=A.trail[0];i>0;i--){const w=u-i*A.trail[1]/F;if(w>0)tr.push(arcAt(G,w))}}   /* v = 세로 빠르기(+ 오름 · −1 = 라켓에 닿을 때) */
- const k=v<0?Math.min(1,-v)*A.str:0;const gl=G.hL&&!FG.win?G.hL*Math.max(0,1-u):0;return {x,y,sc:1,sx:1-k*.6,sy:1+k,st,u,a:al,sg,arc:1,v,tr,hh:G.y0-y-gl,gl,t0,L:G.L,Ly:G.y0-G.hL}}
+ const k=v<0?Math.min(1,-v)*A.str:0;const gl=0;return {x,y,sc:1,sx:1-k*.6,sy:1+k,st,u,a:al,sg,arc:1,v,tr,hh:G.y0-y-gl,gl,t0,L:G.L,Ly:G.y0-G.hL}}
 const RW=()=>RLY()&&FS.rally.wall&&FG.wall?FG.wall:null,rSendB=()=>RE()?eInB():RW()?FS.rally.w.send:FS.rally.send,rOutB=()=>RE()?FS.rally.e.out.good:RW()?FS.rally.w.outB:FS.rally.outB,rAppB=()=>RE()?eInB()+(FS.rally.arc?FS.rally.a.wait:0):RW()?FS.rally.w.send+.5:FS.appear;
 // [st33] 끝에서 오는 길(sg +1 = 오른쪽 끝 · −1 = 왼쪽 끝): 가로 등속 · 높이 h = hE + d(q·u + (1−q)·u²) — 들어올 때 이미 내려오는 중(멀리서 온 공) · u = 1 에 라켓 자리 · 안 치면 같은 길로 땅까지
 function edgeGeo(sg){const E=FG.edge,q=E.q,y0=FG.GY-FS.bead,C=sg>0?FG.H0:FG.H1,d=y0-C[1]-E.hE,A2=(1-q)*d,B2=q*d;return {sg,C,X0:sg>0?E.xr:E.xl,hE:E.hE,d,q,y0,uG:(-B2-Math.sqrt(B2*B2-4*A2*E.hE))/(2*A2)}}
@@ -983,7 +995,7 @@ function faceFit(){const pv=$('playv'),st=$('stage'),W=pv.clientWidth,H=pv.clien
   const A=FS.rally.a,hA=Math.max(hC+6*S4,Math.min(A.top*S4,hT)),bb=2*hA-hC+2*Math.sqrt(hA*hA-hA*hC);
   let clr=e.clear,tel=false;try{tel=facePh(S())}catch(x){}
   if(fr){G.far={sc:fr.sc,lift:fr.lift*S4,gy:G.GY-fr.lift*S4};clr=fr.lift+18*fr.sc+3;const mv=v=>[G.PT+(v[0]-G.PT)*fr.sc,G.far.gy+(v[1]-G.GY)*fr.sc];G.mark=mv(G.mark);
-   if(tel){const r=fr.winR*S4;G.win={r,x:Math.round(G.Wd-r-4),y:Math.round((G.popTop+L.bub[two?1:0]+e.gap)/k+r+3)};clr=0}}
+   if(tel){const r=land?Math.min(fr.winR*S4,Math.floor((hA-8)/2)):(fr.winR-1)*S4;G.win=land?{r,x:Math.round((G.H[0]+G.Wd)/2),y:Math.round(G.GY-r-2)}:{r,x:Math.round(G.ME),y:Math.round((G.popTop+L.bub[two?1:0]+e.gap)/k+r+3)};clr=0}}   /* [st37] 통화 창: 공 길을 막지 않는 자리 — 세로 = 두 포물선 사이 위(내 머리 위 하늘) · 가로 = 오른쪽 포물선 아래 */
   G.H0=G.H;G.H1=[2*G.ME-G.H[0],G.H[1]];G.edge={hT:hA,a:bb+hC,b:bb,lx:[(land?A.landLx:A.lx[0])*S4,A.lx[1]*S4],hE,q,xr,xl:-FS.bead-2,ang:Math.max(e.ang[0],Math.min(e.ang[1],Math.atan2(clr*S4-hC,G.PT-e.body*(fr?fr.sc:1)*S4-G.H[0])*180/Math.PI))};
   G.telX=G.win?Math.ceil(G.Wd)+40:Math.round((G.H[0]+FS.bead+G.PT-e.body*S4)/2)}
  for(const id of ['padRel','fcue'])set(id,{left:(hx+FS.at.cue[0]*p-80)+'px',top:Math.max(2,hy-FS.at.cue[1]*p-22)+'px'})   /* 「떼기!」·예고: 치는 자리 위 5p(머리를 안 가리게 오른쪽으로 3p) */;
@@ -1148,7 +1160,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st36';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st37';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -1694,6 +1706,12 @@ function showResult(){const s=S(),f=info(s),tot=notes.length||1,acc=(cnt.perfect
  /* [12-03 v9 · G22 · E24] 곡별 최고 dkbeat.best.<id>: 점수가 더 높을 때만 갈아 씀 · 최고 콤보는 따로 최댓값 */
  const bk='dkbeat.best.'+s.id,prev=LS.get(bk,null),first=!prev||typeof prev.score!=='number',isNew=!first&&score>prev.score,same=!first&&score===prev.score;
  if(first||isNew)LS.set(bk,{v:1,score,maxCombo:Math.max(maxCombo,first?0:prev.maxCombo||0),at:Date.now()});else if(maxCombo>(prev.maxCombo||0))LS.set(bk,Object.assign({},prev,{maxCombo}));
+ const D7=!!(s.duo&&s.parts&&s.parts.length>1);$('result').classList.toggle('r37',D7);$('other').textContent=D7?'다른 곡':'다른 표현';   /* [st37] 대화 곡 묶음만 간추린 결과 화면(다른 묶음은 그대로) */
+ if(D7){const ln=(p,me)=>`<div class="r7l${me?' me':''}"><span>${me?'나':'상대'}</span><div><div class="j">${(p.chunks_info||[]).map(c=>'<span>'+jpHTML(c)+'</span>').join(' ')||esc(p.jp)}</div><div class="k">${esc(p.ko_short||p.ko||'')}</div></div></div>`,Bp=s.parts.find(p=>p.speaker==='me')||s.parts[1],A=s.parts.find(p=>p!==Bp);
+  $('rwrap').innerHTML=`<div id="r7top"><div id="rstamp">${rk}</div>${faceOn()&&FRES?`<div id="rface">대화가 통했다 ${FRES.n}/${FRES.of}</div>`:''}<div class="rsc"><span id="rsN">0</span><span id="rsB">점</span><span id="rnew" class="${first?'first':''}"${first||isNew?'':' style="display:none"'}>${first?'첫 기록':'새 기록'}</span></div></div>
+  <div class="rcard">${ln(A,0)}${ln(Bp,1)}</div>
+  <div id="r7cnt">PERFECT ${cnt.perfect} · GOOD ${cnt.good} · BAD ${cnt.bad} · MISS ${cnt.miss}${skew?'<button id="rcal">🔊 다시 맞추기</button>':''}</div>`}
+ else
  $('rwrap').innerHTML=`<div id="rstamp">${rk}</div><div class="sub" style="font-size:14px">맞힘 ${Math.round(acc*100)}% = ${rk}</div><div><span id="rbig">×${nReps(s)}</span></div><div style="font-size:16px">이번 판 듣고 쳤어요 · 오늘 <b style="color:var(--gold);font-weight:normal">×${today()}</b></div>
  ${faceOn()&&FRES?`<div id="rface" style="font-size:18px;color:#ffe066">대화가 통했다 ${FRES.n}/${FRES.of}</div>`:''}
  <div class="rsc"><span id="rsN">0</span><span id="rsB">점</span><span id="rnew" class="${first?'first':''}">${first?'첫 기록':'새 기록!'}</span></div>
