@@ -1,0 +1,960 @@
+{
+ "set": "cjm",
+ "day": 32,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p63",
+   "gu": [
+    "g125",
+    "g126"
+   ]
+  },
+  {
+   "id": "p64",
+   "gu": [
+    "g127",
+    "g128"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g125",
+   "han": "戶封八縣",
+   "hunum": "지게 호 봉할 봉 여덟 팔 고을 현",
+   "eum": "호봉팔현",
+   "ko": "(공신에게) 여덟 고을의 집들을 봉해 주고",
+   "rhyme": false,
+   "note": "戶封은 백성의 집(호)을 봉토로 내려 줌. 공신에게 땅을 나누어 주었다는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 호봉팔현) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g126",
+   "han": "家給千兵",
+   "hunum": "집 가 줄 급 일천 천 군사 병",
+   "eum": "가급천병",
+   "ko": "한 집에 천 명의 군사를 주었다",
+   "rhyme": true,
+   "note": "공신 집안마다 군사를 딸려 주었다는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 가급천병) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g127",
+   "han": "高冠陪輦",
+   "hunum": "높을 고 갓 관 모실 배 가마 련",
+   "eum": "고관배련",
+   "ko": "높은 갓을 쓰고 임금의 가마를 모시며",
+   "rhyme": false,
+   "note": "高冠은 높은 벼슬아치의 갓. 輦은 임금이 타는 가마(연).",
+   "src": "ws_trans·ws_kypark(소리 줄 고관배련) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g128",
+   "han": "驅轂振纓",
+   "hunum": "몰 구 바퀴통 곡 떨칠 진 갓끈 영",
+   "eum": "구곡진영",
+   "ko": "수레를 몰면 갓끈이 휘날린다",
+   "rhyme": true,
+   "note": "轂은 바퀴통 — 수레. 振纓은 갓끈을 떨침.",
+   "src": "ws_trans·ws_kypark(소리 줄 구곡진영) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c497",
+   "k": "戶",
+   "hun": "지게",
+   "eum": "호",
+   "hun_std": "지게",
+   "strokes": 4,
+   "radical": "戶",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "호적",
+     "han": "戶籍"
+    },
+    {
+     "w": "호주",
+     "han": "戶主"
+    },
+    {
+     "w": "창호",
+     "han": "窓戶"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コ"
+    ],
+    "kun": [
+     "と"
+    ],
+    "joyo": true,
+    "form": "戸",
+    "word": {
+     "jp": "戸籍",
+     "kana": "こせき",
+     "ko": "호적"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ행 (호→コ)",
+   "distract_hun": [
+    "봉할",
+    "여덟",
+    "고을"
+   ],
+   "distract_eum": [
+    "오",
+    "효",
+    "후"
+   ],
+   "note": "「지게」 = 외짝 문(지게문). 이 구에선 「집(호)」. 일본 글자는 戸.",
+   "audio": "hanja/audio/c497.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(지게 호)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 戸 ← 戶) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c498",
+   "k": "封",
+   "hun": "봉할",
+   "eum": "봉",
+   "hun_std": "봉할",
+   "strokes": 9,
+   "radical": "寸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "봉투",
+     "han": "封套"
+    },
+    {
+     "w": "개봉",
+     "han": "開封"
+    },
+    {
+     "w": "봉건",
+     "han": "封建"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フウ",
+     "ホウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "封筒",
+     "kana": "ふうとう",
+     "ko": "봉투"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (봉→フウ)",
+   "distract_hun": [
+    "여덟",
+    "고을",
+    "집"
+   ],
+   "distract_eum": [
+    "몽",
+    "붕",
+    "본"
+   ],
+   "note": "「봉하다」 = 막다 · 땅을 나누어 주다. 이 구에선 「땅을 내려 주다」.",
+   "audio": "hanja/audio/c498.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(봉ᄒᆞᆯ 봉)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c499",
+   "k": "八",
+   "hun": "여덟",
+   "eum": "팔",
+   "hun_std": "여덟",
+   "strokes": 2,
+   "radical": "八",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "팔도",
+     "han": "八道"
+    },
+    {
+     "w": "팔방",
+     "han": "八方"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハチ"
+    ],
+    "kun": [
+     "や",
+     "やつ",
+     "やっつ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "八月",
+     "kana": "はちがつ",
+     "ko": "8월"
+    }
+   },
+   "ja_rule": "ㄹ받침 → チ (팔→ハチ)",
+   "distract_hun": [
+    "고을",
+    "집",
+    "줄"
+   ],
+   "distract_eum": [
+    "발",
+    "말",
+    "벌"
+   ],
+   "audio": "hanja/audio/c499.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(여ᄃᆞᆲ 팔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c500",
+   "k": "縣",
+   "hun": "고을",
+   "eum": "현",
+   "hun_std": "고을",
+   "strokes": 16,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "현감",
+     "han": "縣監"
+    },
+    {
+     "w": "군현",
+     "han": "郡縣"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "県",
+    "word": {
+     "jp": "県庁",
+     "kana": "けんちょう",
+     "ko": "현청(일본 도청)"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ행 (현→ケン)",
+   "distract_hun": [
+    "집",
+    "줄",
+    "일천"
+   ],
+   "distract_eum": [
+    "영",
+    "연",
+    "한"
+   ],
+   "note": "邑(고을 읍)과 훈이 같다. 일본 글자는 県.",
+   "audio": "hanja/audio/c500.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(고ᄋᆞᆯ 현)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 県 ← 縣) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c501",
+   "k": "家",
+   "hun": "집",
+   "eum": "가",
+   "hun_std": "집",
+   "strokes": 10,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "가족",
+     "han": "家族"
+    },
+    {
+     "w": "국가",
+     "han": "國家"
+    },
+    {
+     "w": "작가",
+     "han": "作家"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ",
+     "ケ"
+    ],
+    "kun": [
+     "いえ",
+     "や"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "家族",
+     "kana": "かぞく",
+     "ko": "가족"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (가→カ)",
+   "distract_hun": [
+    "줄",
+    "일천",
+    "군사"
+   ],
+   "distract_eum": [
+    "거",
+    "각",
+    "갹"
+   ],
+   "audio": "hanja/audio/c501.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(집 가)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c502",
+   "k": "給",
+   "hun": "줄",
+   "eum": "급",
+   "hun_std": "줄",
+   "strokes": 12,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "급식",
+     "han": "給食"
+    },
+    {
+     "w": "공급",
+     "han": "供給"
+    },
+    {
+     "w": "월급",
+     "han": "月給"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キュウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "給料",
+     "kana": "きゅうりょう",
+     "ko": "급료 · 월급"
+    }
+   },
+   "ja_rule": "ㅂ받침 → ウ (급→キュウ)",
+   "distract_hun": [
+    "일천",
+    "군사",
+    "높을"
+   ],
+   "distract_eum": [
+    "극",
+    "글",
+    "천"
+   ],
+   "audio": "hanja/audio/c502.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(줄 급)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c503",
+   "k": "千",
+   "hun": "일천",
+   "eum": "천",
+   "hun_std": "일천",
+   "strokes": 3,
+   "radical": "十",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "천만",
+     "han": "千萬"
+    },
+    {
+     "w": "천자문",
+     "han": "千字文"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セン"
+    ],
+    "kun": [
+     "ち"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "千円",
+     "kana": "せんえん",
+     "ko": "천 엔"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (천→セン)",
+   "distract_hun": [
+    "군사",
+    "높을",
+    "갓"
+   ],
+   "distract_eum": [
+    "전",
+    "선",
+    "찬"
+   ],
+   "audio": "hanja/audio/c503.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(일쳔 쳔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c504",
+   "k": "兵",
+   "hun": "군사",
+   "eum": "병",
+   "hun_std": "병사",
+   "strokes": 7,
+   "radical": "八",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "병사",
+     "han": "兵士"
+    },
+    {
+     "w": "병력",
+     "han": "兵力"
+    },
+    {
+     "w": "해병",
+     "han": "海兵"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヘイ",
+     "ヒョウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "兵士",
+     "kana": "へいし",
+     "ko": "병사"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (병→ヘイ)",
+   "distract_hun": [
+    "높을",
+    "갓",
+    "모실"
+   ],
+   "distract_eum": [
+    "평",
+    "명",
+    "방"
+   ],
+   "note": "가락은 「군사 병」, 교육용 대표 훈은 「병사 병」. 석봉본은 「병마 병」.",
+   "audio": "hanja/audio/c504.mp3",
+   "src": {
+    "hun": "ws_seokbong(병마 병 — 군사와 말) · edu1800(병사) · 직접(군사 — 천자문 독송에 흔한 훈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c505",
+   "k": "高",
+   "hun": "높을",
+   "eum": "고",
+   "hun_std": "높을",
+   "strokes": 10,
+   "radical": "高",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "최고",
+     "han": "最高"
+    },
+    {
+     "w": "고속",
+     "han": "高速"
+    },
+    {
+     "w": "고등",
+     "han": "高等"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [
+     "たかい",
+     "たか",
+     "たかまる",
+     "たかめる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "高速",
+     "kana": "こうそく",
+     "ko": "고속"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "갓",
+    "모실",
+    "가마"
+   ],
+   "distract_eum": [
+    "구",
+    "교",
+    "규"
+   ],
+   "note": "尊(높을 존)과 훈이 같다.",
+   "audio": "hanja/audio/c505.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(노ᄑᆞᆯ 고)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c506",
+   "k": "冠",
+   "hun": "갓",
+   "eum": "관",
+   "hun_std": "갓",
+   "strokes": 9,
+   "radical": "冖",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "왕관",
+     "han": "王冠"
+    },
+    {
+     "w": "관례",
+     "han": "冠禮"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン"
+    ],
+    "kun": [
+     "かんむり"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "王冠",
+     "kana": "おうかん",
+     "ko": "왕관"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (관→カン)",
+   "distract_hun": [
+    "모실",
+    "가마",
+    "몰"
+   ],
+   "distract_eum": [
+    "권",
+    "광",
+    "굉"
+   ],
+   "note": "석봉본은 「곳갈(고깔) 관」.",
+   "audio": "hanja/audio/c506.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(곳갈 관)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c507",
+   "k": "陪",
+   "hun": "모실",
+   "eum": "배",
+   "hun_std": "모실",
+   "strokes": 11,
+   "radical": "阜",
+   "radical_shape": "⻖",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "배석",
+     "han": "陪席"
+    },
+    {
+     "w": "배심원",
+     "han": "陪審員"
+    }
+   ],
+   "ja": {
+    "on": [
+     "バイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "陪審",
+     "kana": "ばいしん",
+     "ko": "배심"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (배→バイ)",
+   "distract_hun": [
+    "가마",
+    "몰",
+    "바퀴통"
+   ],
+   "distract_eum": [
+    "패",
+    "매",
+    "백"
+   ],
+   "note": "옛 글(교육용 밖). 윗사람 곁에서 모시다.",
+   "audio": "hanja/audio/c507.mp3",
+   "src": {
+    "hun": "ws_seokbong(뫼실 ᄇᆡ — 모시다) · wikt 陪(모실)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻖ 한국 셈 3 + 나머지 8 = 11 (unihan 10 · wikt 11) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c508",
+   "k": "輦",
+   "hun": "가마",
+   "eum": "련",
+   "hun_std": "가마",
+   "strokes": 15,
+   "radical": "車",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "レン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (련→レン)",
+   "distract_hun": [
+    "몰",
+    "바퀴통",
+    "떨칠"
+   ],
+   "distract_eum": [
+    "년",
+    "란",
+    "령"
+   ],
+   "note": "옛 글(교육용 밖). 임금이 타는 가마나 수레(연). 낱말 첫머리에선 「연」으로 읽는다.",
+   "audio": "hanja/audio/c508.mp3",
+   "src": {
+    "hun": "ws_seokbong(년 년 — 연, 임금이 타는 것) · wikt 輦(손수레) · 직접(가마 — 연의 오늘 말)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c509",
+   "k": "驅",
+   "hun": "몰",
+   "eum": "구",
+   "hun_std": "몰",
+   "strokes": 21,
+   "radical": "馬",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "구동",
+     "han": "驅動"
+    },
+    {
+     "w": "선구자",
+     "han": "先驅者"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ク"
+    ],
+    "kun": [
+     "かける",
+     "かる"
+    ],
+    "joyo": true,
+    "form": "駆",
+    "word": {
+     "jp": "駆動",
+     "kana": "くどう",
+     "ko": "구동"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (구→ク)",
+   "distract_hun": [
+    "바퀴통",
+    "떨칠",
+    "갓끈"
+   ],
+   "distract_eum": [
+    "곡",
+    "고",
+    "교"
+   ],
+   "note": "「몰다」 = (말·수레를) 달리게 하다. 일본 글자는 駆.",
+   "audio": "hanja/audio/c509.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(몰 구)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 駆 ← 驅) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c510",
+   "k": "轂",
+   "hun": "바퀴통",
+   "eum": "곡",
+   "hun_std": "바퀴통",
+   "strokes": 17,
+   "radical": "車",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "コク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (곡→コク)",
+   "distract_hun": [
+    "떨칠",
+    "갓끈",
+    "지게"
+   ],
+   "distract_eum": [
+    "고",
+    "국",
+    "골"
+   ],
+   "note": "옛 글(교육용 밖). 수레바퀴 가운데 굴대가 꿰이는 통. 이 구에선 「수레」.",
+   "audio": "hanja/audio/c510.mp3",
+   "src": {
+    "hun": "ws_seokbong(술위통 곡 — 수레바퀴 통) · 직접(바퀴통 — 석봉 새김의 오늘 말)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c511",
+   "k": "振",
+   "hun": "떨칠",
+   "eum": "진",
+   "hun_std": "떨칠",
+   "strokes": 10,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "진동",
+     "han": "振動"
+    },
+    {
+     "w": "진흥",
+     "han": "振興"
+    },
+    {
+     "w": "부진",
+     "han": "不振"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シン"
+    ],
+    "kun": [
+     "ふる",
+     "ふるう",
+     "ふれる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "振動",
+     "kana": "しんどう",
+     "ko": "진동"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (진→シン)",
+   "distract_hun": [
+    "갓끈",
+    "지게",
+    "봉할"
+   ],
+   "distract_eum": [
+    "친",
+    "신",
+    "징"
+   ],
+   "note": "석봉본은 「떨 진」.",
+   "audio": "hanja/audio/c511.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄠᅥᆯ 진)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c512",
+   "k": "纓",
+   "hun": "갓끈",
+   "eum": "영",
+   "hun_std": "갓끈",
+   "strokes": 23,
+   "radical": "糸",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "エイ",
+     "ヨウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → イ (영→エイ)",
+   "distract_hun": [
+    "지게",
+    "봉할",
+    "여덟"
+   ],
+   "distract_eum": [
+    "현",
+    "형",
+    "앙"
+   ],
+   "note": "옛 글(교육용 밖). 갓을 머리에 매는 끈. 석봉본은 「긴(끈) 영」.",
+   "audio": "hanja/audio/c512.mp3",
+   "src": {
+    "hun": "ws_seokbong(긴 영 — 끈) · wikt 纓(갓끈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

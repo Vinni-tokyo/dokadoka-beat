@@ -1,0 +1,913 @@
+{
+ "set": "cjm",
+ "day": 41,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p81",
+   "gu": [
+    "g161",
+    "g162"
+   ]
+  },
+  {
+   "id": "p82",
+   "gu": [
+    "g163",
+    "g164"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g161",
+   "han": "曠遠綿邈",
+   "hunum": "빌 광 멀 원 솜 면 멀 막",
+   "eum": "광원면막",
+   "ko": "(땅은) 넓고 멀어 끝없이 이어지며",
+   "rhyme": false,
+   "note": "曠遠은 넓고 멂, 綿邈은 솜처럼 길게 아득히 이어짐.",
+   "src": "ws_trans·ws_kypark(소리 줄 광원면막) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g162",
+   "han": "巖岫杳冥",
+   "hunum": "바위 암 산굴 수 아득할 묘 어두울 명",
+   "eum": "암수묘명",
+   "ko": "바위와 산굴은 아득하고 어둡다",
+   "rhyme": true,
+   "note": "巖岫는 바위와 산굴, 杳冥은 깊고 어두움.",
+   "src": "ws_trans·ws_kypark(소리 줄 암수묘명) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g163",
+   "han": "治本於農",
+   "hunum": "다스릴 치 근본 본 어조사 어 농사 농",
+   "eum": "치본어농",
+   "ko": "다스림은 농사를 근본으로 삼으니",
+   "rhyme": false,
+   "note": "여기서부터 농사와 나라 살림 이야기.",
+   "src": "ws_trans·ws_kypark(소리 줄 치본어농) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g164",
+   "han": "務玆稼穡",
+   "hunum": "힘쓸 무 이 자 심을 가 거둘 색",
+   "eum": "무자가색",
+   "ko": "이 심고 거두는 일에 힘쓴다",
+   "rhyme": true,
+   "note": "稼穡은 곡식을 심고 거둠 — 농사.",
+   "src": "ws_trans·ws_kypark(소리 줄 무자가색) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c641",
+   "k": "曠",
+   "hun": "빌",
+   "eum": "광",
+   "hun_std": "빌",
+   "strokes": 19,
+   "radical": "日",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "광야",
+     "han": "曠野"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (광→コウ)",
+   "distract_hun": [
+    "솜",
+    "바위",
+    "산굴"
+   ],
+   "distract_eum": [
+    "굉",
+    "관",
+    "권"
+   ],
+   "note": "옛 글(교육용 밖). 석봉본은 「너를(너르다 = 넓다) 광」이나 「넓을 광」은 廣(넓을 광)과 훈음이 같아져 「빌 광」(텅 비고 넓다)을 쓴다. 空·虛(빌)와 훈이 같다.",
+   "audio": "hanja/audio/c641.mp3",
+   "src": {
+    "hun": "ws_seokbong(너를 광 — 너르다) · wikt 曠(비다, 멀다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=19」 · 부수+나머지 획 (unihan 18 = 중국식)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c642",
+   "k": "遠",
+   "hun": "멀",
+   "eum": "원",
+   "hun_std": "멀",
+   "strokes": 14,
+   "radical": "辵",
+   "radical_shape": "⻌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "영원",
+     "han": "永遠"
+    },
+    {
+     "w": "원근",
+     "han": "遠近"
+    },
+    {
+     "w": "원양",
+     "han": "遠洋"
+    }
+   ],
+   "ja": {
+    "on": [
+     "エン"
+    ],
+    "kun": [
+     "とおい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "永遠",
+     "kana": "えいえん",
+     "ko": "영원"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (원→エン)",
+   "distract_hun": [
+    "솜",
+    "바위",
+    "산굴"
+   ],
+   "distract_eum": [
+    "훤",
+    "완",
+    "환"
+   ],
+   "note": "遐(멀 하)·같은 구 邈(멀 막)과 훈이 같다.",
+   "audio": "hanja/audio/c642.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(멀 원)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻌ 한국 셈 4 + 나머지 10 = 14 (unihan 13 · wikt 14) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c643",
+   "k": "綿",
+   "hun": "솜",
+   "eum": "면",
+   "hun_std": "솜",
+   "strokes": 14,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "면화",
+     "han": "綿花"
+    },
+    {
+     "w": "순면",
+     "han": "純綿"
+    },
+    {
+     "w": "면밀",
+     "han": "綿密"
+    }
+   ],
+   "ja": {
+    "on": [
+     "メン"
+    ],
+    "kun": [
+     "わた"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "木綿",
+     "kana": "もめん",
+     "ko": "무명 · 면"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (면→メン)",
+   "distract_hun": [
+    "멀",
+    "바위",
+    "산굴"
+   ],
+   "distract_eum": [
+    "명",
+    "변",
+    "편"
+   ],
+   "note": "석봉본은 「소옴(솜) 면」. 이 구에선 「솜처럼 길게 이어지다」.",
+   "audio": "hanja/audio/c643.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(소옴 면)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c644",
+   "k": "邈",
+   "hun": "멀",
+   "eum": "막",
+   "hun_std": "멀",
+   "strokes": 17,
+   "radical": "辵",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "バク",
+     "マク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (막→バク)",
+   "distract_hun": [
+    "바위",
+    "산굴",
+    "어두울"
+   ],
+   "distract_eum": [
+    "박",
+    "멱",
+    "마"
+   ],
+   "note": "옛 글(교육용 밖). 아득히 멀다. 같은 구 遠(멀 원)과 훈이 같다.",
+   "audio": "hanja/audio/c644.mp3",
+   "src": {
+    "hun": "ws_seokbong(멀 막) · wikt 邈(멀다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c645",
+   "k": "巖",
+   "hun": "바위",
+   "eum": "암",
+   "hun_std": "바위",
+   "strokes": 23,
+   "radical": "山",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "암석",
+     "han": "巖石"
+    },
+    {
+     "w": "화강암",
+     "han": "花崗巖"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ガン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅁ받침 → ン (암→ガン)",
+   "distract_hun": [
+    "산굴",
+    "아득할",
+    "어두울"
+   ],
+   "distract_eum": [
+    "함",
+    "엄",
+    "염"
+   ],
+   "note": "석봉본은 「바회(바위) 암」. 정본은 岩 꼴이었으나 한국 정자 巖(12-09). 일본은 岩을 주로 쓴다.",
+   "audio": "hanja/audio/c645.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(바회 암)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=23」 · 부수+나머지 획 (unihan 22 = 중국식)",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c646",
+   "k": "岫",
+   "hun": "산굴",
+   "eum": "수",
+   "hun_std": "산굴",
+   "strokes": 8,
+   "radical": "山",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "シュウ",
+     "ユウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "아득할",
+    "어두울",
+    "다스릴"
+   ],
+   "distract_eum": [
+    "주",
+    "추",
+    "소"
+   ],
+   "note": "옛 글(교육용 밖). 산속 굴, 또는 산봉우리. 석봉본은 「묏부리 수」이나 39단계 嶽(묏부리 악)과 겹쳐 「산굴 수」로 적는다.",
+   "audio": "hanja/audio/c646.mp3",
+   "src": {
+    "hun": "ws_seokbong(묏ᄲᅮ리 슈 — 산봉우리) · wikt 岫(산의 굴)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c647",
+   "k": "杳",
+   "hun": "아득할",
+   "eum": "묘",
+   "hun_std": "아득할",
+   "strokes": 8,
+   "radical": "木",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "묘연",
+     "han": "杳然"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヨウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "다스릴",
+    "근본",
+    "어조사"
+   ],
+   "distract_eum": [
+    "무",
+    "표",
+    "모"
+   ],
+   "note": "옛 글(교육용 밖). 어둡고 아득해서 보이지 않다. 묘연은 소식이 없음.",
+   "audio": "hanja/audio/c647.mp3",
+   "src": {
+    "hun": "ws_seokbong(아ᄃᆞᆨᄒᆞᆯ 묘) · wikt 杳(아득하다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c648",
+   "k": "冥",
+   "hun": "어두울",
+   "eum": "명",
+   "hun_std": "어두울",
+   "strokes": 10,
+   "radical": "冖",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "명복",
+     "han": "冥福"
+    },
+    {
+     "w": "명왕성",
+     "han": "冥王星"
+    }
+   ],
+   "ja": {
+    "on": [
+     "メイ",
+     "ミョウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "冥福",
+     "kana": "めいふく",
+     "ko": "명복"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (명→メイ)",
+   "distract_hun": [
+    "다스릴",
+    "근본",
+    "어조사"
+   ],
+   "distract_eum": [
+    "면",
+    "병",
+    "평"
+   ],
+   "note": "석봉본은 「아득할 명」이나 같은 구 杳(아득할 묘)와 겹쳐 교육용 대표 훈 「어두울 명」을 씀.",
+   "audio": "hanja/audio/c648.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(아ᄃᆞᆨᄒᆞᆯ 명)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c649",
+   "k": "治",
+   "hun": "다스릴",
+   "eum": "치",
+   "hun_std": "다스릴",
+   "strokes": 8,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "정치",
+     "han": "政治"
+    },
+    {
+     "w": "치료",
+     "han": "治療"
+    },
+    {
+     "w": "자치",
+     "han": "自治"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジ",
+     "チ"
+    ],
+    "kun": [
+     "おさめる",
+     "おさまる",
+     "なおる",
+     "なおす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "政治",
+     "kana": "せいじ",
+     "ko": "정치"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (치→ジ)",
+   "distract_hun": [
+    "근본",
+    "어조사",
+    "농사"
+   ],
+   "distract_eum": [
+    "지",
+    "시",
+    "칙"
+   ],
+   "note": "攝(다스릴 섭)과 훈이 같다.",
+   "audio": "hanja/audio/c649.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(다ᄉᆞ릴 티)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c650",
+   "k": "本",
+   "hun": "근본",
+   "eum": "본",
+   "hun_std": "근본",
+   "strokes": 5,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "기본",
+     "han": "基本"
+    },
+    {
+     "w": "본래",
+     "han": "本來"
+    },
+    {
+     "w": "일본",
+     "han": "日本"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ホン"
+    ],
+    "kun": [
+     "もと"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "日本",
+     "kana": "にほん",
+     "ko": "일본"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (본→ホン)",
+   "distract_hun": [
+    "어조사",
+    "농사",
+    "힘쓸"
+   ],
+   "distract_eum": [
+    "분",
+    "봉",
+    "문"
+   ],
+   "note": "석봉본은 「믿(밑) 본」.",
+   "audio": "hanja/audio/c650.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(믿 본)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c651",
+   "k": "於",
+   "hun": "어조사",
+   "eum": "어",
+   "hun_std": "어조사",
+   "strokes": 8,
+   "radical": "方",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "어중간",
+     "han": "於中間"
+    }
+   ],
+   "ja": {
+    "on": [
+     "オ",
+     "ヨ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (어→オ)",
+   "distract_hun": [
+    "농사",
+    "힘쓸",
+    "이"
+   ],
+   "distract_eum": [
+    "허",
+    "아",
+    "야"
+   ],
+   "note": "「어조사」 = 뜻 없이 문장을 잇는 글자(~에, ~에서). 오늘 한국어 낱말은 어중간(於中間) 정도뿐. 석봉본은 「늘 어」.",
+   "audio": "hanja/audio/c651.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(늘 어)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c652",
+   "k": "農",
+   "hun": "농사",
+   "eum": "농",
+   "hun_std": "농사",
+   "strokes": 13,
+   "radical": "辰",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "농업",
+     "han": "農業"
+    },
+    {
+     "w": "농촌",
+     "han": "農村"
+    },
+    {
+     "w": "농부",
+     "han": "農夫"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ノウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "農業",
+     "kana": "のうぎょう",
+     "ko": "농업"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (농→ノウ)",
+   "distract_hun": [
+    "힘쓸",
+    "이",
+    "심을"
+   ],
+   "distract_eum": [
+    "롱",
+    "논",
+    "룡"
+   ],
+   "note": "석봉본은 「녀름지을(농사지을) 농」 — 「녀름」은 농사의 옛말.",
+   "audio": "hanja/audio/c652.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(녀름지을 롱)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c653",
+   "k": "務",
+   "hun": "힘쓸",
+   "eum": "무",
+   "hun_std": "힘쓸",
+   "strokes": 11,
+   "radical": "力",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "업무",
+     "han": "業務"
+    },
+    {
+     "w": "의무",
+     "han": "義務"
+    },
+    {
+     "w": "사무",
+     "han": "事務"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ム"
+    ],
+    "kun": [
+     "つとめる",
+     "つとまる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "事務",
+     "kana": "じむ",
+     "ko": "사무"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (무→ム)",
+   "distract_hun": [
+    "이",
+    "심을",
+    "거둘"
+   ],
+   "distract_eum": [
+    "묘",
+    "부",
+    "모"
+   ],
+   "audio": "hanja/audio/c653.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(힘ᄡᅳᆯ 무)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=11」 · 부수+나머지 획 (unihan 10 = 중국식)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c654",
+   "k": "玆",
+   "hun": "이",
+   "eum": "자",
+   "hun_std": "무성할",
+   "strokes": 10,
+   "radical": "玄",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ジ",
+     "ケン",
+     "ゲン",
+     "シ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "심을",
+    "거둘",
+    "빌"
+   ],
+   "distract_eum": [
+    "저",
+    "작",
+    "처"
+   ],
+   "note": "가락은 석봉본 「이 자」(이것), 교육용 대표 훈은 「무성할 자」. 此·是·斯(이)와 가락 훈이 같다. 정본은 茲 꼴이었으나 한국 정자 玆(12-09).",
+   "audio": "hanja/audio/c654.mp3",
+   "src": {
+    "hun": "ws_seokbong(이 ᄌᆞ) · edu1800(무성할)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c655",
+   "k": "稼",
+   "hun": "심을",
+   "eum": "가",
+   "hun_std": "심을",
+   "strokes": 15,
+   "radical": "禾",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "가동",
+     "han": "稼動"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [
+     "かせぐ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "稼働",
+     "kana": "かどう",
+     "ko": "가동"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (가→カ)",
+   "distract_hun": [
+    "거둘",
+    "빌",
+    "멀"
+   ],
+   "distract_eum": [
+    "거",
+    "각",
+    "갹"
+   ],
+   "note": "옛 글(교육용 밖). 「곡식을 심다」. 같은 구 穡(거둘 색)과 짝 — 稼穡은 농사.",
+   "audio": "hanja/audio/c655.mp3",
+   "src": {
+    "hun": "ws_seokbong(곡식시믈 가 — 곡식 심을) · wikt 稼(심다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c656",
+   "k": "穡",
+   "hun": "거둘",
+   "eum": "색",
+   "hun_std": "거둘",
+   "strokes": 18,
+   "radical": "禾",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "가색",
+     "han": "稼穡"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (색→ショク)",
+   "distract_hun": [
+    "빌",
+    "멀",
+    "솜"
+   ],
+   "distract_eum": [
+    "책",
+    "새",
+    "재"
+   ],
+   "note": "옛 글(교육용 밖). 「곡식을 거두다」. 收(거둘 수)와 훈이 같다.",
+   "audio": "hanja/audio/c656.mp3",
+   "src": {
+    "hun": "ws_seokbong(곡식거ᄑᆞᆯ ᄉᆡᆨ — 곡식 거둘) · wikt 穡(거둘)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

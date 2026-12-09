@@ -1,0 +1,965 @@
+{
+ "set": "cjm",
+ "day": 31,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p61",
+   "gu": [
+    "g121",
+    "g122"
+   ]
+  },
+  {
+   "id": "p62",
+   "gu": [
+    "g123",
+    "g124"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g121",
+   "han": "杜稿鍾隷",
+   "hunum": "막을 두 짚 고 쇠북 종 글씨 례",
+   "eum": "두고종례",
+   "ko": "두조의 초서 원고와 종요의 예서",
+   "rhyme": false,
+   "note": "杜는 초서를 잘 쓴 두조, 鍾은 예서를 잘 쓴 종요. 궁궐 책 곳간에 둔 이름난 글씨.",
+   "src": "ws_trans·ws_kypark(소리 줄 두고종례) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g122",
+   "han": "漆書壁經",
+   "hunum": "옻 칠 글 서 벽 벽 글월 경",
+   "eum": "칠서벽경",
+   "ko": "옻으로 쓴 옛 글과 벽 속에서 나온 경서",
+   "rhyme": true,
+   "note": "漆書는 대쪽에 옻으로 쓴 글. 壁經은 한나라 때 공자 옛집 벽을 헐다가 나온 경서.",
+   "src": "ws_trans·ws_kypark(소리 줄 칠서벽경) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g123",
+   "han": "府羅將相",
+   "hunum": "마을 부 벌일 라 장수 장 서로 상",
+   "eum": "부라장상",
+   "ko": "관청에는 장수와 정승이 늘어서 있고",
+   "rhyme": false,
+   "note": "府는 관청, 將相은 장수와 재상.",
+   "src": "ws_trans·ws_kypark(소리 줄 부라장상) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g124",
+   "han": "路俠槐卿",
+   "hunum": "길 로 낄 협 회화나무 괴 벼슬 경",
+   "eum": "노협괴경",
+   "ko": "길에는 삼공과 구경이 (양쪽에) 끼어 있다",
+   "rhyme": true,
+   "note": "槐는 삼공(三公), 卿은 구경(九卿) — 높은 벼슬아치들.",
+   "src": "ws_trans·ws_kypark(소리 줄 노협괴경) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c481",
+   "k": "杜",
+   "hun": "막을",
+   "eum": "두",
+   "hun_std": "막을",
+   "strokes": 7,
+   "radical": "木",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "두절",
+     "han": "杜絶"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ト",
+     "ズ",
+     "ド"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "짚",
+    "쇠북",
+    "글씨"
+   ],
+   "distract_eum": [
+    "투",
+    "도",
+    "토"
+   ],
+   "note": "옛 글(교육용 밖). 이 구에선 사람 성 — 초서를 잘 쓴 두조(杜操).",
+   "audio": "hanja/audio/c481.mp3",
+   "src": {
+    "hun": "ws_seokbong(마글 두) · wikt 杜(막다, 팥배나무, 성)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c482",
+   "k": "稿",
+   "hun": "짚",
+   "eum": "고",
+   "hun_std": "볏짚",
+   "strokes": 15,
+   "radical": "禾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "원고",
+     "han": "原稿"
+    },
+    {
+     "w": "투고",
+     "han": "投稿"
+    },
+    {
+     "w": "초고",
+     "han": "草稿"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "原稿",
+     "kana": "げんこう",
+     "ko": "원고"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "쇠북",
+    "글씨",
+    "옻"
+   ],
+   "distract_eum": [
+    "교",
+    "구",
+    "규"
+   ],
+   "note": "가락은 석봉본 「딥(짚) 고」, 교육용 대표 훈은 「볏짚 고」. 이 구에선 「글의 초안(원고)」. 석봉·광주본은 藁 꼴.",
+   "audio": "hanja/audio/c482.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(딥 고) · 글자: 석봉 藁 → 정본 稿 (藁·稾·稿 세 갈래(같은 낱말의 모양 차이) → 한국 정자: 교육용 1800 稿)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c483",
+   "k": "鍾",
+   "hun": "쇠북",
+   "eum": "종",
+   "hun_std": "쇠북",
+   "strokes": 17,
+   "radical": "金",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "종로",
+     "han": "鍾路"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (종→ショウ)",
+   "distract_hun": [
+    "글씨",
+    "옻",
+    "글"
+   ],
+   "distract_eum": [
+    "총",
+    "송",
+    "중"
+   ],
+   "note": "옛 글(교육용 밖). 「쇠북」 = 종(鐘). 석봉본은 「종지 종」(작은 그릇). 이 구에선 사람 성 — 예서를 잘 쓴 종요(鍾繇).",
+   "audio": "hanja/audio/c483.mp3",
+   "src": {
+    "hun": "ws_seokbong(죵ᄌᆞ 죵 — 종지, 작은 그릇) · wikt 鍾(술잔, 쇠북) · 직접(쇠북 — 한자 사전에 흔한 훈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c484",
+   "k": "隷",
+   "hun": "글씨",
+   "eum": "례",
+   "hun_std": "종",
+   "strokes": 16,
+   "radical": "隶",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "노예",
+     "han": "奴隷"
+    },
+    {
+     "w": "예속",
+     "han": "隷屬"
+    },
+    {
+     "w": "예서",
+     "han": "隷書"
+    }
+   ],
+   "ja": {
+    "on": [
+     "レイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "奴隷",
+     "kana": "どれい",
+     "ko": "노예"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅔ → エイ (례→レイ)",
+   "distract_hun": [
+    "옻",
+    "글",
+    "벽"
+   ],
+   "distract_eum": [
+    "래",
+    "내",
+    "칠"
+   ],
+   "note": "가락은 석봉본 「글씨 례」(예서체), 교육용 대표 훈은 「종 례」. 낱말 첫머리에선 「예」로 읽는다.",
+   "audio": "hanja/audio/c484.mp3",
+   "src": {
+    "hun": "ws_seokbong(글시 예 — 글씨) · edu1800(종)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c485",
+   "k": "漆",
+   "hun": "옻",
+   "eum": "칠",
+   "hun_std": "옻",
+   "strokes": 14,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "칠기",
+     "han": "漆器"
+    },
+    {
+     "w": "칠흑",
+     "han": "漆黑"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シツ"
+    ],
+    "kun": [
+     "うるし"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "漆器",
+     "kana": "しっき",
+     "ko": "칠기"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (칠→シツ)",
+   "distract_hun": [
+    "글",
+    "벽",
+    "글월"
+   ],
+   "distract_eum": [
+    "질",
+    "실",
+    "칙"
+   ],
+   "note": "이 구의 漆書는 대쪽에 옻으로 쓴 옛 글.",
+   "audio": "hanja/audio/c485.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(옷 칠)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c486",
+   "k": "書",
+   "hun": "글",
+   "eum": "서",
+   "hun_std": "쓸",
+   "strokes": 10,
+   "radical": "曰",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "도서",
+     "han": "圖書"
+    },
+    {
+     "w": "독서",
+     "han": "讀書"
+    },
+    {
+     "w": "서점",
+     "han": "書店"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショ"
+    ],
+    "kun": [
+     "かく"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "読書",
+     "kana": "どくしょ",
+     "ko": "독서"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (서→ショ)",
+   "distract_hun": [
+    "벽",
+    "마을",
+    "벌일"
+   ],
+   "distract_eum": [
+    "저",
+    "처",
+    "사"
+   ],
+   "note": "가락은 「글 서」, 교육용 대표 훈은 「쓸 서」. 석봉본은 經과 같이 「글월」. 詩(글 시)와 훈이 같다.",
+   "audio": "hanja/audio/c486.mp3",
+   "src": {
+    "hun": "ws_seokbong(글월 셔) · edu1800(쓸) · 직접(글 — 같은 구 經 글월 경과 가름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c487",
+   "k": "壁",
+   "hun": "벽",
+   "eum": "벽",
+   "hun_std": "벽",
+   "strokes": 16,
+   "radical": "土",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "벽화",
+     "han": "壁畫"
+    },
+    {
+     "w": "절벽",
+     "han": "絶壁"
+    },
+    {
+     "w": "장벽",
+     "han": "障壁"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヘキ"
+    ],
+    "kun": [
+     "かべ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "壁画",
+     "kana": "へきが",
+     "ko": "벽화"
+    }
+   },
+   "ja_rule": "ㄱ받침 → キ (벽→ヘキ)",
+   "distract_hun": [
+    "글월",
+    "마을",
+    "벌일"
+   ],
+   "distract_eum": [
+    "멱",
+    "박",
+    "별"
+   ],
+   "note": "석봉본은 「바람벽 벽」. 이 구의 壁經은 공자 옛집 벽 속에서 나온 경서.",
+   "audio": "hanja/audio/c487.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄇᆞᄅᆞᆷ 벽)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c488",
+   "k": "經",
+   "hun": "글월",
+   "eum": "경",
+   "hun_std": "지날",
+   "strokes": 13,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "경제",
+     "han": "經濟"
+    },
+    {
+     "w": "경험",
+     "han": "經驗"
+    },
+    {
+     "w": "경전",
+     "han": "經典"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケイ",
+     "キョウ"
+    ],
+    "kun": [
+     "へる"
+    ],
+    "joyo": true,
+    "form": "経",
+    "word": {
+     "jp": "経験",
+     "kana": "けいけん",
+     "ko": "경험"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (경→ケイ)",
+   "distract_hun": [
+    "마을",
+    "벌일",
+    "장수"
+   ],
+   "distract_eum": [
+    "강",
+    "견",
+    "겸"
+   ],
+   "note": "가락은 석봉본 「글월 경」(경서), 교육용 대표 훈은 「지날 경」. 文·章(글월)과 가락 훈이 같다. 일본 글자는 経.",
+   "audio": "hanja/audio/c488.mp3",
+   "src": {
+    "hun": "ws_seokbong(글월 경) · edu1800(지날)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 経 ← 經) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c489",
+   "k": "府",
+   "hun": "마을",
+   "eum": "부",
+   "hun_std": "마을",
+   "strokes": 8,
+   "radical": "广",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "정부",
+     "han": "政府"
+    },
+    {
+     "w": "의정부",
+     "han": "議政府"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "政府",
+     "kana": "せいふ",
+     "ko": "정부"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (부→フ)",
+   "distract_hun": [
+    "벌일",
+    "장수",
+    "서로"
+   ],
+   "distract_eum": [
+    "무",
+    "보",
+    "북"
+   ],
+   "note": "「마을」은 옛말로 관청. 이 구에선 「관청」.",
+   "audio": "hanja/audio/c489.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(마ᄋᆞᆯ 부)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c490",
+   "k": "羅",
+   "hun": "벌일",
+   "eum": "라",
+   "hun_std": "벌일",
+   "strokes": 19,
+   "radical": "网",
+   "radical_shape": "罒",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "나열",
+     "han": "羅列"
+    },
+    {
+     "w": "망라",
+     "han": "網羅"
+    },
+    {
+     "w": "신라",
+     "han": "新羅"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ラ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "羅列",
+     "kana": "られつ",
+     "ko": "나열"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (라→ラ)",
+   "distract_hun": [
+    "장수",
+    "서로",
+    "길"
+   ],
+   "distract_eum": [
+    "려",
+    "락",
+    "녀"
+   ],
+   "note": "「벌이다」 = 죽 늘어놓다. 列(벌릴 렬)과 뜻이 가깝다. 낱말 첫머리에선 「나」로 읽는다.",
+   "audio": "hanja/audio/c490.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(벌 라)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c491",
+   "k": "將",
+   "hun": "장수",
+   "eum": "장",
+   "hun_std": "장수",
+   "strokes": 11,
+   "radical": "寸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "장군",
+     "han": "將軍"
+    },
+    {
+     "w": "장래",
+     "han": "將來"
+    },
+    {
+     "w": "주장",
+     "han": "主將"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "将",
+    "word": {
+     "jp": "将来",
+     "kana": "しょうらい",
+     "ko": "장래"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (장→ショウ)",
+   "distract_hun": [
+    "서로",
+    "낄",
+    "회화나무"
+   ],
+   "distract_eum": [
+    "상",
+    "창",
+    "정"
+   ],
+   "note": "「장차 장」으로도 쓴다(장래). 일본 글자는 将.",
+   "audio": "hanja/audio/c491.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(쟝슈 쟝)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 将 ← 將) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c492",
+   "k": "相",
+   "hun": "서로",
+   "eum": "상",
+   "hun_std": "서로",
+   "strokes": 9,
+   "radical": "目",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "상대",
+     "han": "相對"
+    },
+    {
+     "w": "상호",
+     "han": "相互"
+    },
+    {
+     "w": "수상",
+     "han": "首相"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソウ",
+     "ショウ"
+    ],
+    "kun": [
+     "あい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "首相",
+     "kana": "しゅしょう",
+     "ko": "수상(총리)"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (상→ソウ)",
+   "distract_hun": [
+    "길",
+    "낄",
+    "회화나무"
+   ],
+   "distract_eum": [
+    "장",
+    "창",
+    "성"
+   ],
+   "note": "이 구에선 「재상(정승)」 — 將相은 장수와 정승.",
+   "audio": "hanja/audio/c492.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(서르 샹)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c493",
+   "k": "路",
+   "hun": "길",
+   "eum": "로",
+   "hun_std": "길",
+   "eum_in_verse": "노",
+   "strokes": 13,
+   "radical": "足",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "도로",
+     "han": "道路"
+    },
+    {
+     "w": "통로",
+     "han": "通路"
+    },
+    {
+     "w": "노선",
+     "han": "路線"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ロ"
+    ],
+    "kun": [
+     "じ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "道路",
+     "kana": "どうろ",
+     "ko": "도로"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (로→ロ)",
+   "distract_hun": [
+    "낄",
+    "회화나무",
+    "벼슬"
+   ],
+   "distract_eum": [
+    "료",
+    "루",
+    "류"
+   ],
+   "note": "道(길 도)와 훈이 같다. 낱말 첫머리에선 「노」로 읽는다.",
+   "audio": "hanja/audio/c493.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(길 로)",
+    "eum": "unihan kHangul · ws_trans·ws_kypark 소리 줄",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c494",
+   "k": "俠",
+   "hun": "낄",
+   "eum": "협",
+   "hun_std": "낄",
+   "strokes": 9,
+   "radical": "人",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "협객",
+     "han": "俠客"
+    },
+    {
+     "w": "의협",
+     "han": "義俠"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅂ받침 → ウ · ㅎ → カ행 (협→キョウ)",
+   "distract_hun": [
+    "회화나무",
+    "벼슬",
+    "막을"
+   ],
+   "distract_eum": [
+    "엽",
+    "합",
+    "혁"
+   ],
+   "note": "옛 글(교육용 밖). 이 구에선 「(길 양쪽에) 끼다」. 협객·의협에선 「의로운 사람」.",
+   "audio": "hanja/audio/c494.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄢᅵᆯ 협 — 끼다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c495",
+   "k": "槐",
+   "hun": "회화나무",
+   "eum": "괴",
+   "hun_std": "회화나무",
+   "strokes": 14,
+   "radical": "木",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "カイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "벼슬",
+    "막을",
+    "짚"
+   ],
+   "distract_eum": [
+    "과",
+    "귀",
+    "괘"
+   ],
+   "note": "옛 글(교육용 밖). 주나라 궁궐 뜰에 회화나무 세 그루를 심고 삼공(三公)이 그 앞에 섰다 하여 槐는 「삼공」을 뜻한다.",
+   "audio": "hanja/audio/c495.mp3",
+   "src": {
+    "hun": "ws_seokbong(괴화 괴 — 괴화나무) · 직접(회화나무 — 괴화나무의 오늘 이름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=14」 · 부수+나머지 획 (unihan 13 = 중국식)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c496",
+   "k": "卿",
+   "hun": "벼슬",
+   "eum": "경",
+   "hun_std": "벼슬",
+   "strokes": 10,
+   "radical": "卩",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "공경",
+     "han": "公卿"
+    },
+    {
+     "w": "구경",
+     "han": "九卿"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョウ",
+     "ケイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (경→キョウ)",
+   "distract_hun": [
+    "막을",
+    "짚",
+    "쇠북"
+   ],
+   "distract_eum": [
+    "강",
+    "견",
+    "겸"
+   ],
+   "note": "官(벼슬 관)·職(벼슬 직)·爵(벼슬 작)과 훈이 같다. 이 구의 槐卿은 삼공과 구경(높은 벼슬아치들).",
+   "audio": "hanja/audio/c496.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(벼슬 경)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획 (wikt 12 다름)",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

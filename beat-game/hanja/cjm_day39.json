@@ -1,0 +1,933 @@
+{
+ "set": "cjm",
+ "day": 39,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p77",
+   "gu": [
+    "g153",
+    "g154"
+   ]
+  },
+  {
+   "id": "p78",
+   "gu": [
+    "g155",
+    "g156"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g153",
+   "han": "九州禹跡",
+   "hunum": "아홉 구 고을 주 임금 우 자취 적",
+   "eum": "구주우적",
+   "ko": "아홉 주는 우임금의 자취요",
+   "rhyme": false,
+   "note": "우임금이 홍수를 다스린 뒤 땅을 아홉 주로 나누었다. 여기서부터 중국 땅 이야기.",
+   "src": "ws_trans·ws_kypark(소리 줄 구주우적) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g154",
+   "han": "百郡秦幷",
+   "hunum": "일백 백 고을 군 진나라 진 아우를 병",
+   "eum": "백군진병",
+   "ko": "백 개의 군은 진나라가 아울렀다",
+   "rhyme": true,
+   "note": "진시황이 천하를 합쳐 군(郡)으로 나누었다.",
+   "src": "ws_trans·ws_kypark(소리 줄 백군진병) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g155",
+   "han": "嶽宗恒岱",
+   "hunum": "묏부리 악 마루 종 항상 항 태산 대",
+   "eum": "악종항대",
+   "ko": "큰 산은 항산과 태산을 으뜸으로 삼고",
+   "rhyme": false,
+   "note": "嶽은 오악(다섯 큰 산), 恒은 항산, 岱는 태산.",
+   "src": "ws_trans·ws_kypark(소리 줄 악종항대) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g156",
+   "han": "禪主云亭",
+   "hunum": "터 닦을 선 주인 주 이를 운 정자 정",
+   "eum": "선주운정",
+   "ko": "봉선 제사는 운운산과 정정산에서 주로 지냈다",
+   "rhyme": true,
+   "note": "禪은 땅을 닦아 지내는 제사(봉선). 云·亭은 태산 아래 작은 산 운운산·정정산.",
+   "src": "ws_trans·ws_kypark(소리 줄 선주운정) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c609",
+   "k": "九",
+   "hun": "아홉",
+   "eum": "구",
+   "hun_std": "아홉",
+   "strokes": 2,
+   "radical": "乙",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "구월",
+     "han": "九月"
+    },
+    {
+     "w": "구구단",
+     "han": "九九段"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キュウ",
+     "ク"
+    ],
+    "kun": [
+     "ここの",
+     "ここのつ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "九月",
+     "kana": "くがつ",
+     "ko": "9월"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "고을",
+    "임금",
+    "자취"
+   ],
+   "distract_eum": [
+    "고",
+    "교",
+    "규"
+   ],
+   "audio": "hanja/audio/c609.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(아홉 구)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c610",
+   "k": "州",
+   "hun": "고을",
+   "eum": "주",
+   "hun_std": "고을",
+   "strokes": 6,
+   "radical": "巛",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "제주",
+     "han": "濟州"
+    },
+    {
+     "w": "광주",
+     "han": "光州"
+    },
+    {
+     "w": "전주",
+     "han": "全州"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュウ"
+    ],
+    "kun": [
+     "す"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "本州",
+     "kana": "ほんしゅう",
+     "ko": "혼슈(일본 큰 섬)"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "임금",
+    "자취",
+    "일백"
+   ],
+   "distract_eum": [
+    "추",
+    "수",
+    "조"
+   ],
+   "note": "같은 단계 郡(고을 군)·邑(고을 읍)·縣(고을 현)과 훈이 같다. 이 구의 九州는 우임금이 나눈 아홉 땅.",
+   "audio": "hanja/audio/c610.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(고ᄋᆞᆯ 쥬)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c611",
+   "k": "禹",
+   "hun": "임금",
+   "eum": "우",
+   "hun_std": "임금",
+   "strokes": 9,
+   "radical": "禸",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 그대로 (우→ウ)",
+   "distract_hun": [
+    "자취",
+    "일백",
+    "고을"
+   ],
+   "distract_eum": [
+    "후",
+    "오",
+    "요"
+   ],
+   "note": "옛 글(교육용 밖). 하나라를 세운 우임금. 홍수를 다스려 땅을 아홉 주로 나누었다. 帝·皇·王·君(임금)과 훈이 같다.",
+   "audio": "hanja/audio/c611.mp3",
+   "src": {
+    "hun": "ws_seokbong(님군 우 — 임금) · wikt 禹(하우씨, 성)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c612",
+   "k": "跡",
+   "hun": "자취",
+   "eum": "적",
+   "hun_std": "발자취",
+   "strokes": 13,
+   "radical": "足",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "흔적",
+     "han": "痕跡"
+    },
+    {
+     "w": "유적",
+     "han": "遺跡"
+    },
+    {
+     "w": "추적",
+     "han": "追跡"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セキ"
+    ],
+    "kun": [
+     "あと"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "遺跡",
+     "kana": "いせき",
+     "ko": "유적"
+    }
+   },
+   "ja_rule": "ㄱ받침 → キ (적→セキ)",
+   "distract_hun": [
+    "일백",
+    "고을",
+    "진나라"
+   ],
+   "distract_eum": [
+    "척",
+    "석",
+    "작"
+   ],
+   "note": "가락은 석봉본 「자취 적」, 교육용 대표 훈은 「발자취 적」.",
+   "audio": "hanja/audio/c612.mp3",
+   "src": {
+    "hun": "ws_seokbong(자최 젹 — 자취) · edu1800(발자취)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c613",
+   "k": "百",
+   "hun": "일백",
+   "eum": "백",
+   "hun_std": "일백",
+   "strokes": 6,
+   "radical": "白",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "백성",
+     "han": "百姓"
+    },
+    {
+     "w": "백과",
+     "han": "百科"
+    },
+    {
+     "w": "백화점",
+     "han": "百貨店"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒャク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "百円",
+     "kana": "ひゃくえん",
+     "ko": "백 엔"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (백→ヒャク)",
+   "distract_hun": [
+    "고을",
+    "진나라",
+    "아우를"
+   ],
+   "distract_eum": [
+    "맥",
+    "배",
+    "패"
+   ],
+   "note": "석봉본은 「온 백」 — 「온」은 백을 뜻하던 옛말.",
+   "audio": "hanja/audio/c613.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(온 ᄇᆡᆨ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c614",
+   "k": "郡",
+   "hun": "고을",
+   "eum": "군",
+   "hun_std": "고을",
+   "strokes": 10,
+   "radical": "邑",
+   "radical_shape": "⻏",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "군수",
+     "han": "郡守"
+    },
+    {
+     "w": "군청",
+     "han": "郡廳"
+    }
+   ],
+   "ja": {
+    "on": [
+     "グン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "郡部",
+     "kana": "ぐんぶ",
+     "ko": "군부(시골 지역)"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (군→グン)",
+   "distract_hun": [
+    "진나라",
+    "아우를",
+    "묏부리"
+   ],
+   "distract_eum": [
+    "곤",
+    "균",
+    "궁"
+   ],
+   "note": "같은 단계 州(고을 주)와 훈이 같다.",
+   "audio": "hanja/audio/c614.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(고ᄋᆞᆯ 군)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻏ 한국 셈 3 + 나머지 7 = 10 (unihan 9 · wikt 10) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c615",
+   "k": "秦",
+   "hun": "진나라",
+   "eum": "진",
+   "hun_std": "진나라",
+   "strokes": 10,
+   "radical": "禾",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "진시황",
+     "han": "秦始皇"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シン",
+     "ジン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (진→シン)",
+   "distract_hun": [
+    "아우를",
+    "묏부리",
+    "마루"
+   ],
+   "distract_eum": [
+    "친",
+    "신",
+    "징"
+   ],
+   "note": "옛 글(교육용 밖). 처음으로 중국을 하나로 합친 진나라. 36단계 晉(진나라 진)과 훈음이 같으니 글자 모양으로 가른다.",
+   "audio": "hanja/audio/c615.mp3",
+   "src": {
+    "hun": "ws_seokbong(진국 진) · wikt 秦(진나라, 성)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c616",
+   "k": "幷",
+   "hun": "아우를",
+   "eum": "병",
+   "hun_std": "아우를",
+   "strokes": 8,
+   "radical": "干",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ヘイ",
+     "ヒョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → イ (병→ヘイ)",
+   "distract_hun": [
+    "묏부리",
+    "마루",
+    "항상"
+   ],
+   "distract_eum": [
+    "평",
+    "명",
+    "방"
+   ],
+   "note": "옛 글(교육용 밖). 여럿을 하나로 합치다. 정본은 并 꼴이었으나 한국 판본 꼴 幷(12-09).",
+   "audio": "hanja/audio/c616.mp3",
+   "src": {
+    "hun": "ws_seokbong(아올 병 — 아우르다) · wikt 幷(아우르다, 합하다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c617",
+   "k": "嶽",
+   "hun": "묏부리",
+   "eum": "악",
+   "hun_std": "묏부리",
+   "strokes": 17,
+   "radical": "山",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "산악",
+     "han": "山嶽"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ガク"
+    ],
+    "kun": [
+     "たけ"
+    ],
+    "joyo": true,
+    "form": "岳",
+    "word": {
+     "jp": "山岳",
+     "kana": "さんがく",
+     "ko": "산악"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (악→ガク)",
+   "distract_hun": [
+    "항상",
+    "주인",
+    "이를"
+   ],
+   "distract_eum": [
+    "학",
+    "약",
+    "억"
+   ],
+   "note": "옛 글(교육용 밖). 「묏부리」 = 산봉우리. 이 구에선 오악(五嶽 · 다섯 큰 산). 일본 글자는 岳.",
+   "audio": "hanja/audio/c617.mp3",
+   "src": {
+    "hun": "ws_seokbong(묏부리 악) · wikt 嶽(큰 산)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 岳 ← 嶽) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c618",
+   "k": "宗",
+   "hun": "마루",
+   "eum": "종",
+   "hun_std": "마루",
+   "strokes": 8,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "종교",
+     "han": "宗敎"
+    },
+    {
+     "w": "종가",
+     "han": "宗家"
+    },
+    {
+     "w": "종친",
+     "han": "宗親"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュウ",
+     "ソウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "宗教",
+     "kana": "しゅうきょう",
+     "ko": "종교"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (종→シュウ)",
+   "distract_hun": [
+    "항상",
+    "태산",
+    "주인"
+   ],
+   "distract_eum": [
+    "총",
+    "송",
+    "중"
+   ],
+   "note": "「마루」 = 꼭대기 · 으뜸. 이 구에선 「으뜸으로 삼다」.",
+   "audio": "hanja/audio/c618.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄆᆞᄅᆞ 종)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c619",
+   "k": "恒",
+   "hun": "항상",
+   "eum": "항",
+   "hun_std": "항상",
+   "strokes": 9,
+   "radical": "心",
+   "radical_shape": "忄",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "항상",
+     "han": "恒常"
+    },
+    {
+     "w": "항구",
+     "han": "恒久"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "恒例",
+     "kana": "こうれい",
+     "ko": "늘 하는 행사"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ · ㅎ → カ행 (항→コウ)",
+   "distract_hun": [
+    "태산",
+    "주인",
+    "이를"
+   ],
+   "distract_eum": [
+    "앙",
+    "향",
+    "형"
+   ],
+   "note": "석봉본은 「상녜(늘) 항」. 이 구에선 항산(恒山 · 오악의 하나). 정본은 琠 이었으나 한국 판본 넷이 恒(12-09).",
+   "audio": "hanja/audio/c619.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(샹녜 ᄒᆞᆼ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c620",
+   "k": "岱",
+   "hun": "태산",
+   "eum": "대",
+   "hun_std": "태산",
+   "strokes": 8,
+   "radical": "山",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "대종",
+     "han": "岱宗"
+    }
+   ],
+   "ja": {
+    "on": [
+     "タイ",
+     "ダイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (대→タイ)",
+   "distract_hun": [
+    "주인",
+    "이를",
+    "정자"
+   ],
+   "distract_eum": [
+    "태",
+    "댁",
+    "택"
+   ],
+   "note": "옛 글(교육용 밖). 태산(泰山)의 다른 이름. 정본은 均 이었으나 한국 판본 넷이 岱(12-09).",
+   "audio": "hanja/audio/c620.mp3",
+   "src": {
+    "hun": "ws_seokbong(뫼 ᄃᆡ — 산) · wikt 岱(태산)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c621",
+   "k": "禪",
+   "hun": "터 닦을",
+   "eum": "선",
+   "hun_std": "선",
+   "strokes": 17,
+   "radical": "示",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "참선",
+     "han": "參禪"
+    },
+    {
+     "w": "좌선",
+     "han": "坐禪"
+    },
+    {
+     "w": "선종",
+     "han": "禪宗"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゼン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "禅",
+    "word": {
+     "jp": "座禅",
+     "kana": "ざぜん",
+     "ko": "좌선"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (선→ゼン)",
+   "distract_hun": [
+    "주인",
+    "이를",
+    "정자"
+   ],
+   "distract_eum": [
+    "정",
+    "전",
+    "천"
+   ],
+   "note": "가락은 석봉본 「터 닦을 선」(땅을 닦아 제사함 · 봉선), 교육용 대표 훈은 「선 선」(참선). 일본 글자는 禅.",
+   "audio": "hanja/audio/c621.mp3",
+   "src": {
+    "hun": "ws_seokbong(터닷글 션 — 터를 닦다) · edu1800(선)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=17」 · 부수+나머지 획 (unihan 16 = 중국식)",
+    "ja": "joyo_wp(음훈 · 禅 ← 禪) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c622",
+   "k": "主",
+   "hun": "주인",
+   "eum": "주",
+   "hun_std": "주인",
+   "strokes": 5,
+   "radical": "丶",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "주인",
+     "han": "主人"
+    },
+    {
+     "w": "주장",
+     "han": "主張"
+    },
+    {
+     "w": "민주",
+     "han": "民主"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュ"
+    ],
+    "kun": [
+     "ぬし",
+     "おも"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "主人",
+     "kana": "しゅじん",
+     "ko": "주인 · 남편"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (주→シュ)",
+   "distract_hun": [
+    "이를",
+    "정자",
+    "아홉"
+   ],
+   "distract_eum": [
+    "추",
+    "수",
+    "조"
+   ],
+   "note": "석봉본은 「님(임자) 주」. 이 구에선 「주로 하다」.",
+   "audio": "hanja/audio/c622.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(님 쥬)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c623",
+   "k": "云",
+   "hun": "이를",
+   "eum": "운",
+   "hun_std": "이를",
+   "strokes": 4,
+   "radical": "二",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "운운",
+     "han": "云云"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ウン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (운→ウン)",
+   "distract_hun": [
+    "정자",
+    "아홉",
+    "고을"
+   ],
+   "distract_eum": [
+    "훈",
+    "온",
+    "윤"
+   ],
+   "note": "「이르다」 = 말하다. 致(이를 치)·夙(이를 숙)과 훈이 같지만 뜻이 다르다. 오늘 한국어 낱말은 운운(云云) 정도뿐. 이 구에선 산 이름 운운(云云山).",
+   "audio": "hanja/audio/c623.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(니ᄅᆞᆯ 운)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c624",
+   "k": "亭",
+   "hun": "정자",
+   "eum": "정",
+   "hun_std": "정자",
+   "strokes": 9,
+   "radical": "亠",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "정자",
+     "han": "亭子"
+    },
+    {
+     "w": "노인정",
+     "han": "老人亭"
+    }
+   ],
+   "ja": {
+    "on": [
+     "テイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "料亭",
+     "kana": "りょうてい",
+     "ko": "(일본) 고급 음식점"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (정→テイ)",
+   "distract_hun": [
+    "아홉",
+    "고을",
+    "임금"
+   ],
+   "distract_eum": [
+    "선",
+    "청",
+    "성"
+   ],
+   "note": "이 구에선 산 이름 정정(亭亭山).",
+   "audio": "hanja/audio/c624.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(뎡ᄌᆞ 뎡)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

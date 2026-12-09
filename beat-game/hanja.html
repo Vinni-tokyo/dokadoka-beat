@@ -277,7 +277,8 @@ function options(c,t){
  const day=shuffle(D.chars.filter(x=>x!==c)),pairF=shuffle(RD.cs.filter(x=>x!==c));let ans,dis,grid=false;
  if(t===1){ans=heStd(c)&&Math.random()<.5?heStd(c):he(c);const bad=[he(c),heStd(c)].filter(Boolean);   // 대표 훈(땅 지 · 벌일 렬)도 인정 답 — 보기엔 둘 중 하나만
   dis=distinct([...pairF.map(he),...shuffle((c.distract_hun||[]).map(h=>h+' '+c.eum)),...shuffle((c.distract_eum||[]).map(e=>c.hun+' '+e)),...day.map(he)],bad,3)}
- else if(t===2){ans=c.k;grid=true;dis=distinct([...pairF.map(x=>x.k),...day.map(x=>x.k)],[ans],3)}
+ else if(t===2){ans=c.k;grid=true;const same=x=>he(x)===he(c)||(heStd(x)&&heStd(x)===heStd(c));   // 훈음이 똑같은 글자(晉·秦 진나라 진 · 道·途 길 도)는 보기에서 뺌 — 정답이 둘이 되지 않게
+  dis=distinct([...pairF.filter(x=>!same(x)).map(x=>x.k),...day.filter(x=>!same(x)).map(x=>x.k)],[ans],3)}
  else if(t===5){const kw=c.ko_words[0];ans=kw.w;const mine=new Set(c.ko_words.map(w=>w.w));
   dis=distinct(shuffle(D.chars.filter(x=>x!==c)).flatMap(x=>x.ko_words||[]).filter(w=>!String(w.han).includes(c.k)&&!mine.has(w.w)).map(w=>w.w),[ans],3)}
  else if(t===6){ans=jaOn(c);const me=onSet(c);dis=distinct(day.filter(x=>![...onSet(x)].some(o=>me.has(o))).map(jaOn),[ans],3)}   // 음독이 겹치는 글자(黃·荒·洪 = コウ)는 서로의 오답에서 뺌

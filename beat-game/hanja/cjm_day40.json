@@ -1,0 +1,976 @@
+{
+ "set": "cjm",
+ "day": 40,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p79",
+   "gu": [
+    "g157",
+    "g158"
+   ]
+  },
+  {
+   "id": "p80",
+   "gu": [
+    "g159",
+    "g160"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g157",
+   "han": "雁門紫塞",
+   "hunum": "기러기 안 문 문 자줏빛 자 변방 새",
+   "eum": "안문자새",
+   "ko": "안문관과 자줏빛 요새(만리장성)",
+   "rhyme": false,
+   "note": "雁門은 북쪽 관문 이름, 紫塞는 흙빛이 자줏빛이라 붙은 만리장성의 다른 이름.",
+   "src": "ws_trans·ws_kypark(소리 줄 안문자새) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g158",
+   "han": "鷄田赤城",
+   "hunum": "닭 계 밭 전 붉을 적 재 성",
+   "eum": "계전적성",
+   "ko": "계전과 적성",
+   "rhyme": true,
+   "note": "鷄田·赤城은 북쪽 변방의 땅 이름.",
+   "src": "ws_trans·ws_kypark(소리 줄 계전적성) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g159",
+   "han": "昆池碣石",
+   "hunum": "맏 곤 못 지 비석 갈 돌 석",
+   "eum": "곤지갈석",
+   "ko": "곤명지와 갈석산",
+   "rhyme": false,
+   "note": "昆池는 한 무제가 판 큰 못(곤명지), 碣石은 바닷가 산 이름.",
+   "src": "ws_trans·ws_kypark(소리 줄 곤지갈석) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g160",
+   "han": "鉅野洞庭",
+   "hunum": "톱 거 들 야 골 동 뜰 정",
+   "eum": "거야동정",
+   "ko": "거야(큰 들)와 동정호",
+   "rhyme": true,
+   "note": "鉅野는 큰 들 이름, 洞庭은 큰 호수 이름.",
+   "src": "ws_trans·ws_kypark(소리 줄 거야동정) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c625",
+   "k": "雁",
+   "hun": "기러기",
+   "eum": "안",
+   "hun_std": "기러기",
+   "strokes": 12,
+   "radical": "隹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "낙안",
+     "han": "落雁"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ガン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (안→ガン)",
+   "distract_hun": [
+    "문",
+    "자줏빛",
+    "변방"
+   ],
+   "distract_eum": [
+    "한",
+    "언",
+    "연"
+   ],
+   "note": "석봉본은 「그려기(기러기) 안」. 오늘 한국어 낱말은 거의 없다. 이 구의 雁門은 관문 이름(안문관).",
+   "audio": "hanja/audio/c625.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(그려기 안)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c626",
+   "k": "門",
+   "hun": "문",
+   "eum": "문",
+   "hun_std": "문",
+   "strokes": 8,
+   "radical": "門",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "정문",
+     "han": "正門"
+    },
+    {
+     "w": "전문",
+     "han": "專門"
+    },
+    {
+     "w": "가문",
+     "han": "家門"
+    }
+   ],
+   "ja": {
+    "on": [
+     "モン"
+    ],
+    "kun": [
+     "かど"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "専門",
+     "kana": "せんもん",
+     "ko": "전문"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (문→モン)",
+   "distract_hun": [
+    "자줏빛",
+    "변방",
+    "닭"
+   ],
+   "distract_eum": [
+    "분",
+    "본",
+    "붕"
+   ],
+   "note": "석봉본은 「오래 문」 — 「오래」는 문의 옛말.",
+   "audio": "hanja/audio/c626.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(오래 문)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c627",
+   "k": "紫",
+   "hun": "자줏빛",
+   "eum": "자",
+   "hun_std": "자줏빛",
+   "strokes": 11,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "자색",
+     "han": "紫色"
+    },
+    {
+     "w": "자외선",
+     "han": "紫外線"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [
+     "むらさき"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "紫外線",
+     "kana": "しがいせん",
+     "ko": "자외선"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "변방",
+    "닭",
+    "밭"
+   ],
+   "distract_eum": [
+    "적",
+    "차",
+    "사"
+   ],
+   "note": "석봉본은 「블글(붉을) 자」이나 같은 단계 赤(붉을 적)과 겹쳐 교육용 대표 훈 「자줏빛 자」를 씀. 이 구의 紫塞는 만리장성(흙이 자줏빛).",
+   "audio": "hanja/audio/c627.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(블글 ᄌᆞ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=11」 · 부수+나머지 획 (unihan 12 = 중국식)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c628",
+   "k": "塞",
+   "hun": "변방",
+   "eum": "새",
+   "hun_std": "변방",
+   "alt": "막을 색 — 경색(梗塞) · 폐색(閉塞)",
+   "strokes": 13,
+   "radical": "土",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "요새",
+     "han": "要塞"
+    },
+    {
+     "w": "경색",
+     "han": "梗塞"
+    },
+    {
+     "w": "새옹지마",
+     "han": "塞翁之馬"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サイ",
+     "ソク"
+    ],
+    "kun": [
+     "ふさぐ",
+     "ふさがる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "要塞",
+     "kana": "ようさい",
+     "ko": "요새"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (새→サイ)",
+   "distract_hun": [
+    "닭",
+    "밭",
+    "붉을"
+   ],
+   "distract_eum": [
+    "재",
+    "채",
+    "세"
+   ],
+   "note": "「변방」 = 나라의 가장자리 땅. 「막을 색」으로도 읽는다(경색 · 폐색). 석봉본은 「마글(막을) 색」.",
+   "audio": "hanja/audio/c628.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(마글 ᄉᆡᆨ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c629",
+   "k": "鷄",
+   "hun": "닭",
+   "eum": "계",
+   "hun_std": "닭",
+   "strokes": 21,
+   "radical": "鳥",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "양계",
+     "han": "養鷄"
+    },
+    {
+     "w": "계란",
+     "han": "鷄卵"
+    },
+    {
+     "w": "삼계탕",
+     "han": "蔘鷄湯"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケイ"
+    ],
+    "kun": [
+     "にわとり"
+    ],
+    "joyo": true,
+    "form": "鶏",
+    "word": {
+     "jp": "養鶏",
+     "kana": "ようけい",
+     "ko": "양계"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅔ → エイ (계→ケイ)",
+   "distract_hun": [
+    "밭",
+    "붉을",
+    "재"
+   ],
+   "distract_eum": [
+    "개",
+    "게",
+    "객"
+   ],
+   "note": "이 구의 鷄田은 땅 이름(계전). 정본은 雞 꼴이었으나 한국 정자 鷄(12-09). 일본 글자는 鶏.",
+   "audio": "hanja/audio/c629.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄃᆞᆰ 계)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 鶏 ← 鷄) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c630",
+   "k": "田",
+   "hun": "밭",
+   "eum": "전",
+   "hun_std": "밭",
+   "strokes": 5,
+   "radical": "田",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "전원",
+     "han": "田園"
+    },
+    {
+     "w": "유전",
+     "han": "油田"
+    },
+    {
+     "w": "염전",
+     "han": "鹽田"
+    }
+   ],
+   "ja": {
+    "on": [
+     "デン"
+    ],
+    "kun": [
+     "た"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "田園",
+     "kana": "でんえん",
+     "ko": "전원"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (전→デン)",
+   "distract_hun": [
+    "붉을",
+    "재",
+    "맏"
+   ],
+   "distract_eum": [
+    "성",
+    "천",
+    "선"
+   ],
+   "audio": "hanja/audio/c630.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(받 뎐)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c631",
+   "k": "赤",
+   "hun": "붉을",
+   "eum": "적",
+   "hun_std": "붉을",
+   "strokes": 7,
+   "radical": "赤",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "적자",
+     "han": "赤字"
+    },
+    {
+     "w": "적도",
+     "han": "赤道"
+    },
+    {
+     "w": "적십자",
+     "han": "赤十字"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セキ"
+    ],
+    "kun": [
+     "あか",
+     "あかい",
+     "あからむ",
+     "あからめる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "赤字",
+     "kana": "あかじ",
+     "ko": "적자"
+    }
+   },
+   "ja_rule": "ㄱ받침 → キ (적→セキ)",
+   "distract_hun": [
+    "재",
+    "맏",
+    "못"
+   ],
+   "distract_eum": [
+    "석",
+    "척",
+    "작"
+   ],
+   "note": "38단계 丹(붉을 단)과 훈이 같다.",
+   "audio": "hanja/audio/c631.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(블글 젹)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c632",
+   "k": "城",
+   "hun": "재",
+   "eum": "성",
+   "hun_std": "재",
+   "strokes": 9,
+   "radical": "土",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "성곽",
+     "han": "城郭"
+    },
+    {
+     "w": "산성",
+     "han": "山城"
+    },
+    {
+     "w": "성벽",
+     "han": "城壁"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジョウ"
+    ],
+    "kun": [
+     "しろ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "城",
+     "kana": "しろ",
+     "ko": "성"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (성→ジョウ)",
+   "distract_hun": [
+    "맏",
+    "못",
+    "비석"
+   ],
+   "distract_eum": [
+    "정",
+    "청",
+    "상"
+   ],
+   "note": "「재」 = 성(城)의 옛말(석봉본 「잣 성」의 「잣」도 같은 말). 오늘 낱말에선 「성」. 이 구의 赤城은 땅 이름(적성).",
+   "audio": "hanja/audio/c632.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(잣 셩)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c633",
+   "k": "昆",
+   "hun": "맏",
+   "eum": "곤",
+   "hun_std": "맏",
+   "strokes": 8,
+   "radical": "日",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "곤충",
+     "han": "昆蟲"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "昆虫",
+     "kana": "こんちゅう",
+     "ko": "곤충"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (곤→コン)",
+   "distract_hun": [
+    "못",
+    "비석",
+    "돌"
+   ],
+   "distract_eum": [
+    "군",
+    "균",
+    "공"
+   ],
+   "note": "옛 글(교육용 밖). 「맏」 = 맏형. 伯(맏 백)과 훈이 같다. 이 구의 昆池는 한 무제가 판 곤명지(昆明池).",
+   "audio": "hanja/audio/c633.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄆᆞᆮ 곤 — 맏) · wikt 昆(맏형, 곤충)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c634",
+   "k": "池",
+   "hun": "못",
+   "eum": "지",
+   "hun_std": "못",
+   "strokes": 6,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "전지",
+     "han": "電池"
+    },
+    {
+     "w": "저수지",
+     "han": "貯水池"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チ"
+    ],
+    "kun": [
+     "いけ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "電池",
+     "kana": "でんち",
+     "ko": "전지"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (지→チ)",
+   "distract_hun": [
+    "비석",
+    "돌",
+    "톱"
+   ],
+   "distract_eum": [
+    "치",
+    "시",
+    "직"
+   ],
+   "note": "淵(못 연)과 훈이 같다. 「못」 = 연못.",
+   "audio": "hanja/audio/c634.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(못 디)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c635",
+   "k": "碣",
+   "hun": "비석",
+   "eum": "갈",
+   "hun_std": "비석",
+   "strokes": 14,
+   "radical": "石",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ケツ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄹ받침 → ツ (갈→ケツ)",
+   "distract_hun": [
+    "톱",
+    "들",
+    "골"
+   ],
+   "distract_eum": [
+    "걸",
+    "결",
+    "각"
+   ],
+   "note": "옛 글(교육용 밖). 머리가 둥근 작은 비석. 석봉본은 「돌 갈」이나 같은 구 石(돌 석)과 겹쳐 「비석 갈」로 적는다. 33단계 碑(비석 비)와 가락 훈이 같다. 碣石은 바닷가 산 이름(갈석산).",
+   "audio": "hanja/audio/c635.mp3",
+   "src": {
+    "hun": "ws_seokbong(돌 갈) · 직접(비석 — 머리가 둥근 비석 · 같은 구 石 돌 석과 가름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c636",
+   "k": "石",
+   "hun": "돌",
+   "eum": "석",
+   "hun_std": "돌",
+   "strokes": 5,
+   "radical": "石",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "석유",
+     "han": "石油"
+    },
+    {
+     "w": "화석",
+     "han": "化石"
+    },
+    {
+     "w": "석탄",
+     "han": "石炭"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セキ"
+    ],
+    "kun": [
+     "いし"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "石油",
+     "kana": "せきゆ",
+     "ko": "석유"
+    }
+   },
+   "ja_rule": "ㄱ받침 → キ (석→セキ)",
+   "distract_hun": [
+    "톱",
+    "들",
+    "골"
+   ],
+   "distract_eum": [
+    "적",
+    "척",
+    "삭"
+   ],
+   "audio": "hanja/audio/c636.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(돌 셕)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c637",
+   "k": "鉅",
+   "hun": "톱",
+   "eum": "거",
+   "hun_std": "톱",
+   "strokes": 13,
+   "radical": "金",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "キョ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (거→キョ)",
+   "distract_hun": [
+    "들",
+    "골",
+    "뜰"
+   ],
+   "distract_eum": [
+    "가",
+    "각",
+    "갹"
+   ],
+   "note": "옛 글(교육용 밖). 석봉본 「톱 거」. 이 구에선 「크다」(巨와 통함) — 鉅野는 큰 들(거야). 「클 거」로 적으면 巨(클 거)와 훈음이 같아져 석봉본을 따른다.",
+   "audio": "hanja/audio/c637.mp3",
+   "src": {
+    "hun": "ws_seokbong(톱 거) · wikt 鉅(크다, 강하다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=13」 · 부수+나머지 획 (unihan 12 = 중국식)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c638",
+   "k": "野",
+   "hun": "들",
+   "eum": "야",
+   "hun_std": "들",
+   "strokes": 11,
+   "radical": "里",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "야구",
+     "han": "野球"
+    },
+    {
+     "w": "분야",
+     "han": "分野"
+    },
+    {
+     "w": "야생",
+     "han": "野生"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヤ"
+    ],
+    "kun": [
+     "の"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "野球",
+     "kana": "やきゅう",
+     "ko": "야구"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (야→ヤ)",
+   "distract_hun": [
+    "골",
+    "뜰",
+    "기러기"
+   ],
+   "distract_eum": [
+    "아",
+    "어",
+    "여"
+   ],
+   "note": "석봉본은 「드르(들) 야」.",
+   "audio": "hanja/audio/c638.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(드ᄅᆞ 야)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c639",
+   "k": "洞",
+   "hun": "골",
+   "eum": "동",
+   "hun_std": "골",
+   "alt": "밝을 통 — 통찰(洞察)",
+   "strokes": 9,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "동굴",
+     "han": "洞窟"
+    },
+    {
+     "w": "동구",
+     "han": "洞口"
+    },
+    {
+     "w": "통찰",
+     "han": "洞察"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ドウ"
+    ],
+    "kun": [
+     "ほら"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "洞窟",
+     "kana": "どうくつ",
+     "ko": "동굴"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (동→ドウ)",
+   "distract_hun": [
+    "뜰",
+    "기러기",
+    "문"
+   ],
+   "distract_eum": [
+    "돈",
+    "퉁",
+    "톤"
+   ],
+   "note": "「골」 = 골짜기 · 마을. 「밝을 통」으로도 읽는다(통찰). 谷(골 곡)과 훈이 같다. 이 구의 洞庭은 동정호(큰 호수).",
+   "audio": "hanja/audio/c639.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(골 동)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c640",
+   "k": "庭",
+   "hun": "뜰",
+   "eum": "정",
+   "hun_std": "뜰",
+   "strokes": 10,
+   "radical": "广",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "가정",
+     "han": "家庭"
+    },
+    {
+     "w": "정원",
+     "han": "庭園"
+    },
+    {
+     "w": "법정",
+     "han": "法庭"
+    }
+   ],
+   "ja": {
+    "on": [
+     "テイ"
+    ],
+    "kun": [
+     "にわ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "家庭",
+     "kana": "かてい",
+     "ko": "가정"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (정→テイ)",
+   "distract_hun": [
+    "기러기",
+    "문",
+    "자줏빛"
+   ],
+   "distract_eum": [
+    "전",
+    "청",
+    "성"
+   ],
+   "note": "석봉본은 「뜰 정」.",
+   "audio": "hanja/audio/c640.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄠᅳᆯ 뎡)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=10」 · 부수+나머지 획 (unihan 9 = 중국식)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

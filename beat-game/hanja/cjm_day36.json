@@ -1,0 +1,903 @@
+{
+ "set": "cjm",
+ "day": 36,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p71",
+   "gu": [
+    "g141",
+    "g142"
+   ]
+  },
+  {
+   "id": "p72",
+   "gu": [
+    "g143",
+    "g144"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g141",
+   "han": "俊乂密勿",
+   "hunum": "준걸 준 어질 예 빽빽할 밀 말 물",
+   "eum": "준예밀물",
+   "ko": "재주와 덕이 뛰어난 사람들이 부지런히 힘쓰니",
+   "rhyme": false,
+   "note": "俊乂는 뛰어난 인재, 密勿은 부지런히 힘씀.",
+   "src": "ws_trans·ws_kypark(소리 줄 준예밀물) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g142",
+   "han": "多士寔寧",
+   "hunum": "많을 다 선비 사 이 식 편안할 녕",
+   "eum": "다사식녕",
+   "ko": "많은 선비들 덕에 (나라가) 참으로 편안하다",
+   "rhyme": true,
+   "note": "『시경』 대아 「文王」 「濟濟多士 文王以寧(많은 선비들로 문왕이 편안했다)」에서 왔다.",
+   "src": "shijing_wenwang · ws_trans·ws_kypark(소리 줄 다사식녕) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g143",
+   "han": "晉楚更覇",
+   "hunum": "진나라 진 초나라 초 다시 갱 으뜸 패",
+   "eum": "진초갱패",
+   "ko": "진나라와 초나라는 번갈아 으뜸(패자)이 되었고",
+   "rhyme": false,
+   "note": "晉 문공과 楚 장왕이 차례로 제후의 우두머리가 되었다.",
+   "src": "ws_trans·ws_kypark(소리 줄 진초갱패) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g144",
+   "han": "趙魏困橫",
+   "hunum": "조나라 조 위나라 위 곤할 곤 가로 횡",
+   "eum": "조위곤횡",
+   "ko": "조나라와 위나라는 연횡 때문에 곤란을 겪었다",
+   "rhyme": true,
+   "note": "橫은 연횡(連橫) — 여섯 나라가 진(秦)나라를 따로 섬기게 한 장의의 계책.",
+   "src": "ws_trans·ws_kypark(소리 줄 조위곤횡) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c561",
+   "k": "俊",
+   "hun": "준걸",
+   "eum": "준",
+   "hun_std": "준걸",
+   "strokes": 9,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "준수",
+     "han": "俊秀"
+    },
+    {
+     "w": "준걸",
+     "han": "俊傑"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "俊敏",
+     "kana": "しゅんびん",
+     "ko": "재빠르고 영리함"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (준→シュン)",
+   "distract_hun": [
+    "어질",
+    "빽빽할",
+    "말"
+   ],
+   "distract_eum": [
+    "춘",
+    "순",
+    "존"
+   ],
+   "note": "「준걸」 = 재주와 슬기가 뛰어난 사람.",
+   "audio": "hanja/audio/c561.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄆᆡ올 쥰)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c562",
+   "k": "乂",
+   "hun": "어질",
+   "eum": "예",
+   "hun_std": "어질",
+   "strokes": 2,
+   "radical": "丿",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ガイ",
+     "ゲ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "빽빽할",
+    "말",
+    "많을"
+   ],
+   "distract_eum": [
+    "혜",
+    "애",
+    "에"
+   ],
+   "note": "옛 글(교육용 밖). 이 구의 俊乂는 재주와 덕이 뛰어난 사람들. 본뜻은 「풀을 베다 · 다스리다」. 良·賢·仁(어질)과 훈이 같다.",
+   "audio": "hanja/audio/c562.mp3",
+   "src": {
+    "hun": "ws_seokbong(어딜 예 — 어질다) · wikt 乂(베다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c563",
+   "k": "密",
+   "hun": "빽빽할",
+   "eum": "밀",
+   "hun_std": "빽빽할",
+   "strokes": 11,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "비밀",
+     "han": "秘密"
+    },
+    {
+     "w": "정밀",
+     "han": "精密"
+    },
+    {
+     "w": "밀접",
+     "han": "密接"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ミツ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "秘密",
+     "kana": "ひみつ",
+     "ko": "비밀"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (밀→ミツ)",
+   "distract_hun": [
+    "말",
+    "많을",
+    "선비"
+   ],
+   "distract_eum": [
+    "필",
+    "픽",
+    "미"
+   ],
+   "note": "이 구의 密勿은 「부지런히 힘씀」.",
+   "audio": "hanja/audio/c563.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(븩븩ᄒᆞᆯ 밀)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c564",
+   "k": "勿",
+   "hun": "말",
+   "eum": "물",
+   "hun_std": "말",
+   "strokes": 4,
+   "radical": "勹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "물론",
+     "han": "勿論"
+    }
+   ],
+   "ja": {
+    "on": [
+     "モチ",
+     "ブツ",
+     "ボツ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄹ받침 → チ (물→モチ)",
+   "distract_hun": [
+    "많을",
+    "선비",
+    "이"
+   ],
+   "distract_eum": [
+    "불",
+    "몰",
+    "묵"
+   ],
+   "note": "「말다」 = 하지 말라. 莫(말 막)과 훈이 같다. 오늘 한국어 낱말은 물론(勿論) 정도뿐.",
+   "audio": "hanja/audio/c564.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(말 믈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c565",
+   "k": "多",
+   "hun": "많을",
+   "eum": "다",
+   "hun_std": "많을",
+   "strokes": 6,
+   "radical": "夕",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "다수",
+     "han": "多數"
+    },
+    {
+     "w": "다양",
+     "han": "多樣"
+    },
+    {
+     "w": "과다",
+     "han": "過多"
+    }
+   ],
+   "ja": {
+    "on": [
+     "タ"
+    ],
+    "kun": [
+     "おおい"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "多数",
+     "kana": "たすう",
+     "ko": "다수"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (다→タ)",
+   "distract_hun": [
+    "선비",
+    "이",
+    "편안할"
+   ],
+   "distract_eum": [
+    "타",
+    "터",
+    "탁"
+   ],
+   "note": "석봉본은 「할(많을) 다」.",
+   "audio": "hanja/audio/c565.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(할 다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c566",
+   "k": "士",
+   "hun": "선비",
+   "eum": "사",
+   "hun_std": "선비",
+   "strokes": 3,
+   "radical": "士",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "박사",
+     "han": "博士"
+    },
+    {
+     "w": "신사",
+     "han": "紳士"
+    },
+    {
+     "w": "병사",
+     "han": "兵士"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "博士",
+     "kana": "はかせ",
+     "ko": "박사"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "편안할",
+    "진나라",
+    "초나라"
+   ],
+   "distract_eum": [
+    "자",
+    "차",
+    "서"
+   ],
+   "audio": "hanja/audio/c566.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(션ᄇᆡ ᄉᆞ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c567",
+   "k": "寔",
+   "hun": "이",
+   "eum": "식",
+   "hun_std": "이",
+   "strokes": 12,
+   "radical": "宀",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ショク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (식→ショク)",
+   "distract_hun": [
+    "편안할",
+    "진나라",
+    "초나라"
+   ],
+   "distract_eum": [
+    "직",
+    "칙",
+    "실"
+   ],
+   "note": "옛 글(교육용 밖). 「이」 = 이것. 實(참으로)과 통해 이 구에선 「참으로」. 此·是·斯(이)와 훈이 같다.",
+   "audio": "hanja/audio/c567.mp3",
+   "src": {
+    "hun": "ws_seokbong(잇 식 — 이) · 직접(이 — 석봉 새김)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c568",
+   "k": "寧",
+   "hun": "편안할",
+   "eum": "녕",
+   "hun_std": "편안할",
+   "strokes": 14,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "안녕",
+     "han": "安寧"
+    },
+    {
+     "w": "정녕",
+     "han": "丁寧"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ネイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "安寧",
+     "kana": "あんねい",
+     "ko": "안녕(평안)"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (녕→ネイ)",
+   "distract_hun": [
+    "진나라",
+    "초나라",
+    "다시"
+   ],
+   "distract_eum": [
+    "낭",
+    "년",
+    "념"
+   ],
+   "note": "逸(편안할 일)과 훈이 같다. 낱말 첫머리에선 「영」으로 읽는다.",
+   "audio": "hanja/audio/c568.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(편ᄒᆞᆯ 령)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c569",
+   "k": "晉",
+   "hun": "진나라",
+   "eum": "진",
+   "hun_std": "진나라",
+   "strokes": 10,
+   "radical": "日",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "セン",
+     "シン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (진→セン)",
+   "distract_hun": [
+    "초나라",
+    "다시",
+    "으뜸"
+   ],
+   "distract_eum": [
+    "친",
+    "신",
+    "징"
+   ],
+   "note": "옛 글(교육용 밖). 춘추 시대 진(晉)나라. 39단계 秦(진나라 진 · 진시황의 나라)과 훈음이 같으니 글자 모양으로 가른다.",
+   "audio": "hanja/audio/c569.mp3",
+   "src": {
+    "hun": "ws_seokbong(진국 진) · wikt 晉(진나라, 성)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c570",
+   "k": "楚",
+   "hun": "초나라",
+   "eum": "초",
+   "hun_std": "초나라",
+   "strokes": 13,
+   "radical": "木",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "고초",
+     "han": "苦楚"
+    },
+    {
+     "w": "청초",
+     "han": "淸楚"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ソ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (초→ソ)",
+   "distract_hun": [
+    "다시",
+    "으뜸",
+    "조나라"
+   ],
+   "distract_eum": [
+    "조",
+    "소",
+    "추"
+   ],
+   "note": "옛 글(교육용 밖). 춘추 시대 남쪽 큰 나라. 본뜻은 「회초리 · 아프다」(고초).",
+   "audio": "hanja/audio/c570.mp3",
+   "src": {
+    "hun": "ws_seokbong(초국 초) · wikt 楚(초나라, 회초리, 아프다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c571",
+   "k": "更",
+   "hun": "다시",
+   "eum": "갱",
+   "hun_std": "다시",
+   "alt": "고칠 경 — 변경(變更) · 경신(更新)",
+   "strokes": 7,
+   "radical": "曰",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "갱신",
+     "han": "更新"
+    },
+    {
+     "w": "변경",
+     "han": "變更"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [
+     "さら",
+     "ふける",
+     "ふかす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "変更",
+     "kana": "へんこう",
+     "ko": "변경"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (갱→コウ)",
+   "distract_hun": [
+    "으뜸",
+    "조나라",
+    "위나라"
+   ],
+   "distract_eum": [
+    "패",
+    "조",
+    "위"
+   ],
+   "note": "이 구에선 「번갈아」. 「고칠 경」으로도 읽는다(변경 · 경신). 覆(다시 복)과 훈이 같다.",
+   "audio": "hanja/audio/c571.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(고틸 ᄀᆡᆼ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c572",
+   "k": "覇",
+   "hun": "으뜸",
+   "eum": "패",
+   "hun_std": "으뜸",
+   "strokes": 19,
+   "radical": "襾",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "패권",
+     "han": "覇權"
+    },
+    {
+     "w": "제패",
+     "han": "制覇"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "制覇",
+     "kana": "せいは",
+     "ko": "제패"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (패→ハ)",
+   "distract_hun": [
+    "조나라",
+    "위나라",
+    "곤할"
+   ],
+   "distract_eum": [
+    "배",
+    "매",
+    "폐"
+   ],
+   "note": "옛 글(교육용 밖). 제후의 우두머리(패자). 정본은 霸 꼴이었으나 한국 정자 覇(12-09).",
+   "audio": "hanja/audio/c572.mp3",
+   "src": {
+    "hun": "ws_seokbong(읏듬 패 — 으뜸) · wikt 覇(으뜸, 우두머리)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c573",
+   "k": "趙",
+   "hun": "조나라",
+   "eum": "조",
+   "hun_std": "조나라",
+   "strokes": 14,
+   "radical": "走",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "チョウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "위나라",
+    "곤할",
+    "가로"
+   ],
+   "distract_eum": [
+    "초",
+    "소",
+    "주"
+   ],
+   "note": "옛 글(교육용 밖). 전국 시대 조나라. 오늘은 성씨(조)로 흔하다.",
+   "audio": "hanja/audio/c573.mp3",
+   "src": {
+    "hun": "ws_seokbong(됴국 됴) · wikt 趙(나라)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c574",
+   "k": "魏",
+   "hun": "위나라",
+   "eum": "위",
+   "hun_std": "위나라",
+   "strokes": 17,
+   "radical": "鬼",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ギ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (위→ギ)",
+   "distract_hun": [
+    "곤할",
+    "가로",
+    "준걸"
+   ],
+   "distract_eum": [
+    "휘",
+    "와",
+    "외"
+   ],
+   "note": "옛 글(교육용 밖). 전국 시대 위나라. 삼국지의 위나라도 이 글자.",
+   "audio": "hanja/audio/c574.mp3",
+   "src": {
+    "hun": "ws_seokbong(위국 위) · wikt 魏(나라 이름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c575",
+   "k": "困",
+   "hun": "곤할",
+   "eum": "곤",
+   "hun_std": "곤할",
+   "strokes": 7,
+   "radical": "囗",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "곤란",
+     "han": "困難"
+    },
+    {
+     "w": "빈곤",
+     "han": "貧困"
+    },
+    {
+     "w": "피곤",
+     "han": "疲困"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コン"
+    ],
+    "kun": [
+     "こまる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "困難",
+     "kana": "こんなん",
+     "ko": "곤란"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (곤→コン)",
+   "distract_hun": [
+    "가로",
+    "준걸",
+    "어질"
+   ],
+   "distract_eum": [
+    "군",
+    "균",
+    "공"
+   ],
+   "note": "「곤하다」 = 지치고 괴롭다. 석봉본은 「잇블(고단할) 곤」.",
+   "audio": "hanja/audio/c575.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(잇블 곤)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c576",
+   "k": "橫",
+   "hun": "가로",
+   "eum": "횡",
+   "hun_std": "가로",
+   "strokes": 16,
+   "radical": "木",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "횡단",
+     "han": "橫斷"
+    },
+    {
+     "w": "횡포",
+     "han": "橫暴"
+    },
+    {
+     "w": "전횡",
+     "han": "專橫"
+    }
+   ],
+   "ja": {
+    "on": [
+     "オウ"
+    ],
+    "kun": [
+     "よこ"
+    ],
+    "joyo": true,
+    "form": "横",
+    "word": {
+     "jp": "横断",
+     "kana": "おうだん",
+     "ko": "횡단"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (횡→オウ)",
+   "distract_hun": [
+    "준걸",
+    "어질",
+    "빽빽할"
+   ],
+   "distract_eum": [
+    "황",
+    "왕",
+    "환"
+   ],
+   "note": "曰(가로 왈 · 말하기를)과 훈이 같지만 뜻이 다르다 — 橫은 「가로(옆으로)」. 이 구에선 연횡(連橫). 일본 글자는 横.",
+   "audio": "hanja/audio/c576.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(빗ᄭᅵᆯ 횡)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 横 ← 橫) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "shijing_wenwang": "https://zh.wikisource.org/wiki/詩經/文王 (「濟濟多士，文王以寧」)"
+ }
+}

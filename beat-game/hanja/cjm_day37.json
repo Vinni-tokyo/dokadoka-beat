@@ -1,0 +1,989 @@
+{
+ "set": "cjm",
+ "day": 37,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p73",
+   "gu": [
+    "g145",
+    "g146"
+   ]
+  },
+  {
+   "id": "p74",
+   "gu": [
+    "g147",
+    "g148"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g145",
+   "han": "假途滅虢",
+   "hunum": "빌릴 가 길 도 멸할 멸 괵나라 괵",
+   "eum": "가도멸괵",
+   "ko": "길을 빌려 괵나라를 멸하고",
+   "rhyme": false,
+   "note": "『좌전』 희공 2년 「假道於虞以伐虢(우나라에 길을 빌려 괵나라를 쳤다)」. 진(晉)나라는 돌아오는 길에 우나라도 멸했다(가도멸괵).",
+   "src": "zuozhuan_xi · ws_trans·ws_kypark(소리 줄 가도멸괵) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g146",
+   "han": "踐土會盟",
+   "hunum": "밟을 천 흙 토 모일 회 맹세 맹",
+   "eum": "천토회맹",
+   "ko": "천토에서 (제후를) 모아 맹세했다",
+   "rhyme": true,
+   "note": "『좌전』 희공 28년 「盟于踐土」 — 진 문공이 천토에서 제후들과 맹약을 맺었다.",
+   "src": "zuozhuan_xi · ws_trans·ws_kypark(소리 줄 천토회맹) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g147",
+   "han": "何遵約法",
+   "hunum": "어찌 하 좇을 준 언약 약 법 법",
+   "eum": "하준약법",
+   "ko": "소하는 간략한 법(약법)을 좇았고",
+   "rhyme": false,
+   "note": "何는 한나라 재상 소하. 한 고조가 진나라의 가혹한 법을 없애고 「법 세 가지(약법삼장)」만 두기로 한 것을 따랐다.",
+   "src": "shiji_gaozu · ws_trans·ws_kypark(소리 줄 하준약법) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g148",
+   "han": "韓弊煩刑",
+   "hunum": "한국 한 해질 폐 번거로울 번 형벌 형",
+   "eum": "한폐번형",
+   "ko": "한비는 번거로운 형벌 때문에 무너졌다",
+   "rhyme": true,
+   "note": "韓은 법가 한비(한비자). 엄하고 번거로운 형벌을 주장하다 스스로 해를 입었다.",
+   "src": "ws_trans·ws_kypark(소리 줄 한폐번형) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c577",
+   "k": "假",
+   "hun": "빌릴",
+   "eum": "가",
+   "hun_std": "거짓",
+   "strokes": 11,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "가정",
+     "han": "假定"
+    },
+    {
+     "w": "가면",
+     "han": "假面"
+    },
+    {
+     "w": "가명",
+     "han": "假名"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [
+     "かり"
+    ],
+    "joyo": true,
+    "form": "仮",
+    "word": {
+     "jp": "仮面",
+     "kana": "かめん",
+     "ko": "가면"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (가→カ)",
+   "distract_hun": [
+    "길",
+    "멸할",
+    "괵나라"
+   ],
+   "distract_eum": [
+    "거",
+    "각",
+    "갹"
+   ],
+   "note": "가락은 석봉본 「빌 가」를 오늘 말 「빌릴」로, 교육용 대표 훈은 「거짓 가」. 일본 글자는 仮.",
+   "audio": "hanja/audio/c577.mp3",
+   "src": {
+    "hun": "ws_seokbong(빌 가 — 빌리다) · edu1800(거짓)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈 · 仮 ← 假) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c578",
+   "k": "途",
+   "hun": "길",
+   "eum": "도",
+   "hun_std": "길",
+   "strokes": 11,
+   "radical": "辵",
+   "radical_shape": "⻌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "도중",
+     "han": "途中"
+    },
+    {
+     "w": "용도",
+     "han": "用途"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ト"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "途中",
+     "kana": "とちゅう",
+     "ko": "도중"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (도→ト)",
+   "distract_hun": [
+    "멸할",
+    "괵나라",
+    "밟을"
+   ],
+   "distract_eum": [
+    "토",
+    "두",
+    "독"
+   ],
+   "note": "道(길 도)와 훈음이 같으니 글자 모양으로 가른다. 路(길 로)와도 훈이 같다.",
+   "audio": "hanja/audio/c578.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(길 도)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻌ 한국 셈 4 + 나머지 7 = 11 (unihan 10 · wikt 11) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c579",
+   "k": "滅",
+   "hun": "멸할",
+   "eum": "멸",
+   "hun_std": "꺼질",
+   "strokes": 13,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "멸망",
+     "han": "滅亡"
+    },
+    {
+     "w": "소멸",
+     "han": "消滅"
+    },
+    {
+     "w": "전멸",
+     "han": "全滅"
+    }
+   ],
+   "ja": {
+    "on": [
+     "メツ"
+    ],
+    "kun": [
+     "ほろびる",
+     "ほろぼす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "絶滅",
+     "kana": "ぜつめつ",
+     "ko": "멸종"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (멸→メツ)",
+   "distract_hun": [
+    "괵나라",
+    "밟을",
+    "흙"
+   ],
+   "distract_eum": [
+    "별",
+    "말",
+    "멱"
+   ],
+   "note": "가락은 「멸할 멸」(없애다), 교육용 대표 훈은 「꺼질 멸」. 석봉본은 「끌(불을 끄다) 멸」.",
+   "audio": "hanja/audio/c579.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄢᅳᆯ 멸 — 끄다) · edu1800(꺼질) · 직접(멸할 — 천자문 독송에 흔한 훈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c580",
+   "k": "虢",
+   "hun": "괵나라",
+   "eum": "괵",
+   "hun_std": "괵나라",
+   "strokes": 15,
+   "radical": "虍",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "カク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (괵→カク)",
+   "distract_hun": [
+    "밟을",
+    "흙",
+    "모일"
+   ],
+   "distract_eum": [
+    "곽",
+    "괴",
+    "과"
+   ],
+   "note": "옛 글(교육용 밖). 주나라 때 작은 나라. 진(晉)나라가 우나라 길을 빌려 쳐서 없앴다.",
+   "audio": "hanja/audio/c580.mp3",
+   "src": {
+    "hun": "ws_seokbong(괵국 괵)",
+    "eum": "석봉 「괵국 괵」 · 위키문헌 번역·KYPark 소리 줄 「가도멸괵」 · Unihan 에 kHangul 칸이 없음(12-09)",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c581",
+   "k": "踐",
+   "hun": "밟을",
+   "eum": "천",
+   "hun_std": "밟을",
+   "strokes": 15,
+   "radical": "足",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "실천",
+     "han": "實踐"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "践",
+    "word": {
+     "jp": "実践",
+     "kana": "じっせん",
+     "ko": "실천"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (천→セン)",
+   "distract_hun": [
+    "흙",
+    "모일",
+    "맹세"
+   ],
+   "distract_eum": [
+    "전",
+    "선",
+    "찬"
+   ],
+   "note": "履(밟을 리)와 훈이 같다. 오늘 한국어 낱말은 실천(實踐) 정도뿐. 이 구의 踐土는 땅 이름(천토). 일본 글자는 践.",
+   "audio": "hanja/audio/c581.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄇᆞᆯ올 쳔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 践 ← 踐) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c582",
+   "k": "土",
+   "hun": "흙",
+   "eum": "토",
+   "hun_std": "흙",
+   "strokes": 3,
+   "radical": "土",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "토지",
+     "han": "土地"
+    },
+    {
+     "w": "국토",
+     "han": "國土"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ド",
+     "ト"
+    ],
+    "kun": [
+     "つち"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "土地",
+     "kana": "とち",
+     "ko": "토지"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (토→ド)",
+   "distract_hun": [
+    "모일",
+    "맹세",
+    "어찌"
+   ],
+   "distract_eum": [
+    "도",
+    "투",
+    "두"
+   ],
+   "audio": "hanja/audio/c582.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄒᆞᆰ 토)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c583",
+   "k": "會",
+   "hun": "모일",
+   "eum": "회",
+   "hun_std": "모일",
+   "strokes": 13,
+   "radical": "曰",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "회의",
+     "han": "會議"
+    },
+    {
+     "w": "사회",
+     "han": "社會"
+    },
+    {
+     "w": "국회",
+     "han": "國會"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カイ",
+     "エ"
+    ],
+    "kun": [
+     "あう"
+    ],
+    "joyo": true,
+    "form": "会",
+    "word": {
+     "jp": "会議",
+     "kana": "かいぎ",
+     "ko": "회의"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "맹세",
+    "어찌",
+    "좇을"
+   ],
+   "distract_eum": [
+    "외",
+    "화",
+    "휘"
+   ],
+   "note": "聚(모일 취)와 훈이 같다. 일본 글자는 会.",
+   "audio": "hanja/audio/c583.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(모ᄃᆞᆯ 회)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 会 ← 會) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c584",
+   "k": "盟",
+   "hun": "맹세",
+   "eum": "맹",
+   "hun_std": "맹세",
+   "strokes": 13,
+   "radical": "皿",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "동맹",
+     "han": "同盟"
+    },
+    {
+     "w": "연맹",
+     "han": "聯盟"
+    },
+    {
+     "w": "맹세",
+     "han": "盟誓"
+    }
+   ],
+   "ja": {
+    "on": [
+     "メイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "同盟",
+     "kana": "どうめい",
+     "ko": "동맹"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (맹→メイ)",
+   "distract_hun": [
+    "어찌",
+    "좇을",
+    "법"
+   ],
+   "distract_eum": [
+    "팽",
+    "하",
+    "준"
+   ],
+   "audio": "hanja/audio/c584.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄆᆡᆼ셔 ᄆᆡᆼ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c585",
+   "k": "何",
+   "hun": "어찌",
+   "eum": "하",
+   "hun_std": "어찌",
+   "strokes": 7,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "하필",
+     "han": "何必"
+    },
+    {
+     "w": "여하",
+     "han": "如何"
+    },
+    {
+     "w": "기하학",
+     "han": "幾何學"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [
+     "なに"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "幾何学",
+     "kana": "きかがく",
+     "ko": "기하학"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ행 (하→カ)",
+   "distract_hun": [
+    "좇을",
+    "언약",
+    "법"
+   ],
+   "distract_eum": [
+    "아",
+    "허",
+    "학"
+   ],
+   "note": "豈(어찌 기)와 훈이 같다. 이 구에선 사람 이름 — 한나라 재상 소하(蕭何).",
+   "audio": "hanja/audio/c585.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(엇디 하)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c586",
+   "k": "遵",
+   "hun": "좇을",
+   "eum": "준",
+   "hun_std": "좇을",
+   "strokes": 16,
+   "radical": "辵",
+   "radical_shape": "⻌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "준수",
+     "han": "遵守"
+    },
+    {
+     "w": "준법",
+     "han": "遵法"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジュン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "遵守",
+     "kana": "じゅんしゅ",
+     "ko": "준수"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (준→ジュン)",
+   "distract_hun": [
+    "언약",
+    "법",
+    "한국"
+   ],
+   "distract_eum": [
+    "춘",
+    "순",
+    "존"
+   ],
+   "note": "從(좇을 종)과 훈이 같다.",
+   "audio": "hanja/audio/c586.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(조ᄎᆞᆯ 준)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻌ 한국 셈 4 + 나머지 12 = 16 (unihan 15 · wikt 16) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c587",
+   "k": "約",
+   "hun": "언약",
+   "eum": "약",
+   "hun_std": "맺을",
+   "strokes": 9,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "약속",
+     "han": "約束"
+    },
+    {
+     "w": "계약",
+     "han": "契約"
+    },
+    {
+     "w": "절약",
+     "han": "節約"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヤク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "約束",
+     "kana": "やくそく",
+     "ko": "약속"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (약→ヤク)",
+   "distract_hun": [
+    "법",
+    "한국",
+    "해질"
+   ],
+   "distract_eum": [
+    "악",
+    "억",
+    "역"
+   ],
+   "note": "가락은 석봉본 「언약 약」(약속), 교육용 대표 훈은 「맺을 약」. 結(맺을 결)과 대표 훈이 같다. 이 구의 約法은 간략한 법(약법삼장).",
+   "audio": "hanja/audio/c587.mp3",
+   "src": {
+    "hun": "ws_seokbong(언약 약) · edu1800(맺을)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c588",
+   "k": "法",
+   "hun": "법",
+   "eum": "법",
+   "hun_std": "법",
+   "strokes": 8,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "법률",
+     "han": "法律"
+    },
+    {
+     "w": "방법",
+     "han": "方法"
+    },
+    {
+     "w": "문법",
+     "han": "文法"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ホウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "方法",
+     "kana": "ほうほう",
+     "ko": "방법"
+    }
+   },
+   "ja_rule": "ㅂ받침 → ウ (법→ホウ)",
+   "distract_hun": [
+    "한국",
+    "해질",
+    "번거로울"
+   ],
+   "distract_eum": [
+    "박",
+    "벽",
+    "벌"
+   ],
+   "note": "規·典(법)과 훈이 같다.",
+   "audio": "hanja/audio/c588.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(법 법)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c589",
+   "k": "韓",
+   "hun": "한국",
+   "eum": "한",
+   "hun_std": "한국",
+   "strokes": 17,
+   "radical": "韋",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "한국",
+     "han": "韓國"
+    },
+    {
+     "w": "한복",
+     "han": "韓服"
+    },
+    {
+     "w": "한식",
+     "han": "韓食"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "韓国",
+     "kana": "かんこく",
+     "ko": "한국"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ행 (한→カン)",
+   "distract_hun": [
+    "해질",
+    "번거로울",
+    "형벌"
+   ],
+   "distract_eum": [
+    "형",
+    "안",
+    "헌"
+   ],
+   "note": "석봉본은 「한국 한」(한나라). 이 구에선 사람 성 — 법가 한비(韓非 · 한비자).",
+   "audio": "hanja/audio/c589.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(한국 한)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c590",
+   "k": "弊",
+   "hun": "해질",
+   "eum": "폐",
+   "hun_std": "폐단",
+   "strokes": 15,
+   "radical": "廾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "폐단",
+     "han": "弊端"
+    },
+    {
+     "w": "폐해",
+     "han": "弊害"
+    },
+    {
+     "w": "병폐",
+     "han": "病弊"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヘイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "弊害",
+     "kana": "へいがい",
+     "ko": "폐해"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅔ → エイ (폐→ヘイ)",
+   "distract_hun": [
+    "번거로울",
+    "형벌",
+    "빌릴"
+   ],
+   "distract_eum": [
+    "몌",
+    "패",
+    "배"
+   ],
+   "note": "가락은 석봉본 「해질 폐」(해어지다 · 무너지다), 교육용 대표 훈은 「폐단 폐」.",
+   "audio": "hanja/audio/c590.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄒᆡ여딜 폐 — 해어지다) · edu1800(폐단/해질)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=15」 · 부수+나머지 획 (unihan 14 = 중국식)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c591",
+   "k": "煩",
+   "hun": "번거로울",
+   "eum": "번",
+   "hun_std": "번거로울",
+   "strokes": 13,
+   "radical": "火",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "번뇌",
+     "han": "煩惱"
+    },
+    {
+     "w": "번잡",
+     "han": "煩雜"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハン"
+    ],
+    "kun": [
+     "わずらう",
+     "わずらわす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "煩雑",
+     "kana": "はんざつ",
+     "ko": "번잡"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (번→ハン)",
+   "distract_hun": [
+    "형벌",
+    "빌릴",
+    "길"
+   ],
+   "distract_eum": [
+    "반",
+    "변",
+    "범"
+   ],
+   "note": "석봉본은 「어즈러울(어지러울) 번」.",
+   "audio": "hanja/audio/c591.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(어즈러울 번)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c592",
+   "k": "刑",
+   "hun": "형벌",
+   "eum": "형",
+   "hun_std": "형벌",
+   "strokes": 6,
+   "radical": "刀",
+   "radical_shape": "刂",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "형벌",
+     "han": "刑罰"
+    },
+    {
+     "w": "사형",
+     "han": "死刑"
+    },
+    {
+     "w": "형사",
+     "han": "刑事"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "死刑",
+     "kana": "しけい",
+     "ko": "사형"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ · ㅎ → カ행 (형→ケイ)",
+   "distract_hun": [
+    "빌릴",
+    "길",
+    "멸할"
+   ],
+   "distract_eum": [
+    "한",
+    "영",
+    "항"
+   ],
+   "audio": "hanja/audio/c592.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(형벌 형)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "shiji_gaozu": "https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷008 (고조본기 「與父老約，法三章耳」)",
+  "zuozhuan_xi": "https://zh.wikisource.org/wiki/春秋左氏傳/僖公 (2년 「假道於虞以伐虢」 · 28년 「盟于踐土」)"
+ }
+}

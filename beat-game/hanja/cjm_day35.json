@@ -1,0 +1,983 @@
+{
+ "set": "cjm",
+ "day": 35,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p69",
+   "gu": [
+    "g137",
+    "g138"
+   ]
+  },
+  {
+   "id": "p70",
+   "gu": [
+    "g139",
+    "g140"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g137",
+   "han": "桓公匡合",
+   "hunum": "굳셀 환 공평할 공 바로잡을 광 합할 합",
+   "eum": "환공광합",
+   "ko": "환공은 (천하를) 바로잡고 (제후를) 모았으며",
+   "rhyme": false,
+   "note": "『논어』 헌문 「桓公九合諸侯(환공이 제후를 아홉 번 모았다)」 「一匡天下(천하를 한 번 바로잡았다)」에서 왔다.",
+   "src": "lunyu_xianwen · ws_trans·ws_kypark(소리 줄 환공광합) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g138",
+   "han": "濟弱扶傾",
+   "hunum": "건널 제 약할 약 붙들 부 기울 경",
+   "eum": "제약부경",
+   "ko": "약한 나라를 건지고 기울어 가는 나라를 붙들었다",
+   "rhyme": true,
+   "note": "제나라 환공이 약한 제후국을 도운 일.",
+   "src": "ws_trans·ws_kypark(소리 줄 제약부경) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g139",
+   "han": "綺廻漢惠",
+   "hunum": "비단 기 돌아올 회 한수 한 은혜 혜",
+   "eum": "기회한혜",
+   "ko": "기리계(상산사호)는 한나라 혜제를 (태자 자리로) 돌려 놓았고",
+   "rhyme": false,
+   "note": "綺는 상산사호의 한 사람 기리계. 漢惠는 한나라 혜제 — 태자 자리에서 밀려날 뻔했을 때 네 노인이 도왔다.",
+   "src": "ws_trans·ws_kypark(소리 줄 기회한혜) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g140",
+   "han": "說感武丁",
+   "hunum": "말씀 설 느낄 감 호반 무 장정 정",
+   "eum": "설감무정",
+   "ko": "부열은 (꿈으로) 무정을 감동시켰다",
+   "rhyme": true,
+   "note": "說은 은나라 재상 부열, 武丁은 은나라 임금. 무정이 꿈에 본 사람을 찾아 재상으로 삼았다.",
+   "src": "ws_trans·ws_kypark(소리 줄 설감무정) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c545",
+   "k": "桓",
+   "hun": "굳셀",
+   "eum": "환",
+   "hun_std": "굳셀",
+   "strokes": 10,
+   "radical": "木",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "환공",
+     "han": "桓公"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン",
+     "ガン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ행 (환→カン)",
+   "distract_hun": [
+    "공평할",
+    "바로잡을",
+    "합할"
+   ],
+   "distract_eum": [
+    "완",
+    "훤",
+    "황"
+   ],
+   "note": "옛 글(교육용 밖). 이 구에선 제나라 환공(桓公) — 춘추 시대 첫 패자.",
+   "audio": "hanja/audio/c545.mp3",
+   "src": {
+    "hun": "ws_seokbong(세와ᄃᆞᆯ 환 — 굳세다) · wikt 桓(굳세다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c546",
+   "k": "公",
+   "hun": "공평할",
+   "eum": "공",
+   "hun_std": "공변될",
+   "strokes": 4,
+   "radical": "八",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "공원",
+     "han": "公園"
+    },
+    {
+     "w": "공개",
+     "han": "公開"
+    },
+    {
+     "w": "공공",
+     "han": "公共"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [
+     "おおやけ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "公園",
+     "kana": "こうえん",
+     "ko": "공원"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (공→コウ)",
+   "distract_hun": [
+    "바로잡을",
+    "합할",
+    "건널"
+   ],
+   "distract_eum": [
+    "궁",
+    "곤",
+    "군"
+   ],
+   "note": "가락은 「공평할 공」, 교육용 대표 훈은 「공변될 공」(공변되다 = 치우치지 않다). 이 구에선 「제후(공)」.",
+   "audio": "hanja/audio/c546.mp3",
+   "src": {
+    "hun": "ws_seokbong(구의 공 — 관청) · edu1800(공변될) · 직접(공평할 — 공변될의 오늘 말)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c547",
+   "k": "匡",
+   "hun": "바로잡을",
+   "eum": "광",
+   "hun_std": "바로잡을",
+   "strokes": 6,
+   "radical": "匚",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "광정",
+     "han": "匡正"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョウ",
+     "オウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (광→キョウ)",
+   "distract_hun": [
+    "합할",
+    "건널",
+    "약할"
+   ],
+   "distract_eum": [
+    "굉",
+    "관",
+    "권"
+   ],
+   "note": "옛 글(교육용 밖). 석봉본은 「고칠 광」이나 改(고칠 개)와 겹쳐 「바로잡을 광」을 쓴다. 『논어』 「一匡天下(천하를 한 번 바로잡다)」의 匡.",
+   "audio": "hanja/audio/c547.mp3",
+   "src": {
+    "hun": "ws_seokbong(고틸 광 — 고치다) · wikt 匡(바루다) · 직접(바로잡을 — 改 고칠 개와 가름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c548",
+   "k": "合",
+   "hun": "합할",
+   "eum": "합",
+   "hun_std": "합할",
+   "strokes": 6,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "합격",
+     "han": "合格"
+    },
+    {
+     "w": "연합",
+     "han": "聯合"
+    },
+    {
+     "w": "종합",
+     "han": "綜合"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ゴウ",
+     "ガッ"
+    ],
+    "kun": [
+     "あう",
+     "あわす",
+     "あわせる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "試合",
+     "kana": "しあい",
+     "ko": "시합"
+    }
+   },
+   "ja_rule": "ㅂ받침 → ウ · ㅎ → カ·ガ행 (합→ゴウ)",
+   "distract_hun": [
+    "건널",
+    "약할",
+    "붙들"
+   ],
+   "distract_eum": [
+    "압",
+    "협",
+    "학"
+   ],
+   "note": "석봉본은 「모들(모을) 합」. 이 구에선 「(제후를) 모으다」.",
+   "audio": "hanja/audio/c548.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(모ᄃᆞᆯ 합)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c549",
+   "k": "濟",
+   "hun": "건널",
+   "eum": "제",
+   "hun_std": "건널",
+   "strokes": 17,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "경제",
+     "han": "經濟"
+    },
+    {
+     "w": "구제",
+     "han": "救濟"
+    },
+    {
+     "w": "결제",
+     "han": "決濟"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サイ"
+    ],
+    "kun": [
+     "すむ",
+     "すます"
+    ],
+    "joyo": true,
+    "form": "済",
+    "word": {
+     "jp": "救済",
+     "kana": "きゅうさい",
+     "ko": "구제"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "약할",
+    "붙들",
+    "기울"
+   ],
+   "distract_eum": [
+    "체",
+    "세",
+    "재"
+   ],
+   "note": "이 구에선 「건지다(구하다)」. 일본 글자는 済.",
+   "audio": "hanja/audio/c549.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(건널 졔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈 · 済 ← 濟) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c550",
+   "k": "弱",
+   "hun": "약할",
+   "eum": "약",
+   "hun_std": "약할",
+   "strokes": 10,
+   "radical": "弓",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "약점",
+     "han": "弱點"
+    },
+    {
+     "w": "약자",
+     "han": "弱者"
+    },
+    {
+     "w": "강약",
+     "han": "强弱"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジャク"
+    ],
+    "kun": [
+     "よわい",
+     "よわる",
+     "よわまる",
+     "よわめる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "弱点",
+     "kana": "じゃくてん",
+     "ko": "약점"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (약→ジャク)",
+   "distract_hun": [
+    "붙들",
+    "기울",
+    "비단"
+   ],
+   "distract_eum": [
+    "악",
+    "억",
+    "역"
+   ],
+   "audio": "hanja/audio/c550.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(약ᄒᆞᆯ 약)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c551",
+   "k": "扶",
+   "hun": "붙들",
+   "eum": "부",
+   "hun_std": "도울",
+   "strokes": 7,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "부양",
+     "han": "扶養"
+    },
+    {
+     "w": "부조",
+     "han": "扶助"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "扶養",
+     "kana": "ふよう",
+     "ko": "부양"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (부→フ)",
+   "distract_hun": [
+    "기울",
+    "비단",
+    "돌아올"
+   ],
+   "distract_eum": [
+    "무",
+    "보",
+    "북"
+   ],
+   "note": "가락은 석봉본 「붙들 부」, 교육용 대표 훈은 「도울 부」. 佐(도울 좌)와 대표 훈이 같다.",
+   "audio": "hanja/audio/c551.mp3",
+   "src": {
+    "hun": "ws_seokbong(븓들 부 — 붙들다) · edu1800(도울)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c552",
+   "k": "傾",
+   "hun": "기울",
+   "eum": "경",
+   "hun_std": "기울",
+   "strokes": 13,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "경향",
+     "han": "傾向"
+    },
+    {
+     "w": "경사",
+     "han": "傾斜"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケイ"
+    ],
+    "kun": [
+     "かたむく",
+     "かたむける"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "傾向",
+     "kana": "けいこう",
+     "ko": "경향"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (경→ケイ)",
+   "distract_hun": [
+    "비단",
+    "돌아올",
+    "한수"
+   ],
+   "distract_eum": [
+    "감",
+    "강",
+    "견"
+   ],
+   "note": "昃(기울 측)과 훈이 같다.",
+   "audio": "hanja/audio/c552.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(기울 경)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c553",
+   "k": "綺",
+   "hun": "비단",
+   "eum": "기",
+   "hun_std": "비단",
+   "strokes": 14,
+   "radical": "糸",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "기라성",
+     "han": "綺羅星"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (기→キ)",
+   "distract_hun": [
+    "돌아올",
+    "한수",
+    "은혜"
+   ],
+   "distract_eum": [
+    "끽",
+    "극",
+    "길"
+   ],
+   "note": "옛 글(교육용 밖). 무늬 놓은 비단. 이 구에선 사람 이름 — 상산사호의 한 사람 기리계(綺里季).",
+   "audio": "hanja/audio/c553.mp3",
+   "src": {
+    "hun": "ws_seokbong(깁 긔 — 깁, 비단) · wikt 綺(무늬를 놓은 비단)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c554",
+   "k": "廻",
+   "hun": "돌아올",
+   "eum": "회",
+   "hun_std": "돌아올",
+   "strokes": 9,
+   "radical": "廴",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "윤회",
+     "han": "輪廻"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カイ",
+     "エ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "한수",
+    "은혜",
+    "말씀"
+   ],
+   "distract_eum": [
+    "외",
+    "화",
+    "휘"
+   ],
+   "note": "옛 글(교육용 밖). 이 구에선 「(마음을) 돌려 놓다」. 정본은 迴 였으나 석봉·광주본과 한국 부호 꼴로 廻(12-09).",
+   "audio": "hanja/audio/c554.mp3",
+   "src": {
+    "hun": "ws_seokbong(도라올 회 — 돌아오다) · wikt 廻(돌다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=9」 · 부수+나머지 획 (unihan 8 = 중국식)",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c555",
+   "k": "漢",
+   "hun": "한수",
+   "eum": "한",
+   "hun_std": "한수",
+   "strokes": 14,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "한자",
+     "han": "漢字"
+    },
+    {
+     "w": "한강",
+     "han": "漢江"
+    },
+    {
+     "w": "괴한",
+     "han": "怪漢"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "漢字",
+     "kana": "かんじ",
+     "ko": "한자"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ행 (한→カン)",
+   "distract_hun": [
+    "은혜",
+    "말씀",
+    "느낄"
+   ],
+   "distract_eum": [
+    "안",
+    "헌",
+    "현"
+   ],
+   "note": "「한수」 = 중국의 강 이름(한수이). 이 구에선 한나라 — 漢惠는 한나라 혜제.",
+   "audio": "hanja/audio/c555.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(한슈 한)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c556",
+   "k": "惠",
+   "hun": "은혜",
+   "eum": "혜",
+   "hun_std": "은혜",
+   "strokes": 12,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "은혜",
+     "han": "恩惠"
+    },
+    {
+     "w": "혜택",
+     "han": "惠澤"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケイ",
+     "エ"
+    ],
+    "kun": [
+     "めぐむ"
+    ],
+    "joyo": true,
+    "form": "恵",
+    "word": {
+     "jp": "恩恵",
+     "kana": "おんけい",
+     "ko": "은혜"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅔ → エイ · ㅎ → カ행 (혜→ケイ)",
+   "distract_hun": [
+    "말씀",
+    "느낄",
+    "호반"
+   ],
+   "distract_eum": [
+    "예",
+    "해",
+    "애"
+   ],
+   "note": "일본 글자는 恵.",
+   "audio": "hanja/audio/c556.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(은혜 혜)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 恵 ← 惠) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c557",
+   "k": "說",
+   "hun": "말씀",
+   "eum": "설",
+   "hun_std": "말씀",
+   "strokes": 14,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "소설",
+     "han": "小說"
+    },
+    {
+     "w": "연설",
+     "han": "演說"
+    },
+    {
+     "w": "설득",
+     "han": "說得"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セツ"
+    ],
+    "kun": [
+     "とく"
+    ],
+    "joyo": true,
+    "form": "説",
+    "word": {
+     "jp": "小説",
+     "kana": "しょうせつ",
+     "ko": "소설"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (설→セツ)",
+   "distract_hun": [
+    "느낄",
+    "호반",
+    "장정"
+   ],
+   "distract_eum": [
+    "절",
+    "철",
+    "살"
+   ],
+   "note": "이 구에선 사람 이름 부열(傅說)이지만 천자문 소리 줄은 「설」로 읽는다. 「달랠 세 · 기쁠 열」로도 읽는다. 談·言·辭(말씀)와 훈이 같다.",
+   "audio": "hanja/audio/c557.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(니ᄅᆞᆯ 셜)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 説 ← 說) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c558",
+   "k": "感",
+   "hun": "느낄",
+   "eum": "감",
+   "hun_std": "느낄",
+   "strokes": 13,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "감동",
+     "han": "感動"
+    },
+    {
+     "w": "감사",
+     "han": "感謝"
+    },
+    {
+     "w": "감정",
+     "han": "感情"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "感動",
+     "kana": "かんどう",
+     "ko": "감동"
+    }
+   },
+   "ja_rule": "ㅁ받침 → ン (감→カン)",
+   "distract_hun": [
+    "호반",
+    "장정",
+    "굳셀"
+   ],
+   "distract_eum": [
+    "경",
+    "검",
+    "겸"
+   ],
+   "note": "이 구에선 「감동시키다」.",
+   "audio": "hanja/audio/c558.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(늗길 감)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c559",
+   "k": "武",
+   "hun": "호반",
+   "eum": "무",
+   "hun_std": "굳셀",
+   "strokes": 8,
+   "radical": "止",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "무기",
+     "han": "武器"
+    },
+    {
+     "w": "무술",
+     "han": "武術"
+    },
+    {
+     "w": "무력",
+     "han": "武力"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ブ",
+     "ム"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "武器",
+     "kana": "ぶき",
+     "ko": "무기"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (무→ブ)",
+   "distract_hun": [
+    "장정",
+    "공평할",
+    "바로잡을"
+   ],
+   "distract_eum": [
+    "부",
+    "모",
+    "묘"
+   ],
+   "note": "가락은 「호반 무」(호반 = 무관), 교육용 대표 훈은 「굳셀 무」. 석봉본 「매울 무」는 烈(매울 렬)과 겹친다. 이 구에선 은나라 임금 무정(武丁).",
+   "audio": "hanja/audio/c559.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄆᆡ올 무 — 매울) · edu1800(굳셀) · 직접(호반 — 천자문 독송에 흔한 훈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c560",
+   "k": "丁",
+   "hun": "장정",
+   "eum": "정",
+   "hun_std": "고무래",
+   "strokes": 2,
+   "radical": "一",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "장정",
+     "han": "壯丁"
+    },
+    {
+     "w": "백정",
+     "han": "白丁"
+    },
+    {
+     "w": "병정",
+     "han": "兵丁"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チョウ",
+     "テイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "丁寧",
+     "kana": "ていねい",
+     "ko": "정중함 · 꼼꼼함"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (정→チョウ)",
+   "distract_hun": [
+    "굳셀",
+    "공평할",
+    "바로잡을"
+   ],
+   "distract_eum": [
+    "청",
+    "성",
+    "장"
+   ],
+   "note": "가락은 석봉본 「장정 정」(젊은 남자), 교육용 대표 훈은 「고무래 정」(丁 모양 농기구). 천간의 넷째.",
+   "audio": "hanja/audio/c560.mp3",
+   "src": {
+    "hun": "ws_seokbong(장뎡 뎡 — 장정) · edu1800(고무래)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "lunyu_xianwen": "https://zh.wikisource.org/wiki/論語/憲問第十四 (「桓公九合諸侯，不以兵車」 · 「管仲相桓公，霸諸侯，一匡天下」)"
+ }
+}

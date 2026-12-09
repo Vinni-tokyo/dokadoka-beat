@@ -1,0 +1,922 @@
+{
+ "set": "cjm",
+ "day": 34,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p67",
+   "gu": [
+    "g133",
+    "g134"
+   ]
+  },
+  {
+   "id": "p68",
+   "gu": [
+    "g135",
+    "g136"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g133",
+   "han": "磻溪伊尹",
+   "hunum": "반계 반 시내 계 저 이 다스릴 윤",
+   "eum": "반계이윤",
+   "ko": "반계의 강태공과 이윤은",
+   "rhyme": false,
+   "note": "磻溪는 주나라 강태공(여상)이 낚시하던 시내 — 강태공을 가리킨다. 伊尹은 은나라 탕왕을 도운 재상.",
+   "src": "ws_trans·ws_kypark(소리 줄 반계이윤) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g134",
+   "han": "佐時阿衡",
+   "hunum": "도울 좌 때 시 언덕 아 저울대 형",
+   "eum": "좌시아형",
+   "ko": "때를 도운 아형(재상)이었다",
+   "rhyme": true,
+   "note": "阿衡은 은나라 재상 벼슬 이름 — 이윤을 가리킨다.",
+   "src": "ws_trans·ws_kypark(소리 줄 좌시아형) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g135",
+   "han": "奄宅曲阜",
+   "hunum": "문득 엄 집 택 굽을 곡 언덕 부",
+   "eum": "엄택곡부",
+   "ko": "곧 곡부에 집을 정해 주었으니",
+   "rhyme": false,
+   "note": "주나라 무왕이 동생 주공 단에게 곡부(노나라)를 내려 주었다.",
+   "src": "ws_trans·ws_kypark(소리 줄 엄택곡부) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g136",
+   "han": "微旦孰營",
+   "hunum": "작을 미 아침 단 누구 숙 경영할 영",
+   "eum": "미단숙영",
+   "ko": "주공 단이 아니면 누가 (그리) 다스렸으랴",
+   "rhyme": true,
+   "note": "微는 「~이 아니면」, 旦은 주공 단, 孰은 「누가」.",
+   "src": "ws_trans·ws_kypark(소리 줄 미단숙영) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c529",
+   "k": "磻",
+   "hun": "반계",
+   "eum": "반",
+   "hun_std": "반계",
+   "strokes": 17,
+   "radical": "石",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "반계",
+     "han": "磻溪"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハン",
+     "バン",
+     "ハ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (반→ハン)",
+   "distract_hun": [
+    "저",
+    "다스릴",
+    "도울"
+   ],
+   "distract_eum": [
+    "판",
+    "만",
+    "변"
+   ],
+   "note": "옛 글(교육용 밖). 磻溪는 강태공(여상)이 낚시하던 시냇물 이름. 석봉본은 「돌 반」. 洛(낙수 락)처럼 물 이름을 훈으로 적는다. 유형원의 호 「반계」도 이 글자.",
+   "audio": "hanja/audio/c529.mp3",
+   "src": {
+    "hun": "ws_seokbong(돌 반) · wikt 磻(중국의 강 이름) · 직접(반계 — 강 이름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c530",
+   "k": "溪",
+   "hun": "시내",
+   "eum": "계",
+   "hun_std": "시내",
+   "strokes": 13,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "계곡",
+     "han": "溪谷"
+    },
+    {
+     "w": "벽계수",
+     "han": "碧溪水"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "渓",
+    "word": {
+     "jp": "渓谷",
+     "kana": "けいこく",
+     "ko": "계곡"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅔ → エイ (계→ケイ)",
+   "distract_hun": [
+    "저",
+    "다스릴",
+    "도울"
+   ],
+   "distract_eum": [
+    "개",
+    "게",
+    "객"
+   ],
+   "note": "川(내 천)과 뜻이 가깝다. 일본 글자는 渓.",
+   "audio": "hanja/audio/c530.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(시내 계)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈 · 渓 ← 溪) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c531",
+   "k": "伊",
+   "hun": "저",
+   "eum": "이",
+   "hun_std": "저",
+   "strokes": 6,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "이태리",
+     "han": "伊太利"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 그대로 (이→イ)",
+   "distract_hun": [
+    "다스릴",
+    "도울",
+    "때"
+   ],
+   "distract_eum": [
+    "히",
+    "의",
+    "익"
+   ],
+   "note": "옛 글(교육용 밖). 「저」 = 저 사람. 이 구에선 사람 성 — 은나라 재상 이윤(伊尹). 彼(저 피)와 훈이 같다.",
+   "audio": "hanja/audio/c531.mp3",
+   "src": {
+    "hun": "ws_seokbong(저 이) · wikt 伊(저, 성)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c532",
+   "k": "尹",
+   "hun": "다스릴",
+   "eum": "윤",
+   "hun_std": "다스릴",
+   "strokes": 4,
+   "radical": "丿",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "판윤",
+     "han": "判尹"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (윤→イン)",
+   "distract_hun": [
+    "도울",
+    "때",
+    "언덕"
+   ],
+   "distract_eum": [
+    "온",
+    "운",
+    "융"
+   ],
+   "note": "옛 글(교육용 밖). 석봉본은 「맏 윤」이나 伯(맏 백)과 겹쳐 한자 사전에 흔한 「다스릴 윤」을 쓴다. 한성판윤은 조선 서울의 으뜸 벼슬. 이 구에선 사람 이름 이윤.",
+   "audio": "hanja/audio/c532.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄆᆞᆮ 윤 — 맏) · wikt 尹(다스리다, 성) · 직접(다스릴 — 伯 맏 백과 가름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c533",
+   "k": "佐",
+   "hun": "도울",
+   "eum": "좌",
+   "hun_std": "도울",
+   "strokes": 7,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "보좌",
+     "han": "補佐"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "補佐",
+     "kana": "ほさ",
+     "ko": "보좌"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (좌→サ)",
+   "distract_hun": [
+    "때",
+    "언덕",
+    "저울대"
+   ],
+   "distract_eum": [
+    "죄",
+    "최",
+    "취"
+   ],
+   "note": "오늘 한국어 낱말은 보좌(補佐) 정도뿐. 석봉본은 「도올(도울) 좌」.",
+   "audio": "hanja/audio/c533.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(도ᄋᆞᆯ 자)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c534",
+   "k": "時",
+   "hun": "때",
+   "eum": "시",
+   "hun_std": "때",
+   "strokes": 10,
+   "radical": "日",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "시간",
+     "han": "時間"
+    },
+    {
+     "w": "시대",
+     "han": "時代"
+    },
+    {
+     "w": "동시",
+     "han": "同時"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジ"
+    ],
+    "kun": [
+     "とき"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "時間",
+     "kana": "じかん",
+     "ko": "시간"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (시→ジ)",
+   "distract_hun": [
+    "언덕",
+    "저울대",
+    "문득"
+   ],
+   "distract_eum": [
+    "지",
+    "치",
+    "식"
+   ],
+   "note": "석봉본은 「시절 시」.",
+   "audio": "hanja/audio/c534.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(시졀 시)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c535",
+   "k": "阿",
+   "hun": "언덕",
+   "eum": "아",
+   "hun_std": "언덕",
+   "strokes": 8,
+   "radical": "阜",
+   "radical_shape": "⻖",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "아부",
+     "han": "阿附"
+    },
+    {
+     "w": "아첨",
+     "han": "阿諂"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ア"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 그대로 (아→ア)",
+   "distract_hun": [
+    "저울대",
+    "문득",
+    "집"
+   ],
+   "distract_eum": [
+    "하",
+    "야",
+    "어"
+   ],
+   "note": "옛 글(교육용 밖). 「두던」은 언덕의 옛말. 이 구의 阿衡은 은나라 재상 벼슬 이름(이윤). 같은 단계 阜(언덕 부)와 훈이 같다.",
+   "audio": "hanja/audio/c535.mp3",
+   "src": {
+    "hun": "ws_seokbong(두던 아 — 언덕) · wikt 阿(언덕)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻖ 한국 셈 3 + 나머지 5 = 8 (unihan 7 · wikt 8) · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c536",
+   "k": "衡",
+   "hun": "저울대",
+   "eum": "형",
+   "hun_std": "저울대",
+   "strokes": 16,
+   "radical": "行",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "균형",
+     "han": "均衡"
+    },
+    {
+     "w": "평형",
+     "han": "平衡"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "均衡",
+     "kana": "きんこう",
+     "ko": "균형"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ · ㅎ → カ행 (형→コウ)",
+   "distract_hun": [
+    "문득",
+    "집",
+    "굽을"
+   ],
+   "distract_eum": [
+    "영",
+    "항",
+    "향"
+   ],
+   "note": "「저울대」 = 저울의 눈금 막대. 무게를 고르게 다는 데서 「고르다」.",
+   "audio": "hanja/audio/c536.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(저울대 형)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c537",
+   "k": "奄",
+   "hun": "문득",
+   "eum": "엄",
+   "hun_std": "문득",
+   "strokes": 8,
+   "radical": "大",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "エン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅁ받침 → ン (엄→エン)",
+   "distract_hun": [
+    "집",
+    "굽을",
+    "언덕"
+   ],
+   "distract_eum": [
+    "영",
+    "험",
+    "암"
+   ],
+   "note": "옛 글(교육용 밖). 「문득」 = 갑자기 · 곧. 이 구에선 「곧(얼른) 자리 잡다」.",
+   "audio": "hanja/audio/c537.mp3",
+   "src": {
+    "hun": "ws_seokbong(믄득 엄)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c538",
+   "k": "宅",
+   "hun": "집",
+   "eum": "택",
+   "hun_std": "집",
+   "strokes": 6,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "주택",
+     "han": "住宅"
+    },
+    {
+     "w": "자택",
+     "han": "自宅"
+    },
+    {
+     "w": "택배",
+     "han": "宅配"
+    }
+   ],
+   "ja": {
+    "on": [
+     "タク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "住宅",
+     "kana": "じゅうたく",
+     "ko": "주택"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (택→タク)",
+   "distract_hun": [
+    "굽을",
+    "언덕",
+    "작을"
+   ],
+   "distract_eum": [
+    "태",
+    "대",
+    "곡"
+   ],
+   "note": "宇·宙·堂·宮·舍(집)와 훈이 같다. 「댁 댁」으로도 읽는다(댁 宅).",
+   "audio": "hanja/audio/c538.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(집 ᄐᆡᆨ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c539",
+   "k": "曲",
+   "hun": "굽을",
+   "eum": "곡",
+   "hun_std": "굽을",
+   "strokes": 6,
+   "radical": "曰",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "곡선",
+     "han": "曲線"
+    },
+    {
+     "w": "작곡",
+     "han": "作曲"
+    },
+    {
+     "w": "가곡",
+     "han": "歌曲"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キョク"
+    ],
+    "kun": [
+     "まがる",
+     "まげる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "作曲",
+     "kana": "さっきょく",
+     "ko": "작곡"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (곡→キョク)",
+   "distract_hun": [
+    "언덕",
+    "작을",
+    "아침"
+   ],
+   "distract_eum": [
+    "국",
+    "고",
+    "골"
+   ],
+   "audio": "hanja/audio/c539.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(고ᄇᆞᆯ 곡)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c540",
+   "k": "阜",
+   "hun": "언덕",
+   "eum": "부",
+   "hun_std": "언덕",
+   "strokes": 8,
+   "radical": "阜",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "곡부",
+     "han": "曲阜"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "岐阜",
+     "kana": "ぎふ",
+     "ko": "기후(일본 현 이름)"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "작을",
+    "아침",
+    "누구"
+   ],
+   "distract_eum": [
+    "무",
+    "보",
+    "북"
+   ],
+   "note": "옛 글(교육용 밖). 이 구의 曲阜는 노나라 서울(공자 고향). 같은 단계 阿(언덕 아)와 훈이 같다.",
+   "audio": "hanja/audio/c540.mp3",
+   "src": {
+    "hun": "ws_seokbong(두던 부 — 언덕) · wikt 阜(언덕)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c541",
+   "k": "微",
+   "hun": "작을",
+   "eum": "미",
+   "hun_std": "작을",
+   "strokes": 13,
+   "radical": "彳",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "미세",
+     "han": "微細"
+    },
+    {
+     "w": "미소",
+     "han": "微笑"
+    },
+    {
+     "w": "미묘",
+     "han": "微妙"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ビ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "微笑",
+     "kana": "びしょう",
+     "ko": "미소"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (미→ビ)",
+   "distract_hun": [
+    "아침",
+    "누구",
+    "경영할"
+   ],
+   "distract_eum": [
+    "비",
+    "피",
+    "픽"
+   ],
+   "note": "이 구에선 「~이 아니면(微)」.",
+   "audio": "hanja/audio/c541.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(쟈글 미)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c542",
+   "k": "旦",
+   "hun": "아침",
+   "eum": "단",
+   "hun_std": "아침",
+   "strokes": 5,
+   "radical": "日",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "원단",
+     "han": "元旦"
+    },
+    {
+     "w": "일단",
+     "han": "一旦"
+    }
+   ],
+   "ja": {
+    "on": [
+     "タン",
+     "ダン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "元旦",
+     "kana": "がんたん",
+     "ko": "설날 아침"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (단→タン)",
+   "distract_hun": [
+    "누구",
+    "경영할",
+    "반계"
+   ],
+   "distract_eum": [
+    "탄",
+    "당",
+    "담"
+   ],
+   "note": "朝(아침 조)와 훈이 같다. 이 구에선 사람 이름 — 주공 단(周公旦).",
+   "audio": "hanja/audio/c542.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(아ᄎᆞᆷ 됴)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c543",
+   "k": "孰",
+   "hun": "누구",
+   "eum": "숙",
+   "hun_std": "누구",
+   "strokes": 11,
+   "radical": "子",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "숙시숙비",
+     "han": "孰是孰非"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジュク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (숙→ジュク)",
+   "distract_hun": [
+    "경영할",
+    "반계",
+    "시내"
+   ],
+   "distract_eum": [
+    "죽",
+    "축",
+    "속"
+   ],
+   "note": "오늘 한국어 낱말은 거의 없다(숙시숙비 — 누가 옳고 누가 그른가).",
+   "audio": "hanja/audio/c543.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(누구 슉)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c544",
+   "k": "營",
+   "hun": "경영할",
+   "eum": "영",
+   "hun_std": "경영할",
+   "strokes": 17,
+   "radical": "火",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "경영",
+     "han": "經營"
+    },
+    {
+     "w": "운영",
+     "han": "運營"
+    },
+    {
+     "w": "영업",
+     "han": "營業"
+    }
+   ],
+   "ja": {
+    "on": [
+     "エイ"
+    ],
+    "kun": [
+     "いとなむ"
+    ],
+    "joyo": true,
+    "form": "営",
+    "word": {
+     "jp": "経営",
+     "kana": "けいえい",
+     "ko": "경영"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (영→エイ)",
+   "distract_hun": [
+    "반계",
+    "시내",
+    "저"
+   ],
+   "distract_eum": [
+    "형",
+    "앙",
+    "양"
+   ],
+   "note": "석봉본은 「지을 영」(집을 짓다). 이 구에선 「다스리다」. 일본 글자는 営.",
+   "audio": "hanja/audio/c544.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(지을 영)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=17」 · 부수+나머지 획 (unihan 16 = 중국식)",
+    "ja": "joyo_wp(음훈 · 営 ← 營) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

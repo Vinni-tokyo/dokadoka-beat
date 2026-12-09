@@ -1,0 +1,952 @@
+{
+ "set": "cjm",
+ "day": 29,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p57",
+   "gu": [
+    "g113",
+    "g114"
+   ]
+  },
+  {
+   "id": "p58",
+   "gu": [
+    "g115",
+    "g116"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g113",
+   "han": "肆筵設席",
+   "hunum": "베풀 사 자리 연 베풀 설 자리 석",
+   "eum": "사연설석",
+   "ko": "자리를 펴고 돗자리를 깔아",
+   "rhyme": false,
+   "note": "잔치 자리를 차리는 모습. 『시경』 대아 「行葦」 「肆筵設席(자리를 펴고 돗자리를 깐다)」 그대로.",
+   "src": "shijing_xingwei · ws_trans·ws_kypark(소리 줄 사연설석) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g114",
+   "han": "鼓瑟吹笙",
+   "hunum": "북 고 비파 슬 불 취 생황 생",
+   "eum": "고슬취생",
+   "ko": "비파를 타고 생황을 분다",
+   "rhyme": true,
+   "note": "『시경』 소아 「鹿鳴」 「我有嘉賓 鼓瑟吹笙(좋은 손님이 오니 비파를 타고 생황을 분다)」에서 왔다.",
+   "src": "shijing_luming · ws_trans·ws_kypark(소리 줄 고슬취생) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g115",
+   "han": "升階納陛",
+   "hunum": "오를 승 섬돌 계 들일 납 섬돌 폐",
+   "eum": "승계납폐",
+   "ko": "섬돌을 올라 궁전 섬돌로 들어가니",
+   "rhyme": false,
+   "note": "신하들이 임금 앞에 나아가는 모습. 陛는 궁전에 오르는 섬돌.",
+   "src": "ws_trans·ws_kypark(소리 줄 승계납폐) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g116",
+   "han": "弁轉疑星",
+   "hunum": "고깔 변 구를 전 의심 의 별 성",
+   "eum": "변전의성",
+   "ko": "(벼슬아치의) 고깔이 움직이는 것이 별인가 싶다",
+   "rhyme": true,
+   "note": "관에 단 구슬이 반짝이는 모양. 『시경』 위풍 「淇奧」 「會弁如星(관 이음새의 구슬이 별 같다)」과 같은 비유.",
+   "src": "shijing_qiao · ws_trans·ws_kypark(소리 줄 변전의성) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c449",
+   "k": "肆",
+   "hun": "베풀",
+   "eum": "사",
+   "hun_std": "방자할",
+   "strokes": 13,
+   "radical": "聿",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "방사",
+     "han": "放肆"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "자리",
+    "북",
+    "비파"
+   ],
+   "distract_eum": [
+    "석",
+    "자",
+    "차"
+   ],
+   "note": "옛 글(교육용 밖). 이 구에선 「늘어놓다 · 펴다」. 오늘 한자 사전에선 「방자할 사」(제멋대로)로 더 흔하다. 設(베풀 설)과 가락 훈이 같다.",
+   "audio": "hanja/audio/c449.mp3",
+   "src": {
+    "hun": "ws_seokbong(베플 ᄉᆞ — 베풀다) · wikt 肆(방자하다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c450",
+   "k": "筵",
+   "hun": "자리",
+   "eum": "연",
+   "hun_std": "자리",
+   "strokes": 13,
+   "radical": "竹",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "경연",
+     "han": "經筵"
+    }
+   ],
+   "ja": {
+    "on": [
+     "エン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (연→エン)",
+   "distract_hun": [
+    "베풀",
+    "북",
+    "비파"
+   ],
+   "distract_eum": [
+    "현",
+    "안",
+    "언"
+   ],
+   "note": "옛 글(교육용 밖). 대나무로 엮은 돗자리. 석봉본 「지의」는 돗자리의 옛말. 席(자리 석)과 훈이 같다. 경연은 조선 임금이 신하와 글을 읽던 자리.",
+   "audio": "hanja/audio/c450.mp3",
+   "src": {
+    "hun": "ws_seokbong(디의 연 — 지의, 돗자리) · wikt 筵(대 돗자리, 자리)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=13」 · 부수+나머지 획 (unihan 12 = 중국식)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c451",
+   "k": "設",
+   "hun": "베풀",
+   "eum": "설",
+   "hun_std": "베풀",
+   "strokes": 11,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "설치",
+     "han": "設置"
+    },
+    {
+     "w": "설계",
+     "han": "設計"
+    },
+    {
+     "w": "건설",
+     "han": "建設"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セツ"
+    ],
+    "kun": [
+     "もうける"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "設計",
+     "kana": "せっけい",
+     "ko": "설계"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (설→セツ)",
+   "distract_hun": [
+    "자리",
+    "북",
+    "비파"
+   ],
+   "distract_eum": [
+    "석",
+    "절",
+    "철"
+   ],
+   "audio": "hanja/audio/c451.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(베플 셜)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c452",
+   "k": "席",
+   "hun": "자리",
+   "eum": "석",
+   "hun_std": "자리",
+   "strokes": 10,
+   "radical": "巾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "좌석",
+     "han": "座席"
+    },
+    {
+     "w": "출석",
+     "han": "出席"
+    },
+    {
+     "w": "참석",
+     "han": "參席"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セキ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "出席",
+     "kana": "しゅっせき",
+     "ko": "출석"
+    }
+   },
+   "ja_rule": "ㄱ받침 → キ (석→セキ)",
+   "distract_hun": [
+    "북",
+    "비파",
+    "불"
+   ],
+   "distract_eum": [
+    "사",
+    "적",
+    "척"
+   ],
+   "note": "석봉본은 「돗 석」(돗자리). 位(자리 위)·筵(자리 연)과 훈이 같다.",
+   "audio": "hanja/audio/c452.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(돗 셕)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c453",
+   "k": "鼓",
+   "hun": "북",
+   "eum": "고",
+   "hun_std": "북",
+   "strokes": 13,
+   "radical": "鼓",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "고막",
+     "han": "鼓膜"
+    },
+    {
+     "w": "고무",
+     "han": "鼓舞"
+    },
+    {
+     "w": "고수",
+     "han": "鼓手"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コ"
+    ],
+    "kun": [
+     "つづみ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "太鼓",
+     "kana": "たいこ",
+     "ko": "(일본) 큰북"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (고→コ)",
+   "distract_hun": [
+    "비파",
+    "불",
+    "생황"
+   ],
+   "distract_eum": [
+    "교",
+    "구",
+    "규"
+   ],
+   "note": "석봉본은 「갓붑 고」(가죽 북). 이 구에선 「(악기를) 타다 · 두드리다」.",
+   "audio": "hanja/audio/c453.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(갓붑 고)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c454",
+   "k": "瑟",
+   "hun": "비파",
+   "eum": "슬",
+   "hun_std": "비파",
+   "strokes": 13,
+   "radical": "玉",
+   "radical_shape": "王",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "금슬",
+     "han": "琴瑟"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シツ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄹ받침 → ツ (슬→シツ)",
+   "distract_hun": [
+    "불",
+    "생황",
+    "오를"
+   ],
+   "distract_eum": [
+    "즐",
+    "실",
+    "질"
+   ],
+   "note": "옛 글(교육용 밖). 줄이 많은 큰 거문고 같은 현악기. 금슬(琴瑟)은 거문고와 비파 — 부부 사이가 좋음(금실).",
+   "audio": "hanja/audio/c454.mp3",
+   "src": {
+    "hun": "ws_seokbong(비화 슬 — 비파) · 직접(비파 — 석봉 새김의 오늘 말)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획 · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c455",
+   "k": "吹",
+   "hun": "불",
+   "eum": "취",
+   "hun_std": "불",
+   "strokes": 7,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "취주",
+     "han": "吹奏"
+    },
+    {
+     "w": "고취",
+     "han": "鼓吹"
+    }
+   ],
+   "ja": {
+    "on": [
+     "スイ"
+    ],
+    "kun": [
+     "ふく"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "吹奏楽",
+     "kana": "すいそうがく",
+     "ko": "취주악"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "생황",
+    "오를",
+    "섬돌"
+   ],
+   "distract_eum": [
+    "쉬",
+    "최",
+    "췌"
+   ],
+   "note": "「불다」 = 입김을 내보내다(피리를 불다).",
+   "audio": "hanja/audio/c455.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(불 츄)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c456",
+   "k": "笙",
+   "hun": "생황",
+   "eum": "생",
+   "hun_std": "생황",
+   "strokes": 11,
+   "radical": "竹",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "생황",
+     "han": "笙簧"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ",
+     "ソウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (생→ショウ)",
+   "distract_hun": [
+    "오를",
+    "섬돌",
+    "들일"
+   ],
+   "distract_eum": [
+    "쟁",
+    "승",
+    "계"
+   ],
+   "note": "옛 글(교육용 밖). 대나무 관 여러 개를 박통에 꽂아 부는 악기. 석봉본은 「저 생」(피리).",
+   "audio": "hanja/audio/c456.mp3",
+   "src": {
+    "hun": "ws_seokbong(뎌 ᄉᆡᆼ — 저, 피리) · 직접(생황 — 악기 이름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c457",
+   "k": "升",
+   "hun": "오를",
+   "eum": "승",
+   "hun_std": "되",
+   "strokes": 4,
+   "radical": "十",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [
+     "ます"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "升",
+     "kana": "ます",
+     "ko": "되(곡식을 되는 네모 그릇)"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (승→ショウ)",
+   "distract_hun": [
+    "섬돌",
+    "들일",
+    "고깔"
+   ],
+   "distract_eum": [
+    "증",
+    "층",
+    "징"
+   ],
+   "note": "옛 글(교육용 밖). 이 구에선 「오르다」, 글자 본뜻은 곡식을 되는 「되」. 석봉·광주본은 陞(오를 승) 꼴. 騰·登(오를 등)과 가락 훈이 같다.",
+   "audio": "hanja/audio/c457.mp3",
+   "src": {
+    "hun": "ws_seokbong(오ᄅᆞᆯ 승 — 陞 꼴) · wikt 升(되) · 글자: 석봉 陞 → 정본 升 (번역·KYPark·위키백과 升(3:2) · 광주 陞 새김 「되 승」 = 升 뜻)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c458",
+   "k": "階",
+   "hun": "섬돌",
+   "eum": "계",
+   "hun_std": "섬돌",
+   "strokes": 12,
+   "radical": "阜",
+   "radical_shape": "⻖",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "계단",
+     "han": "階段"
+    },
+    {
+     "w": "단계",
+     "han": "段階"
+    },
+    {
+     "w": "계급",
+     "han": "階級"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "階段",
+     "kana": "かいだん",
+     "ko": "계단"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "들일",
+    "고깔",
+    "구를"
+   ],
+   "distract_eum": [
+    "개",
+    "게",
+    "객"
+   ],
+   "note": "「섬돌」 = 집 앞에 놓은 돌층계. 석봉본은 「다리(사다리) 계」. 같은 구 陛(섬돌 폐)와 훈이 같다.",
+   "audio": "hanja/audio/c458.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄃᆞ리 계)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻖ 한국 셈 3 + 나머지 9 = 12 (unihan 11 · wikt 12) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c459",
+   "k": "納",
+   "hun": "들일",
+   "eum": "납",
+   "hun_std": "들일",
+   "strokes": 10,
+   "radical": "糸",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "납부",
+     "han": "納付"
+    },
+    {
+     "w": "납득",
+     "han": "納得"
+    },
+    {
+     "w": "출납",
+     "han": "出納"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ノウ"
+    ],
+    "kun": [
+     "おさめる",
+     "おさまる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "納得",
+     "kana": "なっとく",
+     "ko": "납득"
+    }
+   },
+   "ja_rule": "ㅂ받침 → ウ (납→ノウ)",
+   "distract_hun": [
+    "섬돌",
+    "고깔",
+    "구를"
+   ],
+   "distract_eum": [
+    "랍",
+    "녑",
+    "낙"
+   ],
+   "note": "「들이다」 = 안으로 들여보내다 · 바치다.",
+   "audio": "hanja/audio/c459.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(드릴 랍)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c460",
+   "k": "陛",
+   "hun": "섬돌",
+   "eum": "폐",
+   "hun_std": "섬돌",
+   "strokes": 10,
+   "radical": "阜",
+   "radical_shape": "⻖",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "폐하",
+     "han": "陛下"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヘイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "陛下",
+     "kana": "へいか",
+     "ko": "폐하"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅔ → エイ (폐→ヘイ)",
+   "distract_hun": [
+    "고깔",
+    "구를",
+    "의심"
+   ],
+   "distract_eum": [
+    "몌",
+    "패",
+    "배"
+   ],
+   "note": "임금 궁전에 오르는 섬돌. 폐하(陛下)는 「섬돌 아래(에서 아룀)」에서 온 말. 같은 구 階(섬돌 계)와 훈이 같다.",
+   "audio": "hanja/audio/c460.mp3",
+   "src": {
+    "hun": "ws_seokbong(섬 폐 — 섬돌) · wikt 陛(섬돌)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻖ 한국 셈 3 + 나머지 7 = 10 (unihan 9 · wikt 10) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c461",
+   "k": "弁",
+   "hun": "고깔",
+   "eum": "변",
+   "hun_std": "고깔",
+   "strokes": 5,
+   "radical": "廾",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "변한",
+     "han": "弁韓"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ベン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "弁当",
+     "kana": "べんとう",
+     "ko": "도시락"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (변→ベン)",
+   "distract_hun": [
+    "구를",
+    "의심",
+    "별"
+   ],
+   "distract_eum": [
+    "편",
+    "면",
+    "반"
+   ],
+   "note": "옛 글(교육용 밖). 「고깔」 = 끝이 뾰족한 모자. 이 구에선 벼슬아치의 관. 일본에선 辯·辨의 줄인 글자로도 쓴다(弁当·弁護士).",
+   "audio": "hanja/audio/c461.mp3",
+   "src": {
+    "hun": "ws_seokbong(곳갈 변 — 고깔) · wikt 弁(고깔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c462",
+   "k": "轉",
+   "hun": "구를",
+   "eum": "전",
+   "hun_std": "구를",
+   "strokes": 18,
+   "radical": "車",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "회전",
+     "han": "回轉"
+    },
+    {
+     "w": "운전",
+     "han": "運轉"
+    },
+    {
+     "w": "전학",
+     "han": "轉學"
+    }
+   ],
+   "ja": {
+    "on": [
+     "テン"
+    ],
+    "kun": [
+     "ころがる",
+     "ころげる",
+     "ころがす",
+     "ころぶ"
+    ],
+    "joyo": true,
+    "form": "転",
+    "word": {
+     "jp": "運転",
+     "kana": "うんてん",
+     "ko": "운전"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (전→テン)",
+   "distract_hun": [
+    "의심",
+    "별",
+    "베풀"
+   ],
+   "distract_eum": [
+    "성",
+    "천",
+    "선"
+   ],
+   "note": "일본 글자는 転.",
+   "audio": "hanja/audio/c462.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(구을 뎐)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 転 ← 轉) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c463",
+   "k": "疑",
+   "hun": "의심",
+   "eum": "의",
+   "hun_std": "의심할",
+   "strokes": 14,
+   "radical": "疋",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "의심",
+     "han": "疑心"
+    },
+    {
+     "w": "의문",
+     "han": "疑問"
+    },
+    {
+     "w": "질의",
+     "han": "質疑"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ギ"
+    ],
+    "kun": [
+     "うたがう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "疑問",
+     "kana": "ぎもん",
+     "ko": "의문"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (의→ギ)",
+   "distract_hun": [
+    "별",
+    "베풀",
+    "자리"
+   ],
+   "distract_eum": [
+    "희",
+    "이",
+    "히"
+   ],
+   "note": "가락은 석봉본 「의심 의」, 교육용 대표 훈은 「의심할 의」.",
+   "audio": "hanja/audio/c463.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(의심 의)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c464",
+   "k": "星",
+   "hun": "별",
+   "eum": "성",
+   "hun_std": "별",
+   "strokes": 9,
+   "radical": "日",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "위성",
+     "han": "衛星"
+    },
+    {
+     "w": "행성",
+     "han": "行星"
+    },
+    {
+     "w": "혜성",
+     "han": "彗星"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セイ"
+    ],
+    "kun": [
+     "ほし"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "衛星",
+     "kana": "えいせい",
+     "ko": "위성"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (성→セイ)",
+   "distract_hun": [
+    "베풀",
+    "자리",
+    "북"
+   ],
+   "distract_eum": [
+    "전",
+    "정",
+    "청"
+   ],
+   "note": "辰(별 진)과 훈이 같다.",
+   "audio": "hanja/audio/c464.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(별 셩)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "shijing_luming": "https://zh.wikisource.org/wiki/詩經/鹿鳴 (「我有嘉賓，鼓瑟吹笙」)",
+  "shijing_qiao": "https://zh.wikisource.org/wiki/詩經/淇奥 (「會弁如星」)",
+  "shijing_xingwei": "https://zh.wikisource.org/wiki/詩經/行葦 (「肆筵設席，授几有緝御」)"
+ }
+}

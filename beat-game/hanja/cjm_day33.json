@@ -1,0 +1,985 @@
+{
+ "set": "cjm",
+ "day": 33,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p65",
+   "gu": [
+    "g129",
+    "g130"
+   ]
+  },
+  {
+   "id": "p66",
+   "gu": [
+    "g131",
+    "g132"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g129",
+   "han": "世祿侈富",
+   "hunum": "인간 세 녹 록 사치할 치 부자 부",
+   "eum": "세록치부",
+   "ko": "대대로 녹을 받아 사치하고 넉넉하며",
+   "rhyme": false,
+   "note": "世祿은 대를 이어 받는 녹봉.",
+   "src": "ws_trans·ws_kypark(소리 줄 세록치부) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g130",
+   "han": "車駕肥輕",
+   "hunum": "수레 거 멍에 가 살찔 비 가벼울 경",
+   "eum": "거가비경",
+   "ko": "수레 끄는 말은 살찌고 갖옷은 가볍다",
+   "rhyme": true,
+   "note": "『논어』 옹야 「乘肥馬 衣輕裘(살찐 말을 타고 가벼운 갖옷을 입는다)」와 같은 말.",
+   "src": "lunyu_yongye · ws_trans·ws_kypark(소리 줄 거가비경) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g131",
+   "han": "策功茂實",
+   "hunum": "꾀 책 공 공 우거질 무 열매 실",
+   "eum": "책공무실",
+   "ko": "공을 꾀해 이루니 그 업적이 크고 알차다",
+   "rhyme": false,
+   "note": "策功은 공을 세움(대쪽에 공을 적음), 茂實은 업적이 무성하고 알참.",
+   "src": "ws_trans·ws_kypark(소리 줄 책공무실) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g132",
+   "han": "勒碑刻銘",
+   "hunum": "굴레 늑 비석 비 새길 각 새길 명",
+   "eum": "늑비각명",
+   "ko": "비석에 새기고 글을 새겨 남긴다",
+   "rhyme": true,
+   "note": "勒碑는 비석에 새김, 刻銘은 쇠·돌에 글(명)을 새김.",
+   "src": "ws_trans·ws_kypark(소리 줄 늑비각명) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c513",
+   "k": "世",
+   "hun": "인간",
+   "eum": "세",
+   "hun_std": "대",
+   "strokes": 5,
+   "radical": "一",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "세계",
+     "han": "世界"
+    },
+    {
+     "w": "세대",
+     "han": "世代"
+    },
+    {
+     "w": "출세",
+     "han": "出世"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セイ",
+     "セ"
+    ],
+    "kun": [
+     "よ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "世界",
+     "kana": "せかい",
+     "ko": "세계"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅔ → エイ (세→セイ)",
+   "distract_hun": [
+    "녹",
+    "사치할",
+    "부자"
+   ],
+   "distract_eum": [
+    "제",
+    "체",
+    "새"
+   ],
+   "note": "가락은 석봉본 「인간 세」(인간 = 옛말로 「세상」), 교육용 대표 훈은 「대 세」(대대로). 이 구에선 「대대로」.",
+   "audio": "hanja/audio/c513.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(인간 셰)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c514",
+   "k": "祿",
+   "hun": "녹",
+   "eum": "록",
+   "hun_std": "녹",
+   "strokes": 13,
+   "radical": "示",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "녹봉",
+     "han": "祿俸"
+    },
+    {
+     "w": "국록",
+     "han": "國祿"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ロク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (록→ロク)",
+   "distract_hun": [
+    "사치할",
+    "부자",
+    "수레"
+   ],
+   "distract_eum": [
+    "륙",
+    "로",
+    "뉵"
+   ],
+   "note": "「녹」 = 벼슬아치가 받던 봉급(쌀·베).",
+   "audio": "hanja/audio/c514.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(녹 녹)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=13」 · 부수+나머지 획 (unihan 12 = 중국식)",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c515",
+   "k": "侈",
+   "hun": "사치할",
+   "eum": "치",
+   "hun_std": "사치할",
+   "strokes": 8,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "사치",
+     "han": "奢侈"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シ",
+     "イ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (치→シ)",
+   "distract_hun": [
+    "부자",
+    "수레",
+    "멍에"
+   ],
+   "distract_eum": [
+    "지",
+    "시",
+    "칙"
+   ],
+   "note": "옛 글(교육용 밖). 분수에 넘치게 돈을 쓰다.",
+   "audio": "hanja/audio/c515.mp3",
+   "src": {
+    "hun": "ws_seokbong(샤치 치 — 사치)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획 · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c516",
+   "k": "富",
+   "hun": "부자",
+   "eum": "부",
+   "hun_std": "부유할",
+   "strokes": 12,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "부자",
+     "han": "富者"
+    },
+    {
+     "w": "풍부",
+     "han": "豐富"
+    },
+    {
+     "w": "빈부",
+     "han": "貧富"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フ"
+    ],
+    "kun": [
+     "とむ",
+     "とみ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "豊富",
+     "kana": "ほうふ",
+     "ko": "풍부"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (부→フ)",
+   "distract_hun": [
+    "수레",
+    "멍에",
+    "살찔"
+   ],
+   "distract_eum": [
+    "무",
+    "보",
+    "북"
+   ],
+   "note": "가락은 「부자 부」, 교육용 대표 훈은 「부유할 부」. 석봉본 「가멸 부」는 넉넉하다는 옛말.",
+   "audio": "hanja/audio/c516.mp3",
+   "src": {
+    "hun": "ws_seokbong(가ᄋᆞ멸 부 — 가멸다, 넉넉하다) · edu1800(부유할) · 직접(부자 — 천자문 독송에 흔한 훈)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c517",
+   "k": "車",
+   "hun": "수레",
+   "eum": "거",
+   "hun_std": "수레",
+   "alt": "수레 차 — 자동차(自動車) · 기차(汽車)",
+   "strokes": 7,
+   "radical": "車",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "자전거",
+     "han": "自轉車"
+    },
+    {
+     "w": "인력거",
+     "han": "人力車"
+    },
+    {
+     "w": "자동차",
+     "han": "自動車"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シャ"
+    ],
+    "kun": [
+     "くるま"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "自転車",
+     "kana": "じてんしゃ",
+     "ko": "자전거"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "멍에",
+    "살찔",
+    "가벼울"
+   ],
+   "distract_eum": [
+    "가",
+    "각",
+    "갹"
+   ],
+   "note": "이 구에선 「거」로 읽는다(車駕 거가). 자동차·기차에선 「차」.",
+   "audio": "hanja/audio/c517.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(술위 거)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c518",
+   "k": "駕",
+   "hun": "멍에",
+   "eum": "가",
+   "hun_std": "멍에",
+   "strokes": 15,
+   "radical": "馬",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "능가",
+     "han": "凌駕"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ガ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 그대로 (가→ガ)",
+   "distract_hun": [
+    "살찔",
+    "가벼울",
+    "꾀"
+   ],
+   "distract_eum": [
+    "각",
+    "거",
+    "갹"
+   ],
+   "note": "옛 글(교육용 밖). 「멍에」 = 수레를 끌게 소·말 목에 얹는 나무. 이 구의 車駕는 「말이 끄는 수레」.",
+   "audio": "hanja/audio/c518.mp3",
+   "src": {
+    "hun": "ws_seokbong(멍에 가) · wikt 駕(멍에)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c519",
+   "k": "肥",
+   "hun": "살찔",
+   "eum": "비",
+   "hun_std": "살찔",
+   "strokes": 8,
+   "radical": "肉",
+   "radical_shape": "月",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "비만",
+     "han": "肥滿"
+    },
+    {
+     "w": "비료",
+     "han": "肥料"
+    },
+    {
+     "w": "비옥",
+     "han": "肥沃"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒ"
+    ],
+    "kun": [
+     "こえる",
+     "こえ",
+     "こやす",
+     "こやし"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "肥料",
+     "kana": "ひりょう",
+     "ko": "비료"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (비→ヒ)",
+   "distract_hun": [
+    "가벼울",
+    "꾀",
+    "공"
+   ],
+   "distract_eum": [
+    "피",
+    "미",
+    "픽"
+   ],
+   "audio": "hanja/audio/c519.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄉᆞᆯ질 비)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c520",
+   "k": "輕",
+   "hun": "가벼울",
+   "eum": "경",
+   "hun_std": "가벼울",
+   "strokes": 14,
+   "radical": "車",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "경쾌",
+     "han": "輕快"
+    },
+    {
+     "w": "경솔",
+     "han": "輕率"
+    },
+    {
+     "w": "경량",
+     "han": "輕量"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケイ"
+    ],
+    "kun": [
+     "かるい",
+     "かろやか"
+    ],
+    "joyo": true,
+    "form": "軽",
+    "word": {
+     "jp": "軽快",
+     "kana": "けいかい",
+     "ko": "경쾌"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (경→ケイ)",
+   "distract_hun": [
+    "꾀",
+    "공",
+    "우거질"
+   ],
+   "distract_eum": [
+    "강",
+    "견",
+    "겸"
+   ],
+   "note": "일본 글자는 軽.",
+   "audio": "hanja/audio/c520.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(가ᄇᆡ야올 경)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 軽 ← 輕) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c521",
+   "k": "策",
+   "hun": "꾀",
+   "eum": "책",
+   "hun_std": "꾀",
+   "strokes": 12,
+   "radical": "竹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "정책",
+     "han": "政策"
+    },
+    {
+     "w": "대책",
+     "han": "對策"
+    },
+    {
+     "w": "방책",
+     "han": "方策"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "政策",
+     "kana": "せいさく",
+     "ko": "정책"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (책→サク)",
+   "distract_hun": [
+    "공",
+    "우거질",
+    "열매"
+   ],
+   "distract_eum": [
+    "색",
+    "채",
+    "재"
+   ],
+   "note": "석봉본은 「막대 책」(채찍 · 대쪽). 이 구에선 「(공을 대쪽에) 적다」.",
+   "audio": "hanja/audio/c521.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(막대 ᄎᆡᆨ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c522",
+   "k": "功",
+   "hun": "공",
+   "eum": "공",
+   "hun_std": "공",
+   "strokes": 5,
+   "radical": "力",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "성공",
+     "han": "成功"
+    },
+    {
+     "w": "공로",
+     "han": "功勞"
+    },
+    {
+     "w": "공적",
+     "han": "功績"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "成功",
+     "kana": "せいこう",
+     "ko": "성공"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (공→コウ)",
+   "distract_hun": [
+    "우거질",
+    "열매",
+    "굴레"
+   ],
+   "distract_eum": [
+    "궁",
+    "곤",
+    "군"
+   ],
+   "note": "「공」 = 애써 이룬 보람.",
+   "audio": "hanja/audio/c522.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(공 공)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c523",
+   "k": "茂",
+   "hun": "우거질",
+   "eum": "무",
+   "hun_std": "우거질",
+   "strokes": 9,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "무성",
+     "han": "茂盛"
+    }
+   ],
+   "ja": {
+    "on": [
+     "モ"
+    ],
+    "kun": [
+     "しげる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "繁茂",
+     "kana": "はんも",
+     "ko": "무성함"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "열매",
+    "굴레",
+    "비석"
+   ],
+   "distract_eum": [
+    "부",
+    "모",
+    "묘"
+   ],
+   "note": "석봉본은 「거츨(거칠) 무」. 오늘 한국어 낱말은 무성(茂盛) 정도뿐. 盛(성할 성)과 뜻이 가깝다.",
+   "audio": "hanja/audio/c523.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(거츨 무)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 艹 한국 셈 4 + 나머지 5 = 9 (unihan 8 · wikt 9) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c524",
+   "k": "實",
+   "hun": "열매",
+   "eum": "실",
+   "hun_std": "열매",
+   "strokes": 14,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "사실",
+     "han": "事實"
+    },
+    {
+     "w": "실력",
+     "han": "實力"
+    },
+    {
+     "w": "현실",
+     "han": "現實"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジツ"
+    ],
+    "kun": [
+     "み",
+     "みのる"
+    ],
+    "joyo": true,
+    "form": "実",
+    "word": {
+     "jp": "事実",
+     "kana": "じじつ",
+     "ko": "사실"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (실→ジツ)",
+   "distract_hun": [
+    "굴레",
+    "비석",
+    "새길"
+   ],
+   "distract_eum": [
+    "질",
+    "칠",
+    "슬"
+   ],
+   "note": "果(열매 과)와 훈이 같다. 석봉본은 「염글(여물) 실」. 일본 글자는 実.",
+   "audio": "hanja/audio/c524.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(염ᄀᆞᆯ 실)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 実 ← 實) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c525",
+   "k": "勒",
+   "hun": "굴레",
+   "eum": "늑",
+   "hun_std": "굴레",
+   "strokes": 11,
+   "radical": "力",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "미륵",
+     "han": "彌勒"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ロク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (늑→ロク)",
+   "distract_hun": [
+    "비석",
+    "인간",
+    "녹"
+   ],
+   "distract_eum": [
+    "닉",
+    "니",
+    "닐"
+   ],
+   "note": "옛 글(교육용 밖). 「굴레」 = 말 머리에 씌우는 줄. 이 구에선 「(돌에) 새기다」.",
+   "audio": "hanja/audio/c525.mp3",
+   "src": {
+    "hun": "ws_seokbong(굴에 륵 — 굴레) · wikt 勒(굴레, 억누르다)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c526",
+   "k": "碑",
+   "hun": "비석",
+   "eum": "비",
+   "hun_std": "돌기둥",
+   "strokes": 13,
+   "radical": "石",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "비석",
+     "han": "碑石"
+    },
+    {
+     "w": "비문",
+     "han": "碑文"
+    },
+    {
+     "w": "기념비",
+     "han": "記念碑"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヒ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "記念碑",
+     "kana": "きねんひ",
+     "ko": "기념비"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (비→ヒ)",
+   "distract_hun": [
+    "새길",
+    "인간",
+    "녹"
+   ],
+   "distract_eum": [
+    "피",
+    "미",
+    "픽"
+   ],
+   "note": "가락은 「비석 비」, 교육용 대표 훈은 「돌기둥 비」.",
+   "audio": "hanja/audio/c526.mp3",
+   "src": {
+    "hun": "ws_seokbong(빗 비 — 비) · edu1800(돌기둥) · 직접(비석 — 오늘 말)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c527",
+   "k": "刻",
+   "hun": "새길",
+   "eum": "각",
+   "hun_std": "새길",
+   "strokes": 8,
+   "radical": "刀",
+   "radical_shape": "刂",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "시각",
+     "han": "時刻"
+    },
+    {
+     "w": "조각",
+     "han": "彫刻"
+    },
+    {
+     "w": "심각",
+     "han": "深刻"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コク"
+    ],
+    "kun": [
+     "きざむ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "時刻",
+     "kana": "じこく",
+     "ko": "시각"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (각→コク)",
+   "distract_hun": [
+    "인간",
+    "녹",
+    "사치할"
+   ],
+   "distract_eum": [
+    "거",
+    "갹",
+    "격"
+   ],
+   "audio": "hanja/audio/c527.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(사길 ᄀᆞᆨ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c528",
+   "k": "銘",
+   "hun": "새길",
+   "eum": "명",
+   "hun_std": "새길",
+   "strokes": 14,
+   "radical": "金",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "명심",
+     "han": "銘心"
+    },
+    {
+     "w": "감명",
+     "han": "感銘"
+    },
+    {
+     "w": "좌우명",
+     "han": "座右銘"
+    }
+   ],
+   "ja": {
+    "on": [
+     "メイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "感銘",
+     "kana": "かんめい",
+     "ko": "감명"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (명→メイ)",
+   "distract_hun": [
+    "인간",
+    "녹",
+    "사치할"
+   ],
+   "distract_eum": [
+    "병",
+    "평",
+    "망"
+   ],
+   "note": "같은 구 刻(새길 각)과 훈이 같다. 銘은 쇠·돌에 새긴 글(명문).",
+   "audio": "hanja/audio/c528.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(조을 명)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)",
+  "lunyu_yongye": "https://zh.wikisource.org/wiki/論語/雍也第六 (「乘肥馬，衣輕裘」)"
+ }
+}

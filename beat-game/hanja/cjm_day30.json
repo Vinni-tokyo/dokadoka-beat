@@ -1,0 +1,1016 @@
+{
+ "set": "cjm",
+ "day": 30,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p59",
+   "gu": [
+    "g117",
+    "g118"
+   ]
+  },
+  {
+   "id": "p60",
+   "gu": [
+    "g119",
+    "g120"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g117",
+   "han": "右通廣內",
+   "hunum": "오른 우 통할 통 넓을 광 안 내",
+   "eum": "우통광내",
+   "ko": "오른쪽으로는 광내전에 통하고",
+   "rhyme": false,
+   "note": "廣內는 한나라 궁궐 안 책 곳간(광내전).",
+   "src": "ws_trans·ws_kypark(소리 줄 우통광내) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g118",
+   "han": "左達承明",
+   "hunum": "왼 좌 통달할 달 이을 승 밝을 명",
+   "eum": "좌달승명",
+   "ko": "왼쪽으로는 승명려에 이른다",
+   "rhyme": true,
+   "note": "承明은 학자들이 머물며 글을 다루던 집(승명려). 궁궐 이야기는 여기까지.",
+   "src": "ws_trans·ws_kypark(소리 줄 좌달승명) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g119",
+   "han": "旣集墳典",
+   "hunum": "이미 기 모을 집 무덤 분 법 전",
+   "eum": "기집분전",
+   "ko": "이미 옛 책(삼분오전)을 모았고",
+   "rhyme": false,
+   "note": "三墳은 복희·신농·황제의 책, 五典은 소호·전욱·고신·요·순의 책이라 전한다.",
+   "src": "ws_trans·ws_kypark(소리 줄 기집분전) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g120",
+   "han": "亦聚群英",
+   "hunum": "또 역 모일 취 무리 군 꽃부리 영",
+   "eum": "역취군영",
+   "ko": "또 뛰어난 인재들을 모았다",
+   "rhyme": true,
+   "note": "群英은 여러 뛰어난 사람.",
+   "src": "ws_trans·ws_kypark(소리 줄 역취군영) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c465",
+   "k": "右",
+   "hun": "오른",
+   "eum": "우",
+   "hun_std": "오른",
+   "strokes": 5,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "좌우",
+     "han": "左右"
+    },
+    {
+     "w": "우측",
+     "han": "右側"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ウ",
+     "ユウ"
+    ],
+    "kun": [
+     "みぎ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "左右",
+     "kana": "さゆう",
+     "ko": "좌우"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (우→ウ)",
+   "distract_hun": [
+    "통할",
+    "넓을",
+    "안"
+   ],
+   "distract_eum": [
+    "후",
+    "오",
+    "요"
+   ],
+   "note": "석봉본은 「올할(옳을) 우」. 같은 단계 左(왼 좌)와 짝.",
+   "audio": "hanja/audio/c465.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(올ᄒᆞᆯ 우)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c466",
+   "k": "通",
+   "hun": "통할",
+   "eum": "통",
+   "hun_std": "통할",
+   "strokes": 11,
+   "radical": "辵",
+   "radical_shape": "⻌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "교통",
+     "han": "交通"
+    },
+    {
+     "w": "통신",
+     "han": "通信"
+    },
+    {
+     "w": "보통",
+     "han": "普通"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ツウ"
+    ],
+    "kun": [
+     "とおる",
+     "とおす",
+     "かよう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "交通",
+     "kana": "こうつう",
+     "ko": "교통"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (통→ツウ)",
+   "distract_hun": [
+    "넓을",
+    "안",
+    "왼"
+   ],
+   "distract_eum": [
+    "동",
+    "퉁",
+    "톤"
+   ],
+   "note": "석봉본은 「사무칠 통」(꿰뚫다). 같은 단계 達(통달할 달)과 뜻이 가깝다.",
+   "audio": "hanja/audio/c466.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄉᆞᄆᆞᄎᆞᆯ 통)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻌ 한국 셈 4 + 나머지 7 = 11 (unihan 10 · wikt 11) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c467",
+   "k": "廣",
+   "hun": "넓을",
+   "eum": "광",
+   "hun_std": "넓을",
+   "strokes": 15,
+   "radical": "广",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "광장",
+     "han": "廣場"
+    },
+    {
+     "w": "광고",
+     "han": "廣告"
+    },
+    {
+     "w": "광역",
+     "han": "廣域"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [
+     "ひろい",
+     "ひろまる",
+     "ひろめる",
+     "ひろがる",
+     "ひろげる"
+    ],
+    "joyo": true,
+    "form": "広",
+    "word": {
+     "jp": "広告",
+     "kana": "こうこく",
+     "ko": "광고"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (광→コウ)",
+   "distract_hun": [
+    "안",
+    "왼",
+    "통달할"
+   ],
+   "distract_eum": [
+    "굉",
+    "관",
+    "권"
+   ],
+   "note": "洪(넓을 홍)과 훈이 같다. 일본 글자는 広.",
+   "audio": "hanja/audio/c467.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(너블 광)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=15」 · 부수+나머지 획 (unihan 14 = 중국식)",
+    "ja": "joyo_wp(음훈 · 広 ← 廣) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c468",
+   "k": "內",
+   "hun": "안",
+   "eum": "내",
+   "hun_std": "안",
+   "strokes": 4,
+   "radical": "入",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "내부",
+     "han": "內部"
+    },
+    {
+     "w": "국내",
+     "han": "國內"
+    },
+    {
+     "w": "안내",
+     "han": "案內"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ナイ"
+    ],
+    "kun": [
+     "うち"
+    ],
+    "joyo": true,
+    "form": "内",
+    "word": {
+     "jp": "案内",
+     "kana": "あんない",
+     "ko": "안내"
+    }
+   },
+   "ja_rule": "받침 없음 · ㅐ → アイ (내→ナイ)",
+   "distract_hun": [
+    "왼",
+    "통달할",
+    "이을"
+   ],
+   "distract_eum": [
+    "래",
+    "례",
+    "좌"
+   ],
+   "note": "일본 글자는 内.",
+   "audio": "hanja/audio/c468.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(안 ᄂᆡ)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 内 ← 內) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c469",
+   "k": "左",
+   "hun": "왼",
+   "eum": "좌",
+   "hun_std": "왼",
+   "strokes": 5,
+   "radical": "工",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "좌측",
+     "han": "左側"
+    },
+    {
+     "w": "좌우",
+     "han": "左右"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サ"
+    ],
+    "kun": [
+     "ひだり"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "左折",
+     "kana": "させつ",
+     "ko": "좌회전"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (좌→サ)",
+   "distract_hun": [
+    "통달할",
+    "이을",
+    "밝을"
+   ],
+   "distract_eum": [
+    "취",
+    "죄",
+    "최"
+   ],
+   "note": "석봉본은 「욀(그를) 좌」.",
+   "audio": "hanja/audio/c469.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(욀 자)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c470",
+   "k": "達",
+   "hun": "통달할",
+   "eum": "달",
+   "hun_std": "통달할",
+   "strokes": 13,
+   "radical": "辵",
+   "radical_shape": "⻌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "도달",
+     "han": "到達"
+    },
+    {
+     "w": "발달",
+     "han": "發達"
+    },
+    {
+     "w": "배달",
+     "han": "配達"
+    }
+   ],
+   "ja": {
+    "on": [
+     "タツ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "配達",
+     "kana": "はいたつ",
+     "ko": "배달"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (달→タツ)",
+   "distract_hun": [
+    "이을",
+    "밝을",
+    "이미"
+   ],
+   "distract_eum": [
+    "탈",
+    "탁",
+    "덕"
+   ],
+   "note": "「통달하다」 = 막힘 없이 다다르다. 석봉본은 通과 같이 「사무칠」.",
+   "audio": "hanja/audio/c470.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄉᆞᄆᆞᄎᆞᆯ 달)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 ⻌ 한국 셈 4 + 나머지 9 = 13 (unihan 12 · wikt 13) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c471",
+   "k": "承",
+   "hun": "이을",
+   "eum": "승",
+   "hun_std": "이을",
+   "strokes": 8,
+   "radical": "手",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "계승",
+     "han": "繼承"
+    },
+    {
+     "w": "승인",
+     "han": "承認"
+    },
+    {
+     "w": "전승",
+     "han": "傳承"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [
+     "うけたまわる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "承認",
+     "kana": "しょうにん",
+     "ko": "승인"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (승→ショウ)",
+   "distract_hun": [
+    "밝을",
+    "이미",
+    "모을"
+   ],
+   "distract_eum": [
+    "증",
+    "층",
+    "징"
+   ],
+   "note": "이 구의 承明은 한나라 궁궐의 집 이름(승명려 · 학자가 머물던 곳).",
+   "audio": "hanja/audio/c471.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(니ᄋᆞᆯ 승) · 글자: 석봉 丞 → 정본 承 (번역·KYPark·위키백과 承(3:2) · 석봉·광주 새김 「니ᄋᆞᆯ(이을) 승」 = 承 뜻)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c472",
+   "k": "明",
+   "hun": "밝을",
+   "eum": "명",
+   "hun_std": "밝을",
+   "strokes": 8,
+   "radical": "日",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "설명",
+     "han": "說明"
+    },
+    {
+     "w": "발명",
+     "han": "發明"
+    },
+    {
+     "w": "분명",
+     "han": "分明"
+    }
+   ],
+   "ja": {
+    "on": [
+     "メイ",
+     "ミョウ"
+    ],
+    "kun": [
+     "あかり",
+     "あかるい",
+     "あかるむ",
+     "あからむ",
+     "あきらか",
+     "あける",
+     "あく",
+     "あくる",
+     "あかす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "発明",
+     "kana": "はつめい",
+     "ko": "발명"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (명→メイ)",
+   "distract_hun": [
+    "이미",
+    "모을",
+    "무덤"
+   ],
+   "distract_eum": [
+    "병",
+    "평",
+    "망"
+   ],
+   "audio": "hanja/audio/c472.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄇᆞᆯᄀᆞᆯ 명)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c473",
+   "k": "旣",
+   "hun": "이미",
+   "eum": "기",
+   "hun_std": "이미",
+   "strokes": 11,
+   "radical": "无",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "기존",
+     "han": "旣存"
+    },
+    {
+     "w": "기혼",
+     "han": "旣婚"
+    },
+    {
+     "w": "기성",
+     "han": "旣成"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キ"
+    ],
+    "kun": [
+     "すでに"
+    ],
+    "joyo": true,
+    "form": "既",
+    "word": {
+     "jp": "既婚",
+     "kana": "きこん",
+     "ko": "기혼"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (기→キ)",
+   "distract_hun": [
+    "모을",
+    "무덤",
+    "법"
+   ],
+   "distract_eum": [
+    "끽",
+    "극",
+    "길"
+   ],
+   "note": "일본 글자는 既.",
+   "audio": "hanja/audio/c473.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(이믜 긔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 既 ← 旣) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c474",
+   "k": "集",
+   "hun": "모을",
+   "eum": "집",
+   "hun_std": "모을",
+   "strokes": 12,
+   "radical": "隹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "집중",
+     "han": "集中"
+    },
+    {
+     "w": "모집",
+     "han": "募集"
+    },
+    {
+     "w": "집단",
+     "han": "集團"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュウ"
+    ],
+    "kun": [
+     "あつまる",
+     "あつめる",
+     "つどう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "集中",
+     "kana": "しゅうちゅう",
+     "ko": "집중"
+    }
+   },
+   "ja_rule": "ㅂ받침 → ウ (집→シュウ)",
+   "distract_hun": [
+    "무덤",
+    "법",
+    "또"
+   ],
+   "distract_eum": [
+    "칩",
+    "십",
+    "즙"
+   ],
+   "note": "석봉본은 「모들(모을) 집」. 같은 단계 聚(모일 취)와 뜻이 가깝다.",
+   "audio": "hanja/audio/c474.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(모ᄃᆞᆯ 집)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c475",
+   "k": "墳",
+   "hun": "무덤",
+   "eum": "분",
+   "hun_std": "무덤",
+   "strokes": 15,
+   "radical": "土",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "고분",
+     "han": "古墳"
+    },
+    {
+     "w": "분묘",
+     "han": "墳墓"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "古墳",
+     "kana": "こふん",
+     "ko": "고분"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (분→フン)",
+   "distract_hun": [
+    "법",
+    "또",
+    "모일"
+   ],
+   "distract_eum": [
+    "문",
+    "본",
+    "붕"
+   ],
+   "note": "이 구의 墳典은 삼분오전(三墳五典) — 옛 임금들의 책.",
+   "audio": "hanja/audio/c475.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(무덤 분)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c476",
+   "k": "典",
+   "hun": "법",
+   "eum": "전",
+   "hun_std": "법",
+   "strokes": 8,
+   "radical": "八",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "사전",
+     "han": "辭典"
+    },
+    {
+     "w": "고전",
+     "han": "古典"
+    },
+    {
+     "w": "경전",
+     "han": "經典"
+    }
+   ],
+   "ja": {
+    "on": [
+     "テン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "辞典",
+     "kana": "じてん",
+     "ko": "사전"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (전→テン)",
+   "distract_hun": [
+    "또",
+    "모일",
+    "무리"
+   ],
+   "distract_eum": [
+    "천",
+    "선",
+    "잔"
+   ],
+   "note": "規(법 규)와 훈이 같다. 이 구에선 「책」.",
+   "audio": "hanja/audio/c476.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(법 뎐)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c477",
+   "k": "亦",
+   "hun": "또",
+   "eum": "역",
+   "hun_std": "또",
+   "strokes": 6,
+   "radical": "亠",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "역시",
+     "han": "亦是"
+    }
+   ],
+   "ja": {
+    "on": [
+     "エキ",
+     "ヤク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → キ (역→エキ)",
+   "distract_hun": [
+    "모일",
+    "무리",
+    "꽃부리"
+   ],
+   "distract_eum": [
+    "혁",
+    "악",
+    "약"
+   ],
+   "note": "오늘 한국어 낱말은 역시(亦是) 정도뿐.",
+   "audio": "hanja/audio/c477.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄯᅩ 역)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c478",
+   "k": "聚",
+   "hun": "모일",
+   "eum": "취",
+   "hun_std": "모일",
+   "strokes": 14,
+   "radical": "耳",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "취락",
+     "han": "聚落"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シュ",
+     "ジュ",
+     "シュウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "꽃부리",
+    "오른",
+    "통할"
+   ],
+   "distract_eum": [
+    "좌",
+    "쉬",
+    "최"
+   ],
+   "note": "옛 글(교육용 밖). 석봉본 「모들 취」는 모으다·모이다. 같은 단계 集(모을 집)과 가르려고 「모일」로 적는다. 취락은 사람이 모여 사는 마을.",
+   "audio": "hanja/audio/c478.mp3",
+   "src": {
+    "hun": "ws_seokbong(모ᄃᆞᆯ ᄎᆔ — 모으다·모이다) · wikt 聚(모으다) · 직접(모일 — 같은 단계 集 모을 집과 가름)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c479",
+   "k": "群",
+   "hun": "무리",
+   "eum": "군",
+   "hun_std": "무리",
+   "strokes": 13,
+   "radical": "羊",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "군중",
+     "han": "群衆"
+    },
+    {
+     "w": "군도",
+     "han": "群島"
+    },
+    {
+     "w": "발군",
+     "han": "拔群"
+    }
+   ],
+   "ja": {
+    "on": [
+     "グン"
+    ],
+    "kun": [
+     "むれる",
+     "むれ"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "群衆",
+     "kana": "ぐんしゅう",
+     "ko": "군중"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (군→グン)",
+   "distract_hun": [
+    "꽃부리",
+    "오른",
+    "통할"
+   ],
+   "distract_eum": [
+    "곤",
+    "균",
+    "궁"
+   ],
+   "audio": "hanja/audio/c479.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(물 군)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c480",
+   "k": "英",
+   "hun": "꽃부리",
+   "eum": "영",
+   "hun_std": "꽃부리",
+   "strokes": 9,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "영웅",
+     "han": "英雄"
+    },
+    {
+     "w": "영재",
+     "han": "英才"
+    },
+    {
+     "w": "영어",
+     "han": "英語"
+    }
+   ],
+   "ja": {
+    "on": [
+     "エイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "英語",
+     "kana": "えいご",
+     "ko": "영어"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (영→エイ)",
+   "distract_hun": [
+    "오른",
+    "통할",
+    "넓을"
+   ],
+   "distract_eum": [
+    "형",
+    "앙",
+    "양"
+   ],
+   "note": "「꽃부리」 = 꽃잎 전체. 뛰어난 것을 비유해 이 구에선 「뛰어난 사람」.",
+   "audio": "hanja/audio/c480.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(곳ᄲᅮ리 영)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "부수 艹 한국 셈 4 + 나머지 5 = 9 (unihan 8 · wikt 9) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}

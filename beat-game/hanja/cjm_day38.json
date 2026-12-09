@@ -1,0 +1,976 @@
+{
+ "set": "cjm",
+ "day": 38,
+ "ver": 1,
+ "pairs": [
+  {
+   "id": "p75",
+   "gu": [
+    "g149",
+    "g150"
+   ]
+  },
+  {
+   "id": "p76",
+   "gu": [
+    "g151",
+    "g152"
+   ]
+  }
+ ],
+ "gu": [
+  {
+   "id": "g149",
+   "han": "起翦頗牧",
+   "hunum": "일어날 기 자를 전 자못 파 칠 목",
+   "eum": "기전파목",
+   "ko": "백기·왕전·염파·이목은",
+   "rhyme": false,
+   "note": "진나라 장수 백기(起)·왕전(翦), 조나라 장수 염파(頗)·이목(牧) — 전국 시대 네 명장.",
+   "src": "ws_trans·ws_kypark(소리 줄 기전파목) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g150",
+   "han": "用軍最精",
+   "hunum": "쓸 용 군사 군 가장 최 정할 정",
+   "eum": "용군최정",
+   "ko": "군사 쓰는 것이 가장 정밀했다",
+   "rhyme": true,
+   "note": "用軍은 군사를 부림.",
+   "src": "ws_trans·ws_kypark(소리 줄 용군최정) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g151",
+   "han": "宣威沙漠",
+   "hunum": "베풀 선 위엄 위 모래 사 사막 막",
+   "eum": "선위사막",
+   "ko": "위엄을 사막까지 떨쳤고",
+   "rhyme": false,
+   "note": "북쪽 사막 너머까지 이름을 떨쳤다는 말.",
+   "src": "ws_trans·ws_kypark(소리 줄 선위사막) · ws_seokbong · ko·note 직접"
+  },
+  {
+   "id": "g152",
+   "han": "馳譽丹靑",
+   "hunum": "달릴 치 기릴 예 붉을 단 푸를 청",
+   "eum": "치예단청",
+   "ko": "이름을 단청(그림)에 남겨 널리 퍼뜨렸다",
+   "rhyme": true,
+   "note": "丹靑은 붉은빛과 푸른빛 — 공신의 얼굴을 그려 걸던 그림.",
+   "src": "ws_trans·ws_kypark(소리 줄 치예단청) · ws_seokbong · ko·note 직접"
+  }
+ ],
+ "chars": [
+  {
+   "id": "c593",
+   "k": "起",
+   "hun": "일어날",
+   "eum": "기",
+   "hun_std": "일어날",
+   "strokes": 10,
+   "radical": "走",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "기상",
+     "han": "起床"
+    },
+    {
+     "w": "기원",
+     "han": "起源"
+    },
+    {
+     "w": "제기",
+     "han": "提起"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キ"
+    ],
+    "kun": [
+     "おきる",
+     "おこる",
+     "おこす"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "起床",
+     "kana": "きしょう",
+     "ko": "기상"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (기→キ)",
+   "distract_hun": [
+    "자를",
+    "자못",
+    "칠"
+   ],
+   "distract_eum": [
+    "끽",
+    "극",
+    "길"
+   ],
+   "note": "석봉본은 「닐(일) 기」. 興(일 흥)과 뜻이 가깝다. 이 구에선 진나라 장수 백기(白起).",
+   "audio": "hanja/audio/c593.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(닐 긔)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c594",
+   "k": "翦",
+   "hun": "자를",
+   "eum": "전",
+   "hun_std": "자를",
+   "strokes": 15,
+   "radical": "羽",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "セン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (전→セン)",
+   "distract_hun": [
+    "자못",
+    "쓸",
+    "군사"
+   ],
+   "distract_eum": [
+    "정",
+    "천",
+    "선"
+   ],
+   "note": "옛 글(교육용 밖). 가위로 자르다(剪과 같은 뜻). 석봉본 새김 「ᄀᆞᆯ길」은 오늘 말로 옮기기 어렵다. 이 구에선 진나라 장수 왕전(王翦).",
+   "audio": "hanja/audio/c594.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄀᆞᆯ길 젼) · 직접(자를 — 한자 사전에 흔한 훈 · 剪과 같은 글자)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese/kJapaneseOn (상용 아님)",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c595",
+   "k": "頗",
+   "hun": "자못",
+   "eum": "파",
+   "hun_std": "자못",
+   "strokes": 14,
+   "radical": "頁",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "편파",
+     "han": "偏頗"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ハ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (파→ハ)",
+   "distract_hun": [
+    "칠",
+    "쓸",
+    "군사"
+   ],
+   "distract_eum": [
+    "막",
+    "마",
+    "박"
+   ],
+   "note": "「자못」 = 생각보다 꽤. 오늘 한국어 낱말은 편파(偏頗 · 치우침) 정도뿐. 이 구에선 조나라 장수 염파(廉頗).",
+   "audio": "hanja/audio/c595.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄌᆞ모 파)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c596",
+   "k": "牧",
+   "hun": "칠",
+   "eum": "목",
+   "hun_std": "칠",
+   "strokes": 8,
+   "radical": "牛",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "목장",
+     "han": "牧場"
+    },
+    {
+     "w": "목사",
+     "han": "牧師"
+    },
+    {
+     "w": "유목",
+     "han": "遊牧"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ボク"
+    ],
+    "kun": [
+     "まき"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "牧場",
+     "kana": "ぼくじょう",
+     "ko": "목장"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (목→ボク)",
+   "distract_hun": [
+    "쓸",
+    "군사",
+    "가장"
+   ],
+   "distract_eum": [
+    "복",
+    "폭",
+    "묵"
+   ],
+   "note": "「치다」 = 가축을 기르다. 伐(칠 벌)과 훈이 같지만 뜻이 다르다. 이 구에선 조나라 장수 이목(李牧).",
+   "audio": "hanja/audio/c596.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(칠 목)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c597",
+   "k": "用",
+   "hun": "쓸",
+   "eum": "용",
+   "hun_std": "쓸",
+   "strokes": 5,
+   "radical": "用",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "사용",
+     "han": "使用"
+    },
+    {
+     "w": "이용",
+     "han": "利用"
+    },
+    {
+     "w": "비용",
+     "han": "費用"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヨウ"
+    ],
+    "kun": [
+     "もちいる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "利用",
+     "kana": "りよう",
+     "ko": "이용"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (용→ヨウ)",
+   "distract_hun": [
+    "군사",
+    "가장",
+    "정할"
+   ],
+   "distract_eum": [
+    "옹",
+    "웅",
+    "융"
+   ],
+   "note": "석봉본은 「써 용」이나 以(써 이)와 겹쳐 교육용 대표 훈 「쓸 용」을 씀.",
+   "audio": "hanja/audio/c597.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄡᅥ 용)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c598",
+   "k": "軍",
+   "hun": "군사",
+   "eum": "군",
+   "hun_std": "군사",
+   "strokes": 9,
+   "radical": "車",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "군대",
+     "han": "軍隊"
+    },
+    {
+     "w": "해군",
+     "han": "海軍"
+    },
+    {
+     "w": "군인",
+     "han": "軍人"
+    }
+   ],
+   "ja": {
+    "on": [
+     "グン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "軍隊",
+     "kana": "ぐんたい",
+     "ko": "군대"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (군→グン)",
+   "distract_hun": [
+    "가장",
+    "정할",
+    "베풀"
+   ],
+   "distract_eum": [
+    "곤",
+    "균",
+    "궁"
+   ],
+   "note": "석봉본은 「군 군」. 兵(군사 병)과 가락 훈이 같다.",
+   "audio": "hanja/audio/c598.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(군 군)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c599",
+   "k": "最",
+   "hun": "가장",
+   "eum": "최",
+   "hun_std": "가장",
+   "strokes": 12,
+   "radical": "冂",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "최근",
+     "han": "最近"
+    },
+    {
+     "w": "최초",
+     "han": "最初"
+    },
+    {
+     "w": "최선",
+     "han": "最善"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サイ"
+    ],
+    "kun": [
+     "もっとも"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "最近",
+     "kana": "さいきん",
+     "ko": "최근"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "정할",
+    "베풀",
+    "위엄"
+   ],
+   "distract_eum": [
+    "죄",
+    "쇠",
+    "취"
+   ],
+   "audio": "hanja/audio/c599.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(ᄀᆞ장 최)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c600",
+   "k": "精",
+   "hun": "정할",
+   "eum": "정",
+   "hun_std": "정할",
+   "strokes": 14,
+   "radical": "米",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "정신",
+     "han": "精神"
+    },
+    {
+     "w": "정밀",
+     "han": "精密"
+    },
+    {
+     "w": "정성",
+     "han": "精誠"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "精神",
+     "kana": "せいしん",
+     "ko": "정신"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (정→セイ)",
+   "distract_hun": [
+    "베풀",
+    "위엄",
+    "모래"
+   ],
+   "distract_eum": [
+    "선",
+    "청",
+    "성"
+   ],
+   "note": "「정하다」 = 깨끗하고 뛰어나다(정예). 定(정할 정)과 훈음이 같으니 글자 모양으로 가른다.",
+   "audio": "hanja/audio/c600.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(졍ᄒᆞᆯ 졍)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c601",
+   "k": "宣",
+   "hun": "베풀",
+   "eum": "선",
+   "hun_std": "베풀",
+   "strokes": 9,
+   "radical": "宀",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "선언",
+     "han": "宣言"
+    },
+    {
+     "w": "선전",
+     "han": "宣傳"
+    },
+    {
+     "w": "선포",
+     "han": "宣布"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "宣言",
+     "kana": "せんげん",
+     "ko": "선언"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (선→セン)",
+   "distract_hun": [
+    "위엄",
+    "모래",
+    "사막"
+   ],
+   "distract_eum": [
+    "청",
+    "전",
+    "천"
+   ],
+   "note": "張(베풀 장)·設(베풀 설)과 훈이 같다. 이 구에선 「(위엄을) 떨치다」.",
+   "audio": "hanja/audio/c601.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(베플 션)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c602",
+   "k": "威",
+   "hun": "위엄",
+   "eum": "위",
+   "hun_std": "위엄",
+   "strokes": 9,
+   "radical": "女",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "위엄",
+     "han": "威嚴"
+    },
+    {
+     "w": "권위",
+     "han": "權威"
+    },
+    {
+     "w": "위협",
+     "han": "威脅"
+    }
+   ],
+   "ja": {
+    "on": [
+     "イ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "権威",
+     "kana": "けんい",
+     "ko": "권위"
+    }
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (위→イ)",
+   "distract_hun": [
+    "모래",
+    "사막",
+    "달릴"
+   ],
+   "distract_eum": [
+    "휘",
+    "와",
+    "외"
+   ],
+   "audio": "hanja/audio/c602.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(위엄 위)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c603",
+   "k": "沙",
+   "hun": "모래",
+   "eum": "사",
+   "hun_std": "모래",
+   "strokes": 7,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "사막",
+     "han": "沙漠"
+    },
+    {
+     "w": "황사",
+     "han": "黃沙"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "沙汰",
+     "kana": "さた",
+     "ko": "(일의) 처리 · 소식"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (사→サ)",
+   "distract_hun": [
+    "달릴",
+    "기릴",
+    "붉을"
+   ],
+   "distract_eum": [
+    "자",
+    "차",
+    "서"
+   ],
+   "note": "석봉본은 「몰애(모래) 사」. 砂(모래 사)와 같은 뜻.",
+   "audio": "hanja/audio/c603.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(몰애 사)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c604",
+   "k": "漠",
+   "hun": "사막",
+   "eum": "막",
+   "hun_std": "넓을",
+   "strokes": 14,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "사막",
+     "han": "沙漠"
+    },
+    {
+     "w": "막연",
+     "han": "漠然"
+    },
+    {
+     "w": "삭막",
+     "han": "索漠"
+    }
+   ],
+   "ja": {
+    "on": [
+     "バク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "砂漠",
+     "kana": "さばく",
+     "ko": "사막"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (막→バク)",
+   "distract_hun": [
+    "달릴",
+    "기릴",
+    "붉을"
+   ],
+   "distract_eum": [
+    "파",
+    "박",
+    "멱"
+   ],
+   "note": "가락은 「사막 막」(교육용 둘째 훈), 교육용 대표 훈은 「넓을 막」. 석봉본 「아득할」은 41단계 杳(아득할 묘)와 겹친다.",
+   "audio": "hanja/audio/c604.mp3",
+   "src": {
+    "hun": "ws_seokbong(아ᄃᆞᆨᄒᆞᆯ 막 — 아득하다) · edu1800(넓을/사막)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=14」 · 부수+나머지 획 (unihan 13 = 중국식) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c605",
+   "k": "馳",
+   "hun": "달릴",
+   "eum": "치",
+   "hun_std": "달릴",
+   "strokes": 13,
+   "radical": "馬",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "배치",
+     "han": "背馳"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チ",
+     "ジ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (치→チ)",
+   "distract_hun": [
+    "기릴",
+    "붉을",
+    "푸를"
+   ],
+   "distract_eum": [
+    "지",
+    "시",
+    "칙"
+   ],
+   "note": "옛 글(교육용 밖). 말을 빨리 몰다. 이 구에선 「(이름을) 멀리 퍼뜨리다」. 배치(背馳)는 서로 어긋남.",
+   "audio": "hanja/audio/c605.mp3",
+   "src": {
+    "hun": "ws_seokbong(ᄃᆞᆯ일 티 — 달리다) · wikt 馳(달릴)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese/kJapaneseOn · kJinmeiyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c606",
+   "k": "譽",
+   "hun": "기릴",
+   "eum": "예",
+   "hun_std": "기릴",
+   "strokes": 21,
+   "radical": "言",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "명예",
+     "han": "名譽"
+    },
+    {
+     "w": "영예",
+     "han": "榮譽"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヨ"
+    ],
+    "kun": [
+     "ほまれ"
+    ],
+    "joyo": true,
+    "form": "誉",
+    "word": {
+     "jp": "名誉",
+     "kana": "めいよ",
+     "ko": "명예"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "붉을",
+    "푸를",
+    "일어날"
+   ],
+   "distract_eum": [
+    "혜",
+    "애",
+    "에"
+   ],
+   "note": "讚(기릴 찬)과 훈이 같다. 일본 글자는 誉.",
+   "audio": "hanja/audio/c606.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(기릴 예)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt 「획=21」 · 부수+나머지 획 (unihan 20 = 중국식)",
+    "ja": "joyo_wp(음훈 · 誉 ← 譽) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c607",
+   "k": "丹",
+   "hun": "붉을",
+   "eum": "단",
+   "hun_std": "붉을",
+   "strokes": 4,
+   "radical": "丶",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "단풍",
+     "han": "丹楓"
+    },
+    {
+     "w": "단청",
+     "han": "丹靑"
+    },
+    {
+     "w": "단심",
+     "han": "丹心"
+    }
+   ],
+   "ja": {
+    "on": [
+     "タン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "丹念",
+     "kana": "たんねん",
+     "ko": "정성 들임"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (단→タン)",
+   "distract_hun": [
+    "푸를",
+    "일어날",
+    "자를"
+   ],
+   "distract_eum": [
+    "탄",
+    "당",
+    "담"
+   ],
+   "note": "같은 단계 靑과 이어 丹靑은 붉은빛과 푸른빛 — 그림(공신 초상).",
+   "audio": "hanja/audio/c607.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(블글 단)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "c608",
+   "k": "靑",
+   "hun": "푸를",
+   "eum": "청",
+   "hun_std": "푸를",
+   "strokes": 8,
+   "radical": "靑",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "청년",
+     "han": "靑年"
+    },
+    {
+     "w": "청춘",
+     "han": "靑春"
+    },
+    {
+     "w": "청소년",
+     "han": "靑少年"
+    }
+   ],
+   "ja": {
+    "on": [
+     "セイ"
+    ],
+    "kun": [
+     "あお",
+     "あおい"
+    ],
+    "joyo": true,
+    "form": "青",
+    "word": {
+     "jp": "青年",
+     "kana": "せいねん",
+     "ko": "청년"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (청→セイ)",
+   "distract_hun": [
+    "일어날",
+    "자를",
+    "자못"
+   ],
+   "distract_eum": [
+    "전",
+    "정",
+    "성"
+   ],
+   "note": "정본은 青 꼴이었으나 한국 정자 靑(12-09). 일본 글자는 青.",
+   "audio": "hanja/audio/c608.mp3",
+   "src": {
+    "hun": "edu1800 · ws_seokbong(푸를 쳥)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈 · 青 ← 靑) · unihan kJoyoKanji",
+    "ko_words": "직접",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 — hun_std 의 근거)",
+  "ws_seokbong": "https://ko.wikisource.org/wiki/석봉_천자문 (1583 · PD-old · 옛 새김을 담당이 오늘 맞춤법으로 옮긴 것이 가락 훈의 바탕)",
+  "ws_trans": "https://ko.wikisource.org/wiki/번역:천자문 (원문 글자 꼴 · 소리 줄 — 소리 줄만 씀, 번역문은 베끼지 않음)",
+  "ws_kypark": "https://ko.wikisource.org/wiki/사용자:KYPark/천자문 (원문 글자 꼴 · 소리 줄 대조)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·획 — 교육용 밖 글자 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈)",
+  "auto": "make_cjm_auto.py 자동(오답 고르기 · 받침 규칙 문구 · 운)",
+  "직접": "근거 문헌 없이 담당이 직접 씀(풀이·낱말 고르기·구 뜻)"
+ }
+}
