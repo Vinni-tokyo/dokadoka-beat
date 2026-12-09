@@ -520,7 +520,7 @@ button.hHome{flex:none!important;min-height:48px;padding:0 10px;font-size:16px!i
 <script src="dyn.js?v=8" onerror=""></script>
 <!-- 달리기 그림(pixel-artist run_art.js · window.RUN). 없으면 예전 무대로 돈다 -->
 <script src="run_art/run_art.js?v=10v" onerror=""></script>
-<script src="scene_art.js?v=5" onerror=""></script><!-- [12-09 2차 그림] 마주 보기 장소·역할·라켓 자세(pixel-artist · window.SCENE) · 없으면 1차 그림 -->
+<script src="scene_art.js?v=6" onerror=""></script><!-- [12-09 2차 그림] 마주 보기 장소·역할·라켓 자세(pixel-artist · window.SCENE) · 없으면 1차 그림 -->
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -1383,7 +1383,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st44';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st45';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
