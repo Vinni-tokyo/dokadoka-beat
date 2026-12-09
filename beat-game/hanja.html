@@ -10,7 +10,7 @@
    주소: hanja.html?day=1&part=am|pm · am = 첫 쌍(8자) · pm = 아침 쌍 다시 보기 4문제 + 둘째 쌍(8자)
    흐름: 구 듣기(글자 4개가 차례로 불 켜지며 소리) → 글자 카드(저절로 넘김) → 문제 ①글자→훈음 ②훈음 소리→글자(글자마다 둘) → 구 순서 놓기 → 덤 1 → 결과(천자문 한 장 1000칸)
    자료: hanja/cjm_dayNN.json · 소리: chars[].audio(없으면 hanja/audio/<id>.mp3) — 없어도 글자만 박자대로 · 마이크·서버 없음
-   기록: localStorage dkbeat.cjm · 두 달 계획(빚·마스터)은 이번엔 결과 화면 글만
+   기록: localStorage dkbeat.cjm · 하루 양 제한 없음(12-09) — 주소에 day 가 없으면 기록에서 이어 할 단계를 찾음 · 「일째」 대신 「단계」
    장면 고정(점검용): ?shot=start|listen|card|q1|q2|order|bonus|result (소리·저장 없음) */
 :root{--ink:#2b1d2e;--panel:#4a3b52;--panel2:#3a2e42;--gold:#f2c94c;--txt:#fff4e0;--sub:#cbb8d6;--sky:#9be7ff;--bg:#1d1624;--go:#3f7a4a;--go2:#2f5e39;--ok:#3fae5a;--ng:#c8453c;
  --topH:56px;--optH:68px;--optG:12px;--mainH:72px;--big:96px}
@@ -140,8 +140,7 @@ button:disabled{opacity:.45;cursor:default}
 'use strict';
 const $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search);
-const DAY=Math.max(1,Math.min(63,parseInt(Q.get('day')||'1',10)||1));
-const PART=Q.get('part')==='pm'?'pm':'am';
+let DAY=1,PART='am';   // 정하는 곳은 기록을 읽은 뒤(아래) — 주소에 day 가 없으면 「이어 하기」
 const SHOT=Q.get('shot')||'';
 const today=()=>new Date().toLocaleDateString('sv');
 const addDay=(d,n)=>{const t=new Date(d+'T12:00:00');t.setDate(t.getDate()+n);return t.toLocaleDateString('sv')};
@@ -157,6 +156,12 @@ const RKEY='dkbeat.cjm';
 let REC=LS.get(RKEY,null);if(!REC||REC.v!==1)REC={v:1,start:today(),plan:'daily',debt:0,days:{},c:{}};
 const crec=id=>REC.c[id]||(REC.c[id]={s:0});
 const save=()=>LS.set(RKEY,REC);
+// 하루 양 제한 없음(12-09 사용자: 「하루에도 선택적으로 얼마든지 … 24시간 연속 학습」) — 「n일째」는 진도 묶음(단계) 이름일 뿐, 끝나면 바로 다음 판
+const MAXDAY=63;
+if(Q.get('day')){DAY=Math.max(1,Math.min(MAXDAY,parseInt(Q.get('day'),10)||1));PART=Q.get('part')==='pm'?'pm':'am'}
+else{DAY=1;while(DAY<MAXDAY&&REC.days[DAY]&&REC.days[DAY].am&&REC.days[DAY].pm)DAY++;PART=REC.days[DAY]&&REC.days[DAY].am?'pm':'am'}
+const partName=p=>p==='am'?'앞 쌍':'뒤 쌍';
+const dayFile=d=>`hanja/cjm_day${String(d).padStart(2,'0')}.json`;
 
 // ── 소리(words.html 과 같은 틀): AudioContext 하나 · 파일 그대로 · 없거나 늦게 생겨도 멈추지 않음
 let ac=null;
@@ -201,10 +206,10 @@ function buildRound(){
 function newStats(){return {done:0,first:0,firstOk:0,streak:0,maxStreak:0,P:{},retry:[],out:new Set(),learned:[],last:null,lastIx:{},q:0,pos:[],orderOk:0,qlog:[],bonusDone:false,met:false}}
 function openStart(){
  RD=buildRound();show('start');
- $('stTitle').textContent=`${DAY}일째 · ${PART==='am'?'아침 판':'저녁 판'}`;
+ $('stTitle').textContent=`${DAY}단계 · ${partName(PART)}`;
  $('stGu').innerHTML=RD.gus.map(g=>`<div class="guline hj">${esc(g.han)}<small>${esc(g.hunum||'')} · ${esc(g.ko||'')}</small></div>`).join('');
  const dr=REC.days[DAY]||{};
- $('stInfo').innerHTML=`새 글자 <b>${RD.cs.length}자</b>${RD.prev.length?` · 아침 글자 다시 보기 ${RD.prev.length}문제`:''} · 약 1분<br><span class="sub">아침 판 ${dr.am?'✓':'○'} · 저녁 판 ${dr.pm?'✓':'○'} · 소리를 켜 주세요</span>`}
+ $('stInfo').innerHTML=`새 글자 <b>${RD.cs.length}자</b>${RD.prev.length?` · 앞 쌍 다시 보기 ${RD.prev.length}문제`:''} · 약 1분<br><span class="sub">앞 쌍 ${dr.am?'✓':'○'} · 뒤 쌍 ${dr.pm?'✓':'○'} · 지금까지 ${Object.values(REC.c).filter(r=>r.s>=1).length}/1000자 · 소리를 켜 주세요</span><br><a href="bushu.html" style="color:var(--sky);font-size:14px">🧩 부수부터 익히기 ▶</a>`}
 
 // ── 진행
 const needT=c=>RD.t2.has(c)?[2]:[1];
@@ -292,7 +297,7 @@ function ask(c,t,meta){
  return new Promise(res=>{
   show('quiz');topBar(false,'qBar','qCombo');const O=options(c,t),main=$('qMain'),sub=$('qSub'),big=$('qBig');
   const last=!meta.fast&&!meta.bonus&&remainQ()<=1&&!meta.re;
-  $('qType').innerHTML=(last?'<span class="lastq">구 놓기 전 마지막!</span> ':'')+esc((meta.fast?'아침 글자 다시 보기 · ':'')+TN[t]+(meta.re?' · 다시':''));
+  $('qType').innerHTML=(last?'<span class="lastq">구 놓기 전 마지막!</span> ':'')+esc((meta.fast?'앞 쌍 다시 보기 · ':'')+TN[t]+(meta.re?' · 다시':''));
   main.className='hj';main.textContent='';sub.textContent='';big.hidden=t!==2;
   if(t===1){main.textContent=c.k;sub.textContent='한국 훈음은?'}
   else if(t===2){main.className='ko';main.textContent=he(c);sub.textContent='어느 글자예요?'}
@@ -337,23 +342,25 @@ function idxOf(c,i){const m=/(\d+)$/.exec(c.id||'');return m?+m[1]-1:(DAY-1)*16+
 function drawSheet(){
  const cv=$('sheet'),cell=Math.floor(Math.min(320,$('rBody').clientWidth-16)/40),W=cell*40,H=cell*25;cv.width=W;cv.height=H;cv.style.width=W+'px';cv.style.height=H+'px';
  const g=cv.getContext('2d');g.fillStyle='#f6efe0';g.fillRect(0,0,W,H);g.fillStyle='#e6dcc6';for(let i=0;i<1000;i++){g.fillRect((i%40)*cell+1,Math.floor(i/40)*cell+1,cell-1,cell-1)}
- const todayIds=new Set(RD.cs.map(c=>c.id));let n=0;
- D.chars.forEach((c,i)=>{const r=REC.c[c.id];if(!r||!(r.s>=1))return;n++;const x=idxOf(c,i);g.fillStyle=todayIds.has(c.id)&&r.at===today()?'#d9a21e':'#2b1d2e';g.fillRect((x%40)*cell+1,Math.floor(x/40)*cell+1,cell-1,cell-1)});
+ const todayIds=new Set(RD.cs.map(c=>c.id));let n=0;   // 지난 단계에서 익힌 글자도 다 그림(기록 id = c + 천자문 안 번호)
+ Object.keys(REC.c).forEach((id,i)=>{const r=REC.c[id],c={id};if(!r||!(r.s>=1)||!/^c\d+$/.test(id))return;n++;const x=idxOf(c,i);g.fillStyle=todayIds.has(c.id)&&r.at===today()?'#d9a21e':'#2b1d2e';g.fillRect((x%40)*cell+1,Math.floor(x/40)*cell+1,cell-1,cell-1)});
  const all=Object.values(REC.c).filter(r=>r.s>=1).length;$('sheetT').textContent=`천자문 한 장 · ${all}/1000칸`;return n}
 function showResult(){
  show('result');for(const e of document.querySelectorAll('.pop'))e.remove();
- $('rHead').textContent=`${DAY}일째 · ${PART==='am'?'아침 판':'저녁 판'} · 결과`;
+ $('rHead').textContent=`${DAY}단계 · ${partName(PART)} · 결과`;
  const dayIds=D.chars.map(c=>c.id),todayN=dayIds.filter(id=>REC.c[id]&&REC.c[id].s>=1).length;
- $('rBig').innerHTML=`오늘 16자 중 <b>${todayN}자</b>`;
+ $('rBig').innerHTML=`이 단계 16자 중 <b>${todayN}자</b>`;
  $('rChars').innerHTML=RD.cs.map(c=>`<span class="${G.learned.includes(c)?'':'rev'}">${esc(c.k)}</span>`).join('');
  drawSheet();
- const d=REC.days[DAY]||{},end=addDay(REC.start||today(),62);
+ const d=REC.days[DAY]||{},allN=Object.values(REC.c).filter(r=>r.s>=1).length;
  $('rStat').innerHTML=`처음 맞힘 <b>${G.firstOk}/${G.first}</b> · 구 순서 <b>${G.orderOk}/${RD.og.length}</b> · 최대 <b>${G.maxStreak}</b> 콤보 · 들은 소리 <b>${heardN}</b>번<br>`+
-  `아침 판 ${d.am?'✓':'○'} · 저녁 판 ${d.pm?'✓':'○'}<br>`+
-  `두 달 계획: 하루 16자 · 63일째(${end}) 새 글자 끝 · 64일째부터 마스터 시험<br><span class="sub">쉰 날의 새 글자는 「빚」으로 적고, 하루 한 쌍씩만 더 갚아요(몰아 하지 않음)</span>`;
+  `앞 쌍 ${d.am?'✓':'○'} · 뒤 쌍 ${d.pm?'✓':'○'} · 지금까지 <b>${allN}/1000자</b><br>`+
+  `<span class="sub">하루 양 제한 없이 원하는 만큼 이어서 해요 · 권장 속도는 하루 16자(두 달이면 1000자)</span>`;
  const go=$('rGo');
- if(PART==='am'){go.textContent='저녁 판 하기 ▶';go.onclick=()=>{location.href=`hanja.html?day=${DAY}&part=pm`}}
- else{go.textContent=DAY<63?`${DAY+1}일째는 내일 · 홈으로 ▶`:'홈으로 ▶';go.onclick=()=>{location.href='home.html'}}
+ if(PART==='am'){go.textContent='바로 이어서 · 뒤 쌍 ▶';go.onclick=()=>{location.href=`hanja.html?day=${DAY}&part=pm`}}
+ else if(DAY>=MAXDAY){go.textContent='천자문 끝! 홈으로 ▶';go.onclick=()=>{location.href='home.html'}}
+ else{go.textContent=`바로 이어서 · ${DAY+1}단계 ▶`;go.onclick=()=>{location.href=`hanja.html?day=${DAY+1}&part=am`};   // 다음 단계 자료가 아직 없으면 알려 줌
+  if(!SHOT)fetch(dayFile(DAY+1),{method:'HEAD',cache:'no-cache'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{go.textContent=`${DAY+1}단계 글자는 준비 중 · 처음부터 다시 ▶`;go.onclick=()=>{location.href='hanja.html?day=1&part=am'}})}
  window.HG.result={learned:G.learned.map(c=>c.id),cs:RD.cs.map(c=>c.id),first:G.first,firstOk:G.firstOk,orderOk:G.orderOk,heard:heardN,perChar:{...HEARD},qlog:G.qlog,todayN,maxStreak:G.maxStreak}}
 
 function quit(){if(!RD||!G)return;finish()}
@@ -373,11 +380,11 @@ function shotScene(s){
  if(s==='result'){for(const x of RD.cs.slice(0,7))REC.c[x.id]={s:1,at:today()};G.learned=RD.cs.slice(0,7);G.first=9;G.firstOk=8;G.orderOk=1;G.maxStreak=6;REC.days[DAY]={am:today()};return showResult()}
  openStart()}
 
-fetch(`hanja/cjm_day${String(DAY).padStart(2,'0')}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+fetch(dayFile(DAY),{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
  D=d;for(const c of d.chars)CH[c.id]=c;
  for(const p of d.pairs)p.gu=(p.gu||[]).map(g=>typeof g==='string'?(d.gu||[]).find(x=>x.id===g):g).filter(Boolean);   // 실제 파일: pairs[].gu = ["g1","g2"]
  if(!d.pairs||!d.pairs.length)throw 0;
  if(SHOT)return shotScene(SHOT);openStart()
-}).catch(()=>{$('app').innerHTML=`<p style="padding:24px;line-height:1.6">${DAY}일째 글자 자료를 아직 못 읽었어요.<br><span class="sub">hanja/cjm_day${String(DAY).padStart(2,'0')}.json</span></p>`});
+}).catch(()=>{$('app').innerHTML=`<p style="padding:24px;line-height:1.6">${DAY}단계 글자는 아직 준비 중이에요.<br><span class="sub">${dayFile(DAY)}</span><br><br><a href="hanja.html?day=1&part=am" style="color:#f2c94c">1단계부터 다시 ▶</a></p>`});
 </script>
 </body></html>

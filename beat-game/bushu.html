@@ -258,7 +258,7 @@ function showResult(){
  const go=$('rGo');
  if(!ps){go.textContent='한 번 더 ▶';go.onclick=()=>{location.href=`bushu.html?set=${SET}`}}
  else if(SET<4){go.textContent=`${SET+1}판 부수 ▶`;go.onclick=()=>{location.href=`bushu.html?set=${SET+1}`}}
- else{go.textContent='천자문 1일째로 ▶';go.onclick=()=>{location.href='hanja.html?day=1&part=am'}}
+ else{go.textContent='천자문 글자 카드로 ▶';go.onclick=()=>{location.href='hanja.html'}}
  window.HB.result={learned:G.learned.map(r=>r.id),first:G.first,firstOk:G.firstOk,qlog:G.qlog,heard:heardN,dex:on.length,passed:ps}}
 
 function quit(){if(!G)return;finish()}
