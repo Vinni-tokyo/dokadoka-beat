@@ -103,6 +103,11 @@ button.on{background:#7a5a2a;color:#fff;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 
 #modes .t b{display:block;font-weight:normal;font-size:16px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
 #modes .t small{display:block;margin-top:2px;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
 #modes .ar{flex:none;font-size:18px;color:var(--sub)}
+/* 12-10 h53 사용자 「대화 주고받기를 기본 놀이로」: 맨 위 노란 테두리 한 줄 + 아래 작은 칸 셋(그림 · 이름만) */
+#modes #duoM{border:3px solid var(--gold);background:#f2c94c1a}#modes #duoM .mi{background:#f2c94c33}#modes #duoM i{font-style:normal;font-size:11px;color:#1d1624;background:var(--gold);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+#tiles{display:flex;gap:var(--gap)}#tiles button{flex:1;min-width:0;height:var(--mH);min-height:0;padding:2px 4px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;border-radius:12px}
+#tiles .mi{width:28px;height:28px;font-size:17px}#tiles b{font-weight:normal;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:380px){#tiles button{flex-direction:column;gap:0}#tiles .mi{width:auto;height:auto;background:none;font-size:16px}#tiles b{font-size:13px}}
 @media (max-height:639px){#modes .t small{display:none}#modes .mi{width:30px;height:30px;font-size:17px}#modes .t b{font-size:15px}}
 #gobar{flex:none;padding:var(--gap) 0 calc(8px + env(safe-area-inset-bottom))}
 #go,#frGo{width:100%;height:var(--goH);min-height:var(--goH);border-radius:14px;background:var(--go);box-shadow:inset 0 -6px 0 var(--go2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 8px 6px;transition:transform 60ms linear}
@@ -226,9 +231,12 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
   <div id="todo"></div>
   <!-- 12-05 메뉴 재정리: 여정 줄은 큰 단추 아래 글로 · 줄 셋 -->
   <div id="modes">
-   <button data-go="beat"><span class="mi">🎵</span><span class="t"><b>챈트 연습</b><small>262곡 · 고른 곡을 박에 맞춰 쳐요</small></span><span class="ar">›</span></button>
-   <button data-go="mini"><span class="mi">🎮</span><span class="t"><b>미니 게임</b><small>야구 · 먹의 박자 · 11곡</small></span><span class="ar">›</span></button>
-   <button data-go="book"><span class="mi">📖</span><span class="t"><b>독서 한 쪽</b><small id="bookS"></small></span><span class="ar">›</span></button>
+   <button data-go="duo" id="duoM"><span class="mi">💬</span><span class="t"><b>대화 주고받기 <i>새 놀이</i></b><small>묻고 답하며 공을 쳐요 · 4곡</small></span><span class="ar">›</span></button>
+   <div id="tiles">
+    <button data-go="beat"><span class="mi">🎵</span><b>챈트 연습</b></button>
+    <button data-go="mini"><span class="mi">🎮</span><b>미니 게임</b></button>
+    <button data-go="book"><span class="mi">📖</span><b>독서 한 쪽</b><small id="bookS" hidden></small></button>
+   </div>
   </div>
   <div id="gobar"><button id="go"><b id="goA">▶ 오늘의 여정</b><small id="goB"></small></button></div>
  </section>
@@ -303,7 +311,7 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
 </div>
 <script>
 'use strict';
-const VER = 'h52';   /* 12-10 · h52 = PV.stage st45(웹 9d946f5 대화 곡 4곡 · 장소 8곳) · h51 = PV.stage st44(웹 f12b602 전화 곡도 원근 랠리) · h50 = PV.stage st43(웹 a0cc982 주고받는 랠리·주인공 뒷모습·위쪽 띠 정리) · h49 = PV.stage st42(웹 ca89084 대화 곡 결과 화면 가림 고침) · h48 = PV.stage st41(웹 5ae665c 원근 랠리·파워샷·배드민턴 채·개구리) · h47 = PV.stage st40(웹 910134b 대화 시제품 파워볼·난이도 ★1~★5) · h46 = 써 보기: 대화 주고받기에 voice=g2·play=face · 「이야기로 배우기」(episode)·「낱말 익히기」(words) 줄 더함 · h45 = PV.stage st38(웹 3c836a7 마주 보기 받아 올리기→스매시) · h44 = PV.stage st37(웹 27dc67b 대화 곡 결과 화면 단순화 · 오른쪽 공 중력) · h43 = PV.stage st36(웹 8bc2cb6 마주 보기 파워샷·주인공 비중·전화 곡 통화 창) · h42 = PV.stage st35(웹 119fbdc 마주 보기 가짜 공 뺌 · song=/ep= 꼬리) · h41 = PV.stage st34(웹 b420cde 마주 보기 중력 포물선) · h40 = PV.stage st33(웹 3c19c09 마주 보기 끝에서 오는 공) · h39 = PV.stage st32(웹 c097bc0 마주 보기 벽 랠리) · h38 = PV.stage st31(웹 90d62b0 마주 보기 거리 넓힘 · 라켓 각) · h37 = PV.stage st30(웹 6f518c2 마주 보기 라켓 랠리) · h36 = PV.stage st2z(웹 d4e47d6 마주 보기 2차 그림 scene_art.js) · h35 = PV.stage st2y(웹 7867cfc 마주 보기 시제품 play=face · 대화 띠·패드 발음·뜻 · 스테이지 시작이 고른 곡) · h34 = PV.stage st2w(웹 3f68675 대화 새 목소리 시험판 voice=g1) · h33 = PV.stage st2v(웹 dabf6fa 점심 대화 v8 · 食べていません 칠 자리 せ · 띠 고침) · h32 = PV.stage st2u(웹 b106d86 대화 v7 · 통나무 타기) · h31 = PV.stage st2t(웹 455b7e7 대화 v6 · 듣기 1 → 치기 2) · h30 = PV.stage st2s(웹 53b340d 대화 v5 안내 삭제·18마디) · h29 = PV.stage st2r(웹 26f2c0f 대화 v4 카운트 삭제) · h28 = PV.stage st2q(웹 0249edf 대화 안내 마디·A 목소리) · h27 = PV.stage st2p(웹 8366b00 대화 2막 역할 바꾸기) · h26 = ⚙ 설정 맨 위에 임시 「대화 주고받기」 줄(stage.html?set=n5-duo · 시제품 2곡) · PV.stage st2o · h25 = JMAP 장·세트 이름을 장면 이름으로(journey_map·phrases_bank 와 맞춤) · h24 = 큰 단추 「오늘의 여정」은 판을 바로 시작하지 않고 여정 지도(장 목록) 화면으로 · h23 = 늘 stage 로(index 로 안 보냄) */
+const VER = 'h53';   /* 12-10 · h53 = 첫 화면 맨 위 「💬 대화 주고받기」(노란 한 줄) + 챈트·미니·독서 작은 칸 셋(사용자 「올려」 · 「너가 직접해」 · 웹 세션이 만듦) · h52 = PV.stage st45(웹 9d946f5 대화 곡 4곡 · 장소 8곳) · h51 = PV.stage st44(웹 f12b602 전화 곡도 원근 랠리) · h50 = PV.stage st43(웹 a0cc982 주고받는 랠리·주인공 뒷모습·위쪽 띠 정리) · h49 = PV.stage st42(웹 ca89084 대화 곡 결과 화면 가림 고침) · h48 = PV.stage st41(웹 5ae665c 원근 랠리·파워샷·배드민턴 채·개구리) · h47 = PV.stage st40(웹 910134b 대화 시제품 파워볼·난이도 ★1~★5) · h46 = 써 보기: 대화 주고받기에 voice=g2·play=face · 「이야기로 배우기」(episode)·「낱말 익히기」(words) 줄 더함 · h45 = PV.stage st38(웹 3c836a7 마주 보기 받아 올리기→스매시) · h44 = PV.stage st37(웹 27dc67b 대화 곡 결과 화면 단순화 · 오른쪽 공 중력) · h43 = PV.stage st36(웹 8bc2cb6 마주 보기 파워샷·주인공 비중·전화 곡 통화 창) · h42 = PV.stage st35(웹 119fbdc 마주 보기 가짜 공 뺌 · song=/ep= 꼬리) · h41 = PV.stage st34(웹 b420cde 마주 보기 중력 포물선) · h40 = PV.stage st33(웹 3c19c09 마주 보기 끝에서 오는 공) · h39 = PV.stage st32(웹 c097bc0 마주 보기 벽 랠리) · h38 = PV.stage st31(웹 90d62b0 마주 보기 거리 넓힘 · 라켓 각) · h37 = PV.stage st30(웹 6f518c2 마주 보기 라켓 랠리) · h36 = PV.stage st2z(웹 d4e47d6 마주 보기 2차 그림 scene_art.js) · h35 = PV.stage st2y(웹 7867cfc 마주 보기 시제품 play=face · 대화 띠·패드 발음·뜻 · 스테이지 시작이 고른 곡) · h34 = PV.stage st2w(웹 3f68675 대화 새 목소리 시험판 voice=g1) · h33 = PV.stage st2v(웹 dabf6fa 점심 대화 v8 · 食べていません 칠 자리 せ · 띠 고침) · h32 = PV.stage st2u(웹 b106d86 대화 v7 · 통나무 타기) · h31 = PV.stage st2t(웹 455b7e7 대화 v6 · 듣기 1 → 치기 2) · h30 = PV.stage st2s(웹 53b340d 대화 v5 안내 삭제·18마디) · h29 = PV.stage st2r(웹 26f2c0f 대화 v4 카운트 삭제) · h28 = PV.stage st2q(웹 0249edf 대화 안내 마디·A 목소리) · h27 = PV.stage st2p(웹 8366b00 대화 2막 역할 바꾸기) · h26 = ⚙ 설정 맨 위에 임시 「대화 주고받기」 줄(stage.html?set=n5-duo · 시제품 2곡) · PV.stage st2o · h25 = JMAP 장·세트 이름을 장면 이름으로(journey_map·phrases_bank 와 맞춤) · h24 = 큰 단추 「오늘의 여정」은 판을 바로 시작하지 않고 여정 지도(장 목록) 화면으로 · h23 = 늘 stage 로(index 로 안 보냄) */
 /* ════════ 0. 주소 값 ════════ */
 const QS = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -345,6 +353,7 @@ const EN = {
   '도카도카 비트': 'Dokadoka Beat', '박에 맞춰 익히는 일본어': 'Learn Japanese on the beat', '탭해서 시작': 'Tap to start', '판 {n}': 'ver {n}', '도카도카 비트 · 홈 {n}': 'Dokadoka Beat · Home {n}',
   '설정': 'Settings', '닫기': 'Close', '인터넷이 없어요 · 받아 둔 곡만 할 수 있어요': 'No internet · only downloaded songs', '오늘': 'Today', '/ {n} 반복': '/ {n} reps', '오늘 목표': 'Daily', '달성': 'goal!',
   '시제품 · 2곡 · 묻고 답하며 쳐요': 'Prototype · 2 songs · ask, answer, tap',
+  '대화 주고받기': 'Talk rally', '새 놀이': 'New', '묻고 답하며 공을 쳐요 · 4곡': 'Ask, answer and hit the ball · 4 songs',
   '챈트 연습': 'Chant practice', '262곡 · 고른 곡을 박에 맞춰 쳐요': '262 songs · tap along to any song', '미니 게임': 'Mini games', '야구 · 먹의 박자 · 11곡': 'Baseball · Ink Beat · 11 songs',
   '독서 한 쪽': 'A page to read', '삿갓 지장보살': 'The Straw-Hat Jizo', '{b} · {n}쪽까지 · 이어 읽기': '{b} · p. {n} · continue', '{b} · 3쪽 · 처음부터': '{b} · 3 pages · from the start',
   '{n}권 · 다 읽음 {d}권': '{n} books · {d} finished', '{n}권 · 처음부터': '{n} books · from the start', '{n}권': '{n} books',
