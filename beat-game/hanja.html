@@ -216,7 +216,8 @@ function openStart(){
  $('stTitle').textContent=`${DAY}단계 · ${partName(PART)}`;
  $('stGu').innerHTML=RD.gus.map(g=>`<div class="guline hj">${esc(g.han)}<small>${esc(g.hunum||'')} · ${esc(g.ko||'')}</small></div>`).join('');
  const dr=REC.days[DAY]||{};
- $('stInfo').innerHTML=`새 글자 <b>${RD.cs.length}자</b>${RD.prev.length?` · 앞 쌍 다시 보기 ${RD.prev.length}문제`:''} · 약 1분<br><span class="sub">앞 쌍 ${dr.am?'✓':'○'} · 뒤 쌍 ${dr.pm?'✓':'○'} · 지금까지 ${Object.values(REC.c).filter(r=>r.s>=1).length}/1000자 · 소리를 켜 주세요</span><br><a href="bushu.html" style="color:var(--sky);font-size:14px">🧩 부수부터 익히기 ▶</a>`}
+ $('stInfo').innerHTML=`새 글자 <b>${RD.cs.length}자</b>${RD.prev.length?` · 앞 쌍 다시 보기 ${RD.prev.length}문제`:''} · 약 1분<br><span class="sub">앞 쌍 ${dr.am?'✓':'○'} · 뒤 쌍 ${dr.pm?'✓':'○'} · 지금까지 ${Object.values(REC.c).filter(r=>r.s>=1).length}/1000자 · 소리를 켜 주세요</span><br><a href="bushu.html" style="color:var(--sky);font-size:14px">🧩 부수부터 익히기 ▶</a><div id="stNoSnd" class="sub" style="color:var(--gold)" hidden>🔇 이 단계 소리는 아직 준비 중이에요 · 글로 진행해요</div>`;
+ if(!SHOT){const c=RD.cs[0];fetch(audioOf(c),{method:'HEAD',cache:'no-cache'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{const e=$('stNoSnd');if(e)e.hidden=false})}}   // 12-10 사용자 「소리가 안 나는 게 있어」 — 소리 파일이 아직 없는 단계(29~)는 알려 줌
 
 // ── 진행
 const needT=c=>RD.t2.has(c)?[2]:[1];
