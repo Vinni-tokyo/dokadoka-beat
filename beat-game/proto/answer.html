@@ -56,6 +56,10 @@ button{font-family:inherit;color:var(--txt);cursor:pointer}
 #intro .lv button.on{background:var(--panel);border-color:var(--gold)}
 #intro .lv small{display:block;font-size:11px;color:var(--sub)}
 #intro .big{margin-top:auto}
+#intro .oth{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--sub);margin-top:10px}
+#intro .oth a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--sky);text-decoration:underline}
+.res a.big.gotoday{display:flex;align-items:center;justify-content:center;margin-top:10px;color:var(--txt);text-decoration:none;background:var(--panel);box-shadow:0 4px 0 var(--ink);font-size:18px;box-sizing:border-box}
+.res .btns .tail{background:#7a5a1e;box-shadow:0 4px 0 #4f3a12;font-size:17px}
 #ld{font-size:13px;color:var(--sub);text-align:center;min-height:18px;margin-bottom:6px}
 .res h2{font-size:26px;margin:4px 0 2px;font-weight:normal;color:var(--gold);text-align:center}
 .res .sc{text-align:center;font-size:16px;margin-bottom:6px}
@@ -78,15 +82,16 @@ button{font-family:inherit;color:var(--txt);cursor:pointer}
  <div id="rule">5점 먼저 내면 이겨요 · 상대가 3점 먼저 내면 져요</div>
  <div id="bubble"><div class="jp" id="bJp"></div><div class="ko" id="bKo"></div></div>
  <div id="fbline"></div>
- <div id="pad"><div id="list"></div><div id="hint">맞는 대답이 붙은 셔틀이 올 때 <b>여기 아무 데나 탭</b> · 키 F</div></div>
+ <div id="pad"><div id="list"></div><div id="hint">맞는 셔틀이 올 때 <b>여기 아무 데나 탭</b> · 한 번만 · F</div></div>
  <div class="ov on" id="intro">
   <h1>대답 랠리</h1>
   <p>상대가 일본어로 말해요. 그다음 셔틀 3개가 <b style="color:var(--gold);font-weight:normal">하나씩</b> 날아와요.<br>상대 말에 <b style="color:var(--gold);font-weight:normal">알맞은 대답</b>이 붙은 셔틀만 쳐요.</p>
-  <div class="ex">상대 말의 글자는 숨겨져 있어요. <b>귀로 듣고 뜻을 알아야</b> 이겨요.<br>다른 셔틀은 그냥 보내요. 틀리면 상대 점수 — 바로 다음 마디에 맞는 대답이 들려요.<br>대답이 들린 뒤엔 그 대답 박을 따라 쳐요.</div>
+  <div class="ex">상대 말의 글자는 숨겨져 있어요. <b>귀로 듣고 뜻을 알아야</b> 이겨요.<br>다른 셔틀은 그냥 보내요. 틀리면 상대 점수 — 바로 다음 마디에 맞는 대답이 들려요.<br><b style="color:var(--gold)">한 점에 한 번만 쳐요.</b> 셔틀이 오는 동안 세 번 넘게 누르면 그 점은 실패예요.</div>
   <div class="lv"><button id="lv1" class="on">★1 뜻 고르기<small>후보 = 한국어 뜻</small></button><button id="lv2">★2 일본어 고르기<small>후보 = 일본어 · 읽기</small></button></div>
   <p class="s">5점 먼저 이기기 · 상대 3점이면 짐 · 한 판 1분쯤 · 3·4장(가게·식당) 7곡</p>
   <div id="ld"></div>
   <button class="big" id="go">시작</button>
+  <div class="oth">다른 시제품: <a href="errand.html">심부름</a><a href="speak.html">소리 내어 치기</a></div>
  </div>
  <div class="ov res" id="res"></div>
 </div>
@@ -97,6 +102,9 @@ const PAIRS=window.ANS_PAIRS,BY={};PAIRS.forEach(p=>BY[p.id]=p);
 const WIN=5,LOSE=3,RESERVE=2;            // 5점 먼저 · 상대 3점이면 짐 · 놓친 말은 2점 뒤 다시
 const WIN_POST=.2,JP=.05,JG=.12,JW=.2;   // 고르기 창 = 도착 반 박 전 ~ 도착 뒤 200ms · 박 판정 PERFECT/GOOD/창(초)
 const LS_KEY='dkbeat.proto.answer';
+const BEAT=new URLSearchParams(location.search).get('beat')==='1';            // 「박 따라 치기」 마디(B 치기) · 12-11 시험: 기본은 뺌(?beat=1 이면 넣음) → 정답 듣고 바로 다음 점
+const FROM_TODAY=new URLSearchParams(location.search).get('from')==='today';   // 오늘의 장면(proto/today.html)에서 왔으면 결과 화면에 돌아가는 단추
+const MASH=2;                            // 고르기 마디에서 한 점에 MASH 번 넘게 누르면 그 점은 실패(찍기·연타로 못 이기게)
 const $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search);
 let seed=+(Q.get('seed')||0)||((Math.random()*2**31)|0);
@@ -114,9 +122,9 @@ let LV=Q.get('star')==='2'?2:1;
 let ac=null,master=null,sfxBus=null;const bufs=new Map();
 function audioInit(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination);sfxBus=ac.createGain();sfxBus.connect(master)}
 function getBuf(src){if(!bufs.has(src))bufs.set(src,fetch('../'+src).then(r=>{if(!r.ok)throw new Error('load '+src);return r.arrayBuffer()}).then(b=>new Promise((ok,ng)=>ac.decodeAudioData(b,ok,ng))));return bufs.get(src)}
-// mp3 구간 [a,b] 를 when 에 그대로(속도 1) · 이음매만 10ms 페이드
-function seg(buf,a,b,when,fade){const s=ac.createBufferSource(),g=ac.createGain(),f=fade||.01,d=b-a;s.buffer=buf;s.connect(g);g.connect(master);
- g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(1,when+f);g.gain.setValueAtTime(1,when+d-f);g.gain.linearRampToValueAtTime(0,when+d);s.start(when,a,d);return s}
+// mp3 구간 [a,b] 를 when 에 그대로(속도 1) · 앞뒤만 페이드(fi·fo 초 · 마디 이음매는 5ms)
+function seg(buf,a,b,when,fi,fo){const s=ac.createBufferSource(),g=ac.createGain(),d=b-a;fi=fi||.01;fo=fo||fi;s.buffer=buf;s.connect(g);g.connect(master);
+ g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(1,when+fi);g.gain.setValueAtTime(1,when+d-fo);g.gain.linearRampToValueAtTime(0,when+d);s.start(when,a,d);return s}
 // 효과음(칩튠 · 목소리보다 작게 · 목소리 마디에선 더 줄임)
 function sfx(kind,when){when=Math.max(when||0,ac.currentTime);const duck=P&&inVoice(when)?.35:1,g=ac.createGain();g.connect(sfxBus);
  const tone=(type,f0,f1,dur,vol,at)=>{const o=ac.createOscillator(),gg=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,at);o.frequency.exponentialRampToValueAtTime(f1,at+dur);o.connect(gg);gg.connect(sfxBus);
@@ -136,23 +144,24 @@ function label(id){const a=BY[id].a;return LV===1?{t:a.ko,s:''}:{t:a.jp,s:a.rd}}
 function newGame(){G={queue:shuffle(PAIRS.map(p=>p.id)),qi:0,me:0,op:0,log:[],first:{},beat:{p:0,g:0,m:0},over:false};
  $('sMe').textContent=0;$('sOp').textContent=0;P=null;Pn=null;
  P=makePoint(ac.currentTime+.3);startPoint(P)}
-function nextId(){if(G.qi>=G.queue.length)G.queue=G.queue.concat(shuffle(PAIRS.map(p=>p.id)));return G.queue[G.qi++]}
+function nextId(){if(!G.mini&&G.qi>=G.queue.length)G.queue=G.queue.concat(shuffle(PAIRS.map(p=>p.id)));return G.queue[G.qi++]}
 // 한 점의 시각표(모두 오디오 시계). 곡 초 x → 실제 시각
 function makePoint(Tb){const id=nextId(),p=BY[id],B=p.B,L1=p.aEnd-p.s1;
  const real=x=>x<p.aEnd-1e-6?Tb+(x-p.s1):Tb+L1+(x-p.bCall);
  const opts=shuffle([{id,ok:true}].concat(p.wr.map(w=>({id:w,ok:false}))));
  const balls=opts.map((o,k)=>({...o,T:real(p.aTap)+(k+1)*B,L:real(p.aTap)+(k+1)*B-1.5*B}));
- const first=!(id in G.first);if(first)G.first[id]=null;
+ const first=!G.mini&&!(id in G.first);if(first)G.first[id]=null;
  return {id,p,B,Tb,real,first,balls,ci:opts.findIndex(o=>o.ok),
-  tA:real(p.aCall),tTap:real(p.aTap),tB:real(p.bCall),tBT:real(p.bTap),tEnd:Tb+L1+(p.bEnd-p.bCall),
-  notes:p.bHits.map(x=>({T:real(x),j:null})),pick:null,res:null,Tp:null,sched:false,ph:'serve'}}
+  tA:real(p.aCall),tTap:real(p.aTap),tB:real(p.bCall),tBT:real(p.bTap),tEnd:Tb+L1+((BEAT?p.bEnd:p.bTap)-p.bCall),np:0,
+  notes:BEAT?p.bHits.map(x=>({T:real(x),j:null})):[],pick:null,res:null,Tp:null,sched:false,ph:'serve'}}
 function startPoint(pt){getBuf(pt.p.src).then(buf=>{const p=pt.p;
-  seg(buf,p.s1,p.aEnd,pt.Tb,.02);seg(buf,p.bCall,p.bEnd,pt.Tb+(p.aEnd-p.s1),.01);pt.sched=true;
+  const e2=BEAT?p.bEnd:p.bTap;seg(buf,p.s1,p.aEnd,pt.Tb,.02,.005);seg(buf,p.bCall,e2,pt.Tb+(p.aEnd-p.s1),.005,.02);pt.sched=true;
   sfx('swing',pt.Tb+p.B*1.0)})}   // 상대 서브(2박째에 톡)
 const inVoice=t=>P&&((t>=P.tA&&t<P.tTap+P.B*4)||(t>=P.tB&&t<P.tBT));
 // 1버튼
 function press(){if(!ac||!P||G.over)return;const now=ac.currentTime,t=now-LAT;P.sw=now;
  if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}
+ if(t>=P.tTap&&t<P.balls[2].T+WIN_POST&&++P.np>MASH){mash(now);return}
  if(P.res===null){for(let k=0;k<3;k++){const b=P.balls[k];if(t>=b.T-P.B/2&&t<b.T+WIN_POST){decide(k,now);return}}}
  if(t>=P.tBT-.25&&t<P.tEnd){let best=null,bd=9;for(const n of P.notes){if(n.j)continue;const d=Math.abs(t-n.T);if(d<bd){bd=d;best=n}}
   if(best&&bd<=JW){best.j=bd<=JP?'PERFECT':bd<=JG?'GOOD':'OK';best.err=t-best.T;best.at=now;if(best.j!=='OK')G.beat[best.j==='PERFECT'?'p':'g']++;sfx('hit',now);return}}
@@ -162,15 +171,24 @@ function decide(k,now){const b=P.balls[k];P.pick=k;P.Tp=now;P.res=b.ok?'ok':'ng'
  else{sfx('ng',now);G.op++;$('sOp').textContent=G.op;reserve()}
  score()}
 function late(){P.res='late';P.Tp=P.balls[2].T+WIN_POST;sfx('lose',P.Tp);G.op++;$('sOp').textContent=G.op;reserve();score()}
-function reserve(){G.queue.splice(Math.min(G.qi+RESERVE,G.queue.length),0,P.id)}   // 놓친 말은 2점 뒤 다시 서브
+// 연타: 이미 맞혔어도 그 점은 실패로 바꿈
+function mash(now){if(P.mash)return;P.mash=true;P.Tm=now;sfx('ng',now);
+ if(P.res==='ok'){G.me--;G.op++;const l=G.log[G.log.length-1];l.ok=false;l.mash=true;if(P.first)G.first[P.id]=false;reserve()}
+ else if(P.res===null){P.Tp=now;G.op++;reserve();P.res='mash';score();G.log[G.log.length-1].mash=true}
+ else G.log[G.log.length-1].mash=true;
+ P.res='mash';if(!P.Tp)P.Tp=now;$('sMe').textContent=G.me;$('sOp').textContent=G.op;G.over=over()}
+const over=()=>G.mini?G.log.length>=G.queue.length:(G.me>=WIN||G.op>=LOSE);
+function reserve(){if(G.mini)return;G.queue.splice(Math.min(G.qi+RESERVE,G.queue.length),0,P.id)}   // 놓친 말은 2점 뒤 다시 서브
 function score(){G.log.push({id:P.id,ok:P.res==='ok',pick:P.pick!==null?P.balls[P.pick].id:null,first:P.first});
  if(P.first)G.first[P.id]=P.res==='ok';
- if(G.me>=WIN||G.op>=LOSE)G.over=true}
+ G.over=over()}
 
 // ═════════ 판 끝 ═════════
 function finish(){const o=lsGet(LS_KEY,{});o.v=1;o.st=o.st||{};o.day=o.day||{};const d=today(),dd=o.day[d]=o.day[d]||{games:0,wins:0,points:0,ok:0};
  const prevMiss=new Set(Object.keys(o.st).filter(k=>o.st[k].lastFirst===false));
  G.log.forEach(l=>{const s=o.st[l.id]=o.st[l.id]||{ok:0,ng:0,firstOk:0,firstNg:0};if(l.ok)s.ok++;else s.ng++;if(l.first){if(l.ok)s.firstOk++;else s.firstNg++;s.lastFirst=l.ok}s.last=d});
+ const uq=(a,x)=>{a=a||[];if(!a.includes(x))a.push(x);return a};   // 날짜별 목록(곡 id) · 여러 판이면 합침
+ G.log.forEach(l=>{if(l.first&&l.ok)dd.firstOk=uq(dd.firstOk,l.id);if(!l.ok)dd.missed=uq(dd.missed,l.id)});dd.firstOk=dd.firstOk||[];dd.missed=dd.missed||[];
  const win=G.me>=WIN;dd.games++;if(win)dd.wins++;dd.points+=G.log.length;dd.ok+=G.me;lsSet(LS_KEY,o);
  const fs=G.log.filter(l=>l.first),fOk=fs.filter(l=>l.ok).length,grown=fs.filter(l=>l.ok&&prevMiss.has(l.id)).length;
  const missed=[...new Set(G.log.filter(l=>!l.ok).map(l=>l.id))];
@@ -178,15 +196,23 @@ function finish(){const o=lsGet(LS_KEY,{});o.v=1;o.st=o.st||{};o.day=o.day||{};c
  const bt=G.beat,nn=G.log.length;
  let h='<h2>'+(win?'랠리 승리!':'아쉽게 졌어요')+'</h2><div class="sc">나 '+G.me+' : '+G.op+' 상대</div>'+
   '<div class="kv">처음 듣고 바로 알아들은 말 <i>'+fOk+' / '+fs.length+'</i>'+(grown?'<br>지난번 놓친 말 → 오늘 바로 알아들음 <i>'+grown+'</i>':'')+
-  '<br>맞는 대답 친 횟수 <i>'+G.me+' / '+nn+'</i> · 대답 박 PERFECT '+bt.p+' · GOOD '+bt.g+'</div>';
+  '<br>맞는 대답 친 횟수 <i>'+G.me+' / '+nn+'</i>'+(BEAT?' · 대답 박 PERFECT '+bt.p+' · GOOD '+bt.g:'')+(G.log.some(l=>l.mash)?'<br>연타로 잃은 점 <i>'+G.log.filter(l=>l.mash).length+'</i> — 한 번만 쳐요':'')+'</div>';
  if(missed.length)h+='<h3>새로 알게 된 대답(놓친 말)</h3>'+missed.map(row).join('');
  else h+='<h3>놓친 말이 없어요! ★2(일본어 고르기)도 해 보세요.</h3>';
  h+='<div class="today">오늘 '+dd.games+'판 · 주고받기 '+dd.points+'번 · 맞는 대답 '+dd.ok+'번</div>';
- h+='<div class="btns"><button class="big hm" id="rHome" aria-label="홈">⌂</button><button class="big" id="again">다시</button></div>';
+ const tail=!win&&missed.length?missed.slice(0,2):null;   // 진 판 끝: 놓친 말 2개 바로 다시(설계서 2-5 ③)
+ h+='<div class="btns"><button class="big hm" id="rHome" aria-label="홈">⌂</button>'+(tail?'<button class="big tail" id="tail">놓친 말 '+tail.length+'개 바로 다시</button>':'')+'<button class="big" id="again"'+(tail?' style="flex:none;width:96px"':'')+'>다시</button></div>'+TODAY_BTN;
  const r=$('res');r.innerHTML=h;r.classList.add('on');r.scrollTop=0;
  r.querySelectorAll('.row button').forEach(b=>b.onclick=()=>{const p=BY[b.dataset.id];getBuf(p.src).then(buf=>{const t=ac.currentTime+.05;seg(buf,p.q.cl[0],p.q.cl[1],t,.015);seg(buf,p.a.cl[0],p.a.cl[1],t+(p.q.cl[1]-p.q.cl[0])+.35,.015)})});
  $('again').onclick=()=>{r.classList.remove('on');newGame()};$('rHome').onclick=goHome;
+ if(tail)$('tail').onclick=()=>{r.classList.remove('on');newMini(tail)};
  window.__ans.done=true}
+// 놓친 말 다시 치기(점수 규칙 없이 그 말들만 한 번씩 · 기록의 「첫 서브」에는 안 씀)
+function newMini(ids){G={mini:true,queue:ids.slice(),qi:0,me:0,op:0,log:[],first:{},beat:{p:0,g:0,m:0},over:false};$('sMe').textContent=0;$('sOp').textContent=0;$('rule').textContent='놓친 말 '+ids.length+'개 바로 다시 · 이번엔 알아들어요';Pn=null;P=makePoint(ac.currentTime+.3);startPoint(P)}
+function finishMini(){const r=$('res'),ok=G.log.filter(l=>l.ok).length,n=G.log.length;$('rule').textContent='5점 먼저 내면 이겨요 · 상대가 3점 먼저 내면 져요';
+ r.innerHTML='<h2>'+(ok===n?'이번엔 다 알아들었어요!':'한 번 더 들어 봐요')+'</h2><div class="sc">놓친 말 다시 치기 '+ok+' / '+n+'</div>'+G.log.map(l=>{const p=BY[l.id];return '<div class="row"><div><div class="q">'+esc(p.q.jp)+' — '+esc(p.q.ko)+'</div><div class="a">'+(l.ok?'✓ ':'✗ ')+esc(p.a.jp)+'</div><div class="ko">'+esc(p.a.ko)+'</div></div></div>'}).join('')+
+  '<div class="btns"><button class="big hm" id="rHome" aria-label="홈">⌂</button><button class="big" id="again">새 판 · 다시 도전</button></div>'+TODAY_BTN;
+ r.classList.add('on');$('again').onclick=()=>{r.classList.remove('on');newGame()};$('rHome').onclick=goHome;window.__ans.done=true}
 
 // ═════════ 화면 ═════════
 let W=390,H=800,DPR=1;
@@ -232,7 +258,7 @@ function draw(t){const c=$('court'),g=c.getContext('2d');g.setTransform(DPR,0,0,
   const u=(t-b.L)/(b.T-b.L);if(u>1.6)return;const [x,y]=u<=1?fly(b.L,b.T,u):[lerp(hM[0],hM[0]+30,u-1),hM[1]+(u-1)*220];
   const sc=2.6+Math.min(1,u)*1.6;shuttle(g,x,y,sc,Math.PI);if(u<1.15)tag(g,x,y-sc*3.2-18,(k+1)+' '+l)});
  // 틀림 · 늦음: B 듣기 마디에 정답 셔틀이 금빛으로
- if((P.res==='ng'||P.res==='late')&&t>=P.tB-.1&&t<P.tBT){const b=P.balls[P.ci];shuttle(g,hM[0]+50,hM[1]-30+Math.sin(t*6)*3,3,Math.PI,true);tag(g,W/2,hM[1]-70,'정답: '+label(b.id).t,'#ffe08a')}
+ if(P.res!=='ok'&&P.res!==null&&t>=P.tB-.1&&t<P.tEnd){const b=P.balls[P.ci];shuttle(g,hM[0]+50,hM[1]-30+Math.sin(t*6)*3,3,Math.PI,true);tag(g,W/2,hM[1]-70,'정답: '+label(b.id).t,'#ffe08a')}
  // B 치기: 대답 박을 따라 침(작은 셔틀 · 닿는 곳 고리)
  if(t>=P.tB){const r0=10;P.notes.forEach(n=>{const L0=n.T-1.5*P.B,u=(t-L0)/(n.T-L0);if(u<0)return;
   if(n.j){const dt=t-n.at;if(dt<.5){const u2=cl01(dt/.5);shuttle(g,lerp(hM[0],hO[0],u2),lerp(hM[1],hO[1],u2)-Math.sin(u2*Math.PI)*60,2,0)}if(dt<.6){g.globalAlpha=1-dt/.6;g.font='18px DotGothic16, sans-serif';g.textAlign='center';g.fillStyle=n.j==='PERFECT'?'#f2c94c':'#9be7ff';g.fillText(n.j,hM[0],hM[1]-50-dt*30);g.globalAlpha=1}return}
@@ -240,7 +266,7 @@ function draw(t){const c=$('court'),g=c.getContext('2d');g.setTransform(DPR,0,0,
   if(u<=1){g.strokeStyle='#9be7ff';g.lineWidth=2;g.beginPath();g.arc(hM[0],hM[1],r0+(1-u)*26,0,Math.PI*2);g.stroke()}})}
  // 점수 팝
  if(P.Tp&&t-P.Tp<1&&t>=P.Tp){const u=(t-P.Tp);g.globalAlpha=1-u;g.font='22px DotGothic16, sans-serif';g.textAlign='center';g.textBaseline='alphabetic';
-  if(P.res==='ok'){g.fillStyle='#f2c94c';g.fillText('+1 나',W/2+70,L.meY-110-u*24)}else{g.fillStyle='#f4a2a2';g.fillText(P.res==='late'?'늦었어요 · +1 상대':'+1 상대',W/2,L.opY-30-u*24)}g.globalAlpha=1}
+  if(P.res==='ok'){g.fillStyle='#f2c94c';g.fillText('+1 나',W/2+70,L.meY-110-u*24)}else{g.fillStyle='#f4a2a2';g.fillText(P.res==='late'?'늦었어요 · +1 상대':P.res==='mash'?'연타! · +1 상대':'+1 상대',W/2,L.opY-30-u*24)}g.globalAlpha=1}
  // 매치 포인트
  if(t<P.tTap&&(G.me===WIN-1||G.op===LOSE-1)){g.font='14px DotGothic16, sans-serif';g.textAlign='center';g.fillStyle='#f2c94c';g.fillText(G.op===LOSE-1&&G.me===WIN-1?'둘 다 매치 포인트!':G.me===WIN-1?'내 매치 포인트!':'상대 매치 포인트!',W/2,L.netY+24)}
 }
@@ -257,20 +283,21 @@ function ui(t){if(!P)return;if(listFor!==P)buildList();const items=$('list').chi
   if(P.res!==null&&t>=Math.min(P.Tp,P.tB)){if(k===P.ci)c+=' ok';else if(k===P.pick)c+=' ng';else c+=' gone'}
   e.className=c}
  // 결과 한 줄: B 듣기 = 정답 대답 글자 + 뜻
- if(P.res&&t>=P.tB-.1){fb.style.display='block';fb.innerHTML=(P.res==='ok'?'<span style="color:#bdf0c6">✓ 이어졌어요</span>':'<span style="color:#f4a2a2">'+(P.res==='late'?'늦었어요':'안 맞는 대답')+' · 정답을 들어요</span>')+
-  '<br><span style="font-size:18px">'+esc(P.p.a.jp)+'</span><br><span style="color:var(--gold)">'+esc(P.p.a.ko)+'</span>'+(t>=P.tBT-.1?'<br><span style="font-size:12px;color:var(--sub)">대답 박을 따라 쳐요</span>':'')}
+ if(P.res&&t>=P.tB-.1){fb.style.display='block';fb.innerHTML=(P.res==='ok'?'<span style="color:#bdf0c6">✓ 이어졌어요</span>':'<span style="color:#f4a2a2">'+(P.res==='late'?'늦었어요':P.res==='mash'?'여러 번 눌렀어요 · 한 번만 쳐요':'안 맞는 대답')+' · 정답을 들어요</span>')+
+  '<br><span style="font-size:18px">'+esc(P.p.a.jp)+'</span><br><span style="color:var(--gold)">'+esc(P.p.a.ko)+'</span>'+(BEAT&&t>=P.tBT-.1?'<br><span style="font-size:12px;color:var(--sub)">대답 박을 따라 쳐요</span>':'')}
  else fb.style.display='none'}
 function tick(){requestAnimationFrame(tick);if(!ac)return;const now=ac.currentTime,t=tVis();
  if(P&&G){
   if(P.res===null&&now-LAT>=P.balls[2].T+WIN_POST)late();
   for(const n of P.notes)if(!n.j&&now-LAT>n.T+JW){n.j='MISS';n.at=now;G.beat.m++}
   // 다음 점 미리 예약(이음매 없이) · 판이 끝났으면 이 점 끝에 결과
-  if(!Pn&&!G.over&&P.res!==null&&now>=P.tBT){Pn=makePoint(P.tEnd+.25);startPoint(Pn)}
-  if(now>=P.tEnd+.05){if(G.over&&!G.done){G.done=true;$('fbline').style.display='none';$('bubble').className='';$('list').innerHTML='';P=null;finish()}else if(Pn){P=Pn;Pn=null}}
+  if(!Pn&&!G.over&&P.res!==null&&now>=P.tB){Pn=makePoint(P.tEnd+.2);startPoint(Pn)}
+  if(now>=P.tEnd+.05){if(G.over&&!G.done){G.done=true;$('fbline').style.display='none';$('bubble').className='';$('list').innerHTML='';P=null;G.mini?finishMini():finish()}else if(Pn){P=Pn;Pn=null}}
  }
  draw(t);ui(t);window.__ans.t=now}
 window.__ans={get P(){return P&&{id:P.id,res:P.res,ci:P.ci,T:P.balls.map(b=>b.T),notes:P.notes.map(n=>({T:n.T,j:n.j,err:n.err})),tB:P.tB,tBT:P.tBT,tEnd:P.tEnd,B:P.B}},get G(){return G&&{me:G.me,op:G.op,n:G.log.length,beat:G.beat}},press,done:false,seed,LAT};
 
+const TODAY_BTN=FROM_TODAY?'<a class="big gotoday" href="today.html">▶ 오늘의 장면으로</a>':'';
 function goHome(){location.href='../home.html'}
 $('home').onclick=goHome;
 $('lv1').onclick=()=>{LV=1;$('lv1').classList.add('on');$('lv2').classList.remove('on')};
