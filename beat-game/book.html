@@ -194,7 +194,7 @@ button:disabled{opacity:.45}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const Q=new URLSearchParams(location.search);
-const VER='bk10';window.BOOK_VER=VER;   // 12-05 메뉴 재정리 2단계(책장 · bk6 = 완독 도장 · bk7 = 책 카드 CSS 가 본문 덩어리를 덮던 것 고침 · bk8 = 독서 한 쪽 · 여러 책 · 듣기 모드 · bk9 = 듣기에 멈춤·반복·속도·단어 · 단어장 · bk10 = 영어 쪽 고르기 창 제목 「Page n」) · home.html PV.book 과 같게
+const VER='bk11';window.BOOK_VER=VER;   // 12-05 메뉴 재정리 2단계(책장 · bk6 = 완독 도장 · bk7 = 책 카드 CSS 가 본문 덩어리를 덮던 것 고침 · bk8 = 독서 한 쪽 · 여러 책 · 듣기 모드 · bk9 = 듣기에 멈춤·반복·속도·단어 · 단어장 · bk10 = 영어 쪽 고르기 창 제목 「Page n」) · home.html PV.book 과 같게
 const BOOK_ID=Q.get('book')||'kasajizo-01',FROM_HOME=Q.get('from')==='home',SHOT=Q.get('shot')||'',DEV=Q.get('dev')==='1';
 const RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ── 저장 칸(stage.html 588–597 그대로 · 여기서는 feel 을 읽기만 한다 · 쓰는 열쇠는 dkbeat.book.<책id> 하나)
@@ -309,10 +309,10 @@ function showShelf(){$('shelf').hidden=false;$('cover').hidden=true;$('playv').h
  $('shTitle').textContent=TT('📖 독서 한 쪽');$('shHint').textContent=TT('원어민이 읽어 주는 글을 박에 맞춰 따라 읽거나 그냥 들어요. 한 쪽이 한 판이에요.');
  const td=todayN();$('shToday').hidden=!td;$('shToday').textContent=tToday(td);
  const lvs=[...new Set(['N5','N4','N3',...BOOKS.map(b=>b.level||'N4')])],has=l=>BOOKS.some(b=>(b.level||'N4')===l);
- $('shLv').innerHTML=lvs.map(l=>`<span class="${has(l)?'on':''}">${esc(TT(l))}${has(l)?'':' '+esc(TT('준비 중'))}</span>`).join('');
+ $('shLv').innerHTML=lvs.filter(has).map(l=>`<span class="on">${esc(TT(l))}</span>`).join('');   // bk11 UI 검토: 책 없는 급(준비 중)은 안 보임
  $('books').innerHTML=BOOKS.map((bk,i)=>{const s=bookSt(bk),d=allDone(s,bk),k=doneN(s,bk),L=isLis(bk);
    return `<button class="bk${d?' done':''}" data-i="${i}"><b class="${bk.title_ja.length>=4?'l4':''}">${esc(bk.title_ja)}</b><small>${esc(bkTitle(bk))} · ${esc(L?TT('문어 · 암송'):bk.level||'')}</small><small>${esc(L?tReadN(s.read_n):tPages(NP(bk),k))}</small><small class="nx">${esc(TT(L?(d?'다시 듣기 ›':'듣기 ›'):d?'다시 읽기 ›':k?'이어 읽기 ›':'처음부터 ›'))}</small>${d?`<i class="stamp">${esc(TT(L?'들음':'완독'))}</i>`:''}</button>`}).join('')
-  +`<div class="bk soon"><small>${esc(TT('다음 책'))}<br>${esc(TT('준비 중'))}</small></div>`.repeat(Math.max(1,4-BOOKS.length));
+  ;   // bk11 UI 검토: 「다음 책 준비 중」 빈 칸 뺌
  for(const b of $('books').querySelectorAll('button.bk'))b.onclick=()=>{BOOK=BOOKS[+b.dataset.i];showCover()};
  if(isLis()){$('shGo').innerHTML=`${esc(TT('🎧 듣기'))}<small>${esc(title)}</small>`;$('shGo').onclick=()=>openLis(BOOK.pages,showShelf);return}
  $('shGo').innerHTML=`${esc(TT(done?'▶ 다시 읽기':n?'▶ 이어 읽기':'▶ 읽기 시작'))}<small>${esc(tFrom(title,done?1:nx))}</small>`;$('shGo').onclick=()=>openPage(done?1:nx)}

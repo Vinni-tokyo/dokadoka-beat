@@ -14,7 +14,7 @@
 html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:'DotGothic16',system-ui,sans-serif;-webkit-font-smoothing:none}
 body{display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));min-height:100%}
 #top{display:flex;align-items:center;gap:10px;height:48px;flex:none}
-#top a{color:inherit;opacity:.85;text-decoration:none;font-size:16px;padding:8px 10px 8px 0}
+#top a{color:inherit;text-decoration:none;font-size:18px;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;background:#ffffff14}   /* 12-10 UI 검토: ⌂ 44px 네모(독서·지도와 같은 꼴) */
 #top b{font-weight:normal;font-size:20px}
 .hint{flex:none;font-size:14px;color:var(--sub);line-height:1.4;margin:6px 2px 14px;word-break:keep-all}
 .card{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:10px;padding:12px;text-align:left;border-radius:14px;background:var(--panel);border:3px solid var(--ink);box-shadow:inset 0 -4px 0 var(--panel2);color:#fff;font:inherit;cursor:pointer;transition:transform 60ms linear}
@@ -30,11 +30,10 @@ body{display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-t
 .foot{margin-top:auto;padding-top:14px;font-size:13px;color:var(--sub);text-align:center;line-height:1.4;word-break:keep-all}
 </style></head>
 <body>
-<div id="top"><a href="home.html" id="toHome">⌂ 홈</a><b>🎮 미니 게임</b></div>
+<div id="top"><a href="home.html" id="toHome" aria-label="홈">⌂</a><b>🎮 미니 게임</b></div>
 <div class="hint">같은 말을 다른 놀이로 익혀요. 지금은 11곡으로 할 수 있어요.</div>
 <button class="card" data-go="baseball.html?v=10h&from=home"><span class="ic">⚾</span><span class="t"><b>야구</b><p>원어민이 던진 말을 박에 맞춰 받아 쳐요. 길게 모으면 홈런.</p><small id="bbS"></small></span><span class="ar">›</span></button>
 <button class="card" data-go="brush.html?v=2&from=home"><span class="ic">🖌</span><span class="t"><b>먹의 박자</b><p>박마다 한 번 쳐서 한자를 한 획씩 써요.</p><small id="brS"></small></span><span class="ar">›</span></button>
-<div class="card soon"><span class="ic">✨</span><span class="t"><b>다음 놀이 준비 중</b><p>새 놀이가 생기면 여기에 나와요.</p></span></div>
 <div class="foot">기록은 이 폰 안에만 저장돼요.</div>
 <script>
 'use strict';
