@@ -15,7 +15,7 @@
        같은 목록의 journey = 홈 설정 「여정 소리 받아 두기」가 AUDIO 칸에 넣는 소리(이 워커는 받지 않음 · 캐시 먼저로 그대로 씀).
    - 판 번호: CORE 는 저장 열쇠 모양·받아 두는 방식이 바뀌면 올린다(옛 core 저장본은 새 칸으로 옮겨 담음 → 오프라인 페이지가 안 사라짐).
        AUDIO 는 위 규칙(같은 이름 mp3 를 덮어쓸 때) · 올리면 받아 둔 여정 소리도 지워지므로 홈에서 다시 받아야 한다(홈은 precache.json 의 audio_cache 를 따름). */
-const CORE = 'dkbeat-core-v3', AUDIO = 'dkbeat-audio-v2', FONT = 'dkbeat-font-v1';   // audio v2(12-07): duo-hiru·duo-shashin mp3 를 같은 이름으로 다시 만듦(A 말 남자 목소리) → 옛 소리 비우기
+const CORE = 'dkbeat-core-v3', AUDIO = 'dkbeat-audio-v3', FONT = 'dkbeat-font-v1';   // audio v3(12-10): 대화 곡 30곡을 같은 이름으로 다시 섞음(목소리 +14dB) → 옛 소리 비우기   // audio v2(12-07): duo-hiru·duo-shashin mp3 를 같은 이름으로 다시 만듦(A 말 남자 목소리) → 옛 소리 비우기
 const KEEP = [CORE, AUDIO, FONT];
 // 미리 받기: 목록(precache.json · r = 목록 지문 · make_precache.py 가 고침)을 못 읽으면 홈과 그 딸린 파일만(12-04 홈 1단계 목록)
 const LIST = 'precache.json?r=3aacc1d20a';
