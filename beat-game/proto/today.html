@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>도카도카 비트 · 오늘의 장면(편의점) 시제품</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+/* 오늘의 장면 — 하루 한 장면 고리 시제품(12-12 · 설계 dokadoka-beat-docs/wip/day_loop_2026-12-12.md · 목업 beat_ux/design/mock_1212/today.html)
+   귀(랠리 3곡) → 뜻(대답 랠리) → 손(심부름) → 입(소리 내어 치기) → 오늘 할 수 있게 된 말
+   이 화면은 진행만 든다: localStorage dkbeat.proto.today. 각 판 기록은 읽기만(dkbeat.mem.* · dkbeat.proto.answer · dkbeat.errand.log · dkbeat.proto.speak).
+   판으로 갈 때 그 판 기록의 「지문」을 적어 두고, 돌아왔을 때 지문이 바뀌었으면 그 판을 끝낸 것으로 보고 다음 칸을 켠다.
+   각 판 주소 꼬리 &from=today (판 쪽 「오늘의 장면으로」 단추는 각 담당 몫 · 없어도 뒤로 가기로 돌아오면 됨). 저장이 막혀도 화면은 돈다. */
+:root{
+ --dk-night:#1d1624;--dk-panel:#3a2e42;--dk-panel-hi:#4a3b52;--dk-ink:#2b1d2e;--dk-text:#fff4e0;--dk-text-sub:#cbb8d6;--dk-text-dim:#8f8299;
+ --dk-paper:#f3e4c4;--dk-paper-edge:#e6d2a8;--dk-paper-rule:#b89c6e;--dk-paper-text:#2b1d2e;--dk-paper-sub:#5a4436;--dk-paper-empty:#8c7559;
+ --dk-seal:#c8473a;--dk-seal-text:#a8382d;--dk-gold:#f2c94c;--dk-next:#ffd970;--dk-go:#3f7a4a;--dk-go-deep:#2f5e39;--dk-sky:#9be7ff;
+ --dk-font:"DotGothic16",system-ui,sans-serif;--bar-h:56px;--btn-go-h:72px;--r-btn:14px;--r-page:4px 12px 12px 4px;--bd:3px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--dk-night);overscroll-behavior:none}
+body{color:var(--dk-text);font-family:var(--dk-font);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;overflow:hidden}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+#app{position:relative;width:100%;max-width:520px;height:100vh;height:100dvh;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
+.bar{flex:none;height:var(--bar-h);display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:3px solid var(--dk-ink)}
+.ico{flex:none;width:48px;height:48px;border-radius:12px;background:var(--dk-panel-hi);border:var(--bd) solid var(--dk-ink);box-shadow:inset 0 -3px 0 var(--dk-panel);display:grid;place-items:center;font-size:18px;color:var(--dk-text);text-decoration:none}
+.bar h1{flex:1;margin:0;font-weight:normal;font-size:20px;color:var(--dk-gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .day{font-size:13px;color:var(--dk-text-sub);text-align:right;line-height:1.3;white-space:nowrap}
+.paper{background:var(--dk-paper);color:var(--dk-paper-text);border:var(--bd) solid var(--dk-ink);border-radius:var(--r-page);box-shadow:inset 6px 0 0 var(--dk-paper-edge),3px 3px 0 rgba(0,0,0,.4);background-image:repeating-linear-gradient(transparent 0 27px,rgba(184,156,110,.2) 27px 28px)}
+.go{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:var(--btn-go-h);font-size:22px;color:#fff;background:var(--dk-go);border:var(--bd) solid var(--dk-ink);border-radius:var(--r-btn);box-shadow:inset 0 -4px 0 var(--dk-go-deep),0 3px 0 rgba(0,0,0,.35);line-height:1.15;padding:0 8px}
+.go small{font-size:13px;opacity:.9;margin-top:3px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go:active{transform:translateY(2px)}
+.tag{display:inline-flex;align-items:center;font-size:12px;line-height:1;padding:3px 6px;border-radius:6px;border:2px solid currentColor;vertical-align:2px;white-space:nowrap}
+.tag.seal{color:var(--dk-seal-text)}
+.tag.gold{color:var(--dk-ink);background:var(--dk-next);border-color:var(--dk-ink)}
+
+/* 그림 · 고리 · 말 */
+#pic{flex:none;position:relative;height:150px;overflow:hidden;border-bottom:3px solid var(--dk-ink);background:#f4f4f6}
+#pic canvas{position:absolute;left:0;width:100%;aspect-ratio:196/130;image-rendering:pixelated;image-rendering:crisp-edges;bottom:-20px}
+#pic .rib{position:absolute;left:10px;bottom:8px;padding:6px 12px 6px 14px;border-radius:4px 10px 10px 4px;max-width:calc(100% - 20px)}
+#pic .rib b{display:block;font-weight:normal;font-size:20px}
+#pic .rib span{font-size:13px;color:var(--dk-paper-sub)}
+#loop{flex:none;position:relative;height:108px;margin:6px 8px 0;display:flex;justify-content:space-between;align-items:flex-start}
+#loop:before{content:'';position:absolute;left:12%;right:12%;top:32px;border-top:3px dashed var(--dk-text-dim)}
+.st{position:relative;width:24%;display:flex;flex-direction:column;align-items:center;text-align:center;background:none;border:0;padding:0;color:var(--dk-text)}
+.st .ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:22px;border:3px solid var(--dk-ink);background:var(--dk-panel-hi);color:var(--dk-text-sub)}
+.st.done .ring{background:var(--dk-paper);color:var(--dk-seal);border-color:var(--dk-seal);box-shadow:inset 0 0 0 3px var(--dk-paper),inset 0 0 0 6px rgba(200,71,58,.35);transform:rotate(-8deg)}
+.st.skip .ring{background:var(--dk-panel);color:var(--dk-text-dim);border-style:dashed;border-color:var(--dk-text-dim)}
+.st.now .ring{background:var(--dk-next);color:var(--dk-ink);box-shadow:0 0 0 3px var(--dk-gold)}
+.st b{font-weight:normal;font-size:15px;margin-top:4px;white-space:nowrap}
+.st small{font-size:12px;color:var(--dk-text-sub);line-height:1.2}
+.st.now b{color:var(--dk-gold)}
+#words{flex:1;min-height:0;margin:4px 8px 0;padding:6px 8px 4px 14px;display:flex;flex-direction:column}
+#words .hd{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:13px;color:var(--dk-paper-sub);min-height:22px}
+#words .hd b{font-weight:normal;font-size:15px;color:var(--dk-paper-text);white-space:nowrap}
+#words .hd span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wl{flex:1;min-height:0;overflow-y:auto}
+.w{display:flex;align-items:center;gap:10px;min-height:56px;border-top:1px solid rgba(184,156,110,.45)}
+.w .tx{flex:1;min-width:0}
+.w .m{display:flex;align-items:center;gap:6px;font-size:17px;line-height:1.25}.w .m>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.w .m .tag{flex:none}
+@media (max-height:820px){#pic{height:120px}#loop{height:100px}.w{min-height:52px}}
+.w .j{font-size:14px;color:var(--dk-paper-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl{flex:none;width:48px;height:48px;border-radius:10px;border:3px solid var(--dk-ink);background:var(--dk-paper-edge);display:grid;place-items:center;font-size:16px;color:var(--dk-paper-text);padding:0}
+#foot{flex:none;padding:8px 8px 6px}
+#subrow{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:30px;font-size:13px;color:var(--dk-text-sub)}
+#subrow button{background:none;border:0;color:var(--dk-text-sub);font-size:13px;text-decoration:underline;padding:6px 2px;min-height:30px}
+#morn{display:block;width:100%;margin:6px 0 0;min-height:44px;border-radius:10px;border:3px solid var(--dk-ink);background:var(--dk-panel-hi);color:var(--dk-text);font-size:15px}
+#toast{position:absolute;left:50%;top:64px;transform:translateX(-50%);max-width:92%;background:var(--dk-ink);color:var(--dk-text);border:2px solid var(--dk-gold);border-radius:10px;padding:8px 12px;font-size:14px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
+#toast.on{opacity:1}
+
+/* 끝 · 오늘 할 수 있게 된 말 */
+#end{flex:1;min-height:0;display:flex;flex-direction:column}
+#endHd{flex:none;margin:8px 8px 0;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:10px}
+#endHd .big{flex:1;min-width:0;font-size:15px;line-height:1.35}
+#endHd .big b{font-weight:normal;font-size:30px;color:var(--dk-seal-text)}
+#endHd .reps{flex:none;text-align:center;font-size:12px;color:var(--dk-paper-sub);line-height:1.2}
+#endHd .reps b{display:block;font-weight:normal;font-size:26px;color:var(--dk-paper-text)}
+#cards{flex:1;min-height:0;overflow-y:auto;padding:8px 8px 4px}
+.cd{position:relative;display:flex;gap:10px;align-items:center;margin-bottom:8px;padding:8px 8px 8px 14px;animation:tak .26s cubic-bezier(.55,0,.9,.45) both}
+.cd.can{box-shadow:inset 6px 0 0 var(--dk-paper-edge),3px 3px 0 rgba(0,0,0,.4),inset 0 0 0 2px rgba(200,71,58,.45)}
+.cd.gold{border-color:#b8901f;box-shadow:inset 6px 0 0 var(--dk-paper-edge),3px 3px 0 rgba(0,0,0,.4),0 0 0 3px var(--dk-gold)}
+.cd:not(.can){filter:saturate(.75)}
+.cd .tx{flex:1;min-width:0}
+.cd .m{font-size:16px;line-height:1.25}
+.cd .j{font-size:13px;color:var(--dk-paper-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd .q{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.cd .q i{font-style:normal;font-size:11px;line-height:1;padding:3px 5px;border-radius:5px;border:1.5px dashed var(--dk-paper-empty);color:var(--dk-paper-empty);white-space:nowrap}
+.cd .q i.ok{border:1.5px solid var(--dk-seal);color:var(--dk-seal-text);background:rgba(200,71,58,.10)}
+.cd .q i.tr{border:1.5px solid var(--dk-paper-sub);color:var(--dk-paper-sub)}
+.cd .q i.na{opacity:.55}
+.cd .tg{margin-top:4px}
+@keyframes tak{0%{transform:scale(1.25);opacity:0}70%{transform:scale(.98);opacity:1}100%{transform:none}}
+#next{flex:none;margin:4px 8px 0;font-size:13px;color:var(--dk-text-sub);line-height:1.4;padding:6px 10px;border:2px dashed var(--dk-text-dim);border-radius:10px}
+#next b{font-weight:normal;color:var(--dk-text)}
+</style></head><body><div id="app">
+<div class="bar"><a class="ico" href="../home.html" aria-label="홈">⌂</a><h1 id="ttl">오늘의 장면</h1><div class="day" id="day"></div></div>
+
+<div id="pic"><canvas id="cv" width="196" height="130"></canvas>
+ <div class="rib paper"><b>편의점 계산대</b><span>말 6개 · 귀 → 뜻 → 손 → 입</span></div></div>
+<div id="loop"></div>
+<div id="words" class="paper"><div class="hd"><b>오늘의 말</b><span>도장 네 호 = 귀 · 뜻 · 손 · 입</span></div><div id="wl"></div></div>
+<div id="foot">
+ <button id="morn" hidden>☀ 아침 확인 · 어제 말 듣고 대답 고르기(30초)</button>
+ <div id="subrow"><span id="hint"></span><button id="skip">건너뛰고 다음 →</button></div>
+ <button class="go" id="go"></button>
+</div>
+
+<div id="end" hidden>
+ <div id="endHd" class="paper"><div class="big">오늘 편의점에서<br>할 수 있게 된 말 <b id="canN">0</b><span id="canM">/6</span></div><div class="reps"><b id="saidN">0</b>말한 수</div></div>
+ <div id="cards"></div>
+ <div id="next"></div>
+ <div style="flex:none;padding:8px"><button class="go" id="endGo">⌂ 홈으로<small>내일 아침 30초 확인 → 진한 도장</small></button>
+  <div id="subrow2" style="text-align:center"><button id="again" style="background:none;border:0;color:var(--dk-text-sub);font-size:13px;text-decoration:underline;min-height:32px">오늘 고리 처음부터 다시</button></div></div>
+</div>
+<div id="toast"></div>
+</div>
+<script src="../scene_art.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ raw(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');   // speak·answer·mem 과 같은 「오늘」
+const Q=new URLSearchParams(location.search);
+
+// ── 편의점 말 6개(설계 1절 표) · duo = 대화 곡(소리 있는 것만) · s2 = 한 곡(set2) · er = 심부름 손님 id · snd = ▶ 소리 구간(errand.html 과 같은 조각 · 속도 그대로)
+const DK='../journey_audio/duo-konbini_115bpm_g2.mp3',D2='../journey_audio/duo-n5-03-02_123bpm_g2.mp3',D3='../journey_audio/duo-n5-03-03_119bpm_g2.mp3',S2='errand_audio/konbini-';
+const W=[
+ {k:'K1',st:'お箸',jp:'お箸、一つください',ko:'젓가락 하나 주세요',duo:'duo-konbini',s2:'ja-n5-sit-konbini-08',er:'k08',snd:[DK,8.292,10.185]},
+ {k:'K2',st:'これ',jp:'これだけでいいです',ko:'이거면 돼요',duo:'duo-n5-03-02',s2:'ja-n5-sit-konbini-04',er:'k04',snd:[D2,7.723,8.919]},
+ {k:'K3',st:'カー',jp:'カードで払います',ko:'카드로 낼게요',duo:'duo-n5-03-03',s2:'ja-n5-sit-konbini-03',er:'k03',snd:[D3,8.012,9.163]},
+ {k:'K4',st:'温か',jp:'温かいお茶ありますか',ko:'따뜻한 차 있어요?',duo:null,s2:'ja-n5-sit-konbini-02',er:'k02',snd:[S2+'02.mp3',0,null]},
+ {k:'K5',st:'おに',jp:'おにぎりとお茶をください',ko:'주먹밥이랑 차 주세요',duo:null,s2:'ja-n5-sit-konbini-05',er:'k05',snd:[S2+'05.mp3',0,null]},
+ {k:'K6',st:'この',jp:'この水を二つください',ko:'이 물 두 개 주세요',duo:null,s2:'ja-n5-sit-konbini-01',er:'k01',snd:[S2+'01.mp3',0,null]},
+];
+const WK=Object.fromEntries(W.map(w=>[w.k,w]));
+const EARS=W.filter(w=>w.duo);   // 귀 판 = 소리 있는 대화 곡 3곡(K4~K6 곡이 생기면 duo 만 채우면 6곡)
+const STEPS=[null,
+ {ring:'귀',name:'랠리',go:'귀 · 랠리',sub:'점원 말 → 내 말을 박자로 치며 듣기',len:'곡당 약 1분'},
+ {ring:'뜻',name:'대답 랠리',go:'뜻 · 대답 랠리',sub:'점원 말만 듣고 맞는 대답 치기 · 약 1분',len:'약 1분'},
+ {ring:'손',name:'심부름',go:'손 · 심부름',sub:'손님 주문대로 담아 건네기 · 약 50초',len:'약 50초'},
+ {ring:'입',name:'소리 내어',go:'입 · 소리 내어 치기',sub:'집중할 말 한 곡을 내 목소리로 · 마이크',len:'마이크'}];
+
+// ── 진행 칸 dkbeat.proto.today ──────────────────────────────────────────
+//  {v:1, d:날, scene, step:1~5(다음 할 판 · 5 = 끝), ear:끝낸 귀 곡 수, done:{1..4: 'ok'|'skip'}, focus:[K…](아침에 정함), pend:{step,i,sig}|null, morning:0/1, prev:{d,miss:[K…]}(어제 놓친 말 · 단골)}
+const KEY='dkbeat.proto.today';
+let S=null;
+function fresh(prev){return {v:1,d:dayKey(),scene:'konbini',step:1,ear:0,done:{},focus:startFocus(),pend:null,morning:0,prev:prev||null}}
+function load(){const o=LS.get(KEY,null);if(o&&o.v===1&&o.d===dayKey())return o;
+ // 날이 바뀜 → 어제 놓친 말만 들고 새로(단골 손님 · 아침 확인)
+ const prev=o&&o.v===1&&o.d?{d:o.d,miss:(o.endMiss||[])}:null;const n=fresh(prev);LS.set(KEY,n);return n}
+function save(){LS.set(KEY,S)}
+
+// ── 각 판 기록 읽기(읽기만) ──────────────────────────────────────────────
+const memOf=id=>LS.get('dkbeat.mem.'+id,null);
+const lamp=id=>{const m=id&&memOf(id);return m?(m.box|0):0};
+// 시작 「집중할 말」 2개: 어제까지 등이 덜 켜진 말(한 곡 + 대화 곡 등 합이 낮은 것) · 같으면 긴 말
+function startFocus(){return W.slice().sort((a,b)=>(lamp(a.s2)+lamp(a.duo))-(lamp(b.s2)+lamp(b.duo))||b.jp.length-a.jp.length).slice(0,2).map(w=>w.k).sort()}
+// 판의 「지문」: 다녀온 뒤 바뀌었으면 그 판을 끝낸 것
+function sig(step,i){if(step===1)return LS.raw('dkbeat.mem.'+EARS[i].duo)||'';if(step===2)return LS.raw('dkbeat.proto.answer')||'';if(step===3)return LS.raw('dkbeat.errand.log')||'';if(step===4)return LS.raw('dkbeat.proto.speak')||'';if(step===9)return LS.raw('dkbeat.proto.answer')||'';return ''}
+
+// 말마다 오늘 결과: 2 = 됨(✔) · 1 = 해 봄(판은 했지만 됐는지 읽을 수 없거나 틀림) · 0 = 아직 · null = 그 판에 없는 말
+function results(){const T=dayKey(),R={};
+ const ans=LS.get('dkbeat.proto.answer',{}),ast=(ans&&ans.st)||{};
+ const elog=(LS.get('dkbeat.errand.log',[])||[]).filter(l=>l&&l.d===T);
+ const spk=LS.get('dkbeat.proto.speak',{})||{},said=+spk[T]||0,spLast=LS.get('dkbeat.proto.speak.last','');
+ W.forEach(w=>{const r={ear:null,mean:null,hand:0,mouth:0,miss:0};
+  // 귀: 대화 곡 기억 칸의 오늘 기록(hist [날, 띄운 일수, 맞음, kind]) — 맞힘 80% 아래면 놓친 말 +1
+  if(w.duo){const m=memOf(w.duo),h=(m&&m.hist||[]).filter(x=>x[0]===T);r.ear=h.some(x=>x[2])?2:h.length?1:S.done[1]?1:0;if(h.length&&!h.some(x=>x[2]))r.miss+=1}
+  // 뜻: 대답 랠리 st[곡].last = 오늘 · 첫 서브 틀림이면 +2
+  if(w.duo){const a=ast[w.duo];if(a&&a.last===T){r.mean=a.lastFirst===false?1:(a.ok>0?2:1);if(a.lastFirst===false)r.miss+=2}else r.mean=S.done[2]==='ok'?1:0}
+  // 손: 심부름 오늘 기록 ids[i] = 손님 · ms[i] 가 숫자면 바로 맞힘(★3) · null 이면 틀리거나 도움 받음 → +2
+  let met=0,ok=0;elog.forEach(l=>(l.ids||[]).forEach((id,i)=>{if(id===w.er){met++;if(l.ms&&l.ms[i]!=null)ok++}}));
+  r.hand=ok?2:met?1:S.done[3]==='ok'&&!elog.length?1:0;if(met&&!ok)r.miss+=2;
+  // 입: 소리 판은 말한 수만 남김(곡별 성공은 안 남김) → 오늘 그 곡을 마지막으로 했고 말한 수 > 0 이면 ✔ · 판은 했는데 다른 곡이면 0
+  r.mouth=said>0&&spLast===w.s2?2:0;if(!r.mouth&&S.done[4]==='ok'&&S.mouthK===w.k)r.mouth=1;
+  r.can=r.hand===2&&(r.mean===2||r.mean===null);   // 뜻 ✔ + 손 ✔(대답 랠리에 없는 말은 손만)
+  R[w.k]=r});
+ return {R,said}}
+// 다음 판에 넘길 「집중할 말」: 놓친 말 점수 1·2위(동점이면 아침에 정한 것 → 긴 말)
+function focusNow(R){const f=S.focus||[];return W.slice().sort((a,b)=>R[b.k].miss-R[a.k].miss||(f.includes(b.k)-f.includes(a.k))||b.jp.length-a.jp.length).slice(0,2).map(w=>w.k)}
+
+// ── 판 주소(꼬리 from=today) ─────────────────────────────────────────────
+function earOrder(){const f=S.focus||[];return EARS.slice().sort((a,b)=>f.includes(b.k)-f.includes(a.k))}
+function urlFor(step){const {R}=results(),fo=focusNow(R).join(',');
+ if(step===1){const w=earOrder()[S.ear];return '../stage.html?set=n5-duo&voice=g2&play=face&song='+w.duo+'&from=today'}
+ if(step===2)return 'answer.html?scene=konbini&focus='+fo+'&from=today';
+ if(step===3)return 'errand.html?scene=konbini&focus='+fo+'&from=today';
+ if(step===4)return 'speak.html?scene=konbini&song='+WK[focusNow(R)[0]].s2+'&focus='+fo+'&from=today';
+ if(step===9)return 'answer.html?mode=morning&scene=konbini&from=today';}
+function launch(step){const i=step===1?EARS.indexOf(earOrder()[S.ear]):0;S.pend={step,i,sig:sig(step,i)};if(step===4)S.mouthK=focusNow(results().R)[0];save();location.href=urlFor(step)}
+
+// 돌아옴: 지문이 바뀌었으면 다음 칸을 켬
+function settle(){const p=S.pend;if(!p)return;S.pend=null;
+ if(sig(p.step,p.i)===p.sig){save();toast('아직 기록이 없어요 · 다시 하거나 건너뛸 수 있어요');return}
+ if(p.step===9){S.morning=1;save();toast('아침 확인 끝 ✔');return}
+ if(p.step===1){S.ear++;if(S.ear>=EARS.length){S.done[1]='ok';S.step=2}}else{S.done[p.step]='ok';S.step=p.step+1}
+ if(S.step===5)finishDay();save();toast(S.step===5?'오늘 고리 끝!':p.step===1&&S.step===1?`✔ 귀 ${S.ear}/${EARS.length}곡 · 다음 곡`:'✔ '+STEPS[p.step].name+' 끝 · 다음 칸이 켜졌어요')}
+function skip(){if(S.step===1){S.done[1]=S.ear?'ok':'skip'}else S.done[S.step]='skip';S.step++;S.pend=null;if(S.step===5)finishDay();save();render()}
+function finishDay(){const {R}=results();S.endMiss=W.filter(w=>R[w.k].miss>0).sort((a,b)=>R[b.k].miss-R[a.k].miss).map(w=>w.k);S.endCan=W.filter(w=>R[w.k].can).length}
+
+// ── 소리(▶ · 원어민 조각 속도 그대로) ─────────────────────────────────────
+let ac=null,cur=null;const BUF={};
+async function play(w){const [u,t0,t1]=w.snd;try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;ac=new C()}if(ac.state==='suspended')await ac.resume();
+  if(!BUF[u]){const r=await fetch(u);BUF[u]=await ac.decodeAudioData(await r.arrayBuffer())}
+  if(cur)try{cur.stop()}catch(e){}const s=ac.createBufferSource();s.buffer=BUF[u];s.connect(ac.destination);const d=t1!=null?t1-t0:BUF[u].duration-t0;s.start(ac.currentTime+.02,t0,d);cur=s}
+ catch(e){try{const a=new Audio(u);a.currentTime=t0;a.play();if(t1!=null)setTimeout(()=>a.pause(),(t1-t0)*1000)}catch(_){}}}
+
+// ── 네 호 도장(목업 brand.js stamp 와 같은 그림) q = [귀,뜻,손,입] 0 점선 · 1 연한 · 2 진한 ──
+function stamp(txt,q,o){o=o||{};const S_=o.size||40,r=S_/2-S_*.09,w=Math.max(2,Math.round(S_*.09)),c=S_/2,SEAL='#c8473a',EMPTY='#8c7559';
+ const arc=k=>{const mid=-90+k*90,a0=(mid-37)*Math.PI/180,a1=(mid+37)*Math.PI/180;return `M${(c+r*Math.cos(a0)).toFixed(2)} ${(c+r*Math.sin(a0)).toFixed(2)} A${r} ${r} 0 0 1 ${(c+r*Math.cos(a1)).toFixed(2)} ${(c+r*Math.sin(a1)).toFixed(2)}`};
+ const any=q.some(v=>v>0),full=q.every(v=>v===2);let h=`<svg width="${S_}" height="${S_}" viewBox="0 0 ${S_} ${S_}" style="transform:rotate(-8deg);flex:none;overflow:visible" aria-hidden="true">`;
+ if(full)h+=`<circle cx="${c}" cy="${c}" r="${r-w}" fill="${SEAL}" fill-opacity=".12" stroke="${SEAL}" stroke-width="${Math.max(1,w/2)}"/>`;
+ q.forEach((v,k)=>{h+=v?`<path d="${arc(k)}" fill="none" stroke="${SEAL}" stroke-opacity="${v===1?.45:1}" stroke-width="${w}"/>`:`<path d="${arc(k)}" fill="none" stroke="${EMPTY}" stroke-width="${Math.max(1.5,w*.55)}" stroke-dasharray="${(w*.9).toFixed(1)} ${(w*.9).toFixed(1)}"/>`});
+ const fs=Math.round(S_*.3);h+=`<text x="${c}" y="${c+fs*.36}" text-anchor="middle" font-size="${fs}" fill="${any?'#a8382d':EMPTY}" fill-opacity="${any?1:.7}" font-family="DotGothic16">${esc(txt)}</text>`;return h+'</svg>'}
+const qOf=r=>[r.ear||0,r.mean||0,r.hand||0,r.mouth||0];
+
+// ── 그리기 ──────────────────────────────────────────────────────────────
+let tT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2200)}
+function render(){const end=S.step>=5;
+ ['pic','loop','words','foot'].forEach(id=>$(id).hidden=end);$('end').hidden=!end;
+ const d=new Date(),WD='일월화수목금토';$('day').innerHTML=`${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}<br>약 7분`;
+ $('ttl').textContent=end?'오늘 할 수 있게 된 말':'오늘의 장면';
+ const {R,said}=results();
+ if(end)return renderEnd(R,said);
+ $('loop').innerHTML=[1,2,3,4].map(k=>{const st=STEPS[k],dn=S.done[k],now=S.step===k;
+  const sm=k===1?(dn==='ok'?`${S.ear}곡 끝 ✔`:dn==='skip'?'건너뜀':now?`지금 · ${S.ear}/${EARS.length}곡`:`${EARS.length}곡`):dn==='ok'?'끝 ✔':dn==='skip'?'건너뜀':now?'지금 · '+st.len:st.len;
+  return `<div class="st ${dn==='ok'?'done':dn==='skip'?'skip':now?'now':''}"><div class="ring">${st.ring}</div><b>${st.name}</b><small>${sm}</small></div>`}).join('');
+ const fo=focusNow(R);
+ $('wl').innerHTML=W.map(w=>`<div class="w">${stamp(w.st,qOf(R[w.k]))}<div class="tx"><div class="m"><span>${esc(w.ko)}</span>${fo.includes(w.k)?'<span class="tag seal">오늘 집중</span>':''}</div><div class="j">${esc(w.jp)}</div></div><button class="pl" data-k="${w.k}" aria-label="소리 듣기">▶</button></div>`).join('');
+ const st=STEPS[S.step],eo=earOrder()[S.ear];
+ $('go').innerHTML=S.step===1?`▶ ${st.go} ${S.ear+1}/${EARS.length}<small>「${esc(eo.ko)}」 대화 곡 · ${st.len}</small>`:`▶ ${st.go}<small>${esc(st.sub)}</small>`;
+ $('hint').textContent=S.step===4?'집중할 말: '+WK[fo[0]].ko:S.step===1&&!S.ear?'끝나면 이 화면으로 돌아와요':'';
+ $('skip').textContent=S.step===1&&S.ear?'귀는 여기까지 · 다음 →':'건너뛰고 다음 →';
+ $('morn').hidden=!(S.prev&&!S.morning&&S.step===1&&!S.ear)}
+function renderEnd(R,said){const can=W.filter(w=>R[w.k].can);
+ $('canN').textContent=can.length;$('canM').textContent='/'+W.length;$('saidN').textContent=said;
+ const lab=(n,v)=>v===null?`<i class="na">${n} —</i>`:v===2?`<i class="ok">${n} ✔</i>`:v===1?`<i class="tr">${n} 해 봄</i>`:`<i>${n} 아직</i>`;
+ const ord=W.slice().sort((a,b)=>R[b.k].can-R[a.k].can);
+ $('cards').innerHTML=ord.map((w,i)=>{const r=R[w.k],gold=r.mouth===2;
+  return `<div class="cd paper${r.can?' can':''}${gold?' gold':''}" style="animation-delay:${(i*.14).toFixed(2)}s">${stamp(w.st,qOf(r),{size:48})}<div class="tx"><div class="m">${esc(w.ko)}</div><div class="j">${esc(w.jp)}</div>
+   <div class="q">${lab('귀',r.ear)}${lab('뜻',r.mean)}${lab('손',r.hand)}${lab('입',r.mouth)}</div>
+   <div class="tg">${r.can?'<span class="tag seal">할 수 있게 된 말</span> ':''}${gold?'<span class="tag gold">입으로 함</span>':'<span class="tag" style="color:var(--dk-paper-sub)">내일 입으로</span>'}</div></div><button class="pl" data-k="${w.k}" aria-label="소리 듣기">▶</button></div>`}).join('');
+ const reg=(S.endMiss||[]).find(k=>R[k]&&R[k].hand===1);
+ $('next').innerHTML=(reg?`내일 오는 단골: <b>「${esc(WK[reg].ko)}」 손님</b><br>`:'')+`내일 아침: 오늘 말 ${W.length}개 점원 말만 듣고 대답 고르기 30초 → 맞히면 <b>진한 도장</b>`}
+
+// ── 단추 ────────────────────────────────────────────────────────────────
+document.addEventListener('click',e=>{const p=e.target.closest('.pl');if(p){play(WK[p.dataset.k]);return}});
+$('go').onclick=()=>launch(S.step);
+$('skip').onclick=skip;
+$('morn').onclick=()=>launch(9);
+$('endGo').onclick=()=>{location.href='../home.html'};
+$('again').onclick=()=>{S=fresh(S.prev);save();render()};
+
+// ── 편의점 그림(scene_art konbini · 없으면 빈 벽) ──
+(function(){const cv=$('cv'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;try{if(!(window.SCENE&&SCENE.bg(g,{Wd:196,Hd:130,GY:124,band:0,k:1},{place:'konbini',time:'day'}))){g.fillStyle='#f4f4f6';g.fillRect(0,0,196,130)}}catch(e){g.fillStyle='#f4f4f6';g.fillRect(0,0,196,130)}})();
+
+// 주소 꼬리 step=5 → 끝 카드 보기(설계 7절 표) · reset=1 → 오늘 진행 지움(시험용)
+S=load();
+if(Q.get('reset')==='1'){S=fresh(S.prev);save()}
+if(Q.get('step')==='5'&&S.step<5){S.step=5;finishDay();save()}
+if(Q.has('reset')||Q.has('step'))try{history.replaceState(null,'',location.pathname)}catch(e){}   // 뒤로 가기로 돌아와도 다시 지우지 않게
+settle();render();
+// 판에서 뒤로 가기로 돌아올 때(페이지가 그대로 되살아나는 경우 포함) 다시 읽음
+addEventListener('pageshow',e=>{if(e.persisted){S=load();settle();render()}});
+addEventListener('visibilitychange',()=>{if(!document.hidden&&S.pend){S=load();settle();render()}});
+</script>
+</body></html>
