@@ -43,6 +43,7 @@ button:disabled{opacity:.45;cursor:default}
 #stInfo{font-size:16px;line-height:1.5}#stInfo b{font-weight:normal;color:var(--gold)}
 /* 단계 고르기(12-10 사용자: 「천자문 학습 단계는 랜덤으로 선택 가능해야 돼」) — 1~63 아무 단계나 · 🎲 */
 #stPickRow{display:flex;gap:8px}#stPickRow button{flex:1;min-height:44px;font-size:15px}
+#rRow{flex:none;display:flex;gap:8px;margin-top:8px}#rRow button{flex:1;min-height:48px;font-size:16px}
 #stPick{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 #stPick button{min-height:40px;height:40px;padding:0;font-size:14px;border-width:2px;border-radius:8px}
 #stPick button.done{background:var(--go);color:#fff}#stPick button.half{box-shadow:inset 0 -6px 0 var(--go)}#stPick button.now{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
@@ -142,6 +143,7 @@ button:disabled{opacity:.45;cursor:default}
    <div id="rStat"></div>
   </div>
   <button class="mainb go" id="rGo"></button>
+  <div id="rRow"><button id="rAgain">↺ 다시 하기</button><button id="rPick">📋 단계 고르기</button></div>   <!-- h8 사용자 「다시 하기 · 단계 고르는 화면으로」 -->
  </section>
 </div>
 <script>
@@ -221,7 +223,8 @@ function openStart(){
  $('stGu').innerHTML=RD.gus.map(g=>`<div class="guline hj">${esc(g.han)}<small>${esc(g.hunum||'')} · ${esc(g.ko||'')}</small></div>`).join('');
  const dr=REC.days[DAY]||{};
  $('stInfo').innerHTML=`새 글자 <b>${RD.cs.length}자</b>${RD.prev.length?` · 앞 쌍 다시 보기 ${RD.prev.length}문제`:''} · 약 2분<br><span class="sub">앞 쌍 ${dr.am?'✓':'○'} · 뒤 쌍 ${dr.pm?'✓':'○'} · 지금까지 ${Object.values(REC.c).filter(r=>r.s>=1).length}/1000자 · 소리를 켜 주세요</span><br><a href="bushu.html" style="color:var(--sky);font-size:14px">🧩 부수부터 익히기 ▶</a><div id="stNoSnd" class="sub" style="color:var(--gold)" hidden>🔇 이 단계 소리는 아직 준비 중이에요 · 글로 진행해요</div>`;
- if(!SHOT){const c=RD.cs[0];fetch(audioOf(c),{method:'HEAD',cache:'no-cache'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{const e=$('stNoSnd');if(e)e.hidden=false})}}   // 12-10 사용자 「소리가 안 나는 게 있어」 — 소리 파일이 아직 없는 단계(29~)는 알려 줌
+ if(!SHOT){const c=RD.cs[0];fetch(audioOf(c),{method:'HEAD',cache:'no-cache'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{const e=$('stNoSnd');if(e)e.hidden=false})}
+ if(Q.get('pick')==='1'&&$('stPick').hidden){drawPick();$('stPick').hidden=false;setTimeout(()=>$('stPick').scrollIntoView({block:'nearest'}),50)}}   // h8 결과 화면 「단계 고르기」에서 오면 칸을 펼쳐 둠   // 12-10 사용자 「소리가 안 나는 게 있어」 — 소리 파일이 아직 없는 단계(29~)는 알려 줌
 
 // ── 진행
 const needT=c=>[RD.t2.has(c)?2:1,...(RD.jt.has(c)?[RD.jt.get(c)]:[])];   // 한국 훈음 먼저 · 일본어 다음
@@ -380,6 +383,7 @@ function showResult(){
  else if(DAY>=MAXDAY){go.textContent='천자문 끝! 홈으로 ▶';go.onclick=()=>{location.href='home.html'}}
  else{go.textContent=`바로 이어서 · ${DAY+1}단계 ▶`;go.onclick=()=>{location.href=`hanja.html?day=${DAY+1}&part=am`};   // 다음 단계 자료가 아직 없으면 알려 줌
   if(!SHOT)fetch(dayFile(DAY+1),{method:'HEAD',cache:'no-cache'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{go.textContent=`${DAY+1}단계 글자는 준비 중 · 처음부터 다시 ▶`;go.onclick=()=>{location.href='hanja.html?day=1&part=am'}})}
+ $('rAgain').onclick=()=>{location.href=`hanja.html?day=${DAY}&part=${PART}`};$('rPick').onclick=()=>{location.href=`hanja.html?day=${DAY}&part=${PART}&pick=1`};   // h8 같은 판 다시 · 단계 고르기 칸을 펼친 시작 화면
  window.HG.result={learned:G.learned.map(c=>c.id),cs:RD.cs.map(c=>c.id),first:G.first,firstOk:G.firstOk,orderOk:G.orderOk,heard:heardN,perChar:{...HEARD},qlog:G.qlog,todayN,maxStreak:G.maxStreak}}
 
 function quit(){if(!RD||!G)return;finish()}
