@@ -63,7 +63,7 @@ button:disabled{opacity:.45;cursor:default}
 #cHE{font-size:30px;color:var(--gold)}
 #cStd{font-size:14px;color:var(--sub)}
 #cKw{font-size:17px}#cKw .hj{color:var(--sky)}
-#cJa{font-size:16px;color:var(--txt);background:#ffffff10;border-radius:10px;padding:6px 12px;line-height:1.5;max-width:100%}#cJa .lb{font-size:13px;color:var(--sub);margin-right:4px}#cJa .on{color:var(--sky);font-size:20px}   /* h7 사용자 「일본어 음독과 뜻도」 — 음독 · 훈독(뜻) · 일본 낱말 세 줄 */
+#cJa{font-size:16px;color:var(--txt);background:#ffffff10;border-radius:10px;padding:6px 12px;line-height:1.5;max-width:100%}#cJa .lb{font-size:13px;color:var(--sub);margin-right:4px}#cJa .on{color:var(--sky);font-size:20px;border-radius:6px;padding:0 4px;transition:background .1s}#cJa .on.play{background:var(--sky);color:var(--ink)}   /* h7 사용자 「일본어 음독과 뜻도」 — 음독 · 훈독(뜻) · 일본 낱말 세 줄 */
 .foot{flex:none;display:flex;gap:8px;align-items:stretch;margin-top:6px}
 .snd{flex:none;width:72px;min-height:var(--mainH);font-size:24px;padding:0}
 .foot .mainb{flex:1;margin-top:0}
@@ -201,6 +201,8 @@ async function say(c,delay,onStart){const buf=await loadBuf(c);if(delay)await sl
  try{if(curSrc){curSrc.onended=null;curSrc.stop()}}catch(e){}
  const s=ac.createBufferSource();s.buffer=buf;s.connect(ac.destination);curSrc=s;HEARD[c.id]=(HEARD[c.id]|0)+1;heardN++;
  return new Promise(res=>{let d=false;const f=()=>{if(d)return;d=true;res({played:true,dur:buf.duration})};s.onended=f;const t0=ac.currentTime+.03;s.start(t0);if(onStart)onStart(t0);setTimeout(f,buf.duration*1000+430)})}
+const jc=c=>({id:'j'+c.id,audio:`hanja/audio/j${c.id}.mp3`});   // h10 일본 음독 소리(edge-tts Nanami · hanja_ja_tts.py)
+async function sayKJ(c,onJa){const r=await say(c);if(!jaOn(c))return r;await sleep(r.played?220:0);if(onJa)onJa(true);const r2=await say(jc(c));if(onJa)onJa(false);return {played:r.played||r2.played,dur:r.dur+r2.dur}}   // h10 사용자 「구름 운, 일본어 ウン」 — 한국 훈음 → 일본 음독 이어 듣기
 function afterFirst(c,fn){const t0=performance.now();sleep(300).then(()=>say(c)).then(r=>{if(r.played)fn();else setTimeout(fn,Math.max(0,1200-(performance.now()-t0)))})}
 function tone(seq,vol){if(SHOT||!ac)return;const t0=ac.currentTime+.01;for(const [f,st,du] of seq){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(vol,t0+st);g.gain.exponentialRampToValueAtTime(.0005,t0+st+du);o.connect(g).connect(ac.destination);o.start(t0+st);o.stop(t0+st+du+.02)}}
 const SFX={ok:()=>tone([[988,0,.07],[1319,.07,.08]],.05),ng:()=>tone([[147,0,.2]],.06),hi:()=>tone([[1319,0,.06],[1760,.06,.09]],.06),tick:()=>tone([[1760,0,.04]],.03)};
@@ -316,8 +318,9 @@ function card(c,i,n){
    kun?`<div><span class="lb">일본 훈독(뜻)</span><span class="jpf">${esc(kun)}</span></div>`:'',
    jw?`<div><span class="lb">일본 낱말</span><span class="jpf">${esc(jw.jp)}</span> <span class="jpf lb">${esc(jw.kana||'')}</span> = ${esc(jw.ko)}</div>`:''].join('');$('cJa').hidden=!(on||kun||jw);
   let d=false;const next=()=>{if(d)return;d=true;$('cGo').onclick=null;$('cBody').onclick=null;res()};
-  $('cSnd').onclick=e=>{e.stopPropagation();say(c)};$('cGo').onclick=next;$('cBody').onclick=()=>{if(!SHOT)next()};
-  if(!SHOT)afterFirst(c,()=>setTimeout(next,1500))})}   // h7 일본어 줄이 늘어 읽을 틈 0.5 → 1.5초(탭하면 바로)
+  const hl=on=>{const e=document.querySelector('#cJa .on');if(e)e.classList.toggle('play',on)};
+  $('cSnd').onclick=e=>{e.stopPropagation();sayKJ(c,hl)};$('cGo').onclick=next;$('cBody').onclick=()=>{if(!SHOT)next()};
+  if(!SHOT){const t0=performance.now();sleep(300).then(()=>sayKJ(c,hl)).then(r=>{if(d)return;setTimeout(next,r.played?1300:Math.max(0,2000-(performance.now()-t0)))})}})}   // h10 훈음 → 음독 소리 뒤 1.3초(탭하면 바로)   // h7 일본어 줄이 늘어 읽을 틈 0.5 → 1.5초(탭하면 바로)
 
 // ── 음독 짝 맞추기(h9): 왼쪽 한자(훈음) · 오른쪽 음독(한글 소리) — 틀려도 벌 없음 · 맞히면 규칙 한 줄
 function match(cs){
@@ -333,7 +336,7 @@ function match(cs){
    const a=lb[selL],b=rb[selR];
    if(okR){SFX.ok();vib(12);a.classList.add('ok');b.classList.add('ok');a.disabled=b.disabled=true;
     $('mRule').innerHTML=`<span class="hj">${esc(c.k)}</span> ${esc(c.eum)} → <span class="jpf">${esc(jaOn(c))}</span> (${esc(KR(jaOn(c)))})`+(ruleOf(c)?`<br><span class="lb">${esc(ruleOf(c))}</span>`:'');
-    say(c);clear();if(--left===0){setTimeout(res,SHOT?0:1400)}}
+    clear();const last=--left===0;sayKJ(c).then(()=>{if(last)setTimeout(res,SHOT?0:600)})}
    else{SFX.ng();vib([25,40,25]);a.classList.add('ng');b.classList.add('ng');setTimeout(()=>{a.classList.remove('ng');b.classList.remove('ng')},300);clear()}};
   lb.forEach((b,i)=>b.onclick=()=>{if(b.disabled)return;lb.forEach(x=>x.classList.remove('sel'));selL=i;b.classList.add('sel');tryPair()});
   rb.forEach((b,i)=>b.onclick=()=>{if(b.disabled)return;rb.forEach(x=>x.classList.remove('sel'));selR=i;b.classList.add('sel');tryPair()});
@@ -389,8 +392,8 @@ function ask(c,t,meta){
    judge(ok,meta,{c:c.id,t,ok,re:!!meta.re,fast:!!meta.fast,bonus:!!meta.bonus,n:O.opts.length,uniq:new Set(O.opts).size,ansIn:O.opts.filter(x=>x===O.ans).length,alt:t===1&&heStd(c)?O.opts.includes(he(c))&&O.opts.includes(heStd(c)):false});
    b.disabled=false;b.classList.add(ok?'ok':'ng');if(ok)popAt(b,G.streak>=2?G.streak+' 콤보!':'+1');else{const a=bs[O.opts.indexOf(O.ans)];a.disabled=false;a.classList.add('ans')}
    topBar(ok,'qBar','qCombo');if(SHOT)return;
-   if(ok){if(t!==2)say(c,120);await sleep(t===2?500:750);res(true)}   // 맞힘: ①은 소리 켜 두고 0.75초 뒤 넘김(소리는 이어 울림) · ②는 이미 들었으니 0.5초
-   else{await say(c,180);await sleep(1000);res(false)}})})}
+   if(ok){if(t===6)say(jc(c),120);else if(t!==2)say(c,120);await sleep(t===2?500:750);res(true)}   // 맞힘: ①은 소리 켜 두고 0.75초 뒤 넘김(소리는 이어 울림) · ②는 이미 들었으니 0.5초
+   else{await sleep(180);await (t===6?sayKJ(c):say(c));await sleep(1000);res(false)}})})}
 
 // ── 구 순서 놓기: 섞인 4글자를 들은 차례대로
 function order(g){
