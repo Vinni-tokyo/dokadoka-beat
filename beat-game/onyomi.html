@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache"><meta http-equiv="Pragma" content="no-cache">
+<title>도카도카 비트 · 음독 규칙 익히기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+/* 음독 규칙 익히기 1차 시제품(12-10 천자문 세션) — 「한국 음 → 일본 음독」 규칙을 배우고 처음 보는 글자로 짐작
+   근거: HANJA_BEST_GAME_2026-12-09 — 한국 음으로 일본 음독 짐작이 75~88% 들어맞음(가장 큰 무기) · pm 권고 B(12-10)
+   주소: onyomi.html?lesson=1..7 · 자료 hanja/onrule.json(cjm_day*.json 의 ja_rule) · 소리 hanja/audio/c*.mp3(한국 훈음) · j c*.mp3(일본 음독)
+   흐름: 규칙 카드(예 3개 · 한국 → 일본 소리 이어 듣기) → 8문제(① 합체: 앞소리 + 끝 조각 ② 소리 짐작: 음독 통째) → 결과
+   규칙 밖 글자(ㅕㅇ 인데 ウ 등)는 「규칙 밖」 표시로 함께 가르침 · 기록 localStorage dkbeat.onrule
+   장면 고정(점검용): ?shot=start|rule|qa|qb|qa_ok|result */
+:root{--ink:#2b1d2e;--panel:#4a3b52;--panel2:#3a2e42;--gold:#f2c94c;--txt:#fff4e0;--sub:#cbb8d6;--sky:#9be7ff;--bg:#1d1624;--go:#3f7a4a;--go2:#2f5e39;--ok:#3fae5a;--ng:#c8453c;
+ --topH:56px;--optH:64px;--optG:10px;--mainH:72px;--big:96px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overscroll-behavior:none;background:var(--bg)}
+body{color:var(--txt);font-family:"DotGothic16",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hj{font-family:"Noto Serif CJK KR","Noto Serif KR","Source Han Serif K","Batang",serif}
+.jpf{font-family:"Noto Sans CJK JP","Noto Sans JP",system-ui,sans-serif}
+[hidden]{display:none!important}
+button{font-family:inherit;font-size:15px;color:var(--txt);background:var(--panel);border:3px solid var(--ink);box-shadow:inset 0 -3px 0 var(--panel2);border-radius:10px;padding:6px 10px;cursor:pointer;min-height:44px;touch-action:manipulation}
+button.go{background:var(--go);color:#fff;box-shadow:inset 0 -3px 0 var(--go2)}
+button:disabled{opacity:.45;cursor:default}
+.sub{color:var(--sub);font-size:13px}
+#app{position:relative;width:100%;max-width:520px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;padding:0 16px calc(10px + env(safe-area-inset-bottom))}
+@media (max-height:700px){:root{--topH:48px;--optH:54px;--optG:8px;--mainH:60px;--big:76px}}
+.top{flex:none;height:var(--topH);display:flex;align-items:center;gap:8px}
+.top .x{flex:none;min-width:64px;height:40px;min-height:40px;padding:0 8px;font-size:15px}
+.bar{flex:1;height:12px;border-radius:6px;background:#ffffff18;overflow:hidden;min-width:40px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.ttl{font-size:15px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.mainb{flex:none;width:100%;min-height:var(--mainH);font-size:20px;margin-top:8px}
+.kr{font-size:13px;color:var(--sub)}
+/* 시작 */
+#start h1{font-weight:normal;font-size:22px;color:var(--gold);margin:4px 0}
+#stBody{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:6px 0}
+#stInfo{font-size:15px;line-height:1.55}#stInfo b{font-weight:normal;color:var(--gold)}
+#stList{display:flex;flex-direction:column;gap:8px}
+#stList button{display:flex;align-items:center;gap:10px;text-align:left;min-height:56px;padding:4px 12px}
+#stList .n{flex:none;width:28px;height:28px;border-radius:8px;background:#ffffff14;display:grid;place-items:center;font-size:14px}
+#stList .t{flex:1;min-width:0;font-size:17px}#stList .t small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+#stList .s{flex:none;font-size:13px;color:var(--gold)}
+#stList button.done .n{background:var(--go);color:#fff}
+/* 규칙 카드 */
+#rBody{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}
+#rT{font-size:30px;color:var(--gold)}
+#rSay{font-size:16px;line-height:1.6;text-align:left;background:#ffffff10;border-radius:10px;padding:10px 12px}
+#rEx{display:flex;flex-direction:column;gap:8px}
+#rEx div{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 8px;border-radius:10px;background:var(--panel2);border:3px solid var(--ink);transition:background .1s}
+#rEx div.play{background:#9be7ff33;border-color:var(--sky)}
+#rEx .hj{font-size:36px;line-height:1.1}#rEx .ko{font-size:20px}#rEx i{font-style:normal;color:var(--sub)}
+#rEx .jpf{font-size:24px;color:var(--sky)}#rEx .jpf b{font-weight:normal;color:var(--gold)}
+.foot{flex:none;display:flex;gap:8px;align-items:stretch;margin-top:6px}
+.snd{flex:none;width:72px;min-height:var(--mainH);font-size:24px;padding:0}
+.foot .mainb{flex:1;margin-top:0}
+/* 문제 */
+#qBody{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+#qType{position:absolute;top:6px;left:0;right:0;font-size:14px;color:var(--sub)}
+#qK{font-size:var(--big);line-height:1.05;color:#fff}
+#qKo{font-size:22px;color:var(--gold)}
+#qFuse{display:flex;align-items:center;gap:6px}
+#qFuse b{font-weight:normal;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:72px;height:72px;padding:0 10px;border-radius:12px;border:3px solid var(--ink);background:var(--panel2);font-size:34px;color:var(--sky)}
+#qFuse b.q{border-style:dashed;border-color:var(--gold);color:var(--gold)}
+#qFuse b.fill{background:var(--gold);color:var(--ink);border-style:solid;transform:scale(1.08);transition:transform .15s}
+#qFuse i{font-style:normal;font-size:26px;color:var(--sub)}
+#qFuse b.all{background:var(--txt);color:var(--ink);min-width:110px}
+#qSub{font-size:15px;color:var(--sub);min-height:44px;line-height:1.5}
+#qSub b{font-weight:normal;color:var(--txt)}#qSub .jpf{color:var(--sky)}
+.tag{display:inline-block;font-size:13px;border-radius:6px;padding:1px 6px;margin:2px;background:var(--gold);color:var(--ink)}
+.tag.out{background:#ff9b6b}
+#opts{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--optG);padding-top:8px}
+.opt{width:100%;height:calc(var(--optH) * 1.2);min-height:0;padding:0 8px;font-size:30px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s;overflow:hidden}
+.opt.ok{background:var(--ok);color:#fff;box-shadow:inset 0 -3px 0 #2b7a40;transform:scale(1.06)}
+.opt.ng{background:var(--ng);color:#fff;box-shadow:inset 0 -3px 0 #8a2a24;animation:shake .18s linear}
+.opt.ans{border-color:var(--ok);box-shadow:0 0 0 3px var(--ok)}
+@keyframes shake{0%,100%{translate:0}25%{translate:-6px}75%{translate:6px}}
+/* 결과 */
+#zBody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding-top:8px}
+#zBig{font-size:26px}#zBig b{font-weight:normal;color:var(--gold)}
+#zStar{font-size:34px;letter-spacing:4px}
+#zList{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+#zList span{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px;border-radius:8px;background:var(--panel2);font-size:15px}
+#zList span.miss{box-shadow:inset 0 0 0 2px var(--ng)}
+#zList .hj{font-size:22px}#zList .jpf{color:var(--sky)}
+#zRow{flex:none;display:flex;gap:8px;margin-top:8px}#zRow button{flex:1;min-height:48px;font-size:16px}
+</style></head><body>
+<div id="app">
+ <section id="start" class="scr" hidden>
+  <div class="top"><button class="x" id="sBack">← 천자문</button><span class="ttl">음독 규칙 익히기</span></div>
+  <h1>한국 음으로 일본 음독 짐작하기</h1>
+  <div id="stBody">
+   <div id="stInfo">한국 한자음을 알면 일본 음독을 <b>열에 여덟</b>은 짐작할 수 있어요. 받침이 어떻게 바뀌는지 규칙을 하나씩 익히고, 처음 보는 글자로 짐작해 봐요.</div>
+   <div id="stList"></div>
+  </div>
+ </section>
+ <section id="rule" class="scr" hidden>
+  <div class="top"><button class="x qx">× 그만</button><span class="ttl" id="rHead"></span></div>
+  <div id="rBody"><div id="rT"></div><div id="rSay"></div><div id="rEx"></div></div>
+  <div class="foot"><button class="snd" id="rSnd" aria-label="소리 다시">🔊</button><button class="mainb go" id="rGo">짐작해 보기 ▶</button></div>
+ </section>
+ <section id="quiz" class="scr" hidden>
+  <div class="top"><button class="x qx">× 그만</button><div class="bar"><i id="qBar"></i></div></div>
+  <div id="qBody"><div id="qType"></div><div id="qK" class="hj"></div><div id="qKo"></div><div id="qFuse" class="jpf"></div><div id="qSub"></div></div>
+  <div id="opts" class="jpf"></div>
+ </section>
+ <section id="result" class="scr" hidden>
+  <div class="top"><span class="ttl" id="zHead"></span></div>
+  <div id="zBody"><div id="zStar"></div><div id="zBig"></div><div class="sub" id="zNote"></div><div id="zList"></div></div>
+  <button class="mainb go" id="zGo"></button>
+  <div id="zRow"><button id="zAgain">↺ 다시 하기</button><button id="zMenu">📋 규칙 고르기</button></div>
+ </section>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const Q=new URLSearchParams(location.search),SHOT=Q.get('shot');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function show(id){for(const s of document.querySelectorAll('.scr'))s.hidden=s.id!==id}
+const ENDS=['ン','ウ','イ','ク','キ','ツ','チ'];
+const NQ=8;   // 한 판 문제 수
+
+// ── 가타카나 → 한글 소리(hanja.html h9 와 같은 표)
+const KR=(()=>{const m={};const row=(ks,hs)=>[...ks].forEach((k,i)=>m[k]=hs[i]);
+ row('アイウエオ','아이우에오');row('カキクケコ','카키쿠케코');row('ガギグゲゴ','가기구게고');row('サシスセソ','사시스세소');row('ザジズゼゾ','자지즈제조');
+ row('タチツテト','타치쓰테토');row('ダヂヅデド','다지즈데도');row('ナニヌネノ','나니누네노');row('ハヒフヘホ','하히후헤호');row('バビブベボ','바비부베보');
+ row('パピプペポ','파피푸페포');row('マミムメモ','마미무메모');row('ヤユヨ','야유요');row('ラリルレロ','라리루레로');row('ワヲ','와오');
+ const y={キ:'캬큐쿄',ギ:'갸규교',シ:'샤슈쇼',ジ:'자주조',チ:'차추초',ニ:'냐뉴뇨',ヒ:'햐휴효',ビ:'뱌뷰뵤',ピ:'퍄퓨표',ミ:'먀뮤묘',リ:'랴류료'};
+ const jong=(h,j)=>{if(!h)return h;const c=h.charCodeAt(h.length-1)-0xAC00;if(c<0||c>11171||c%28)return h;return h.slice(0,-1)+String.fromCharCode(0xAC00+c+j)};
+ return str=>{let o='';const a=[...str];for(let i=0;i<a.length;i++){const k=a[i],n=a[i+1];
+  if(n&&'ャュョ'.includes(n)&&y[k]){o+=y[k]['ャュョ'.indexOf(n)];i++;continue}
+  if(k==='ン'){const j=jong(o,4);o=j===o?o+'ㄴ':j;continue}
+  if(k==='ッ'){const j=jong(o,19);o=j===o?o+'ㅅ':j;continue}
+  o+=m[k]||k}return o}})();
+
+// ── 소리(한국 훈음 c*.mp3 → 일본 음독 jc*.mp3)
+let ac=null;const BUF={};
+function unlock(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume()}
+document.addEventListener('pointerdown',unlock,{capture:true});
+function loadBuf(u){if(SHOT||!ac)return Promise.resolve(null);if(BUF[u])return BUF[u];
+ return BUF[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>ac.decodeAudioData(b,res,rej))).catch(()=>{delete BUF[u];return null})}
+let cur=null;
+async function play(u){const b=await loadBuf(u);if(!b||!ac)return false;try{cur&&cur.stop()}catch(e){}
+ const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);cur=s;s.start();await sleep(b.duration*1000+60);return true}
+const kU=it=>`hanja/audio/${it.id}.mp3`,jU=it=>`hanja/audio/j${it.id}.mp3`;
+async function sayKJ(it,onJa){const a=await play(kU(it));await sleep(a?200:0);if(onJa)onJa(true);const b=await play(jU(it));if(onJa)onJa(false);return a||b}
+function tone(seq,vol){if(SHOT||!ac)return;const t0=ac.currentTime+.01;for(const [f,st,du] of seq){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(vol,t0+st);g.gain.exponentialRampToValueAtTime(.0005,t0+st+du);o.connect(g);g.connect(ac.destination);o.start(t0+st);o.stop(t0+st+du+.02)}}
+const SFX={ok:()=>tone([[988,0,.07],[1319,.07,.08]],.05),ng:()=>tone([[147,0,.2]],.06),fuse:()=>tone([[660,0,.05],[880,.05,.05],[1320,.1,.1]],.05)};
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+
+// ── 기록
+const KEY='dkbeat.onrule';let REC={v:1,best:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.v===1)REC=r}catch(e){}
+const save=()=>{if(SHOT)return;try{localStorage.setItem(KEY,JSON.stringify(REC))}catch(e){}};
+
+// ── 자료 · 규칙 밖 판정(ㅇ: ㅓㅇ·ㅕㅇ → イ · ㄱ: ㅓㄱ·ㅕㄱ → キ · ㄹ: チ 는 몇 글자뿐)
+let DATA=null,LS=[],L=null;
+const V='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',vow=s=>{const c=s.charCodeAt(0)-0xAC00;return c>=0&&c<11172?V[(c/28|0)%21]:''};
+function note(lid,it){const v=vow(it.eum),eo='ㅓㅕ'.includes(v);
+ if(lid===2)return it.end==='イ'?(eo?`${it.eum} 은 ㅕㅇ·ㅓㅇ → イ`:'규칙 밖: ㅓㅇ·ㅕㅇ 이 아닌데 イ'):(eo?'규칙 밖: ㅓㅇ·ㅕㅇ 인데 ウ':`${it.eum} → ウ`);
+ if(lid===3)return it.end==='キ'?(eo?'ㅓㄱ·ㅕㄱ → キ':'규칙 밖: ㅓㄱ·ㅕㄱ 이 아닌데 キ'):(eo?'규칙 밖: ㅓㄱ·ㅕㄱ 인데 ク':'ㄱ 받침 → ク');
+ if(lid===4)return it.end==='チ'?'몇 안 되는 チ 글자':'ㄹ 받침 → ツ';
+ if(lid===1)return (it.eum.charCodeAt(0)-0xAC00)%28===16?'ㅁ 받침도 ン':'ㄴ 받침 → ン';
+ if(lid===5)return 'ㅂ 받침 → ウ';return ''}
+const isOut=s=>s.startsWith('규칙 밖');
+const lessonOf=it=>LS.find(l=>l.items.includes(it));
+
+// 7판 = 1~5판 글자를 섞어서(합체만)
+function lessonList(){return [...LS,{id:7,t:'섞어서 짐작하기',say:'지금까지 배운 받침 규칙을 섞어서 처음 보는 글자로 짐작해요.',ends:ENDS,items:LS.slice(0,5).flatMap(l=>l.items),mix:true}]}
+
+// ── 시작
+function openStart(){
+ show('start');const box=$('stList');box.innerHTML='';
+ for(const l of lessonList()){const b=document.createElement('button'),best=REC.best[l.id];
+  if(best!=null&&best>=6)b.classList.add('done');
+  b.innerHTML=`<span class="n">${l.id}</span><span class="t">${esc(l.t)}<small>${l.mix?'1~5 섞어서':`천자문 ${l.items.length}자`}</small></span><span class="s">${best!=null?`최고 ${best}/${NQ}`:''}</span>`;
+  b.onclick=()=>{location.href=`onyomi.html?lesson=${l.id}`};box.appendChild(b)}
+ $('sBack').onclick=()=>{location.href='hanja.html'}}
+
+// ── 규칙 카드
+function pickEx(l){   // 끝 소리가 둘인 규칙은 둘 다 보이게 · 규칙 카드에는 규칙대로인 글자만(京 경 → キョウ 같은 규칙 밖은 문제에서)
+ if(l.mix)return shuffle(LS.slice(0,5).map(x=>shuffle(x.items.filter(y=>!isOut(note(x.id,y))))[0])).slice(0,3);
+ const by={};for(const it of shuffle(l.items.filter(x=>!isOut(note(l.id,x))))){const k=it.end||'';(by[k]=by[k]||[]).push(it)}
+ const ks=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);
+ return ks.length>1?[by[ks[0]][0],by[ks[0]][1],by[ks[1]][0]].filter(Boolean):by[ks[0]].slice(0,3)}
+let EX=[],RID=0;
+function rule(){
+ return new Promise(res=>{
+  show('rule');$('rHead').textContent=`${L.id}판 · 규칙 카드`;$('rT').textContent=L.t;$('rSay').textContent=L.say;
+  EX=pickEx(L);
+  $('rEx').innerHTML=EX.map(it=>{const on=it.end?`${esc(it.body)}<b>${esc(it.end)}</b>`:esc(it.on);
+   return `<div><span class="hj">${esc(it.k)}</span><span class="ko">${esc(it.eum)}</span><i>→</i><span class="jpf">${on}</span><span class="kr">(${esc(KR(it.on))})</span></div>`}).join('');
+  const rows=[...$('rEx').children];
+  const playAll=async()=>{const my=++RID;for(let i=0;i<EX.length;i++){if(my!==RID)return;rows.forEach((r,j)=>r.classList.toggle('play',j===i));await sayKJ(EX[i]);await sleep(300)}rows.forEach(r=>r.classList.remove('play'))};
+  $('rSnd').onclick=()=>{unlock();playAll()};
+  $('rGo').onclick=()=>{RID++;res()};
+  if(!SHOT)sleep(400).then(playAll)})}
+
+// ── 문제
+let G=null;
+function buildQs(){
+ const pool=shuffle(L.items.filter(it=>!EX.includes(it)));const qs=[];
+ for(let i=0;i<NQ&&i<pool.length;i++){const it=pool[i];
+  const t=L.ends.length===0?'b':L.mix?'a':(i%3===2?'b':'a');   // 1~5판 = 합체 위주(3개 중 2개) · 6판 = 소리 짐작만 · 7판 = 합체만
+  qs.push({it,t})}
+ return qs}
+function optsFor(q){
+ const it=q.it;
+ if(q.t==='a'){   // 끝 조각: 이 판의 끝 소리 + 나머지에서 채움
+  const pool=[...L.ends.filter(e=>e!==it.end),...shuffle(ENDS.filter(e=>!L.ends.includes(e)))];
+  return {ans:it.end,opts:shuffle([it.end,...pool.slice(0,3)])}}
+ // 소리 짐작: 같은 판 다른 글자 음독(같은 끝 소리 먼저 → 앞소리를 보게)
+ const same=shuffle(L.items.filter(x=>x.on!==it.on&&x.end===it.end).map(x=>x.on)),other=shuffle(L.items.filter(x=>x.on!==it.on).map(x=>x.on));
+ const dis=[...new Set([...same.slice(0,2),...other])].filter(x=>x!==it.on).slice(0,3);
+ return {ans:it.on,opts:shuffle([it.on,...dis])}}
+function ask(q,i,n){
+ return new Promise(res=>{
+  show('quiz');$('qBar').style.width=(i/n*100)+'%';const it=q.it,O=optsFor(q);window.HO.cur={t:q.t,ans:O.ans,opts:O.opts,id:it.id};
+  $('qType').textContent=(q.re?'다시 · ':'')+(q.t==='a'?'합체: 앞소리 + 끝 조각':'소리 짐작: 일본 음독은?');
+  $('qK').textContent=it.k;$('qKo').textContent=`${it.hun} ${it.eum}`;
+  const F=$('qFuse');
+  if(q.t==='a'){F.hidden=false;F.innerHTML=`<b>${esc(it.body)}</b><i>+</i><b class="q" id="qSlot">?</b>`;$('qSub').innerHTML=`<b>${esc(it.eum)}</b> 의 받침이 일본어로 어떻게 될까요?`}
+  else{F.hidden=true;F.innerHTML='';$('qSub').innerHTML=`처음 보는 글자라도 <b>${esc(it.eum)}</b> 소리로 짐작해요`}
+  const box=$('opts');box.innerHTML='';
+  const bs=O.opts.map(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x;b.disabled=true;box.appendChild(b);return b});
+  if(!SHOT)play(kU(it));
+  setTimeout(()=>bs.forEach(b=>b.disabled=false),SHOT?0:350);
+  let done=false;
+  bs.forEach((b,k)=>b.onclick=async()=>{
+   if(done||b.disabled)return;done=true;bs.forEach(x=>x.disabled=true);const ok=O.opts[k]===O.ans;
+   b.disabled=false;b.classList.add(ok?'ok':'ng');if(!ok){const a=bs[O.opts.indexOf(O.ans)];a.disabled=false;a.classList.add('ans');SFX.ng();vib([25,40,25])}else{SFX.ok();vib(12)}
+   reveal(q,ok);
+   if(SHOT)return;
+   await sleep(200);await play(jU(it));await sleep(ok?700:1300);res(ok)})})}
+function reveal(q,ok){   // 합체 칸을 채우고 · 한글 소리 · 규칙 설명(규칙 밖이면 따로 표시)
+ const it=q.it,lid=(lessonOf(it)||L).id,nt=note(lid,it);
+ if(q.t==='a'){const F=$('qFuse');F.innerHTML=`<b class="all">${esc(it.on)}</b>`;if(ok)SFX.fuse()}
+ $('qSub').innerHTML=`<span class="hj">${esc(it.k)}</span> <b>${esc(it.eum)}</b> → <span class="jpf">${esc(it.on)}</span> (${esc(KR(it.on))})`+(nt?`<br><span class="tag${isOut(nt)?' out':''}">${esc(nt)}</span>`:'')}
+
+// ── 한 판
+async function run(){
+ await rule();
+ const qs=buildQs(),n=qs.length;G={first:0,ok:0,seen:[],miss:new Set()};let i=0;const again=[];
+ for(const q of qs){const ok=await ask(q,i++,n+again.length);G.first++;if(ok)G.ok++;else{G.miss.add(q.it);if(again.length<3)again.push({...q,re:true})}G.seen.push(q.it)}
+ for(const q of again){await ask(q,i++,n+again.length)}
+ finish()}
+function finish(){
+ const prev=REC.best[L.id];if(prev==null||G.ok>prev)REC.best[L.id]=G.ok;save();
+ show('result');$('zHead').textContent=`${L.id}판 · ${L.t} · 결과`;
+ const st=G.ok>=NQ?3:G.ok>=6?2:G.ok>=4?1:0;$('zStar').textContent='★'.repeat(st)+'☆'.repeat(3-st);
+ $('zBig').innerHTML=`처음 짐작 <b>${G.ok}/${G.first}</b>`;
+ $('zNote').textContent=st>=2?'규칙이 몸에 붙었어요! 처음 보는 글자도 이렇게 짐작해요.':'규칙 카드를 한 번 더 보고 다시 해 봐요. 틀린 글자는 빨간 테두리예요.';
+ $('zList').innerHTML=G.seen.map(it=>`<span class="${G.miss.has(it)?'miss':''}"><span class="hj">${esc(it.k)}</span>${esc(it.eum)} → <span class="jpf">${esc(it.on)}</span></span>`).join('');
+ const all=lessonList(),nx=all.find(l=>l.id===L.id+1),go=$('zGo');
+ if(nx){go.textContent=`다음 규칙 · ${nx.t} ▶`;go.onclick=()=>{location.href=`onyomi.html?lesson=${nx.id}`}}
+ else{go.textContent='천자문 카드로 ▶';go.onclick=()=>{location.href='hanja.html'}}
+ $('zAgain').onclick=()=>{location.href=`onyomi.html?lesson=${L.id}`};$('zMenu').onclick=()=>{location.href='onyomi.html'};
+ window.HO.result={ok:G.ok,first:G.first,lesson:L.id}}
+for(const b of document.querySelectorAll('.qx'))b.onclick=()=>{RID++;location.href='onyomi.html'};
+window.HO={cur:null,result:null};
+
+// ── 장면 고정(점검용)
+function shotScene(s){
+ if(s==='start')return openStart();
+ L=L||lessonList()[0];EX=pickEx(L);
+ if(s==='rule')return rule();
+ const it=L.items.find(x=>!EX.includes(x)),q={it,t:s==='qb'?'b':'a'};
+ if(s==='qa'||s==='qb')return ask(q,2,NQ);
+ if(s==='qa_ok'){ask(q,2,NQ);const O=window.HO.cur;const b=[...document.querySelectorAll('#opts .opt')][O.opts.indexOf(O.ans)];b.disabled=false;b.click();return}
+ if(s==='result'){G={first:8,ok:6,seen:L.items.slice(0,8),miss:new Set([L.items[1],L.items[5]])};return finish()}}
+
+fetch('hanja/onrule.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ DATA=d;LS=d.lessons;const id=+Q.get('lesson');L=lessonList().find(l=>l.id===id)||null;
+ if(SHOT){if(!L&&SHOT!=='start')L=lessonList()[+(Q.get('l')||1)-1];return shotScene(SHOT)}
+ if(L)run();else openStart()
+}).catch(()=>{$('app').innerHTML='<p style="padding:24px">자료를 불러오지 못했어요. <a href="hanja.html" style="color:#f2c94c">천자문으로 ▶</a></p>'});
+</script>
+</body></html>
