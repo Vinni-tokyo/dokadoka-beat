@@ -12,7 +12,8 @@ html,body{margin:0}
 body{background:#1d1624;color:var(--txt);font-family:"DotGothic16",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
 main{max-width:560px;margin:0 auto;padding:12px 14px calc(28px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:#1d1624;padding:8px 0;z-index:2}
-header a{color:var(--txt);text-decoration:none;border:3px solid var(--ink);background:var(--panel);border-radius:10px;padding:6px 10px;box-shadow:inset 0 -3px 0 var(--panel2)}
+header a.home{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--txt);text-decoration:none;border:3px solid var(--ink);background:var(--panel);border-radius:10px;box-shadow:inset 0 -3px 0 var(--panel2)}
+header h1{flex:1;text-align:center;font-size:17px;padding-right:44px}
 h1{font-size:20px;margin:0;color:var(--gold)}
 h2{font-size:18px;color:var(--gold);margin:26px 0 8px;border-bottom:2px solid var(--panel);padding-bottom:4px}
 h3{font-size:16px;margin:16px 0 4px}
@@ -37,7 +38,7 @@ a.try{display:inline-block;color:#fff;text-decoration:none;background:#3f7a4a;bo
 @media (max-width:380px){.row{flex-direction:column}.row img{width:100%;max-width:260px}}
 </style></head>
 <body><main>
-<header><a href="home.html">← 홈</a><h1>배드민턴 대화 놀이 · 노는 법</h1></header>
+<header><a class="home" href="home.html" aria-label="홈">⌂</a><h1>배드민턴 대화 놀이 · 노는 법</h1></header>
 
 <p class="lead">상대가 일본어로 말하며 셔틀콕을 보내면, 나도 박자에 맞춰 받아 치며 대답해요. 치는 순간마다 소리 내어 따라 말하는 것이 이 놀이의 핵심이에요.</p>
 
