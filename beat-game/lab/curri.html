@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>여정 보여 주기 시안</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+/* 시안(앱 세션 · 12-10): 커리큘럼을 보여 주는 세 방법 — 길(한 줄 길 · 장 간판) · 단계 지도(N5~N1 이야기) · 홈 맛보기(지금 자리 다섯 칸)
+   진짜 장 이름·곡 수·표현은 journey_map*.json · phrases_bank_n5_n3.json 에서 읽고, 진도는 가짜(장 3 · 5/8곡) · ?tab=path|map|home */
+:root{--ink:#2b1d2e;--panel:#4a3b52;--panel2:#3a2e42;--gold:#f2c94c;--txt:#fff4e0;--sub:#cbb8d6;--bg:#1d1624;--go:#3f7a4a;--go2:#2f5e39;--dim:#5b4d63}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:"DotGothic16",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:520px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+#top{flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px 6px}
+#top a{color:inherit;text-decoration:none;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;background:#ffffff14;font-size:18px}
+#top b{flex:1;font-weight:normal;font-size:19px;color:var(--gold)}
+#top small{color:var(--sub);font-size:12px}
+#tabs{flex:none;display:flex;gap:6px;padding:0 12px 8px}
+#tabs button{flex:1;font:inherit;font-size:14px;color:var(--txt);background:var(--panel);border:3px solid var(--ink);border-radius:10px;padding:8px 4px;box-shadow:inset 0 -3px 0 var(--panel2)}
+#tabs button.on{background:#7a5a2a;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 2px var(--gold)}
+#note{flex:none;margin:0 12px 8px;padding:6px 10px;border-radius:8px;background:#f2c94c14;color:var(--sub);font-size:12px;line-height:1.5}
+#note b{color:var(--gold);font-weight:normal}
+.view{flex:1;overflow-y:auto;overflow-x:hidden;display:none;padding-bottom:96px}
+.view.on{display:block}
+#foot{position:absolute;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#1d162400,var(--bg) 30%)}
+#go{width:100%;font:inherit;color:#fff;background:var(--go);border:3px solid var(--ink);border-radius:14px;box-shadow:inset 0 -4px 0 var(--go2);padding:10px;font-size:20px;line-height:1.2}
+#go small{display:block;font-size:12px;opacity:.85}
+/* 길 */
+.ch{margin:10px 12px 0}
+.ban{position:sticky;top:0;z-index:5;border:3px solid var(--ink);border-radius:14px;padding:10px 12px;background:var(--panel);display:flex;gap:10px;align-items:center}
+.ban .t{flex:1;min-width:0}
+.ban .t b{display:block;font-weight:normal;font-size:17px}
+.ban .t span{display:block;color:var(--sub);font-size:12px;margin-top:3px;line-height:1.45}
+.ban .bk{flex:none;width:52px;height:52px;border-radius:12px;border:3px solid var(--ink);background:#ffffff14;font:inherit;color:var(--txt);font-size:11px;line-height:1.2}
+.ban .bk i{display:block;font-style:normal;font-size:20px}
+.ch.now .ban{background:#6b4f2a;box-shadow:0 0 0 2px var(--gold)}
+.ch.done .ban{background:var(--panel2)}
+.ch.lock .ban{background:#2a2231;color:#9d8fa6}
+.ch.lock .ban .t span{color:#7d7087}
+.stars{color:var(--gold);font-size:13px;white-space:nowrap}
+.fold{display:block;width:100%;margin-top:6px;font:inherit;font-size:12px;color:var(--sub);background:none;border:0;padding:4px}
+.path{position:relative;padding:8px 0 4px}
+.sg{text-align:center;color:var(--sub);font-size:12px;margin:12px 0 4px}
+.sg b{font-weight:normal;color:var(--txt)}
+.node{position:relative;width:60px;height:56px;margin:6px auto;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-size:18px;background:var(--dim);box-shadow:inset 0 -5px 0 #00000033;transition:transform .2s}
+.node.ok{background:var(--gold);color:var(--ink)}
+.node.cp::after{content:'⚑';position:absolute;right:-16px;top:-6px;font-size:14px;color:var(--gold)}
+.node.cur{width:76px;height:70px;background:#ffd970;color:var(--ink);box-shadow:inset 0 -6px 0 #c99a2e,0 0 0 4px #f2c94c55;animation:bob 1.1s ease-in-out infinite}
+.node.cur .tag{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:var(--txt);color:var(--ink);border:3px solid var(--ink);border-radius:8px;padding:2px 8px;font-size:13px;white-space:nowrap}
+.node.boss{width:72px;height:64px;border-radius:16px;font-size:24px;background:#6a4a8a}
+.node.boss.ok{background:var(--gold)}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.end{margin:14px 12px 0;border:3px dashed #f2c94c88;border-radius:14px;padding:12px;text-align:center;color:var(--gold)}
+.end span{display:block;color:var(--sub);font-size:12px;margin-top:4px}
+/* 단계 지도 */
+.lv{position:relative;margin:0 12px;padding:12px 12px 12px 58px;border:3px solid var(--ink);border-radius:16px;background:var(--panel)}
+.lv + .road{height:22px;margin-left:44px;border-left:4px dotted #f2c94c66}
+.lv .badge{position:absolute;left:10px;top:12px;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;background:var(--dim);font-size:13px}
+.lv.now{background:#6b4f2a;box-shadow:0 0 0 2px var(--gold)}
+.lv.now .badge{background:var(--gold);color:var(--ink)}
+.lv b{display:block;font-weight:normal;font-size:18px}
+.lv .sub{color:var(--sub);font-size:12px;margin-top:2px}
+.lv .bar{height:8px;border-radius:4px;background:#00000044;margin:8px 0 6px;overflow:hidden}
+.lv .bar i{display:block;height:100%;background:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chips span{font-size:11px;padding:2px 6px;border-radius:6px;background:#00000033;color:var(--sub)}
+.chips span.ok{background:#f2c94c33;color:var(--gold)}
+.chips span.cur{background:var(--gold);color:var(--ink)}
+.lv .goal{margin-top:8px;font-size:12px;line-height:1.5;color:var(--txt)}
+.lv .goal::before{content:'이 단계를 마치면 · ';color:var(--gold)}
+/* 홈 맛보기 */
+.hm{margin:6px 12px;border:3px solid var(--ink);border-radius:16px;background:#ffffff08;padding:12px}
+.hm h3{margin:0 0 8px;font-weight:normal;font-size:13px;color:var(--sub)}
+.mini{display:flex;align-items:center;gap:0;margin:6px 0 10px}
+.mini i{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid var(--ink);background:var(--dim);display:grid;place-items:center;font-style:normal;font-size:12px}
+.mini i.ok{background:var(--gold);color:var(--ink)}
+.mini i.cur{width:36px;height:36px;background:#ffd970;color:var(--ink);box-shadow:0 0 0 3px #f2c94c55}
+.mini i.boss{border-radius:8px}
+.mini em{flex:1;height:4px;background:#ffffff22}
+.mini em.ok{background:var(--gold)}
+.hmrow{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+.hmrow b{font-weight:normal;color:var(--txt);font-size:15px}
+.cando{margin-top:8px;font-size:12px;color:var(--sub);line-height:1.5}
+.cando b{font-weight:normal;color:var(--gold)}
+/* 표현 쪽지 */
+#sheet{position:absolute;inset:0;z-index:30;background:#000a;display:none;align-items:flex-end}
+#sheet.on{display:flex}
+#sheet .in{width:100%;max-height:78%;overflow-y:auto;background:var(--panel2);border-top:3px solid var(--gold);border-radius:18px 18px 0 0;padding:14px 14px 24px}
+#sheet h4{margin:0 0 2px;font-weight:normal;font-size:17px;color:var(--gold)}
+#sheet .s{color:var(--sub);font-size:12px;margin-bottom:8px}
+.ph{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #ffffff12}
+.ph i{flex:none;width:12px;height:16px;margin-top:3px;border-radius:3px;background:#ffffff22;font-style:normal}
+.ph i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.ph div{flex:1;font-size:14px}
+.ph small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
+.ph.off div{color:#8f8299}
+</style></head><body><div id="app">
+<div id="top"><a href="../home.html" aria-label="홈">⌂</a><b>여정 보여 주기 · 시안</b><small>N5</small></div>
+<div id="tabs"><button data-t="path" class="on">① 길</button><button data-t="map">② 단계 지도</button><button data-t="home">③ 홈 맛보기</button></div>
+<div id="note"></div>
+<div class="view on" id="v_path"></div>
+<div class="view" id="v_map"></div>
+<div class="view" id="v_home"></div>
+<div id="foot"><button id="go">▶ 이어 가기<small id="goS"></small></button></div>
+<div id="sheet"><div class="in" id="shIn"></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NOTE={path:'<b>듀오링고식 한 줄 길</b> · 곡 하나 = 동그라미 하나 · 장마다 「이 장을 마치면 할 수 있는 말」 간판이 위에 붙어 따라와요 · 끝낸 장은 접히고 지금 장만 펼쳐요 · 📖 를 누르면 이 장 표현',
+ map:'<b>버수·바벨식 단계 개요</b> + 게임 세계 지도 · N5→N1 다섯 단계를 이야기 하나씩으로 · 단계마다 장 이름 쪽지와 「마치면 할 수 있는 것」',
+ home:'<b>홈에서 바로 보이게</b> · 지금 하는 장의 다섯 칸 길과 다음 할 수 있게 될 말 한 줄을 「오늘의 여정」 단추 위에 · 누르면 ① 길로'};
+// 가짜 진도: 장 1·2 끝(★2·★1) · 장 3 첫 판 4곡 끝(5곡째부터) · 표현 등불은 끝낸 곡만
+const P={ch:2,st:0,song:4,stars:[2,1]};
+let MAPS=[],BANK={},CH=[];
+async function load(){
+  const fs=['journey_map.json','journey_map_n4.json','journey_map_n3.json','journey_map_n2.json','journey_map_n1.json'];
+  MAPS=await Promise.all(fs.map(f=>fetch('../'+f).then(r=>r.json())));
+  const b=await fetch('../phrases_bank_n5_n3.json').then(r=>r.json());
+  for(const x of b){(BANK[x.set_id]=BANK[x.set_id]||{title:x.title_ko,story:x.story_ko,list:[]}).list.push(x)}
+  for(const k in BANK)BANK[k].list.sort((a,b)=>a.order-b.order);
+  CH=MAPS[0].chapters.map((c,i)=>({i,name:c.name,stages:c.stages.map(s=>BANK[s]||{title:s,story:'',list:[]})}));
+  drawPath();drawMap();drawHome();
+  const q=(location.search.match(/tab=(\w+)/)||[])[1];tab(q||'path');
+}
+const state=(ci,si,k)=>ci<P.ch||(ci==P.ch&&(si<P.st||(si==P.st&&k<P.song)))?'ok':(ci==P.ch&&si==P.st&&k==P.song?'cur':'');
+const canDo=c=>c.stages.map(s=>s.story.split(':')[0]).join(' · ');
+const nPh=c=>c.stages.reduce((a,s)=>a+s.list.length,0);
+function drawPath(){
+  let h='';
+  for(const c of CH){
+    const cls=c.i<P.ch?'done':c.i==P.ch?'now':'lock';
+    const right=c.i<P.ch?`<span class="stars">${'★'.repeat(P.stars[c.i])}${'☆'.repeat(3-P.stars[c.i])}</span>`:`<button class="bk" data-c="${c.i}"><i>📖</i>표현 ${nPh(c)}</button>`;
+    h+=`<div class="ch ${cls}" id="ch${c.i}"><div class="ban"><div class="t"><b>장 ${c.i+1} · ${esc(c.name)}</b><span>${c.i<P.ch?'다 했어요 · ':'마치면 · '}${esc(canDo(c))}</span></div>${right}</div>`;
+    const body=pathBody(c);
+    h+=c.i<P.ch?`<button class="fold" data-f="${c.i}">▾ 펼쳐 보기 · ${nPh(c)}곡 + 보스</button><div class="path" id="pb${c.i}" hidden>${body}</div>`:`<div class="path">${body}</div>`;
+    h+='</div>';
+  }
+  h+=`<div class="end">👑 종장 · ${esc(MAPS[0].rboss.title)}<span>장 7 까지 마치면 열려요 · ${MAPS[0].rboss.n}곡 이어 치기</span></div>`;
+  $('v_path').innerHTML=h;
+  const cur=CH[P.ch].stages[P.st];$('goS').textContent=`장 ${P.ch+1} · ${cur.title} · ${P.song+1}/${cur.list.length}곡부터`;
+}
+function pathBody(c){
+  let h='',n=0;const X=[0,38,60,38,0,-38,-60,-38];
+  c.stages.forEach((s,si)=>{
+    h+=`<div class="sg"><b>${esc(s.title)}</b> · ${s.list.length}곡</div>`;
+    s.list.forEach((p,k)=>{const st=state(c.i,si,k),cp=k==Math.floor(s.list.length/2)-1?' cp':'';
+      h+=`<div class="node ${st}${cp}" style="left:${X[n++%8]}px" title="${esc(p.ko_short)}">${st=='ok'?'✓':st=='cur'?'▶<span class="tag">여기부터</span>':'♪'}</div>`});
+  });
+  const bok=c.i<P.ch;
+  h+=`<div class="sg"><b>보스 곡</b> · 이 장 표현 5개 이어 치기</div><div class="node boss${bok?' ok':''}" style="left:0">👑</div>`;
+  return h;
+}
+function drawMap(){
+  const can=['처음 만난 사람과 인사하고, 가게·식당·역에서 필요한 말을 할 수 있어요','회사·병원·쇼핑에서 부탁하고 사과하고 비교할 수 있어요','이야기를 이어 가며 조건·이유·느낌을 말할 수 있어요','메일·전화 경어와 회의 의견을 말할 수 있어요','연설·협상·발표에서 격식 있게 말할 수 있어요'];
+  let h='';
+  MAPS.forEach((m,li)=>{
+    const now=li==0,done=now?P.ch:0,tot=m.chapters.length;
+    const chips=m.chapters.map((c,i)=>`<span class="${now&&i<P.ch?'ok':now&&i==P.ch?'cur':''}">${i+1} ${esc(c.name)}</span>`).join('');
+    h+=`${li?'<div class="road"></div>':''}<div class="lv${now?' now':''}"><div class="badge">${m.region}</div><b>${esc(m.rboss.title)}</b><div class="sub">${m.region} · ${tot}장 + 종장${now?' · 지금 여기':''}</div><div class="bar"><i style="width:${Math.round(done/tot*100)}%"></i></div><div class="sub">장 ${done}/${tot}</div><div class="chips">${chips}</div><div class="goal">${can[li]}</div></div>`;
+  });
+  $('v_map').innerHTML=h;
+}
+function drawHome(){
+  const c=CH[P.ch],s=c.stages[P.st];
+  let mini='',first=true;
+  const cells=[...s.list.map((p,k)=>state(c.i,P.st,k))];
+  const win=cells.slice(Math.max(0,P.song-2),Math.max(0,P.song-2)+5);
+  win.forEach((st,i)=>{mini+=`${first?'':`<em class="${st?'ok':''}"></em>`}<i class="${st}">${st=='ok'?'✓':st=='cur'?'▶':'♪'}</i>`;first=false});
+  mini+=`<em></em><i class="boss">👑</i>`;
+  $('v_home').innerHTML=`<div class="hm"><h3>지금 홈 맨 아래(그대로)</h3><div class="hmrow"><b>▶ 오늘의 여정</b><span>장 ${c.i+1} · ${esc(c.name)} · ${P.song}/${s.list.length}곡</span></div></div>
+  <div class="hm" style="border-color:var(--gold)"><h3>시안 · 단추 위에 다섯 칸 길</h3><div class="hmrow"><b>장 ${c.i+1} · ${esc(c.name)}</b><span>${P.song}/${s.list.length}곡 · 장 ${c.i+1}/7</span></div><div class="mini">${mini}</div>
+  <div class="cando">다음에 할 수 있게 될 말 · <b>「${esc(s.list[P.song].ko_short)}」</b></div></div>
+  <div class="hm"><h3>왜</h3><div class="cando">지금 홈은 「장 · 곡 수」 글 한 줄뿐이라 어디까지 왔고 다음에 무엇을 배우는지 안 보여요. 듀오링고·버수 모두 첫 화면에서 길과 다음 목표를 보여 줘요.</div></div>`;
+}
+function tab(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id=='v_'+t));$('note').innerHTML=NOTE[t];
+  if(t=='path')requestAnimationFrame(()=>{const n=document.querySelector('.node.cur');if(n)n.scrollIntoView({block:'center'})})}
+function sheet(ci){const c=CH[ci];let h=`<h4>장 ${ci+1} · ${esc(c.name)}</h4><div class="s">이 장을 마치면 할 수 있는 말 ${nPh(c)}개 · 불 켜진 건 이미 친 곡</div>`;
+  c.stages.forEach((s,si)=>{h+=`<div class="s" style="margin-top:10px">${esc(s.title)}</div>`;s.list.forEach((p,k)=>{const on=state(ci,si,k)=='ok';h+=`<div class="ph${on?'':' off'}"><i class="${on?'on':''}"></i><div>${esc(p.ko_short)}<small>${esc(p.text)}</small></div></div>`})});
+  $('shIn').innerHTML=h;$('sheet').classList.add('on')}
+document.addEventListener('click',e=>{const b=e.target.closest('button,#sheet');if(!b)return;
+  if(b.id=='sheet'){if(e.target.id=='sheet')b.classList.remove('on');return}
+  if(b.dataset.t)tab(b.dataset.t);else if(b.dataset.c)sheet(+b.dataset.c);else if(b.dataset.f){const p=$('pb'+b.dataset.f);p.hidden=!p.hidden;b.textContent=(p.hidden?'▾ 펼쳐 보기':'▴ 접기')}
+  else if(b.id=='go')tab('path')});
+load();
+</script></body></html>
