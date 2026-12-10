@@ -107,7 +107,7 @@ button.on{background:#7a5a2a;color:#fff;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 
 #modes #duoM{border:3px solid var(--gold);background:#f2c94c1a}#modes #duoM .mi{background:#f2c94c33}#modes #duoM i{font-style:normal;font-size:11px;color:#1d1624;background:var(--gold);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 #tiles{display:flex;gap:var(--gap)}#tiles button{flex:1;min-width:0;height:var(--mH);min-height:0;padding:2px 4px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;border-radius:12px}
 #tiles .mi{width:28px;height:28px;font-size:17px}#tiles b{font-weight:normal;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:380px){#tiles button{flex-direction:column;gap:0}#tiles .mi{width:auto;height:auto;background:none;font-size:16px}#tiles b{font-size:13px}}
+#tiles button{flex-direction:column;gap:0}#tiles .mi{width:auto;height:auto;background:none;font-size:16px}#tiles b{font-size:13px;max-width:100%}   /* h54 칸 넷(천자문 더함) — 그림 위 · 이름 아래를 모든 너비에서(옛 380px 이하 꼴) */
 @media (max-height:639px){#modes .t small{display:none}#modes .mi{width:30px;height:30px;font-size:17px}#modes .t b{font-size:15px}}
 #gobar{flex:none;padding:var(--gap) 0 calc(8px + env(safe-area-inset-bottom))}
 #go,#frGo{width:100%;height:var(--goH);min-height:var(--goH);border-radius:14px;background:var(--go);box-shadow:inset 0 -6px 0 var(--go2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 8px 6px;transition:transform 60ms linear}
@@ -355,8 +355,8 @@ const EN = {
   '설정': 'Settings', '닫기': 'Close', '인터넷이 없어요 · 받아 둔 곡만 할 수 있어요': 'No internet · only downloaded songs', '오늘': 'Today', '/ {n} 반복': '/ {n} reps', '오늘 목표': 'Daily', '달성': 'goal!',
   '시제품 · 2곡 · 묻고 답하며 쳐요': 'Prototype · 2 songs · ask, answer, tap',
   '대화 주고받기': 'Talk rally', '새 놀이': 'New', '묻고 답하며 공을 쳐요 · 4곡': 'Ask, answer and hit the ball · 4 songs',
-  '챈트 연습': 'Chant practice', '262곡 · 고른 곡을 박에 맞춰 쳐요': '262 songs · tap along to any song', '미니 게임': 'Mini games', '야구 · 먹의 박자 · 11곡': 'Baseball · Ink Beat · 11 songs',
-  '독서 한 쪽': 'A page to read', '천자문': 'Hanja 1000', '삿갓 지장보살': 'The Straw-Hat Jizo', '{b} · {n}쪽까지 · 이어 읽기': '{b} · p. {n} · continue', '{b} · 3쪽 · 처음부터': '{b} · 3 pages · from the start',
+  '챈트 연습': 'Chants', '262곡 · 고른 곡을 박에 맞춰 쳐요': '262 songs · tap along to any song', '미니 게임': 'Games', '야구 · 먹의 박자 · 11곡': 'Baseball · Ink Beat · 11 songs',
+  '독서 한 쪽': 'Reading', '천자문': 'Hanja', '삿갓 지장보살': 'The Straw-Hat Jizo', '{b} · {n}쪽까지 · 이어 읽기': '{b} · p. {n} · continue', '{b} · 3쪽 · 처음부터': '{b} · 3 pages · from the start',
   '{n}권 · 다 읽음 {d}권': '{n} books · {d} finished', '{n}권 · 처음부터': '{n} books · from the start', '{n}권': '{n} books',
   '월화수목금토일': 'MTWTFSS', '🔥 {n}일': '🔥 {n} days', '최고 {n}일': 'Best {n} days', '지금까지 ×{n}번': '{n} reps so far', ' · 가장 길게 {n}일 이어서': ' · longest streak {n} days',
   ' · 할 수 있는 말 {n}': ' · learned {n} words', ' · 만난 말 {n}': ' · seen {n} words', ' · 약 {m}분': ' · about {m} min', '화면 글과 뜻풀이에 쓰는 말': 'Screen text and meanings',
