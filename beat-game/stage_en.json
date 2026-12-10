@@ -1536,6 +1536,7 @@
 "최대 콤보": "Max combo",
 "빨리": "early",
 "· 지연 A": "· Delay A",
+"· 그림 늦추기": "· Visual delay",
 "· 효과음": "· Sound FX",
 "하루": "Haru",
 "닌자": "ninja",
@@ -1608,6 +1609,8 @@
 "역할 바꾸기": "Swap roles",
 "이어폰은": "earphone",
 "스피커는": "speaker",
+"② 맞힘음 켬 + 즉시 딱": "② Hit sound on + instant crack",
+"② 맞힘음 끔 + 즉시 딱": "② Hit sound off + instant crack",
 "블루투스는 150~250ms가 보통": "Bluetooth is usually 150–250ms",
 "브라우저 보고를 자동으로 바로잡았어요": "Fixed the browser report automatically",
 "상대가 묻는 중 · 이 말을 들었을 때 맞는 답은?": "They are asking · which answer fits when you hear this?",
@@ -2310,6 +2313,10 @@
 [
 "맞출 수 있는 끝\\(([\\d.]+)초\\)에 닿았어요",
 "Reached the calibration limit ($1s)"
+],
+[
+"이 (스피커는|이어폰은) 시계보다 ([\\d.]+)초 빨리 들려요\\(브라우저 보고 보정\\)",
+"This $1 plays $2s ahead of the clock (corrected from the browser report)"
 ]
 ]
 }
