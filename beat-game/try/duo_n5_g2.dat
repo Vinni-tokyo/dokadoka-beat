@@ -27833,5 +27833,2288 @@
    "ch": 1,
    "bank": "ja-n5-sit-hajimete-01"
   }
+ },
+ "duo-n5-03-02": {
+  "id": "duo-n5-03-02",
+  "kind": "duo",
+  "level": "N5",
+  "set_type": "situation",
+  "set_id": "n5-duo",
+  "title_ko": "이거면 돼요",
+  "ver": "g2",
+  "story_ko": "계산대에서 점원이 더 필요한 게 있는지 묻는다. 나는 이거면 된다고 한다.",
+  "theme": "konbini",
+  "src": "journey_audio/duo-n5-03-02_123bpm_g2.mp3",
+  "B": 0.48662,
+  "bpm": 123.3,
+  "tempo_from": "syllable_fit",
+  "intro": 4,
+  "n_bars": 26,
+  "structure": "마디 0 들어가기(글·목소리 없음 · 첫 문장 기본 리듬 선율 맛보기) → 기 · A 패턴 0[듣기→치기→치기] 마디 1~3 → 기 · B 패턴 0[듣기→치기→치기] 마디 4~6 → 승 · A 패턴 0[듣기→치기→치기] 마디 7~9 → 승 · B 패턴 0[듣기→치기→치기] 마디 10~12 → 전 · A 패턴 1[듣기→치기→치기] 마디 13~15 → 전 · B 패턴 1[듣기→치기→치기] 마디 16~18 → 결 · A 패턴 1[듣기→치기→치기] 마디 19~21 → 결 · B 패턴 1[듣기→치기→치기] 마디 22~24 → 끝마디 25 · 치기 마디 가이드 목소리 -6dB(듣기 대비)",
+  "hit_rules": [
+   "v0",
+   "v0",
+   "v0",
+   "v0",
+   "v0",
+   "v0",
+   "v0",
+   "v0",
+   "v1",
+   "v1",
+   "v1",
+   "v1",
+   "v1",
+   "v1",
+   "v1",
+   "v1"
+  ],
+  "time_base": "초 · mp3 시작 기준 · 마디 b 시작 = b×4×B · 마디 0 = 들어가기 · hits[].t = 박 시각(8분 칸) · chunks[].t = 조각이 실제 놓인 시각(박보다 lead_ms 앞) · 누르기 떼는 시각 = t + len×B/2",
+  "parts": [
+   {
+    "id": "ja-n5-duo-0302-a",
+    "speaker": "partner",
+    "voice": "male",
+    "label": "A(남자)",
+    "listen_only": false,
+    "jp": "以上でよろしいですか",
+    "ko": "이걸로 다 되셨어요? (점원)",
+    "chunks": [
+     [
+      "以上で",
+      2
+     ],
+     [
+      "よろしいですか",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "G",
+    "song_bpm": null,
+    "fill_at_boss": 0.5354,
+    "chunk_lead_ms": [
+     12.1
+    ],
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "err_ms": -4.0
+     },
+     {
+      "pos": 0.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "じょ",
+      "err_ms": -7.8
+     },
+     {
+      "pos": 1.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "よ",
+      "err_ms": 8.9
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "ろ",
+      "err_ms": -2.2
+     },
+     {
+      "pos": 2.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "err_ms": -8.4
+     }
+    ],
+    "variants": [
+     {
+      "variant": 0,
+      "name_ko": "딴 · ·딴 · 딴",
+      "notes": [
+       {
+        "pos": 0,
+        "type": "tap",
+        "len": 1,
+        "syl": "い"
+       },
+       {
+        "pos": 1.5,
+        "type": "tap",
+        "len": 1,
+        "syl": "よ"
+       },
+       {
+        "pos": 2.5,
+        "type": "tap",
+        "len": 1,
+        "syl": "し"
+       }
+      ]
+     },
+     {
+      "variant": 1,
+      "name_ko": "따단 ·꾹—탁",
+      "notes": [
+       {
+        "pos": 0,
+        "type": "tap",
+        "len": 1,
+        "syl": "い"
+       },
+       {
+        "pos": 0.5,
+        "type": "tap",
+        "len": 1,
+        "syl": "じょ"
+       },
+       {
+        "pos": 1.5,
+        "type": "hold",
+        "len": 1,
+        "syl": "よ"
+       }
+      ]
+     }
+    ],
+    "reading": "いじょうで よろしいですか",
+    "ko_short": "이걸로 다 되셨어요?",
+    "en": "Will that be all?",
+    "chunk_slots": [
+     0,
+     1.5
+    ],
+    "chunks_info": [
+     {
+      "text": "以上で",
+      "beats": 2,
+      "ruby": "<ruby>以上<rt>いじょう</rt></ruby>で",
+      "reading": "いじょうで",
+      "ko_sound": "이죠-데",
+      "ko": "이상으로"
+     },
+     {
+      "text": "よろしいですか",
+      "beats": 2,
+      "ruby": "よろしいですか",
+      "reading": "よろしいですか",
+      "ko_sound": "요로시-데스카",
+      "ko": "괜찮으세요?"
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-sit-konbini-04",
+    "speaker": "me",
+    "voice": "female",
+    "label": "B(여자)",
+    "listen_only": false,
+    "jp": "これだけでいいです",
+    "ko": "이거면 돼요 (계산 마무리 · 이것만 살게요)",
+    "chunks": [
+     [
+      "これだけで",
+      2
+     ],
+     [
+      "いいです",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "G",
+    "song_bpm": 125.54,
+    "fill_at_boss": 0.5425,
+    "chunk_lead_ms": [
+     23.0
+    ],
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "err_ms": -6.6
+     }
+    ],
+    "variants": [
+     {
+      "variant": 0,
+      "name_ko": "딴 · · · 딴",
+      "notes": [
+       {
+        "pos": 0,
+        "type": "tap",
+        "len": 1,
+        "syl": "こ"
+       },
+       {
+        "pos": 2,
+        "type": "tap",
+        "len": 1,
+        "syl": "い"
+       }
+      ]
+     },
+     {
+      "variant": 1,
+      "name_ko": "딴 · · · 딴",
+      "notes": [
+       {
+        "pos": 0,
+        "type": "tap",
+        "len": 1,
+        "syl": "こ"
+       },
+       {
+        "pos": 2,
+        "type": "tap",
+        "len": 1,
+        "syl": "い"
+       }
+      ]
+     }
+    ],
+    "reading": "これだけで いいです",
+    "ko_short": "이거면 돼요",
+    "en": "Just this, please.",
+    "chunk_slots": [
+     0,
+     2
+    ],
+    "chunks_info": [
+     {
+      "text": "これだけで",
+      "beats": 2,
+      "ruby": "これだけで",
+      "reading": "これだけで",
+      "ko_sound": "코레다케데",
+      "ko": "이것만이면"
+     },
+     {
+      "text": "いいです",
+      "beats": 2,
+      "ruby": "いいです",
+      "reading": "いいです",
+      "ko_sound": "이-데스",
+      "ko": "돼요"
+     }
+    ]
+   }
+  ],
+  "segments": [
+   {
+    "seg": 0,
+    "act": 1,
+    "round": 1,
+    "block": 0,
+    "variant": 0,
+    "rep": 0,
+    "part": 0,
+    "listen": 0,
+    "tap": 0,
+    "id": "ja-n5-duo-0302-a",
+    "listen_id": "ja-n5-duo-0302-a",
+    "turn": "partner",
+    "listen_speaker": "partner",
+    "tap_first": false,
+    "hit_rule": "v0",
+    "variant_ko": "딴 · ·딴 · 딴",
+    "n_hits": 3,
+    "tap_label": "A(남자)",
+    "listen_label": "A(남자)",
+    "call_bar": 1,
+    "resp_bar": 2,
+    "nb": 1,
+    "t_call": 1.9465,
+    "t_resp": 3.8929,
+    "no_call": false,
+    "listen_bar": 1,
+    "t_listen": 1.9465,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 3.8929,
+      "midi": 76,
+      "err_ms": -4.0
+     },
+     {
+      "pos": 1.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "よ",
+      "t": 4.2579,
+      "midi": 72,
+      "err_ms": 8.9
+     },
+     {
+      "pos": 2.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 4.5012,
+      "midi": 79,
+      "err_ms": -8.4
+     }
+    ]
+   },
+   {
+    "seg": 1,
+    "act": 1,
+    "round": 1,
+    "block": 0,
+    "variant": 0,
+    "rep": 1,
+    "part": 0,
+    "listen": 0,
+    "tap": 0,
+    "id": "ja-n5-duo-0302-a",
+    "listen_id": "ja-n5-duo-0302-a",
+    "turn": "partner",
+    "listen_speaker": "partner",
+    "tap_first": false,
+    "hit_rule": "v0",
+    "variant_ko": "딴 · ·딴 · 딴",
+    "n_hits": 3,
+    "tap_label": "A(남자)",
+    "listen_label": "A(남자)",
+    "call_bar": null,
+    "resp_bar": 3,
+    "nb": 1,
+    "t_call": null,
+    "t_resp": 5.8394,
+    "no_call": true,
+    "listen_bar": 1,
+    "t_listen": 1.9465,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 5.8394,
+      "midi": 79,
+      "err_ms": -4.0
+     },
+     {
+      "pos": 1.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "よ",
+      "t": 6.2044,
+      "midi": 74,
+      "err_ms": 8.9
+     },
+     {
+      "pos": 2.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 6.4477,
+      "midi": 81,
+      "err_ms": -8.4
+     }
+    ]
+   },
+   {
+    "seg": 2,
+    "act": 1,
+    "round": 1,
+    "block": 1,
+    "variant": 0,
+    "rep": 0,
+    "part": 1,
+    "listen": 1,
+    "tap": 1,
+    "id": "ja-n5-sit-konbini-04",
+    "listen_id": "ja-n5-sit-konbini-04",
+    "turn": "me",
+    "listen_speaker": "me",
+    "tap_first": false,
+    "hit_rule": "v0",
+    "variant_ko": "딴 · · · 딴",
+    "n_hits": 2,
+    "tap_label": "B(여자)",
+    "listen_label": "B(여자)",
+    "call_bar": 4,
+    "resp_bar": 5,
+    "nb": 1,
+    "t_call": 7.7859,
+    "t_resp": 9.7324,
+    "no_call": false,
+    "listen_bar": 4,
+    "t_listen": 7.7859,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 9.7324,
+      "midi": 79,
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 10.219,
+      "midi": 72,
+      "err_ms": -6.6
+     }
+    ]
+   },
+   {
+    "seg": 3,
+    "act": 1,
+    "round": 1,
+    "block": 1,
+    "variant": 0,
+    "rep": 1,
+    "part": 1,
+    "listen": 1,
+    "tap": 1,
+    "id": "ja-n5-sit-konbini-04",
+    "listen_id": "ja-n5-sit-konbini-04",
+    "turn": "me",
+    "listen_speaker": "me",
+    "tap_first": false,
+    "hit_rule": "v0",
+    "variant_ko": "딴 · · · 딴",
+    "n_hits": 2,
+    "tap_label": "B(여자)",
+    "listen_label": "B(여자)",
+    "call_bar": null,
+    "resp_bar": 6,
+    "nb": 1,
+    "t_call": null,
+    "t_resp": 11.6788,
+    "no_call": true,
+    "listen_bar": 4,
+    "t_listen": 7.7859,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 11.6788,
+      "midi": 76,
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 12.1655,
+      "midi": 72,
+      "err_ms": -6.6
+     }
+    ]
+   },
+   {
+    "seg": 4,
+    "act": 1,
+    "round": 1,
+    "block": 2,
+    "variant": 0,
+    "rep": 0,
+    "part": 0,
+    "listen": 0,
+    "tap": 0,
+    "id": "ja-n5-duo-0302-a",
+    "listen_id": "ja-n5-duo-0302-a",
+    "turn": "partner",
+    "listen_speaker": "partner",
+    "tap_first": false,
+    "hit_rule": "v0",
+    "variant_ko": "딴 · ·딴 · 딴",
+    "n_hits": 3,
+    "tap_label": "A(남자)",
+    "listen_label": "A(남자)",
+    "call_bar": 7,
+    "resp_bar": 8,
+    "nb": 1,
+    "t_call": 13.6253,
+    "t_resp": 15.5718,
+    "no_call": false,
+    "listen_bar": 7,
+    "t_listen": 13.6253,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 15.5718,
+      "midi": 76,
+      "err_ms": -4.0
+     },
+     {
+      "pos": 1.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "よ",
+      "t": 15.9367,
+      "midi": 72,
+      "err_ms": 8.9
+     },
+     {
+      "pos": 2.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 16.18,
+      "midi": 79,
+      "err_ms": -8.4
+     }
+    ]
+   },
+   {
+    "seg": 5,
+    "act": 1,
+    "round": 1,
+    "block": 2,
+    "variant": 0,
+    "rep": 1,
+    "part": 0,
+    "listen": 0,
+    "tap": 0,
+    "id": "ja-n5-duo-0302-a",
+    "listen_id": "ja-n5-duo-0302-a",
+    "turn": "partner",
+    "listen_speaker": "partner",
+    "tap_first": false,
+    "hit_rule": "v0",
+    "variant_ko": "딴 · ·딴 · 딴",
+    "n_hits": 3,
+    "tap_label": "A(남자)",
+    "listen_label": "A(남자)",
+    "call_bar": null,
+    "resp_bar": 9,
+    "nb": 1,
+    "t_call": null,
+    "t_resp": 17.5182,
+    "no_call": true,
+    "listen_bar": 7,
+    "t_listen": 13.6253,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 17.5182,
+      "midi": 79,
+      "err_ms": -4.0
+     },
+     {
+      "pos": 1.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "よ",
+      "t": 17.8832,
+      "midi": 74,
+      "err_ms": 8.9
+     },
+     {
+      "pos": 2.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 18.1265,
+      "midi": 81,
+      "err_ms": -8.4
+     }
+    ]
+   },
+   {
+    "seg": 6,
+    "act": 1,
+    "round": 1,
+    "block": 3,
+    "variant": 0,
+    "rep": 0,
+    "part": 1,
+    "listen": 1,
+    "tap": 1,
+    "id": "ja-n5-sit-konbini-04",
+    "listen_id": "ja-n5-sit-konbini-04",
+    "turn": "me",
+    "listen_speaker": "me",
+    "tap_first": false,
+    "hit_rule": "v0",
+    "variant_ko": "딴 · · · 딴",
+    "n_hits": 2,
+    "tap_label": "B(여자)",
+    "listen_label": "B(여자)",
+    "call_bar": 10,
+    "resp_bar": 11,
+    "nb": 1,
+    "t_call": 19.4647,
+    "t_resp": 21.4112,
+    "no_call": false,
+    "listen_bar": 10,
+    "t_listen": 19.4647,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 21.4112,
+      "midi": 79,
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 21.8978,
+      "midi": 72,
+      "err_ms": -6.6
+     }
+    ]
+   },
+   {
+    "seg": 7,
+    "act": 1,
+    "round": 1,
+    "block": 3,
+    "variant": 0,
+    "rep": 1,
+    "part": 1,
+    "listen": 1,
+    "tap": 1,
+    "id": "ja-n5-sit-konbini-04",
+    "listen_id": "ja-n5-sit-konbini-04",
+    "turn": "me",
+    "listen_speaker": "me",
+    "tap_first": false,
+    "hit_rule": "v0",
+    "variant_ko": "딴 · · · 딴",
+    "n_hits": 2,
+    "tap_label": "B(여자)",
+    "listen_label": "B(여자)",
+    "call_bar": null,
+    "resp_bar": 12,
+    "nb": 1,
+    "t_call": null,
+    "t_resp": 23.3577,
+    "no_call": true,
+    "listen_bar": 10,
+    "t_listen": 19.4647,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 23.3577,
+      "midi": 76,
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 23.8443,
+      "midi": 72,
+      "err_ms": -6.6
+     }
+    ]
+   },
+   {
+    "seg": 8,
+    "act": 1,
+    "round": 1,
+    "block": 4,
+    "variant": 1,
+    "rep": 0,
+    "part": 0,
+    "listen": 0,
+    "tap": 0,
+    "id": "ja-n5-duo-0302-a",
+    "listen_id": "ja-n5-duo-0302-a",
+    "turn": "partner",
+    "listen_speaker": "partner",
+    "tap_first": false,
+    "hit_rule": "v1",
+    "variant_ko": "따단 ·꾹—탁",
+    "n_hits": 3,
+    "tap_label": "A(남자)",
+    "listen_label": "A(남자)",
+    "call_bar": 13,
+    "resp_bar": 14,
+    "nb": 1,
+    "t_call": 25.3041,
+    "t_resp": 27.2506,
+    "no_call": false,
+    "listen_bar": 13,
+    "t_listen": 25.3041,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 27.2506,
+      "midi": 76,
+      "err_ms": -4.0
+     },
+     {
+      "pos": 0.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "じょ",
+      "t": 27.3723,
+      "midi": 74,
+      "err_ms": -7.8
+     },
+     {
+      "pos": 1.5,
+      "type": "hold",
+      "len": 1,
+      "syl": "よ",
+      "t": 27.6156,
+      "midi": 72,
+      "err_ms": 8.9,
+      "t_end": 27.8589,
+      "end_syl": "し",
+      "end_midi": 79,
+      "end_err_ms": -8.4
+     }
+    ]
+   },
+   {
+    "seg": 9,
+    "act": 1,
+    "round": 1,
+    "block": 4,
+    "variant": 1,
+    "rep": 1,
+    "part": 0,
+    "listen": 0,
+    "tap": 0,
+    "id": "ja-n5-duo-0302-a",
+    "listen_id": "ja-n5-duo-0302-a",
+    "turn": "partner",
+    "listen_speaker": "partner",
+    "tap_first": false,
+    "hit_rule": "v1",
+    "variant_ko": "따단 ·꾹—탁",
+    "n_hits": 3,
+    "tap_label": "A(남자)",
+    "listen_label": "A(남자)",
+    "call_bar": null,
+    "resp_bar": 15,
+    "nb": 1,
+    "t_call": null,
+    "t_resp": 29.1971,
+    "no_call": true,
+    "listen_bar": 13,
+    "t_listen": 25.3041,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 29.1971,
+      "midi": 79,
+      "err_ms": -4.0
+     },
+     {
+      "pos": 0.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "じょ",
+      "t": 29.3187,
+      "midi": 76,
+      "err_ms": -7.8
+     },
+     {
+      "pos": 1.5,
+      "type": "hold",
+      "len": 1,
+      "syl": "よ",
+      "t": 29.562,
+      "midi": 74,
+      "err_ms": 8.9,
+      "t_end": 29.8054,
+      "end_syl": "し",
+      "end_midi": 81,
+      "end_err_ms": -8.4
+     }
+    ]
+   },
+   {
+    "seg": 10,
+    "act": 1,
+    "round": 1,
+    "block": 5,
+    "variant": 1,
+    "rep": 0,
+    "part": 1,
+    "listen": 1,
+    "tap": 1,
+    "id": "ja-n5-sit-konbini-04",
+    "listen_id": "ja-n5-sit-konbini-04",
+    "turn": "me",
+    "listen_speaker": "me",
+    "tap_first": false,
+    "hit_rule": "v1",
+    "variant_ko": "딴 · · · 딴",
+    "n_hits": 2,
+    "tap_label": "B(여자)",
+    "listen_label": "B(여자)",
+    "call_bar": 16,
+    "resp_bar": 17,
+    "nb": 1,
+    "t_call": 31.1436,
+    "t_resp": 33.09,
+    "no_call": false,
+    "listen_bar": 16,
+    "t_listen": 31.1436,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 33.09,
+      "midi": 79,
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 33.5766,
+      "midi": 72,
+      "err_ms": -6.6
+     }
+    ]
+   },
+   {
+    "seg": 11,
+    "act": 1,
+    "round": 1,
+    "block": 5,
+    "variant": 1,
+    "rep": 1,
+    "part": 1,
+    "listen": 1,
+    "tap": 1,
+    "id": "ja-n5-sit-konbini-04",
+    "listen_id": "ja-n5-sit-konbini-04",
+    "turn": "me",
+    "listen_speaker": "me",
+    "tap_first": false,
+    "hit_rule": "v1",
+    "variant_ko": "딴 · · · 딴",
+    "n_hits": 2,
+    "tap_label": "B(여자)",
+    "listen_label": "B(여자)",
+    "call_bar": null,
+    "resp_bar": 18,
+    "nb": 1,
+    "t_call": null,
+    "t_resp": 35.0365,
+    "no_call": true,
+    "listen_bar": 16,
+    "t_listen": 31.1436,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 35.0365,
+      "midi": 76,
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 35.5231,
+      "midi": 72,
+      "err_ms": -6.6
+     }
+    ]
+   },
+   {
+    "seg": 12,
+    "act": 1,
+    "round": 1,
+    "block": 6,
+    "variant": 1,
+    "rep": 0,
+    "part": 0,
+    "listen": 0,
+    "tap": 0,
+    "id": "ja-n5-duo-0302-a",
+    "listen_id": "ja-n5-duo-0302-a",
+    "turn": "partner",
+    "listen_speaker": "partner",
+    "tap_first": false,
+    "hit_rule": "v1",
+    "variant_ko": "따단 ·꾹—탁",
+    "n_hits": 3,
+    "tap_label": "A(남자)",
+    "listen_label": "A(남자)",
+    "call_bar": 19,
+    "resp_bar": 20,
+    "nb": 1,
+    "t_call": 36.983,
+    "t_resp": 38.9294,
+    "no_call": false,
+    "listen_bar": 19,
+    "t_listen": 36.983,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 38.9294,
+      "midi": 78,
+      "err_ms": -4.0
+     },
+     {
+      "pos": 0.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "じょ",
+      "t": 39.0511,
+      "midi": 76,
+      "err_ms": -7.8
+     },
+     {
+      "pos": 1.5,
+      "type": "hold",
+      "len": 1,
+      "syl": "よ",
+      "t": 39.2944,
+      "midi": 74,
+      "err_ms": 8.9,
+      "t_end": 39.5377,
+      "end_syl": "し",
+      "end_midi": 81,
+      "end_err_ms": -8.4
+     }
+    ]
+   },
+   {
+    "seg": 13,
+    "act": 1,
+    "round": 1,
+    "block": 6,
+    "variant": 1,
+    "rep": 1,
+    "part": 0,
+    "listen": 0,
+    "tap": 0,
+    "id": "ja-n5-duo-0302-a",
+    "listen_id": "ja-n5-duo-0302-a",
+    "turn": "partner",
+    "listen_speaker": "partner",
+    "tap_first": false,
+    "hit_rule": "v1",
+    "variant_ko": "따단 ·꾹—탁",
+    "n_hits": 3,
+    "tap_label": "A(남자)",
+    "listen_label": "A(남자)",
+    "call_bar": null,
+    "resp_bar": 21,
+    "nb": 1,
+    "t_call": null,
+    "t_resp": 40.8759,
+    "no_call": true,
+    "listen_bar": 19,
+    "t_listen": 36.983,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 40.8759,
+      "midi": 81,
+      "err_ms": -4.0
+     },
+     {
+      "pos": 0.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "じょ",
+      "t": 40.9976,
+      "midi": 78,
+      "err_ms": -7.8
+     },
+     {
+      "pos": 1.5,
+      "type": "hold",
+      "len": 1,
+      "syl": "よ",
+      "t": 41.2409,
+      "midi": 76,
+      "err_ms": 8.9,
+      "t_end": 41.4842,
+      "end_syl": "し",
+      "end_midi": 83,
+      "end_err_ms": -8.4
+     }
+    ]
+   },
+   {
+    "seg": 14,
+    "act": 1,
+    "round": 1,
+    "block": 7,
+    "variant": 1,
+    "rep": 0,
+    "part": 1,
+    "listen": 1,
+    "tap": 1,
+    "id": "ja-n5-sit-konbini-04",
+    "listen_id": "ja-n5-sit-konbini-04",
+    "turn": "me",
+    "listen_speaker": "me",
+    "tap_first": false,
+    "hit_rule": "v1",
+    "variant_ko": "딴 · · · 딴",
+    "n_hits": 2,
+    "tap_label": "B(여자)",
+    "listen_label": "B(여자)",
+    "call_bar": 22,
+    "resp_bar": 23,
+    "nb": 1,
+    "t_call": 42.8224,
+    "t_resp": 44.7689,
+    "no_call": false,
+    "listen_bar": 22,
+    "t_listen": 42.8224,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 44.7689,
+      "midi": 81,
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 45.2555,
+      "midi": 74,
+      "err_ms": -6.6
+     }
+    ]
+   },
+   {
+    "seg": 15,
+    "act": 1,
+    "round": 1,
+    "block": 7,
+    "variant": 1,
+    "rep": 1,
+    "part": 1,
+    "listen": 1,
+    "tap": 1,
+    "id": "ja-n5-sit-konbini-04",
+    "listen_id": "ja-n5-sit-konbini-04",
+    "turn": "me",
+    "listen_speaker": "me",
+    "tap_first": false,
+    "hit_rule": "v1",
+    "variant_ko": "딴 · · · 딴",
+    "n_hits": 2,
+    "tap_label": "B(여자)",
+    "listen_label": "B(여자)",
+    "call_bar": null,
+    "resp_bar": 24,
+    "nb": 1,
+    "t_call": null,
+    "t_resp": 46.7153,
+    "no_call": true,
+    "listen_bar": 22,
+    "t_listen": 42.8224,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 46.7153,
+      "midi": 78,
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 47.2019,
+      "midi": 74,
+      "err_ms": -6.6
+     }
+    ]
+   }
+  ],
+  "blocks": [
+   {
+    "block": 0,
+    "name": "기 · A 패턴 0",
+    "round": 1,
+    "part": 0,
+    "variant": 0,
+    "bars": [
+     1,
+     3
+    ]
+   },
+   {
+    "block": 1,
+    "name": "기 · B 패턴 0",
+    "round": 1,
+    "part": 1,
+    "variant": 0,
+    "bars": [
+     4,
+     6
+    ]
+   },
+   {
+    "block": 2,
+    "name": "승 · A 패턴 0",
+    "round": 1,
+    "part": 0,
+    "variant": 0,
+    "bars": [
+     7,
+     9
+    ]
+   },
+   {
+    "block": 3,
+    "name": "승 · B 패턴 0",
+    "round": 1,
+    "part": 1,
+    "variant": 0,
+    "bars": [
+     10,
+     12
+    ]
+   },
+   {
+    "block": 4,
+    "name": "전 · A 패턴 1",
+    "round": 1,
+    "part": 0,
+    "variant": 1,
+    "bars": [
+     13,
+     15
+    ]
+   },
+   {
+    "block": 5,
+    "name": "전 · B 패턴 1",
+    "round": 1,
+    "part": 1,
+    "variant": 1,
+    "bars": [
+     16,
+     18
+    ]
+   },
+   {
+    "block": 6,
+    "name": "결 · A 패턴 1",
+    "round": 1,
+    "part": 0,
+    "variant": 1,
+    "bars": [
+     19,
+     21
+    ]
+   },
+   {
+    "block": 7,
+    "name": "결 · B 패턴 1",
+    "round": 1,
+    "part": 1,
+    "variant": 1,
+    "bars": [
+     22,
+     24
+    ]
+   }
+  ],
+  "rounds": [
+   {
+    "round": 1,
+    "name": "연습 · 따라 치기",
+    "bars": [
+     1,
+     24
+    ]
+   }
+  ],
+  "end_bar": 25,
+  "file_len_s": 52.11,
+  "bars": [
+   {
+    "bar": 0,
+    "type": "intro",
+    "t": 0.0,
+    "block": 0
+   },
+   {
+    "bar": 1,
+    "type": "call",
+    "act": 1,
+    "part": 0,
+    "speaker": "partner",
+    "t": 1.9465,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 1.9343,
+      "beat_t": 1.9465,
+      "lead_ms": 12.1,
+      "len_s": 1.0422
+     }
+    ]
+   },
+   {
+    "bar": 2,
+    "type": "resp",
+    "act": 1,
+    "part": 0,
+    "speaker": "partner",
+    "rule": "v0",
+    "variant": 0,
+    "rep": 0,
+    "listen_bar": 1,
+    "t": 3.8929,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 3.8929,
+      "midi": 76,
+      "err_ms": -4.0
+     },
+     {
+      "pos": 1.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "よ",
+      "t": 4.2579,
+      "midi": 72,
+      "err_ms": 8.9
+     },
+     {
+      "pos": 2.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 4.5012,
+      "midi": 79,
+      "err_ms": -8.4
+     }
+    ],
+    "guide_chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 3.8808,
+      "beat_t": 3.8929,
+      "lead_ms": 12.1,
+      "len_s": 1.0422
+     }
+    ]
+   },
+   {
+    "bar": 3,
+    "type": "resp",
+    "act": 1,
+    "part": 0,
+    "speaker": "partner",
+    "rule": "v0",
+    "variant": 0,
+    "rep": 1,
+    "listen_bar": 1,
+    "t": 5.8394,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 5.8394,
+      "midi": 79,
+      "err_ms": -4.0
+     },
+     {
+      "pos": 1.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "よ",
+      "t": 6.2044,
+      "midi": 74,
+      "err_ms": 8.9
+     },
+     {
+      "pos": 2.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 6.4477,
+      "midi": 81,
+      "err_ms": -8.4
+     }
+    ],
+    "guide_chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 5.8273,
+      "beat_t": 5.8394,
+      "lead_ms": 12.1,
+      "len_s": 1.0422
+     }
+    ]
+   },
+   {
+    "bar": 4,
+    "type": "call",
+    "act": 1,
+    "part": 1,
+    "speaker": "me",
+    "t": 7.7859,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 7.7629,
+      "beat_t": 7.7859,
+      "lead_ms": 23.0,
+      "len_s": 1.056
+     }
+    ]
+   },
+   {
+    "bar": 5,
+    "type": "resp",
+    "act": 1,
+    "part": 1,
+    "speaker": "me",
+    "rule": "v0",
+    "variant": 0,
+    "rep": 0,
+    "listen_bar": 4,
+    "t": 9.7324,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 9.7324,
+      "midi": 79,
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 10.219,
+      "midi": 72,
+      "err_ms": -6.6
+     }
+    ],
+    "guide_chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 9.7094,
+      "beat_t": 9.7324,
+      "lead_ms": 23.0,
+      "len_s": 1.056
+     }
+    ]
+   },
+   {
+    "bar": 6,
+    "type": "resp",
+    "act": 1,
+    "part": 1,
+    "speaker": "me",
+    "rule": "v0",
+    "variant": 0,
+    "rep": 1,
+    "listen_bar": 4,
+    "t": 11.6788,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 11.6788,
+      "midi": 76,
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 12.1655,
+      "midi": 72,
+      "err_ms": -6.6
+     }
+    ],
+    "guide_chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 11.6558,
+      "beat_t": 11.6788,
+      "lead_ms": 23.0,
+      "len_s": 1.056
+     }
+    ]
+   },
+   {
+    "bar": 7,
+    "type": "call",
+    "act": 1,
+    "part": 0,
+    "speaker": "partner",
+    "t": 13.6253,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 13.6132,
+      "beat_t": 13.6253,
+      "lead_ms": 12.1,
+      "len_s": 1.0422
+     }
+    ]
+   },
+   {
+    "bar": 8,
+    "type": "resp",
+    "act": 1,
+    "part": 0,
+    "speaker": "partner",
+    "rule": "v0",
+    "variant": 0,
+    "rep": 0,
+    "listen_bar": 7,
+    "t": 15.5718,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 15.5718,
+      "midi": 76,
+      "err_ms": -4.0
+     },
+     {
+      "pos": 1.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "よ",
+      "t": 15.9367,
+      "midi": 72,
+      "err_ms": 8.9
+     },
+     {
+      "pos": 2.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 16.18,
+      "midi": 79,
+      "err_ms": -8.4
+     }
+    ],
+    "guide_chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 15.5597,
+      "beat_t": 15.5718,
+      "lead_ms": 12.1,
+      "len_s": 1.0422
+     }
+    ]
+   },
+   {
+    "bar": 9,
+    "type": "resp",
+    "act": 1,
+    "part": 0,
+    "speaker": "partner",
+    "rule": "v0",
+    "variant": 0,
+    "rep": 1,
+    "listen_bar": 7,
+    "t": 17.5182,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 17.5182,
+      "midi": 79,
+      "err_ms": -4.0
+     },
+     {
+      "pos": 1.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "よ",
+      "t": 17.8832,
+      "midi": 74,
+      "err_ms": 8.9
+     },
+     {
+      "pos": 2.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 18.1265,
+      "midi": 81,
+      "err_ms": -8.4
+     }
+    ],
+    "guide_chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 17.5061,
+      "beat_t": 17.5182,
+      "lead_ms": 12.1,
+      "len_s": 1.0422
+     }
+    ]
+   },
+   {
+    "bar": 10,
+    "type": "call",
+    "act": 1,
+    "part": 1,
+    "speaker": "me",
+    "t": 19.4647,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 19.4417,
+      "beat_t": 19.4647,
+      "lead_ms": 23.0,
+      "len_s": 1.056
+     }
+    ]
+   },
+   {
+    "bar": 11,
+    "type": "resp",
+    "act": 1,
+    "part": 1,
+    "speaker": "me",
+    "rule": "v0",
+    "variant": 0,
+    "rep": 0,
+    "listen_bar": 10,
+    "t": 21.4112,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 21.4112,
+      "midi": 79,
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 21.8978,
+      "midi": 72,
+      "err_ms": -6.6
+     }
+    ],
+    "guide_chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 21.3882,
+      "beat_t": 21.4112,
+      "lead_ms": 23.0,
+      "len_s": 1.056
+     }
+    ]
+   },
+   {
+    "bar": 12,
+    "type": "resp",
+    "act": 1,
+    "part": 1,
+    "speaker": "me",
+    "rule": "v0",
+    "variant": 0,
+    "rep": 1,
+    "listen_bar": 10,
+    "t": 23.3577,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 23.3577,
+      "midi": 76,
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 23.8443,
+      "midi": 72,
+      "err_ms": -6.6
+     }
+    ],
+    "guide_chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 23.3347,
+      "beat_t": 23.3577,
+      "lead_ms": 23.0,
+      "len_s": 1.056
+     }
+    ]
+   },
+   {
+    "bar": 13,
+    "type": "call",
+    "act": 1,
+    "part": 0,
+    "speaker": "partner",
+    "t": 25.3041,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 25.292,
+      "beat_t": 25.3041,
+      "lead_ms": 12.1,
+      "len_s": 1.0422
+     }
+    ]
+   },
+   {
+    "bar": 14,
+    "type": "resp",
+    "act": 1,
+    "part": 0,
+    "speaker": "partner",
+    "rule": "v1",
+    "variant": 1,
+    "rep": 0,
+    "listen_bar": 13,
+    "t": 27.2506,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 27.2506,
+      "midi": 76,
+      "err_ms": -4.0
+     },
+     {
+      "pos": 0.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "じょ",
+      "t": 27.3723,
+      "midi": 74,
+      "err_ms": -7.8
+     },
+     {
+      "pos": 1.5,
+      "type": "hold",
+      "len": 1,
+      "syl": "よ",
+      "t": 27.6156,
+      "midi": 72,
+      "err_ms": 8.9,
+      "t_end": 27.8589,
+      "end_syl": "し",
+      "end_midi": 79,
+      "end_err_ms": -8.4
+     }
+    ],
+    "guide_chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 27.2385,
+      "beat_t": 27.2506,
+      "lead_ms": 12.1,
+      "len_s": 1.0422
+     }
+    ]
+   },
+   {
+    "bar": 15,
+    "type": "resp",
+    "act": 1,
+    "part": 0,
+    "speaker": "partner",
+    "rule": "v1",
+    "variant": 1,
+    "rep": 1,
+    "listen_bar": 13,
+    "t": 29.1971,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 29.1971,
+      "midi": 79,
+      "err_ms": -4.0
+     },
+     {
+      "pos": 0.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "じょ",
+      "t": 29.3187,
+      "midi": 76,
+      "err_ms": -7.8
+     },
+     {
+      "pos": 1.5,
+      "type": "hold",
+      "len": 1,
+      "syl": "よ",
+      "t": 29.562,
+      "midi": 74,
+      "err_ms": 8.9,
+      "t_end": 29.8054,
+      "end_syl": "し",
+      "end_midi": 81,
+      "end_err_ms": -8.4
+     }
+    ],
+    "guide_chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 29.185,
+      "beat_t": 29.1971,
+      "lead_ms": 12.1,
+      "len_s": 1.0422
+     }
+    ]
+   },
+   {
+    "bar": 16,
+    "type": "call",
+    "act": 1,
+    "part": 1,
+    "speaker": "me",
+    "t": 31.1436,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 31.1206,
+      "beat_t": 31.1436,
+      "lead_ms": 23.0,
+      "len_s": 1.056
+     }
+    ]
+   },
+   {
+    "bar": 17,
+    "type": "resp",
+    "act": 1,
+    "part": 1,
+    "speaker": "me",
+    "rule": "v1",
+    "variant": 1,
+    "rep": 0,
+    "listen_bar": 16,
+    "t": 33.09,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 33.09,
+      "midi": 79,
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 33.5766,
+      "midi": 72,
+      "err_ms": -6.6
+     }
+    ],
+    "guide_chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 33.067,
+      "beat_t": 33.09,
+      "lead_ms": 23.0,
+      "len_s": 1.056
+     }
+    ]
+   },
+   {
+    "bar": 18,
+    "type": "resp",
+    "act": 1,
+    "part": 1,
+    "speaker": "me",
+    "rule": "v1",
+    "variant": 1,
+    "rep": 1,
+    "listen_bar": 16,
+    "t": 35.0365,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 35.0365,
+      "midi": 76,
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 35.5231,
+      "midi": 72,
+      "err_ms": -6.6
+     }
+    ],
+    "guide_chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 35.0135,
+      "beat_t": 35.0365,
+      "lead_ms": 23.0,
+      "len_s": 1.056
+     }
+    ]
+   },
+   {
+    "bar": 19,
+    "type": "call",
+    "act": 1,
+    "part": 0,
+    "speaker": "partner",
+    "t": 36.983,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 36.9708,
+      "beat_t": 36.983,
+      "lead_ms": 12.1,
+      "len_s": 1.0422
+     }
+    ]
+   },
+   {
+    "bar": 20,
+    "type": "resp",
+    "act": 1,
+    "part": 0,
+    "speaker": "partner",
+    "rule": "v1",
+    "variant": 1,
+    "rep": 0,
+    "listen_bar": 19,
+    "t": 38.9294,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 38.9294,
+      "midi": 78,
+      "err_ms": -4.0
+     },
+     {
+      "pos": 0.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "じょ",
+      "t": 39.0511,
+      "midi": 76,
+      "err_ms": -7.8
+     },
+     {
+      "pos": 1.5,
+      "type": "hold",
+      "len": 1,
+      "syl": "よ",
+      "t": 39.2944,
+      "midi": 74,
+      "err_ms": 8.9,
+      "t_end": 39.5377,
+      "end_syl": "し",
+      "end_midi": 81,
+      "end_err_ms": -8.4
+     }
+    ],
+    "guide_chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 38.9173,
+      "beat_t": 38.9294,
+      "lead_ms": 12.1,
+      "len_s": 1.0422
+     }
+    ]
+   },
+   {
+    "bar": 21,
+    "type": "resp",
+    "act": 1,
+    "part": 0,
+    "speaker": "partner",
+    "rule": "v1",
+    "variant": 1,
+    "rep": 1,
+    "listen_bar": 19,
+    "t": 40.8759,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 40.8759,
+      "midi": 81,
+      "err_ms": -4.0
+     },
+     {
+      "pos": 0.5,
+      "type": "tap",
+      "len": 1,
+      "syl": "じょ",
+      "t": 40.9976,
+      "midi": 78,
+      "err_ms": -7.8
+     },
+     {
+      "pos": 1.5,
+      "type": "hold",
+      "len": 1,
+      "syl": "よ",
+      "t": 41.2409,
+      "midi": 76,
+      "err_ms": 8.9,
+      "t_end": 41.4842,
+      "end_syl": "し",
+      "end_midi": 83,
+      "end_err_ms": -8.4
+     }
+    ],
+    "guide_chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 40.8638,
+      "beat_t": 40.8759,
+      "lead_ms": 12.1,
+      "len_s": 1.0422
+     }
+    ]
+   },
+   {
+    "bar": 22,
+    "type": "call",
+    "act": 1,
+    "part": 1,
+    "speaker": "me",
+    "t": 42.8224,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 42.7994,
+      "beat_t": 42.8224,
+      "lead_ms": 23.0,
+      "len_s": 1.056
+     }
+    ]
+   },
+   {
+    "bar": 23,
+    "type": "resp",
+    "act": 1,
+    "part": 1,
+    "speaker": "me",
+    "rule": "v1",
+    "variant": 1,
+    "rep": 0,
+    "listen_bar": 22,
+    "t": 44.7689,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 44.7689,
+      "midi": 81,
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 45.2555,
+      "midi": 74,
+      "err_ms": -6.6
+     }
+    ],
+    "guide_chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 44.7459,
+      "beat_t": 44.7689,
+      "lead_ms": 23.0,
+      "len_s": 1.056
+     }
+    ]
+   },
+   {
+    "bar": 24,
+    "type": "resp",
+    "act": 1,
+    "part": 1,
+    "speaker": "me",
+    "rule": "v1",
+    "variant": 1,
+    "rep": 1,
+    "listen_bar": 22,
+    "t": 46.7153,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 46.7153,
+      "midi": 78,
+      "err_ms": 3.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 47.2019,
+      "midi": 74,
+      "err_ms": -6.6
+     }
+    ],
+    "guide_chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 46.6923,
+      "beat_t": 46.7153,
+      "lead_ms": 23.0,
+      "len_s": 1.056
+     }
+    ]
+   },
+   {
+    "bar": 25,
+    "type": "end",
+    "t": 48.6618
+   }
+  ],
+  "arrange": "konbini2(duo-n5-03-02) = C장조 · 편의점 계산대 마무리. 센 타격(킥 + 베이스)은 덩어리 시작에만 · 뒷박 「통」 · 문 「딩동」 · 3부 비움→손뼉 · 4부 온음 올림.",
+  "vox_db_blocks": {
+   "0": 8.97,
+   "1": 9.27,
+   "2": 8.31,
+   "3": 8.89,
+   "4": 12.47,
+   "5": 8.85,
+   "6": 7.94,
+   "7": 8.05
+  },
+  "back_db_blocks": {
+   "0": {
+    "resp": -19.05,
+    "resp_with_hits": -17.65,
+    "call": -30.1,
+    "call_dry": -22.93
+   },
+   "1": {
+    "resp": -19.21,
+    "resp_with_hits": -18.21,
+    "call": -30.16,
+    "call_dry": -22.97
+   },
+   "2": {
+    "resp": -18.28,
+    "resp_with_hits": -16.63,
+    "call": -29.34,
+    "call_dry": -22.22
+   },
+   "3": {
+    "resp": -18.41,
+    "resp_with_hits": -17.23,
+    "call": -29.76,
+    "call_dry": -22.61
+   },
+   "4": {
+    "resp": -18.27,
+    "resp_with_hits": -16.81,
+    "call": -27.8,
+    "call_dry": -24.49
+   },
+   "5": {
+    "resp": -18.16,
+    "resp_with_hits": -17.27,
+    "call": -29.76,
+    "call_dry": -22.61
+   },
+   "6": {
+    "resp": -17.55,
+    "resp_with_hits": -15.88,
+    "call": -28.56,
+    "call_dry": -21.76
+   },
+   "7": {
+    "resp": -17.63,
+    "resp_with_hits": -16.55,
+    "call": -28.6,
+    "call_dry": -21.73
+   }
+  },
+  "guide_voice_db": -6.0,
+  "guide_db_segs": {
+   "0": -6.0,
+   "1": -6.0,
+   "2": -6.0,
+   "3": -6.0,
+   "4": -6.0,
+   "5": -6.0,
+   "6": -6.0,
+   "7": -6.0,
+   "8": -6.0,
+   "9": -6.0,
+   "10": -6.0,
+   "11": -6.0,
+   "12": -6.0,
+   "13": -6.0,
+   "14": -6.0,
+   "15": -6.0
+  },
+  "hit_db_blocks": {
+   "0": -14.77,
+   "1": -14.77,
+   "2": -13.7,
+   "3": -13.7,
+   "4": -14.3,
+   "5": -14.77,
+   "6": -13.23,
+   "7": -13.7
+  },
+  "hook_over_back_db": {
+   "0": 14.81,
+   "1": 14.64,
+   "2": 11.86,
+   "3": 13.1,
+   "4": 12.48,
+   "5": 12.44,
+   "6": 11.06,
+   "7": 11.51
+  },
+  "break_bars": [
+   6,
+   12
+  ],
+  "curriculum": {
+   "ch": 3,
+   "bank": "ja-n5-sit-konbini-04"
+  }
  }
 }
