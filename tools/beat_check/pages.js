@@ -90,8 +90,11 @@ module.exports = [
       ...['score', 'score_mp', 'score_lose', 'score_gk', 'score_tired'].map(k => 'face_rk_' + k)
         .map(q => ({ q, root: '#playv', play: true, ready: true, qs: ['move=1'] })),
       ...['score_res_w', 'score_res_l'].map(k => ({ q: 'face_rk_' + k, root: '#result', ready: true, qs: ['move=1'], ignore: ['겹침 \\.sub×#rbig'] })),
+      // [st58] 상대가 미리 지킴: 같은 쪽 끝으로 두 번 보낸 뒤 쉬는 마디에 상대가 그쪽으로 한 걸음 치우쳐 선 모습
+      { q: 'face_rk_lean', root: '#playv', play: true, ready: true, qs: ['move=1'] },
       // [st57] 연습장(꼬리 practice=1): 칩 고르기(친 뒤 오차 숫자) · 불꽃볼(꾹! + 손가락) · 섞기(자연 친구·개구리·찬스)
-      ...['practice_pick', 'practice_pw', 'practice_mix'].map(k => ({ q: 'face_rk_' + k, root: '#playv', play: true, ready: true, qs: ['practice=1', 'practice=1&lang=en'] })),
+      // [st58] 연습장 공 빠르기: 느린 공(높은 로브) · 빠른 공(낮은 드라이브)이 날아오는 중
+      ...['practice_pick', 'practice_pw', 'practice_mix', 'practice_lob', 'practice_drive'].map(k => ({ q: 'face_rk_' + k, root: '#playv', play: true, ready: true, qs: ['practice=1', 'practice=1&lang=en'] })),
       ...['res', 'res0'].map(k => ({ q: 'face_rk_critter_' + k, root: '#result', ready: true, qs: ['move=1'], ignore: ['겹침 \\.sub×#rbig'] })),
       { q: 'face_res', root: '#result', ready: true, qs: [''], ignore: ['겹침 \\.sub×#rbig'] }],   // 결과 화면의 64px 큰 숫자 글자 상자가 윗줄을 4px 넘는 것(마주 보기와 무관 · 그림은 안 겹침)
     shotQs: ['', 'set=n4-gr-inyou', 'lang=en'] },   // 기본(유키와 보낸 토요일) · 10곡 세트 · 영어 화면(12-05)

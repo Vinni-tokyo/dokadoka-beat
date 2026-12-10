@@ -53,7 +53,7 @@ kbd{font-family:inherit;display:inline-block;min-width:22px;padding:0 5px;margin
 #rnew{display:inline-block;font-size:18px;color:var(--ink);background:var(--gold);padding:2px 8px;border-radius:6px;opacity:0}#rnew.first{background:var(--sky)}
 #combo{font-size:18px;color:#fff;min-width:64px;text-align:right}#combo small{font-size:13px;color:var(--sub)}#combo.fev{color:var(--gold)}
 #sky,#gnd{flex:none;height:0;touch-action:none;user-select:none;-webkit-user-select:none}
-#stage{position:relative;flex:none;margin:0 auto;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{-webkit-touch-callout:none;position:relative;flex:none;margin:0 auto;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges}
 .bub{position:absolute;background:#fff4e0;color:var(--ink);border:3px solid var(--ink);border-radius:6px;padding:1px 6px;font-size:16px;white-space:nowrap;transform:translateX(-50%);display:none}
 .bub small{display:block;font-size:12px;color:#3f5f8f;text-align:center;line-height:1.1}
@@ -178,7 +178,7 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
 #lhead{z-index:3;position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 6px #fff;opacity:.85;display:none}
 #lcells.off{visibility:hidden}
 /* 패드(탭 영역 160px 이상 · 12-03 사용자 「게임 화면이 너무 작다 · 대폭 키워봐」 → 무대 먼저 · 나머지가 패드) · 누른 순간: 밝기 ×1.25 · 내용 3px 내려감 · 물결 · 판정 색 테두리 */
-#pad{flex:1 1 auto;min-height:160px;margin:8px 12px calc(8px + env(safe-area-inset-bottom));border:3px solid var(--ink);border-radius:16px;background:#3a2e42;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;filter:brightness(var(--pb,1))}
+#pad{-webkit-touch-callout:none;flex:1 1 auto;min-height:160px;margin:8px 12px calc(8px + env(safe-area-inset-bottom));border:3px solid var(--ink);border-radius:16px;background:#3a2e42;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;filter:brightness(var(--pb,1))}
 #pad.live{border-color:var(--gold);box-shadow:inset 0 0 18px #f2c94c44}
 #pad.down{--pb:1.25!important}
 #pad .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;transition:transform 40ms}
@@ -734,7 +734,7 @@ function f1Make(){if(!FACEQ||!RUNM)return;for(const s of SONGS){if(s.duo||s.__f1
 faceOn.f1ok=()=>FACEQ&&RUNM&&SONGS.some(x=>x.__f1);
 // [st46] 장면 고정(rl…): 지금 곡을 랠리 판 도중으로 멈춤 · mid = 셋째 칸 둘째 공이 나에게 오는 중 · call = 셋째 칸 듣기 마디(상대가 말함) · end = 끝마디
 function rlFreeze(k){const s=S();if(!s.segs)return;bossPart(s,0);showPlay();const B=s.B,e=B/2;notes=[];
- s.segs.forEach((sg,c)=>sg.hits.forEach(h=>{const hold=h.type==='hold',t=h.t;notes.push({c,pos:h.pos,type:hold?'hold':'tap',len:hold?h.len:0,t,te:hold?t+h.len*e:t,st:null,jt:0,hold:null,src:null,thrown:0,baked:1,wE:.2,wL:.2})}));notes.sort((a,b)=>a.t-b.t);
+ s.segs.forEach((sg,c)=>sg.hits.forEach(h=>{const hold=h.type==='hold',t=h.t;notes.push({c,pos:h.pos,type:hold?'hold':'tap',len:hold?h.len:0,t,te:hold?t+h.len*e:t,fly:h.fly,st:null,jt:0,hold:null,src:null,thrown:0,baked:1,wE:.2,wL:.2})}));notes.sort((a,b)=>a.t-b.t);
  songReset();playing=true;paused=false;hsUntil=1e18;FSC=window.SCENE?SCENE.pick(s,char,CH):null;s.__sc=char;s.__scv=FSC;const done=n=>{n.st='perfect';n.jt=n.t},c0=Math.min(2,s.segs.length-1);let tv;
  if(k==='end'){notes.forEach(done);s.segs.forEach((g,c)=>FL[c]=c%4===3?2:3);tv=s.segs[s.segs.length-1].t_resp+s.P*B+(FS.endAt+.6)*B}
  else{for(let c=0;c<c0;c++)FL[c]=c===1?2:3;if(k==='call'){notes.forEach(n=>{if(n.c<c0)done(n)});tv=s.segs[c0].t_call+1.5*B}
@@ -895,9 +895,11 @@ const DEEP=()=>!!(FS.rally.deep.on&&RE()&&FS.rally.arc&&FG.deep);
 //  상대가 치는 때 Ts = 내 앞 공이 떠난 때(앞 음표 t · 길게 누르기면 te)와 이번 T 의 한가운데 · 판의 첫 공·간격이 max 박 넘으면 = 서브(T − serve 박 · 그 전엔 상대가 라켓 위로 공을 톡톡 튀김 · 박마다 라켓에 닿음)
 //  간격이 short 박보다 좁으면 = 연타 공(상대 왕복 없이 내 라켓에서 작게 튀어 올라 다시 옴) · 높이 = 나는 시간에 맞춘 같은 중력(넓으면 높은 로브 · 좁으면 낮은 드라이브)
 let DKS={n:null,B:0};
+const FLY={lob:2.25,mid:1.5,drive:.9,fire:1.5,out:.4,seq:['mid','lob','mid','drive']};   // [st58] 나는 박: 로브(높고 느림) · 보통 · 드라이브(낮고 빠름) · 불꽃볼 최소 · 내 공이 상대에게 가는 최소 박 · 곡판은 박 번호로 이 순서
+const flyB=(n,B)=>{let c=n.fly||FLY.seq[((Math.round(n.t/B)%4)+4)%4];if(n.type==='hold'&&c==='drive')c='mid';const f=FLY[c];return n.type==='hold'?Math.max(FLY.fire,f):f};   // 불꽃볼 = 로브나 보통(보고 「꾹!」 준비)
 function deepSch(s){if(DKS.n===notes&&DKS.B===s.B&&DKS.len===notes.length)return;DKS={n:notes,B:s.B,len:notes.length};const R=FS.rally.deep.rally,B=s.B;let p=null;
  for(const n of notes){const o=p?(p.type==='hold'?p.te:p.t):null,gb=p?(n.t-o)/B:1e9;let k='rally',Ts=null;
-  if(!p||gb>R.max+1e-6){k='serve';Ts=n.t-R.serve*B}else if(gb<R.short-1e-6){k='pop';Ts=n.t-R.popFly*B}else Ts=o+(n.t-o)/2;
+  if(!p||gb>R.max+1e-6){k='serve';Ts=n.t-(MOVE&&n.fly?flyB(n,B):R.serve)*B}else if(gb<R.short-1e-6){k='pop';Ts=n.t-R.popFly*B}else Ts=MOVE?Math.max(o+FLY.out*B,n.t-flyB(n,B)*B):o+(n.t-o)/2;   // [st58] move=1: 공마다 나는 시간(로브·보통·드라이브) · 도착(박)은 그대로 · 출발만 당김 · 내 공이 상대에게 가는 시간(out)이 모자라면 간격이 허락하는 만큼만
   n.dk={k,Ts,o,prev:p};n.dkI=k==='pop'?(p&&p.dk.k==='pop'?p.dkI+1:1):0;n.dkN=null;if(p)p.dkN=n;p=n}
  for(const n of notes){const o=n.type==='hold'?n.te:n.t,x=n.dkN;n.dkR=!x?{m:'end',t:o+R.catchB*B}:x.dk.k==='rally'?{m:'ret',t:x.dk.Ts}:x.dk.k==='pop'?{m:'catch',t:o+R.popOut*B}:{m:'catch',t:Math.min(o+R.catchB*B,x.dk.Ts-.25*B)}}if(MOVE){mvSch(B);ptSch(B);critSch(s);scSch(s)}}
 // 깊이 길(G: s0→s1 배율 · x0→x1 땅 x(내 발 줄 기준) · h0→h1 높이 · top 솟음): 배율 s 가 시간에 곧게(화면에서 고르게 다가옴 · 깊이 등속이면 끝에 몰려 박을 읽기 어려움) · 높이는 곧은 선 + 4·top·w(1−w)(= 일정한 중력)
@@ -1031,17 +1033,19 @@ function fShut(x,y,col,sc,ang,a){const r=Math.max(2,FS.bead*sc*.75),L=r*2.6,W2=r
 // ── [st54] move=1 상대도 움직임(사용자 「상대는 항상 가운데만 있어 이상해」): 내가 친 공이 떨어지는 자리 = 상대 코트 왼쪽·가운데·오른쪽(내 자리 보고 직선·대각선 · 박 번호로) · 파워샷은 코트 끝 쪽(깊이 z)
 //  상대는 공이 나는 동안 그 자리로 걸어가 받고, 다음 공을 그 자리 라켓에서 보냄 · 쉬는 동안(다음 보내기까지 2.5박 넘게) 천천히 가운데로 · 판정은 그대로(그림만)
 function ptSch(B){for(const n of notes){const bi=Math.round(n.t/B),g=Math.sign(n.mvL||0),cr=((bi*5+3)%7)<3;n.ptL=bi%5===0?0:g?(cr?-g:g):(bi%2?1:-1)}}
-const ptLX=L=>L*FG.deep.cw*.55,ptOff=n=>n.ptA!=null?n.ptA:ptLX(n.ptL||0),ptSideX=x=>{const ro=FG.Cp[0]-FG.PT;return Math.abs(x)>FG.deep.cw*.12&&Math.sign(x)!==Math.sign(ro)?-1:1};   // 라켓 쪽 = 포핸드 · 반대쪽 = 백핸드
-function ptState(s,t){const B=s.B;let p=0,pz=1,ps=1;
+const PTA={end:.4,lean:.3},ptLX=L=>L*FG.deep.cw*.55,ptOff=n=>n.ptA!=null?n.ptA:ptLX(n.ptL||0),ptSideX=x=>{const ro=FG.Cp[0]-FG.PT;return Math.abs(x)>FG.deep.cw*.12&&Math.sign(x)!==Math.sign(ro)?-1:1};   // 라켓 쪽 = 포핸드 · 반대쪽 = 백핸드
+function ptState(s,t){const B=s.B,cw=FG.deep.cw;let p=0,pz=1,ps=1,h1=0,h2=0,H=0;
  for(const n of notes){if(n.t>t+1e-6)break;const P=n.fdp;if(!n.st||n.st==='miss'||!P||P.pop||n.ptL==null)continue;
   const L=ptOff(n),W=P.win,tx=W?p+(L-p)*.25:L,tz=P.pow&&!W?.86:1,sd=ptSideX(L),a=n.t,b=Math.max(a+.05,P.Tr-.15*B);
   if(t<b){const u=(t-a)/(b-a),e=u*u*(3-2*u);return {x:p+(tx-p)*e,z:pz+(tz-pz)*e,sd:e<.5?ps:sd,u,x0:p,D:tx-p,run:1,dive:W?e:0}}
-  p=tx;pz=tz;ps=sd;let bE=b;
+  p=tx;pz=tz;ps=sd;let bE=b;h2=h1;h1=Math.abs(L)>=PTA.end*cw?Math.sign(L):0;H=h1&&h1===h2?h1*PTA.lean*cw:0;   // [st58] 내가 2번 연속 같은 쪽 끝으로 보내면 상대가 그쪽으로 치우쳐 섬(미리 지킴) · 반대쪽이면 풀림
   if(W){const a3=P.Tr+.5,b3=P.Tpick;if(t<a3)return {x:p,z:pz,sd:ps,u:1,x0:p,D:0,run:0,aww:t-P.Tr,dive:t<P.Tr?1:0};   // [st55] 결정타: 몸을 던졌지만 못 닿음 → 아쉬운 자세 → 셔틀콕 주우러 감
    if(t<b3){const u=(t-a3)/(b3-a3),e=u*u*(3-2*u);return {x:p+(L-p)*e,z:1,sd:1,u,x0:p,D:L-p,run:1}}p=L;bE=b3}
   const nx=n.dkN,nT=nx&&nx.dk.Ts!=null?nx.dk.Ts:1e9;
-  if(nT-bE>2.5*B){const a2=bE+.5*B,b2=Math.min(nT-.5*B,a2+2.5*B);if(t>=a2){if(t<b2){const u=(t-a2)/(b2-a2),e=u*u*(3-2*u);return {x:p*(1-e),z:pz+(1-pz)*e,sd:e<.5?ps:1,u,x0:p,D:-p,run:1,slow:1}}p=0;pz=1;ps=1}}}   // 쉬는 동안 천천히 가운데로
+  if(!W&&nx&&(P.m==='ret'||nT-bE<=2.5*B&&nx.t-.08>P.Tr+.1)){const a4=P.Tr,b4=Math.max(a4+.05,nx.t-.08);if(t>=a4){if(t<b4){const u=(t-a4)/(b4-a4),e=u*u*(3-2*u);return {x:p+(H-p)*e,z:pz+(1-pz)*e,sd:e<.5?ps:ptSideX(H),u,x0:p,D:H-p,run:1}}p=H;pz=1;ps=ptSideX(H)}}   // [st58] 되받아친 뒤·받아 든 뒤(곧 서브) 제자리(가운데 · 치우침)로 돌아옴 · 쉬는 마디가 있으면 아래에서 천천히
+  if(nT-bE>2.5*B){const a2=bE+.5*B,b2=Math.min(nT-.5*B,a2+2.5*B);if(t>=a2){if(t<b2){const u=(t-a2)/(b2-a2),e=u*u*(3-2*u);return {x:p+(H-p)*e,z:pz+(1-pz)*e,sd:e<.5?ps:ptSideX(H),u,x0:p,D:H-p,run:1,slow:1}}p=H;pz=1;ps=ptSideX(H)}}}   // 쉬는 동안 천천히 제자리로(치우쳐 섰으면 그쪽으로 한 걸음)
  return {x:p,z:pz,sd:ps,u:1,x0:p,D:0,run:0}}
+function ptHome(t){const cw=FG.deep.cw;let h1=0,h2=0;for(const n of notes){if(n.t>=t-1e-6)break;const P=n.fdp;if(!n.st||n.st==='miss'||!P||P.pop||n.ptL==null)continue;const L=ptOff(n);h2=h1;h1=Math.abs(L)>=PTA.end*cw?Math.sign(L):0}return h1&&h1===h2?h1*PTA.lean*cw:0}   // [st58] 상대가 지키는 자리(가운데 · 같은 쪽 끝 2번이면 그쪽으로 치우침) — ptState 의 H 와 같은 셈
 function ptCpAt(low,n){const D=FG.deep,C=FG.Cp,R=FS.rally.deep.rally,z=n.fpow?.86:1,L=ptOff(n),sd=ptSideX(L),sc=D.sc*z,fy=D.yH+(D.fy-D.yH)*z;return [D.vx+L*sc+sd*(C[0]-FG.PT)*sc,fy+(C[1]-FG.GY+(low?R.low*FS.S:0))*sc,sc]}   // 친 공이 닿을 상대 라켓(도착 때 자리)
 // 상대 걸음(앞모습): 걸음 수 = 거리 ÷ 한 걸음 · 디딜 때 살짝 눌림(발은 땅에) · 가는 쪽으로 기울고 멈출 때 되돌아옴 · 디딜 때마다 먼지
 function ptGait(P){const C=FS.rally.deep.mv,S4=FS.S,D=Math.abs(P.D),dir=Math.sign(P.D)||1;if(!P.run||D<1)return {lean:0,sq:0,step:-1};
@@ -1063,7 +1067,7 @@ function aimTick(){const now=performance.now(),dt=Math.min(.05,(now-(AIM.tk||now
 function aimDraw(){if(!(AIM.down||AIM.kl||AIM.kr||AIM.shot)||!AIM.aimed)return;const D=FG.deep,L=(AIM.x*2-1)*D.cw*.85,sc=D.sc,x=D.vx+L*sc,y=D.yH+(FG.GY-D.yH)*sc,w=Math.max(3,Math.round(8*sc*FS.S/3));
  g.globalAlpha=.5;g.fillStyle=FCH?'#ff8a2a':'#2b1d2e';g.fillRect(Math.round(x-w),Math.round(y-1),2*w,3);g.fillRect(Math.round(x-w+1),Math.round(y-2),2*w-2,5);g.fillStyle='#ffffff';g.fillRect(Math.round(x)-1,Math.round(y),2,1);g.globalAlpha=1}
 // ── [st55] 결정타 「得点!」: 찬스 공(내 대사 마지막 공 · 바로 뒤 상대 말 마디)을 PERFECT 파워샷으로 상대에게서 먼 자리에 꽂으면 · +1000(등급과 무관) · 박·대사 시각은 그대로
-const WINC={far:.7,pts:1000,show:1.5,fade:.2};let WINB={n:0,pts:0},WINS=[];
+const WINC={far:.75,pts:1000,show:1.5,fade:.2};let WINB={n:0,pts:0},WINS=[];
 function chDraw(p){const K='#2b1d2e',x=Math.round(p.x),y=Math.round(p.y-14*Math.max(.6,p.sc)),t=fxT*8;g.font='11px DotGothic16,sans-serif';g.textAlign='center';const tx=en()?'Chance!':'チャンス!';g.fillStyle=K;for(const [a,b] of [[-1,0],[1,0],[0,-1],[0,1]])g.fillText(tx,x+a,y+b);g.fillStyle='#ffe066';g.fillText(tx,x,y);
  if(!RED)for(let i=0;i<4;i++){const a=t+i*1.57,r=7*Math.max(.7,p.sc);fPd(i%2?'#ffffff':'#ffe066',Math.round(p.x+Math.cos(a)*r)-1,Math.round(p.y+Math.sin(a)*r)-1,2,2)}}   // 「チャンス!」 + 공 둘레 반짝
 function winSnd(){if(!actx||SHOT||!playing)return;const at=actx.currentTime,v=.07*V.sfxVol;try{tone(at,523,.07,v,'square',523);tone(at+.08,659,.07,v,'square',659);tone(at+.16,784,.12,v,'square',1047)}catch(e){}}
@@ -1153,7 +1157,7 @@ function deepPlan(n,j){deepSch(S());const Dp=FS.rally.deep,D=FG.deep,r=n.dkR,bad
  if(r.m==='pop'){n.fdp={pop:1};return}
  if(MOVE){const ax=aimNow();n.ptA=ax!=null?(ax*2-1)*D.cw*.85:null;n.aimd=ax!=null}   // [st55] 누른 가로 자리 = 떨어지는 자리(겨누지 않으면 박 번호로)
  const cp=MOVE?ptCpAt(bad,n):dkCp(bad),[x1,h1]=dkW(cp,cp[2]);n.fdp={s0:1,s1:cp[2],x0:n.fx,x1,h0:D.y0-n.fy,h1,Tr:r.t,m:r.m,pow:!!n.fpow,bad,dur:null,sh:MOVE?1:0};
- if(MOVE&&n.chance&&j==='perfect'&&!scDone(n)){const L=ptOff(n),px=ptState(S(),n.t).x;if(Math.abs(L-px)>=D.cw*WINC.far){const P=n.fdp,nx=n.dkN,nT=nx&&nx.dk.Ts!=null?nx.dk.Ts:1e9;P.win=1;P.s1=D.sc;P.x1=D.vx+L;P.h1=0;P.Tpick=Math.max(P.Tr+.6,Math.min(P.Tr+.5+Math.max(.5,S().B),nT-.5*S().B));P.L=L}}   /* [st56] 파워샷 조건 뺌(파워샷이면 불꽃 꽂힘만 더) · 줍기는 다음 서브 반 박 전까지 */   // [st55] 결정타: 찬스 공 · PERFECT · 파워샷 · 상대에게서 먼 자리
+ if(MOVE&&n.chance&&j==='perfect'&&!scDone(n)){const L=ptOff(n),px=ptHome(n.t);if(Math.abs(L-px)>=D.cw*WINC.far){const P=n.fdp,nx=n.dkN,nT=nx&&nx.dk.Ts!=null?nx.dk.Ts:1e9;P.win=1;P.s1=D.sc;P.x1=D.vx+L;P.h1=0;P.Tpick=Math.max(P.Tr+.6,Math.min(P.Tr+.5+Math.max(.5,S().B),nT-.5*S().B));P.L=L}}   /* [st56] 파워샷 조건 뺌(파워샷이면 불꽃 꽂힘만 더) · 줍기는 다음 서브 반 박 전까지 · [st58] 거리는 상대가 지키는 자리(ptHome)에서 잼 — 촘촘한 마디에선 상대가 앞 공을 쫓는 중이라 「지금 선 자리」로 재면 반대쪽이 늘 비었음 */   // [st55] 결정타: 찬스 공 · PERFECT · 파워샷 · 상대에게서 먼 자리
  critTake(n,n.fdp,j)}
 const dkOut=(P,u)=>P.g1?(u<P.f1?dkAt(P.g1,u/P.f1):dkAt(P.g2,(u-P.f1)/(1-P.f1))):dkAt(P,u);   // [st52] 오브제를 맞힌 공 = 두 토막
 function deepOut(n,s,tvb){const P=n.fdp,Dp=FS.rally.deep,R=Dp.rally,j=n.fj,c=n.fc;if(P.pop){n.fa=2;return}
@@ -1523,9 +1527,9 @@ function faceBgCol(th){if(FBGC[th])return FBGC[th];const c=document.createElemen
  const px=y=>{const d=x.getImageData(1,y,1,1).data;return `rgb(${d[0]},${d[1]},${d[2]})`};return FBGC[th]=[px(0),px(143)]}
 function faceShot(name){const mm=/^(face|big|land)_(?:(tel|min|low)_)?((?:rk_)?[a-z0-9_]+)$/.exec(name);if(!mm)return false;const tel=mm[2]==='tel',pr=PRAC&&/^rk_practice_/.test(mm[3]);if(pr){const q=mm[3].slice(12);if(q==='pw'){PRK.forEach(k=>PRC.k[k]=k==='fire'?1:0);PRC.fire1=1}if(q==='mix'){PRK.forEach(k=>PRC.k[k]=1);PRC.fire1=1}SONGS[SONGS.findIndex(x=>x.id==='practice')]=prSong();prChips()}   /* [st57] 연습장 장면: 칩 상태부터 */
  const i=SONGS.findIndex(x=>x.id===(pr?'practice':tel?'duo-denwa':'duo-byouin'));if(i<0)return false;
- const NM=['face_in','face_al','face_at','face_bl','face_bt','face_hit','face_fly','face_miss','face_hold','face_rel','face_r3','face_r2','face_r1','face_end','face_res','face_idle','face_press','face_turn','face_say',...['send','bounce','hit','fly','recv','keep','good','early','late','miss','whiff','serve','sbounce','ghost','hold','scoop','wall','edge','edgeb','pwcue','pwin','smash','deep_in','deep_hit','deep_fly','charge','psmash','frog_in','frog_hit','frog_pass','rally_send','rally_mid','rally_back','rally_short','move_left','move_center','move_right','move_run','move_back','move_switch','move_partner_l','move_partner_r','move_partner_smash','aim_l','aim_r','aim_power','chance','winner','winner_after','pw_press','pw_hold','pw_release','score','score_mp','score_lose','score_gk','score_tired','score_res_w','score_res_l','score_net','practice_pick','practice_pw','practice_mix',...Object.keys(CRIT).map(k=>'critter_'+k),'critter_hit','critter_res','critter_res0','shuttle_fly','shuttle_hit','shuttle_lift','shuttle_drop'].map(x=>'face_rk_'+x)];let nm='face_'+mm[3];if(nm==='face_min')nm='face_bt';if(!NM.includes(nm))return false;   /* big_·land_ 는 같은 순간의 큰 무대 이름(배치는 화면 크기를 따름) · tel = 전화 곡 · min·low = 작은 화면용 이름 */   /* 전화 곡은 이름에 _tel(face_tel_hold 등) */
+ const NM=['face_in','face_al','face_at','face_bl','face_bt','face_hit','face_fly','face_miss','face_hold','face_rel','face_r3','face_r2','face_r1','face_end','face_res','face_idle','face_press','face_turn','face_say',...['send','bounce','hit','fly','recv','keep','good','early','late','miss','whiff','serve','sbounce','ghost','hold','scoop','wall','edge','edgeb','pwcue','pwin','smash','deep_in','deep_hit','deep_fly','charge','psmash','frog_in','frog_hit','frog_pass','rally_send','rally_mid','rally_back','rally_short','move_left','move_center','move_right','move_run','move_back','move_switch','move_partner_l','move_partner_r','move_partner_smash','aim_l','aim_r','aim_power','chance','winner','winner_after','pw_press','pw_hold','pw_release','score','score_mp','score_lose','score_gk','score_tired','score_res_w','score_res_l','score_net','practice_pick','practice_pw','practice_mix','practice_lob','practice_drive','lean',...Object.keys(CRIT).map(k=>'critter_'+k),'critter_hit','critter_res','critter_res0','shuttle_fly','shuttle_hit','shuttle_lift','shuttle_drop'].map(x=>'face_rk_'+x)];let nm='face_'+mm[3];if(nm==='face_min')nm='face_bt';if(!NM.includes(nm))return false;   /* big_·land_ 는 같은 순간의 큰 무대 이름(배치는 화면 크기를 따름) · tel = 전화 곡 · min·low = 작은 화면용 이름 */   /* 전화 곡은 이름에 _tel(face_tel_hold 등) */
  SHOT={t:100};si=i;const s=S(),B=s.B,e=B/2,bar=s.P*B;if(DLVQ!=null)dlvApply(s);bossPart(s,0);showPlay();notes=[];
- s.segs.forEach((sg,c)=>sg.hits.forEach(h=>{const hold=h.type==='hold',t=h.t;notes.push({c,pos:h.pos,type:hold?'hold':'tap',len:hold?h.len:0,t,te:hold?t+h.len*e:t,st:null,jt:0,hold:null,src:null,thrown:0,baked:1,wE:.2,wL:.2})}));notes.sort((a,b)=>a.t-b.t);
+ s.segs.forEach((sg,c)=>sg.hits.forEach(h=>{const hold=h.type==='hold',t=h.t;notes.push({c,pos:h.pos,type:hold?'hold':'tap',len:hold?h.len:0,t,te:hold?t+h.len*e:t,fly:h.fly,st:null,jt:0,hold:null,src:null,thrown:0,baked:1,wE:.2,wL:.2})}));notes.sort((a,b)=>a.t-b.t);
  songReset();playing=true;paused=false;hsUntil=1e18;const N=c=>notes.filter(n=>n.c===c),done=(L,j)=>L.forEach(n=>{n.st=j||'perfect';n.jt=n.t}),upto=c=>{for(let k=0;k<c;k++){done(N(k));FL[k]=k%5===3?2:3}};
  const hn=notes.find(n=>n.type==='hold'),hit=(n,j,ago)=>{faceOnJudge(n,j);scJudge(n,j);n.st=j;n.jt=n.t;n.ff=fxT-ago;n.fn=performance.now()-(ago?500:0)};let tv=0;
  if(nm==='face_in')tv=1.5*B;
@@ -1544,8 +1548,11 @@ function faceShot(name){const mm=/^(face|big|land)_(?:(tel|min|low)_)?((?:rk_)?[
   if(k==='deep_fly'){deepSch(s);const x=.45*(n1.dkR.t-n1.t);at(n1.t+x);FSHOT={tv:n1.t};hit(n1,'perfect',x);FME.t=fxT-.1;FSHOT={tv}}
   if(/^rally_/.test(k)){deepSch(s);const r=notes.find(n=>n.dk.k===(k==='rally_short'?'pop':'rally')&&n.dk.prev&&n.dk.prev.type==='tap'&&n.c>0);if(!r)return false;const p=r.dk.prev;notes.forEach(n=>{if(n.t<p.t-.01)done([n])});   /* [st43] 진짜 랠리: 상대가 쳐 보내는 순간 · 공이 나에게 오는 중 · 내가 친 공이 상대에게 가는 중 · 좁은 간격(연타 공) */
    if(k==='rally_back'){const x=.5*(r.dk.Ts-p.t);at(p.t+x);FSHOT={tv:p.t};hit(p,'perfect',x);FME.t=fxT-.1;FSHOT={tv}}else{done([p]);at(k==='rally_send'?r.dk.Ts+.03:k==='rally_mid'?(r.dk.Ts+r.t)/2:(r.dk.o+r.t)/2)}}   /* 친 공이 깊은 곳으로 날아가는 중(나는 시간 45%) · 스윙 호가 보이는 때 */
+  if(k==='lean'){if(!MOVE)return false;deepSch(s);const m=notes.find(x=>x.chance&&x.c>0&&notes.filter(y=>y.c===x.c&&y.type==='tap').length>=2);if(!m)return false;const L2=notes.filter(y=>y.c===m.c&&y.type==='tap').slice(-2);notes.forEach(x=>{if(x.t<L2[0].t-.01)done([x])});   /* [st58] 같은 쪽 끝으로 2번 → 쉬는 마디에 상대가 그쪽으로 치우쳐 섬 */
+   for(const x of L2){AIM={x:.95,down:1,aimed:1,kx:0,last:performance.now(),kl:0,kr:0,tk:0};FSHOT={tv:x.t};hit(x,'perfect',0);x.st='perfect'}AIM.down=0;AIM.aimed=0;const P=m.fdp,nx=m.dkN,nT=nx&&nx.dk.Ts!=null?nx.dk.Ts:P.Tr+6*B;at(Math.min(nT-.3*B,P.Tr+3.6*B))}
   if(/^practice_/.test(k)){if(!PRAC)return false;deepSch(s);prStart();const q=k.slice(9),sg=S().segs;   /* [st57] 연습장: 칩 고르기(친 뒤 오차 숫자) · 불꽃볼(꾹! + 손가락) · 섞기(자연 친구·개구리·찬스) */
    if(q==='pick'){const n=notes.find(x=>x.c===1&&x.dk.k!=='pop'&&x.type==='tap');if(!n)return false;notes.forEach(x=>{if(x.t<n.t-.01)done([x])});PRC.errs=[-12,8,23,-5,15,30,-18,4,9,23].map((d,i)=>({j:Math.abs(d)<=25?'perfect':'good',d}));const pv=n.dk.prev||notes[0];prJudge(pv,'perfect',pv.t+.023);PRC.errs.pop();PRC.errs.push({j:'perfect',d:23});prStats();const sp=$('spop');sp.style.color=COL.perfect;sp.textContent=WORD.perfect;spopS={t:fxT};at(n.dk.Ts+.5*(n.t-n.dk.Ts))}
+   else if(q==='lob'||q==='drive'){const n=notes.find(x=>x.c===1&&x.dk.k==='rally'&&x.fly===q)||notes.find(x=>x.c===1&&x.dk.k!=='pop');if(!n)return false;notes.forEach(x=>{if(x.t<n.t-.01)done([x])});at(n.dk.Ts+.55*(n.t-n.dk.Ts))}   /* [st58] 공 빠르기 칩: 느린 공(높은 로브) · 빠른 공(낮은 드라이브)이 날아오는 중 */
    else if(q==='pw'){const hn2=notes.find(x=>x.type==='hold');if(!hn2)return false;notes.forEach(x=>{if(x.t<hn2.t-.01)done([x])});at(hn2.t-.45*B)}
    else{const C=CRS[0],F=FROGS[0];if(!C&&!F)return false;const T=C?C.T0+.45*(C.T1-C.T0):F.T-.4*B;notes.forEach(x=>{if(x.t<T-.3)done([x])});at(T)}}
   if(/^score/.test(k)){if(!MOVE)return false;deepSch(s);const RL2=MSC.rl,kk=k.slice(5),pat=a=>{MSC.ev=[];MSC.R={};a.forEach((w,i)=>{const c=RL2[i],t=MSC.last[c].t+.4;MSC.R[c]={done:1,t};MSC.ev.push({c,w,t,win:false})})};   /* [st56] 점수판: 경기 중 · 매치 포인트(마지막 랠리 · 동점) · 실점 순간(MISS) · 상대 2연속(주먹 · GOOD 도 OK) · 지친 상대(땀) · 결과 승·패 */
@@ -1700,7 +1707,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st57';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st58';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -1959,7 +1966,7 @@ async function start(){if(cal)return;
  if(HC.on)await hcOpen();   // [홈 W8] 음원이 준비되면 막을 180ms 에 걷고 곧바로 카운트인
  notes=[];for(let c=0;c<s.cyc;c++)NN.forEach(nt=>{const t=(s.intro+c*2*s.P+s.P)*s.B+nt.pos*e,hold=nt.type==='hold';
    notes.push({c,pos:nt.pos,type:hold?'hold':'tap',len:hold?nt.len:0,t,te:hold?t+nt.len*e:t,st:null,jt:0,hold:null,src:null,thrown:0,baked:0})});
- if(s.segs){notes=[];s.segs.forEach((sg,c)=>sg.hits.forEach(h=>{const hold=h.type==='hold',t=h.t;notes.push({c,pos:h.pos,type:hold?'hold':'tap',len:hold?h.len:0,t,te:hold?t+h.len*e:t,st:null,jt:0,hold:null,src:null,thrown:0,baked:0})}))}   // [여정] 보스 곡: 칠 시각 = segments[].hits[].t(mp3 시작 기준 초) 그대로
+ if(s.segs){notes=[];s.segs.forEach((sg,c)=>sg.hits.forEach(h=>{const hold=h.type==='hold',t=h.t;notes.push({c,pos:h.pos,type:hold?'hold':'tap',len:hold?h.len:0,t,te:hold?t+h.len*e:t,fly:h.fly,st:null,jt:0,hold:null,src:null,thrown:0,baked:0})}))}   // [여정] 보스 곡: 칠 시각 = segments[].hits[].t(mp3 시작 기준 초) 그대로
  // 판정 창: 앞·뒤 모두 BAD 창 그대로(12-02 긴급 · 「가장 이른 미판정 우선」으로 고르므로 이웃 간격 절반으로 자르지 않는다)
  notes.sort((a,b)=>a.t-b.t);notes.forEach(n=>{n.wE=n.wL=V.winB/1000});
  hcnt={ok:0,bad:0,tot:notes.filter(n=>n.type==='hold').length};score=0;combo=0;maxCombo=0;fever=0;reps=0;cnt={perfect:0,good:0,bad:0,miss:0};scoreReset();
@@ -2072,12 +2079,17 @@ function press(src,x,y){pendIn=performance.now();
  const best=pickNote(t),bd=best?Math.abs(t-best.t):9,bw=best?(t<best.t?best.wE:best.wL):0;
  if(best&&!isMash(t)&&!skipped(best,t))fitSample(t-best.t,best.t);   // 자동 맞춤 표본 = 판정된 그 음표 기준(B②) · 연타 제외 · 건너뛴 탭 제외
  if(!best&&faceOn()&&frogPress(t))return;   // [st41] 개구리를 침(연타로 세지 않음)
+ if(!best&&holdPend(src,t))return;   // [st58 긴급] 불꽃볼이 오는 1박(「꾹!」이 뜬 뒤) 안의 이른 누름 = 불꽃볼 잡기 예약(창이 열릴 때 쥐고 있으면 잡음 · 전엔 빈 누름이 되어 놓쳤음)
  if(!best&&faceOn()&&chStart(src,t))return;   // [st41] 공이 오기 전 누름 = 모으기 시작(뗄 때 정함)
  if(!best){if(!calling()&&sNow()>=S().intro*S().B&&!dlvQuiet(t))extraN++;freeTs.push(t);if(freeTs.length>16)freeTs.shift();vib(V.vTap);if(!calling())hitSound('tick');free(t);return}   // 듣기 마디 자유 누름 효과음 끔
  // hold(문법 G9 · D2): 머리는 창 안이면 「잡음」만(진동 12ms + 패드 테두리 · 팝·점수·콤보·히트스톱 없음) → 점수는 뗀 순간 한 번
- if(best.type==='hold'){best.st='grab';best.hold='on';best.src=src;best.head=t-best.t;vib(12);padEdge(COL.hold);if(faceOn())faceGrab(best);else if(RUNM)runGrab(best);else jump('free',6);holdPulse(true);return}
+ if(best.type==='hold'){grabHold(best,src,t);return}
  let j=bd<=Math.min(V.winP/1000,bw)?'perfect':bd<=Math.min(V.winG/1000,bw)?'good':'bad';const mash=isMash(t);if(mash){best.mash=1;if(j==='perfect')j='good'}
  judge(best,j,t);if(mash)slowSay()}
+function grabHold(n,src,t){n.st='grab';n.hold='on';n.src=src;n.head=t-n.t;vib(12);padEdge(COL.hold);if(faceOn())faceGrab(n);else if(RUNM)runGrab(n);else jump('free',6);holdPulse(true)}
+let PEND=null;   // [st58 긴급] 이른 불꽃볼 누름 {n,src,t}
+function holdPend(src,t){if(PEND||holding())return false;const n=notes.find(x=>!x.st&&x.t>t);if(!n||n.type!=='hold'||n.t-t>1.25*S().B)return false;PEND={n,src,t};vib(V.vTap);return true}
+function pendTick(tj){const P=PEND;if(!P)return;if(P.n.st||!notes.includes(P.n)){PEND=null;return}if(tj>=P.n.t-P.n.wE){PEND=null;grabHold(P.n,P.src,P.t)}}
 // 음표 고르기(12-02 긴급): 창 안의 「가장 이른」 미판정 음표. 단 그다음 미판정 음표에 ±NEXT_SURE 안이면 그쪽(분명히 그걸 노린 탭).
 //  NEXT_SURE = PERFECT 창의 절반 — 149bpm 8분(201ms)에서 앞 음표 +150ms 늦은 탭(= 다음 음표 −51ms)이 다음 음표로 새지 않게
 function pickNote(t){let e=null,nx=null;for(const n of notes){if(n.st)continue;if(!e){if(Math.abs(t-n.t)<=(t<n.t?n.wE:n.wL))e=n}else{nx=n;break}}
@@ -2090,7 +2102,7 @@ function chEnd(t){const c=FCH;FCH=null;const n=c.n,d=t-c.t0,e=t-n.t;if(window.CH
  if(d<FS.rally.ch.thr){if(c.ex)extraN++;freeTs.push(c.t0);if(freeTs.length>16)freeTs.shift();free(c.t0);return}   // 덜 모음 = 예전 빈 누름 그대로(창 밖 누름이었음)
  if(e<-n.wE||e>n.wL){FPW={t:fxT,now:performance.now(),u:0,k:1,off:1};return}   // 창 밖에서 뗌 = 꺼짐(공은 그대로 옴 · 다시 쳐도 됨)
  const a=Math.abs(e),j=a<=V.winP/1000?'perfect':a<=V.winG/1000?'good':'bad';n.fch=1;judge(n,j,t,j==='perfect'?'hold':null)}
-function release(src){$('pad').classList.remove('down');if(FDN.down){FDN.down=0;FDN.up=Math.max(performance.now(),FDN.t+FS.press.tapMs)}if(!playing||paused){if(FCH&&FCH.src===src)FCH=null;return}const t=tJ();if(FCH&&FCH.src===src)chEnd(t);for(const n of notes)if(n.hold==='on'&&n.src===src)endHold(n,t)}
+function release(src){$('pad').classList.remove('down');if(FDN.down){FDN.down=0;FDN.up=Math.max(performance.now(),FDN.t+FS.press.tapMs)}if(!playing||paused){if(FCH&&FCH.src===src)FCH=null;return}const t=tJ();if(PEND&&PEND.src===src)PEND=null;if(FCH&&FCH.src===src)chEnd(t);for(const n of notes)if(n.hold==='on'&&n.src===src)endHold(n,t)}
 function calling(){const s=S(),tv=tVis(),nb=tv/s.B-s.intro;if(nb<0)return false;if(s.segs){const a=segAt(s,tv);return a.w>=0&&!tapHalf(s,a.w)}const w=((nb%(2*s.P))+2*s.P)%(2*s.P);return !tapHalf(s,w)}
 // 자유 누름: 가장 가까운 8분 칸 ±60ms 면 중간 점프 + 반짝, 그 밖은 작은 깡충 · 점수·콤보 영향 없음
 function free(t){let amp=8,near=false;if(t!==null){const e=S().B/2,d=Math.abs(t/e-Math.round(t/e))*e;near=d<=V.winP/1000;amp=near?10:5}
@@ -2114,7 +2126,8 @@ function stoneX(n,tv){const s=S(),sp=n.t-s.P*s.B,u=(tv-sp)/(s.P*s.B),a=n.vt==nul
  if(!n.st||n.vt==null||n.type!=='tap')return xF(Math.max(0,Math.min(u,1)));return n.xj-PASSV*a}
 // hold 뗀 순간 = 이 음표의 판정 한 번: 끝 기준 ±PERFECT → HOLD!(PERFECT) · ±GOOD → GOOD · 그 밖 → BAD(일찍/늦게)
 function endHold(n,t){const d=t-n.te,a=Math.abs(d);n.src=null;n.rd=d;holdPulse(false);
- const j=a<=V.winP/1000?'perfect':a<=V.winG/1000?'good':'bad';if(FACEQ&&PWR()&&j!=='perfect')FPK={k:d<0?'early':'late',f:fxT};n.hold=j==='bad'?'bad':'ok';if(j!=='bad')hcnt.ok++;else hcnt.bad++;
+ let j=a<=V.winP/1000?'perfect':a<=V.winG/1000?'good':'bad';if(FACEQ&&PWR()&&j==='bad'&&d>=-relW(n)&&d<=V.winB/1000)j='good';   // [st58 긴급] 불꽃볼: 「떼!」가 뜬 뒤 ~ 끝 +BAD 창 안에 떼면 GOOD 이상(스매시 나감) · 「떼!」 보고 반응해 떼면(0.2~0.35초) 전엔 BAD = 공이 지나갔음
+ if(FACEQ&&PWR()&&j!=='perfect')FPK={k:d<0?'early':'late',f:fxT};n.hold=j==='bad'?'bad':'ok';if(j!=='bad')hcnt.ok++;else hcnt.bad++;
  judge(n,j,n.t+d,j==='perfect'?'hold':null)}
 const relW=n=>Math.min(S().B/2,(n.te-n.t)/2);   // [st2u] 「여기서 떼기」 반짝 = 떼는 박 반 박 전부터(짧은 누르기는 뒤 절반)
 const holding=()=>notes.some(n=>n.hold==='on');
@@ -2163,12 +2176,13 @@ let calAfter=false;function askDevice(txt){banner(txt,()=>{if(playing&&!paused){
 // 입력 연결: 패드·무대(놓친 엄지 보호) · 키(A·S·D·F·스페이스) · 자동 반복 무시
 function padDown(e){if(e.target.closest('button'))return;if(FCLS){e.stopPropagation();if(e.clientX<FS.lay.edge||e.clientX>innerWidth-FS.lay.edge)return}   /* 큰 무대: 화면 전체가 치는 곳 → 좌우 8px 에서 시작한 터치(쥔 손)는 안 셈 · 무대 칸의 옛 입력으로 번지지 않게 */e.preventDefault();const r=$('pad').getBoundingClientRect();press('p'+e.pointerId,e.clientX-r.left,e.clientY-r.top)}
 $('pad').addEventListener('pointerdown',padDown);['mean','lchunks','lcells'].forEach(id=>$(id).addEventListener('pointerdown',e=>{if(FCLS&&!FG.land)padDown(e)}));   /* 큰 무대 세로: 위 글 칸(뜻 줄·띠·박 칸)도 치는 곳 · 위 막대·등불 줄은 뺌 */['stage','sky','gnd'].forEach(id=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();const r=$('pad').getBoundingClientRect();press('p'+e.pointerId,r.width/2,r.height*.6)}));   // [12-03] 무대 위·아래 띠도 같은 입력
+addEventListener('contextmenu',e=>{if(playing)e.preventDefault()});   // [st58 긴급] 길게 누르기(불꽃볼) 중 폰 메뉴가 떠 누름이 풀리지 않게
 addEventListener('pointerup',e=>release('p'+e.pointerId));addEventListener('pointercancel',e=>release('p'+e.pointerId));
 const KEYS=new Set(['KeyF','KeyD','KeyS','KeyA','Space']);
 const playVisible=()=>!$('playv').hidden&&!document.querySelector('.ov.on');   // [스테이지] 막간·이어 듣기·결과 겹침 화면도 모두(결과·⏸·시트 포함 · 맞추기는 cal 로 따로)
 addEventListener('keydown',e=>{if(!KEYS.has(e.code))return;if(!(cal||playVisible()))return;e.preventDefault();if(e.repeat)return;const r=$('pad').getBoundingClientRect();press(e.code,r.width/2,r.height*.6)});
 addEventListener('keyup',e=>{if(KEYS.has(e.code))release(e.code)});
-addEventListener('blur',()=>{FCH=null;if(playing&&!paused)for(const n of notes)if(n.hold==='on')endHold(n,tJ())});
+addEventListener('blur',()=>{FCH=null;PEND=null;if(playing&&!paused)for(const n of notes)if(n.hold==='on')endHold(n,tJ())});
 $('go').addEventListener('pointerdown',e=>e.stopPropagation());$('fres').addEventListener('pointerdown',e=>e.stopPropagation());$('fres').onclick=e=>{e.stopPropagation();faceTurn(0);resumeSong()};$('go').onclick=e=>{e.stopPropagation();start()};
 // ⏸ 메뉴
 $('menu').onclick=()=>{pauseSong();stPauseUI();pFitUI();$('pause').classList.add('on')};
@@ -2860,7 +2874,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
  fever=combo>=10?Math.max(fever,Math.min(1,fever+dt*2)):0;
  // 오디오 시계로 도는 것(히트스톱과 무관): 카운트인 첫 추정 · 자동 MISS · 박에 박은 타격음 예약 · 반복 수 · 끝
  if(live){const sn=sNow();if(sn>=s.intro*B+Ahi(latP)/1000)ciFinish();lateCheck(tJ());
-   for(const n of notes){if(!n.thrown&&tv>=n.t-s.P*B&&tv<n.t){n.thrown=1;npcHop=1}
+   pendTick(tj);for(const n of notes){if(!n.thrown&&tv>=n.t-s.P*B&&tv<n.t){n.thrown=1;npcHop=1}
      if(!n.st&&tj>n.t+n.wL){judge(n,'miss',tj);if(n.type==='hold')n.hold='lost'}
      if(n.st==='miss'&&!n.ns&&tj>n.t+FIT.nearMs/1000)nearSample(n);
      if(n.st==='miss'&&!n.mw&&tj>n.t+B/2){n.mw=1;missWatch('miss',pressTs.some(x=>Math.abs(x-n.t)<=B/2))}
@@ -2972,9 +2986,9 @@ function hcInit(){if(!HC.on)return false;try{history.replaceState(null,'',locati
 function pickOpen(id){const PQ=(/[?&]play=(face|classic)(&|$)/.exec(location.search)||[])[1];const L=stSet(id),x0=SONGS[L[0]];pickF.c=catOf(x0);if(x0.level)pickF.l=x0.level;LS.set(PICKF_KEY,pickF);stSel=id;si=L[0];openG=new Set([id]);showPick();try{const vq=new URLSearchParams(location.search).get('voice');history.replaceState(null,'',location.pathname+(HC.from?'?from=home':'')+(/^g\d$/.test(vq||'')?(HC.from?'&':'?')+'voice='+vq:'')+(PQ&&!SHOTQ?(HC.from||/^g\d$/.test(vq||'')?'&':'?')+'play='+PQ:''))}catch(e){}}   /* [st2y] 놀이 꼬리(play=face)도 남김 · [st46] 기본이 랠리 → 남기는 것은 적혀 있던 꼬리(play=classic·play=face) 그대로 */   /* [12-08] 목소리 시험판 꼬리(voice)는 남김: 새로 고침하면 지금 목소리로 돌아가던 것 */   /* 새로 고침·뒤로 가기 때 다시 안 펼치게 꼬리(set)는 지움 · from=home 은 hcInit 와 같이 남김 */
 // ── [st57] 연습장(?practice=1 · 사용자 「방향 이동 파워샷 등을 연습 전용 공간 · 공을 고를 수 있게」): move=1 의 모든 것 + 곡·대사·말풍선 없음 · 반주 = 킥·하이햇 한 마디 고리(AudioBuffer loop · 시계는 그대로 AudioContext)
 //  랠리 = 한 마디 치기 + 한 마디 쉼(상대가 받고 다시 서브) · 공 종류는 고른 것 중 랠리마다 섞음 · 끝없이 이어짐(앞으로 몇 마디씩 덧붙임) · 기록·등급·도장·여정 기억에는 손대지 않음
-const PRC={k:{n:1,fire:0,pop:0,chance:0,frog:0,crit:0},dir:'mix',bpm:100,pw:0,h:12345,errs:[],fire1:0};
+const PRC={k:{n:1,fire:0,pop:0,chance:0,frog:0,crit:0},dir:'mix',bpm:100,sp:'mix',pw:0,h:12345,errs:[],fire1:0};
 const PRK=['n','fire','pop','chance','frog','crit'],PRN={n:['일반볼','Normal'],fire:['불꽃볼','Fire'],pop:['연타','Rapid'],chance:['찬스 공','Chance'],frog:['개구리 미끼','Frog'],crit:['자연 친구','Critter']},
- PRD={l:['← 왼쪽','← Left'],c:['가운데','Center'],r:['오른쪽 →','Right →'],mix:['섞기','Mix']},PRB={80:['느림','Slow'],100:['보통','Mid'],130:['빠름','Fast']};
+ PRD={l:['← 왼쪽','← Left'],c:['가운데','Center'],r:['오른쪽 →','Right →'],mix:['섞기','Mix']},PRB={80:['느림','Slow'],100:['보통','Mid'],130:['빠름','Fast']},PRS={mix:['섞기','Mix'],lob:['느린 공','Slow'],mid:['보통','Mid'],drive:['빠른 공','Fast']};   // [st58] 박 빠르기(Tempo) ≠ 공 빠르기(Shot speed)
 const prRnd=()=>(PRC.h=(Math.imul(PRC.h,1103515245)+12345)>>>0)/4294967296;
 function prDrum(bpm){const A=AC(),sr=A.sampleRate,B=60/bpm,len=Math.round(4*B*sr),buf=A.createBuffer(1,len,sr),d=buf.getChannelData(0);   // 킥(박마다) · 하이햇(8분)
  for(let b=0;b<4;b++){const o=Math.round(b*B*sr);let ph=0;for(let i=0;i<Math.min(len-o,Math.round(sr*.2));i++){const t=i/sr;ph+=6.2832*(48+80*Math.exp(-t*32))/sr;d[o+i]+=Math.sin(ph)*Math.exp(-t*16)*(b%2?.5:.7)}}
@@ -2983,16 +2997,19 @@ function prDrum(bpm){const A=AC(),sr=A.sampleRate,B=60/bpm,len=Math.round(4*B*sr
 function prSong(){const b=SONGS.find(x=>x.id==='duo-shashin')||SONGS.find(x=>x.duo&&x.segs),s=Object.assign({},b,{id:'practice',prac:1,src:'@prac:'+PRC.bpm,B:60/PRC.bpm,P:4,intro:4,cyc:0,boss:0,duo:1,
   parts:[{id:'practice',speaker:'me',label:'',listen_only:false,jp:'',ko:'',chunks:[],notes:[],P:4}],segs:[],bars:[],lenS:1e6,chunks:[],notes:[],pid:'practice',jp:'',ko:'',en:'',act:1,turn:'me',tapFirst:false,lp:null,pc:0,label:'연습장',title_ko:'연습장',__lv:3});try{const v=window.SCENE&&SCENE.pick(b,char,CH);s.place=v?v.place:'temple'}catch(e){s.place='temple'}   // 장소 = 바탕 곡의 장소(라켓 · 원근 랠리)
  PRC.h=12345;for(let r=0;r<6;r++)s.segs.push(prRally(s,r));return s}
-function prRally(s,r){const B=s.B,T=(s.intro+r*2*s.P)*B,on=PRK.filter(k=>PRC.k[k]),k=on.length?on[Math.floor(prRnd()*on.length)]:'n',P4=[[0,2,4,6],[0,2,4],[0,4,6],[0,2,6]];
- let H=k==='fire'?[[0,'tap'],[2,'hold',4]]:k==='pop'?[[0,'tap'],[2,'tap'],[3,'tap'],[6,'tap']]:k==='frog'?[[0,'tap'],[4,'tap']]:PRC.pw?[[0,'tap'],[6,'tap']]:P4[Math.floor(prRnd()*P4.length)].map(p=>[p,'tap']);   // 파워샷 연습 = 2박 넘는 틈(미리 모으기)
+function prRally(s,r){const B=s.B,T=(s.intro+r*2*s.P)*B,on=PRK.filter(k=>PRC.k[k]),k=on.length?on[Math.floor(prRnd()*on.length)]:'n';
+ const sp=f=>{const L=f?['lob','mid']:['lob','mid','drive'];return PRC.sp==='mix'?L[Math.floor(prRnd()*L.length)]:f&&PRC.sp==='drive'?'mid':PRC.sp},GAP={lob:6,mid:4,drive:3};   // [st58] 공 빠르기: 섞기면 공마다 고름 · 불꽃볼은 로브나 보통 · 다음 공까지 틈(반 박) = 나는 박 + 내 공이 가는 박
+ let H;if(k==='fire'){const c=sp(1);H=[[0,'tap',0,sp()],[GAP[c]===6?6:4,'hold',4,c]]}   // [st58] 불꽃볼 앞 틈 2~3박(전엔 1박이라 반 박 만에 날아왔음)
+ else if(k==='pop')H=[[0,'tap',0,sp()],[2,'tap',0,'drive'],[3,'tap'],[6,'tap',0,'drive']];else if(k==='frog')H=[[0,'tap',0,sp()],[4,'tap',0,'mid']];else if(PRC.pw)H=[[0,'tap',0,sp()],[6,'tap',0,'lob']];   // 파워샷 연습 = 2박 넘는 틈(미리 모으기)
+ else{H=[[0,'tap',0,sp()]];for(let p=0;;){const c=sp();if(p+GAP[c]>7)break;p+=GAP[c];H.push([p,'tap',0,c])}}
  return {seg:r,act:1,round:1,block:r,part:0,listen:0,tap:0,turn:'me',listen_speaker:'me',tap_first:false,tap_label:'',listen_label:'',call_bar:null,resp_bar:2*r+1,nb:1,t_call:null,t_resp:T,no_call:true,prk:k,
-  hits:H.map(([pos,type,len])=>({pos,type,len:len||1,syl:'',t:T+pos*B/2}))}}
+  hits:H.map(([pos,type,len,fly])=>({pos,type,len:len||1,syl:'',t:T+pos*B/2,fly}))}}
 function prDeco(s,c0){const B=s.B;for(let c=c0;c<s.segs.length;c++){const g=s.segs[c],L=notes.filter(n=>n.c===c);if(!L.length)continue;   // 찬스 공 · 개구리 미끼 · 자연 친구
   if(g.prk==='chance'){const n=L[L.length-1];if(n.type==='tap')n.chance=1}
   if(g.prk==='frog')FROGS.push({T:g.t_resp+B,sg:prRnd()<.5?1:-1,hit:null,pass:0,gone:0,lc:null});
   if(g.prk==='crit'){deepSch(s);if(!CRB)CRB={kind:critKind(s,0),seen:0,hit:0,pts:0};const T0=g.t_resp+.5*B;CRS.push({kind:CRB.kind,T0,T1:T0+Math.min(CRC.cross*B,s.P*B-B),ms:g.t_resp,me:g.t_resp+s.P*B,dir:prRnd()<.5?1:-1,hit:null,lst:1e9})}}
  FROGN=notes;DKS={}}
-function prNotes(s,c0){const e=s.B/2;for(let c=c0;c<s.segs.length;c++)s.segs[c].hits.forEach(h=>{const hold=h.type==='hold';notes.push({c,pos:h.pos,type:hold?'hold':'tap',len:hold?h.len:0,t:h.t,te:hold?h.t+h.len*e:h.t,st:null,jt:0,hold:null,src:null,thrown:0,baked:0,wE:V.winB/1000,wL:V.winB/1000});if(hold)hcnt.tot++})}
+function prNotes(s,c0){const e=s.B/2;for(let c=c0;c<s.segs.length;c++)s.segs[c].hits.forEach(h=>{const hold=h.type==='hold';notes.push({c,pos:h.pos,type:hold?'hold':'tap',len:hold?h.len:0,t:h.t,te:hold?h.t+h.len*e:h.t,fly:h.fly,st:null,jt:0,hold:null,src:null,thrown:0,baked:0,wE:V.winB/1000,wL:V.winB/1000});if(hold)hcnt.tot++})}
 function prStart(){const s=S();if(!s||!s.prac)return;FROGS=[];CRS=[];prDeco(s,0);PRC.errs=[];prStats()}
 function prTick(tvb){const s=S();if(!s||!s.prac||!playing)return;const g=s.segs[s.segs.length-1];if(tvb<g.t_resp-3*s.P*s.B)return;const c0=s.segs.length;for(let i=0;i<2;i++)s.segs.push(prRally(s,c0+i));prNotes(s,c0);prDeco(s,c0)}
 function prChange(){const s=S();if(!s||!s.prac)return;if(!playing){SONGS[si]=prSong();return}
@@ -3010,18 +3027,19 @@ function prDraw(){{const q=$('fpw'),b=$('prBar');if(q&&b&&!FG.land){const r=q.ge
  const e=$('prErr');if(!e||!e.dataset.t)return;const u=fxT-(+e.dataset.t);e.style.opacity=u<.8?1:Math.max(0,1-(u-.8)/.3);let T=Math.round((FG.band||0)+6);const q=$('fpw'),st=$('stage').getBoundingClientRect();if(q&&+getComputedStyle(q).opacity>0){const r=q.getBoundingClientRect();if(r.bottom>st.top+T&&r.top<st.top+T+24)T=Math.round(r.bottom-st.top+4)}e.style.left=Math.round(FG.W/2)+'px';e.style.top=T+'px'}   // 위 띠 바로 아래 가운데(판정 글·점수 튐과 자리를 나눔)
 function prUI(){if($('prBar'))return;const E=en(),b=document.createElement('div');b.id='prBar';
  const chip=(g,k,t,on)=>`<button class="prc${on?' on':''}" data-g="${g}" data-k="${k}">${t}</button>`;
- b.innerHTML=`<div class="r">${PRK.map(k=>chip('b',k,PRN[k][E?1:0],PRC.k[k])).join('')}</div><div class="r">${chip('d','d','',1)}${chip('s','s','',1)}${chip('p','pw',E?'Charge drill':'파워샷 연습',PRC.pw)}</div>`;
+ b.innerHTML=`<div class="r">${PRK.map(k=>chip('b',k,PRN[k][E?1:0],PRC.k[k])).join('')}</div><div class="r">${chip('d','d','',1)}${chip('s','s','',1)}${chip('v','v','',1)}${chip('p','pw',E?'Charge drill':'파워샷 연습',PRC.pw)}</div>`;
  b.addEventListener('pointerdown',e=>e.stopPropagation());
  b.onclick=e=>{const c=e.target.closest('.prc');if(!c)return;e.stopPropagation();const g=c.dataset.g,k=c.dataset.k;
   if(g==='b'){const v=!PRC.k[k];if(!v&&PRK.filter(x=>PRC.k[x]).length<=1)return;PRC.k[k]=v?1:0;if(k==='fire'&&v)PRC.fire1=1;prChange()}   // 적어도 하나는 켜 둠
   else if(g==='d'){const L=Object.keys(PRD);PRC.dir=L[(L.indexOf(PRC.dir)+1)%L.length];DKS={}}   // 누를 때마다 왼쪽 → 가운데 → 오른쪽 → 섞기
   else if(g==='p'){PRC.pw=PRC.pw?0:1;prChange()}
+  else if(g==='v'){const L=Object.keys(PRS);PRC.sp=L[(L.indexOf(PRC.sp)+1)%L.length];prChange()}   // [st58] 섞기 → 느린 공 → 보통 → 빠른 공
   else if(g==='s'){const L=Object.keys(PRB).map(Number);PRC.bpm=L[(L.indexOf(PRC.bpm)+1)%L.length];const was=playing;if(playing)stopSong();SONGS[si]=prSong();if(was)start()}
   prChips()};
  $('playv').appendChild(b);prChips()}
 function prChips(){const b=$('prBar'),E=en();if(!b)return;b.querySelectorAll('.prc').forEach(x=>{const G=x.dataset.g,K=x.dataset.k;x.classList.toggle('on',G==='b'?!!PRC.k[K]:G==='p'?!!PRC.pw:false);
-  if(G==='d')x.textContent=(E?'Aim lane: ':'방향 ')+PRD[PRC.dir][E?1:0];if(G==='s')x.textContent=(E?'Speed ':'빠르기 ')+PRB[PRC.bpm][E?1:0]+' '+PRC.bpm})}
-function prBoot(){SONGS.push(prSong());si=SONGS.length-1;$('playv').classList.add('prac');prUI()}
+  if(G==='d')x.textContent=(E?'Aim lane: ':'방향 ')+PRD[PRC.dir][E?1:0];if(G==='s')x.textContent=(E?'Tempo ':'박 빠르기 ')+PRB[PRC.bpm][E?1:0]+' '+PRC.bpm;if(G==='v')x.textContent=(E?'Shot speed ':'공 빠르기 ')+PRS[PRC.sp][E?1:0]})}
+function prBoot(){{const m=/practice_(lob|drive)/.exec(SHOTQ||'');if(m)PRC.sp=m[1]}SONGS.push(prSong());si=SONGS.length-1;$('playv').classList.add('prac');prUI()}
 // ════════ 시작 ════════
 // [여정 N4~N1] 지도 5 + 보스 5 를 한 번에(없는 지역의 파일은 null → 그 지역은 칩에 안 나옴) · 지도 이름: N5 = journey_map.json · 그 외 journey_map_<lv>.json · 보스 = journey_audio/boss_<lv>.json
 const JMAP_FILES=REGIONS.map(r=>r==='N5'?'journey_map.json':`journey_map_${RLV(r)}.json`),BOSS_FILES=REGIONS.map(r=>`journey_audio/boss_${RLV(r)}.json`);
