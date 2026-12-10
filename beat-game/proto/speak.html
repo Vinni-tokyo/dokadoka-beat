@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>소리 내어 치기 · 도카도카 비트 시제품</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+/* 시제품 「소리 내어 치기」(12-11) — 따라 하는 마디에서 손 대신 입으로 덩어리를 박에 맞춰 말한다.
+   판정은 폰 안에서만: getUserMedia → AnalyserNode 소리 세기(5ms 토막) · 음성 인식·녹음 저장·서버 전송 없음.
+   설계서 dokadoka-beat-docs/wip/game_types_2026-12-11.md ②: 말함 = 시작이 박 −150~+300ms · 길이 ≥ 40% · (시제품 덧붙임) 세기 오르내림 1번 이상 → 「아—」 끌기·입 다묾 0점 · 통과 14/20(70%)
+   시계는 AudioContext 하나: 곡 = BufferSource.start(t0) · 마이크 토막도 actx.currentTime 으로 시각을 매긴다.
+   저장 키: dkbeat.proto.speak = {날짜: 말한 수} · dkbeat.proto.speak.lat.<장치> · dkbeat.proto.speak.last. 기존 dkbeat.feel.* 는 읽기만.
+   시험 꼬리: ?synth=1 (가짜 목소리를 판정 길에 넣음 · 스피커 새는 소리 흉내 포함) · ?song=<id> · ?cyc=N (반복 수 줄이기) */
+:root{--ink:#2b1d2e;--panel:#4a3b52;--panel2:#3a2e42;--gold:#f2c94c;--txt:#fff4e0;--sub:#cbb8d6;--sky:#9be7ff;--bg:#1d1624;--go:#3f7a4a;--go2:#2f5e39;--pk:#ff8fb1}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overscroll-behavior:none;background:var(--bg)}
+body{color:var(--txt);font-family:"DotGothic16",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow:hidden;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+button{font-family:inherit;font-size:16px;color:var(--txt);background:var(--panel);border:3px solid var(--ink);box-shadow:inset 0 -3px 0 var(--panel2);border-radius:10px;padding:6px 12px;cursor:pointer;min-height:48px;touch-action:manipulation}
+button.go{background:var(--go);box-shadow:inset 0 -4px 0 var(--go2);font-size:20px;min-height:60px}
+#app{position:relative;width:100%;max-width:520px;height:100%;margin:0 auto;display:flex;flex-direction:column;background:linear-gradient(#241a33,#1d1624 60%)}
+#top{height:56px;flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:2px solid #2b2238}
+#home{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--txt);text-decoration:none;background:var(--panel);border:3px solid var(--ink);border-radius:10px}
+#ttl{flex:1;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ttl small{color:var(--sub);font-size:12px}
+#today{font-size:13px;color:var(--gold);text-align:right;line-height:1.2}
+section{flex:1;min-height:0;display:flex;flex-direction:column}
+.scroll{overflow-y:auto;padding:12px 14px 20px}
+.note{background:#2c2240;border:2px solid #4b3b63;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--sub)}
+.note b{color:var(--txt)}
+.note.ear{border-color:#5a7fa0;color:#cfe8ff}
+#songs{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px}
+#songs button{text-align:left;line-height:1.35;padding:8px 12px}
+#songs button .j{font-size:17px}
+#songs button .k{font-size:13px;color:var(--sub)}
+#songs button.on{background:#5b4470;box-shadow:inset 0 -3px 0 #3f2f50,0 0 0 2px var(--gold)}
+h3{margin:12px 0 4px;font-size:15px;color:var(--gold);font-weight:normal}
+.row{display:flex;gap:8px}
+.row>button{flex:1}
+.link{background:none;border:none;box-shadow:none;color:var(--sky);text-decoration:underline;font-size:14px;min-height:44px}
+/* 준비(조용히 재기 · パン) */
+#prep{align-items:center;justify-content:center;text-align:center;padding:16px;gap:14px}
+#pMsg{font-size:20px;line-height:1.5}
+#pSub{font-size:14px;color:var(--sub);line-height:1.5;min-height:42px}
+#pDots{display:flex;gap:12px}
+#pDots i{width:54px;height:54px;border-radius:50%;border:3px solid #6b5a80;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;color:var(--sub)}
+#pDots i.on{background:#6b5a80;color:#fff}
+#pDots i.say{border-color:var(--pk);color:var(--pk)}
+#pDots i.say.on{background:var(--pk);color:#2b1d2e}
+.meter{width:240px;height:14px;border:2px solid #6b5a80;border-radius:7px;position:relative;overflow:hidden;background:#150f1c}
+.meter b{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#5fd38a,#f2c94c)}
+.meter s{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff;left:50%}
+/* 판 */
+#play{position:relative}
+#upper{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:8px 12px 4px;gap:8px}
+#stat{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--sub)}
+#stat b{color:var(--gold);font-size:18px}
+#stop{min-height:44px;min-width:44px;font-size:14px;padding:4px 10px}
+#mean{font-size:15px;color:var(--sub);text-align:center;min-height:20px}
+#cue{font-size:20px;min-height:28px;text-align:center}
+#cue.say{color:var(--pk)}
+#card{display:flex;gap:8px;width:100%;justify-content:center}
+.ch{flex:1;max-width:240px;border:3px solid #4b3b63;border-radius:12px;padding:8px 6px;text-align:center;background:#231a30;position:relative;transition:background .08s}
+.ch .cj{font-size:22px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.ch .cj rt{font-size:11px;color:var(--sub)}
+.ch .cs{font-size:13px;color:var(--sky);margin-top:2px}
+.ch.lis{border-color:#7f6a99}
+.ch.now{background:#4a3b6a;border-color:#cbb8ff}
+.ch.saynow{background:#6a2f4a;border-color:var(--pk);box-shadow:0 0 0 3px rgba(255,143,177,.35)}
+.ch .ring{position:absolute;inset:-3px;border:3px solid var(--pk);border-radius:12px;opacity:0;pointer-events:none}
+.ch .gr{position:absolute;left:0;right:0;bottom:-24px;font-size:15px;height:20px}
+.P{color:#ffe36e}.G{color:#9be7ff}.M{color:#b08aa0}
+#dots{display:flex;gap:10px;margin-top:22px}
+#dots i{width:16px;height:16px;border-radius:50%;background:#3b2f4c;display:block}
+#dots i.on{background:var(--gold)}
+#dots.say i.on{background:var(--pk)}
+#pop{font-size:26px;height:34px;text-align:center}
+#tag{font-size:15px;height:20px;color:var(--pk);text-align:center}
+#pad{flex:none;height:46%;border-top:3px solid #2b2238;background:#211833;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;touch-action:manipulation;position:relative}
+#pad.tap{cursor:pointer;background:#2a2040}
+#pad.tap:active{background:#35284f}
+#orb{width:150px;height:150px;border-radius:50%;border:4px solid #6b5a80;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative}
+#orb .lv{position:absolute;inset:-4px;border-radius:50%;border:6px solid #5fd38a;transform:scale(1);opacity:.0}
+#orb.hot{border-color:var(--pk)}
+#padMsg{font-size:17px;text-align:center;line-height:1.4;padding:0 12px}
+#padSub{font-size:13px;color:var(--sub);text-align:center}
+/* 결과 */
+#res .big{word-break:keep-all;font-size:22px;text-align:center;margin:14px 0 4px;line-height:1.5}
+#res .big b{font-size:46px;color:var(--gold);display:block}
+#res .pass{word-break:keep-all;text-align:center;font-size:18px;margin:6px 0 12px}
+#res table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+#res td{word-break:keep-all;padding:6px 4px;border-bottom:1px solid #3b2f4c}
+#res td:last-child{text-align:right}
+#banner{position:absolute;left:10px;right:10px;top:62px;z-index:5;background:#5a2a3a;border:2px solid #ff8fb1;border-radius:10px;padding:10px;font-size:14px;line-height:1.5}
+</style></head>
+<body>
+<div id="app">
+ <header id="top"><a id="home" href="../home.html" aria-label="홈">⌂</a><div id="ttl">🎤 소리 내어 치기 <small>시제품</small></div><div id="today"></div></header>
+
+ <section id="pick"><div class="scroll">
+  <div class="note"><b>입으로 치는 판이에요.</b> 원어민이 말한 다음 마디에서, 불이 켜지는 덩어리를 <b>박에 맞춰 소리 내어</b> 말하세요. 말한 만큼 점수가 올라요.</div>
+  <div class="note ear">🎧 <b>이어폰을 쓰면 더 정확해요.</b> 스피커로 들으면 따라 하는 마디에서 반주를 아주 작게 줄여요.</div>
+  <div class="note">🔒 목소리는 이 폰 안에서 <b>소리 크기만</b> 재요. 녹음하거나 어디로 보내지 않아요.</div>
+  <h3>환영회 · 처음 만남 (N5 1장)</h3>
+  <div id="songs"></div>
+  <button class="go" id="goBtn" style="width:100%">🎤 시작</button>
+  <div class="row" style="margin-top:6px"><button class="link" id="recal">마이크 박 맞추기 다시</button></div>
+ </div></section>
+
+ <section id="prep" hidden>
+  <div id="pMsg"></div>
+  <div id="pDots" hidden><i>1</i><i>2</i><i>3</i><i class="say">パン</i></div>
+  <div class="meter"><b id="pLv"></b><s id="pTh"></s></div>
+  <div id="pSub"></div>
+  <div class="row" id="pBtns" hidden><button id="pRetry">다시</button><button id="pSkip">건너뛰기</button></div>
+ </section>
+
+ <section id="play" hidden>
+  <div id="upper">
+   <div id="stat"><span>말한 말 <b id="nSaid">0</b> / <span id="nTot">0</span></span><button id="stop">그만</button></div>
+   <div id="mean"></div>
+   <div id="cue"></div>
+   <div id="card"></div>
+   <div id="dots"></div>
+   <div id="pop"></div>
+   <div id="tag"></div>
+  </div>
+  <div id="pad">
+   <div id="orb">🎤<div class="lv"></div></div>
+   <div id="padMsg">소리 내어 말해 보세요</div>
+   <div id="padSub"></div>
+  </div>
+ </section>
+
+ <section id="res" hidden><div class="scroll">
+  <div class="big">이번 판 소리 내어 말한 말<b><span id="rSaid">0</span><small style="font-size:22px">번</small></b></div>
+  <div style="text-align:center;font-size:16px;color:var(--sub)">오늘 소리 내어 말한 말 <b id="rToday" style="color:var(--gold)">0</b>번</div>
+  <div class="pass" id="rPass"></div>
+  <table id="rTab"></table>
+  <div class="row"><button class="go" id="rAgain">↺ 다시</button><button id="rPick">곡 고르기</button></div>
+ </div></section>
+ <div id="banner" hidden></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const Q=new URLSearchParams(location.search),SYN=Q.get('synth')==='1';
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const todayN=()=>(LS.get('dkbeat.proto.speak',{})[dayKey()]||0);
+function addToday(n){if(!n)return;const o=LS.get('dkbeat.proto.speak',{});o[dayKey()]=(o[dayKey()]||0)+n;LS.set('dkbeat.proto.speak',o)}
+function showToday(){$('today').innerHTML='오늘 말한 말<br>'+todayN()+'번'}
+function show(id){for(const s of ['pick','prep','play','res'])$(s).hidden=s!==id}
+function banner(t){const b=$('banner');b.textContent=t;b.hidden=false;clearTimeout(banner.h);banner.h=setTimeout(()=>b.hidden=true,4500)}
+
+// ════════ 판정 수치(한곳) ════════
+const J={
+ blk:256,          // 소리 세기 토막(표본 수) · 48kHz 에서 5.3ms
+ pre:.30,post:.40, // 덩어리 시작 박 앞 0.30초 ~ 뒤 0.40초 안의 말 시작만 그 덩어리 몫
+ per:.09,          // |말 시작 − 박| ≤ 90ms PERFECT
+ early:.15,late:.30, // 설계서 3-1: 말 시작이 박 −150 ~ +300ms 안이면 GOOD 이상 · 그 밖(찾기 창 안) = MISS(빨라요·늦어요)
+ absThr:.003,      // 아주 조용한 방에서도 이 세기(−50dBFS) 밑은 목소리로 안 봄
+ floorK:2.8,       // 말 문턱 = 주변 소리 × 2.8(+9dB)
+ bleedK:2.5,       // 스피커에서 새어 든 곡 소리 예상치 × 2.5 넘어야 목소리
+ loudK:1.8,        // 「충분히 큼」 = 덩어리 안 가장 큰 세기 ≥ 문턱 × 1.8(+5dB)
+ sus:.03,          // 문턱 넘은 뒤 30ms 이어져야 말 시작
+ needF:.40,        // 설계서 3-1: 이어진 소리 ≥ 원어민 덩어리(예상 말 길이) × 0.40
+ dipF:.55,         // 「아—」 끌기 거르기: 소리 안에서 한 번은 가장 큰 세기의 55% 밑으로 내려가야(말은 모라마다 세기가 오르내림)
+ mora:.12,         // 예상 말 길이 = 글자(모라) 수 × 0.12초 (덩어리 길이의 85% 까지)
+ duckSpk:.12,      // 따라 하는 마디 반주: 스피커 −18dB
+ duckEar:.45,      // 이어폰(새는 소리 없음) −7dB
+ tapPer:.07,tapGood:.14,  // 마이크 없을 때 손 탭 창
+ pass:.7           // 덩어리의 70% 를 말하면 통과
+};
+
+// ════════ 자료: 여정 N5 1장 곡(set2) + 덩어리 읽기(표현 은행) ════════
+let SONGS=[],PH={},sel=0;
+async function loadData(){
+ const [S2,BANK,MAP]=await Promise.all(['../set2/songs_set2.json','../phrases_bank_n5_n3.json','../journey_map.json'].map(u=>fetch(u).then(r=>r.json())));
+ (Array.isArray(BANK)?BANK:BANK.phrases||[]).forEach(p=>{if(p&&p.id)PH[p.id]=p});
+ const st=MAP.chapters[0].stages;
+ st.forEach(sid=>Object.entries(S2).filter(([id,e])=>e&&e.set_id===sid&&e.src&&e.B&&e.P).sort((a,b)=>(a[1].order||0)-(b[1].order||0)).forEach(([id,e])=>{
+  const p=PH[id]||{},ok=p.chunks&&p.chunks.length===e.chunks.length;
+  SONGS.push({...e,id,src:'../'+e.src,intro:e.intro??4,cyc:+Q.get('cyc')||e.cyc||6,ko:p.ko_short||e.ko||'',
+   ch:e.chunks.map((c,i)=>({text:c[0],beats:c[1],ruby:ok?p.chunks[i].ruby:null,read:ok?p.chunks[i].reading:c[0],kos:ok?p.chunks[i].ko_sound:''}))})}));
+ const want=Q.get('song');if(want){const i=SONGS.findIndex(x=>x.id===want);if(i>=0)sel=i}else{const i=SONGS.findIndex(x=>x.id===LS.get('dkbeat.proto.speak.last',''));if(i>=0)sel=i}
+}
+function mkSongs(){const b=$('songs');b.innerHTML='';SONGS.forEach((s,i)=>{const e=document.createElement('button');e.className=i===sel?'on':'';
+ e.innerHTML='<div class="j">'+esc(s.ch.map(c=>c.text).join(' '))+'</div><div class="k">'+esc(s.ko)+' · '+Math.round(60/s.B)+'BPM</div>';
+ e.onclick=()=>{sel=i;LS.set('dkbeat.proto.speak.last',s.id);mkSongs()};b.appendChild(e)})}
+
+// ════════ 오디오(하나의 AudioContext) ════════
+let actx=null,master,bufs={};
+function AC(){if(actx)return actx;actx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});master=actx.createGain();master.connect(actx.destination);return actx}
+const lat=()=>actx?(actx.outputLatency||0)+(actx.baseLatency||0):0;
+function getBuf(src){if(!bufs[src])bufs[src]=fetch(src).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>AC().decodeAudioData(a,ok,no)));return bufs[src]}
+// 곡 소리 세기 봉투(5ms) — 스피커에서 마이크로 새어 드는 곡 소리를 「예상」해 문턱을 올리는 데 쓴다
+const EDT=.005;
+function songEnv(buf){if(buf.__env)return buf.__env;const sr=buf.sampleRate,n=Math.floor(buf.duration/EDT),E=new Float32Array(n),C=[];for(let c=0;c<buf.numberOfChannels;c++)C.push(buf.getChannelData(c));
+ const w=Math.round(sr*EDT);for(let i=0;i<n;i++){let s=0;const a=i*w;for(let j=a;j<a+w;j++){let v=0;for(const d of C)v+=d[j]||0;v/=C.length;s+=v*v}E[i]=Math.sqrt(s/w)}return buf.__env=E}
+function click(at,hi){const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=hi?1320:880;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.12,at+.003);g.gain.exponentialRampToValueAtTime(.0008,at+.05);o.connect(g).connect(master);o.start(at);o.stop(at+.07)}
+
+// ════════ 마이크: 소리 세기 토막(시각 = 오디오 시계) ════════
+let mic=null;   // {stream, an, buf, T:[], L:[]}  T = 토막 끝 시각(actx) · L = 세기(RMS)
+let syn=null;   // 시험용 가짜 목소리 길
+async function openMic(){
+ AC();let stream=null;
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}})}catch(e){return false}
+ const an=actx.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0;
+ const src=actx.createMediaStreamSource(stream);if(!SYN)src.connect(an);   /* 시험(?synth=1)에선 마이크 길은 열기만 하고 가짜 목소리만 잰다 */
+ if(SYN){syn=actx.createGain();syn.connect(an)}
+ mic={stream,an,src,buf:new Float32Array(an.fftSize),T:[],L:[],last:-1,lastNow:-1};
+ mic.iv=setInterval(pollMic,15);return true}
+function closeMic(){if(!mic)return;clearInterval(mic.iv);try{mic.src.disconnect()}catch(e){}mic.stream.getTracks().forEach(t=>t.stop());mic=null;syn=null}
+function pollMic(){if(!mic||!actx)return;const now=actx.currentTime;if(now===mic.lastNow)return;mic.lastNow=now;
+ const b=mic.buf,N=b.length,bl=J.blk,sr=actx.sampleRate;mic.an.getFloatTimeDomainData(b);
+ for(let i=0;i+bl<=N;i+=bl){const tEnd=now-(N-(i+bl))/sr;if(tEnd<=mic.last+bl/sr*.5)continue;let s=0;for(let j=i;j<i+bl;j++)s+=b[j]*b[j];mic.T.push(tEnd);mic.L.push(Math.sqrt(s/bl));mic.last=tEnd}
+ if(mic.T.length>12000){mic.T.splice(0,4000);mic.L.splice(0,4000)}
+ if(G&&G.on)judgeTick()}
+function lvNow(){if(!mic||!mic.L.length)return 0;let m=0;for(let i=Math.max(0,mic.L.length-8);i<mic.L.length;i++)m=Math.max(m,mic.L[i]);return m}
+function idxAt(t){const T=mic.T;let lo=0,hi=T.length;while(lo<hi){const m=(lo+hi)>>1;if(T[m]<t)lo=m+1;else hi=m}return lo}
+const pct=(a,p)=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(p*s.length))]};
+// 말 시작 찾기: [a,b] (오디오 시각) 안에서 문턱을 넘고 30ms 이어지며, 바로 앞 80ms 가 대체로 조용했거나(새로 시작) 2.5배 넘게 커진 첫 토막
+function findOnset(a,b,thrF){const T=mic.T,L=mic.L,dt=J.blk/actx.sampleRate,ns=Math.max(2,Math.round(J.sus/dt)),np=Math.round(.08/dt);
+ for(let i=Math.max(1,idxAt(a));i<T.length&&T[i]<=b;i++){const th=thrF(T[i]);if(L[i]<th)continue;if(i+ns>=T.length)return {wait:1};
+  let ok=true;for(let j=1;j<=ns;j++)if(L[i+j]<th*.7){ok=false;break}if(!ok)continue;
+  let below=0,mn=1e9;for(let j=Math.max(0,i-np);j<i;j++){if(L[j]<thrF(T[j]))below++;mn=Math.min(mn,L[j])}
+  if(below>=np*.6||L[i]>2.5*mn)return {t:T[i],i};}
+ return null}
+
+// ════════ 상태 ════════
+let G=null,floor=0,micM=null,micSrc='';   // micM = 마이크 박 맞춤(초): 들리는 박에 맞춰 말했을 때 「말 시작 토막 시각 − 예약한 박 시각」
+const latKey=()=>'dkbeat.proto.speak.lat.'+LS.get('dkbeat.feel.cur','x');
+function tapA(){const p=LS.get('dkbeat.feel.cur',null),f=p?LS.get('dkbeat.feel.'+p,null):null;return f&&typeof f.A==='number'?f.A/1000:0}
+const thrBase=()=>Math.max(J.absThr,floor*J.floorK);
+
+// ════════ 준비 ① 조용히 3초 ════════
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let prepRAF=0;
+function prepMeter(thr){cancelAnimationFrame(prepRAF);const f=()=>{const l=lvNow(),db=x=>Math.max(0,Math.min(1,(20*Math.log10(x+1e-6)+70)/60));$('pLv').style.width=(db(l)*100)+'%';$('pTh').style.left=(db(thr())*100)+'%';prepRAF=requestAnimationFrame(f)};f()}
+async function measureFloor(){show('prep');$('pDots').hidden=true;$('pBtns').hidden=true;prepMeter(thrBase);
+ for(let k=3;k>0;k--){$('pMsg').innerHTML='🤫 조용히… '+k;$('pSub').textContent='주변 소리를 재고 있어요';await wait(1000)}
+ const a=actx.currentTime-2.6,i0=idxAt(a),L=mic.L.slice(i0);floor=pct(L,.8);
+ if(SYN)floor=Math.max(floor,0);return floor}
+// ════════ 준비 ② 「パン」 박 맞추기: 똑·똑·똑 다음 넷째 박에 「パン」 × 2 ════════
+async function calibrate(){$('pDots').hidden=false;$('pBtns').hidden=true;
+ const Bc=.667,st=actx.currentTime+.8,say=[3,7].map(i=>st+i*Bc),dots=[...$('pDots').children];
+ [0,1,2,4,5,6].forEach(i=>click(st+i*Bc,i===0||i===4));
+ if(SYN)say.forEach(t=>synVoice(t+SYNP.lat,.35,.15));
+ $('pMsg').innerHTML='똑 · 똑 · 똑 · <b style="color:var(--pk)">パン!</b>';$('pSub').textContent='넷째 박에 「パン(팡)」 하고 크게 말하세요 · 두 번';
+ const end=st+8*Bc+.8;
+ await new Promise(res=>{const f=()=>{const t=actx.currentTime;const k=Math.floor((t-st)/Bc);dots.forEach((d,j)=>d.classList.toggle('on',k>=0&&k<8&&k%4===j));if(t<end)requestAnimationFrame(f);else res()};f()});
+ const th=thrBase(),ds=[];for(const s of say){const o=findOnset(s-.15,s+.7,()=>th);if(o&&o.t!=null)ds.push(o.t-s)}
+ if(!ds.length){$('pMsg').textContent='목소리가 안 잡혔어요';$('pSub').textContent='폰 가까이에서 조금 더 크게 「パン!」 해 보세요';$('pBtns').hidden=false;
+  return await new Promise(res=>{$('pRetry').onclick=()=>res(calibrate());$('pSkip').onclick=()=>res(null)})}
+ ds.sort((x,y)=>x-y);const m=ds.length===2?(ds[0]+ds[1])/2:ds[0];$('pMsg').textContent='좋아요!';$('pSub').textContent='마이크 박 맞춤 '+Math.round(m*1000)+'ms';await wait(700);return m}
+
+// ════════ 시험용 가짜 목소리(?synth=1) — 판정 길(AnalyserNode)에 오디오 시계로 예약해 넣는다 ════════
+const SYNP={lat:.12,bleed:.3,bleedDelay:.1,plan:[0,40,-60,'skip',120,-140,250,'quiet',30,'short',-20,'drone',80,-180,350]};
+// 가짜 목소리: 톱니파 + 모라마다(0.12초) 세기가 오르내림 · flat=1 이면 「아—」처럼 평평하게
+function synVoice(at,dur,amp,flat){if(!syn)return;const o=actx.createOscillator(),o2=actx.createOscillator(),g=actx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(170,at);o.frequency.linearRampToValueAtTime(140,at+dur);o2.type='triangle';o2.frequency.value=520;
+ g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(amp,at+.012);
+ if(!flat)for(let x=at+.09;x<at+dur-.08;x+=J.mora){g.gain.linearRampToValueAtTime(amp*.3,x);g.gain.linearRampToValueAtTime(amp,x+.03)}
+ g.gain.setValueAtTime(amp,at+dur-.04);g.gain.linearRampToValueAtTime(0,at+dur);o.connect(g);o2.connect(g);g.connect(syn);o.start(at);o2.start(at);o.stop(at+dur+.02);o2.stop(at+dur+.02)}
+
+// ════════ 판 ════════
+function moraN(s){return (String(s||'').replace(/[、。，．？！?!\s]/g,'').replace(/[ゃゅょャュョァィゥェォぁぃぅぇぉ]/g,'').length)||3}
+function buildChunks(s){const out=[],P=s.P,B=s.B;for(let c=0;c<s.cyc;c++){const R=(s.intro+c*2*P+P)*B;let b=0;
+ s.ch.forEach((h,k)=>{const D=h.beats*B;out.push({c,k,T:R+b*B,D,exp:Math.min(D*.85,moraN(h.read)*J.mora),st:null,on:null,d:null,fin:false,said:false,tag:''});b+=h.beats})}return out}
+async function start(){
+ const s=SONGS[sel];if(!s)return;LS.set('dkbeat.proto.speak.last',s.id);AC();try{await actx.resume()}catch(e){}
+ let buf;try{buf=await getBuf(s.src)}catch(e){banner('음원을 못 불러왔어요');return}
+ let mode='tap';
+ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&await openMic())mode='mic';
+ if(mode==='mic'){await measureFloor();
+  micM=LS.get(latKey(),null);
+  micSrc='저장값';if(typeof micM!=='number'||SYN||start.recal){start.recal=0;const m=await calibrate();if(m!=null){micM=m;micSrc='방금 잼';if(!SYN)LS.set(latKey(),m)}else{micM=lat()+tapA()+.05;micSrc='추정'}}
+  cancelAnimationFrame(prepRAF)}
+ else banner('마이크를 쓸 수 없어 손 탭으로 해요. 그래도 소리 내어 말하며 치세요!');
+ play(s,buf,mode)}
+let srcNode=null,songG=null;
+function play(s,buf,mode){
+ show('play');const P=s.P,B=s.B;
+ G={s,buf,mode,on:true,chunks:buildChunks(s),env:songEnv(buf),latP:lat(),k:null,duck:J.duckSpk,said:0,cnt:{P:0,G:0,M:0},dsum:0,dn:0,tapM:lat()+tapA(),bleedSim:null};
+ $('nTot').textContent=G.chunks.length;$('nSaid').textContent='0';$('pop').textContent='';$('tag').textContent='';$('mean').textContent=s.ko;
+ $('card').innerHTML=s.ch.map((h,k)=>'<div class="ch" data-k="'+k+'"><div class="cj">'+(h.ruby||esc(h.text))+'</div>'+(h.kos?'<div class="cs">'+esc(h.kos)+'</div>':'')+'<div class="ring"></div><div class="gr"></div></div>').join('');
+ $('dots').innerHTML='<i></i>'.repeat(P);
+ const pad=$('pad');pad.classList.toggle('tap',mode==='tap');$('orb').firstChild.textContent=mode==='mic'?'🎤':'👆';
+ $('padMsg').innerHTML=mode==='mic'?'소리 내어 말해 보세요':'소리 내어 말하며<br>여기를 탭하세요';$('padSub').textContent=mode==='mic'?'🎤 마이크 켜짐 · 녹음은 안 해요':'마이크 없이 · 스페이스·F 키도 돼요';
+ songG=actx.createGain();songG.connect(master);srcNode=actx.createBufferSource();srcNode.buffer=buf;srcNode.connect(songG);
+ if(SYN&&syn){const d=actx.createDelay(1),g=actx.createGain();d.delayTime.value=SYNP.bleedDelay;g.gain.value=SYNP.bleed;songG.connect(d).connect(g).connect(syn);G.bleedSim=g}   // 스피커에서 새는 곡 소리 흉내
+ G.t0=actx.currentTime+.15;planDuck();srcNode.start(G.t0);srcNode.onended=()=>finish();
+ if(SYN&&mode==='mic'){G.chunks.forEach((ch,i)=>ch.plan=SYNP.plan[i%SYNP.plan.length]);
+  G.chunks.forEach(ch=>{if(ch.plan==='drone')G.chunks.forEach(x=>{if(x.c===ch.c)x.plan='drone'})});   // 「아—」는 그 마디 전체를 평평하게 끌기
+  G.chunks.forEach(ch=>{const p=ch.plan;if(p==='skip')return;const at=G.t0+ch.T+SYNP.lat+(typeof p==='number'?p/1000:0);
+   if(p==='drone'){if(ch.k===0)synVoice(at,G.s.P*G.s.B*.95,.15,1);return}
+   synVoice(at,p==='short'?.08:Math.max(.25,ch.exp*1.15),p==='quiet'?.006:.15)})}
+ G.raf=requestAnimationFrame(frame)}
+// 따라 하는 마디의 반주 크기(곡 시각 → 크기) · 예약도 같은 표에서
+function duckWins(){const s=G.s,P=s.P,B=s.B,W=[];for(let c=0;c<s.cyc;c++){const R=(s.intro+c*2*P+P)*B;W.push([R-.12,R+P*B-.06])}return W}
+function gainAt(pos){for(const [a,b] of duckWins())if(pos>=a&&pos<b)return G.duck;return 1}
+function planDuck(){const g=songG.gain,n=actx.currentTime;g.cancelScheduledValues(n);g.setValueAtTime(1,n);
+ for(const [a,b] of duckWins()){const A=G.t0+a,Bt=G.t0+b;if(Bt<=n)continue;if(A<=n)g.setValueAtTime(G.duck,n);else{g.setValueAtTime(1,A);g.linearRampToValueAtTime(G.duck,A+.06)}g.setValueAtTime(G.duck,Bt);g.linearRampToValueAtTime(1,Bt+.04)}}
+// 들어가기(첫 4박 · 반주만) 동안 마이크 세기와 곡 세기 봉투를 늦춤 0~0.4초로 견줘 「새는 정도 k · 늦춤」을 잰다.
+//  곡과 함께 오르내릴 때(상관 ≥ 0.4)만 새는 소리로 본다 — 들어가기에 말하거나 떠들면(곡과 안 맞음) k 를 부풀리지 않는다.
+//  새는 소리가 작으면(이어폰) 반주를 덜 줄이고, 모르겠으면 스피커처럼 크게 줄인 채 둔다.
+function measureBleed(){const s=G.s,a=.25,b=s.intro*s.B-.15,e0=Math.floor(a/EDT),e1=Math.floor(b/EDT),E=Array.from(G.env.slice(e0,e1)),n=E.length;
+ const mE=E.reduce((x,y)=>x+y,0)/n;let best={r:-1,k:0,lag:0};
+ for(let lag=0;lag<=.4;lag+=.01){const L=E.map((_,q)=>{const ix=Math.min(mic.L.length-1,idxAt(G.t0+(e0+q)*EDT+lag));return mic.L[ix]});const mL=L.reduce((x,y)=>x+y,0)/n;
+  let c=0,vE=0,vL=0;for(let q=0;q<n;q++){const dx=E[q]-mE,dy=L[q]-mL;c+=dx*dy;vE+=dx*dx;vL+=dy*dy}const r=c/Math.sqrt(vE*vL+1e-20);if(r>best.r)best={r,k:Math.max(0,c/(vE+1e-20)),lag}}
+ G.bleedR=best.r;const R0=(s.intro+s.P)*s.B,er=pct(Array.from(G.env.slice(Math.floor(R0/EDT),Math.floor((R0+s.P*s.B)/EDT))),.5);
+ if(best.r>=.4){G.k=best.k;G.bleedLag=best.lag;G.spk=G.k*er*J.duckEar>Math.max(floor*1.5,J.absThr*.5)}else{G.k=0;G.bleedLag=null;G.spk=null}
+ if(G.spk===false){G.duck=J.duckEar;planDuck()}
+ $('padSub').textContent=G.spk?'🔊 스피커 소리가 마이크에 들어와요 · 따라 할 때 반주를 줄였어요':G.spk===false?'🎤 마이크 켜짐 · 녹음은 안 해요':'🎤 마이크 켜짐 · 반주를 줄여 두었어요'}
+// 새어 든 곡 소리 예상(오디오 시각 tc 의 토막) = k × (잰 늦춤 ±40ms 안 곡 세기 최대 × 그때 반주 크기)
+function bleedAt(tc){if(!G.k||G.bleedLag==null)return 0;const p1=tc-G.t0-G.bleedLag+.04,p0=p1-.08;let m=0;for(let i=Math.max(0,Math.floor(p0/EDT));i<=Math.floor(p1/EDT)&&i<G.env.length;i++){const v=G.env[i]*gainAt(i*EDT);if(v>m)m=v}return G.k*m}
+const thrAt=tc=>Math.max(thrBase(),bleedAt(tc)*J.bleedK);
+function judgeTick(){if(!mic||!mic.T.length)return;const t0=G.t0,M=micM,last=mic.T[mic.T.length-1],ls=last-t0-M;
+ if(G.k==null&&last>t0+G.s.intro*G.s.B+.3)measureBleed();   /* 늦춤 0.4초까지 견줄 토막이 다 모인 뒤 */
+ let prevOn=-1e9;
+ for(const ch of G.chunks){if(ch.fin){if(ch.on!=null)prevOn=ch.on;continue}
+  if(ls<ch.T-J.pre)break;
+  if(ch.st==null){const a=Math.max(ch.T-J.pre,prevOn+.15);const o=findOnset(t0+M+a,t0+M+ch.T+J.post,thrAt);
+   if(o&&o.t!=null){ch.on=o.t-t0-M;ch.d=ch.on-ch.T;const ad=Math.abs(ch.d);const inW=ch.d>=-J.early&&ch.d<=J.late;ch.st=ad<=J.per?'P':inW?'G':'M';ch.tag=inW?'':(ch.d<0?'빨라요':'늦어요');popJ(ch)}
+   else if(!(o&&o.wait)&&ls>ch.T+J.post+.03){   // 창이 닫혔는데 새 시작이 없다 → 「아—」처럼 앞에서 끊김 없이 끌었으면 「끊어 말해요」(설계서: 끌기 0점)
+    const i0=idxAt(t0+M+ch.T-.1),i1=idxAt(t0+M+ch.T+.1);let on=0;for(let i=i0;i<i1;i++)if(mic.L[i]>=thrAt(mic.T[i]))on++;
+    ch.st='M';ch.tag=i1>i0&&on>=(i1-i0)*.8?'끊어 말해요':'안 들렸어요';popJ(ch)}}
+  if(ch.st!=null&&ls>ch.T+ch.D-.05)finChunk(ch);
+  if(ch.on!=null)prevOn=ch.on}}
+function finChunk(ch){ch.fin=true;const t0=G.t0,M=micM;
+ if(ch.on!=null){const a=t0+M+Math.max(ch.on,ch.T-J.pre),b=t0+M+ch.T+ch.D-.05,i0=idxAt(a),i1=idxAt(b),dt=J.blk/actx.sampleRate;let v=0,pk=0,thM=0;
+  for(let i=i0;i<i1;i++){const th=thrAt(mic.T[i]);if(mic.L[i]>=th*.7)v+=dt;if(mic.L[i]>pk){pk=mic.L[i];thM=th}}
+  // 오르내림: 처음 문턱을 넘은 뒤 가장 큰 세기의 dipF 밑으로 한 번이라도 내려갔다 다시 올랐나(끝의 꺼짐은 안 셈) — 3모라 이상 덩어리만
+  let up=false,dip=false,re=false;const mor=moraN(G.s.ch[ch.k].read);for(let i=i0;i<i1;i++){const x=mic.L[i];if(!up){if(x>=pk*.7)up=true;continue}if(!dip){if(x<pk*J.dipF)dip=true}else if(x>=pk*.7){re=true;break}}
+  const wavy=mor<3||re;
+  ch.voiced=v;ch.peak=pk;ch.wavy=wavy;const loud=pk>=thM*J.loudK,long=v>=Math.max(.12,ch.exp*J.needF);
+  const inW=ch.d>=-J.early&&ch.d<=J.late;ch.said=inW&&loud&&long&&wavy;if(inW&&!ch.said){ch.tag=!loud?'더 크게!':!long?'더 길게!':'또박또박!';ch.st='M'}}   // 박 창 밖(빨라요·늦어요)은 이미 MISS · 말한 수에 안 넣음
+ settle(ch)}
+function settle(ch){G.cnt[ch.st]++;if(ch.said){G.said++;$('nSaid').textContent=G.said}if(ch.st!=='M'&&ch.d!=null){G.dsum+=ch.d;G.dn++}if(ch.tag)showTag(ch.tag);markCh(ch)}
+const JW={P:'PERFECT',G:'GOOD',M:'MISS'};
+function popJ(ch){const e=$('pop');e.className=ch.st;e.textContent=JW[ch.st];e.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:160,easing:'ease-out'});if(ch.tag)showTag(ch.tag);markCh(ch)}
+function showTag(t){$('tag').textContent=t;clearTimeout(showTag.h);showTag.h=setTimeout(()=>$('tag').textContent='',900)}
+function markCh(ch){const el=$('card').children[ch.k];if(!el)return;const g=el.querySelector('.gr');g.className='gr '+ch.st;g.textContent=JW[ch.st]+(ch.fin&&ch.said?' ✓':'')}
+// 손 탭(마이크 거절 · 없음)
+function press(){if(!G||!G.on||G.mode!=='tap')return;const t=actx.currentTime-G.t0-G.tapM;let best=null;
+ for(const ch of G.chunks){if(ch.st!=null)continue;const d=t-ch.T;if(d<-J.pre||d>J.post)continue;if(!best||Math.abs(d)<Math.abs(best.d))best={ch,d}}
+ if(!best)return;const ch=best.ch,ad=Math.abs(best.d);ch.d=best.d;ch.on=t;ch.st=ad<=J.tapPer?'P':ad<=J.tapGood?'G':'M';ch.tag=ch.st==='M'?(ch.d<0?'빨라요':'늦어요'):'';ch.said=true;ch.fin=true;popJ(ch);settle(ch);
+ const o=actx.createOscillator(),g=actx.createGain(),at=actx.currentTime;o.frequency.value=ch.st==='M'?330:990;g.gain.setValueAtTime(.05,at);g.gain.exponentialRampToValueAtTime(.0005,at+.05);o.connect(g).connect(master);o.start(at);o.stop(at+.06)}
+function tapMiss(){const t=actx.currentTime-G.t0-G.tapM;for(const ch of G.chunks)if(ch.st==null&&t>ch.T+J.post){ch.st='M';ch.tag='안 쳤어요';ch.fin=true;popJ(ch);settle(ch)}}
+$('pad').addEventListener('pointerdown',e=>{if(G&&G.mode==='tap'){e.preventDefault();press()}});
+addEventListener('keydown',e=>{if(e.repeat)return;if(/^(Space|KeyF|KeyD|KeyS|KeyA)$/.test(e.code)&&G&&G.on&&G.mode==='tap'){e.preventDefault();press()}});
+// 그림: 귀에 들리는 곡 시각(오디오 시계 − 출력 지연)을 performance.now 로 매끈하게
+let vis={v:null,p:0};
+function songVis(){const a=actx.currentTime-G.t0-G.latP,n=performance.now();if(vis.v==null){vis={v:a,p:n};return a}let v=vis.v+(n-vis.p)/1000;vis.p=n;const e=a-v;v+=Math.abs(e)>.15?e:e*.1;vis.v=Math.max(vis.v,v);return vis.v}
+function frame(){if(!G||!G.on)return;const s=G.s,P=s.P,B=s.B,t=songVis(),bt=t/B-s.intro;
+ if(G.mode==='tap')tapMiss();
+ const cards=[...$('card').children],dots=[...$('dots').children];
+ if(bt<0){const n=Math.ceil(-bt);$('cue').className='';$('cue').textContent=n<=P?'준비 · '+n:'준비';cards.forEach(c=>c.className='ch');dots.forEach((d,j)=>d.classList.toggle('on',j===P-n));}
+ else{const bar=Math.floor(bt/P),w=bt-bar*P,resp=bar%2===1,c=Math.floor(bar/2);
+  const k=chunkAt(s,w);
+  $('cue').className=resp?'say':'';$('cue').textContent=c>=s.cyc?'끝!':resp?'🎤 지금 말해요!':(w>P-1?'🎤 곧 말해요 ↓':'👂 들어요');
+  $('dots').className=resp?'say':'';dots.forEach((d,j)=>d.classList.toggle('on',j===Math.floor(w)));
+  cards.forEach((el,j)=>{el.className='ch'+(j===k&&c<s.cyc?(resp?' saynow':' now'):'')+(!resp?' lis':'');
+   const ring=el.querySelector('.ring');let st=chunkStart(s,j),until=resp?st-w:(P+st)-w;   // 다음 「말할 차례」까지 남은 박
+   if(!resp&&c>=s.cyc)until=9;ring.style.opacity=until>0&&until<=1?String(1-until*.6):'0';ring.style.transform='scale('+(1+Math.max(0,until)*.25)+')';
+   if(!resp&&w<.1){const g=el.querySelector('.gr');g.textContent='';g.className='gr'}})}
+ const l=lvNow(),th=mic?thrAt(actx.currentTime):1;const lv=$('orb').lastChild;if(G.mode==='mic'){const r=Math.min(1,l/(th*3));lv.style.opacity=String(Math.min(1,r*1.5));lv.style.transform='scale('+(1+r*.18)+')';$('orb').classList.toggle('hot',l>=th)}
+ G.raf=requestAnimationFrame(frame)}
+const chunkStart=(s,j)=>s.ch.slice(0,j).reduce((a,h)=>a+h.beats,0);
+function chunkAt(s,w){let b=0;for(let i=0;i<s.ch.length;i++){b+=s.ch[i].beats;if(w<b)return i}return -1}
+function stopSong(){if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}if(G){G.on=false;cancelAnimationFrame(G.raf)}}
+async function finish(){if(!G||!G.on)return;
+ if(G.mode==='mic'){await wait(400);pollMic();for(const ch of G.chunks)if(!ch.fin&&ch.st!=null)finChunk(ch)}
+ stopSong();closeMic();const r=G,done=r.chunks.filter(c=>c.fin);if(r.mode==='mic')addToday(r.said);showToday();   /* 손 탭 판은 「말한 수」에 안 넣음(말했는지 모름) */
+ const n=done.length||1,hit=r.cnt.P+r.cnt.G,mean=r.dn?r.dsum/r.dn:0;
+ $('rToday').textContent=todayN();$('rSaid').textContent=r.said;$('res').querySelector('.big').firstChild.textContent=r.mode==='mic'?'이번 판 소리 내어 말한 말':'이번 판 친 덩어리(마이크 없이)';
+ $('rPass').innerHTML=r.said>=Math.ceil(r.chunks.length*J.pass)?'🎉 <b style="color:var(--gold)">통과!</b> 이번 판 '+r.said+'번 말했어요':'이번 판 '+r.said+'번 · 통과하려면 '+Math.ceil(r.chunks.length*J.pass)+'번 말해야 해요';
+ $('rTab').innerHTML='<tr><td>이번 판 '+(r.mode==='mic'?'소리 내어 말한 덩어리':'친 덩어리(마이크 없이)')+'</td><td><b>'+r.said+'</b> / '+r.chunks.length+'</td></tr>'+
+  '<tr><td>박 맞춤</td><td>'+Math.round(hit/n*100)+'%</td></tr>'+
+  '<tr><td><span class="P">PERFECT</span> · <span class="G">GOOD</span> · <span class="M">MISS</span></td><td>'+r.cnt.P+' · '+r.cnt.G+' · '+r.cnt.M+'</td></tr>'+
+  (r.dn?'<tr><td>말 시작 평균</td><td>'+(Math.abs(mean)<.02?'박에 딱':(mean>0?Math.round(mean*1000)+'ms 늦어요':Math.round(-mean*1000)+'ms 빨라요'))+'</td></tr>':'')+
+  (r.mode==='mic'?'<tr><td>소리 상태</td><td>'+(r.spk?'스피커 · 반주 줄임':r.spk===false?'새는 소리 없음(이어폰)':'잘 모름 · 반주 줄임')+'</td></tr>':'')+
+  '<tr><td colspan="2" style="font-size:12px;color:var(--sub);border:none;padding-top:14px">잰 값(실기기 확인용) · 마이크 박 맞춤 '+(r.mode==='mic'?Math.round((micM||0)*1000)+'ms'+(micSrc?' ('+micSrc+')':''):'—')+' · 출력 지연 '+Math.round(r.latP*1000)+'ms · 손 탭 보정 '+Math.round(tapA()*1000)+'ms · 주변 소리 '+(floor>0?Math.round(20*Math.log10(floor))+'dB':'—')+(r.k!=null?' · 새는 정도 '+r.k.toFixed(2)+(r.bleedLag!=null?' / '+Math.round(r.bleedLag*1000)+'ms':'')+' (상관 '+(r.bleedR||0).toFixed(2)+')':'')+'</td></tr>';
+ show('res')}
+$('stop').onclick=()=>finish();
+$('goBtn').onclick=()=>start();
+$('recal').onclick=()=>{start.recal=1;banner('시작하면 「パン」 박 맞추기를 다시 해요')};
+$('rAgain').onclick=()=>start();
+$('rPick').onclick=()=>{mkSongs();show('pick')};
+window.__SP={now:()=>actx?actx.currentTime:0,get G(){return G},get mic(){return mic},get floor(){return floor},get micM(){return micM},J,SYNP};
+(async()=>{showToday();try{await loadData()}catch(e){banner('곡 목록을 못 읽었어요');return}mkSongs()})();
+</script>
+</body></html>
