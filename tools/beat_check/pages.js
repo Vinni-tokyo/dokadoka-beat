@@ -75,7 +75,7 @@ module.exports = [
       ...['rally_send', 'rally_mid', 'rally_back'].map(k => 'face_tel_rk_' + k)
         .map(q => ({ q, root: '#playv', play: true, ready: true, qs: [''] })),
       // [st52] 좌우로 뛰며 받기(시제품 · 꼬리 move=1): 왼쪽·가운데·오른쪽 준비 · 뛰어가는 중 · 백핸드 친 직후 · 포 → 백 바꾸는 중
-      ...['left', 'center', 'right', 'run', 'back', 'switch'].map(k => 'face_rk_move_' + k)
+      ...['left', 'center', 'right', 'run', 'back', 'switch', 'partner_l', 'partner_r', 'partner_smash'].map(k => 'face_rk_move_' + k)
         .map(q => ({ q, root: '#playv', play: true, ready: true, qs: ['move=1'] })),
       //   자연 오브제(덤 · 종류마다 지나감 · 맞힌 뒤 낱말) · 셔틀콕(날아옴 · 맞는 순간 · 리프팅 · 헛침) · 결과 보너스(맞힘 · 못 맞힘)
       ...['frog', 'bird', 'cat', 'dog', 'petal', 'leaf', 'fly', 'hit'].map(k => 'face_rk_critter_' + k).concat(['fly', 'hit', 'lift', 'drop'].map(k => 'face_rk_shuttle_' + k))

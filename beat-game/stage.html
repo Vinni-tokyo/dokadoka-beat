@@ -696,7 +696,7 @@ FS.rally.a={ghost:0,fB:.45,wait:.5,top:70,   // [st35] ghost 0 = 듣기 마디�
 if(/[?&]bounce=0(&|$)/.test(location.search))FS.rally.bounce=0;   // 폰에서 견줄 판: 튐 없이 포물선 하나
 let FBK={on:false,t:-1e9},FKEEP=null,FSW={me:'',pt:''},FWALL=[],FPW=null,FPWB='',FPWSEEN=0,FCH=null,FROGS=[],FROGN=null,FROGG=null;
 let FSC=null,FG=null,FGD=0,FGT=0,FDN={down:0,t:-1e9,up:-1e9},FTURN=0,FCUE=0,FBGC={},FPLAY=null;
-let MVR=null,MVF={},MVD={ci:-1};   // [st52] move=1: 이번 프레임 팔 자세 · 팔 없는 뒷모습 그림 · 걸음 먼지
+let FPTD=-1,MVR=null,MVF={},MVD={ci:-1};   // [st52] move=1: 이번 프레임 팔 자세 · 팔 없는 뒷모습 그림 · 걸음 먼지
 let FB=[],FH=null,FHR=null,FR=null,FRq=null,FMK=null,FSMILE=-9,FK={a:0,t:-9},FL=[],FME={t:-9,j:'',free:-9},FPT={t:-9,j:''},FRG=null,FHIT=null,FWIRE=-9,FSHOT=null,FBX=.72,FCLS=false,FEND=0,FRES=null;
 const facePh=s=>s.scene==='phone'||s.id==='duo-denwa';   // 전화 곡 두 칸(자료에 scene 칸이 생기면 그쪽)
 const facePt=s=>FSC?FSC.pt:facePh(s)?(Object.keys(CH).find(k=>k!==char)||'npc'):'npc';   // 상대 그림: 병원 = 할아버지(의사 대역) · 전화 = 내가 고르지 않은 첫 캐릭터
@@ -886,11 +886,11 @@ function deepSch(s){if(DKS.n===notes&&DKS.B===s.B&&DKS.len===notes.length)return
  for(const n of notes){const o=p?(p.type==='hold'?p.te:p.t):null,gb=p?(n.t-o)/B:1e9;let k='rally',Ts=null;
   if(!p||gb>R.max+1e-6){k='serve';Ts=n.t-R.serve*B}else if(gb<R.short-1e-6){k='pop';Ts=n.t-R.popFly*B}else Ts=o+(n.t-o)/2;
   n.dk={k,Ts,o,prev:p};n.dkI=k==='pop'?(p&&p.dk.k==='pop'?p.dkI+1:1):0;n.dkN=null;if(p)p.dkN=n;p=n}
- for(const n of notes){const o=n.type==='hold'?n.te:n.t,x=n.dkN;n.dkR=!x?{m:'end',t:o+R.catchB*B}:x.dk.k==='rally'?{m:'ret',t:x.dk.Ts}:x.dk.k==='pop'?{m:'catch',t:o+R.popOut*B}:{m:'catch',t:Math.min(o+R.catchB*B,x.dk.Ts-.25*B)}}if(MOVE){mvSch(B);critSch(s)}}
+ for(const n of notes){const o=n.type==='hold'?n.te:n.t,x=n.dkN;n.dkR=!x?{m:'end',t:o+R.catchB*B}:x.dk.k==='rally'?{m:'ret',t:x.dk.Ts}:x.dk.k==='pop'?{m:'catch',t:o+R.popOut*B}:{m:'catch',t:Math.min(o+R.catchB*B,x.dk.Ts-.25*B)}}if(MOVE){mvSch(B);ptSch(B);critSch(s)}}
 // 깊이 길(G: s0→s1 배율 · x0→x1 땅 x(내 발 줄 기준) · h0→h1 높이 · top 솟음): 배율 s 가 시간에 곧게(화면에서 고르게 다가옴 · 깊이 등속이면 끝에 몰려 박을 읽기 어려움) · 높이는 곧은 선 + 4·top·w(1−w)(= 일정한 중력)
 function dkAt(G,u){const D=FG.deep,w=Math.max(0,u),wx=G.sh?1-Math.pow(Math.max(0,1-w),1.7):w,s=G.s0+(G.s1-G.s0)*wx,xw=G.x0+(G.x1-G.x0)*wx,h=G.h0+(G.h1-G.h0)*w+4*G.top*w*(1-w);
  return [D.vx+(xw-D.vx)*s,D.yH+(D.y0-D.yH)*s-h*s,s,D.yH+(FG.GY-D.yH)*s]}   // [화면 x, 화면 y, 배율, 그림자 y]
-const dkCp=low=>{const D=FG.deep,C=FG.Cp,R=FS.rally.deep.rally;return [D.vx+(C[0]-FG.PT)*D.sc,D.fy+(C[1]-FG.GY+(low?R.low*FS.S:0))*D.sc]};   // 상대 라켓 면(화면) · low = BAD 를 겨우 받는 낮은 자리
+const dkCp=(low,t)=>{const D=FG.deep,C=FG.Cp,R=FS.rally.deep.rally,P=MOVE&&FG.mv0?(t==null?FG.ptS:ptState(S(),t)):null,z=P?P.z:1,sd=P?P.sd:1,sc=D.sc*z,fy=D.yH+(D.fy-D.yH)*z;return [D.vx+(P?P.x:0)*sc+sd*(C[0]-FG.PT)*sc,fy+(C[1]-FG.GY+(low?R.low*FS.S:0))*sc,sc]};   // [st54] move=1: 상대가 선 자리·깊이(z)·포/백(sd)   // 상대 라켓 면(화면) · low = BAD 를 겨우 받는 낮은 자리
 const dkW=(P,s)=>{const D=FG.deep;return [D.vx+(P[0]-D.vx)/s,(D.yH+(D.y0-D.yH)*s-P[1])/s]};   // 화면 점(배율 s) → [땅 x, 높이]
 function dkTop(G,dur,k){const R=FS.rally.deep.rally,D=FG.deep;G.top=Math.max(R.minTop*FS.S,Math.min(R.maxTop*FS.S,R.g*FS.S*dur*dur/8))*(k||1);
  for(let i=0;i<24;i++){let hi=1e9;for(let u=.05;u<1;u+=.05)hi=Math.min(hi,dkAt(G,u)[1]);if(hi>=D.yT)break;G.top*=.9}return G}   // 솟는 높이: 말풍선 아래(D.yT)까지만
@@ -911,7 +911,7 @@ function mvState(s,tvb){deepSch(s);let c=null;for(const n of notes){if(n.mva==nu
  const pv=c.dk.prev,x0=pv?mvLX(pv.mvL):0,x1=mvLX(c.mvL),s0=pv?pv.mvS:1,u=Math.max(0,Math.min(1,(tvb-c.mva)/(c.mvb-c.mva))),e=u*u*(3-2*u);   // 빨라졌다 느려짐
  return {x:x0+(x1-x0)*e,x0,D:x1-x0,sb:s0+(c.mvS-s0)*e,sr:s0+(c.mvS-s0)*mvEz(u/.35),u,tE:tvb-c.mvb}}   // sr = 판정 고리 쪽(뛰기 시작 35% 안에 칠 쪽으로)
 function mvApply(s,tvb){const F=FG;if(!F.mv0)F.mv0={ME:F.ME,H0:F.H0.slice(),Q:F.Q?F.Q.slice():null,A:null,sp:null};
- const b=F.mv0,m=mvState(s,tvb),x=m.x,off=b.H0[0]-b.ME;F.MV=m;F.mdir=1;F.ME=b.ME+x;F.H0=[F.ME+off,b.H0[1]];F.H1=[F.ME-off,b.H0[1]];F.H=[F.ME+m.sr*off,b.H0[1]];if(b.Q)F.Q=[b.Q[0]+x,b.Q[1]];
+ const b=F.mv0,m=mvState(s,tvb),x=m.x,off=b.H0[0]-b.ME;F.MV=m;F.ptS=ptState(s,tvb);F.mdir=1;F.ME=b.ME+x;F.H0=[F.ME+off,b.H0[1]];F.H1=[F.ME-off,b.H0[1]];F.H=[F.ME+m.sr*off,b.H0[1]];if(b.Q)F.Q=[b.Q[0]+x,b.Q[1]];
  const sp=Math.round(Math.max(40,Math.min(F.W-40,(F.ME-(m.sr<0?-1:1)*FS.lay.spopL/F.k)*F.k)));if(sp!==b.sp){b.sp=sp;$('spop').style.left=sp+'px';F.spop[0]=sp/F.W}}   // 판정 글 = 치는 쪽 맞은편
 // 팔 자세(격자 칸 [i,j] · 라켓 각 도: 0 = 오른쪽 · 90 = 위): 포 준비 → (몸 뒤 가운데) → 백 준비(왼 어깨 너머) · 치기 · 따라 휘두름 · 마무리(둘 다 오른쪽 위) · 준비로 돌아옴
 const MVP={fr:[12,14,240],md:[6,12.5,180],br:[0,9,120],fh:[13,9],bh:[-2,10],ff:[12,8],bf:[5,7],f2:[11,6,95]};
@@ -1014,17 +1014,33 @@ function fShut(x,y,col,sc,ang,a){const r=Math.max(2,FS.bead*sc*.75),L=r*2.6,W2=r
  g.fillStyle='#ffffff';g.beginPath();g.moveTo(-r*.2,-r*.5);g.lineTo(-L,-W2);g.lineTo(-L,W2);g.lineTo(-r*.2,r*.5);g.closePath();g.fill();
  g.fillStyle='#c9c3d6';for(const v of [-.5,0,.5])g.fillRect(-L,v*W2*1.3-.5,L-r*.4,1);g.fillStyle='#e8e4f0';g.fillRect(-L*.55,-W2*.8,1.5,W2*1.6);
  g.fillStyle=K;g.beginPath();g.arc(0,0,r+1,0,6.2832);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(0,0,r,0,6.2832);g.fill();g.fillStyle=col;g.fillRect(-r*.45,-r,r*.5,2*r);g.restore()}
+// ── [st54] move=1 상대도 움직임(사용자 「상대는 항상 가운데만 있어 이상해」): 내가 친 공이 떨어지는 자리 = 상대 코트 왼쪽·가운데·오른쪽(내 자리 보고 직선·대각선 · 박 번호로) · 파워샷은 코트 끝 쪽(깊이 z)
+//  상대는 공이 나는 동안 그 자리로 걸어가 받고, 다음 공을 그 자리 라켓에서 보냄 · 쉬는 동안(다음 보내기까지 2.5박 넘게) 천천히 가운데로 · 판정은 그대로(그림만)
+function ptSch(B){for(const n of notes){const bi=Math.round(n.t/B),g=Math.sign(n.mvL||0),cr=((bi*5+3)%7)<3;n.ptL=bi%5===0?0:g?(cr?-g:g):(bi%2?1:-1)}}
+const ptLX=L=>L*FG.deep.cw*.55,ptSide=L=>{const ro=FG.Cp[0]-FG.PT;return L&&Math.sign(L)!==Math.sign(ro)?-1:1};   // 라켓 쪽 = 포핸드 · 반대쪽 = 백핸드
+function ptState(s,t){const B=s.B;let p=0,pz=1,ps=1;
+ for(const n of notes){if(n.t>t+1e-6)break;const P=n.fdp;if(!n.st||n.st==='miss'||!P||P.pop||n.ptL==null)continue;
+  const tx=ptLX(n.ptL),tz=P.pow?.86:1,sd=ptSide(n.ptL),a=n.t,b=Math.max(a+.05,P.Tr-.15*B);
+  if(t<b){const u=(t-a)/(b-a),e=u*u*(3-2*u);return {x:p+(tx-p)*e,z:pz+(tz-pz)*e,sd:e<.5?ps:sd,u,x0:p,D:tx-p,run:1}}
+  p=tx;pz=tz;ps=sd;const nx=n.dkN,nT=nx&&nx.dk.Ts!=null?nx.dk.Ts:1e9;
+  if(nT-b>2.5*B){const a2=b+.5*B,b2=Math.min(nT-.5*B,a2+2.5*B);if(t>=a2){if(t<b2){const u=(t-a2)/(b2-a2),e=u*u*(3-2*u);return {x:p*(1-e),z:pz+(1-pz)*e,sd:e<.5?ps:1,u,x0:p,D:-p,run:1,slow:1}}p=0;pz=1;ps=1}}}   // 쉬는 동안 천천히 가운데로
+ return {x:p,z:pz,sd:ps,u:1,x0:p,D:0,run:0}}
+function ptCpAt(low,n){const D=FG.deep,C=FG.Cp,R=FS.rally.deep.rally,z=n.fpow?.86:1,sd=ptSide(n.ptL||0),sc=D.sc*z,fy=D.yH+(D.fy-D.yH)*z;return [D.vx+ptLX(n.ptL||0)*sc+sd*(C[0]-FG.PT)*sc,fy+(C[1]-FG.GY+(low?R.low*FS.S:0))*sc,sc]}   // 친 공이 닿을 상대 라켓(도착 때 자리)
+// 상대 걸음(앞모습): 걸음 수 = 거리 ÷ 한 걸음 · 디딜 때 살짝 눌림(발은 땅에) · 가는 쪽으로 기울고 멈출 때 되돌아옴 · 디딜 때마다 먼지
+function ptGait(P){const C=FS.rally.deep.mv,S4=FS.S,D=Math.abs(P.D),dir=Math.sign(P.D)||1;if(!P.run||D<1)return {lean:0,sq:0,step:-1};
+ const L=mvSteps(D,S4*1.4),p=Math.abs(P.x-P.x0);let k=0,a=0;while(k<L.length-1&&p>a+L[k]){a+=L[k];k++}const w=Math.min(1,(p-a)/L[k]),f=(2*w)%1;
+ return {lean:(P.slow?.5:1)*C.lean*dir*Math.sin(Math.PI*P.u),sq:.06*(1-Math.sin(Math.PI*f)),step:k*2+(w>=.5?1:0),dir}}
 // 들어오는 공(그림 시계 tvb): 서브 전 톡톡 · 나는 중 · 안 치면 내 옆을 지나 화면 아래 밖으로
 const deepNext=()=>{if(deepNext.f!==fxT||deepNext.n!==notes){deepNext.f=fxT;deepNext.n=notes;deepNext.v=notes.find(x=>!x.st||x.st==='grab')}return deepNext.v};
 function deepIn(s,n,tvb){deepSch(s);const R=FS.rally.deep.rally,B=s.B,d=n.dk,T=n.t,H=FG.H,D=FG.deep,pv=d.prev,y0=D.y0;
  let G,t0,big=n.type==='hold'?R.holdK:1;
  if(d.k==='pop'){t0=d.Ts;if(tvb<t0)return null;const cp=dkCp(false),[x0,h0]=dkW(cp,D.sc),X1=mvHX(n,H[0]);G=MOVE?dkTop({s0:1,s1:1,x0:X1+(n.dkI%2?1:-1)*R.popX*FS.S*.5,x1:X1,h0:y0-H[1],h1:y0-H[1]},T-t0,big):dkTop({s0:D.sc,s1:1,x0:x0+(n.dkI%2?1:-1)*R.popX*FS.S,x1:X1,h0,h1:y0-H[1]},T-t0,big)}   /* [st52] move=1: 셔틀콕 리프팅(내 라켓에서 위로 띄워 같은 자리로 떨어짐) */   /* [st51] 촘촘한 공(간격 1박 미만): 음표마다 공 하나씩 · 상대 쪽에서 popFly 박(상수) 동안 천천히 날아와 칠 박에 도착(여러 개가 줄지어 옴) · 이웃 공은 좌우로 엇갈린 길 · (st50 「내 라켓에서 혼자 튀기기」는 너무 빨라 칠 수 없었음 — 사용자) */
- else{t0=d.Ts;const low=d.k==='rally'&&pv&&pv.fj==='bad'&&pv.st!=='miss',cp=dkCp(low),[x0,h0]=dkW(cp,D.sc);
+ else{t0=d.Ts;const low=d.k==='rally'&&pv&&pv.fj==='bad'&&pv.st!=='miss',cp=dkCp(low,t0),[x0,h0]=dkW(cp,cp[2]);
   if(tvb<t0){const fresh=!pv||pv.st==='miss',Tj=d.k==='serve'?(fresh?(pv?pv.t+.3:t0-R.jug0*B):pv.st?pv.dkR.t:1e9):fresh&&pv?Math.max(pv.t+.3,t0-R.hang*B):1e9;
    if(tvb<Tj)return null;const k=Math.floor((tvb-t0)/B),a=Math.max(Tj,t0+k*B),b=t0+(k+1)*B,w=(tvb-a)/(b-a),hh=R.jug*FS.S*Math.min(1,((b-a)/B)**2)*4*w*(1-w);   // 톡톡: 박마다 라켓에 닿음(서브 박 Ts 에 맞춰 센 격자)
    if(MOVE)return {x:cp[0]-2*FS.S*D.sc,y:cp[1]+4*FS.S*D.sc,sc:D.sc,sx:1,sy:1,st:'hang',u:-1,a:1,dk:1,ys:D.yH+(FG.GY-D.yH)*D.sc,sa:Math.PI/2};   // [st52] 셔틀콕: 튀기지 않고 손에 쥠
    return {x:cp[0],y:cp[1]-hh*D.sc,sc:D.sc,sx:1,sy:1,st:'hang',u:-1,a:1,dk:1,ys:D.yH+(FG.GY-D.yH)*D.sc}}
-  G=dkTop({s0:D.sc,s1:1,x0,x1:mvHX(n,H[0]),h0,h1:y0-H[1]},T-t0,big*(MOVE&&d.k==='serve'?1.6:1))}   // [st52] move=1 서브 = 아래에서 위로 높이
+  G=dkTop({s0:cp[2],s1:1,x0,x1:mvHX(n,H[0]),h0,h1:y0-H[1]},T-t0,big*(MOVE&&d.k==='serve'?1.6:1))}   // [st52] move=1 서브 = 아래에서 위로 높이
  if(MOVE)G.sh=1;
  const u=(tvb-t0)/(T-t0);let st=u<1?'fly2':'past',al=1,uu=u;
  if(u<1&&!n.st&&n!==deepNext())al=R.dim;   /* [st51] 지금 칠 공 하나만 진하게 */
@@ -1038,7 +1054,7 @@ function shutDrop(G,q,n){const [x1,y1]=dkAt(G,1),fd=.24,gy=FG.GY-2,dx=(n.mvS||1)
 // 친 공(판정 때 길을 정함 · 나는 시간은 멈춤이 끝난 프레임부터 상대 라켓에 닿는 때 Tr 까지): PERFECT·GOOD = 상대 라켓 면 · BAD = 짧고 낮게(상대가 낮은 자리에서 겨우) · 파워샷 = 낮고 빠른 불꽃 · 다음이 연타 공이면 날지 않음
 function deepPlan(n,j){deepSch(S());const Dp=FS.rally.deep,D=FG.deep,r=n.dkR,bad=j==='bad';n.fang=(bad?20:Dp.ang)*Math.PI/180;n.farr=0;
  if(r.m==='pop'){n.fdp={pop:1};return}
- const cp=dkCp(bad),[x1,h1]=dkW(cp,D.sc);n.fdp={s0:1,s1:D.sc,x0:n.fx,x1,h0:D.y0-n.fy,h1,Tr:r.t,m:r.m,pow:!!n.fpow,bad,dur:null,sh:MOVE?1:0};critTake(n,n.fdp,j)}
+ const cp=MOVE?ptCpAt(bad,n):dkCp(bad),[x1,h1]=dkW(cp,cp[2]);n.fdp={s0:1,s1:cp[2],x0:n.fx,x1,h0:D.y0-n.fy,h1,Tr:r.t,m:r.m,pow:!!n.fpow,bad,dur:null,sh:MOVE?1:0};critTake(n,n.fdp,j)}
 const dkOut=(P,u)=>P.g1?(u<P.f1?dkAt(P.g1,u/P.f1):dkAt(P.g2,(u-P.f1)/(1-P.f1))):dkAt(P,u);   // [st52] 오브제를 맞힌 공 = 두 토막
 function deepOut(n,s,tvb){const P=n.fdp,Dp=FS.rally.deep,R=Dp.rally,j=n.fj,c=n.fc;if(P.pop){n.fa=2;return}
  if(P.dur==null){P.dur=Math.max(R.minFly,P.Tr-n.ft0);dkTop(P,P.dur,P.pow?R.powK:P.bad?R.badK:j==='good'?R.goodK:1);if(P.wk)critLeg(n,P)}
@@ -1199,7 +1215,7 @@ function faceDraw(dt,o){runEnsure();const s=S(),B=s.B,th=RUNTH(),tv=o.tv,tvb=tv+
  const bowing=eb>=0&&eb<FS.endAt;let bobMe=0,bobPt=0;
  if(RY&&!RE())for(const n of FB)if(n.ft0!=null&&!n.fpre&&n.fj!=='bad'&&n.fa!==2&&n.fdur&&(tvb-n.ft0)*1000>=n.fdur){n.fpre=1;FPT={t:fxT,j:n.fj,ang:n.farr}}   /* [st31] 닿는 프레임에 상대가 바로 받는 자세(상대를 공보다 먼저 그리므로 미리 셈) */
  const [ptSw,ptTh]=RY?rallyPtSw(s,tvb):[null,0],meSw=RY?rallyMeSw(s,tvb):null,RS=RL.rk.sh,
-  rkDraw=(who,key,sw,th0,X,dx,dy,sx,sy)=>{const d=who==='me'?FG.mdir||1:FG.pdir,r=rallyRk(who,sw,th0,X,dx,dy);fRk(who,key,[X+dx+d*RS[0]*FS.S*sx,FG.GY-dy-RS[1]*FS.S*sy],r.hc,r.th);if(window.FACERK)FACERK.push({who,sw,th:r.th,hc:r.hc,now:performance.now()})};
+  rkDraw=(who,key,sw,th0,X,dx,dy,sx,sy)=>{const d=who==='me'?FG.mdir||1:FG.pdir,r=rallyRk(who,sw,th0,X,dx,dy);if(who==='pt'&&MOVE&&FG.ptS&&FG.ptS.sd<0&&DEEP()){r.hc=[2*(X+dx)-r.hc[0],r.hc[1]];const pd=FG.pdir;FG.pdir=-pd;fRk(who,key,[X+dx+d*RS[0]*FS.S*sx,FG.GY-dy-RS[1]*FS.S*sy],r.hc,r.th);FG.pdir=pd;return}   /* [st54] 상대 백핸드: 오른팔이 몸 앞을 가로질러 반대쪽에서(그림은 뒤집지 않음) */fRk(who,key,[X+dx+d*RS[0]*FS.S*sx,FG.GY-dy-RS[1]*FS.S*sy],r.hc,r.th);if(window.FACERK)FACERK.push({who,sw,th:r.th,hc:r.hc,now:performance.now()})};
  const drawPt=()=>{// 상대
   const key=facePt(s);let pose=tv<FSMILE?'nod':'idleL',mo=speakPt&&mouth,dx=0,dy=live?fBob(ph,speakPt?bq.speak:bq.listen):0,sx=1,sy=1;if(beatSq){sx=bq.sq[0];sy=bq.sq[1]}if(speakPt&&cs){sx=FS.chunkSq[0];sy=FS.chunkSq[1]}
   let flip=FG.pdir<0,dip=0;
@@ -1215,7 +1231,9 @@ function faceDraw(dt,o){runEnsure();const s=S(),B=s.B,th=RUNTH(),tv=o.tv,tvb=tv+
    if(speakPt)for(let i=0;i<2;i++){const hx=cx-w.r-8-i*6,hy=cy-2;for(const [u2,v] of [[1,0],[0,1],[0,2],[0,3],[1,4]])fPd(K,hx+u2-1,hy+v-1,3,3);for(const [u2,v] of [[1,0],[0,1],[0,2],[0,3],[1,4]])fPd('#fff4e0',hx+u2,hy+v,1,1)}
    {const bx=cx-Math.round(w.r*.75),by=cy+Math.round(w.r*.75);fDisc(bx,by,5,K);fDisc(bx,by,4,'#4fb07a');fPd('#ffffff',bx-2,by-1,4,2);fPd('#ffffff',bx-2,by-2,1,1);fPd('#ffffff',bx+1,by-2,1,1)}   /* 통화 중 표시(초록 전화 단추) */
    bobPt=dy;return}
-  if(far){g.save();if(DEEP()){g.translate(FG.deep.vx,FG.deep.fy);g.scale(FG.deep.sc,FG.deep.sc)}else{g.translate(FG.PT,far.gy);g.scale(far.sc,far.sc)}g.translate(-FG.PT,-FG.GY)}   /* [st41] 원근: 깊은 곳 가운데 */   /* [st36] 상대는 멀리 작게(발 = 먼 땅선) */
+  if(far){g.save();if(DEEP()&&MOVE&&FG.ptS){const P=FG.ptS,D=FG.deep,z=P.z,sc=D.sc*z,X=D.vx+P.x*sc,Y=D.yH+(D.fy-D.yH)*z,gt=ptGait(P);   /* [st54] 상대가 선 자리 · 걸음 기울기·눌림 · 그림자 · 먼지 */
+   g.fillStyle='rgba(20,10,30,.25)';g.fillRect(Math.round(X-12*sc*FS.S/3),Math.round(Y),Math.round(24*sc*FS.S/3),2);if(gt.step>=0&&gt.step!==FPTD&&!SHOT&&!RED){FPTD=gt.step;for(const v of [-1,1])fx.push({x:X+v*3,y:Y-1,vx:v*.4-gt.dir*.2,vy:-.3,life:9,c:'#fff4e0'})}
+   g.translate(X,Y);g.rotate(gt.lean);g.scale(sc,sc*(1-gt.sq))}else if(DEEP()){g.translate(FG.deep.vx,FG.deep.fy);g.scale(FG.deep.sc,FG.deep.sc)}else{g.translate(FG.PT,far.gy);g.scale(far.sc,far.sc)}g.translate(-FG.PT,-FG.GY)}   /* [st41] 원근: 깊은 곳 가운데 */   /* [st36] 상대는 멀리 작게(발 = 먼 땅선) */
   fChr(key,pose,mo,FG.PT,{dx,dy:dy-dip,sx,sy,flip,rk:{who:'pt',cue:RQ,sw:ptSw,bare:RY}});if(tel&&DEEP()&&pose!=='bow')fPhone(FG.PT+dx-FG.pdir*FS.rally.deep.phone.pt[0]*FS.S,FG.GY-(dy-dip)-FS.rally.deep.phone.pt[1]*FS.S,-FG.pdir,speakPt);   /* [st44] 전화 곡: 상대도 귀에 작은 휴대폰 */if(RY&&pose!=='bow')rkDraw('pt',key,pose==='vpose'&&!(RW()&&ptSw!=='idle')?'vpose':ptSw,ptTh,FG.PT,dx,dy-dip,sx,sy);if(tel&&!FSC){const X=FG.PT+16,Y=FG.GY-44-dy;fPd(K,X-1,Y-1,6,14);fPd('#3a3a4a',X,Y,4,12)}
   if(speakPt)for(let i=0;i<2;i++){const hx=FG.PT-32-i*6,hy=FG.GY-40;for(const [u2,v] of [[1,0],[0,1],[0,2],[0,3],[1,4]])fPd(K,hx+u2-1,hy+v-1,3,3);for(const [u2,v] of [[1,0],[0,1],[0,2],[0,3],[1,4]])fPd('#fff4e0',hx+u2,hy+v,1,1)}   // 말하는 중 「((」
   if(far)g.restore();bobPt=dy}
@@ -1399,7 +1417,7 @@ function faceTurn(on){FTURN=on?1:0;const e=$('fres');if(e){e.style.display=on?'b
 function faceBgCol(th){if(FBGC[th])return FBGC[th];const c=document.createElement('canvas');c.width=4;c.height=144;const x=c.getContext('2d');x.drawImage(RUN._sky(th),0,0);RUN.drawLayer(x,'near',0,th,{v:RG.v});
  const px=y=>{const d=x.getImageData(1,y,1,1).data;return `rgb(${d[0]},${d[1]},${d[2]})`};return FBGC[th]=[px(0),px(143)]}
 function faceShot(name){const mm=/^(face|big|land)_(?:(tel|min|low)_)?((?:rk_)?[a-z0-9_]+)$/.exec(name);if(!mm)return false;const tel=mm[2]==='tel',i=SONGS.findIndex(x=>x.id===(tel?'duo-denwa':'duo-byouin'));if(i<0)return false;
- const NM=['face_in','face_al','face_at','face_bl','face_bt','face_hit','face_fly','face_miss','face_hold','face_rel','face_r3','face_r2','face_r1','face_end','face_res','face_idle','face_press','face_turn','face_say',...['send','bounce','hit','fly','recv','keep','good','early','late','miss','whiff','serve','sbounce','ghost','hold','scoop','wall','edge','edgeb','pwcue','pwin','smash','deep_in','deep_hit','deep_fly','charge','psmash','frog_in','frog_hit','frog_pass','rally_send','rally_mid','rally_back','rally_short','move_left','move_center','move_right','move_run','move_back','move_switch',...Object.keys(CRIT).map(k=>'critter_'+k),'critter_hit','critter_res','critter_res0','shuttle_fly','shuttle_hit','shuttle_lift','shuttle_drop'].map(x=>'face_rk_'+x)];let nm='face_'+mm[3];if(nm==='face_min')nm='face_bt';if(!NM.includes(nm))return false;   /* big_·land_ 는 같은 순간의 큰 무대 이름(배치는 화면 크기를 따름) · tel = 전화 곡 · min·low = 작은 화면용 이름 */   /* 전화 곡은 이름에 _tel(face_tel_hold 등) */
+ const NM=['face_in','face_al','face_at','face_bl','face_bt','face_hit','face_fly','face_miss','face_hold','face_rel','face_r3','face_r2','face_r1','face_end','face_res','face_idle','face_press','face_turn','face_say',...['send','bounce','hit','fly','recv','keep','good','early','late','miss','whiff','serve','sbounce','ghost','hold','scoop','wall','edge','edgeb','pwcue','pwin','smash','deep_in','deep_hit','deep_fly','charge','psmash','frog_in','frog_hit','frog_pass','rally_send','rally_mid','rally_back','rally_short','move_left','move_center','move_right','move_run','move_back','move_switch','move_partner_l','move_partner_r','move_partner_smash',...Object.keys(CRIT).map(k=>'critter_'+k),'critter_hit','critter_res','critter_res0','shuttle_fly','shuttle_hit','shuttle_lift','shuttle_drop'].map(x=>'face_rk_'+x)];let nm='face_'+mm[3];if(nm==='face_min')nm='face_bt';if(!NM.includes(nm))return false;   /* big_·land_ 는 같은 순간의 큰 무대 이름(배치는 화면 크기를 따름) · tel = 전화 곡 · min·low = 작은 화면용 이름 */   /* 전화 곡은 이름에 _tel(face_tel_hold 등) */
  SHOT={t:100};si=i;const s=S(),B=s.B,e=B/2,bar=s.P*B;if(DLVQ!=null)dlvApply(s);bossPart(s,0);showPlay();notes=[];
  s.segs.forEach((sg,c)=>sg.hits.forEach(h=>{const hold=h.type==='hold',t=h.t;notes.push({c,pos:h.pos,type:hold?'hold':'tap',len:hold?h.len:0,t,te:hold?t+h.len*e:t,st:null,jt:0,hold:null,src:null,thrown:0,baked:1,wE:.2,wL:.2})}));notes.sort((a,b)=>a.t-b.t);
  songReset();playing=true;paused=false;hsUntil=1e18;const N=c=>notes.filter(n=>n.c===c),done=(L,j)=>L.forEach(n=>{n.st=j||'perfect';n.jt=n.t}),upto=c=>{for(let k=0;k<c;k++){done(N(k));FL[k]=k%5===3?2:3}};
@@ -1420,7 +1438,9 @@ function faceShot(name){const mm=/^(face|big|land)_(?:(tel|min|low)_)?((?:rk_)?[
   if(k==='deep_fly'){deepSch(s);const x=.45*(n1.dkR.t-n1.t);at(n1.t+x);FSHOT={tv:n1.t};hit(n1,'perfect',x);FME.t=fxT-.1;FSHOT={tv}}
   if(/^rally_/.test(k)){deepSch(s);const r=notes.find(n=>n.dk.k===(k==='rally_short'?'pop':'rally')&&n.dk.prev&&n.dk.prev.type==='tap'&&n.c>0);if(!r)return false;const p=r.dk.prev;notes.forEach(n=>{if(n.t<p.t-.01)done([n])});   /* [st43] 진짜 랠리: 상대가 쳐 보내는 순간 · 공이 나에게 오는 중 · 내가 친 공이 상대에게 가는 중 · 좁은 간격(연타 공) */
    if(k==='rally_back'){const x=.5*(r.dk.Ts-p.t);at(p.t+x);FSHOT={tv:p.t};hit(p,'perfect',x);FME.t=fxT-.1;FSHOT={tv}}else{done([p]);at(k==='rally_send'?r.dk.Ts+.03:k==='rally_mid'?(r.dk.Ts+r.t)/2:(r.dk.o+r.t)/2)}}   /* 친 공이 깊은 곳으로 날아가는 중(나는 시간 45%) · 스윙 호가 보이는 때 */
-  if(/^move_/.test(k)){if(!MOVE)return false;deepSch(s);const Rn=notes.filter(n=>n.c>0&&n.dk.k!=='pop'&&n.dk.prev&&n.type==='tap'),f=q=>Rn.find(q),n=k==='move_left'?f(n=>n.mvL===-2):k==='move_center'?f(n=>n.mvL===0&&n.dk.prev.mvL!==0):k==='move_right'?f(n=>n.mvL===2):k==='move_run'?f(n=>Math.abs(n.mvL-n.dk.prev.mvL)>=3):k==='move_switch'?f(n=>n.mvS!==n.dk.prev.mvS&&n.dk.prev.mvS>0):f(n=>n.mvS<0);   /* [st52] 좌·가운데·우 준비 · 뛰어가는 중 · 포 → 백 바꾸는 중 · 백핸드 친 직후 */
+  if(/^move_partner_/.test(k)){if(!MOVE)return false;deepSch(s);const kk=k.slice(13),n=notes.find(n=>n.c>0&&n.type==='tap'&&n.dk.prev&&n.dkR&&n.dkR.m==='ret'&&(kk==='smash'?n.ptL!==0:n.ptL===(kk==='l'?-1:1)));if(!n)return false;notes.forEach(x=>{if(x.t<n.t-.01)done([x])});   /* [st54] 상대가 걸어가 받음(왼쪽 · 오른쪽 · 스매시 = 코트 끝) */
+   const x=.6*(n.dkR.t-n.t);at(n.t+x);FSHOT={tv:n.t};if(kk==='smash'){n.fch=1;hit(n,'hold',x);n.st='perfect'}else hit(n,'perfect',x);FME.t=fxT-.2;FSHOT={tv}}
+  if(/^move_/.test(k)&&!/^move_partner_/.test(k)){if(!MOVE)return false;deepSch(s);const Rn=notes.filter(n=>n.c>0&&n.dk.k!=='pop'&&n.dk.prev&&n.type==='tap'),f=q=>Rn.find(q),n=k==='move_left'?f(n=>n.mvL===-2):k==='move_center'?f(n=>n.mvL===0&&n.dk.prev.mvL!==0):k==='move_right'?f(n=>n.mvL===2):k==='move_run'?f(n=>Math.abs(n.mvL-n.dk.prev.mvL)>=3):k==='move_switch'?f(n=>n.mvS!==n.dk.prev.mvS&&n.dk.prev.mvS>0):f(n=>n.mvS<0);   /* [st52] 좌·가운데·우 준비 · 뛰어가는 중 · 포 → 백 바꾸는 중 · 백핸드 친 직후 */
    if(!n)return false;notes.forEach(x=>{if(x.t<n.t-.01)done([x])});if(k==='move_back'){at(n.t+.06);hit(n,'perfect',.06);FME.t=fxT-.06}else at(/run|switch/.test(k)?(n.mva+n.mvb)/2:n.t-.12*B)}
   if(/^shuttle_/.test(k)){if(!MOVE)return false;deepSch(s);const kk=k.slice(8),Rn=notes.filter(n=>n.c>0&&n.dk.prev&&n.type==='tap'),n=kk==='lift'?Rn.find(n=>n.dk.k==='pop'&&n.dkN&&n.dkN.dk.k==='pop'):Rn.find(n=>n.dk.k==='rally'&&n.dk.prev.type==='tap');if(!n)return false;notes.forEach(x=>{if(x.t<n.t-.01)done([x])});   /* [st52] 셔틀콕: 날아옴 · 맞는 순간(뒤집힘) · 리프팅 · 헛침(바닥에 누움) */
    if(kk==='fly')at((n.dk.Ts+n.t)/2);if(kk==='lift')at(n.t-.5*(n.t-n.dk.Ts));if(kk==='hit'){FSHOT={tv:n.t};hit(n,'perfect',.04);FME.t=fxT-.04;at(n.t+.04)}if(kk==='drop'){n.st='miss';n.fpass=1;at(n.t+.45)}}
@@ -1556,7 +1576,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st53';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st54';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
