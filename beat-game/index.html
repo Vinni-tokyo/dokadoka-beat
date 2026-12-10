@@ -402,9 +402,49 @@ let PH={};
 const getJ=u=>fetch(u+'?v='+VER,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // 표현 정보는 phrases.json(큐레이터)에서만: ko_short · chunks[].ruby(그대로 innerHTML) · ko_sound · ko
-function info(s){const p=(s.id&&PH[s.id])||{};return {ko:p.ko_short||s.ko||p.meaning_ko||'',tags:(p.tags||[]).filter(t=>/^scene:/.test(t)).map(t=>t.slice(6)),
- chunks:s.chunks.map((c,i)=>({text:c[0],beats:c[1],...((p.chunks&&p.chunks.length===s.chunks.length&&p.chunks[i])||{})}))}}
+function info(s){const p=(s.id&&PH[s.id])||{};const f={ko:p.ko_short||s.ko||p.meaning_ko||'',tags:(p.tags||[]).filter(t=>/^scene:/.test(t)).map(t=>t.slice(6)),
+ chunks:s.chunks.map((c,i)=>({text:c[0],beats:c[1],...((p.chunks&&p.chunks.length===s.chunks.length&&p.chunks[i])||{})}))};
+ if(en()){f.ko=EN_MAP[s.id]||IDX_MEAN[s.id]||p.meaning_en||'';f.tags=f.tags.map(t=>tEn(t)??'').filter(Boolean);f.chunks=f.chunks.map(c=>Object.assign({},c,{ko_sound:c.ko_sound?kRo(c.ko_sound):'',ko:''}))}   // [영어 화면] 뜻 = stage_en.json · 발음 = 한글 발음을 로마자로 · 덩어리 한국어 뜻은 뺌(영어 자료 없음)
+ return f}
 const jpHTML=c=>c.ruby||esc(c.text);
+// ════════ [12-11 영어 화면] stage.html 과 같은 방식: ?lang=en 또는 홈 설정(dkbeat.set.ui='en') · 화면 글은 그리는 코드를 안 건드리고 관찰자가 글 마디를 바꿔 끼움 ════════
+//  사전 = stage_en.json('@ui' 완전 일치 · '@titles' 세트 제목 · '@rx' 숫자 든 글의 틀) + 이 화면에만 있는 글(IDX_EN · IDX_RX) · 곡 뜻 = stage_en.json 곡 id(set1 11곡은 IDX_MEAN)
+const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
+const EN={},ENR=[],EMP=UI_EN?getJ('stage_en.json'):Promise.resolve(null);let EN_MAP={};
+const IDX_MEAN={'ja-decline-busy':"Today's a bit… I have something on (softly turning down)",'ja-schedule-free':"I'm free next week (offering another day)",'ja-apology-trouble':'Sorry for the trouble (apology at work)','ja-confirm-correct':'Is this right? (checking my work)','ja-aizuchi-agree':"True, that's right (agreeing)",'ja-shop-card':'Can I pay by card? (at the register)','ja-work-leave-first':"I'll be leaving first (leaving work)",'ja-request-favor':'Could I ask you a favor? (asking for help)','ja-direction-station':'Excuse me, how long to the station? (asking the way)','ja-thanks-helped':'That really helped (thanks after help)','ja-sign-return-tray':'Please return your dishes to the return counter (food court sign)'};
+const IDX_EN={'딱':'On beat','반복마다':'Each rep','🔊 다시 맞추기':'🔊 Recalibrate','브라우저 보고를 자동으로 바로잡았어요':"Fixed the browser's report automatically",'블루투스는 150~250ms가 보통':'Bluetooth is usually a bit late (~0.2s)','고를 곡이 없어요':'No songs to pick','손맛 실험실 ›':'Feel lab ›','손맛 실험실':'Feel lab'};
+const IDX_RX=[['(.*)· 그림 늦추기','$1· Visual delay'],['한 판 ×(\\d+)','×$1 a round'],['HOLD 성공 (\\d+) / (\\d+)','HOLD $1 / $2'],['이 스피커는 ([\\d.]+)초 늦게 들려요','This speaker lags by $1s'],['이 이어폰은 ([\\d.]+)초 늦게 들려요','These earphones lag by $1s'],
+ ['이 (?:스피커는|이어폰은) 시계보다 ([\\d.]+)초 빨리 들려요\\(브라우저 보고 보정\\)','Sounds $1s early (browser report corrected)'],['한계\\(([+-]?\\d+)ms\\)에 닿았어요','Hit the limit ($1ms)'],['⏱ 지연 맞춤이 한계\\(([+-]?\\d+)ms\\)에 닿았어요','⏱ Delay hit the limit ($1ms)'],
+ ['지난 최고 ([\\d,]+) → \\+([\\d,]+)','Last best $1 → +$2'],['최고 ([\\d,]+)까지 ([\\d,]+)','$2 to best $1']];   // 이 화면에만 있는 글(stage_en.json 보다 먼저 봄)
+const HAN=/[가-힣]/;
+function tEn(s,d=0){if(d>3||!HAN.test(s))return null;const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s),a=m[1],c=m[2],z=m[3],k=c.replace(/\s+/g,' ');let o=null;
+ if(k in EN)o=EN[k];
+ else{for(const [rx,rep] of ENR){const mm=rx.exec(k);if(mm){o=rep.replace(/\$(\d)/g,(_,n)=>{const v=mm[+n]||'';return HAN.test(v)?(tEn(v,d+1)??v):v});break}}
+  if(o===null&&k.includes(' · '))o=k.split(' · ').map(p=>tEn(p,d+1)??p).join(' · ')}
+ if(o===null)return null;if(HAN.test(o)){const o2=tEn(o,d+1);if(o2!==null)o=o2}return o===c?null:a+o+z}
+function tNode(n){if(n.nodeType===3){if(HAN.test(n.nodeValue)){const v=tEn(n.nodeValue);if(v!==null)n.nodeValue=v}return}if(n.nodeType!==1)return;
+ const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT,{acceptNode:t=>HAN.test(t.nodeValue)&&!/^(SCRIPT|STYLE)$/.test(t.parentNode.nodeName)?1:2});let t;while(t=w.nextNode()){const v=tEn(t.nodeValue);if(v!==null)t.nodeValue=v}
+ for(const e of [n,...n.querySelectorAll('[title],[aria-label],[placeholder]')])for(const at of ['title','aria-label','placeholder']){const v=e.getAttribute&&e.getAttribute(at);if(v&&HAN.test(v)){const x=tEn(v);if(x!==null)e.setAttribute(at,x)}}}
+// 한글 발음(ko_sound · 일본어 소리를 한글로 적은 것) → 로마자: 받침 ㅅ 등 = 촉음(다음 자음 겹침) · ㄴ·ㅁ·ㅇ = n · 「-」 = 긴소리(앞 모음 한 번 더)
+function kRo(s){const I=['g','k','n','d','t','r','m','b','p','s','s','','j','ts','ch','k','t','p','h'],Vw=['a','e','ya','ye','o','e','yo','ye','o','wa','we','we','yo','u','wo','we','wi','yu','u','i','i'];let o='',q=0;
+ for(const ch of s){const k=ch.charCodeAt(0)-0xAC00;
+  if(k<0||k>11171){if(ch==='-'||ch==='ー'){const v=(o.match(/[aeiou]$/)||[''])[0];o+=v}else o+=ch;q=0;continue}
+  const ci=Math.floor(k/588),vi=Math.floor(k%588/28),fi=k%28,c=I[ci],v=Vw[vi],y=v[0]==='y'&&v.length>1;let x;
+  if(ci===9||ci===10)x=vi===20?'shi':y?'sh'+v.slice(1):vi===18?'su':c+v;
+  else if(ci===12)x=vi===20?'ji':y?'j'+v.slice(1):vi===18?'zu':'z'+v;   // ㅈ = ざ행(za·zu·ze·zo) · 지·쟈·쥬·죠 = ji·ja·ju·jo
+  else if(ci===14)x=vi===20?'chi':y?'ch'+v.slice(1):vi===18?'tsu':c+v;
+  else if(ci===13)x=vi===18||vi===13?'tsu':c+v;
+  else if(ci===18&&vi===13)x='fu';
+  else if(ci===3&&vi===18)x='zu';
+  else x=c+v;
+  if(q&&/^[bcdfghjkmnprstwyz]/.test(x))o+=x.startsWith('ch')?'t':x[0];
+  o+=x;q=0;if(fi===4||fi===16||fi===21)o+='n';else if(fi)q=1}
+ return o}
+if(en()){document.documentElement.lang='en';document.title='DokaDoka Beat · Chants';{const st=document.createElement('style');st.textContent='#dbg{display:none!important}';document.head.appendChild(st)}   // 개발자용 측정 글(여러 줄 한 덩어리)은 영어 화면에서 숨김
+ 
+ EMP.then(m=>{m=m||{};EN_MAP=m;Object.assign(EN,m['@ui']||{},m['@titles']||{},IDX_EN);[...IDX_RX,...(m['@rx']||[])].forEach(([s,r])=>ENR.push([new RegExp('^'+s+'$'),r]));
+  new MutationObserver(recs=>{for(const r of recs){if(r.type==='childList')r.addedNodes.forEach(tNode);else tNode(r.target)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','placeholder']});
+  tNode(document.body)})}
 // ════════ 오디오: 하나의 AudioContext · 곡·효과음 → master → (가짜 BT 지연) → 출력 ════════
 let actx=null,master,delayN,sfxBus,bufs={},srcNode=null,t0=0,noiseBuf=null;
 function AC(){if(actx)return actx;actx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
@@ -1019,7 +1059,7 @@ function hcInit(){if(!HC.on)return;try{history.replaceState(null,'',location.pat
  else if(HC.cal)hcGate(()=>openCal('A',false));   // W4: 맞추기 바로 · 닫으면 홈(closeCal)
  else hcOpen()}
 // ════════ 시작 ════════
-Promise.all([getJ('set1/charts.json'),getJ('phrases.json'),...SET_LISTS.map(getJ),getJ(PH_BANK)]).then(([J,Q,...JS])=>{const QB=JS.pop();
+Promise.all([getJ('set1/charts.json'),getJ('phrases.json'),...SET_LISTS.map(getJ),getJ(PH_BANK),EMP]).then(([J,Q,...JS])=>{JS.pop();const QB=JS.pop();   // EMP = 영어 사전(영어 화면일 때만 · 뜻을 곡 카드보다 먼저)
  for(const q of [Q,QB]){const L=Array.isArray(q)?q:q&&Array.isArray(q.phrases)?q.phrases:[];L.forEach(p=>{if(p&&p.id&&!PH[p.id])PH[p.id]=p})}   // set1 = phrases.json · set2·3 = 은행(큐레이터 · 곡 id 로 조인)
  const ok=e=>Array.isArray(e.notes);addSongs(J,ok,k=>({order:k+1}));JS.forEach(j=>addSongs(j,ok));
  // 첫 곡은 악보 곡 중 첫째(있으면)
