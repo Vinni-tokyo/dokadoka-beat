@@ -71,6 +71,7 @@ h1{font-size:24px;margin:6px 0 4px;color:var(--gold)}
 .row .s small{display:block;color:var(--sub);font-size:11px}
 #resBtns{display:flex;gap:8px;margin:12px 0}#resBtns button{flex:1;min-height:52px}
 .sub{color:var(--sub);font-size:13px}
+.protos{margin-top:auto;padding-top:8px}.protos a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--gold)}
 </style></head>
 <body><div id="app">
 
@@ -82,6 +83,7 @@ h1{font-size:24px;margin:6px 0 4px;color:var(--gold)}
   <button class="card" id="go2"><b>2단계 · 바쁜 저녁</b><span>선반 8칸에서 수까지 맞춰 담기</span><span id="best2"></span></button>
   <p class="sub" id="regInfo"></p>
   <p class="sub" id="loadMsg"></p>
+  <p class="sub protos">다른 시제품: <a href="answer.html">대답 랠리</a> · <a href="speak.html">소리 내어 치기</a></p>
 </section>
 
 <section class="scr" id="play" hidden>
@@ -116,15 +118,16 @@ const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 // ── 말(소리 = 기존 mp3 의 한 구간 · 속도 그대로) ──
-// set2 곡: 첫 듣기 마디 = intro×B 부터(songs_set2.json) · 끝 = 둘째 덩어리 시작(2B) + 덩어리 길이 + 0.12 (dokadoka-beat-assets/chant_voice_clips_2026-12-06/set2/clips 길이)
+// set2 다섯 문장(12-11 2차): 반주 섞인 곡 구간 대신 목소리만 조각 errand_audio/konbini-0N.mp3
+//   = dokadoka-beat-assets/chant_voice_clips_2026-12-06/set2/clips/ja-n5-sit-konbini-0N__Bfull.wav 를 음량만 맞춰(대화 곡 손님 구간 평균 −17.6 LUFS 에 맞춤 · 결과 −18.0) 44.1k mono 64k mp3 로. 길이·속도 그대로 · t1:null = 파일 전체
 // 대화 곡: try/duo_n5_g2.dat 의 bars[].chunks[].t · len_s (첫 덩어리 −0.04 · 끝 +0.1) — 듣기 마디는 반주가 거의 없음
-const S2='../set2/ja-n5-sit-konbini-',DK='../journey_audio/duo-konbini_115bpm_g2.mp3',D2='../journey_audio/duo-n5-03-02_123bpm_g2.mp3',D3='../journey_audio/duo-n5-03-03_119bpm_g2.mp3';
+const S2='errand_audio/konbini-',DK='../journey_audio/duo-konbini_115bpm_g2.mp3',D2='../journey_audio/duo-n5-03-02_123bpm_g2.mp3',D3='../journey_audio/duo-n5-03-03_119bpm_g2.mp3';
 const L={
- k01:{src:S2+'01_A_92bpm.mp3',t0:2.532,t1:5.018,jp:'この水を二つください',rd:'このみずを ふたつください',ko:'이 물 두 개 주세요'},
- k02:{src:S2+'02_A_85bpm.mp3',t0:2.730,t1:5.035,jp:'温かいお茶ありますか',rd:'あたたかいおちゃ ありますか',ko:'따뜻한 차 있어요?'},
- k05:{src:S2+'05_A_92bpm.mp3',t0:2.540,t1:5.032,jp:'おにぎりとお茶をください',rd:'おにぎりと おちゃをください',ko:'주먹밥이랑 차 주세요'},
- k06:{src:S2+'06_B_86bpm.mp3',t0:2.699,t1:4.983,jp:'パンや飲み物はどこですか',rd:'パンやのみものは どこですか',ko:'빵이나 음료는 어디 있어요?'},
- k07:{src:S2+'07_A_80bpm.mp3',t0:2.920,t1:5.363,jp:'明日か明後日にまた来ます',rd:'あしたかあさってに またきます',ko:'내일이나 모레 다시 올게요'},
+ k01:{src:S2+'01.mp3',t0:0,t1:null,jp:'この水を二つください',rd:'このみずを ふたつください',ko:'이 물 두 개 주세요'},
+ k02:{src:S2+'02.mp3',t0:0,t1:null,jp:'温かいお茶ありますか',rd:'あたたかいおちゃ ありますか',ko:'따뜻한 차 있어요?'},
+ k05:{src:S2+'05.mp3',t0:0,t1:null,jp:'おにぎりとお茶をください',rd:'おにぎりと おちゃをください',ko:'주먹밥이랑 차 주세요'},
+ k06:{src:S2+'06.mp3',t0:0,t1:null,jp:'パンや飲み物はどこですか',rd:'パンやのみものは どこですか',ko:'빵이나 음료는 어디 있어요?'},
+ k07:{src:S2+'07.mp3',t0:0,t1:null,jp:'明日か明後日にまた来ます',rd:'あしたかあさってに またきます',ko:'내일이나 모레 다시 올게요'},
  k08:{src:DK,t0:8.292,t1:10.185,jp:'お箸、一つください',rd:'おはし、ひとつください',ko:'젓가락 하나 주세요'},
  k04:{src:D2,t0:7.723,t1:8.919,jp:'これだけでいいです',rd:'これだけで いいです',ko:'이거면 돼요'},
  k03:{src:D3,t0:8.012,t1:9.163,jp:'カードで払います',rd:'カードで はらいます',ko:'카드로 낼게요'},
@@ -140,19 +143,19 @@ const GOODS=[['onigiri','🍙','주먹밥'],['teaC','🧊🍵','찬 녹차'],['t
 const O={
  k05:{line:'k05',s1:[['a','🍙🍵','주먹밥 + 녹차'],['b','🍙💧','주먹밥 + 물'],['c','🍞🍵','빵 + 녹차']],
       s2:{mode:'tray',ans:[{onigiri:1,teaC:1},{onigiri:1,teaH:1}]},ok:'주먹밥이랑 차, 딱 맞아요!'},
- k01:{line:'k01',cap:'손님이 물병을 가리키며 말해요.',s1:[['a','💧💧','물 2개'],['b','💧','물 1개'],['c','🍵🍵','녹차 2개']],
+ k01:{line:'k01',cap:'손님이 계산대로 와요.',s1:[['a','💧💧','물 2개'],['b','💧','물 1개'],['c','🍵🍵','녹차 2개']],
       s2:{mode:'tray',ans:[{water:2}]},ok:'물 두 병, 맞아요!'},
- k08:{line:'k08',pre:'q08',cap:'도시락 손님이에요. 내가 먼저 물어요.',s1:[['a','🥢','젓가락 1개'],['b','🥢🥢','젓가락 2개'],['c','🥄','숟가락 1개']],
+ k08:{line:'k08',pre:'q08',cap:'손님이 물건을 올렸어요. 내가 먼저 물어요.',s1:[['a','🥢','젓가락 1개'],['b','🥢🥢','젓가락 2개'],['c','🥄','숟가락 1개']],
       s2:{mode:'tray',ans:[{chop:1}]},ok:'젓가락 하나, 맞아요!'},
- k02:{line:'k02',cap:'손님이 두리번거려요.',s1:[['a','🔥🍵','따뜻한 녹차'],['b','🧊🍵','찬 녹차'],['c','🔥☕','따뜻한 커피']],
+ k02:{line:'k02',cap:'손님이 계산대로 와요.',s1:[['a','🔥🍵','따뜻한 녹차'],['b','🧊🍵','찬 녹차'],['c','🔥☕','따뜻한 커피']],
       s2:{mode:'tray',ans:[{teaH:1}]},ok:'따뜻한 차를 찾고 있었대요!'},
- k03:{line:'k03',pre:'q03',cap:'계산할 차례. 내가 먼저 물어요.',s1:[['a','💳','카드 단말기'],['b','💴','현금 서랍'],['c','📱','QR 코드']],
+ k03:{line:'k03',pre:'q03',cap:'손님이 계산대로 와요. 내가 먼저 물어요.',s1:[['a','💳','카드 단말기'],['b','💴','현금 서랍'],['c','📱','QR 코드']],
       s2:{mode:'one',tiles:[['a','💳','카드 단말기'],['b','💴','현금 서랍'],['c','📱','QR 코드'],['d','🎫','포인트 카드'],['e','🧾','영수증만']]},ok:'삑! 카드로 계산 끝.'},
  k04:{line:'k04',pre:'q04',cap:'손님이 물건을 올렸어요. 내가 먼저 물어요.',s1:[['a','🧾','바로 계산'],['b','🧺','더 담아 주기'],['c','⏳','더 고를 때까지 기다리기']],
       s2:{mode:'one',tiles:[['a','🧾','바로 계산'],['b','🧺','더 담아 주기'],['c','⏳','기다리기'],['d','🔥','데워 주기'],['e','🛍','봉투 하나 더']]},ok:'그것만 산대요. 바로 계산!'},
- k06:{line:'k06',cap:'손님이 가게 안을 둘러봐요.',s1:[['a','🍞🥤','빵·음료 칸'],['b','🍙🍱','주먹밥·도시락 칸'],['c','📚🍦','잡지·아이스크림 칸']],
+ k06:{line:'k06',cap:'손님이 말을 걸어요.',s1:[['a','🍞🥤','빵·음료 칸'],['b','🍙🍱','주먹밥·도시락 칸'],['c','📚🍦','잡지·아이스크림 칸']],
       s2:{mode:'multi',btn:'👉 가리키기',tiles:[['bread','🍞','빵 칸'],['drink','🥤','음료 칸'],['oni','🍙','주먹밥 칸'],['bento','🍱','도시락 칸'],['book','📚','잡지 칸'],['ice','🍦','아이스크림 칸']],ans:['bread','drink']},ok:'빵이랑 음료 칸으로 갔어요!'},
- k07:{line:'k07',cap:'인기 도시락이 다 팔렸어요. 손님이 아쉬워하며 말해요. 점장님께 남길 메모 — 언제 다시 온대요?',
+ k07:{line:'k07',cap:'찾던 물건이 다 팔렸어요. 손님이 말해요. 점장님께 남길 메모 — 언제 다시 온대요?',
       s2:{mode:'multi',btn:'📝 메모 남기기',tiles:[['tn','🌙','오늘 밤'],['tm','☀️','내일'],['da','🌤','모레'],['nw','📅','다음 주'],['no','🙅','안 와요']],ans:['tm','da']},ok:'내일이나 모레! 메모 완료.'},
 };
 const POOL={1:['k05','k01','k08','k02','k03','k04','k06'],2:['k05','k01','k08','k02','k03','k04','k06','k07']};
@@ -166,11 +169,11 @@ async function loadAll(srcs){initAudio();await Promise.all([...new Set(srcs)].ma
  try{const r=await fetch(u);if(!r.ok)throw 0;BUF[u]=await ac.decodeAudioData(await r.arrayBuffer())}
  catch(e){const a=new Audio(u);a.preload='auto';EL[u]=a}}))}   // file:// 등 fetch 실패 → <audio> 구간 재생(덜 정확 · 박 판정 없는 판이라 괜찮음)
 function stopVoice(){if(cur){try{cur.stop?cur.stop():cur.pause()}catch(e){}cur=null}}
-function playLine(id){const l=L[id];stopVoice();const dur=l.t1-l.t0;
+function playLine(id){const l=L[id];stopVoice();const dur=l.t1!=null?l.t1-l.t0:BUF[l.src]?BUF[l.src].duration:(EL[l.src]&&EL[l.src].duration)||2;
  if(ac&&BUF[l.src]){if(ac.state==='suspended')ac.resume();const s=ac.createBufferSource(),g=ac.createGain(),at=ac.currentTime+0.03;s.buffer=BUF[l.src];
   g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(VOX,at+0.015);g.gain.setValueAtTime(VOX,at+dur-0.06);g.gain.linearRampToValueAtTime(0,at+dur);
   s.connect(g).connect(master);s.start(at,l.t0,dur);cur=s;spk={a:at,b:at+dur};return dur}
- const a=EL[l.src];if(a){a.currentTime=l.t0;a.volume=VOX;a.play().catch(()=>{});cur=a;const n=now();spk={a:n,b:n+dur};setTimeout(()=>{if(cur===a)a.pause()},dur*1000)}return dur}
+ const a=EL[l.src];if(a){a.currentTime=l.t0;a.volume=VOX;a.play().catch(()=>{});cur=a;const n=now();spk={a:n,b:n+dur};if(l.t1!=null)setTimeout(()=>{if(cur===a)a.pause()},dur*1000)}return dur}
 const now=()=>ac?ac.currentTime:performance.now()/1000;
 const speaking=()=>{const t=now();return t>=spk.a&&t<spk.b};
 function sfx(kind){if(!ac)return;const t=ac.currentTime+0.01,seq={tap:[[880,.04]],ok:[[784,.07],[1047,.12]],ng:[[220,.12],[185,.16]],coin:[[1319,.05],[1760,.1]]}[kind];let x=t;
