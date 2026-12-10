@@ -74,6 +74,13 @@ module.exports = [
       // 전화 곡 원근 랠리(st44 · 통화 창 대신 코트 깊은 곳에 친구 · 둘 다 귀에 휴대폰 · 거리 배경): 쳐 보냄 · 오는 중 · 내가 친 공
       ...['rally_send', 'rally_mid', 'rally_back'].map(k => 'face_tel_rk_' + k)
         .map(q => ({ q, root: '#playv', play: true, ready: true, qs: [''] })),
+      // [st52] 좌우로 뛰며 받기(시제품 · 꼬리 move=1): 왼쪽·가운데·오른쪽 준비 · 뛰어가는 중 · 백핸드 친 직후 · 포 → 백 바꾸는 중
+      ...['left', 'center', 'right', 'run', 'back', 'switch'].map(k => 'face_rk_move_' + k)
+        .map(q => ({ q, root: '#playv', play: true, ready: true, qs: ['move=1'] })),
+      //   자연 오브제(덤 · 종류마다 지나감 · 맞힌 뒤 낱말) · 셔틀콕(날아옴 · 맞는 순간 · 리프팅 · 헛침) · 결과 보너스(맞힘 · 못 맞힘)
+      ...['frog', 'bird', 'cat', 'dog', 'petal', 'leaf', 'fly', 'hit'].map(k => 'face_rk_critter_' + k).concat(['fly', 'hit', 'lift', 'drop'].map(k => 'face_rk_shuttle_' + k))
+        .map(q => ({ q, root: '#playv', play: true, ready: true, qs: ['move=1'] })),
+      ...['res', 'res0'].map(k => ({ q: 'face_rk_critter_' + k, root: '#result', ready: true, qs: ['move=1'], ignore: ['겹침 \\.sub×#rbig'] })),
       { q: 'face_res', root: '#result', ready: true, qs: [''], ignore: ['겹침 \\.sub×#rbig'] }],   // 결과 화면의 64px 큰 숫자 글자 상자가 윗줄을 4px 넘는 것(마주 보기와 무관 · 그림은 안 겹침)
     shotQs: ['', 'set=n4-gr-inyou', 'lang=en'] },   // 기본(유키와 보낸 토요일) · 10곡 세트 · 영어 화면(12-05)
   // [st46] 랠리 = 모든 곡의 기본 놀이(꼬리 없이 연 stage.html): 판 화면(한 곡 · 반납구) + 장면 고정 — 여정 곡 치는 중 · 여정 곡 듣기 마디 · 보스 곡 · 다시 들를 곳 판 · 한 곡만(식당) · 한 곡만 끝마디 · 결과

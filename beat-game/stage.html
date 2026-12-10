@@ -620,6 +620,7 @@ function runBudget(real){if(!RUNM||!playing||paused)return;RFR.n++;if(real>.025)
 // ════════ [st2y] 대화 곡 무대 놀이 「마주 보기 · 말 건네기」(FACE_MODE_SPEC 1.0 · 주소 꼬리 play=face · 대화 곡만 · 꼬리가 없으면 아래 코드는 한 줄도 돌지 않음) ════════
 //  소리·판정·점수·진동·패드·박 띠는 통 넘기 판과 같다. 바뀌는 것은 무대 그림(달리기 → 마주 선 두 사람 + 말 구슬)뿐.
 // [st46] 모든 곡의 기본 놀이 = 랠리(꼬리 없이 열어도) · 예전 화면 = 주소 꼬리 play=classic(장면 고정 face_·big_·land_ 은 늘 랠리)
+const MOVE=/[?&]move=1(&|$)/.test(location.search);   // [st52] 시제품: 상대가 좌·가운데·우로 보내고 내가 뛰어가 받음(포핸드·백핸드) — 꼬리 없으면 예전 그대로
 const FACEQ=/[?&]shot=(face|big|land)_/.test(location.search)||!/[?&]play=classic(&|$)/.test(location.search);
 const faceOn=()=>FACEQ&&RUNM&&!!S()&&!!(S().duo||S().__f1);
 // ── 손맛 값 한곳(도트 = 무대 256×144 · 시간 ms · 박 = 박 수) — 여기만 만지면 됨
@@ -679,6 +680,7 @@ FS.rally.deep={on:!/[?&](rally|wall)=/.test(location.search)||/[?&]rally=deep(&|
  back:{on:1,lead:.5,turn:70,sq:.45,hit:35,ax:{ready:-120,idle:-120,ready1:-120,ready2:-125,charge:-165,whiff:25,scoop:80,follow2:95,hold:-120,serve:-120}},   // [st43] 뒷모습: 첫 마디 이 박 전부터 · 돌아섬 ms · 그때 가로 눌림 · 치는 자리(휘두르는 손에서 자루 각 도) · 손에서 자루 각(도 · 0 = 앞 · 90 = 위 · −120 = 아래 뒤)
  pose:{idle:[-6,5,240],ready1:[-6.5,4.5,235],ready2:[-7,4,230]},follow:[[1,6,-30],[-2,14,-75]],swing:[11,'#ffffff'],turn:.82};   // 기다림 = 라켓을 아래 뒤로 든 자세(아래에서 올려 치기 · 면 가운데[앞 p,위 p,각]) · 따라 휘두름(위·안쪽으로 각이 커짐) · 스윙 호[반지름 p,색] · 칠 때 몸이 안쪽으로 도는 가로 눌림
 // ── [st41] 파워샷은 게이머가 정함: 보통 공도 공이 오기 전에(판정 창 밖에서) 누르고 있다가 ch.thr 초 넘게 모은 뒤 칠 박에 떼면 = 파워샷(파워볼 스매시와 같은 점수·연출) · 짧게 떼면 예전처럼 빈 누름
+FS.rally.deep.mv={amp:.85,stop:.25,step:5,bob:2,lean:.12,rec:170,land:.18,lift:.4};   // [st52] move=1: 옆 폭(코트 반폭 비율) · 도착 이 박 전 멈춤 · 한 걸음 최대 칸 · 몸 들썩 px · 기울기(rad) · 치고 준비 자세로 돌아오는 ms · 멈춤 반동 초 · 옮기는 발 드는 칸
 FS.rally.ch={on:1,thr:.3,look:2};   // 충전 문턱(초) · 이 박 수 안에 칠 공이 있을 때만 모으기 시작
 // ── [st41] 개구리(치면 안 되는 것): 공 없는 박(앞뒤 공과 gap 박 넘게 떨어진 치기 마디 박)에 옆에서 폴짝폴짝 들어와 그 박에 치는 자리 앞을 지나감 · 치면 = 콤보만 끊김 + 놀람 + 빙글빙글 날아감 + 「아~」 · 안 치면 「개굴」
 FS.rally.frog={on:/[?&]frog=0(&|$)/.test(location.search)?0:/[?&]frog=1(&|$)/.test(location.search)?2:1,n:[0,0,1,1,2,2],gap:1,in:2,hop:[.5,5],win:.2,px:2,   // 0 끔 · 2 = ★1 에서도(시험) · ★별 마리 수 · 공과 떨어진 박 · 들어와서 치는 자리까지 박 · 폴짝[박,높이 p] · 치면 개구리로 보는 창(초) · 도트 크기
@@ -690,6 +692,7 @@ FS.rally.a={ghost:0,fB:.45,wait:.5,top:70,   // [st35] ghost 0 = 듣기 마디�
 if(/[?&]bounce=0(&|$)/.test(location.search))FS.rally.bounce=0;   // 폰에서 견줄 판: 튐 없이 포물선 하나
 let FBK={on:false,t:-1e9},FKEEP=null,FSW={me:'',pt:''},FWALL=[],FPW=null,FPWB='',FPWSEEN=0,FCH=null,FROGS=[],FROGN=null,FROGG=null;
 let FSC=null,FG=null,FGD=0,FGT=0,FDN={down:0,t:-1e9,up:-1e9},FTURN=0,FCUE=0,FBGC={},FPLAY=null;
+let MVR=null,MVF={},MVD={ci:-1};   // [st52] move=1: 이번 프레임 팔 자세 · 팔 없는 뒷모습 그림 · 걸음 먼지
 let FB=[],FH=null,FHR=null,FR=null,FRq=null,FMK=null,FSMILE=-9,FK={a:0,t:-9},FL=[],FME={t:-9,j:'',free:-9},FPT={t:-9,j:''},FRG=null,FHIT=null,FWIRE=-9,FSHOT=null,FBX=.72,FCLS=false,FEND=0,FRES=null;
 const facePh=s=>s.scene==='phone'||s.id==='duo-denwa';   // 전화 곡 두 칸(자료에 scene 칸이 생기면 그쪽)
 const facePt=s=>FSC?FSC.pt:facePh(s)?(Object.keys(CH).find(k=>k!==char)||'npc'):'npc';   // 상대 그림: 병원 = 할아버지(의사 대역) · 전화 = 내가 고르지 않은 첫 캐릭터
@@ -754,7 +757,7 @@ function faceOnJudge(n,j){const s=S(),tvb=tVis()+BL();
   else{const p=n.fpow&&n.ftoss&&tossIn(s,n,Math.min(tvb,n.te))||rallyPath(s,n,tvb,n.t)||{x:FG.H[0],y:FG.H[1]},R4=FS.rally.reach*FS.S;n.fx=p.x;n.fy=p.y;n.fj=j;n.ff=fxT;n.fn=performance.now();n.fa=0;n.fdur=n.ft0=null;n.fpre=0;n.fc=faceCol(s,n);n.fearly=tvb<n.t;n.fsg=faceA(s,n)?1:-1;n.fE=null;n.fob=0;n.fpp=0;FB.push(n);FHIT=[p.x,p.y];rallyPlan(n,j);
    const L=FS.rally,nx=j==='bad'?null:notes.find(x=>x.t>n.t&&!x.st&&x!==n);n.fnx=null;   /* [st31] 한 공 랠리: 다음이 상대 공이고 상대가 칠 때가 이 공이 닿은 뒤면 그 공을 되받아침(새 공을 얹지 않음) */
    if(!RE()&&nx&&faceA(s,nx)&&nx.t-n.t>=(rSendB()+rOutB())*s.B-.02&&(nx.c===n.c||nx.c===n.c+1&&noCall(s.segs[nx.c]))){n.fnx=nx;nx.fwait=n}
-   FME={t:fxT,j,free:-9,pw:!!n.fpow,dx:j==='bad'?0:Math.max(-R4,Math.min(R4,p.x-FG.H[0])),ang:n.fang,bx:p.x,by:p.y}}}}   /* 공이 있던 자리 그대로 · 맞추러 최대 2p 내딛음/물러남 */
+   FME={t:fxT,j,free:-9,pw:!!n.fpow,dx:j==='bad'?0:Math.max(-R4,Math.min(R4,p.x-FG.H[0])),ang:n.fang,bx:p.x,by:p.y,sd:n.mvS||1}}}}   /* 공이 있던 자리 그대로 · 맞추러 최대 2p 내딛음/물러남 */
  else{const p=facePath(s,n,tvb,n.t)||{x:FG.H[0],y:FG.H[1]};n.fx=p.x;n.fy=p.y;n.fj=j;n.ff=fxT;n.fn=performance.now();n.fa=0;n.fc=faceCol(s,n);FB.push(n);FHIT=[p.x,p.y];if(j!=='miss')FME={t:fxT,j,free:-9};else FME.miss=fxT}
  // 문장 반응 셈: 그 마디 음표가 모두 GOOD 이상 = 활짝(3) · 절반(올림) 이상 = 끄덕(2) · 그 아래 = 갸웃(1)
  const L=notes.filter(x=>x.c===n.c),ok=x=>{const k=x===n?j:x.st;return k==='perfect'||k==='good'||k==='hold'};
@@ -879,48 +882,178 @@ function deepSch(s){if(DKS.n===notes&&DKS.B===s.B&&DKS.len===notes.length)return
  for(const n of notes){const o=p?(p.type==='hold'?p.te:p.t):null,gb=p?(n.t-o)/B:1e9;let k='rally',Ts=null;
   if(!p||gb>R.max+1e-6){k='serve';Ts=n.t-R.serve*B}else if(gb<R.short-1e-6){k='pop';Ts=n.t-R.popFly*B}else Ts=o+(n.t-o)/2;
   n.dk={k,Ts,o,prev:p};n.dkI=k==='pop'?(p&&p.dk.k==='pop'?p.dkI+1:1):0;n.dkN=null;if(p)p.dkN=n;p=n}
- for(const n of notes){const o=n.type==='hold'?n.te:n.t,x=n.dkN;n.dkR=!x?{m:'end',t:o+R.catchB*B}:x.dk.k==='rally'?{m:'ret',t:x.dk.Ts}:x.dk.k==='pop'?{m:'catch',t:o+R.popOut*B}:{m:'catch',t:Math.min(o+R.catchB*B,x.dk.Ts-.25*B)}}}
+ for(const n of notes){const o=n.type==='hold'?n.te:n.t,x=n.dkN;n.dkR=!x?{m:'end',t:o+R.catchB*B}:x.dk.k==='rally'?{m:'ret',t:x.dk.Ts}:x.dk.k==='pop'?{m:'catch',t:o+R.popOut*B}:{m:'catch',t:Math.min(o+R.catchB*B,x.dk.Ts-.25*B)}}if(MOVE){mvSch(B);critSch(s)}}
 // 깊이 길(G: s0→s1 배율 · x0→x1 땅 x(내 발 줄 기준) · h0→h1 높이 · top 솟음): 배율 s 가 시간에 곧게(화면에서 고르게 다가옴 · 깊이 등속이면 끝에 몰려 박을 읽기 어려움) · 높이는 곧은 선 + 4·top·w(1−w)(= 일정한 중력)
-function dkAt(G,u){const D=FG.deep,w=Math.max(0,u),s=G.s0+(G.s1-G.s0)*w,xw=G.x0+(G.x1-G.x0)*w,h=G.h0+(G.h1-G.h0)*w+4*G.top*w*(1-w);
+function dkAt(G,u){const D=FG.deep,w=Math.max(0,u),wx=G.sh?1-Math.pow(Math.max(0,1-w),1.7):w,s=G.s0+(G.s1-G.s0)*wx,xw=G.x0+(G.x1-G.x0)*wx,h=G.h0+(G.h1-G.h0)*w+4*G.top*w*(1-w);
  return [D.vx+(xw-D.vx)*s,D.yH+(D.y0-D.yH)*s-h*s,s,D.yH+(FG.GY-D.yH)*s]}   // [화면 x, 화면 y, 배율, 그림자 y]
 const dkCp=low=>{const D=FG.deep,C=FG.Cp,R=FS.rally.deep.rally;return [D.vx+(C[0]-FG.PT)*D.sc,D.fy+(C[1]-FG.GY+(low?R.low*FS.S:0))*D.sc]};   // 상대 라켓 면(화면) · low = BAD 를 겨우 받는 낮은 자리
 const dkW=(P,s)=>{const D=FG.deep;return [D.vx+(P[0]-D.vx)/s,(D.yH+(D.y0-D.yH)*s-P[1])/s]};   // 화면 점(배율 s) → [땅 x, 높이]
 function dkTop(G,dur,k){const R=FS.rally.deep.rally,D=FG.deep;G.top=Math.max(R.minTop*FS.S,Math.min(R.maxTop*FS.S,R.g*FS.S*dur*dur/8))*(k||1);
  for(let i=0;i<24;i++){let hi=1e9;for(let u=.05;u<1;u+=.05)hi=Math.min(hi,dkAt(G,u)[1]);if(hi>=D.yT)break;G.top*=.9}return G}   // 솟는 높이: 말풍선 아래(D.yT)까지만
+// ── [st52] move=1 「좌우로 뛰며 받기」(시제품): 공마다 도착 자리(박 번호로 정함 · 같은 쪽 3번까지 · 연타는 같은 자리) · 공이 떠나면 뛰어가 도착 stop 박 전에 멈춤 · 오른쪽 공 = 포핸드 · 왼쪽 = 백핸드(늘 오른손잡이 · 뒤집은 그림 없음)
+//  판정은 그대로(누르는 때만) — 자리는 그림만 바꿈 · 모든 값이 그림 시계 tvb 의 함수라 장면 고정(?shot=)에서도 같은 그림
+const MVPAT=[0,2,-2,1,-1,2,0,-2,-1,2,1,-2,0,1,-1];
+function mvSch(B){const C=FS.rally.deep.mv;let pl=0,ps=1,rs=0,rn=0;
+ for(const n of notes){const d=n.dk;let L,sd;
+  if(d.k==='pop'&&d.prev){L=pl;sd=ps}
+  else{const i=(Math.round(n.t/B)*7)%MVPAT.length;L=MVPAT[i];if(L===pl)L=MVPAT[(i+1)%MVPAT.length];if(Math.sign(L)&&Math.sign(L)===rs&&rn>=3)L=-L;sd=n.type==='hold'?1:L>0?1:L<0?-1:ps}
+  const g=Math.sign(L);if(!g){rs=0;rn=0}else if(g===rs)rn++;else{rs=g;rn=1}
+  const o=d.prev?(d.prev.type==='hold'?d.prev.te:d.prev.t):-1e9;n.mvL=L;n.mvS=sd;n.mva=d.k==='pop'?o:Math.max(d.Ts,o);n.mvb=Math.max(n.mva+.02,n.t-C.stop*B);pl=L;ps=sd}}
+function mvAmp(){const b=FG.mv0;if(b.A==null){const off=Math.abs(b.H0[0]-b.ME),m=off+FS.ringR+6;b.A=Math.max(0,Math.min(FG.deep.cw*FS.rally.deep.mv.amp,b.ME-m,FG.Wd-b.ME-m))}return b.A}
+const mvLX=L=>L/2*mvAmp();
+const mvHX=(n,hx)=>MOVE&&FG.mv0&&n.mvL!=null?FG.mv0.ME+mvLX(n.mvL)+n.mvS*(FG.mv0.H0[0]-FG.mv0.ME):hx;   // 이 공이 닿는 땅 x
+function mvState(s,tvb){deepSch(s);let c=null;for(const n of notes){if(n.mva==null||n.mva>tvb)break;c=n}
+ if(!c)return {x:0,x0:0,D:0,sb:1,sr:1,u:1,tE:9};
+ const pv=c.dk.prev,x0=pv?mvLX(pv.mvL):0,x1=mvLX(c.mvL),s0=pv?pv.mvS:1,u=Math.max(0,Math.min(1,(tvb-c.mva)/(c.mvb-c.mva))),e=u*u*(3-2*u);   // 빨라졌다 느려짐
+ return {x:x0+(x1-x0)*e,x0,D:x1-x0,sb:s0+(c.mvS-s0)*e,sr:s0+(c.mvS-s0)*mvEz(u/.35),u,tE:tvb-c.mvb}}   // sr = 판정 고리 쪽(뛰기 시작 35% 안에 칠 쪽으로)
+function mvApply(s,tvb){const F=FG;if(!F.mv0)F.mv0={ME:F.ME,H0:F.H0.slice(),Q:F.Q?F.Q.slice():null,A:null,sp:null};
+ const b=F.mv0,m=mvState(s,tvb),x=m.x,off=b.H0[0]-b.ME;F.MV=m;F.mdir=1;F.ME=b.ME+x;F.H0=[F.ME+off,b.H0[1]];F.H1=[F.ME-off,b.H0[1]];F.H=[F.ME+m.sr*off,b.H0[1]];if(b.Q)F.Q=[b.Q[0]+x,b.Q[1]];
+ const sp=Math.round(Math.max(40,Math.min(F.W-40,(F.ME-(m.sr<0?-1:1)*FS.lay.spopL/F.k)*F.k)));if(sp!==b.sp){b.sp=sp;$('spop').style.left=sp+'px';F.spop[0]=sp/F.W}}   // 판정 글 = 치는 쪽 맞은편
+// 팔 자세(격자 칸 [i,j] · 라켓 각 도: 0 = 오른쪽 · 90 = 위): 포 준비 → (몸 뒤 가운데) → 백 준비(왼 어깨 너머) · 치기 · 따라 휘두름 · 마무리(둘 다 오른쪽 위) · 준비로 돌아옴
+const MVP={fr:[12,14,240],md:[6,12.5,180],br:[0,9,120],fh:[13,9],bh:[-2,10],ff:[12,8],bf:[5,7],f2:[11,6,95]};
+const mvL2=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,p[2]!=null&&q[2]!=null?p[2]+(q[2]-p[2])*t:null],mvEz=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+const angLerp=(a,b,t)=>{let d=((b-a)%360+540)%360-180;return a+d*t};
+function mvReady(sb){const t=(1-sb)/2;return t<.5?mvL2(MVP.fr,MVP.md,mvEz(2*t)):mvL2(MVP.md,MVP.br,mvEz(2*t-1))}
+function mvPose(m,sw,tq,hs){const R=FS.rally,hm=R.hitMs,fm=R.followMs,bk=hs<0,rd=mvReady(m.sb),t0=(1-m.sb)/2;
+ if(sw==='hit'){const r=mvReady(hs),q=mvEz(tq/hm);return {h:mvL2(r,bk?MVP.bh:MVP.fh,q),ang:null,a0:r[2],q,turn:bk?1-.3*q:0}}
+ if(sw==='follow1'){const q=mvEz((tq-hm)/(fm/2));return {h:mvL2(bk?MVP.bh:MVP.fh,bk?MVP.bf:MVP.ff,q),ang:null,q,turn:bk?.7-.5*q:0}}
+ if(sw==='follow2'){const q=mvEz((tq-hm-fm/2)/(fm/2));return {h:mvL2(bk?MVP.bf:MVP.ff,MVP.f2,q),ang:95,turn:bk?.2*(1-q):0}}
+ if(/^(ready1|ready2|idle)$/.test(sw)){const rq=tq-hm-fm,C=FS.rally.deep.mv;if(rq>=0&&rq<C.rec){const q=mvEz(rq/C.rec);return {h:mvL2(MVP.f2,rd,q),ang:angLerp(95,rd[2],q),turn:t0*q}}return {h:rd,ang:rd[2],turn:t0}}
+ return {h:sw==='whiff'||sw==='scoop'?MVP.fh:MVP.fr,ang:undefined,turn:0}}   // 누르기·모으기 = 예전 각
+// 팔 없는 뒷모습(scene_art 「ready」 그림에서 오른팔·손만 지움 — 팔은 여기서 몸 뒤에 그림 · 몸 앞을 지나는 팔은 몸에 가려짐)
+function mvFrame(char){if(MVF[char]!==undefined)return MVF[char];const fr=SCENE.back._frame&&SCENE.back._frame(char,'ready');if(!fr)return MVF[char]=null;
+ const c=document.createElement('canvas');c.width=fr.width;c.height=fr.height;const x=c.getContext('2d');x.drawImage(fr,0,0);const px=(i,j)=>{const d=x.getImageData(i,j,1,1).data;return d[3]?`rgb(${d[0]},${d[1]},${d[2]})`:null};
+ const arm=px(14,14)||'#8a8a9a',skin=px(15,15)||'#f2c9a0';x.clearRect(14,12,c.width-14,c.height-12);x.fillStyle='#2b1d2e';x.fillRect(13,13,1,1);return MVF[char]={c,ox:fr.ox,oy:fr.oy,arm,skin}}
+// 걸음: 거리 ÷ 한 걸음(최대 step 칸) = 걸음 수 · 첫 걸음 작게·마지막 크게 · 걸음마다 「내딛는 발 벌림 → 뒷발 모음」(디딘 발은 땅에 그대로 · 몸은 두 발 가운데)
+function mvSteps(D,S){const C=FS.rally.deep.mv,N=Math.max(1,Math.round(D/(C.step*S))),w=N===1?[1]:N===2?[.8,1.2]:[.7,...Array(N-2).fill(1),1.4],t=w.reduce((a,b)=>a+b,0);return w.map(v=>v*D/t)}
+function mvDraw(g,char,X,fy,S,P,m,sx,sy){const F=mvFrame(char),c=F.c,ox=F.ox,oy=F.oy,K='#2b1d2e',C=FS.rally.deep.mv,D=Math.abs(m.D),dir=Math.sign(m.D)||1;
+ let gp=0,lf=[0,0],bob=0,lean=0;const jq=(fxT-FME.t)*1000;if(FME.pw&&jq>=0&&jq<260)fy-=6*S*Math.sin(Math.PI*jq/260);   // 파워샷 = 짧은 점프 한 번(내리찍기)
+ if(D>1&&m.u>0&&m.u<1){const L=mvSteps(D,S),p=Math.abs(m.x-m.x0);let k=0,a=0;while(k<L.length-1&&p>a+L[k]){a+=L[k];k++}const w=Math.min(1,(p-a)/L[k]),h=w<.5?0:1,f=(2*w)%1;
+  gp=L[k]*(1-Math.abs(1-2*w));const mv=(h===0)===(dir>0)?1:0;lf[mv]=C.lift*S*Math.sin(Math.PI*f);bob=C.bob*(1-Math.sin(Math.PI*f));lean=C.lean*dir*Math.sin(Math.PI*m.u);   // lf[0] 왼발 · lf[1] 오른발
+  const ci=k*2+h;if(ci!==MVD.ci&&!SHOT&&!RED){MVD.ci=ci;const fx0=X-(mv?-1:1)*gp/2;for(const v of [-1,1])fx.push({x:fx0+v*3,y:FG.GY-1,vx:v*.5-dir*.3,vy:-.4,life:10,c:'#fff4e0'})}}   // 디딜 때마다 작은 먼지
+ else if(D>1&&m.tE>=0&&m.tE<C.land){const q=Math.sin(Math.PI*m.tE/C.land);lean=-dir*C.lean*.6*q;sy*=1-.07*q;sx*=1+.05*q;MVD.ci=-1}   // 멈춤: 디딘 반동 · 몸이 조금 되돌아옴
+ const tx=sx*(1-.12*P.turn);
+ g.fillStyle='rgba(20,10,30,.32)';g.fillRect(Math.round(X-11*S/3-gp/2),FG.GY-1,Math.round(22*S/3+gp),3);g.fillStyle='rgba(20,10,30,.18)';g.fillRect(Math.round(X-15*S/3-gp/2),FG.GY,Math.round(30*S/3+gp),2);   // 발밑 그림자
+ g.save();g.translate(X,fy);g.rotate(lean);g.scale(tx,sy);
+ const cell=(i,j,w,col)=>{g.fillStyle=col;g.fillRect((i-6-(w-1)/2)*S,(j-18-(w-1)/2)*S+bob,w*S,w*S)},A=[9,12],Hh=P.h,n=Math.ceil(Math.hypot(Hh[0]-A[0],Hh[1]-A[1])*2)||1;
+ for(const [w,col] of [[3,K],[1,F.arm]])for(let i=0;i<=n;i++)cell(A[0]+(Hh[0]-A[0])*i/n,A[1]+(Hh[1]-A[1])*i/n,w,col);cell(Hh[0],Hh[1],3,K);cell(Hh[0],Hh[1],1,F.skin);   // 팔(몸 뒤)
+ for(let y=16;y<c.height;y++){const f=(y-15)/(c.height-16);g.drawImage(c,0,y,9,1,(-ox-gp/2/S/tx*f*1)*S,(y-oy)*S-lf[0]*f,9*S,S);g.drawImage(c,9,y,c.width-9,1,(9-ox+gp/2/S/tx*f)*S,(y-oy)*S-lf[1]*f,(c.width-9)*S,S)}   // 다리: 아래로 갈수록 벌림
+ g.drawImage(c,0,0,c.width,16,-ox*S,-oy*S+bob,c.width*S,16*S);g.restore();
+ const lx=(Hh[0]+.5-6)*S*tx,ly=(Hh[1]+.5-18)*S*sy+bob*sy,cs=Math.cos(lean),sn=Math.sin(lean);return {hand:[X+lx*cs-ly*sn,fy+lx*sn+ly*cs],abs:1}}
+// ── [st52] move=1 자연 오브제(덤): 장소에 맞는 한 종류가 한 곡에 1~2번 상대 쪽 코트를 가로지름 · 내가 PERFECT 로 친 공만 맞음(+500 · 등급·♥·반복 수와 무관) · 같은 곡 다시 하면 그 장소의 다음 종류
+//  그림 = critters.js(window.CRITTERS.draw · 도트 담당) · 오기 전엔 임시 그림(개구리 = 지금 그림 색만 바꿈)
+const CRIT={frog:{j:'蛙',r:'かえる',ko:'개구리',en:'frog',on:'ケロケロ',m:'hop'},bird:{j:'鳥',r:'とり',ko:'새',en:'bird',on:'チュンチュン',m:'fly'},cat:{j:'猫',r:'ねこ',ko:'고양이',en:'cat',on:'ニャー',m:'sneak'},
+ dog:{j:'犬',r:'いぬ',ko:'개',en:'dog',on:'ワンワン',m:'trot'},petal:{j:'花',r:'はな',ko:'꽃',en:'flower',on:'ひらひら',m:'fall'},leaf:{j:'葉っぱ',r:'はっぱ',ko:'나뭇잎',en:'leaf',on:'ひらり',m:'fall'},fly:{j:'蝶',r:'ちょう',ko:'나비',en:'butterfly',on:'ひらひら',m:'zig'}};
+const CRPL={temple:['frog','bird','petal'],street2:['frog','dog','petal','fly'],office:['bird','leaf'],station:['bird','dog','leaf'],konbini:['bird','cat'],classroom:['bird','petal'],clinic:['bird','leaf'],cafe:['cat','fly'],restaurant:['cat','leaf']};
+const CRC={pts:500,cross:2.5,show:1.5,fade:.2,rx:1};   // 덤 점수 · 코트 가로지르는 박 · 글 보이는 초 · 사라지는 초 · 반응 초
+let CRS=[],CRN=null,CRB=null;
+if(MOVE){try{const e=document.createElement('script');e.src='critters.js?v=1';document.head.appendChild(e)}catch(e){}}
+function critKind(s,adv){const sc=window.SCENE?SCENE.pick(s,char,CH):null,L=CRPL[sc&&sc.place]||['bird'],k='dkbeat.crit.'+s.id,n=LS.get(k,0)|0;if(adv)LS.set(k,n+1);return L[n%L.length]}
+function critSch(s){if(CRN===notes)return;CRN=notes;CRS=[];CRB=null;if(!s.segs||s.boss||!notes.length)return;const B=s.B,bar=s.P*B,t0=notes[0].t,t1=notes[notes.length-1].t,sp=t1-t0;
+ let M=s.segs.filter(g=>g.t_resp!=null&&g.hits&&g.hits.length).map(g=>g.t_resp).sort((a,b)=>a-b);M=M.slice(1,-1).filter(a=>a>=t0+.3*sp&&a+bar<=t0+.8*sp&&!notes.some(n=>n.type==='hold'&&n.t>=a-bar&&n.t<a+2*bar));
+ const kind=critKind(s,playing&&!SHOT);CRB={kind,seen:0,hit:0,pts:0};if(!M.length)return;let h=7;for(const ch of s.id)h=(h*31+ch.charCodeAt(0))>>>0;
+ const pick=[M[h%M.length]];if(M.length>=8){const a=pick[0],c=M.filter(x=>Math.abs(x-a)>=4*bar-.01);if(c.length)pick.push(c[(h>>>4)%c.length])}
+ pick.sort((a,b)=>a-b).forEach((a,i)=>{const T0=a+.5*B,T1=T0+Math.min(CRC.cross*B,bar-B),nx=s.segs.map(g=>g.t_call).filter(t=>t!=null&&t>T0).sort((a,b)=>a-b)[0];CRS.push({kind,T0,T1,ms:a,me:a+bar,dir:(h>>>(8+i))&1?1:-1,hit:null,lst:nx??1e9})})}
+// 땅 x(내 발 줄 기준) · 높이 · 그림 칸: 코트 한쪽 끝(T0) → 다른 끝(T1) 곧게 · 앞뒤로 화면 밖까지 이어짐
+function critPos(C,t){const D=FG.deep,B=S().B,ws=C.ws||(C.ws=D.sc+((1+D.sc)/2-D.sc)*.75),cw=D.cw,v=2*cw/(C.T1-C.T0),m=CRIT[C.kind].m,S4=FS.S,q=t-C.T0;let x=D.vx-C.dir*cw+C.dir*v*q,h=0,fm=0;
+ if(m==='hop'){const hp=.5*B,ph=q/hp,c=Math.floor(ph),fr=ph-c,cf=Math.min(.45,.1/hp),a=Math.max(0,Math.min(1,(fr-cf)/(1-cf)));x=D.vx-C.dir*cw+C.dir*v*hp*(c+a);h=3*S4*4*a*(1-a);fm=fr<cf?0:a<.4?1:2}
+ else if(m==='fly'){h=12*S4+2*S4*Math.sin(q*9);fm=Math.floor(q*10)%2}
+ else if(m==='sneak'){h=0;fm=Math.floor(q/(.5*B))%2}
+ else if(m==='trot'){h=Math.abs(Math.sin(q*Math.PI/(.25*B)))*S4;fm=Math.floor(q/(.25*B))%2}
+ else if(m==='fall'){const u=Math.max(0,Math.min(1,(q+B)/(C.T1-C.T0+2*B)));h=Math.max(0,(1-u)*34*S4);x+=Math.sin(q*4)*6*S4;fm=Math.floor(q*4)%2}
+ else{h=10*S4+5*S4*Math.abs(Math.sin(q*5));x+=Math.sin(q*7)*3*S4;fm=Math.floor(q*12)%2}
+ return {x,h,fm,ws}}
+const crScr=(x,h,ws)=>{const D=FG.deep;return [D.vx+(x-D.vx)*ws,D.yH+(FG.GY-D.yH)*ws-h*ws]};   // 화면 [x, 발 y]
+const CRART={bird:[["...kk...","..kbbk.k",".kbbbbkk","kybbbbk.","..kkkk.."],["k.....k.","kk.kk.kk",".kbbbbk.","kybbbbk.","..kkkk.."]],cat:[["k..k....","kkkk...k","kowk..k.","koookk..","kooooook",".k.k.k.k"],["k..k...k","kkkk...k","kowk...k","koookkk.","kooooook","k.k.k.k."]],
+ dog:[[".kk.....","kbbkkkk.","kwbbbbbk",".kbbbbbk","..k.k.kk"],[".kk.....","kbbkkkk.","kwbbbbbk",".kbbbbbk",".k..kk.k"]],petal:[["..p..",".ppp.","ppwpp",".ppp.","..p.."],[".p.p.","ppppp",".pwp.","ppppp",".p.p."]],leaf:[["...ll","..lll",".lll.","lll..","k...."],["ll...","lll..",".lll.","..lll","....k"]],fly:[["yy.yy","yykyy",".yky.","yy.yy","y...y"],["..k..",".yky.","yykyy",".yky.","..k.."]]};
+const CRCOL={k:'#2b1d2e',b:'#6aa0e0',y:'#ffd040',w:'#ffffff',o:'#f0a040',p:'#ffb0c8',l:'#6cc060'},CRDOG={b:'#c08040'},FROGW={k:'#2b1d2e',g:'#4cb8a0',l:'#c8f0e0',w:'#ffffff',b:'#2b1d2e',p:'#ff9ab0'};
+const CRMAP={frog:'frog2',petal:'sakura',fly:'butterfly'};
+function critArt(kind,fm,x,y,sc,dir,o){o=o||{};const P=Math.max(1,3.6*sc);if(window.CRITTERS&&typeof CRITTERS.draw==='function'){const ck=CRMAP[kind]||kind,cs=Math.max(1,3.4*sc),f=o.fn??fm;g.save();g.globalAlpha=o.a??1;g.translate(x,y);if(o.rot){const h=(CRITTERS.size[ck]||[0,8])[1]*cs/2;g.translate(0,-h);g.rotate(o.rot);g.translate(0,h)}if(o.sx)g.scale(o.sx,1);   /* [st52] 도트 담당 그림(critters.js) */
+  try{if(ck==='sakura')for(const [dx,dy,k] of [[0,0,0],[-7,-5,1],[6,-9,2]])CRITTERS.draw(g,ck,(typeof f==='number'?f:0)+k,dx*cs/2,dy*cs/2,cs,dir);else CRITTERS.draw(g,ck,f,0,0,cs,dir)}catch(e){}g.restore();return}
+ if(kind==='frog'){fFrog(x,y,Math.min(2,fm),dir,{sc:sc*1.8,pal:FROGW,band:3,a:o.a,rot:o.rot});return}
+ const A=CRART[kind][fm%2],w=A[0].length,hh=A.length,pal=kind==='dog'?Object.assign({},CRCOL,CRDOG):CRCOL;g.save();g.globalAlpha=o.a??1;g.translate(x,y-(o.rot!=null?hh*P/2:0));if(o.rot)g.rotate(o.rot);g.scale(dir*P*(o.sx??1),P);const oy=o.rot!=null?-hh/2:-hh;
+ A.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.'){g.fillStyle=pal[ch];g.fillRect(i-w/2,j+oy,1.02,1.02)}}));g.restore()}
+// 8비트 울음(0.3초 안 · 치기 마디 안에서만)
+function critSnd(kind){if(!actx||SHOT||!playing)return;const at=actx.currentTime,v=.06*V.sfxVol;try{
+ ({frog:()=>{tone(at,220,.06,v,'square',330);tone(at+.09,260,.07,v,'square',390)},bird:()=>{tone(at,1800,.05,v*.7,'square',2400);tone(at+.08,2000,.05,v*.7,'square',2600)},cat:()=>tone(at,700,.22,v*.8,'square',480),
+  dog:()=>{tone(at,330,.07,v,'square',260);tone(at+.12,330,.07,v,'square',260)},petal:()=>{tone(at,1200,.08,v*.6,'triangle',1600);tone(at+.1,1600,.1,v*.6,'triangle',2000)},leaf:()=>{tone(at,1000,.08,v*.6,'triangle',1400);tone(at+.1,1400,.1,v*.6,'triangle',1800)},
+  fly:()=>tone(at,1500,.15,v*.6,'triangle',2000)})[kind]()}catch(e){}}
+// 공이 오브제를 맞힘(deepPlan · PERFECT 만): 친 공 길을 두 토막(→ 오브제 머리 → 상대 라켓)으로 · 도착 시각 그대로
+function critTake(n,P,j){if(!MOVE||!CRS.length||j!=='perfect')return;const C=CRS.find(c=>!c.hit&&n.t>=c.T0-.05&&n.t<=c.T1);if(!C)return;C.hit={n};P.wk=C}
+function critLeg(n,P){const C=P.wk,D=FG.deep,ws=C.ws||critPos(C,n.t).ws,f=(1-ws)/(1-D.sc),d1=P.dur*f,tf=n.ft0+d1,cp=critPos(C,tf),hh=cp.h+8*FS.S;C.hit.tf=tf;C.hit.x=cp.x;C.hit.h=cp.h;C.hit.fm=cp.fm;
+ P.g1=dkTop({s0:1,s1:ws,x0:P.x0,x1:cp.x,h0:P.h0,h1:hh,sh:P.sh},d1,.7);P.g2=dkTop({s0:ws,s1:P.s1,x0:cp.x,x1:P.x1,h0:hh,h1:P.h1,sh:P.sh},P.dur-d1,1.2);P.f1=f}
+function critPop(C,on,a){let e=$('crit');if(!e){e=document.createElement('div');e.id='crit';e.style.cssText='position:absolute;z-index:6;pointer-events:none;text-align:center;transform:translate(-50%,-100%);color:#fff;text-shadow:0 0 3px #2b1d2e,0 0 2px #2b1d2e;line-height:1.1;white-space:nowrap';$('stage').appendChild(e)}
+ if(!on){if(e.style.display!=='none')e.style.display='none';return}const K=CRIT[C.kind],k=FG.k,[x,y]=crScr(C.hit.x,C.hit.h+14*FS.S,C.ws);
+ if(e.dataset.k!==C.kind+en()){e.dataset.k=C.kind+en();e.innerHTML=`<div style="font-size:12px">${K.r}</div><div style="font-size:28px">${K.j}</div><div style="font-size:12px">${en()?K.en:K.ko}</div><div style="position:absolute;left:100%;top:4px;margin-left:6px;background:#fff;color:#2b1d2e;text-shadow:none;border:2px solid #2b1d2e;border-radius:8px;padding:2px 6px;font-size:12px;line-height:1.25">${K.on}<br><b style="color:#e8402a;font-weight:normal">+${CRC.pts}</b></div>`}
+ e.style.display='block';e.style.opacity=a.toFixed(2);const W=FG.W,L=Math.max(40,Math.min(W-110,Math.round(x*k))),b=$('bubN'),st=$('stage').getBoundingClientRect();let T=Math.max(Math.round(y*k),e.offsetHeight+4);for(const id of ['top','flamps','freact']){const q=$(id);if(q&&q.offsetHeight){const r=q.getBoundingClientRect();if(r.bottom>st.top)T=Math.max(T,Math.round(r.bottom-st.top)+4+e.offsetHeight)}}
+ if(b&&b.style.display!=='none'&&b.offsetWidth){const r=b.getBoundingClientRect();T=Math.max(T,Math.round(r.bottom-st.top)+6+e.offsetHeight)}e.style.left=L+'px';e.style.top=T+'px'}   // 말풍선 아래로(겹치지 않게)
+function critDraw(s,tvb,live){if(live&&CRN!==notes)critSch(s);let pop=null;const S4=FS.S;
+ for(const C of CRS){const H=C.hit;let cp;if(H&&H.tf!=null&&tvb>=H.tf){const r=tvb-H.tf;if(!H.snd){H.snd=1;if(CRB){CRB.hit++;CRB.pts+=CRC.pts}if(H.tf>=C.ms&&H.tf<=C.me)critSnd(C.kind);
+    const [x,y]=crScr(H.x,H.h+6*S4,C.ws);if(!RED)for(let i=0;i<10;i++){const a=i/10*6.28;fx.push({x,y,vx:Math.cos(a)*1.1,vy:Math.sin(a)*1.1-.4,life:22,c:C.kind==='bird'?'#ffffff':['#ffe066','#ffffff','#ff9ab0'][i%3]})}}
+   const ve=Math.min(1,(tvb-C.lst)/CRC.fade),pa=r<CRC.show?1:Math.max(0,1-(r-CRC.show)/CRC.fade);if(pa>0&&!(tvb>=C.lst&&ve>=1))pop=[C,Math.min(pa,tvb>=C.lst?1-ve:1)];
+   if(r>CRC.rx+1.5)continue;const m=CRIT[C.kind].m;let x=H.x,h=H.h,rot=null,sx=1,fm=H.fm,a=1,dir=C.dir;
+   let fn=null;if(C.kind==='frog'){if(r<.5){rot=6.2832*r/.5*-dir;h+=8*S4*Math.sin(Math.PI*r/.5);fm=1}else if(r<.85){rot=.25*Math.sin((r-.5)*18);fm=0}}   // 공중제비 → 내려앉아 갸웃
+   else if(C.kind==='bird'){h+=22*S4*Math.min(1,r/.6);fm=Math.floor(r*24)%2;if(r<.8)fn=fm?'hit2':'hit';if(!RED&&Math.random()<.3){const [px,py]=crScr(x,h,C.ws);fx.push({x:px,y:py,vx:(Math.random()-.5),vy:.3,life:18,c:'#ffffff'})}}   // 깃털 날리며 퍼덕
+   else if(C.kind==='cat'){if(r<.45){h+=10*S4*Math.sin(Math.PI*r/.45);fn='jump'}else fn='strut'+Math.floor(r*8)%4;fm=1}   // 펄쩍 → 꼬리 세움
+   else if(C.kind==='dog'){if(r<.5){const q=r/.5;if(window.CRITTERS){fn=q<.25?0:q<.5?'back':q<.75?0:'front';if(q>=.5&&q<.75)dir=-dir}else sx=Math.cos(6.2832*q)}else if(r<1){fn='wag'+Math.floor(r*10)%2;x+=Math.sin(r*40)*.5}}   // 한 바퀴 → 꼬리 흔들기
+   else if(m==='fall'){if(r<.1&&!H.sw&&!RED){H.sw=1;const [px,py]=crScr(x,h,C.ws);for(let i=0;i<14;i++){const a=i*.9,d=1+i*.08;fx.push({x:px,y:py,vx:Math.cos(a)*d,vy:Math.sin(a)*d-.3,life:26,c:C.kind==='petal'?['#ffb0c8','#ffffff'][i%2]:['#6cc060','#ffe066'][i%2]})}}continue}   // 소용돌이로 흩어지며 반짝
+   else{if(r<.5)h+=22*S4*Math.sin(Math.PI/2*r/.5);else if(r<1)h+=22*S4*(1-(r-.5)/.5)}   // 나비: 높이 → 다시 팔랑
+   if(r>CRC.rx){x+=dir*(r-CRC.rx)*120*S4/4;a=Math.max(0,1-(r-CRC.rx)/1.2)}   // 퇴장
+   const [px,py]=crScr(x,h,C.ws);g.fillStyle='rgba(20,10,30,.2)';const gy=crScr(x,0,C.ws)[1];g.fillRect(Math.round(px)-4,Math.round(gy),8,1);critArt(C.kind,fm,px,py,C.ws,dir,{rot,sx,a,fn});continue}
+  if(tvb<C.T0-3*s.B||(cp=critPos(C,tvb),false))continue;const [px,py]=crScr(cp.x,cp.h,cp.ws);if(px<-30||px>FG.Wd+30){if(tvb>C.T1)C.gone=1;continue}if(CRB&&tvb>=C.T0)CRB.seen=1;
+  let dir=C.dir;if(!H&&tvb>C.T1&&tvb<C.T1+.35)dir=-dir;   // 못 맞힘: 공 쪽으로 고개 돌려 봄 → 폴짝 퇴장
+  const gy=crScr(cp.x,0,cp.ws)[1];g.fillStyle='rgba(20,10,30,.2)';g.fillRect(Math.round(px)-4,Math.round(gy),8,1);critArt(C.kind,cp.fm,px,py,cp.ws,dir)}
+ critPop(pop&&pop[0],!!pop,pop?pop[1]:0)}
+// [st52] move=1 셔틀콕(원근 랠리 공 대신): 둥근 머리(코르크 · 공 색 띠) 앞 · 깃털 치마가 원뿔로 뒤 · ang = 나는 방향(화면 · 머리 쪽)
+function fShut(x,y,col,sc,ang,a){const r=Math.max(2,FS.bead*sc*.75),L=r*2.6,W2=r*1.35,K='#2b1d2e';g.save();g.globalAlpha=Math.max(0,Math.min(1,a??1));g.translate(Math.round(x),Math.round(y));g.rotate(ang);
+ g.fillStyle=K;g.beginPath();g.moveTo(-r*.2,-r*.75);g.lineTo(-L-1,-W2-1);g.lineTo(-L-1,W2+1);g.lineTo(-r*.2,r*.75);g.closePath();g.fill();
+ g.fillStyle='#ffffff';g.beginPath();g.moveTo(-r*.2,-r*.5);g.lineTo(-L,-W2);g.lineTo(-L,W2);g.lineTo(-r*.2,r*.5);g.closePath();g.fill();
+ g.fillStyle='#c9c3d6';for(const v of [-.5,0,.5])g.fillRect(-L,v*W2*1.3-.5,L-r*.4,1);g.fillStyle='#e8e4f0';g.fillRect(-L*.55,-W2*.8,1.5,W2*1.6);
+ g.fillStyle=K;g.beginPath();g.arc(0,0,r+1,0,6.2832);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(0,0,r,0,6.2832);g.fill();g.fillStyle=col;g.fillRect(-r*.45,-r,r*.5,2*r);g.restore()}
 // 들어오는 공(그림 시계 tvb): 서브 전 톡톡 · 나는 중 · 안 치면 내 옆을 지나 화면 아래 밖으로
 const deepNext=()=>{if(deepNext.f!==fxT||deepNext.n!==notes){deepNext.f=fxT;deepNext.n=notes;deepNext.v=notes.find(x=>!x.st||x.st==='grab')}return deepNext.v};
 function deepIn(s,n,tvb){deepSch(s);const R=FS.rally.deep.rally,B=s.B,d=n.dk,T=n.t,H=FG.H,D=FG.deep,pv=d.prev,y0=D.y0;
  let G,t0,big=n.type==='hold'?R.holdK:1;
- if(d.k==='pop'){t0=d.Ts;if(tvb<t0)return null;const cp=dkCp(false),[x0,h0]=dkW(cp,D.sc);G=dkTop({s0:D.sc,s1:1,x0:x0+(n.dkI%2?1:-1)*R.popX*FS.S,x1:H[0],h0,h1:y0-H[1]},T-t0,big)}   /* [st51] 촘촘한 공(간격 1박 미만): 음표마다 공 하나씩 · 상대 쪽에서 popFly 박(상수) 동안 천천히 날아와 칠 박에 도착(여러 개가 줄지어 옴) · 이웃 공은 좌우로 엇갈린 길 · (st50 「내 라켓에서 혼자 튀기기」는 너무 빨라 칠 수 없었음 — 사용자) */
+ if(d.k==='pop'){t0=d.Ts;if(tvb<t0)return null;const cp=dkCp(false),[x0,h0]=dkW(cp,D.sc),X1=mvHX(n,H[0]);G=MOVE?dkTop({s0:1,s1:1,x0:X1+(n.dkI%2?1:-1)*R.popX*FS.S*.5,x1:X1,h0:y0-H[1],h1:y0-H[1]},T-t0,big):dkTop({s0:D.sc,s1:1,x0:x0+(n.dkI%2?1:-1)*R.popX*FS.S,x1:X1,h0,h1:y0-H[1]},T-t0,big)}   /* [st52] move=1: 셔틀콕 리프팅(내 라켓에서 위로 띄워 같은 자리로 떨어짐) */   /* [st51] 촘촘한 공(간격 1박 미만): 음표마다 공 하나씩 · 상대 쪽에서 popFly 박(상수) 동안 천천히 날아와 칠 박에 도착(여러 개가 줄지어 옴) · 이웃 공은 좌우로 엇갈린 길 · (st50 「내 라켓에서 혼자 튀기기」는 너무 빨라 칠 수 없었음 — 사용자) */
  else{t0=d.Ts;const low=d.k==='rally'&&pv&&pv.fj==='bad'&&pv.st!=='miss',cp=dkCp(low),[x0,h0]=dkW(cp,D.sc);
   if(tvb<t0){const fresh=!pv||pv.st==='miss',Tj=d.k==='serve'?(fresh?(pv?pv.t+.3:t0-R.jug0*B):pv.st?pv.dkR.t:1e9):fresh&&pv?Math.max(pv.t+.3,t0-R.hang*B):1e9;
    if(tvb<Tj)return null;const k=Math.floor((tvb-t0)/B),a=Math.max(Tj,t0+k*B),b=t0+(k+1)*B,w=(tvb-a)/(b-a),hh=R.jug*FS.S*Math.min(1,((b-a)/B)**2)*4*w*(1-w);   // 톡톡: 박마다 라켓에 닿음(서브 박 Ts 에 맞춰 센 격자)
+   if(MOVE)return {x:cp[0]-2*FS.S*D.sc,y:cp[1]+4*FS.S*D.sc,sc:D.sc,sx:1,sy:1,st:'hang',u:-1,a:1,dk:1,ys:D.yH+(FG.GY-D.yH)*D.sc,sa:Math.PI/2};   // [st52] 셔틀콕: 튀기지 않고 손에 쥠
    return {x:cp[0],y:cp[1]-hh*D.sc,sc:D.sc,sx:1,sy:1,st:'hang',u:-1,a:1,dk:1,ys:D.yH+(FG.GY-D.yH)*D.sc}}
-  G=dkTop({s0:D.sc,s1:1,x0,x1:H[0],h0,h1:y0-H[1]},T-t0,big)}
+  G=dkTop({s0:D.sc,s1:1,x0,x1:mvHX(n,H[0]),h0,h1:y0-H[1]},T-t0,big*(MOVE&&d.k==='serve'?1.6:1))}   // [st52] move=1 서브 = 아래에서 위로 높이
+ if(MOVE)G.sh=1;
  const u=(tvb-t0)/(T-t0);let st=u<1?'fly2':'past',al=1,uu=u;
  if(u<1&&!n.st&&n!==deepNext())al=R.dim;   /* [st51] 지금 칠 공 하나만 진하게 */
+ if(MOVE&&u>=1&&(!n.st||n.st==='miss'))return shutDrop(G,tvb-T,n);   // [st52] 헛친 셔틀콕: 바닥에 툭 · 깃털이 눕고 사라짐
  if(u>=1){const q=(tvb-T)*1000;if(u>1+R.passU)return null;if(q>R.passMs)return null;al=Math.max(0,1-q/R.passMs);if(q>60)st='gone'}
  const [x,y,sc,ys]=dkAt(G,uu),tr=[];if(st!=='gone')for(let i=FS.rally.a.trail[0];i>0;i--){const w=uu-i*FS.rally.a.trail[1]/(T-t0);if(w>0)tr.push(dkAt(G,w))}
- if(y>FG.Hd+3*FS.bead)return null;return {x,y,sc:Math.min(sc,1.6),sx:1,sy:1,st,u,a:al,dk:1,ys,tr,t0}}
+ if(y>FG.Hd+3*FS.bead)return null;if(MOVE){const b=dkAt(G,Math.max(0,uu-.03));return {x,y,sc:Math.min(sc,1.6),sx:1,sy:1,st,u,a:al,dk:1,ys,tr:[],t0,sa:Math.atan2(y-b[1],x-b[0])}}return {x,y,sc:Math.min(sc,1.6),sx:1,sy:1,st,u,a:al,dk:1,ys,tr,t0}}
+function shutDrop(G,q,n){const [x1,y1]=dkAt(G,1),fd=.24,gy=FG.GY-2,dx=(n.mvS||1)*6*FS.S;if(q>fd+.8)return null;
+ if(q<fd){const w=q/fd;return {x:x1+dx*w,y:y1+(gy-y1)*w*w,sc:1,sx:1,sy:1,st:'past',u:1,a:1,dk:1,ys:FG.GY,tr:[],sa:Math.PI/2-.4*w}}
+ return {x:x1+dx,y:gy,sc:1,sx:1,sy:1,st:'past',u:1,a:Math.max(0,1-(q-fd-.4)/.4),dk:1,ys:FG.GY,tr:[],sa:Math.PI*.5-1.2*Math.min(1,(q-fd)/.12)}}   // 떨어짐 → 머리 땅에 · 깃털이 옆으로 누움
 // 친 공(판정 때 길을 정함 · 나는 시간은 멈춤이 끝난 프레임부터 상대 라켓에 닿는 때 Tr 까지): PERFECT·GOOD = 상대 라켓 면 · BAD = 짧고 낮게(상대가 낮은 자리에서 겨우) · 파워샷 = 낮고 빠른 불꽃 · 다음이 연타 공이면 날지 않음
 function deepPlan(n,j){deepSch(S());const Dp=FS.rally.deep,D=FG.deep,r=n.dkR,bad=j==='bad';n.fang=(bad?20:Dp.ang)*Math.PI/180;n.farr=0;
  if(r.m==='pop'){n.fdp={pop:1};return}
- const cp=dkCp(bad),[x1,h1]=dkW(cp,D.sc);n.fdp={s0:1,s1:D.sc,x0:n.fx,x1,h0:D.y0-n.fy,h1,Tr:r.t,m:r.m,pow:!!n.fpow,bad,dur:null}}
+ const cp=dkCp(bad),[x1,h1]=dkW(cp,D.sc);n.fdp={s0:1,s1:D.sc,x0:n.fx,x1,h0:D.y0-n.fy,h1,Tr:r.t,m:r.m,pow:!!n.fpow,bad,dur:null,sh:MOVE?1:0};critTake(n,n.fdp,j)}
+const dkOut=(P,u)=>P.g1?(u<P.f1?dkAt(P.g1,u/P.f1):dkAt(P.g2,(u-P.f1)/(1-P.f1))):dkAt(P,u);   // [st52] 오브제를 맞힌 공 = 두 토막
 function deepOut(n,s,tvb){const P=n.fdp,Dp=FS.rally.deep,R=Dp.rally,j=n.fj,c=n.fc;if(P.pop){n.fa=2;return}
- if(P.dur==null){P.dur=Math.max(R.minFly,P.Tr-n.ft0);dkTop(P,P.dur,P.pow?R.powK:P.bad?R.badK:j==='good'?R.goodK:1)}
+ if(P.dur==null){P.dur=Math.max(R.minFly,P.Tr-n.ft0);dkTop(P,P.dur,P.pow?R.powK:P.bad?R.badK:j==='good'?R.goodK:1);if(P.wk)critLeg(n,P)}
  const u=(tvb-n.ft0)/P.dur;
  if(u>=1){n.fa=2;FPT={t:fxT,j:P.pow?'pow':j,ang:0};FRG={t:fxT,x:dkCp(P.bad)[0],y:dkCp(P.bad)[1]};if(P.pow&&!RED)for(let i=0;i<8;i++){const a=i/8*6.28,cp=dkCp(0);fx.push({x:cp[0],y:cp[1]-12*FS.S*FG.deep.sc,vx:Math.cos(a)*.9,vy:Math.sin(a)*.9-.3,life:22,c:['#ffe066','#ffffff'][i%2]})}   /* 파워샷: 상대가 휘청 + 별 반짝 */
   if(window.FACEARR)FACEARR.push({T:n.t,Tr:P.Tr,j,m:P.m,dur:P.dur,now:performance.now(),tvb,hs:performance.now()<hsUntil,deep:1});return}
- const [X,Y,sc,yS]=dkAt(P,u),w=Math.max(1,Math.round(FS.bead*sc*1.1));
+ const [X,Y,sc,yS]=dkOut(P,u),w=Math.max(1,Math.round(FS.bead*sc*1.1));
  g.fillStyle='rgba(20,10,30,.28)';g.fillRect(Math.round(X)-w,Math.round(yS)-1,2*w,2);   // 땅 그림자
- if(P.pow){const ng=Math.round(FS.rally.pw.ghost[0]+(FS.rally.pw.ghost[1]-FS.rally.pw.ghost[0])*n.fpow),tr=[];for(let i=ng;i>0;i--){const q=dkAt(P,Math.max(0,u-i*.035));tr.push([q[0],q[1]])}
-  fFireTrail(tr,.9,Math.max(.4,sc*(1+.3*n.fpow)));const b=dkAt(P,Math.max(0,u-.02));fFire(X,Y,{sc,k:1.3+.5*n.fpow,vx:X-b[0],vy:Y-b[1],hot:!RED&&Math.floor(fxT/.05)%2===0})}
- else{const ng=RED?0:Dp.ghost[j]||0;for(let i=ng;i>0;i--){const q=dkAt(P,Math.max(0,u-i*.05));fBead(q[0],q[1],c,{a:.1*(ng+1-i),sc:q[2]})}fBead(X,Y,c,{sc})}
+ if(MOVE&&n.fpass!==1){const b=dkOut(P,Math.max(0,u-.03)),e=tvb-n.ft0;let A=Math.atan2(Y-b[1],X-b[0]);if(e<.08)A+=Math.PI*(1-e/.08);   /* [st52] 셔틀콕: 맞는 순간 반 바퀴 뒤집힘 · 파워샷 = 빠른 잔상 */
+  if(P.pow&&!RED)for(let i=5;i>0;i--){const q=dkOut(P,Math.max(0,u-i*.03));fShut(q[0],q[1],'#ffe066',q[2],A,.12*(6-i))}else if(!RED)for(let i=(Dp.ghost[j]||0);i>0;i--){const q=dkOut(P,Math.max(0,u-i*.05));fShut(q[0],q[1],c,q[2],A,.08*(4-i))}
+  fShut(X,Y,P.pow?'#ffe066':c,sc,A,1)}
+ else if(P.pow){const ng=Math.round(FS.rally.pw.ghost[0]+(FS.rally.pw.ghost[1]-FS.rally.pw.ghost[0])*n.fpow),tr=[];for(let i=ng;i>0;i--){const q=dkOut(P,Math.max(0,u-i*.035));tr.push([q[0],q[1]])}
+  fFireTrail(tr,.9,Math.max(.4,sc*(1+.3*n.fpow)));const b=dkOut(P,Math.max(0,u-.02));fFire(X,Y,{sc,k:1.3+.5*n.fpow,vx:X-b[0],vy:Y-b[1],hot:!RED&&Math.floor(fxT/.05)%2===0})}
+ else{const ng=RED?0:Dp.ghost[j]||0;for(let i=ng;i>0;i--){const q=dkOut(P,Math.max(0,u-i*.05));fBead(q[0],q[1],c,{a:.1*(ng+1-i),sc:q[2]})}fBead(X,Y,c,{sc})}
  if(window.FACEOUT)FACEOUT.push([n.t,X,Y,performance.now(),j,n.fx,n.fy,+sc.toFixed(3)])}
 // 상대 「톡」(치는 소리 · 작게): 치는 때 Ts 를 오디오 시계에 미리 예약(look-ahead 0.15초)
 function deepTok(s){if(!actx||SHOT||!playing||paused)return;deepSch(s);const now=sNow(),R=FS.rally.deep.rally;for(const n of notes){const T=n.dk.Ts;if(T==null||n.dk.k==='pop'||n.dkTk===T||T<now-.01||T>now+.15)continue;n.dkTk=T;try{tone(t0+T,R.tok[0],.03,R.tok[2]*V.sfxVol,'triangle',R.tok[1])}catch(e){}}}
 // ── [st41] 개구리(치면 안 되는 것) ── 자리: 치기 마디의 공 없는 박(앞뒤 공과 gap 박 넘게) · 곡·단계가 같으면 늘 같은 자리(씨앗 고정)
-function frogBuild(s,force){const F=FS.rally.frog,lv=s.__lv;if(!F.on||!PWR())return [];let m=lv>=1&&lv<=5?F.n[lv]:0;if(F.on===2||force)m=Math.max(1,m);if(!m)return [];
+function frogBuild(s,force){const F=FS.rally.frog,lv=s.__lv;if(!F.on||!PWR()||MOVE)return [];   /* [st52] move=1 = 미끼 개구리 끔(자연 오브제와 뜻이 반대) */let m=lv>=1&&lv<=5?F.n[lv]:0;if(F.on===2||force)m=Math.max(1,m);if(!m)return [];
  let h=7;for(const ch of s.id+':'+(lv||0))h=(h*31+ch.charCodeAt(0))>>>0;const rnd=()=>(h=(h*1103515245+12345)>>>0)/4294967296,B=s.B,C=[];
  s.segs.forEach(g=>{if(g.t_resp==null)return;for(let k=0;k<s.P;k++){const T=g.t_resp+k*B;if(notes.every(n=>Math.abs(n.t-T)>=F.gap*B-.01&&Math.abs(n.te-T)>=F.gap*B-.01&&!(T>n.t&&T<n.te)))C.push(T)}});
  const out=[];for(let i=0;i<m*6&&out.length<m&&C.length;i++){const T=C[Math.floor(rnd()*C.length)];if(out.every(f=>Math.abs(f.T-T)>=4*B))out.push({T,sg:rnd()<.5?1:-1,hit:null,pass:0,gone:0,lc:null})}
@@ -935,7 +1068,7 @@ const FROGART=[["........kk..",".......kwbk.","..kkkkkkggkk",".kggggggggpk","kgg
  [".......kk...","......kwbk..","..kkkkkggkk.",".kgggggggpk.","kgggggggkk..","kgglllllk...",".kgk.kkkgk..","..kk....kk.."]],FROGC={k:'#2b1d2e',g:'#5cc85a',l:'#c8f0a0',w:'#ffffff',b:'#2b1d2e',p:'#ff9ab0'};
 function fFrog(x,y,fm,dir,o){o=o||{};const A=FROGART[fm],P=FS.rally.frog.px,w=A[0].length,h=A.length,sq=fm===0?[1.12,.85]:fm===1?[.92,1.12]:[1,1];
  g.save();g.globalAlpha=o.a??1;g.translate(x,y-(o.rot!=null?h*P/2:0));if(o.rot)g.rotate(o.rot);g.scale(dir*P*sq[0]*(o.sc??1),P*sq[1]*(o.sc??1));
- const oy=o.rot!=null?-h/2:-h;A.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.'){g.fillStyle=FROGC[ch];g.fillRect(i-w/2,j+oy,1.02,1.02)}}));g.restore()}
+ const oy=o.rot!=null?-h/2:-h;const PC=o.pal||FROGC;A.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.'){g.fillStyle=o.band!=null&&j===o.band&&ch==='g'?'#e8402a':PC[ch];g.fillRect(i-w/2,j+oy,1.02,1.02)}}));g.restore()}
 function frogSnd(kind){if(!actx||SHOT||!playing)return;const at=actx.currentTime,F=FS.rally.frog,v=F.vol*V.sfxVol;try{
  if(kind==='gaegul'){tone(at,220,.06,v*.7,'square',330);tone(at+.09,260,.07,v*.7,'square',390);return}
  tone(at,300,.12,v,'sine',900);   // 뽀용
@@ -1026,7 +1159,7 @@ function rallyPtSw(s,tvb){const L=FS.rally,RL=L,B=s.B,sw=L.hitMs+L.followMs,ts=r
  if(playing)for(const n of notes){if(!faceA(s,n))continue;const sg=s.segs[n.c],Ts=sg.t_call!=null&&!NOG()?[n.t,n.t-(sg.t_resp-sg.t_call)]:[n.t];
   for(const T of Ts){const d=(tvb-(T-rSendB()*B))*1000;if(d<-(rAppB()-rSendB())*B*1000||d>=sw)continue;if(d<0){if(!RE()&&!(n.fwait&&FB.includes(n.fwait)))set('serve',1)}else if(d<L.hitMs)set('hit',4,ts);else set(d<L.hitMs+L.followMs/2?'follow1':'follow2',2.5,ts)}}
  return [r,th]}
-function faceDraw(dt,o){runEnsure();const s=S(),B=s.B,th=RUNTH(),tv=o.tv,tvb=tv+BL();if(FG.edge&&FS.rally.edge)edgeFace(s,tvb);const ph=o.ph,tel=facePh(s),H=FG.H,R=FG.R,K='#2b1d2e',live=playing,bar=s.P*B,Wd=FG.Wd,Hd=FG.Hd,now=performance.now();if(s.__sc!==char){s.__sc=char;s.__scv=window.SCENE?SCENE.pick(s,char,CH):null}FSC=s.__scv;const RY=RLY(),RL=FS.rally,PF=RY?rallyPath:facePath;if(RY&&DEEP())deepTok(s);
+function faceDraw(dt,o){runEnsure();const s=S(),B=s.B,th=RUNTH(),tv=o.tv,tvb=tv+BL();if(FG.edge&&FS.rally.edge)edgeFace(s,tvb);FG.MV=null;if(MOVE&&RLY()&&DEEP())mvApply(s,tvb);const ph=o.ph,tel=facePh(s),H=FG.H,R=FG.R,K='#2b1d2e',live=playing,bar=s.P*B,Wd=FG.Wd,Hd=FG.Hd,now=performance.now();if(s.__sc!==char){s.__sc=char;s.__scv=window.SCENE?SCENE.pick(s,char,CH):null}FSC=s.__scv;const RY=RLY(),RL=FS.rally,PF=RY?rallyPath:facePath;if(RY&&DEEP())deepTok(s);
  // 배경(멈춤): 달리기 층을 발 줄에 맞춰 · 폭이 모자라면 이어 그림 · 위(하늘)·아래(땅)는 맨 윗줄·아랫줄 색
  g.imageSmoothingEnabled=false;if(!(FSC&&SCENE.bg(g,FG,FSC))){const c=faceBgCol(th),y0=FG.GY-131,x0=Wd<256?Math.round((Wd-256)/2):0;g.fillStyle=c[0];g.fillRect(0,0,Wd,Math.max(0,y0)+1);g.fillStyle=c[1];g.fillRect(0,y0+143,Wd,Hd);
   for(let i=0;x0+256*i<Wd;i++){g.save();g.translate(x0+256*i,y0);g.drawImage(RUN._sky(th),0,0);RUN.drawLayer(g,'far',256*i,th);RUN.drawLayer(g,'mid',256*i,th);RUN.drawLayer(g,'near',256*i,th,{v:RG.v});g.restore()}}
@@ -1102,7 +1235,7 @@ function faceDraw(dt,o){runEnsure();const s=S(),B=s.B,th=RUNTH(),tv=o.tv,tvb=tv+
     if(!faint&&A.pong&&actx&&!SHOT&&playing){try{tone(actx.currentTime,392,.07,A.pong*V.sfxVol,'triangle',784)}catch(e){}}}}
   if(PW&&n.type==='hold'){const lt=p.tr&&p.tr.length?p.tr[p.tr.length-1]:null,hk=FH&&FH.n===n?Math.min(1,faceHoldU(n,tvb)):0;   /* [st39] 불꽃 공: 날아옴 = 보통 불꽃 · 토스 = 충전만큼 커짐(1 → 2.4) · 놓침·꺼짐 = 꺼진 불씨 */
    fFire(p.x,p.y,{sc:p.sc,sx:p.sx,sy:p.sy,a:(faint?.55:1)*(p.a??1),k:n.fpass?.3:p.st==='hang'?.6:p.st==='toss'?1+1.4*hk:1,hot:hk>=1&&!RED&&Math.floor(fxT/.06)%2===0,dead:!!n.fpass||p.st==='gone',vx:lt?p.x-lt[0]:0,vy:lt?p.y-lt[1]:0})}
-  else fBead(p.x,p.y,faceCol(s,n),{sc:p.sc,sx:p.sx,sy:p.sy,faint,a:(faint?.55:1)*(p.a??1),hold:n.type==='hold',white:telW(p)&&!faint})}
+  else if(p.sa!=null)fShut(p.x,p.y,faceCol(s,n),p.sc,p.sa,(faint?.55:1)*(p.a??1));else fBead(p.x,p.y,faceCol(s,n),{sc:p.sc,sx:p.sx,sy:p.sy,faint,a:(faint?.55:1)*(p.a??1),hold:n.type==='hold',white:telW(p)&&!faint})}
  if(RY&&RE()&&RL.arc&&FG.win)drawPt();   /* [st36] 통화 창을 들어오는 공 위에 한 번 더: 공이 창 뒤에서 나옴(얼굴을 가리지 않게) */
  if(RY&&FKEEP){if(!live||tvb>=FKEEP.n2.t-rSendB()*B)FKEEP=null;else fBead(FG.Cp[0],FG.Cp[1]-RL.keepH*FS.S*Math.abs(Math.sin(Math.PI*(tvb-FKEEP.t0)/(RL.keepB*B))),FKEEP.c,{})}   // 한 공 랠리: 상대 라켓 위에서 통통
  // 「?」 고리(누르기 곡만): 누르기 구슬이 떠날 때(T−1박)부터 50% · 누르는 동안 100% · 떼는 박 반 박 전부터 깜빡 + 1.5 → 1배
@@ -1141,9 +1274,11 @@ function faceDraw(dt,o){runEnsure();const s=S(),B=s.B,th=RUNTH(),tv=o.tv,tvb=tv+
   if(FR&&FR.tier===3&&tq>=tms)pose='nod';if(bowing){pose='bow';dy=0;sx=sy=1}
   FSW.me=meSw;FSW.pt=ptSw;if(now-FBK.t<BK.turn)sx*=BK.sq;   // 돌아서는 순간(2프레임쯤): 가로로 눌림
   let bkH=null;FSW.bk='';if(bkW){const bp=/^(hit|follow1|whiff|scoop)$/.test(meSw)||PW&&FH&&FH.n.ftoss&&(tvb-FH.n.ftoss.t)*1000<RL.pw.scoop?'swing':meSw==='follow2'?'follow':'ready',X=FG.ME+dx,fy=FG.GY+1-dy;
-   g.save();g.translate(X,fy);g.scale(sx,sy);g.translate(-X,-fy);const r=SCENE.back.draw(g,char,bp,X,fy,FS.S,FG.mdir||1,tv);g.restore();if(r&&r.hand){bkH=[X+(r.hand[0]-X)*sx,fy+(r.hand[1]-fy)*sy];FSW.bk=bp;g.fillStyle='rgba(0,0,0,.2)';g.fillRect(FG.ME-16,FG.GY,32,2)}}   /* 그림자는 엔진 몫(fChr 와 같은 자리) */
+   MVR=null;let r;if(MOVE&&FG.MV&&mvFrame(char)){MVR=mvPose(FG.MV,meSw,tq,FME.sd||1);r=mvDraw(g,char,X,fy,FS.S,MVR,FG.MV,sx,sy)}   /* [st52] move=1: 내가 그리는 뒷모습(팔·다리·기울기 이어서) */
+   else{g.save();g.translate(X,fy);g.scale(sx,sy);g.translate(-X,-fy);r=SCENE.back.draw(g,char,bp,X,fy,FS.S,FG.mdir||1,tv);g.restore()}if(r&&r.hand){bkH=r.abs?r.hand:[X+(r.hand[0]-X)*sx,fy+(r.hand[1]-fy)*sy];FSW.bk=bp;if(!r.abs){g.fillStyle='rgba(0,0,0,.2)';g.fillRect(FG.ME-16,FG.GY,32,2)}}}   /* 그림자는 엔진 몫(fChr 와 같은 자리) */
   const bkRk=sw=>{const d=FG.mdir||1,a=/^(hit|follow1)$/.test(sw)?null:BK.ax[sw]??BK.ax.ready;let ax,ay;   /* 손에서 라켓만: 칠 때 = 자루가 공 쪽 · 그 밖 = 자세 각(도 · 0 = 앞 · 90 = 위) */
    if(a==null){const b=FME.bx!=null?[FME.bx,FME.by]:H,vx=b[0]-bkH[0],vy=b[1]-bkH[1],l=Math.hypot(vx,vy)||1;ax=vx/l;ay=vy/l}else{const q=a*Math.PI/180;ax=d*Math.cos(q);ay=-Math.sin(q)}
+   if(MVR&&MVR.ang!==undefined){let A=MVR.ang;if(A===null){const b=FME.bx!=null?[FME.bx,FME.by]:H,ba=Math.atan2(bkH[1]-b[1],b[0]-bkH[0])*180/Math.PI;A=sw==='hit'?angLerp(MVR.a0,ba,MVR.q):angLerp(ba,95,MVR.q*.5)}const q=A*Math.PI/180;ax=Math.cos(q);ay=-Math.sin(q)}   /* [st52] move=1: 라켓 각도 이어서 바뀜 */
    const r0=rallyRk('me',sw,0,FG.ME,dx,dy),hc=fRk('me',char,null,r0.hc,r0.th,{hand:bkH,ax,ay});if(window.FACERK)FACERK.push({who:'me',sw,back:1,hc,now:performance.now()});return hc};
   if(!bkH)fChr(char,pose,mo,FG.ME,{dx,dy,sx,sy,flip:FG.mdir<0,rk:{who:'me',sw:meSw,bare:RY,tq,cue:RQ,miss:(fxT-FME.miss)*1000<FS.tapMs,rel:!!(FHR&&(FHR.kind==='ok'||FHR.kind==='good')&&(fxT-FHR.f0)*1000<FS.tapMs)}});if(tel&&!FSC){const X=FG.ME-19,Y=FG.GY-44-dy;fPd(K,X-1,Y-1,6,14);fPd('#3a3a4a',X,Y,4,12)}
   if(tel&&DEEP()&&pose!=='bow'){const d=FG.mdir||1,P=RL.deep.phone;fPhone(FG.ME+dx-d*P.me[0]*FS.S,FG.GY-dy-P.me[1]*FS.S,-d,speakMe)}   /* [st44] 나도 귀에 휴대폰(라켓 반대쪽 · 뒷모습이면 귀 쪽) */
@@ -1151,7 +1286,7 @@ function faceDraw(dt,o){runEnsure();const s=S(),B=s.B,th=RUNTH(),tv=o.tv,tvb=tv+
   else if(RY&&pose!=='bow'&&CO){const r=bkH?{hc:bkRk('charge')}:(rkDraw('me',char,'charge',0,FG.ME,dx,dy,sx,sy),rallyRk('me','charge',0,FG.ME,dx,dy)),gl=RL.pw.glow,q=gl[0]+(gl[1]-gl[0])*(CO.k||0);g.globalAlpha=.35+.4*(CO.k||0);fDisc(Math.round(r.hc[0]),Math.round(r.hc[1]),Math.round(q),CO.stg===3&&Math.floor(fxT/.06)%2?'#ffffff':RL.pw.col[Math.max(0,(CO.stg||1)-1)]);g.globalAlpha=1}   /* 젖힌 라켓 끝이 빛남 */
   else if(RY&&pose!=='bow'&&bkH)bkRk(meSw);
   else if(RY&&pose!=='bow')rkDraw('me',char,meSw,meSw==='scoop'?Math.atan2(H[1]-Q[1],Q[0]-H[0]):FME.ang||0,FG.ME,dx,dy,sx,sy);
-  if(DEEP()&&pose!=='bow'&&!CO&&!RED&&FME.j&&FME.j!=='bad'&&tq<RL.hitMs+RL.followMs){const d=FG.mdir||1,Dp=RL.deep,pw=FME.pw,k=tq/(RL.hitMs+RL.followMs),cx=FG.ME+dx+d*RS[0]*FS.S,cy=FG.GY-dy-RS[1]*FS.S,R0=Dp.swing[0]*FS.S*(pw?1.3:1),A0=2.36,A1=-1.87,N=70;   /* [st41] 언더→어퍼 스윙 호: 허리 아래 뒤 → 앞 → 머리 위(잔상 3겹 · 파워샷은 크게 + 불꽃색) */
+  if(DEEP()&&pose!=='bow'&&!CO&&!RED&&FME.j&&FME.j!=='bad'&&tq<RL.hitMs+RL.followMs){const d=FG.mdir||1,Dp=RL.deep,pw=FME.pw,k=tq/(RL.hitMs+RL.followMs),cx=FG.ME+dx+d*RS[0]*FS.S+(MOVE&&FME.sd<0?FG.H1[0]-FG.H0[0]:0),cy=FG.GY-dy-RS[1]*FS.S,R0=Dp.swing[0]*FS.S*(pw?1.3:1),A0=2.36,A1=-1.87,N=70;   /* [st41] 언더→어퍼 스윙 호: 허리 아래 뒤 → 앞 → 머리 위(잔상 3겹 · 파워샷은 크게 + 불꽃색) */
    for(let L2=0;L2<3;L2++)for(let i=0;i<=N;i++){const w=i/N;if(w>Math.min(1,k*(pw?3.2:2.4)))break;const a0=A0+(A1-A0)*w,a=d>0?a0:Math.PI-a0,r=R0+(L2-1)*3;g.globalAlpha=Math.max(0,(1-.7*k)*(.2+.8*w)*(L2===1?1:.55));fPd(pw?['#ff9a2a','#ffe066','#e8402a'][L2]:L2===1?Dp.swing[1]:'#fff6a0',cx+Math.cos(a)*r-1.5,cy+Math.sin(a)*r-1.5,L2===1?3:2,L2===1?3:2)}g.globalAlpha=1}
   if(RY&&FH&&!PW)fBead(H[0]+(RED?0:Math.floor(fxT*16)%2*.5),H[1],COL.hold,{hold:1});   // 얹은 공(라켓 앞 · 8Hz 로 떨림) — 진짜 공은 라켓 위 하나뿐
   bobMe=dy}
@@ -1168,7 +1303,7 @@ function faceDraw(dt,o){runEnsure();const s=S(),B=s.B,th=RUNTH(),tv=o.tv,tvb=tv+
   if(!RED)for(let i=FS.ghost[j];i>0;i--){const p=px(Math.max(0,e-i*.06));fBead(p[0],p[1],c,{a:.1*(FS.ghost[j]+1-i),sx:st[0],sy:st[1]})}
   const p=px(e);if(tel&&Math.abs(p[0]-FG.telX)<=FS.tel.zone)FWIRE=fxT;fBead(p[0],p[1],c,{sx:st[0],sy:st[1],white:tel&&Math.abs(p[0]-FG.telX)<=FS.tel.zone})}
  FB=FB.filter(n=>n.fa!==2);
- if(RY&&PW)frogDraw(s,tvb,live);   // [st41] 개구리
+ if(RY&&PW)frogDraw(s,tvb,live);if(MOVE&&RY&&DEEP())critDraw(s,tvb,live);   // [st41] 개구리
  {const q=(fxT-FME.sup)*1000;if(q>=0&&q<RL.frog.sup){const K2='#2b1d2e',x=Math.round(FG.ME+(FG.mdir||1)*-6*FS.S),y=Math.round(FG.GY-bobMe-24*FS.S),sc=q<80?1.4-.4*q/80:1;g.save();g.translate(x,y);g.scale(sc,sc);   /* [st41] 깜짝 「!」 말풍선 + 땀방울 */
   fPd(K2,-7,-12,14,22);fPd('#ffffff',-6,-11,12,20);fPd(K2,-2,-8,4,9);fPd(K2,-2,3,4,4);fPd(K2,-2,10,4,4);fPd('#ffffff',-1,10,2,2);
   const dx2=(FG.mdir||1)*14;fPd(K2,dx2-3,4,6,8);fPd('#9be7ff',dx2-2,5,4,6);fPd('#ffffff',dx2-1,6,1,2);g.restore()}}
@@ -1260,7 +1395,7 @@ function faceTurn(on){FTURN=on?1:0;const e=$('fres');if(e){e.style.display=on?'b
 function faceBgCol(th){if(FBGC[th])return FBGC[th];const c=document.createElement('canvas');c.width=4;c.height=144;const x=c.getContext('2d');x.drawImage(RUN._sky(th),0,0);RUN.drawLayer(x,'near',0,th,{v:RG.v});
  const px=y=>{const d=x.getImageData(1,y,1,1).data;return `rgb(${d[0]},${d[1]},${d[2]})`};return FBGC[th]=[px(0),px(143)]}
 function faceShot(name){const mm=/^(face|big|land)_(?:(tel|min|low)_)?((?:rk_)?[a-z0-9_]+)$/.exec(name);if(!mm)return false;const tel=mm[2]==='tel',i=SONGS.findIndex(x=>x.id===(tel?'duo-denwa':'duo-byouin'));if(i<0)return false;
- const NM=['face_in','face_al','face_at','face_bl','face_bt','face_hit','face_fly','face_miss','face_hold','face_rel','face_r3','face_r2','face_r1','face_end','face_res','face_idle','face_press','face_turn','face_say',...['send','bounce','hit','fly','recv','keep','good','early','late','miss','whiff','serve','sbounce','ghost','hold','scoop','wall','edge','edgeb','pwcue','pwin','smash','deep_in','deep_hit','deep_fly','charge','psmash','frog_in','frog_hit','frog_pass','rally_send','rally_mid','rally_back','rally_short'].map(x=>'face_rk_'+x)];let nm='face_'+mm[3];if(nm==='face_min')nm='face_bt';if(!NM.includes(nm))return false;   /* big_·land_ 는 같은 순간의 큰 무대 이름(배치는 화면 크기를 따름) · tel = 전화 곡 · min·low = 작은 화면용 이름 */   /* 전화 곡은 이름에 _tel(face_tel_hold 등) */
+ const NM=['face_in','face_al','face_at','face_bl','face_bt','face_hit','face_fly','face_miss','face_hold','face_rel','face_r3','face_r2','face_r1','face_end','face_res','face_idle','face_press','face_turn','face_say',...['send','bounce','hit','fly','recv','keep','good','early','late','miss','whiff','serve','sbounce','ghost','hold','scoop','wall','edge','edgeb','pwcue','pwin','smash','deep_in','deep_hit','deep_fly','charge','psmash','frog_in','frog_hit','frog_pass','rally_send','rally_mid','rally_back','rally_short','move_left','move_center','move_right','move_run','move_back','move_switch',...Object.keys(CRIT).map(k=>'critter_'+k),'critter_hit','critter_res','critter_res0','shuttle_fly','shuttle_hit','shuttle_lift','shuttle_drop'].map(x=>'face_rk_'+x)];let nm='face_'+mm[3];if(nm==='face_min')nm='face_bt';if(!NM.includes(nm))return false;   /* big_·land_ 는 같은 순간의 큰 무대 이름(배치는 화면 크기를 따름) · tel = 전화 곡 · min·low = 작은 화면용 이름 */   /* 전화 곡은 이름에 _tel(face_tel_hold 등) */
  SHOT={t:100};si=i;const s=S(),B=s.B,e=B/2,bar=s.P*B;if(DLVQ!=null)dlvApply(s);bossPart(s,0);showPlay();notes=[];
  s.segs.forEach((sg,c)=>sg.hits.forEach(h=>{const hold=h.type==='hold',t=h.t;notes.push({c,pos:h.pos,type:hold?'hold':'tap',len:hold?h.len:0,t,te:hold?t+h.len*e:t,st:null,jt:0,hold:null,src:null,thrown:0,baked:1,wE:.2,wL:.2})}));notes.sort((a,b)=>a.t-b.t);
  songReset();playing=true;paused=false;hsUntil=1e18;const N=c=>notes.filter(n=>n.c===c),done=(L,j)=>L.forEach(n=>{n.st=j||'perfect';n.jt=n.t}),upto=c=>{for(let k=0;k<c;k++){done(N(k));FL[k]=k%5===3?2:3}};
@@ -1281,6 +1416,14 @@ function faceShot(name){const mm=/^(face|big|land)_(?:(tel|min|low)_)?((?:rk_)?[
   if(k==='deep_fly'){deepSch(s);const x=.45*(n1.dkR.t-n1.t);at(n1.t+x);FSHOT={tv:n1.t};hit(n1,'perfect',x);FME.t=fxT-.1;FSHOT={tv}}
   if(/^rally_/.test(k)){deepSch(s);const r=notes.find(n=>n.dk.k===(k==='rally_short'?'pop':'rally')&&n.dk.prev&&n.dk.prev.type==='tap'&&n.c>0);if(!r)return false;const p=r.dk.prev;notes.forEach(n=>{if(n.t<p.t-.01)done([n])});   /* [st43] 진짜 랠리: 상대가 쳐 보내는 순간 · 공이 나에게 오는 중 · 내가 친 공이 상대에게 가는 중 · 좁은 간격(연타 공) */
    if(k==='rally_back'){const x=.5*(r.dk.Ts-p.t);at(p.t+x);FSHOT={tv:p.t};hit(p,'perfect',x);FME.t=fxT-.1;FSHOT={tv}}else{done([p]);at(k==='rally_send'?r.dk.Ts+.03:k==='rally_mid'?(r.dk.Ts+r.t)/2:(r.dk.o+r.t)/2)}}   /* 친 공이 깊은 곳으로 날아가는 중(나는 시간 45%) · 스윙 호가 보이는 때 */
+  if(/^move_/.test(k)){if(!MOVE)return false;deepSch(s);const Rn=notes.filter(n=>n.c>0&&n.dk.k!=='pop'&&n.dk.prev&&n.type==='tap'),f=q=>Rn.find(q),n=k==='move_left'?f(n=>n.mvL===-2):k==='move_center'?f(n=>n.mvL===0&&n.dk.prev.mvL!==0):k==='move_right'?f(n=>n.mvL===2):k==='move_run'?f(n=>Math.abs(n.mvL-n.dk.prev.mvL)>=3):k==='move_switch'?f(n=>n.mvS!==n.dk.prev.mvS&&n.dk.prev.mvS>0):f(n=>n.mvS<0);   /* [st52] 좌·가운데·우 준비 · 뛰어가는 중 · 포 → 백 바꾸는 중 · 백핸드 친 직후 */
+   if(!n)return false;notes.forEach(x=>{if(x.t<n.t-.01)done([x])});if(k==='move_back'){at(n.t+.06);hit(n,'perfect',.06);FME.t=fxT-.06}else at(/run|switch/.test(k)?(n.mva+n.mvb)/2:n.t-.12*B)}
+  if(/^shuttle_/.test(k)){if(!MOVE)return false;deepSch(s);const kk=k.slice(8),Rn=notes.filter(n=>n.c>0&&n.dk.prev&&n.type==='tap'),n=kk==='lift'?Rn.find(n=>n.dk.k==='pop'&&n.dkN&&n.dkN.dk.k==='pop'):Rn.find(n=>n.dk.k==='rally'&&n.dk.prev.type==='tap');if(!n)return false;notes.forEach(x=>{if(x.t<n.t-.01)done([x])});   /* [st52] 셔틀콕: 날아옴 · 맞는 순간(뒤집힘) · 리프팅 · 헛침(바닥에 누움) */
+   if(kk==='fly')at((n.dk.Ts+n.t)/2);if(kk==='lift')at(n.t-.5*(n.t-n.dk.Ts));if(kk==='hit'){FSHOT={tv:n.t};hit(n,'perfect',.04);FME.t=fxT-.04;at(n.t+.04)}if(kk==='drop'){n.st='miss';n.fpass=1;at(n.t+.45)}}
+  if(/^critter_/.test(k)){if(!MOVE)return false;deepSch(s);const C=CRS[0],kk=k.slice(8);if(!C)return false;if(CRIT[kk])CRS.forEach(c=>c.kind=kk);if(CRB&&CRIT[kk])CRB.kind=kk;notes.forEach(x=>{if(x.t<C.T0+.4*(C.T1-C.T0)-.01)done([x])});   /* [st52] 오브제 지나감 · 맞힌 뒤 낱말 · 결과 보너스(맞힘 · 못 맞힘) */
+   if(kk==='hit'){const tf=C.T0+.5*(C.T1-C.T0),cp=critPos(C,tf);C.hit={tf,x:cp.x,h:cp.h,fm:cp.fm,snd:1};CRB.hit=1;CRB.pts=CRC.pts;CRB.seen=1;at(tf+.35)}
+   else if(/^res/.test(kk)){CRB.seen=1;if(kk==='res'){CRB.hit=1;CRB.pts=CRC.pts}playing=false;FRES={n:12,of:16};cnt={perfect:41,good:7,bad:2,miss:2};score=31480;maxCombo=23;const o=LS.set;LS.set=()=>{};try{showResult()}finally{LS.set=o}}
+   else at(C.T0+.4*(C.T1-C.T0))}
   if(k==='charge'){at(n1.t-.1);FCH={src:'shot',t0:n1.t-.45,tv0:tv+BL()-.35,n:n1,k:0,st:0}}   /* [st41] 보통 공 미리 누름(모음 가득 · 반짝) */
   if(k==='psmash'){FSHOT={tv:n1.t};n1.fch=1;hit(n1,'hold',.06);n1.st='perfect';FPW.fix=70;at(n1.t+.07)}   /* [st41] 보통 공 모아 치기 = 파워샷(뗀 뒤 70ms) */
   if(/^frog_/.test(k)){FROGS=frogBuild(s,1);FROGN=notes;const f=FROGS[0];if(!f)return false;notes.forEach(n=>{if(n.t<f.T-.05)n.st=n.st||'perfect'});FROGG={t0:-9};   /* [st41] 개구리: 들어오는 중(도약 순간) · 친 직후(빙글 + 깜짝) · 안 치고 지나감 */
@@ -1409,7 +1552,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st51';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st52';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -1984,19 +2127,20 @@ function showResult(){const s=S(),f=info(s),tot=notes.length||1,acc=(cnt.perfect
  const trend=a2>a1+.1?'점점 좋아졌어요':a2<a1-.1?'뒤로 갈수록 흔들렸어요':'꾸준했어요';
  const colOf=x=>x>=.95?COL.perfect:x>=.7?COL.good:x>=.3?COL.bad:COL.miss;
  /* [12-03 v9 · G22 · E24] 곡별 최고 dkbeat.best.<id>: 점수가 더 높을 때만 갈아 씀 · 최고 콤보는 따로 최댓값 */
- const bk='dkbeat.best.'+s.id,prev=LS.get(bk,null),first=!prev||typeof prev.score!=='number',isNew=!first&&score>prev.score,same=!first&&score===prev.score;
- if(first||isNew)LS.set(bk,{v:1,score,maxCombo:Math.max(maxCombo,first?0:prev.maxCombo||0),at:Date.now()});else if(maxCombo>(prev.maxCombo||0))LS.set(bk,Object.assign({},prev,{maxCombo}));
+ const CB=MOVE&&CRB&&CRB.seen?CRB:null,scT=score+(CB?CB.pts:0),K7=CB&&CRIT[CB.kind],bonH=CB?`<div id="rbon" style="text-align:center;font-size:14px;line-height:1.5;margin:2px 0"><div style="${CB.hit?'':'opacity:.45'}"><span style="color:var(--sub)">${en()?'Bonus':'보너스'}</span> ${K7.j}${CB.hit?` ${K7.r} ×${CB.hit} <b style="color:#ffe066;font-weight:normal">+${fmtN(CB.pts)}</b>`:' ×0'}</div><div><span style="color:var(--sub)">${en()?'Total':'총점'}</span> <b style="color:#fff;font-weight:normal">${fmtN(scT)}</b></div></div>`:'';   /* [st52] move=1 보너스 칸 · 최고 기록은 총점 */
+ const bk='dkbeat.best.'+s.id,prev=LS.get(bk,null),first=!prev||typeof prev.score!=='number',isNew=!first&&scT>prev.score,same=!first&&scT===prev.score;
+ if(first||isNew)LS.set(bk,{v:1,score:scT,maxCombo:Math.max(maxCombo,first?0:prev.maxCombo||0),at:Date.now()});else if(maxCombo>(prev.maxCombo||0))LS.set(bk,Object.assign({},prev,{maxCombo}));
  const D7=!!(s.duo&&s.parts&&s.parts.length>1);$('result').classList.toggle('r37',D7);$('other').textContent=D7?'다른 곡':'다른 표현';   /* [st37] 대화 곡 묶음만 간추린 결과 화면(다른 묶음은 그대로) */
  if(D7){const ln=(p,me)=>`<div class="r7l${me?' me':''}"><span>${me?'나':'상대'}</span><div><div class="j">${(p.chunks_info||[]).map(c=>'<span>'+jpHTML(c)+'</span>').join(' ')||esc(p.jp)}</div><div class="k">${esc(p.ko_short||p.ko||'')}</div></div></div>`,Bp=s.parts.find(p=>p.speaker==='me')||s.parts[1],A=s.parts.find(p=>p!==Bp);
   const LV=s.__lv||0,LR=LV?dlvRes(s):null;if(LR&&LR.ok&&LV>dlvClr(s))LS.set('dkbeat.duo.clr.'+s.id,LV);
-  $('rwrap').innerHTML=`<div id="r7top"><div id="rstamp">${rk}</div>${LV?`<div id="rlv">${dlvStars(LV)} 단계 ${LV} · 활짝 ${LR.big}/${LR.of}${LR.ok?' · 성공':''}${LR.ok&&LV<5?`<br><button id="rnext">다음 단계 ★${LV+1} ▶</button>`:''}</div>`:''}${faceOn()&&FRES?`<div id="rface">${s.__f1?'따라 말했다':'대화가 통했다'} ${FRES.n}/${FRES.of}</div>`:''}<div class="rsc"><span id="rsN">0</span><span id="rsB">점</span><span id="rnew" class="${first?'first':''}"${first||isNew?'':' style="display:none"'}>${first?'첫 기록':'새 기록'}</span></div></div>
+  $('rwrap').innerHTML=`<div id="r7top"><div id="rstamp">${rk}</div>${LV?`<div id="rlv">${dlvStars(LV)} 단계 ${LV} · 활짝 ${LR.big}/${LR.of}${LR.ok?' · 성공':''}${LR.ok&&LV<5?`<br><button id="rnext">다음 단계 ★${LV+1} ▶</button>`:''}</div>`:''}${faceOn()&&FRES?`<div id="rface">${s.__f1?'따라 말했다':'대화가 통했다'} ${FRES.n}/${FRES.of}</div>`:''}<div class="rsc"><span id="rsN">0</span><span id="rsB">점</span><span id="rnew" class="${first?'first':''}"${first||isNew?'':' style="display:none"'}>${first?'첫 기록':'새 기록'}</span></div></div>${bonH}
   <div class="rcard">${ln(A,0)}${ln(Bp,1)}</div>
   <div id="r7cnt">PERFECT ${cnt.perfect} · GOOD ${cnt.good} · BAD ${cnt.bad} · MISS ${cnt.miss}${skew?'<button id="rcal">🔊 다시 맞추기</button>':''}</div>`}
  else
  $('rwrap').innerHTML=`<div id="rstamp">${rk}</div><div class="sub" style="font-size:14px">맞힘 ${Math.round(acc*100)}% = ${rk}</div><div><span id="rbig">×${nReps(s)}</span></div><div style="font-size:16px">이번 판 듣고 쳤어요 · 오늘 <b style="color:var(--gold);font-weight:normal">×${today()}</b></div>
  ${faceOn()&&FRES?`<div id="rface" style="font-size:18px;color:#ffe066">${s.__f1?'따라 말했다':'대화가 통했다'} ${FRES.n}/${FRES.of}</div>`:''}
  <div class="rsc"><span id="rsN">0</span><span id="rsB">점</span><span id="rnew" class="${first?'first':''}">${first?'첫 기록':'새 기록!'}</span></div>
- <div class="sub" id="rbest" style="margin-top:-6px">${first?'':isNew?`지난 최고 ${fmtN(prev.score)} → +${fmtN(score-prev.score)} · `:same?'최고 기록과 같아요 · ':`최고 ${fmtN(prev.score)}까지 ${fmtN(prev.score-score)} · `}최고 콤보 ${maxCombo}</div>
+ <div class="sub" id="rbest" style="margin-top:-6px">${first?'':isNew?`지난 최고 ${fmtN(prev.score)} → +${fmtN(scT-prev.score)} · `:same?'최고 기록과 같아요 · ':`최고 ${fmtN(prev.score)}까지 ${fmtN(prev.score-scT)} · `}최고 콤보 ${maxCombo}</div>${bonH}
  <div class="rcard"><div class="k">${esc(f.m)}</div><div class="j">${f.chunks.map(jpHTML).join(' ')}</div>${f.chunks.some(c=>c.ko_sound)?`<div class="s">${esc(f.chunks.map(c=>c.ko_sound||'').join(' '))}</div>`:''}</div>
  ${s.duo&&s.parts?`<div class="sub">💬 ${esc(s.parts[0].jp)} → ${esc(s.parts[1].jp)}<br>${esc(s.story_ko||'')}</div>`:''}
  <div id="rcnt">${['perfect','good','bad','miss'].map(k=>`<div><b style="color:${COL[k]}">${cnt[k]}</b><span style="color:${COL[k]}">${k.toUpperCase()}</span></div>`).join('')}</div>
