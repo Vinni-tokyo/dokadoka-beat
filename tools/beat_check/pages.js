@@ -80,6 +80,12 @@ module.exports = [
       //   자연 오브제(덤 · 종류마다 지나감 · 맞힌 뒤 낱말) · 셔틀콕(날아옴 · 맞는 순간 · 리프팅 · 헛침) · 결과 보너스(맞힘 · 못 맞힘)
       ...['frog', 'bird', 'cat', 'dog', 'petal', 'leaf', 'fly', 'hit'].map(k => 'face_rk_critter_' + k).concat(['fly', 'hit', 'lift', 'drop'].map(k => 'face_rk_shuttle_' + k))
         .map(q => ({ q, root: '#playv', play: true, ready: true, qs: ['move=1'] })),
+      // [st55] 방향 조작(왼쪽·오른쪽 겨눔 · 파워샷 겨눔) · 찬스 공 · 결정타 「得点!」 · 그 뒤 주우러 감
+      ...['aim_l', 'aim_r', 'aim_power', 'chance', 'winner', 'winner_after'].map(k => 'face_rk_' + k)
+        .map(q => ({ q, root: '#playv', play: true, ready: true, qs: ['move=1'] })),
+      // [st55] 불꽃볼 단계 글 「꾹!」→「꾹~」→「떼!」(기본판 · move=1 둘 다)
+      ...['pw_press', 'pw_hold', 'pw_release'].map(k => 'face_rk_' + k)
+        .map(q => ({ q, root: '#playv', play: true, ready: true, qs: ['', 'move=1'] })),
       ...['res', 'res0'].map(k => ({ q: 'face_rk_critter_' + k, root: '#result', ready: true, qs: ['move=1'], ignore: ['겹침 \\.sub×#rbig'] })),
       { q: 'face_res', root: '#result', ready: true, qs: [''], ignore: ['겹침 \\.sub×#rbig'] }],   // 결과 화면의 64px 큰 숫자 글자 상자가 윗줄을 4px 넘는 것(마주 보기와 무관 · 그림은 안 겹침)
     shotQs: ['', 'set=n4-gr-inyou', 'lang=en'] },   // 기본(유키와 보낸 토요일) · 10곡 세트 · 영어 화면(12-05)
