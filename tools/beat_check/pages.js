@@ -140,7 +140,7 @@ module.exports = [
     shots: [['pick', '#pick'], ['play', '#play'], ['res', '#res']].map(([q, root]) => ({ q, root, on: root + '.on' + (q === 'pick' ? ' .song' : '') })) },   // SHOT_READY 가 없어 장면 화면에 .on 이 붙을 때까지 기다림(요청: SHOT_READY)
   { name: 'home',     file: 'beat-game/home.html',     game: false, sw: true,   // 타이틀 + 홈 1단계(앱 세션 · HOME_SPEC_v1) — 판 없음 · 장면 고정 ?shot= 은 가짜 기록·움직임 멈춤
     shots: [['title', '#title'], ['empty', '#home'], ['mid', '#home'], ['done', '#home'], ['broken', '#home'], ['last', '#home'], ['set', '#set'], ['help', '#help'], ['record', '#record'],
-            ['first1', '#first'], ['first2', '#first'], ['first3', '#first'], ['first4', '#first'], ['first5', '#first'], ['first6', '#first'], ['say', '#home'], ['offpre', '#set'], ['offing', '#set'], ['offok', '#set']]
+            ['first1', '#first'], ['first2', '#first'],   /* h58 첫 실행 물음 둘 */ ['say', '#home'], ['offpre', '#set'], ['offing', '#set'], ['offok', '#set']]
       .map(([q, root]) => ({ q, root, ready: true })), shotQs: ['', 'lang=en'] },   // 첫날 · 진행 중 · 달성(도장) · 끊김+인터넷 없음 띠 · 여정 안 한 사람 · 설정 · 도움말 · 첫 실행 여섯 물음(12-05 설명 말·배울 말·수준·목표·하루 길이·알림) · 「할 수 있는 말 21」 · 설정 「여정 소리 받아 두기」 받기 전·받는 중·다 받음(12-04 APP_OFFLINE) · 장면마다 한국어·영어(lang=en) 두 번(12-05)
   { name: 'book',     file: 'beat-game/book.html',     game: false, sw: true,   // 📖 동화 한 쪽(앱 세션 · 12-05 笠地蔵 끝 다섯 문장) — ?shot= 은 소리 없이 가짜 시각 · 홈 「동화 한 쪽」 줄 입구 · 책장(bk5)부터
     shots: [['shelf', '#shelf'], ['cover', '#cover'], ['resp', '#stage'], ['act2', '#stage'], ['result', '#result']].map(([q, root]) => ({ q, root, ready: true })), shotQs: ['', 'lang=en'],
