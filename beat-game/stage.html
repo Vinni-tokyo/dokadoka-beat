@@ -3,8 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache"><meta http-equiv="Pragma" content="no-cache">
 <title>도카도카 비트 · 스테이지</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link href="fonts/dotgothic16.css" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d1624"><link rel="apple-touch-icon" href="art/icons/icon-maskable-512.png"><script src="pwa.js?v=1" defer></script>
 <style>
 /* 화면 명세 SCREENS_v1 (390×844 세로 · 왼손 엄지) · 손맛 FEEL_SPEC_v1 */
@@ -118,6 +117,7 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
 #playv.face #bubN{top:auto;border-radius:10px;padding:3px 10px 4px;line-height:1.2;text-align:center;font-size:calc(20px*var(--bs,1))}#playv.face.fsm #bubN{font-size:calc(18px*var(--bs,1))}
 #playv.face #bubN b{display:block;font-weight:400}#playv.face #bubN em{display:block;font-style:normal;font-size:1.3em}#playv.face.fsm #bubN em{font-size:1.33em}#playv.face #bubN small{font-size:.75em;opacity:.8;color:inherit;line-height:1.2}
 #playv.face.f2 #bubN small,#playv.face.flow #bubN rt{display:none}
+#playv.face #bubN small.en{display:block;white-space:normal;width:max-content;max-width:min(170px,55vw);margin:0 auto}   /* [st66] 영어 뜻 줄은 접어서(말풍선 글이 안 작아지게) */
 #playv.face #bubN.bigc b{font-size:2.3em;line-height:1.1}#playv.face #bubN.bigc rt{font-size:.3em}   /* [st65] 한자 곡(big_char): 첫 줄 한자 2.3배 · 읽기(テン)는 원래 크기쯤 */
 #playv.face.land #top{height:40px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left))}#playv.face.land #top button{height:36px}
 #playv.face.land #sc{flex:none;width:72px;height:36px;margin-left:auto}#playv.face.land.fnar #bFit,#playv.face.land.fnar #bRefit{display:none}
@@ -764,7 +764,7 @@ const facePt=s=>FSC?FSC.pt:facePh(s)?(Object.keys(CH).find(k=>k!==char)||'npc'):
 const facePart=(s,n)=>{const sg=s.segs[n.c];return s.parts[sg.tap??sg.part]};
 const faceA=(s,n)=>facePart(s,n).speaker==='partner';
 const faceCol=(s,n)=>BCOL[chunkIn(facePart(s,n).chunks,Math.floor(n.pos/2))%4];
-const faceName=s=>{if(s.__f1)return s.__fnm;const p=s.parts.find(q=>q.speaker==='partner')||s.parts[0],m=/[（(]([^)）]*)[)）]\s*$/.exec(p.ko||'');return p.role_ko||(m?m[1].split('·')[0].trim():'')||'상대'};   // 1차: 뜻 글 끝의 괄호(「(의사)」)를 이름표로
+const faceName=s=>{if(s.__f1)return s.__fnm;const p=s.parts.find(q=>q.speaker==='partner')||s.parts[0],m=/[（(]([^)）]*)[)）]\s*$/.exec(p.ko||'');const r=p.role_ko||(m?m[1].split('·')[0].trim():'')||'상대';return en()&&HAN.test(r)&&tEn(r)==null?'Partner':r};   /* [st66] 영어 화면: 사전에 없는 이름표(뜻 괄호 메모 등)는 Partner */   // 1차: 뜻 글 끝의 괄호(「(의사)」)를 이름표로
 // ── [st46] 한 문장 곡(set1·set2·set3·여정 곡)·보스 곡도 랠리로: 대화 곡과 같은 칸 꼴(segs·parts)로 옮겨 아래 코드를 그대로 씀
 //  듣기 마디 = 상대가 원어민 목소리의 「말하는 사람」(공을 보냄) · 치기 마디 = 내가 같은 문장을 따라 말하며 침(말풍선 = 나)
 //  음표 시각은 옛 셈 그대로((intro + c·2P + P)·B + pos·B/2 · 보스 곡은 자료의 hits[].t) → 판정 창·점수·반복 수·기록이 play=classic 과 같음
@@ -1514,7 +1514,7 @@ function faceDraw(dt,o){runEnsure();const s=S(),B=s.B,th=RUNTH(),tv=o.tv,tvb=tv+
 // 말풍선(DOM #bubN): 말하는 사람 머리 위 · 3줄(일본어 / 발음 / 뜻 — 패드가 보여 주던 발음이 여기로) · 치기 마디에도 보임(90%) · 상대 말 = 파랑 · 내 말 = 크림 · 폭 200px 를 넘으면 글을 줄임
 function faceBub(call,resp,cur,f,fl,pSpk,s){const b=$('bubN'),on=(call||resp)&&cur>=0,pt=call?pSpk:s.turn==='partner',c=on?((call?fl:f).chunks[cur]||{}):{},say=resp&&s.__say&&(s.__say[s.pc]||[]).includes(cur),key=on?(pt?'P':'M')+(call?'c':'r')+s.pc+':'+cur+(say?'s':''):'';
  b.style.display=on?'block':'none';if(!on){b.dataset.c='';return}b.classList.toggle('partner',pt);b.classList.toggle('bigc',!!s.big_char&&/^\p{sc=Han}{1,2}$/u.test(c.text||''));const op=resp?'0.9':'1';if(b.style.opacity!==op)b.style.opacity=op;
- if(b.dataset.c!==key){b.style.setProperty('--bs',1);b.innerHTML=(say?'<i class="say">말하기</i>':'')+'<b>'+jpHTML(c)+'</b>'+(c.ko_sound?'<em>'+esc(c.ko_sound)+'</em>':'')+(c.ko?'<small>'+esc(c.ko)+'</small>':'');b.dataset.c=key;
+ if(b.dataset.c!==key){b.style.setProperty('--bs',1);b.innerHTML=(say?'<i class="say">말하기</i>':'')+'<b>'+jpHTML(c)+'</b>'+(c.ko_sound&&!(en()&&HAN.test(TT(c.ko_sound)))?'<em>'+esc(TT(c.ko_sound))+'</em>':'')+(en()?((call?fl:f).en?'<small class="en">'+esc((call?fl:f).en)+'</small>':''):c.ko?'<small>'+esc(c.ko)+'</small>':'');   /* [st66] 영어 화면: 소리 = 로마자 · 뜻 = 그 문장 영어 뜻(덩어리 영어 뜻은 자료에 없음) */b.dataset.c=key;
   const w=b.offsetWidth,M=FS.lay.bubMax;if(w>M)b.style.setProperty('--bs',((M-26)/(w-26)).toFixed(3));FBX=(pt?FG.PT:FG.ME)/FG.Wd;clampBub();if(popS&&(FG.land||FG.hi))facePopFit($('pop'))}}   /* 가로: 말풍선이 바뀌면 떠 있는 판정 글도 다시 비켜 섬 */
 // ── 2차 큰 무대 배치(덧붙임 A): 방향·화면에 따라 정하는 것은 p(그림 한 칸 px) · 몸 가운데 cM · 발 줄 yF 뿐 — 나머지 자리는 모두 FS.at 의 p 단위에서 셈(세로·가로 한 벌)
 function faceGeo(a){const k=a.p/FS.S,S=FS.S,T=FS.at,pd=a.sideL?1:-1,ME=a.meX!=null?Math.round(a.meX/k):a.sideL?Math.round(a.W/k/2)+8*S:Math.ceil(a.cM/k-1e-6),PT=a.sideL?Math.ceil(a.cM/k-1e-6):Math.floor((a.W-a.cM)/k+1e-6),GY=Math.round((a.yF-a.top)/k),at=(c,v,sg)=>[c+(c===PT?-pd:1)*sg*v[0]*S,GY-v[1]*S];   /* [st32] sideL = 끝 벽 구도(가로): 두 사람이 같은 쪽(오른쪽 끝 벽)을 봄 · 상대가 내 뒤(왼쪽) */
@@ -1758,7 +1758,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st67';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st68';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -1802,6 +1802,28 @@ function tEn(s,d=0){if(d>3||!HAN.test(s))return null;const m=/^(\s*)([\s\S]*?)(\
 function tNode(n){if(n.nodeType===3){if(HAN.test(n.nodeValue)){const v=tEn(n.nodeValue);if(v!==null)n.nodeValue=v}return}if(n.nodeType!==1)return;
  const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT,{acceptNode:t=>HAN.test(t.nodeValue)&&!/^(SCRIPT|STYLE)$/.test(t.parentNode.nodeName)?1:2});let t;while(t=w.nextNode()){const v=tEn(t.nodeValue);if(v!==null)t.nodeValue=v}
  for(const e of [n,...n.querySelectorAll('[title],[aria-label],[placeholder]')])for(const at of ['title','aria-label','placeholder']){const v=e.getAttribute&&e.getAttribute(at);if(v&&HAN.test(v)){const x=tEn(v);if(x!==null)e.setAttribute(at,x)}}}
+// [st66] 가나 읽기 → 로마자(헵번식 · 영어 화면의 소리 줄). は·へ 가 조사인지는 한글 소리(ko_sound)의 같은 자리 박(와·에)으로 가린다.
+const ROMA=(()=>{const T={};'あa いi うu えe おo かka きki くku けke こko さsa しshi すsu せse そso たta ちchi つtsu てte とto なna にni ぬnu ねne のno はha ひhi ふfu へhe ほho まma みmi むmu めme もmo やya ゆyu よyo らra りri るru れre ろro わwa をo んn がga ぎgi ぐgu げge ごgo ざza じji ずzu ぜze ぞzo だda ぢji づzu でde どdo ばba びbi ぶbu べbe ぼbo ぱpa ぴpi ぷpu ぺpe ぽpo ぁa ぃi ぅu ぇe ぉo ゃya ゅyu ょyo ゔvu'.split(' ').forEach(x=>T[x[0]]=x.slice(1));
+ const P={'、':', ','。':'. ','？':'?','！':'!','?':'?','!':'!','　':' ',' ':' ','…':'…','・':' '};
+ const hira=c=>{const k=c.charCodeAt(0);return k>=0x30a1&&k<=0x30f6?String.fromCharCode(k-0x60):c};
+ const mk=s=>{const M=[];for(const ch of s){const c=hira(ch);if(/[ゃゅょぁぃぅぇぉ]/.test(c)&&M.length&&M[M.length-1].k&&M[M.length-1].k.length===1&&T[M[M.length-1].k]){M[M.length-1].k+=c;continue}M.push(T[c]!=null||c==='っ'||c==='ー'?{k:c}:{p:P[c]??c})}return M};   // 박(모라) 목록 · 문장부호는 p
+ const one=k=>{const b=T[k[0]];if(k.length<2)return b;const v=T[k[1]];if(/[ゃゅょ]/.test(k[1]))return /^(sh|ch|j)i$/.test(b)?b.slice(0,-1)+v.slice(1):b.slice(0,-1)+'y'+v.slice(1);return k[0]==='う'?'w'+v:b.slice(0,-1)+v};
+ const hm=s=>{const o=[];o.sp=new Set();for(const ch of s){if(/\s/.test(ch)){o.sp.add(o.length);continue}const k=ch.charCodeAt(0)-0xAC00;if(ch==='-'||ch==='ー'){o.push('-');continue}if(k<0||k>11171)continue;o.push(String.fromCharCode(0xAC00+k-k%28));if(k%28)o.push('F')}return o};   // 한글 소리의 박: 받침(ㅅ·ㄴ)도 한 박
+ return (reading,ks)=>{const M=mk(reading||''),K=M.filter(m=>m.k),H=ks?hm(ks):[],al=H.length===K.length;let out='',i=0;
+  M.forEach((m,j)=>{if(m.p!=null){out+=m.p;return}const ki=i++;let r;if(al&&H.sp.has(ki)&&out&&!/ $/.test(out))out+=' ';
+   if(m.k==='っ'){const n=M.slice(j+1).find(x=>x.k);const nr=n?one(n.k):'';r=nr?(nr.startsWith('ch')?'t':nr[0]):'';}
+   else if(m.k==='ー'){const v=/[aiueo](?=[^aiueo]*$)/.exec(out);r=v?v[0]:'-'}
+   else if(m.k==='は'&&(al?H[ki]==='와':!M[j+1]||M[j+1].p!=null))r='wa';
+   else if(m.k==='へ'&&(al?H[ki]==='에':!M[j+1]||M[j+1].p!=null))r='e';
+   else r=one(m.k)||m.k;out+=r});
+  return out.replace(/\s+/g,' ').trim()}})();
+// [st66] 자료에서 영어 사전 채우기(영어 화면만): 문장 뜻 → 영어 뜻(stage_en.json · 대화 곡 자료 en) · 한글로 적은 일본어 소리 → 로마자 · 덩어리 뜻(영어가 없음) → 비움 · 이미 있는 화면 글은 그대로
+function enData(){if(!en())return;const put=(k,v)=>{k=String(k||'').replace(/\s+/g,' ').trim();if(k&&HAN.test(k)&&!(k in EN))EN[k]=v},ph=[];
+ Object.values(PH).forEach(p=>ph.push({ko:[p.ko_short,p.meaning_ko],en:EN_MAP[p.id]||p.meaning_en||'',ch:p.chunks||[]}));
+ SONGS.forEach(x=>(x.parts||[]).forEach(p=>ph.push({ko:[p.ko_short,p.ko],en:EN_MAP[p.id]||p.en||'',ch:p.chunks_info||[]})));
+ ph.forEach(q=>{if(q.en)q.ko.forEach(k=>put(k,q.en))});
+ ph.forEach(q=>{const C=q.ch.filter(c=>c&&c.ko_sound&&c.reading),R=C.map(c=>{const r=ROMA(c.reading,c.ko_sound);put(c.ko_sound,r);return r});if(R.length&&C.length===q.ch.length)put(C.map(c=>c.ko_sound).join(' '),R.join(' '))});
+ ph.forEach(q=>q.ch.forEach(c=>c&&put(c.ko,'')));tNode(document.body)}
 if(en()){document.documentElement.lang='en';document.title='DokaDoka Beat · Stage';
  EMP.then(m=>{m=m||{};Object.assign(EN,m['@ui']||{},m['@titles']||{});(m['@rx']||[]).forEach(([s,r])=>ENR.push([new RegExp('^'+s+'$'),r]));
   new MutationObserver(recs=>{for(const r of recs){if(r.type==='childList')r.addedNodes.forEach(tNode);else tNode(r.target)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','placeholder']});
@@ -2060,6 +2082,11 @@ function tdGate(){const s=S(),f=info(s),P=s.duo&&s.parts?s.parts:null,o=document
  document.body.appendChild(o);stEnd();showPlay();
  const go=e=>{if(e.type==='keydown'&&!/^( |Enter|[asdfASDF])$/.test(e.key))return;e.preventDefault();e.stopPropagation();removeEventListener('keydown',go,true);o.remove();start()};   /* start() 안 actx.resume() 이 이 탭 안에서 불림 = 소리 잠금 풀기 */
  $('tdGo').addEventListener('click',go);addEventListener('keydown',go,true)}
+// [st66] 앱(1.8) 뒤로 단추가 먼저 부름: 열린 창이 있으면 그 창의 닫기 단추와 같은 길로 닫고 'done' · 없으면 undefined(앱이 예전처럼 뒤로)
+window.dkBack=()=>{const on=id=>$(id).classList.contains('on'),cl=id=>{$(id).click();return 'done'};
+ if(on('mSheet')){$('mSheet').classList.remove('on');return 'done'}
+ if(on('stAsk'))return cl('askNo');if(on('artS'))return cl('artX');if(on('sheet'))return cl('sheetX');if(on('cal'))return cl('calX');if(on('jSign'))return cl('sgBack');if(on('pause'))return cl('resume');   /* 위에 뜨는 것부터 · 일시정지 = 「▶ 계속」 */
+ return undefined};
 function finish(){if(!playing||S()&&S().prac)return;duckOff();   /* [st57] 연습장은 끝이 없음(⏸ → 홈) */const epF=EPN&&faceOn()?FL.slice():null;playing=false;self.dkWake&&dkWake(0);fadeSong();missWatchEnd();paused=false;bowT=1.6;holdPulse(false);songReset();addToday(S().id,nReps(S()),STG&&STG.J?0:nReps(S()));if(!(STG&&STG.J)&&window.DKMem){const n=notes.length||1;DKMem.pass(S().id,(cnt.perfect+cnt.good)/n,'free',extraN>.5*n)}if(epF)epRet(epF);   /* [개인 여정 W-P3] 자유 연습(한 곡·스테이지) 곡 끝 → 표현 기억 칸 · 여정 판은 jSongEnd */if(STG){stSongEnd();return}showResult();if(calAfter){calAfter=false;setTimeout(()=>openCal('A',false),1500)}}
 // ════════ 자동 맞춤(탭 기준 적응 보정 · FEEL_SPEC §4-5 · 실험실 fitPush/ciFinish 와 같은 규칙) ════════
 let fitBuf=[],fitIds=[],fitRun=0,fitLog=[],ciTaps=[],ciDone=false,freeTs=[],extraN=0;   // extraN = 치기 마디에서 음표 없는 자리 탭(여정 관문② ③)
@@ -2444,7 +2471,7 @@ function openInter(r){const n=STG.L.length,last=STG.i>=n,nx=last?null:SONGS[STG.
  $('iReps').textContent='×0';[...$('iDist').children].forEach(e=>e.style.width='0');const rk=$('iRk');rk.innerHTML=`${rkOf(acc)} <small>맞힘 ${Math.round(acc*100)}%</small>`;rk.style.opacity=0;   // [12-05 UI 점검 ⑧] 등급 옆에 맞힘 비율
  $('iCnt').textContent=(r.jmsg?r.jmsg+' · ':'')+(MOVE&&MSC.n===notes&&MSC.rl.length?(M=>`${{win:'승리',lose:'패배',draw:'비김'}[M.r]} ${M.m}–${M.p} · `)(scFinal()):'')+`PERFECT ${r.p} · GOOD ${r.g} · BAD ${r.b} · MISS ${r.m}`+(scoreOn()?` · 최대 콤보 ${r.maxCombo}`:'');$('iCnt').style.opacity=0;   /* [st60] 경기 결과는 이 작은 줄 앞에 한 마디만(기록에는 안 남김) */
  if(nx){const f=info(nx),p=PH[nx.id]||{};$('iNx').textContent='다음 · '+(story?nx.order+'화':(STG.i+1)+'/'+n);$('iKo').textContent=f.m;$('iJp').textContent=nx.jp||f.chunks.map(c=>c.text).join('');
-  $('iSnd').textContent=f.chunks.map(c=>c.ko_sound||'').join(' ').trim();$('iMemo').textContent=story?String(p.story_line_ko||p.note_ko||'').replace(/^[^\s:：]{1,4}\s*[:：]\s*/,''):''}   // [관문② ⑤] 「처음:/중간:/끝:」 머리말 빼고 장면 한 줄만
+  $('iSnd').textContent=f.chunks.map(c=>c.ko_sound||'').join(' ').trim();$('iMemo').textContent=story&&!en()?String(p.story_line_ko||p.note_ko||'').replace(/^[^\s:：]{1,4}\s*[:：]\s*/,''):''}   // [관문② ⑤] 「처음:/중간:/끝:」 머리말 빼고 장면 한 줄만
  else{$('iNx').textContent='다음';$('iKo').textContent=STG.J&&STG.J.kind==='due'?'🏁 다시 들를 곳 끝':STG.J&&STG.J.kind!=='stage'?'📝 보스 점검 '+(STG.J.kind==='rboss'?10:8)+'문제':story?'🎧 이야기 전체 이어 듣기':'🏁 스테이지 결과';$('iJp').textContent=$('iSnd').textContent=$('iMemo').textContent=''}
  $('iGo').innerHTML=autoOn()?(nx?'바로 시작 ▶':'계속 ▶')+' <small>(아무 데나 탭)</small>':'탭하면 시작 ▶';
  jInterOpen(r);
@@ -3026,7 +3053,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
  if(!$('playv').hidden){const f=info(s),lp=call&&s.lp||null,fl=lp?info(lp):f,cur=call?(lp?chunkIn(lp.chunks,k):chunkOf(k)):resp?chunkOf(k):-1,ci=!s.duo&&live&&sNow()<s.intro*B?Math.max(1,Math.min(s.intro,Math.ceil(s.intro-sNow()/B))):0;   // [12-06 대화] 듣기 표현이 따로(lp) 있으면 말풍선은 그쪽 덩어리 · [12-07 v5] 대화 곡은 카운트인 숫자 없음(마디 0 = 들어가기 · 소리에도 카운트 없음)
    const pSpk=lp?lp.speaker==='partner':s.__f1||s.turn==='partner',bk=(lp?'L':'')+cur;if(faceOn())faceBub(call,resp,cur,f,fl,pSpk,s);else{$('bubN').style.display=call?'block':'none';$('bubN').classList.toggle('partner',!!call&&pSpk);if(call&&$('bubN').dataset.c!==bk){const c=fl.chunks[cur]||{};$('bubN').innerHTML=esc(c.text)+(c.ko_sound?'<small>'+esc(c.ko_sound)+'</small>':'');$('bubN').dataset.c=bk;clampBub()}if(!call)$('bubN').dataset.c='';}
    if(s.lp)laneText(lp?lp:s);{const sy=resp&&s.__say?s.__say[s.pc]||[]:[];[...$('lchunks').children].forEach((e,i)=>{e.classList.toggle('lit',i===cur);e.classList.toggle('say',sy.includes(i))})}$('lchunks').classList.toggle('late',inPlay&&(s.duo?s.act===2:nb>=s.cyc*s.P));   // [12-06 대화 ③] 대화 곡은 본번(2막)부터 읽기 숨김   // [12-06 대화] 2막: 듣기 마디 = 상대 말 띠(소리 따라 덩어리 켜짐) · 치기 마디 = 내 말 띠 · [12-05 사용자] 뒤 절반부터 칸의 한글 읽기 숨김(fa0bf56 에서 주석에 묻혔던 것 복구)
-   {const rn=sg?{1:'연습',2:'본번',3:'역할 바꾸기'}[sg.round]||(s.act===2?(s.tapFirst?'역할 바꾸기':'본번'):'연습'):'',sl=x=>String(x).replace(/\s*[（(][^)）]*[)）]\s*/g,'').trim()||x,tg=s.prac?(WU?(en()?'Warm-up':'손 풀기'):en()?'Practice':'연습장'):s.__f1?(faceOn()?(call?s.__fnm+' 듣기':resp?'따라 치기':''):''):s.duo?(faceOn()?(call?sl(sg.listen_label||'상대')+' 듣기':resp?sl(sg.tap_label||'내 말')+' 치기':rn):call?rn+' · '+(sg.listen_label||'상대')+' 듣기':resp?rn+' · '+(sg.tap_label||'내 말')+' 치기':rn):'';   /* [st43] 마주 보기 = 짧은 꼬리표(「A 치기」) */if($('mean').dataset.tag!==tg){$('mean').dataset.tag=tg;fitLane()}}   // [12-06 대화 ③] 뜻 줄 앞 이름표 = 막 · 누구 말(A(남자)/B(여자)) · 듣기/치기
+   {const rn=sg?{1:'연습',2:'본번',3:'역할 바꾸기'}[sg.round]||(s.act===2?(s.tapFirst?'역할 바꾸기':'본번'):'연습'):'',sl=x=>String(x).replace(/\s*[（(][^)）]*[)）]\s*/g,'').trim()||x,tg=s.prac?(WU?(en()?'Warm-up':'손 풀기'):en()?'Practice':'연습장'):s.__f1?(faceOn()?(call?s.__fnm+' 듣기':resp?'따라 치기':''):''):s.duo?(faceOn()?(call?sl(sg.listen_label||'상대')+' 듣기':resp?sl(sg.tap_label||'내 말')+' 치기':rn):call?rn+' · '+(sg.listen_label||'상대')+' 듣기':resp?rn+' · '+(sg.tap_label||'내 말')+' 치기':rn):'';   /* [st43] 마주 보기 = 짧은 꼬리표(「A 치기」) */if($('mean').dataset.raw!==tg){$('mean').dataset.raw=tg;$('mean').dataset.tag=TT(tg);fitLane()}   /* [st66] 꼬리표는 CSS 글(::before)이라 관찰자가 못 바꿈 → 영어 화면은 여기서 */}   // [12-06 대화 ③] 뜻 줄 앞 이름표 = 막 · 누구 말(A(남자)/B(여자)) · 듣기/치기
    // [12-07 v5] 안내 마디 덮개 삭제(사용자 「안내 가이드 자체를 없애도 되겠다」) · 묶음(기·승·전·결)의 첫 듣기 마디에 들어갈 때만 「👂 듣기」 띠
    {const pk=inSeg?SA?s.pc+(call?'c':'r'):'p':'';
     if(pk!==lastPk){lastPk=pk;const first=sg&&(s.pc===0||(s.segs[s.pc-1]||{}).block!==sg.block);if(s.duo&&live&&inSeg&&first&&call&&!faceOn()){$('fev').textContent='👂 듣기';bannerS={t:fxT}}   /* 마주 보기는 말풍선·몸짓이 「누가 말하나」를 보여 주므로 큰 띠를 안 띄움(말풍선 자리와 겹침) */}}
@@ -3159,7 +3186,7 @@ Promise.all([...JMAP_FILES.map(getJ),getJ('set1/charts.json'),getJ('phrases.json
  const ok=e=>Array.isArray(e.notes);addSongs(J,ok,k=>({order:k+1}));JS.forEach(j=>addSongs(j,ok));BJS.forEach(addBoss);addBoss(DJ);f1Make();   // [12-06] 대화 시제품 2곡(kind:duo) = 「한 곡만」 목록에만   // [여정] 장 보스 곡(새 형식) · 지역마다
  // 첫 곡은 악보 곡 중 첫째(있으면)
  const first=SONGS.findIndex(x=>PH[x.id]);if(first>=0&&si===0&&!LS.get('dkbeat.last',null))si=first;
- const last=LS.get('dkbeat.last',null),li=SONGS.findIndex(x=>x.id===last);if(li>=0){si=li;followSong()}pickUI();const PSET=HQ.get('set');if(PRAC)prBoot();if(SHOTQ){if(!faceShot(SHOTQ)&&!jShot(SHOTQ))shotStage(SHOTQ)}else if(PRAC){showPlay();fitStage()}else if(PSET&&stSet(PSET).length){pickOpen(PSET);{const q=HQ.get('song'),i=q?SONGS.findIndex(x=>x.id===q):-1;if(i>=0&&stSet(PSET).includes(i)){si=i;showPick();if(TDY)tdGate()}}   /* [st35] song=<곡 id>: 그 묶음 안의 그 곡을 고른 채 열림(없는 id 면 첫 곡 그대로) */hcOpen()}else if(!hcInit())jMap()});   // [12-06] ?set=<set_id> = 고르기 화면을 그 묶음만 펼쳐 열기(시제품 바로 가기 · home 임시 단추용)   // [여정] 처음 화면 = 늘 지도(12-05 「자유 연습」 탭 뺌 · 저장된 dkbeat.journey.tab 은 안 봄)
+ enData();const last=LS.get('dkbeat.last',null),li=SONGS.findIndex(x=>x.id===last);if(li>=0){si=li;followSong()}pickUI();const PSET=HQ.get('set');if(PRAC)prBoot();if(SHOTQ){if(!faceShot(SHOTQ)&&!jShot(SHOTQ))shotStage(SHOTQ)}else if(PRAC){showPlay();fitStage()}else if(PSET&&stSet(PSET).length){pickOpen(PSET);{const q=HQ.get('song'),i=q?SONGS.findIndex(x=>x.id===q):-1;if(i>=0&&stSet(PSET).includes(i)){si=i;showPick();if(TDY)tdGate()}}   /* [st35] song=<곡 id>: 그 묶음 안의 그 곡을 고른 채 열림(없는 id 면 첫 곡 그대로) */hcOpen()}else if(!hcInit())jMap()});   // [12-06] ?set=<set_id> = 고르기 화면을 그 묶음만 펼쳐 열기(시제품 바로 가기 · home 임시 단추용)   // [여정] 처음 화면 = 늘 지도(12-05 「자유 연습」 탭 뺌 · 저장된 dkbeat.journey.tab 은 안 봄)
 addEventListener('pageshow',e=>{if(!e.persisted)return;const p=LS.get('dkbeat.feel.cur',prof);if(PROF_DEF[p])prof=p;V=loadFeel(prof);fitBuf=[];setFake();devChip();if($('sheet').classList.contains('on'))sheetUI()});   // 12-03 v9 · STAGE_SPEC S12: 손맛 실험실에서 뒤로 오면(bfcache) 실험실이 저장한 값을 새로 읽음
 addEventListener('beforeunload',()=>{if(S()&&!S().prac)LS.set('dkbeat.last',S().id)});
 pickUI();requestAnimationFrame(frame);

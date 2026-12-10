@@ -1552,7 +1552,95 @@
 "장치": "device",
 "① 보스 곡": "① Boss song",
 "👑 보스 처음부터": "👑 Boss from the start",
-"👑 보스 처음부터 · ♥ 3": "👑 Boss from the start · ♥ 3"
+"👑 보스 처음부터 · ♥ 3": "👑 Boss from the start · ♥ 3",
+"다시": "Again",
+"홈": "Home",
+"▶ 다음": "▶ Next",
+"다른 곡": "Another song",
+"다음 스테이지": "Next stage",
+"이어 가기": "Continue",
+"▶ 이어 하기": "▶ Resume",
+"나": "Me",
+"상대": "Partner",
+"말하기": "Say it",
+"에?": "Huh?",
+"🔥 파워볼!": "🔥 Power ball!",
+"다음 두 마디에 똑같이 치기": "Hit the same in the next two bars",
+"다음 마디에 똑같이 치기": "Hit the same in the next bar",
+"곡 난이도": "Song level",
+"대화 · 듣고 답하기": "Dialogue · listen and answer",
+"처음이면 ★1 부터 권해요": "New here? Start with ★1",
+"첫 박만": "First beat only",
+"덩어리 맛보기": "Taste of chunks",
+"덩어리마다 · 파워볼 1": "Every chunk · power ball 1",
+"덩어리마다 · 파워볼 2": "Every chunk · power ball 2",
+"지금 판(st38) · 첫 마디만 덩어리 · 파워볼 앞 1마디 비움": "Current (st38) · chunks in first bar only · 1 bar rest before power ball",
+"맞는 대답은?": "Which answer fits?",
+"④ 이 말을 들었을 때": "④ When you hear this",
+"80% 넘어 통과": "Pass with 80%+",
+"다른 날 다시 통과하면 진해져요": "Pass again on another day to darken it",
+"80%를 넘어야 통과": "You need 80%+ to pass",
+"블루투스는 보통 조금 늦게 들려요(0.2초쯤)": "Bluetooth usually lags a little (about 0.2s)",
+"블루투스는 보통 조금 늦어요(0.2초쯤)": "Bluetooth usually lags a little (about 0.2s)",
+"첫 화면": "Home screen",
+"느린 곡": "slow song",
+"보통 빠르기": "medium speed",
+"빠른 곡": "fast song",
+"진한 도장": "dark stamp",
+"아직 못 가는 쪽이에요": "You can't reach this page yet",
+"아직 안 만난 말": "Not met yet",
+"해 봄": "Tried",
+"80% 넘으면 도장": "Stamp at 80%+",
+"🏳 다른 곡": "🏳 Another song",
+"이 판 나가기": "Leave this run",
+"🗺 수첩으로": "🗺 To notebook",
+"끝낸 곡까지 저장": "Saves finished songs",
+"↺ 다시 맞추기": "↺ Recalibrate",
+"⋯ 더 보기": "⋯ More",
+"❓ 노는 법": "❓ How to play",
+"통과": "Pass",
+"🎯 자동 맞춤": "🎯 Auto-fit",
+"🏸 연습장": "🏸 Practice court",
+"연한 도장 = 80% 넘어 통과 · 다른 날 다시 통과하면 진한 도장(할 수 있는 말) · 점선 = 해 봄": "Light stamp = passed with 80%+ · pass again on another day for a dark stamp (a phrase you can say) · dotted = tried",
+"따라 치기": "Hit along",
+"연습": "Practice",
+"본번": "Real round",
+"역할 바꾸기": "Swap roles",
+"이어폰은": "earphone",
+"스피커는": "speaker",
+"블루투스는 150~250ms가 보통": "Bluetooth is usually 150–250ms",
+"브라우저 보고를 자동으로 바로잡았어요": "Fixed the browser report automatically",
+"상대가 묻는 중 · 이 말을 들었을 때 맞는 답은?": "They are asking · which answer fits when you hear this?",
+"수첩": "Notebook",
+"아직": "Not yet",
+"끝쪽": "Last page",
+"지금 여기": "You are here",
+"한 번 해 봄": "Tried once",
+"다음 날에도 됨": "Still right the next day",
+"할 말 ›": "Phrases ›",
+"이야기": "Story",
+"⚑ 체크포인트": "⚑ Checkpoint",
+"N5 수첩": "N5 notebook",
+"다음 단계에서 열려요": "Opens at the next step",
+"다른 날 다시 맞히면 진해져요": "Get it right again on another day to darken it",
+"연한 도장 = 한 번 해 봄 · 다른 날 다시 맞히면 진한 도장(할 수 있는 말)": "Light stamp = tried once · get it right again on another day for a dark stamp (a phrase you can say)",
+"오늘의 장면 · 대화 곡": "Today's scene · dialogue song",
+"▶ 오늘의 장면으로": "▶ Back to today's scene",
+"점원": "Clerk",
+"이웃": "Neighbor",
+"동료": "Coworker",
+"환영회 사람": "Party guest",
+"가족": "Family",
+"친구": "Friend",
+"의사": "Doctor",
+"역무원": "Station staff",
+"선생님": "Teacher",
+"일행": "Companion",
+"아르바이트생": "Part-timer",
+"동아리 친구": "Club friend",
+"남자": "man",
+"여자": "woman",
+"훈음": "Hanja reading"
 },
 "@rx": [
 [
@@ -2106,6 +2194,122 @@
 [
 "(.+) (\\d+)/(\\d+)곡부터",
 "$1 from song $2/$3"
+],
+[
+"(\\d+)쪽",
+"p.$1"
+],
+[
+"(\\d+)쪽을 다 찍으면 열려요",
+"Opens when p.$1 is fully stamped"
+],
+[
+"(\\d+)곡 이어 치기",
+"$1 songs in a row"
+],
+[
+"(\\d+)쪽 \\+ 마지막 이야기",
+"$1 pages + final story"
+],
+[
+"도장 (\\d+)/(\\d+)",
+"Stamps $1/$2"
+],
+[
+"(\\d+)번째 칸",
+"Box $1"
+],
+[
+"연한 도장 (\\d+)",
+"Light stamps $1"
+],
+[
+"진한 도장 (\\d+)",
+"Dark stamps $1"
+],
+[
+"이 쪽 말 (\\d+)개 이어 치기 \\+ 점검",
+"Play this page's $1 phrases in a row + check"
+],
+[
+"🔓 장 (\\d+) · (.+)",
+"🔓 Ch. $1 · $2"
+],
+[
+"대화가 통했다 (\\d+)/(\\d+)",
+"Conversation worked $1/$2"
+],
+[
+"따라 말했다 (\\d+)/(\\d+)",
+"Said it along $1/$2"
+],
+[
+"단계 (\\d+) · 활짝 (\\d+)/(\\d+)",
+"Level $1 · full bloom $2/$3"
+],
+[
+"단계 (\\d+) · 활짝 (\\d+)/(\\d+) · 성공",
+"Level $1 · full bloom $2/$3 · cleared"
+],
+[
+"다음 단계 ★(\\d) ▶",
+"Next level ★$1 ▶"
+],
+[
+"×(\\d+) 반복",
+"×$1 reps"
+],
+[
+"한 판 ×(\\d+)",
+"One round ×$1"
+],
+[
+"★(\\d) (.+) · 공 (\\d+)개",
+"★$1 $2 · $3 balls"
+],
+[
+"공 (\\d+)개",
+"$1 balls"
+],
+[
+"([AB])\\((.+)\\)",
+"$1 ($2)"
+],
+[
+"🗣 나 말 · 따라 말하며 치기",
+"🗣 Your line · say it as you hit"
+],
+[
+"🗣 (.+) 말 · 따라 말하며 치기",
+"🗣 $1 line · say it as you hit"
+],
+[
+"🗣 (.+) 답 · 따라 말하며 치기",
+"🗣 $1 answer · say it as you hit"
+],
+[
+"🗣 내가 (.+) 말로 묻기 · 따라 말하며 치기",
+"🗣 Ask as $1 · say it as you hit"
+],
+[
+"상대: (.+)",
+"Them: $1"
+],
+[
+"눈 지연 (-?\\d+)ms",
+"Eye delay $1ms"
+],
+[
+"([^ ]+) 듣기",
+"Listen · $1"
+],
+[
+"([^ ]+) 치기",
+"Hit · $1"
+],
+[
+"맞출 수 있는 끝\\(([\\d.]+)초\\)에 닿았어요",
+"Reached the calibration limit ($1s)"
 ]
 ]
 }
