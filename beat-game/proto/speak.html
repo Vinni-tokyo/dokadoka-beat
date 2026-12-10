@@ -5,152 +5,220 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* 시제품 「소리 내어 치기」(12-11) — 따라 하는 마디에서 손 대신 입으로 덩어리를 박에 맞춰 말한다.
+/* 시제품 「소리 내어 치기」(12-11 · 12-12 다듬기) — 따라 하는 마디에서 손 대신 입으로 덩어리를 박에 맞춰 말한다.
    판정은 폰 안에서만: getUserMedia → AnalyserNode 소리 세기(5ms 토막) · 음성 인식·녹음 저장·서버 전송 없음.
-   설계서 dokadoka-beat-docs/wip/game_types_2026-12-11.md ②: 말함 = 시작이 박 −150~+300ms · 길이 ≥ 40% · (시제품 덧붙임) 세기 오르내림 1번 이상 → 「아—」 끌기·입 다묾 0점 · 통과 14/20(70%)
+   설계서 dokadoka-beat-docs/wip/game_types_2026-12-11.md ②: 말함 = 시작이 박 −150~+300ms · 길이 ≥ 원어민 덩어리의 40% · (시제품 덧붙임) 세기 오르내림 1번 이상 → 「아—」 끌기·입 다묾 0점 · 통과 70%
    시계는 AudioContext 하나: 곡 = BufferSource.start(t0) · 마이크 토막도 actx.currentTime 으로 시각을 매긴다.
-   저장 키: dkbeat.proto.speak = {날짜: 말한 수} · dkbeat.proto.speak.lat.<장치> · dkbeat.proto.speak.last. 기존 dkbeat.feel.* 는 읽기만.
-   시험 꼬리: ?synth=1 (가짜 목소리를 판정 길에 넣음 · 스피커 새는 소리 흉내 포함) · ?song=<id> · ?cyc=N (반복 수 줄이기) */
-:root{--ink:#2b1d2e;--panel:#4a3b52;--panel2:#3a2e42;--gold:#f2c94c;--txt:#fff4e0;--sub:#cbb8d6;--sky:#9be7ff;--bg:#1d1624;--go:#3f7a4a;--go2:#2f5e39;--pk:#ff8fb1}
+   꼴: beat_ux/design/BRAND_2026-12-12.md(§3·§4 변수 블록 · mock_1212/speak.png · result.png) · 이 판은 진동 없음(진동 소리가 마이크에 들어감 · §3-7) · 효과음도 없음(손 탭 판만 작은 「틱」)
+   저장 키: dkbeat.proto.speak = {"<날짜>":{n:말한 수, songs:{"<곡id>":{said,total,pass,best,plays}}}} (옛 꼴 {"<날짜>":수} 도 읽음) · dkbeat.proto.speak.lat.<장치> · dkbeat.proto.speak.last
+   기존 dkbeat.feel.* 는 읽기만.
+   주소 꼬리: ?song=<id>(어느 곡 목록이든) · &from=today(결과에 「▶ 오늘의 장면으로」) · &scene=konbini(제목에 장소)
+   시험 꼬리: ?synth=1 (가짜 목소리를 판정 길에 넣음 · 스피커 새는 소리 흉내 포함) · ?cyc=N (반복 수 줄이기) */
+:root{
+  /* BRAND_2026-12-12 §4 변수 블록 그대로 */
+  --dk-night:#1d1624; --dk-panel:#3a2e42; --dk-panel-hi:#4a3b52; --dk-ink:#2b1d2e;
+  --dk-text:#fff4e0; --dk-text-sub:#cbb8d6; --dk-text-dim:#8f8299;
+  --dk-paper:#f3e4c4; --dk-paper-edge:#e6d2a8; --dk-paper-rule:#b89c6e;
+  --dk-paper-text:#2b1d2e; --dk-paper-sub:#5a4436; --dk-paper-empty:#8c7559;
+  --dk-seal:#c8473a; --dk-seal-text:#a8382d; --dk-seal-light:rgba(200,71,58,.45); --dk-seal-wash:rgba(200,71,58,.10);
+  --dk-gold:#f2c94c; --dk-next:#ffd970;
+  --dk-go:#3f7a4a; --dk-go-deep:#2f5e39; --dk-go-text:#ffffff; --dk-go-on-paper:#2f6b3c;
+  --dk-perfect:#ffe066; --dk-good:#9be7ff; --dk-bad:#c9b6d9; --dk-miss:#e7a0b4; --dk-hold:#9bffb0;
+  --dk-font:"DotGothic16",system-ui,sans-serif;
+  --fs-hero:64px; --fs-title:24px; --fs-mean:22px; --fs-ja:20px; --fs-ruby:11px;
+  --fs-say:34px; --fs-sound:17px; --fs-body:15px; --fs-sub:13px;
+  --tap-min:48px; --btn-go-h:72px; --btn-h:56px; --bar-h:56px;
+  --r-btn:14px; --r-card:12px; --r-page:4px 12px 12px 4px; --bd:3px;
+  --pad-min:28%;
+  --t-pop:160ms; --t-stamp:160ms; --t-page:280ms; --t-bob:1100ms;
+  --ease-pop:cubic-bezier(.2,1.6,.4,1); --ease-stamp:cubic-bezier(.55,0,.9,.45);
+}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overscroll-behavior:none;background:var(--bg)}
-body{color:var(--txt);font-family:"DotGothic16",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow:hidden;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overscroll-behavior:none;background:var(--dk-night)}
+body{color:var(--dk-text);font-family:var(--dk-font);-webkit-tap-highlight-color:transparent;overflow:hidden;user-select:none;-webkit-user-select:none;word-break:keep-all;overflow-wrap:anywhere}
 [hidden]{display:none!important}
-button{font-family:inherit;font-size:16px;color:var(--txt);background:var(--panel);border:3px solid var(--ink);box-shadow:inset 0 -3px 0 var(--panel2);border-radius:10px;padding:6px 12px;cursor:pointer;min-height:48px;touch-action:manipulation}
-button.go{background:var(--go);box-shadow:inset 0 -4px 0 var(--go2);font-size:20px;min-height:60px}
-#app{position:relative;width:100%;max-width:520px;height:100%;margin:0 auto;display:flex;flex-direction:column;background:linear-gradient(#241a33,#1d1624 60%)}
-#top{height:56px;flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:2px solid #2b2238}
-#home{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--txt);text-decoration:none;background:var(--panel);border:3px solid var(--ink);border-radius:10px}
-#ttl{flex:1;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ttl small{color:var(--sub);font-size:12px}
-#today{font-size:13px;color:var(--gold);text-align:right;line-height:1.2}
+button{font-family:inherit;color:var(--dk-text);cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(2px)}
+#app{position:relative;width:100%;max-width:520px;height:100%;margin:0 auto;display:flex;flex-direction:column;background:var(--dk-night);overflow:hidden}
+/* 위 띠 56 */
+.bar{height:var(--bar-h);flex:none;display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:var(--bd) solid var(--dk-ink)}
+.ico{flex:none;width:48px;height:48px;border-radius:12px;background:var(--dk-panel-hi);border:var(--bd) solid var(--dk-ink);box-shadow:inset 0 -3px 0 var(--dk-panel);display:grid;place-items:center;font-size:20px;color:var(--dk-text);text-decoration:none;padding:0}
+.bar .t{flex:1;min-width:0;font-size:var(--fs-body);color:var(--dk-text-sub);white-space:nowrap;overflow:hidden}
+.reps{color:var(--dk-gold);font-size:28px;line-height:1}
+.reps small{font-size:var(--fs-sub);color:var(--dk-text-sub);margin-left:2px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:18px;background:var(--dk-panel-hi);border:2px solid var(--dk-ink);font-size:var(--fs-sub);color:var(--dk-text)}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--dk-hold);display:block}
+.chip.off i{background:var(--dk-text-dim)}
+/* 종이 */
+.paper{background:var(--dk-paper);color:var(--dk-paper-text);border:var(--bd) solid var(--dk-ink);border-radius:var(--r-page);box-shadow:inset 6px 0 0 var(--dk-paper-edge),3px 3px 0 rgba(0,0,0,.4);
+  background-image:repeating-linear-gradient(transparent 0 27px,rgba(184,156,110,.2) 27px 28px)}
+.paper .sub{color:var(--dk-paper-sub)}
+.go{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:var(--btn-go-h);font-size:22px;color:var(--dk-go-text);background:var(--dk-go);border:var(--bd) solid var(--dk-ink);border-radius:var(--r-btn);box-shadow:inset 0 -4px 0 var(--dk-go-deep),0 3px 0 rgba(0,0,0,.35);line-height:1.15}
+.go small{font-size:var(--fs-sub);opacity:.9;margin-top:3px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:var(--btn-h);font-size:18px;color:var(--dk-text);background:var(--dk-panel-hi);border:var(--bd) solid var(--dk-ink);border-radius:var(--r-btn);box-shadow:inset 0 -3px 0 var(--dk-panel);padding:0 10px}
+.pbtn{display:flex;align-items:center;gap:10px;min-height:var(--btn-h);color:var(--dk-paper-text);background:var(--dk-paper);border:var(--bd) solid var(--dk-ink);border-radius:var(--r-card);box-shadow:inset 0 -3px 0 var(--dk-paper-edge);padding:6px 10px;font-size:var(--fs-body)}
 section{flex:1;min-height:0;display:flex;flex-direction:column}
-.scroll{overflow-y:auto;padding:12px 14px 20px}
-.note{background:#2c2240;border:2px solid #4b3b63;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--sub)}
-.note b{color:var(--txt)}
-.note.ear{border-color:#5a7fa0;color:#cfe8ff}
-#songs{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px}
-#songs button{text-align:left;line-height:1.35;padding:8px 12px}
-#songs button .j{font-size:17px}
-#songs button .k{font-size:13px;color:var(--sub)}
-#songs button.on{background:#5b4470;box-shadow:inset 0 -3px 0 #3f2f50,0 0 0 2px var(--gold)}
-h3{margin:12px 0 4px;font-size:15px;color:var(--gold);font-weight:normal}
-.row{display:flex;gap:8px}
-.row>button{flex:1}
-.link{background:none;border:none;box-shadow:none;color:var(--sky);text-decoration:underline;font-size:14px;min-height:44px}
-/* 준비(조용히 재기 · パン) */
+.scroll{overflow-y:auto;padding:12px 12px 20px}
+/* 고르기 */
+#pick .paper{padding:12px 14px 12px 18px;margin-bottom:10px;font-size:var(--fs-body);line-height:1.6}
+#pick .paper b{font-weight:normal;color:var(--dk-paper-text);background:rgba(255,217,112,.55)}
+#pick .paper .sub{font-size:var(--fs-sub)}
+h3{margin:14px 0 6px;font-size:var(--fs-body);color:var(--dk-gold);font-weight:normal}
+#songs{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+#songs button{text-align:left;line-height:1.35;padding:8px 12px;min-height:var(--btn-h);background:var(--dk-panel-hi);border:var(--bd) solid var(--dk-ink);border-radius:var(--r-card);box-shadow:inset 0 -3px 0 var(--dk-panel)}
+#songs button .k{font-size:17px}
+#songs button .j{font-size:14px;color:var(--dk-text-sub)}
+#songs button .m{font-size:var(--fs-sub);color:var(--dk-text-dim)}
+#songs button.on{background:var(--dk-next);color:var(--dk-ink);box-shadow:inset 0 -3px 0 #d9b44a}
+#songs button.on .j,#songs button.on .m{color:var(--dk-paper-sub)}
+.link{background:none;border:none;color:var(--dk-text-sub);text-decoration:underline;font-size:var(--fs-sub);min-height:var(--tap-min);padding:0 6px}
+.protos{color:var(--dk-text-dim);font-size:var(--fs-sub);margin:2px 0 0}.protos a{display:inline-flex;align-items:center;min-height:var(--tap-min);padding:0 6px;color:var(--dk-gold)}
+/* 준비 */
 #prep{align-items:center;justify-content:center;text-align:center;padding:16px;gap:14px}
-#pMsg{font-size:20px;line-height:1.5}
-#pSub{font-size:14px;color:var(--sub);line-height:1.5;min-height:42px}
+#pMsg{font-size:var(--fs-title);line-height:1.5}
+#pMsg b{font-weight:normal;color:var(--dk-next)}
+#pSub{font-size:var(--fs-body);color:var(--dk-text-sub);line-height:1.5;min-height:46px}
 #pDots{display:flex;gap:12px}
-#pDots i{width:54px;height:54px;border-radius:50%;border:3px solid #6b5a80;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;color:var(--sub)}
-#pDots i.on{background:#6b5a80;color:#fff}
-#pDots i.say{border-color:var(--pk);color:var(--pk)}
-#pDots i.say.on{background:var(--pk);color:#2b1d2e}
-.meter{width:240px;height:14px;border:2px solid #6b5a80;border-radius:7px;position:relative;overflow:hidden;background:#150f1c}
-.meter b{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#5fd38a,#f2c94c)}
+#pDots i{width:56px;height:56px;border-radius:50%;border:3px solid var(--dk-panel-hi);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px;color:var(--dk-text-sub)}
+#pDots i.on{background:var(--dk-panel-hi);color:var(--dk-text)}
+#pDots i.say{border-color:var(--dk-next);color:var(--dk-next)}
+#pDots i.say.on{background:var(--dk-next);color:var(--dk-ink)}
+.meter{width:240px;height:14px;border:2px solid var(--dk-panel-hi);border-radius:4px;position:relative;overflow:hidden;background:#150f1c}
+.meter b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--dk-hold)}
 .meter s{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff;left:50%}
-/* 판 */
-#play{position:relative}
-#upper{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:8px 12px 4px;gap:8px}
-#stat{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--sub)}
-#stat b{color:var(--gold);font-size:18px}
-#stop{min-height:44px;min-width:44px;font-size:14px;padding:4px 10px}
-#mean{font-size:15px;color:var(--sub);text-align:center;min-height:20px}
-#cue{font-size:20px;min-height:28px;text-align:center}
-#cue.say{color:var(--pk)}
-#card{display:flex;gap:8px;width:100%;justify-content:center}
-.ch{flex:1;max-width:240px;border:3px solid #4b3b63;border-radius:12px;padding:8px 6px;text-align:center;background:#231a30;position:relative;transition:background .08s}
-.ch .cj{font-size:22px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
-.ch .cj rt{font-size:11px;color:var(--sub)}
-.ch .cs{font-size:13px;color:var(--sky);margin-top:2px}
-.ch.lis{border-color:#7f6a99}
-.ch.now{background:#4a3b6a;border-color:#cbb8ff}
-.ch.saynow{background:#6a2f4a;border-color:var(--pk);box-shadow:0 0 0 3px rgba(255,143,177,.35)}
-.ch .ring{position:absolute;inset:-3px;border:3px solid var(--pk);border-radius:12px;opacity:0;pointer-events:none}
-.ch .gr{position:absolute;left:0;right:0;bottom:-24px;font-size:15px;height:20px}
-.P{color:#ffe36e}.G{color:#9be7ff}.M{color:#b08aa0}
-#dots{display:flex;gap:10px;margin-top:22px}
-#dots i{width:16px;height:16px;border-radius:50%;background:#3b2f4c;display:block}
-#dots i.on{background:var(--gold)}
-#dots.say i.on{background:var(--pk)}
-#pop{font-size:26px;height:34px;text-align:center}
-#tag{font-size:15px;height:20px;color:var(--pk);text-align:center}
-#pad{flex:none;height:46%;border-top:3px solid #2b2238;background:#211833;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;touch-action:manipulation;position:relative}
-#pad.tap{cursor:pointer;background:#2a2040}
-#pad.tap:active{background:#35284f}
-#orb{width:150px;height:150px;border-radius:50%;border:4px solid #6b5a80;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative}
-#orb .lv{position:absolute;inset:-4px;border-radius:50%;border:6px solid #5fd38a;transform:scale(1);opacity:.0}
-#orb.hot{border-color:var(--pk)}
-#padMsg{font-size:17px;text-align:center;line-height:1.4;padding:0 12px}
-#padSub{font-size:13px;color:var(--sub);text-align:center}
-/* 결과 */
-#res .big{word-break:keep-all;font-size:22px;text-align:center;margin:14px 0 4px;line-height:1.5}
-#res .big b{font-size:46px;color:var(--gold);display:block}
-#res .pass{word-break:keep-all;text-align:center;font-size:18px;margin:6px 0 12px}
-#res table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
-#res td{word-break:keep-all;padding:6px 4px;border-bottom:1px solid #3b2f4c}
-#res td:last-child{text-align:right}
-#banner{position:absolute;left:10px;right:10px;top:62px;z-index:5;background:#5a2a3a;border:2px solid #ff8fb1;border-radius:10px;padding:10px;font-size:14px;line-height:1.5}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+/* 판: 위 띠 · 종이 띠 · 무대(가운데) · 손 띠 */
+#paperBand{flex:none;margin:8px 8px 0;padding:8px 10px 10px 16px}
+#mean{font-size:var(--fs-mean);line-height:1.3;margin:0 0 6px}
+#card{display:flex;gap:8px}
+.ch{flex:1;min-width:0;border:var(--bd) solid var(--dk-paper-rule);border-radius:var(--r-card);padding:6px 8px;background:rgba(255,255,255,.25);position:relative;min-height:92px}
+.ch .cj{font-size:var(--fs-ja);line-height:1.55}
+.ch .cj rt{font-size:var(--fs-ruby);color:var(--dk-paper-sub)}
+.ch .cs{font-size:var(--fs-sound);color:var(--dk-paper-text)}
+.ch .ck{font-size:var(--fs-sub);color:var(--dk-paper-sub)}
+.ch .sd{position:absolute;right:6px;top:4px;font-size:var(--fs-sub);color:var(--dk-seal-text);display:none}
+.ch.lis{border-color:var(--dk-paper-sub)}
+.ch.now{background:var(--dk-next);border-color:var(--dk-ink)}
+.ch.said{border-color:var(--dk-seal)}
+.ch.said .sd{display:block}
+#stageA{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-top:24px}
+#cue{position:absolute;top:8px;left:0;right:0;text-align:center;font-size:var(--fs-body);color:var(--dk-text-sub);min-height:20px}
+#cue.say{color:var(--dk-gold)}
+#orb{width:104px;height:104px;border-radius:50%;border:var(--bd) solid var(--dk-panel-hi);background:var(--dk-panel);display:grid;place-items:center;font-size:44px;position:relative}
+#orb .w{position:absolute;border:4px solid var(--dk-gold);border-radius:50%;border-left-color:transparent;border-bottom-color:transparent;transform:rotate(-45deg);opacity:0}
+#orb .w1{inset:-12px}#orb .w2{inset:-23px}#orb .w3{inset:-34px}
+#hush{position:absolute;inset:6px 8px;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:30px;line-height:1.35;background:var(--dk-night);border:var(--bd) solid var(--dk-panel-hi);border-radius:var(--r-card)}
+#hush small{display:block;font-size:var(--fs-body);color:var(--dk-text-sub);margin-top:8px}
+#hand{flex:none;min-height:var(--pad-min);height:38%;background:var(--dk-panel);border-top:var(--bd) solid var(--dk-ink);display:flex;flex-direction:column;align-items:center;padding:10px 12px 6px;gap:2px;position:relative}
+#hand.tap{cursor:pointer}
+#hand.tap:active{background:var(--dk-panel-hi)}
+#dots{display:flex;gap:8px;width:100%}
+#dots i{flex:1;height:12px;border-radius:3px;background:var(--dk-panel-hi);display:block;border:2px solid transparent}
+#dots i.on{background:var(--dk-gold)}
+#dots.say i.on{background:var(--dk-gold);border-color:var(--dk-ink);box-shadow:0 0 0 2px var(--dk-gold)}
+#pop{font-size:30px;height:38px;line-height:38px;text-align:center;text-shadow:3px 3px 0 var(--dk-ink)}
+#tim{font-size:var(--fs-sub);height:16px;color:var(--dk-text-sub)}
+#say{font-size:var(--fs-say);line-height:1.15;text-align:center;min-height:40px}
+#sayJ{font-size:var(--fs-sound);color:var(--dk-text-sub);min-height:22px;text-align:center}
+.P{color:var(--dk-perfect)}.G{color:var(--dk-good)}.B{color:var(--dk-bad)}.M{color:var(--dk-miss)}
+#lvl{width:100%;height:16px;position:relative;margin-top:auto;background:repeating-linear-gradient(90deg,#2a2033 0 6px,transparent 6px 9px)}
+#lvl b{position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(90deg,var(--dk-hold) 0 6px,transparent 6px 9px)}
+#lvl s{position:absolute;left:40%;top:-4px;bottom:-4px;width:2px;background:var(--dk-text)}
+#padSub{font-size:var(--fs-sub);color:var(--dk-text-dim);text-align:center;margin-top:4px}
+/* 결과: 종이 한 장 */
+#res{padding:8px 8px 0}
+#sheet{flex:1;min-height:0;overflow-y:auto;padding:14px 14px 14px 20px;animation:up var(--t-page) steps(8) both}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+#rHead{font-size:var(--fs-title);margin:0 0 4px}
+.hero{display:flex;align-items:center;gap:12px}
+.hero b{font-weight:normal;font-size:var(--fs-hero);line-height:1}
+.hero b small{font-size:28px}
+.hero>span{font-size:var(--fs-body);line-height:1.4;color:var(--dk-paper-sub)}
+#rStamp{display:flex;align-items:center;gap:10px;margin:12px 0 2px;min-height:64px}
+#rStampL{font-size:var(--fs-sub);color:var(--dk-paper-sub);line-height:1.5}
+.lbl{font-size:var(--fs-sub);color:var(--dk-paper-sub);margin:12px 0 4px}
+#rAgL .it{font-size:17px;padding:4px 8px;border-radius:8px;line-height:1.35}
+#rAgL .it small{display:block;font-size:var(--fs-sub);color:var(--dk-paper-sub)}
+#rAgL .it.on{background:var(--dk-next)}
+#rAgB{width:100%;margin-top:6px;justify-content:center;font-size:17px}
+#rToday{font-size:var(--fs-body);margin:12px 0 4px;padding:8px 10px;border:2px dashed var(--dk-paper-rule);border-radius:8px}
+#rToday b{font-weight:normal;color:var(--dk-go-on-paper)}
+#rTab{width:100%;border-collapse:collapse;font-size:var(--fs-sub);margin:8px 0 0;color:var(--dk-paper-sub)}
+#rTab td{padding:4px 2px;border-bottom:1px solid rgba(184,156,110,.4)}
+#rTab td:last-child{text-align:right;color:var(--dk-paper-text)}
+#rBtns{flex:none;display:flex;gap:8px;padding:8px 0 10px}
+#rBtns .go{flex:2}#rBtns .btn{flex:1}
+#banner{position:absolute;left:10px;right:10px;top:62px;z-index:9;background:var(--dk-panel-hi);border:var(--bd) solid var(--dk-next);border-radius:var(--r-card);padding:10px;font-size:var(--fs-body);line-height:1.5}
 </style></head>
 <body>
 <div id="app">
- <header id="top"><a id="home" href="../home.html" aria-label="홈">⌂</a><div id="ttl">🎤 소리 내어 치기 <small>시제품</small></div><div id="today"></div></header>
-
- <section id="pick"><div class="scroll">
-  <div class="note"><b>입으로 치는 판이에요.</b> 원어민이 말한 다음 마디에서, 불이 켜지는 덩어리를 <b>박에 맞춰 소리 내어</b> 말하세요. 말한 만큼 점수가 올라요.</div>
-  <div class="note ear">🎧 <b>이어폰을 쓰면 더 정확해요.</b> 스피커로 들으면 따라 하는 마디에서 반주를 아주 작게 줄여요.</div>
-  <div class="note">🔒 목소리는 이 폰 안에서 <b>소리 크기만</b> 재요. 녹음하거나 어디로 보내지 않아요.</div>
-  <h3>환영회 · 처음 만남 (N5 1장)</h3>
-  <div id="songs"></div>
-  <button class="go" id="goBtn" style="width:100%">🎤 시작</button>
-  <div class="row" style="margin-top:6px"><button class="link" id="recal">마이크 박 맞추기 다시</button></div>
- </div></section>
+ <section id="pick">
+  <header class="bar"><a class="ico" href="../home.html" aria-label="홈">⌂</a><div class="t" id="pTitle">소리 내어 치기 · 시제품</div><div class="reps" id="today"></div></header>
+  <div class="scroll">
+   <div class="paper">원어민이 말한 다음 마디에서, 노란 칸의 덩어리를 <b>박에 맞춰 소리 내어</b> 말해요. 말한 덩어리 수가 점수예요.<br><span class="sub">🎧 이어폰을 쓰면 더 정확해요 · 스피커면 따라 할 때 반주를 아주 작게 줄여요<br>🔒 목소리는 이 폰 안에서 소리 크기만 재요 · 녹음은 폰 밖으로 안 나가요</span></div>
+   <div id="songs"></div>
+   <button class="go" id="goBtn">🎤 시작<small id="goSub">한 판 약 1분</small></button>
+   <button class="link" id="recal">마이크 박 맞추기 다시</button>
+   <p class="protos">다른 시제품: <a href="answer.html">대답 랠리</a> · <a href="errand.html">심부름</a></p>
+  </div>
+ </section>
 
  <section id="prep" hidden>
   <div id="pMsg"></div>
   <div id="pDots" hidden><i>1</i><i>2</i><i>3</i><i class="say">パン</i></div>
   <div class="meter"><b id="pLv"></b><s id="pTh"></s></div>
   <div id="pSub"></div>
-  <div class="row" id="pBtns" hidden><button id="pRetry">다시</button><button id="pSkip">건너뛰기</button></div>
+  <div class="row" id="pBtns" hidden style="width:100%;max-width:340px"><button class="btn" id="pRetry">다시</button><button class="btn" id="pSkip">건너뛰기</button></div>
  </section>
 
  <section id="play" hidden>
-  <div id="upper">
-   <div id="stat"><span>말한 말 <b id="nSaid">0</b> / <span id="nTot">0</span></span><button id="stop">그만</button></div>
-   <div id="mean"></div>
+  <header class="bar"><button class="ico" id="stop" aria-label="그만">❚❚</button><div class="reps" style="flex:1"><span id="nSaid">0</span><small>/<span id="nTot">0</span> 말함</small></div><span class="chip" id="micChip"><i></i><span>마이크</span></span></header>
+  <div id="paperBand" class="paper"><div id="mean"></div><div id="card"></div></div>
+  <div id="stageA">
    <div id="cue"></div>
-   <div id="card"></div>
+   <div id="orb">🎤<div class="w w1"></div><div class="w w2"></div><div class="w w3"></div></div>
+   <div id="hush" hidden>🤫 잠깐 듣기만 해요<small>곡 소리가 마이크에 얼마나 들어오는지 재는 중</small></div>
+  </div>
+  <div id="hand">
    <div id="dots"></div>
    <div id="pop"></div>
-   <div id="tag"></div>
-  </div>
-  <div id="pad">
-   <div id="orb">🎤<div class="lv"></div></div>
-   <div id="padMsg">소리 내어 말해 보세요</div>
-   <div id="padSub"></div>
+   <div id="tim"></div>
+   <div id="say"></div>
+   <div id="sayJ"></div>
+   <div id="lvl"><b></b><s></s></div>
+   <div id="padSub">말하면 쳐요 · 녹음은 폰 밖으로 안 나가요</div>
   </div>
  </section>
 
- <section id="res" hidden><div class="scroll">
-  <div class="big">이번 판 소리 내어 말한 말<b><span id="rSaid">0</span><small style="font-size:22px">번</small></b></div>
-  <div style="text-align:center;font-size:16px;color:var(--sub)">오늘 소리 내어 말한 말 <b id="rToday" style="color:var(--gold)">0</b>번</div>
-  <div class="pass" id="rPass"></div>
-  <table id="rTab"></table>
-  <div class="row"><button class="go" id="rAgain">↺ 다시</button><button id="rPick">곡 고르기</button></div>
- </div></section>
+ <section id="res" hidden>
+  <div id="sheet" class="paper">
+   <div id="rHead"></div>
+   <div class="hero"><b><span id="rSaid">0</span><small id="rTot"></small></b><span id="rHeroL">소리 내어<br>말한 덩어리</span></div>
+   <div id="rStamp"><span id="rStampSvg"></span><span id="rStampL"></span></div>
+   <div id="rAg" hidden><div class="lbl" id="rAgT">놓친 말 · 원어민 소리로 한 번 더</div><div id="rAgL"></div><button class="pbtn" id="rAgB">▶ 나란히 듣기</button></div>
+   <div id="rToday">오늘 소리 내어 말한 말 <b id="rTodayN">0</b>번</div>
+   <table id="rTab"></table>
+  </div>
+  <div id="rBtns"><button class="go" id="rGo">▶ 한 번 더</button><button class="btn" id="rAlt">곡 고르기</button></div>
+ </section>
  <div id="banner" hidden></div>
 </div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const Q=new URLSearchParams(location.search),SYN=Q.get('synth')==='1';
+const Q=new URLSearchParams(location.search),SYN=Q.get('synth')==='1',FROM_TODAY=Q.get('from')==='today';
+const SCENES={konbini:'편의점'};
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const todayN=()=>(LS.get('dkbeat.proto.speak',{})[dayKey()]||0);
-function addToday(n){if(!n)return;const o=LS.get('dkbeat.proto.speak',{});o[dayKey()]=(o[dayKey()]||0)+n;LS.set('dkbeat.proto.speak',o)}
-function showToday(){$('today').innerHTML='오늘 말한 말<br>'+todayN()+'번'}
+// 오늘 기록 dkbeat.proto.speak: {"<날짜>":{n, songs:{"<곡id>":{said,total,pass,best,plays}}}} · 옛 꼴 {"<날짜>":수} 는 n 으로 읽는다
+const SPK='dkbeat.proto.speak';
+function dayRec(o,d){const v=o&&o[d];return typeof v==='number'?{n:v,songs:{}}:v&&typeof v==='object'?{n:+v.n||0,songs:v.songs||{}}:{n:0,songs:{}}}
+const todayN=()=>dayRec(LS.get(SPK,{}),dayKey()).n;
+function saveRun(id,said,total,pass){const o=LS.get(SPK,{})||{},d=dayKey(),r=dayRec(o,d),p=r.songs[id]||{};
+ r.n+=said;r.songs[id]={said,total,pass:!!(pass||p.pass),best:Math.max(said,p.best||0),plays:(p.plays||0)+1};o[d]=r;LS.set(SPK,o)}
+function showToday(){$('today').innerHTML=todayN()+'<small>번 오늘</small>'}
 function show(id){for(const s of ['pick','prep','play','res'])$(s).hidden=s!==id}
 function banner(t){const b=$('banner');b.textContent=t;b.hidden=false;clearTimeout(banner.h);banner.h=setTimeout(()=>b.hidden=true,4500)}
 
@@ -163,31 +231,44 @@ const J={
  absThr:.003,      // 아주 조용한 방에서도 이 세기(−50dBFS) 밑은 목소리로 안 봄
  floorK:2.8,       // 말 문턱 = 주변 소리 × 2.8(+9dB)
  bleedK:2.5,       // 스피커에서 새어 든 곡 소리 예상치 × 2.5 넘어야 목소리
- loudK:1.8,        // 「충분히 큼」 = 덩어리 안 가장 큰 세기 ≥ 문턱 × 1.8(+5dB)
+ loudK:1.8,        // 「충분히 큼」 = 말 안 어느 토막이라도 그 자리 문턱 × 1.8(+5dB) 넘음
  sus:.03,          // 문턱 넘은 뒤 30ms 이어져야 말 시작
- needF:.40,        // 설계서 3-1: 이어진 소리 ≥ 원어민 덩어리(예상 말 길이) × 0.40
+ needF:.40,        // 설계서 3-1: 이어진 소리 ≥ 원어민 덩어리 길이 × 0.40
+ fullF:.80,        // 설계서 3-1: 길이 80% 이상 = 「끝까지!」
+ fitA:.118,fitB:.125, // 원어민 덩어리 길이를 못 찾은 곡: 길이 ≈ 0.118초 × 모라 + 0.125초 (보스 곡 자료의 실제 덩어리 길이 281개로 맞춤 · 오차 중앙 44ms · 90% 108ms)
  dipF:.55,         // 「아—」 끌기 거르기: 소리 안에서 한 번은 가장 큰 세기의 55% 밑으로 내려가야(말은 모라마다 세기가 오르내림)
- mora:.12,         // 예상 말 길이 = 글자(모라) 수 × 0.12초 (덩어리 길이의 85% 까지)
+ mora:.12,         // 가짜 목소리(시험)의 모라 하나 길이
  duckSpk:.12,      // 따라 하는 마디 반주: 스피커 −18dB
  duckEar:.45,      // 이어폰(새는 소리 없음) −7dB
  tapPer:.07,tapGood:.14,  // 마이크 없을 때 손 탭 창
- pass:.7           // 덩어리의 70% 를 말하면 통과
+ pass:.7           // 덩어리의 70% 를 말하면 통과(「입」 호)
 };
 
-// ════════ 자료: 여정 N5 1장 곡(set2) + 덩어리 읽기(표현 은행) ════════
-let SONGS=[],PH={},sel=0;
+// ════════ 자료: 여정 N5 1장 곡(set2) + 꼬리 song=<id>(모든 곡 목록에서 찾음 · stage.html SET_LISTS 와 같은 목록) + 덩어리 읽기(표현 은행) ════════
+let SONGS=[],PH={},sel=0,NLEN={};
+const fetchJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+const SET_LISTS=['set2/songs_set2.json','set2/songs_set2_flagged.json','set3/songs_set3.json',...['n5','n4','n3','n2','n1'].map(l=>'journey_audio/songs_journey_'+l+'.json')];
+const fixSrc=s=>/^(set\w*\/|journey_audio\/|\/|https?:)/.test(s)?s:'set1/'+s;   // stage.html 과 같음
+// 원어민 덩어리 실제 길이: 보스 곡 자료(bars[].chunks[].len_s · 같은 표현 클립을 그대로 넣은 마디) → 「곡id#덩어리」
+function addLens(BOSS){Object.values(BOSS||{}).forEach(b=>(b&&b.bars||[]).forEach(bar=>{const pt=(b.parts||[])[bar.part];if(!pt||!bar.chunks)return;bar.chunks.forEach(c=>{if(c.len_s>0)NLEN[pt.id+'#'+c.i]=c.len_s})}))}
+function mkSong(id,e){const p=PH[id]||{},ok=p.chunks&&p.chunks.length===e.chunks.length;
+ return {...e,id,src:'../'+fixSrc(e.src),intro:e.intro??4,cyc:+Q.get('cyc')||e.cyc||6,ko:p.ko_short||String(e.ko||'').replace(/\s*[（(][^)）]*[)）]\s*$/,''),
+  ch:e.chunks.map((c,i)=>({text:c[0],beats:c[1],ruby:ok?p.chunks[i].ruby:null,read:ok?p.chunks[i].reading:c[0],kos:ok?p.chunks[i].ko_sound:'',ko:ok?p.chunks[i].ko:'',nat:NLEN[id+'#'+i]||null}))}}
 async function loadData(){
- const [S2,BANK,MAP]=await Promise.all(['../set2/songs_set2.json','../phrases_bank_n5_n3.json','../journey_map.json'].map(u=>fetch(u).then(r=>r.json())));
- (Array.isArray(BANK)?BANK:BANK.phrases||[]).forEach(p=>{if(p&&p.id)PH[p.id]=p});
- const st=MAP.chapters[0].stages;
- st.forEach(sid=>Object.entries(S2).filter(([id,e])=>e&&e.set_id===sid&&e.src&&e.B&&e.P).sort((a,b)=>(a[1].order||0)-(b[1].order||0)).forEach(([id,e])=>{
-  const p=PH[id]||{},ok=p.chunks&&p.chunks.length===e.chunks.length;
-  SONGS.push({...e,id,src:'../'+e.src,intro:e.intro??4,cyc:+Q.get('cyc')||e.cyc||6,ko:p.ko_short||e.ko||'',
-   ch:e.chunks.map((c,i)=>({text:c[0],beats:c[1],ruby:ok?p.chunks[i].ruby:null,read:ok?p.chunks[i].reading:c[0],kos:ok?p.chunks[i].ko_sound:''}))})}));
- const want=Q.get('song');if(want){const i=SONGS.findIndex(x=>x.id===want);if(i>=0)sel=i}else{const i=SONGS.findIndex(x=>x.id===LS.get('dkbeat.proto.speak.last',''));if(i>=0)sel=i}
-}
-function mkSongs(){const b=$('songs');b.innerHTML='';SONGS.forEach((s,i)=>{const e=document.createElement('button');e.className=i===sel?'on':'';
- e.innerHTML='<div class="j">'+esc(s.ch.map(c=>c.text).join(' '))+'</div><div class="k">'+esc(s.ko)+' · '+Math.round(60/s.B)+'BPM</div>';
+ const [S2,BANK,MAP,BOSS]=await Promise.all(['../set2/songs_set2.json','../phrases_bank_n5_n3.json','../journey_map.json','../journey_audio/boss_n5.json'].map((u,i)=>fetchJ(u).catch(e=>{if(i<3)throw e;return {}})));
+ addLens(BOSS);(Array.isArray(BANK)?BANK:BANK.phrases||[]).forEach(p=>{if(p&&p.id)PH[p.id]=p});
+ const want=Q.get('song');
+ if(want&&!(S2[want]&&S2[want].chunks)){   // 꼬리로 준 곡이 set2 에 없으면 다른 목록에서 찾는다
+  for(const u of SET_LISTS.slice(1)){const L=await fetchJ('../'+u).catch(()=>null);if(L&&L[want]&&L[want].src&&L[want].chunks){S2[want]=L[want];break}}}
+ if(want&&S2[want]&&S2[want].level&&S2[want].level!=='N5')addLens(await fetchJ('../journey_audio/boss_'+S2[want].level.toLowerCase()+'.json').catch(()=>({})));
+ const ch1=new Set(MAP.chapters[0].stages);
+ if(want&&S2[want]&&S2[want].src&&S2[want].B&&S2[want].P&&!ch1.has(S2[want].set_id)){const x=mkSong(want,S2[want]);x.ext=1;SONGS.push(x)}   // 오늘의 장면 등에서 온 곡은 목록 맨 위
+ MAP.chapters[0].stages.forEach(sid=>Object.entries(S2).filter(([id,e])=>e&&e.set_id===sid&&e.src&&e.B&&e.P).sort((a,b)=>(a[1].order||0)-(b[1].order||0)).forEach(([id,e])=>SONGS.push(mkSong(id,e))));
+ const pickI=id=>SONGS.findIndex(x=>x.id===id);let i=want?pickI(want):-1;if(want&&i<0)banner('그 곡을 못 찾아 첫 곡을 골랐어요');if(i<0)i=pickI(LS.get('dkbeat.proto.speak.last',''));sel=Math.max(0,i)}
+function mkSongs(){const b=$('songs');b.innerHTML='';let head=null;SONGS.forEach((s,i)=>{const h=s.ext?(SCENES[Q.get('scene')]?'오늘의 장면 · '+SCENES[Q.get('scene')]:'고른 곡'):'환영회 · 처음 만남 (N5 1장)';
+ if(h!==head){head=h;const e=document.createElement('h3');e.textContent=h;b.appendChild(e)}
+ const e=document.createElement('button');e.className=i===sel?'on':'';
+ e.innerHTML='<div class="k">'+esc(s.ko)+'</div><div class="j">'+esc(s.ch.map(c=>c.text).join(' '))+'</div><div class="m">'+Math.round(60/s.B)+'BPM · 덩어리 '+s.cyc*s.ch.length+'개</div>';
  e.onclick=()=>{sel=i;LS.set('dkbeat.proto.speak.last',s.id);mkSongs()};b.appendChild(e)})}
 
 // ════════ 오디오(하나의 AudioContext) ════════
@@ -221,12 +302,13 @@ function pollMic(){if(!mic||!actx)return;const now=actx.currentTime;if(now===mic
 function lvNow(){if(!mic||!mic.L.length)return 0;let m=0;for(let i=Math.max(0,mic.L.length-8);i<mic.L.length;i++)m=Math.max(m,mic.L[i]);return m}
 function idxAt(t){const T=mic.T;let lo=0,hi=T.length;while(lo<hi){const m=(lo+hi)>>1;if(T[m]<t)lo=m+1;else hi=m}return lo}
 const pct=(a,p)=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(p*s.length))]};
-// 말 시작 찾기: [a,b] (오디오 시각) 안에서 문턱을 넘고 30ms 이어지며, 바로 앞 80ms 가 대체로 조용했거나(새로 시작) 2.5배 넘게 커진 첫 토막
+// 말 시작 찾기: [a,b] (오디오 시각) 안에서 문턱을 넘고 30ms 이어지며, 바로 앞 80ms 가 대체로 조용했거나(새로 시작) 잠깐(15ms+) 끊겼다 2.5배 넘게 커진 첫 토막
+//  (모라 사이 세기 오르내림만으로는 새 시작이 아님 — 앞 덩어리를 끌어 다음 창에 들어온 소리가 「빨라요」로 잡히던 것)
 function findOnset(a,b,thrF){const T=mic.T,L=mic.L,dt=J.blk/actx.sampleRate,ns=Math.max(2,Math.round(J.sus/dt)),np=Math.round(.08/dt);
  for(let i=Math.max(1,idxAt(a));i<T.length&&T[i]<=b;i++){const th=thrF(T[i]);if(L[i]<th)continue;if(i+ns>=T.length)return {wait:1};
   let ok=true;for(let j=1;j<=ns;j++)if(L[i+j]<th*.7){ok=false;break}if(!ok)continue;
   let below=0,mn=1e9;for(let j=Math.max(0,i-np);j<i;j++){if(L[j]<thrF(T[j]))below++;mn=Math.min(mn,L[j])}
-  if(below>=np*.6||L[i]>2.5*mn)return {t:T[i],i};}
+  if(below>=np*.6||(below>=3&&L[i]>2.5*mn))return {t:T[i],i};}
  return null}
 
 // ════════ 상태 ════════
@@ -248,7 +330,7 @@ async function calibrate(){$('pDots').hidden=false;$('pBtns').hidden=true;
  const Bc=.667,st=actx.currentTime+.8,say=[3,7].map(i=>st+i*Bc),dots=[...$('pDots').children];
  [0,1,2,4,5,6].forEach(i=>click(st+i*Bc,i===0||i===4));
  if(SYN)say.forEach(t=>synVoice(t+SYNP.lat,.35,.15));
- $('pMsg').innerHTML='똑 · 똑 · 똑 · <b style="color:var(--pk)">パン!</b>';$('pSub').textContent='넷째 박에 「パン(팡)」 하고 크게 말하세요 · 두 번';
+ $('pMsg').innerHTML='똑 · 똑 · 똑 · <b>パン!</b>';$('pSub').textContent='넷째 박에 「パン(팡)」 하고 크게 말하세요 · 두 번';
  const end=st+8*Bc+.8;
  await new Promise(res=>{const f=()=>{const t=actx.currentTime;const k=Math.floor((t-st)/Bc);dots.forEach((d,j)=>d.classList.toggle('on',k>=0&&k<8&&k%4===j));if(t<end)requestAnimationFrame(f);else res()};f()});
  const th=thrBase(),ds=[];for(const s of say){const o=findOnset(s-.15,s+.7,()=>th);if(o&&o.t!=null)ds.push(o.t-s)}
@@ -266,10 +348,12 @@ function synVoice(at,dur,amp,flat){if(!syn)return;const o=actx.createOscillator(
 
 // ════════ 판 ════════
 function moraN(s){return (String(s||'').replace(/[、。，．？！?!\s]/g,'').replace(/[ゃゅょャュョァィゥェォぁぃぅぇぉ]/g,'').length)||3}
+// 원어민 덩어리 길이(초): 실제 클립 길이가 있으면 그것 · 없으면 모라 수 식 · 덩어리 칸의 95% 까지
+const natLen=(h,D)=>Math.min(D*.95,h.nat||J.fitA*moraN(h.read)+J.fitB);
 function buildChunks(s){const out=[],P=s.P,B=s.B;for(let c=0;c<s.cyc;c++){const R=(s.intro+c*2*P+P)*B;let b=0;
- s.ch.forEach((h,k)=>{const D=h.beats*B;out.push({c,k,T:R+b*B,D,exp:Math.min(D*.85,moraN(h.read)*J.mora),st:null,on:null,d:null,fin:false,said:false,tag:''});b+=h.beats})}return out}
+ s.ch.forEach((h,k)=>{const D=h.beats*B;out.push({c,k,T:R+b*B,D,exp:natLen(h,D),st:null,on:null,d:null,fin:false,said:false,tag:''});b+=h.beats})}return out}
 async function start(){
- const s=SONGS[sel];if(!s)return;LS.set('dkbeat.proto.speak.last',s.id);AC();try{await actx.resume()}catch(e){}
+ const s=SONGS[sel];if(!s)return;LS.set('dkbeat.proto.speak.last',s.id);agStop();AC();try{await actx.resume()}catch(e){}
  let buf;try{buf=await getBuf(s.src)}catch(e){banner('음원을 못 불러왔어요');return}
  let mode='tap';
  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&await openMic())mode='mic';
@@ -282,12 +366,13 @@ async function start(){
 let srcNode=null,songG=null;
 function play(s,buf,mode){
  show('play');const P=s.P,B=s.B;
- G={s,buf,mode,on:true,chunks:buildChunks(s),env:songEnv(buf),latP:lat(),k:null,duck:J.duckSpk,said:0,cnt:{P:0,G:0,M:0},dsum:0,dn:0,tapM:lat()+tapA(),bleedSim:null};
- $('nTot').textContent=G.chunks.length;$('nSaid').textContent='0';$('pop').textContent='';$('tag').textContent='';$('mean').textContent=s.ko;
- $('card').innerHTML=s.ch.map((h,k)=>'<div class="ch" data-k="'+k+'"><div class="cj">'+(h.ruby||esc(h.text))+'</div>'+(h.kos?'<div class="cs">'+esc(h.kos)+'</div>':'')+'<div class="ring"></div><div class="gr"></div></div>').join('');
+ G={s,buf,mode,on:true,chunks:buildChunks(s),env:songEnv(buf),latP:lat(),k:null,duck:J.duckSpk,said:0,cnt:{P:0,G:0,M:0},dsum:0,dn:0,tapM:lat()+tapA(),bleedSim:null,lastC:-1};
+ $('nTot').textContent=G.chunks.length;$('nSaid').textContent='0';$('pop').textContent='';$('tim').textContent='';$('mean').textContent=s.ko;
+ $('card').innerHTML=s.ch.map((h,k)=>'<div class="ch" data-k="'+k+'"><span class="sd">말함</span><div class="cj">'+(h.ruby||esc(h.text))+'</div>'+(h.kos?'<div class="cs">'+esc(h.kos)+'</div>':'')+(h.ko?'<div class="ck">'+esc(h.ko)+'</div>':'')+'</div>').join('');
  $('dots').innerHTML='<i></i>'.repeat(P);
- const pad=$('pad');pad.classList.toggle('tap',mode==='tap');$('orb').firstChild.textContent=mode==='mic'?'🎤':'👆';
- $('padMsg').innerHTML=mode==='mic'?'소리 내어 말해 보세요':'소리 내어 말하며<br>여기를 탭하세요';$('padSub').textContent=mode==='mic'?'🎤 마이크 켜짐 · 녹음은 안 해요':'마이크 없이 · 스페이스·F 키도 돼요';
+ $('hand').classList.toggle('tap',mode==='tap');$('orb').firstChild.textContent=mode==='mic'?'🎤':'👆';
+ $('micChip').classList.toggle('off',mode!=='mic');$('micChip').lastChild.textContent=mode==='mic'?'마이크':'손 탭';
+ $('padSub').textContent=mode==='mic'?'말하면 쳐요 · 녹음은 폰 밖으로 안 나가요':'소리 내어 말하며 여기를 탭 · 스페이스·F 키도 돼요';
  songG=actx.createGain();songG.connect(master);srcNode=actx.createBufferSource();srcNode.buffer=buf;srcNode.connect(songG);
  if(SYN&&syn){const d=actx.createDelay(1),g=actx.createGain();d.delayTime.value=SYNP.bleedDelay;g.gain.value=SYNP.bleed;songG.connect(d).connect(g).connect(syn);G.bleedSim=g}   // 스피커에서 새는 곡 소리 흉내
  G.t0=actx.currentTime+.15;planDuck();srcNode.start(G.t0);srcNode.onended=()=>finish();
@@ -295,14 +380,14 @@ function play(s,buf,mode){
   G.chunks.forEach(ch=>{if(ch.plan==='drone')G.chunks.forEach(x=>{if(x.c===ch.c)x.plan='drone'})});   // 「아—」는 그 마디 전체를 평평하게 끌기
   G.chunks.forEach(ch=>{const p=ch.plan;if(p==='skip')return;const at=G.t0+ch.T+SYNP.lat+(typeof p==='number'?p/1000:0);
    if(p==='drone'){if(ch.k===0)synVoice(at,G.s.P*G.s.B*.95,.15,1);return}
-   synVoice(at,p==='short'?.08:Math.max(.25,ch.exp*1.15),p==='quiet'?.006:.15)})}
+   synVoice(at,p==='short'?.08:Math.min(ch.D-.15,Math.max(.25,ch.exp*1.1)),p==='quiet'?.006:.15)})}
  G.raf=requestAnimationFrame(frame)}
 // 따라 하는 마디의 반주 크기(곡 시각 → 크기) · 예약도 같은 표에서
 function duckWins(){const s=G.s,P=s.P,B=s.B,W=[];for(let c=0;c<s.cyc;c++){const R=(s.intro+c*2*P+P)*B;W.push([R-.12,R+P*B-.06])}return W}
 function gainAt(pos){for(const [a,b] of duckWins())if(pos>=a&&pos<b)return G.duck;return 1}
 function planDuck(){const g=songG.gain,n=actx.currentTime;g.cancelScheduledValues(n);g.setValueAtTime(1,n);
  for(const [a,b] of duckWins()){const A=G.t0+a,Bt=G.t0+b;if(Bt<=n)continue;if(A<=n)g.setValueAtTime(G.duck,n);else{g.setValueAtTime(1,A);g.linearRampToValueAtTime(G.duck,A+.06)}g.setValueAtTime(G.duck,Bt);g.linearRampToValueAtTime(1,Bt+.04)}}
-// 들어가기(첫 4박 · 반주만) 동안 마이크 세기와 곡 세기 봉투를 늦춤 0~0.4초로 견줘 「새는 정도 k · 늦춤」을 잰다.
+// 들어가기(첫 4박 · 반주만 · 화면에 「🤫 잠깐 듣기만 해요」) 동안 마이크 세기와 곡 세기 봉투를 늦춤 0~0.4초로 견줘 「새는 정도 k · 늦춤」을 잰다.
 //  곡과 함께 오르내릴 때(상관 ≥ 0.4)만 새는 소리로 본다 — 들어가기에 말하거나 떠들면(곡과 안 맞음) k 를 부풀리지 않는다.
 //  새는 소리가 작으면(이어폰) 반주를 덜 줄이고, 모르겠으면 스피커처럼 크게 줄인 채 둔다.
 function measureBleed(){const s=G.s,a=.25,b=s.intro*s.B-.15,e0=Math.floor(a/EDT),e1=Math.floor(b/EDT),E=Array.from(G.env.slice(e0,e1)),n=E.length;
@@ -312,7 +397,7 @@ function measureBleed(){const s=G.s,a=.25,b=s.intro*s.B-.15,e0=Math.floor(a/EDT)
  G.bleedR=best.r;const R0=(s.intro+s.P)*s.B,er=pct(Array.from(G.env.slice(Math.floor(R0/EDT),Math.floor((R0+s.P*s.B)/EDT))),.5);
  if(best.r>=.4){G.k=best.k;G.bleedLag=best.lag;G.spk=G.k*er*J.duckEar>Math.max(floor*1.5,J.absThr*.5)}else{G.k=0;G.bleedLag=null;G.spk=null}
  if(G.spk===false){G.duck=J.duckEar;planDuck()}
- $('padSub').textContent=G.spk?'🔊 스피커 소리가 마이크에 들어와요 · 따라 할 때 반주를 줄였어요':G.spk===false?'🎤 마이크 켜짐 · 녹음은 안 해요':'🎤 마이크 켜짐 · 반주를 줄여 두었어요'}
+ $('padSub').textContent=(G.spk?'스피커 · 반주 줄임':G.spk===false?'이어폰':'반주 줄임')+' · 녹음은 폰 밖으로 안 나가요'}
 // 새어 든 곡 소리 예상(오디오 시각 tc 의 토막) = k × (잰 늦춤 ±40ms 안 곡 세기 최대 × 그때 반주 크기)
 function bleedAt(tc){if(!G.k||G.bleedLag==null)return 0;const p1=tc-G.t0-G.bleedLag+.04,p0=p1-.08;let m=0;for(let i=Math.max(0,Math.floor(p0/EDT));i<=Math.floor(p1/EDT)&&i<G.env.length;i++){const v=G.env[i]*gainAt(i*EDT);if(v>m)m=v}return G.k*m}
 const thrAt=tc=>Math.max(thrBase(),bleedAt(tc)*J.bleedK);
@@ -322,33 +407,35 @@ function judgeTick(){if(!mic||!mic.T.length)return;const t0=G.t0,M=micM,last=mic
  for(const ch of G.chunks){if(ch.fin){if(ch.on!=null)prevOn=ch.on;continue}
   if(ls<ch.T-J.pre)break;
   if(ch.st==null){const a=Math.max(ch.T-J.pre,prevOn+.15);const o=findOnset(t0+M+a,t0+M+ch.T+J.post,thrAt);
-   if(o&&o.t!=null){ch.on=o.t-t0-M;ch.d=ch.on-ch.T;const ad=Math.abs(ch.d);const inW=ch.d>=-J.early&&ch.d<=J.late;ch.st=ad<=J.per?'P':inW?'G':'M';ch.tag=inW?'':(ch.d<0?'빨라요':'늦어요');popJ(ch)}
+   if(o&&o.t!=null){ch.on=o.t-t0-M;ch.d=ch.on-ch.T;const ad=Math.abs(ch.d);const inW=ch.d>=-J.early&&ch.d<=J.late;ch.st=ad<=J.per?'P':inW?'G':'M';ch.tag=inW?'':(ch.d<0?'빨라요':'늦어요');onOnset(ch)}
    else if(!(o&&o.wait)&&ls>ch.T+J.post+.03){   // 창이 닫혔는데 새 시작이 없다 → 「아—」처럼 앞에서 끊김 없이 끌었으면 「끊어 말해요」(설계서: 끌기 0점)
     const i0=idxAt(t0+M+ch.T-.1),i1=idxAt(t0+M+ch.T+.1);let on=0;for(let i=i0;i<i1;i++)if(mic.L[i]>=thrAt(mic.T[i]))on++;
-    ch.st='M';ch.tag=i1>i0&&on>=(i1-i0)*.8?'끊어 말해요':'안 들렸어요';popJ(ch)}}
+    ch.st='M';ch.tag=i1>i0&&on>=(i1-i0)*.8?'끊어 말해요':'';}}   // 놓침(소리 없음)은 판정 낱말 없음(BRAND §3-5)
   if(ch.st!=null&&ls>ch.T+ch.D-.05)finChunk(ch);
   if(ch.on!=null)prevOn=ch.on}}
 function finChunk(ch){ch.fin=true;const t0=G.t0,M=micM;
- if(ch.on!=null){const a=t0+M+Math.max(ch.on,ch.T-J.pre),b=t0+M+ch.T+ch.D-.05,i0=idxAt(a),i1=idxAt(b),dt=J.blk/actx.sampleRate;let v=0,pk=0,thM=0;
-  for(let i=i0;i<i1;i++){const th=thrAt(mic.T[i]);if(mic.L[i]>=th*.7)v+=dt;if(mic.L[i]>pk){pk=mic.L[i];thM=th}}
+ if(ch.on!=null){const a=t0+M+Math.max(ch.on,ch.T-J.pre),b=t0+M+Math.min(ch.T+ch.D-.05,ch.on+ch.exp+.2),i0=idxAt(a),i1=idxAt(b),dt=J.blk/actx.sampleRate;let v=0,pk=0,loud=false;   // 말 시작 ~ 원어민 길이+0.2초만 본다(마디 끝 반주가 돌아오는 곳은 뺌)
+  for(let i=i0;i<i1;i++){const th=thrAt(mic.T[i]);if(mic.L[i]>=th*.7)v+=dt;if(mic.L[i]>=th*J.loudK)loud=true;if(mic.L[i]>pk)pk=mic.L[i]}
   // 오르내림: 처음 문턱을 넘은 뒤 가장 큰 세기의 dipF 밑으로 한 번이라도 내려갔다 다시 올랐나(끝의 꺼짐은 안 셈) — 3모라 이상 덩어리만
   let up=false,dip=false,re=false;const mor=moraN(G.s.ch[ch.k].read);for(let i=i0;i<i1;i++){const x=mic.L[i];if(!up){if(x>=pk*.7)up=true;continue}if(!dip){if(x<pk*J.dipF)dip=true}else if(x>=pk*.7){re=true;break}}
   const wavy=mor<3||re;
-  ch.voiced=v;ch.peak=pk;ch.wavy=wavy;const loud=pk>=thM*J.loudK,long=v>=Math.max(.12,ch.exp*J.needF);
-  const inW=ch.d>=-J.early&&ch.d<=J.late;ch.said=inW&&loud&&long&&wavy;if(inW&&!ch.said){ch.tag=!loud?'더 크게!':!long?'더 길게!':'또박또박!';ch.st='M'}}   // 박 창 밖(빨라요·늦어요)은 이미 MISS · 말한 수에 안 넣음
+  ch.voiced=v;ch.peak=pk;ch.wavy=wavy;const long=v>=Math.max(.12,ch.exp*J.needF);ch.full=v>=ch.exp*J.fullF;
+  const inW=ch.d>=-J.early&&ch.d<=J.late;ch.said=inW&&loud&&long&&wavy;if(inW&&!ch.said){ch.tag=!loud?'조금 더 크게':!long?'조금 더 길게':'또박또박';ch.st='M'}}   // 박 창 밖(빨라요·늦어요)은 이미 MISS · 말한 수에 안 넣음
  settle(ch)}
-function settle(ch){G.cnt[ch.st]++;if(ch.said){G.said++;$('nSaid').textContent=G.said}if(ch.st!=='M'&&ch.d!=null){G.dsum+=ch.d;G.dn++}if(ch.tag)showTag(ch.tag);markCh(ch)}
-const JW={P:'PERFECT',G:'GOOD',M:'MISS'};
-function popJ(ch){const e=$('pop');e.className=ch.st;e.textContent=JW[ch.st];e.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:160,easing:'ease-out'});if(ch.tag)showTag(ch.tag);markCh(ch)}
-function showTag(t){$('tag').textContent=t;clearTimeout(showTag.h);showTag.h=setTimeout(()=>$('tag').textContent='',900)}
-function markCh(ch){const el=$('card').children[ch.k];if(!el)return;const g=el.querySelector('.gr');g.className='gr '+ch.st;g.textContent=JW[ch.st]+(ch.fin&&ch.said?' ✓':'')}
+// 판정 보이기(BRAND §3-5 · §3-7): 말 시작을 잡은 프레임 = 칸 금 물결 + 작은 박 맞춤 글 · 덩어리 끝 = 「끝까지!」 PERFECT 색 · 「말했다」 GOOD 색 · 「조금 더 길게」 BAD 색 · 놓침 = 낱말 없음 · 효과음·진동 없음
+function settle(ch){G.cnt[ch.st]++;if(ch.said){G.said++;$('nSaid').textContent=G.said}if(ch.st!=='M'&&ch.d!=null){G.dsum+=ch.d;G.dn++}
+ if(ch.said)popW(ch.full&&G.mode==='mic'?'끝까지!':'말했다',ch.full&&G.mode==='mic'?'P':'G');else if(ch.tag)popW(ch.tag,/빨라|늦어/.test(ch.tag)?'M':'B');markCh(ch)}
+const JW={P:'PERFECT',G:'GOOD',M:''};
+function popW(t,c){const e=$('pop');e.className=c;e.textContent=t;e.animate([{transform:'scale(2.3)'},{transform:'scale(.82)',offset:.6},{transform:'scale(1)'}],{duration:160,easing:'ease-out'})}
+function onOnset(ch){$('tim').className=ch.st;$('tim').textContent=ch.st==='M'?ch.tag:JW[ch.st]+' · '+(Math.abs(ch.d)<.02?'박에 딱':Math.round(ch.d*1000)+'ms');G.waveT=performance.now()}
+function markCh(ch){const el=$('card').children[ch.k];if(el&&ch.said)el.classList.add('said')}
 // 손 탭(마이크 거절 · 없음)
 function press(){if(!G||!G.on||G.mode!=='tap')return;const t=actx.currentTime-G.t0-G.tapM;let best=null;
  for(const ch of G.chunks){if(ch.st!=null)continue;const d=t-ch.T;if(d<-J.pre||d>J.post)continue;if(!best||Math.abs(d)<Math.abs(best.d))best={ch,d}}
- if(!best)return;const ch=best.ch,ad=Math.abs(best.d);ch.d=best.d;ch.on=t;ch.st=ad<=J.tapPer?'P':ad<=J.tapGood?'G':'M';ch.tag=ch.st==='M'?(ch.d<0?'빨라요':'늦어요'):'';ch.said=true;ch.fin=true;popJ(ch);settle(ch);
- const o=actx.createOscillator(),g=actx.createGain(),at=actx.currentTime;o.frequency.value=ch.st==='M'?330:990;g.gain.setValueAtTime(.05,at);g.gain.exponentialRampToValueAtTime(.0005,at+.05);o.connect(g).connect(master);o.start(at);o.stop(at+.06)}
-function tapMiss(){const t=actx.currentTime-G.t0-G.tapM;for(const ch of G.chunks)if(ch.st==null&&t>ch.T+J.post){ch.st='M';ch.tag='안 쳤어요';ch.fin=true;popJ(ch);settle(ch)}}
-$('pad').addEventListener('pointerdown',e=>{if(G&&G.mode==='tap'){e.preventDefault();press()}});
+ if(!best)return;const ch=best.ch,ad=Math.abs(best.d);ch.d=best.d;ch.on=t;ch.st=ad<=J.tapPer?'P':ad<=J.tapGood?'G':'M';ch.tag=ch.st==='M'?(ch.d<0?'빨라요':'늦어요'):'';ch.said=ch.st!=='M';ch.fin=true;onOnset(ch);settle(ch);
+ const o=actx.createOscillator(),g=actx.createGain(),at=actx.currentTime;o.frequency.value=990;g.gain.setValueAtTime(.04,at);g.gain.exponentialRampToValueAtTime(.0005,at+.04);o.connect(g).connect(master);o.start(at);o.stop(at+.05)}   // 손 탭 판만 아주 작은 「틱」
+function tapMiss(){const t=actx.currentTime-G.t0-G.tapM;for(const ch of G.chunks)if(ch.st==null&&t>ch.T+J.post){ch.st='M';ch.tag='';ch.fin=true;settle(ch)}}
+for(const id of ['hand','stageA'])$(id).addEventListener('pointerdown',e=>{if(G&&G.on&&G.mode==='tap'){e.preventDefault();press()}});
 addEventListener('keydown',e=>{if(e.repeat)return;if(/^(Space|KeyF|KeyD|KeyS|KeyA)$/.test(e.code)&&G&&G.on&&G.mode==='tap'){e.preventDefault();press()}});
 // 그림: 귀에 들리는 곡 시각(오디오 시계 − 출력 지연)을 performance.now 로 매끈하게
 let vis={v:null,p:0};
@@ -356,39 +443,72 @@ function songVis(){const a=actx.currentTime-G.t0-G.latP,n=performance.now();if(v
 function frame(){if(!G||!G.on)return;const s=G.s,P=s.P,B=s.B,t=songVis(),bt=t/B-s.intro;
  if(G.mode==='tap')tapMiss();
  const cards=[...$('card').children],dots=[...$('dots').children];
- if(bt<0){const n=Math.ceil(-bt);$('cue').className='';$('cue').textContent=n<=P?'준비 · '+n:'준비';cards.forEach(c=>c.className='ch');dots.forEach((d,j)=>d.classList.toggle('on',j===P-n));}
- else{const bar=Math.floor(bt/P),w=bt-bar*P,resp=bar%2===1,c=Math.floor(bar/2);
-  const k=chunkAt(s,w);
-  $('cue').className=resp?'say':'';$('cue').textContent=c>=s.cyc?'끝!':resp?'🎤 지금 말해요!':(w>P-1?'🎤 곧 말해요 ↓':'👂 들어요');
-  $('dots').className=resp?'say':'';dots.forEach((d,j)=>d.classList.toggle('on',j===Math.floor(w)));
-  cards.forEach((el,j)=>{el.className='ch'+(j===k&&c<s.cyc?(resp?' saynow':' now'):'')+(!resp?' lis':'');
-   const ring=el.querySelector('.ring');let st=chunkStart(s,j),until=resp?st-w:(P+st)-w;   // 다음 「말할 차례」까지 남은 박
-   if(!resp&&c>=s.cyc)until=9;ring.style.opacity=until>0&&until<=1?String(1-until*.6):'0';ring.style.transform='scale('+(1+Math.max(0,until)*.25)+')';
-   if(!resp&&w<.1){const g=el.querySelector('.gr');g.textContent='';g.className='gr'}})}
- const l=lvNow(),th=mic?thrAt(actx.currentTime):1;const lv=$('orb').lastChild;if(G.mode==='mic'){const r=Math.min(1,l/(th*3));lv.style.opacity=String(Math.min(1,r*1.5));lv.style.transform='scale('+(1+r*.18)+')';$('orb').classList.toggle('hot',l>=th)}
+ $('hush').hidden=!(G.mode==='mic'&&bt<0);   // 첫 4박: 곡 소리가 마이크에 새는 정도를 재는 동안 말하지 않게
+ let showK=0;
+ if(bt<0){const n=Math.ceil(-bt);$('cue').className='';$('cue').textContent='준비 · '+n;cards.forEach(c=>c.className='ch');$('dots').className='';dots.forEach((d,j)=>d.classList.toggle('on',j===P-n))}
+ else{const bar=Math.floor(bt/P),w=bt-bar*P,resp=bar%2===1,c=Math.floor(bar/2),end=c>=s.cyc;
+  const k=chunkAt(s,w);showK=k<0?0:k;
+  if(end&&Q.get('cyc')&&w>1){finish();return}   // 시험 꼬리 cyc 로 줄인 판은 음원 끝까지 기다리지 않음
+  if(!resp&&c!==G.lastC){G.lastC=c;cards.forEach(el=>el.classList.remove('said'))}   // 새 반복의 듣는 마디에서 「말함」 표시를 비움
+  $('cue').className=resp?'say':'';$('cue').textContent=end?'끝!':resp?'🎤 지금 말해요':(w>P-1?'곧 말해요':'👂 들어요');
+  $('dots').className=resp?'say':'';dots.forEach((d,j)=>d.classList.toggle('on',!end&&j===Math.floor(w)));
+  cards.forEach((el,j)=>{el.classList.toggle('now',resp&&!end&&j===k);el.classList.toggle('lis',!resp&&!end&&j===k)})}
+ const h=s.ch[showK];$('say').textContent=h.kos||h.text;$('sayJ').textContent=h.kos?h.text:'';
+ if(G.mode==='mic'){const l=lvNow(),th=thrAt(actx.currentTime),x=l<=th?.4*l/th:Math.min(1,.4+.6*Math.log10(l/th));$('lvl').firstChild.style.width=(x*100).toFixed(1)+'%';
+  const wv=G.waveT?Math.max(0,1-(performance.now()-G.waveT)/600):0,on=l>=th;[...$('orb').querySelectorAll('.w')].forEach((e,q)=>{e.style.opacity=String(Math.max(wv*(1-q*.25),on?.5-q*.12:0))})}
  G.raf=requestAnimationFrame(frame)}
 const chunkStart=(s,j)=>s.ch.slice(0,j).reduce((a,h)=>a+h.beats,0);
 function chunkAt(s,w){let b=0;for(let i=0;i<s.ch.length;i++){b+=s.ch[i].beats;if(w<b)return i}return -1}
 function stopSong(){if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}if(G){G.on=false;cancelAnimationFrame(G.raf)}}
+// ════════ 결과(BRAND §3-6 종이 한 장) ════════
+// 네 호 도장(beat_ux/design/mock_1212/brand.js stamp 를 그대로 옮김) · [귀,뜻,손,입] 0 아직 · 1 연한 · 2 진한 — 이 판은 「입」 호만 찍는다
+function stamp(txt,q,o){o=o||{};const S=o.size||40,r=S/2-S*.09,w=Math.max(2,Math.round(S*.09)),c=S/2,SEAL='#c8473a',EMPTY='#8c7559';
+ const arc=k=>{const mid=-90+k*90,a0=(mid-37)*Math.PI/180,a1=(mid+37)*Math.PI/180,x0=c+r*Math.cos(a0),y0=c+r*Math.sin(a0),x1=c+r*Math.cos(a1),y1=c+r*Math.sin(a1);return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`};
+ const any=q.some(v=>v>0),full=q.every(v=>v===2);let h=`<svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" style="transform:rotate(${o.rot==null?-8:o.rot}deg);flex:none;overflow:visible">`;
+ if(full)h+=`<circle cx="${c}" cy="${c}" r="${r-w}" fill="${SEAL}" fill-opacity=".12" stroke="${SEAL}" stroke-width="${Math.max(1,w/2)}"/>`;
+ q.forEach((v,k)=>{if(v===0)h+=`<path d="${arc(k)}" fill="none" stroke="${EMPTY}" stroke-width="${Math.max(1.5,w*.55)}" stroke-dasharray="${(w*.9).toFixed(1)} ${(w*.9).toFixed(1)}"/>`;else h+=`<path d="${arc(k)}" fill="none" stroke="${SEAL}" stroke-opacity="${v===1?.45:1}" stroke-width="${w}" stroke-linecap="butt"/>`});
+ const fs=Math.round(S*(txt&&txt.length>1?.3:.42));if(txt)h+=`<text x="${c}" y="${c+fs*.36}" text-anchor="middle" font-size="${fs}" fill="${any?'#a8382d':EMPTY}" fill-opacity="${any?1:.7}" font-family="DotGothic16">${esc(txt)}</text>`;
+ return h+'</svg>'}
 async function finish(){if(!G||!G.on)return;
  if(G.mode==='mic'){await wait(400);pollMic();for(const ch of G.chunks)if(!ch.fin&&ch.st!=null)finChunk(ch)}
- stopSong();closeMic();const r=G,done=r.chunks.filter(c=>c.fin);if(r.mode==='mic')addToday(r.said);showToday();   /* 손 탭 판은 「말한 수」에 안 넣음(말했는지 모름) */
- const n=done.length||1,hit=r.cnt.P+r.cnt.G,mean=r.dn?r.dsum/r.dn:0;
- $('rToday').textContent=todayN();$('rSaid').textContent=r.said;$('res').querySelector('.big').firstChild.textContent=r.mode==='mic'?'이번 판 소리 내어 말한 말':'이번 판 친 덩어리(마이크 없이)';
- $('rPass').innerHTML=r.said>=Math.ceil(r.chunks.length*J.pass)?'🎉 <b style="color:var(--gold)">통과!</b> 이번 판 '+r.said+'번 말했어요':'이번 판 '+r.said+'번 · 통과하려면 '+Math.ceil(r.chunks.length*J.pass)+'번 말해야 해요';
- $('rTab').innerHTML='<tr><td>이번 판 '+(r.mode==='mic'?'소리 내어 말한 덩어리':'친 덩어리(마이크 없이)')+'</td><td><b>'+r.said+'</b> / '+r.chunks.length+'</td></tr>'+
-  '<tr><td>박 맞춤</td><td>'+Math.round(hit/n*100)+'%</td></tr>'+
-  '<tr><td><span class="P">PERFECT</span> · <span class="G">GOOD</span> · <span class="M">MISS</span></td><td>'+r.cnt.P+' · '+r.cnt.G+' · '+r.cnt.M+'</td></tr>'+
+ stopSong();closeMic();const r=G,s=r.s,tot=r.chunks.length,need=Math.ceil(tot*J.pass),pass=r.mode==='mic'&&r.said>=need,done=r.chunks.filter(c=>c.fin);
+ if(r.mode==='mic')saveRun(s.id,r.said,tot,pass);showToday();   /* 손 탭 판은 「말한 수」·곡 기록에 안 넣음(말했는지 모름) */
+ const n=done.length||1,hit=r.cnt.P+r.cnt.G,mean=r.dn?r.dsum/r.dn:0,sc=SCENES[Q.get('scene')];
+ $('rHead').textContent=r.mode!=='mic'?'손으로 쳤어요':pass?(r.said===tot?'끝까지 말했어요!':'소리 내어 말했어요!'):need+'번 말하면 「입」 도장';
+ $('rSaid').textContent=r.said;$('rTot').textContent='/'+tot;$('rHeroL').innerHTML=r.mode==='mic'?'소리 내어<br>말한 덩어리':'친 덩어리<br>(마이크 없이)';
+ const st=(s.ch.map(c=>c.text).join('').replace(/[、。？！?!\s]/g,'')).slice(0,2);
+ $('rStampSvg').innerHTML=stamp(st,[0,0,0,pass?1:0],{size:56});$('rStampL').innerHTML=pass?'「입」 호가 찍혔어요<br>다른 날에도 하면 진하게':r.mode==='mic'?'덩어리 '+need+'개를 말하면<br>「입」 호가 찍혀요':'마이크로 말해야<br>「입」 호가 찍혀요';
+ $('rTodayN').textContent=todayN();
+ $('rTab').innerHTML='<tr><td>박 맞춤</td><td>'+Math.round(hit/n*100)+'%</td></tr><tr><td>PERFECT · GOOD · MISS</td><td>'+r.cnt.P+' · '+r.cnt.G+' · '+r.cnt.M+'</td></tr>'+
   (r.dn?'<tr><td>말 시작 평균</td><td>'+(Math.abs(mean)<.02?'박에 딱':(mean>0?Math.round(mean*1000)+'ms 늦어요':Math.round(-mean*1000)+'ms 빨라요'))+'</td></tr>':'')+
-  (r.mode==='mic'?'<tr><td>소리 상태</td><td>'+(r.spk?'스피커 · 반주 줄임':r.spk===false?'새는 소리 없음(이어폰)':'잘 모름 · 반주 줄임')+'</td></tr>':'')+
-  '<tr><td colspan="2" style="font-size:12px;color:var(--sub);border:none;padding-top:14px">잰 값(실기기 확인용) · 마이크 박 맞춤 '+(r.mode==='mic'?Math.round((micM||0)*1000)+'ms'+(micSrc?' ('+micSrc+')':''):'—')+' · 출력 지연 '+Math.round(r.latP*1000)+'ms · 손 탭 보정 '+Math.round(tapA()*1000)+'ms · 주변 소리 '+(floor>0?Math.round(20*Math.log10(floor))+'dB':'—')+(r.k!=null?' · 새는 정도 '+r.k.toFixed(2)+(r.bleedLag!=null?' / '+Math.round(r.bleedLag*1000)+'ms':'')+' (상관 '+(r.bleedR||0).toFixed(2)+')':'')+'</td></tr>';
- show('res')}
+  (r.mode==='mic'?'<tr><td>소리 상태</td><td>'+(r.spk?'스피커 · 반주 줄임':r.spk===false?'이어폰 · 새는 소리 없음':'잘 모름 · 반주 줄임')+'</td></tr>':'')+
+  '<tr><td colspan="2" style="text-align:left;color:var(--dk-paper-sub);border:none;padding-top:8px">잰 값(실기기 확인용) · 마이크 박 맞춤 '+(r.mode==='mic'?Math.round((micM||0)*1000)+'ms'+(micSrc?' ('+micSrc+')':''):'—')+' · 출력 지연 '+Math.round(r.latP*1000)+'ms · 손 탭 보정 '+Math.round(tapA()*1000)+'ms · 주변 소리 '+(floor>0?Math.round(20*Math.log10(floor))+'dB':'—')+(r.k!=null?' · 새는 정도 '+r.k.toFixed(2)+(r.bleedLag!=null?' / '+Math.round(r.bleedLag*1000)+'ms':'')+' (상관 '+(r.bleedR||0).toFixed(2)+')':'')+' · 덩어리 길이 '+s.ch.map(h=>h.nat?Math.round(h.nat*1000)+'ms(원어민)':Math.round(natLen(h,9)*1000)+'ms(식)').join(' · ')+'</td></tr>';
+ mkAgain(r);
+ $('rGo').innerHTML=FROM_TODAY?'▶ 오늘의 장면으로'+(sc?'<small>'+esc(sc)+'</small>':''):'▶ 한 번 더<small>같은 곡 · 약 1분</small>';$('rAlt').textContent=FROM_TODAY?'다시':'곡 고르기';
+ show('res');$('sheet').scrollTop=0;
+ if(pass){const sv=$('rStampSvg').firstChild;sv.animate([{transform:'rotate(-8deg) scale(1.6)'},{transform:'rotate(-8deg) scale(.92)',offset:.7},{transform:'rotate(-8deg) scale(1)'}],{duration:160,delay:480,easing:'cubic-bezier(.55,0,.9,.45)',fill:'backwards'})}}   // 종이가 다 올라온 뒤(280ms) 200ms · 진동 없음
+// 판 끝 「나란히 듣기」: 놓친 덩어리(많이 놓친 순 · 서로 다른 덩어리) 2개를 원어민 소리(그 반복의 듣는 마디 · 속도 그대로)로 이어 들려줌
+let agSrc=[];
+function agStop(){agSrc.forEach(x=>{try{x.stop()}catch(e){}});agSrc=[];[...$('rAgL').children].forEach(e=>e.classList.remove('on'))}
+function mkAgain(r){agStop();const s=r.s,miss=r.chunks.filter(c=>!c.said),by={};
+ miss.forEach(c=>{(by[c.k]=by[c.k]||[]).push(c)});const pick=Object.values(by).sort((a,b)=>b.length-a.length).slice(0,2).map(L=>L[0]);
+ $('rAg').hidden=!pick.length;if(!pick.length)return;
+ $('rAgT').textContent='놓친 말 '+pick.length+' · 원어민 소리로 한 번 더';
+ $('rAgL').innerHTML=pick.map(c=>{const h=s.ch[c.k];return '<div class="it">'+esc(h.ko||'')+' <small>'+(h.ruby||esc(h.text))+(h.kos?' · '+esc(h.kos):'')+'</small></div>'}).join('');
+ $('rAgB').textContent='▶ 나란히 듣기 · '+pick.length+'개';
+ $('rAgB').onclick=async()=>{agStop();AC();try{await actx.resume()}catch(e){}let at=actx.currentTime+.08;const els=[...$('rAgL').children];
+  pick.forEach((c,j)=>{const h=s.ch[c.k],off=(s.intro+c.c*2*s.P+chunkStart(s,c.k))*s.B-.08,dur=Math.min(c.D,natLen(h,c.D)+.25)+.08;
+   const src=actx.createBufferSource();src.buffer=r.buf;src.connect(master);src.start(at,Math.max(0,off),dur);agSrc.push(src);
+   const t=at;setTimeout(()=>{els.forEach((e,q)=>e.classList.toggle('on',q===j))},Math.max(0,(t-actx.currentTime)*1000));
+   at+=dur+.6});
+  setTimeout(()=>els.forEach(e=>e.classList.remove('on')),Math.max(0,(at-actx.currentTime)*1000))}}
+$('rGo').onclick=()=>{agStop();if(FROM_TODAY)location.href='today.html';else start()};
+$('rAlt').onclick=()=>{agStop();if(FROM_TODAY)start();else{mkSongs();show('pick')}};
 $('stop').onclick=()=>finish();
 $('goBtn').onclick=()=>start();
 $('recal').onclick=()=>{start.recal=1;banner('시작하면 「パン」 박 맞추기를 다시 해요')};
-$('rAgain').onclick=()=>start();
-$('rPick').onclick=()=>{mkSongs();show('pick')};
 window.__SP={now:()=>actx?actx.currentTime:0,get G(){return G},get mic(){return mic},get floor(){return floor},get micM(){return micM},J,SYNP};
-(async()=>{showToday();try{await loadData()}catch(e){banner('곡 목록을 못 읽었어요');return}mkSongs()})();
+(async()=>{showToday();const sc=SCENES[Q.get('scene')];if(sc)$('pTitle').textContent='소리 내어 치기 · '+sc;
+ try{await loadData()}catch(e){banner('곡 목록을 못 읽었어요');return}mkSongs();const on=$('songs').querySelector('.on');if(on&&Q.get('song'))on.scrollIntoView({block:'center'})})();   // 꼬리 &song=<id> 로 오면 그 곡을 고른 채 보이게
 </script>
 </body></html>
