@@ -102,6 +102,7 @@ h1{font-size:24px;margin:6px 0 4px;color:var(--gold)}
   <div id="rSum" class="lead"></div><div class="sline" id="rScore"></div>
   <div id="rList"></div>
   <p class="sub" id="rReg"></p>
+  <button class="go" id="rToday" hidden style="width:100%;min-height:52px;margin-top:12px">▶ 오늘의 장면으로</button>
   <div id="resBtns"><button class="go" id="rAgain">↺ 다시</button><button id="rBack">단계 고르기</button></div>
 </section>
 
@@ -158,6 +159,8 @@ const O={
  k07:{line:'k07',cap:'찾던 물건이 다 팔렸어요. 손님이 말해요. 점장님께 남길 메모 — 언제 다시 온대요?',
       s2:{mode:'multi',btn:'📝 메모 남기기',tiles:[['tn','🌙','오늘 밤'],['tm','☀️','내일'],['da','🌤','모레'],['nw','📅','다음 주'],['no','🙅','안 와요']],ans:['tm','da']},ok:'내일이나 모레! 메모 완료.'},
 };
+const PID={k01:'ja-n5-sit-konbini-01',k02:'ja-n5-sit-konbini-02',k03:'ja-n5-sit-konbini-03',k04:'ja-n5-sit-konbini-04',k05:'ja-n5-sit-konbini-05',k06:'ja-n5-sit-konbini-06',k07:'ja-n5-sit-konbini-07',k08:'ja-n5-sit-konbini-08'};   /* 주문 → 표현 id(phrases) */
+function today(){const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
 const POOL={1:['k05','k01','k08','k02','k03','k04','k06'],2:['k05','k01','k08','k02','k03','k04','k06','k07']};
 const ROLES=['neighbor','senpai','teacher','guide','barista','doctor','ekiin','ramen'];   // 손님 옷(scene_art 역할 · 여자 머리 = 목소리)
 
@@ -287,10 +290,14 @@ function showResult(){const p=PL,st=p.st,R=p.res,first=R.filter(q=>q.stars===3).
  $('rReg').textContent=reg.length?'다음 판에 오는 단골: '+reg.map(id=>L[O[id].line].ko+' 손님').join(' · '):'단골 없음 — 모두 한 번에 알아들었어요!';
  const best=LS.get('dkbeat.errand.best',{}),old=best[st]||0,isNew=p.score>old;if(isNew)best[st]=p.score;LS.set('dkbeat.errand.best',best);
  $('rScore').innerHTML=p.score.toLocaleString()+'점'+(isNew&&p.score>0?'<span class="chip">새 기록</span>':'<span class="chip" style="background:#ffffff22;color:var(--sub)">최고 '+old.toLocaleString()+'</span>');
- const log=LS.get('dkbeat.errand.log',[]);log.push({d:new Date().toISOString().slice(0,10),st,score:p.score,first,heard,hints,ms:R.map(q=>q.stars===3?Math.round(q.ms):null),ids:R.map(q=>q.id)});LS.set('dkbeat.errand.log',log.slice(-60));
+ /* 오늘 기록(12-11): dkbeat.errand.today = {d:날짜(기기 시각) · ok:[한 번에 맞힌 문장] · miss:[놓친 문장(두 번째·힌트)]} — 같은 날 여러 판은 합침(한 번이라도 한 번에 맞히면 ok · 한 번이라도 놓치면 miss) · 문장 = {id(표현 id) · jp · ko} */
+ const dy=today(),td=LS.get('dkbeat.errand.today',null),T=td&&td.d===dy?td:{d:dy,ok:[],miss:[]},ent=q=>({id:PID[q.id],jp:L[O[q.id].line].jp,ko:L[O[q.id].line].ko});
+ for(const q of R){const lst=q.stars===3?T.ok:T.miss;if(!lst.some(e=>e.id===PID[q.id]))lst.push(ent(q))}LS.set('dkbeat.errand.today',T);window.__ER.today=T;
+ const log=LS.get('dkbeat.errand.log',[]);log.push({d:dy,st,score:p.score,first,heard,hints,ms:R.map(q=>q.stars===3?Math.round(q.ms):null),ids:R.map(q=>q.id)});LS.set('dkbeat.errand.log',log.slice(-60));
  window.__ER.last={first,heard,hints,stars,win,reg,score:p.score,best:best[st]}}
 $('rList').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b)playLine(b.dataset.l)});
 $('rAgain').onclick=()=>startRun(PL.st);
+$('rToday').hidden=new URLSearchParams(location.search).get('from')!=='today';$('rToday').onclick=()=>{location.href='today.html'};
 $('rBack').onclick=()=>{$('res').hidden=true;$('start').hidden=false;startInfo()};
 for(const h of ['hm0','hm1','hm2'])$(h).onclick=()=>{location.href='../home.html'};
 function startInfo(){const best=LS.get('dkbeat.errand.best',{});$('best1').textContent=best[1]?'최고 '+best[1].toLocaleString()+'점':'';$('best2').textContent=best[2]?'최고 '+best[2].toLocaleString()+'점':'';
