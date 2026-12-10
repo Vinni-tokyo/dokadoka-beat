@@ -11,7 +11,7 @@
    흐름: 구 듣기(글자 4개가 차례로 불 켜지며 소리) → 글자 카드(저절로 넘김) → 문제 ①글자→훈음 ②훈음 소리→글자(글자마다 둘) → 구 순서 놓기 → 덤 1 → 결과(천자문 한 장 1000칸)
    자료: hanja/cjm_dayNN.json · 소리: chars[].audio(없으면 hanja/audio/<id>.mp3) — 없어도 글자만 박자대로 · 마이크·서버 없음
    기록: localStorage dkbeat.cjm · 하루 양 제한 없음(12-09) — 주소에 day 가 없으면 기록에서 이어 할 단계를 찾음 · 「일째」 대신 「단계」
-   장면 고정(점검용): ?shot=start|listen|card|q1|q2|order|bonus|result (소리·저장 없음) */
+   장면 고정(점검용): ?shot=start|listen|card|q1|q2|q6|q7|order|bonus|result (소리·저장 없음) */
 :root{--ink:#2b1d2e;--panel:#4a3b52;--panel2:#3a2e42;--gold:#f2c94c;--txt:#fff4e0;--sub:#cbb8d6;--sky:#9be7ff;--bg:#1d1624;--go:#3f7a4a;--go2:#2f5e39;--ok:#3fae5a;--ng:#c8453c;
  --topH:56px;--optH:68px;--optG:12px;--mainH:72px;--big:96px}
 *{box-sizing:border-box}
@@ -62,7 +62,7 @@ button:disabled{opacity:.45;cursor:default}
 #cHE{font-size:30px;color:var(--gold)}
 #cStd{font-size:14px;color:var(--sub)}
 #cKw{font-size:17px}#cKw .hj{color:var(--sky)}
-#cJa{font-size:14px;color:var(--sub)}
+#cJa{font-size:16px;color:var(--txt);background:#ffffff10;border-radius:10px;padding:6px 12px;line-height:1.5;max-width:100%}#cJa .lb{font-size:13px;color:var(--sub);margin-right:4px}#cJa .on{color:var(--sky);font-size:20px}   /* h7 사용자 「일본어 음독과 뜻도」 — 음독 · 훈독(뜻) · 일본 낱말 세 줄 */
 .foot{flex:none;display:flex;gap:8px;align-items:stretch;margin-top:6px}
 .snd{flex:none;width:72px;min-height:var(--mainH);font-size:24px;padding:0}
 .foot .mainb{flex:1;margin-top:0}
@@ -72,6 +72,7 @@ button:disabled{opacity:.45;cursor:default}
 .lastq{color:var(--ink);background:var(--gold);border-radius:6px;padding:1px 6px}
 #qMain{font-size:var(--big);color:#fff;line-height:1.1}
 #qMain.ko{font-size:34px;color:var(--gold);font-family:"DotGothic16",system-ui,sans-serif}
+#qMain.jw{font-size:56px}   /* h7 ⑦ 일본 낱말(2~3자) */
 #qSub{font-size:15px;color:var(--sub);min-height:20px}
 #qBig{width:110px;height:110px;min-height:110px;border-radius:50%;font-size:44px;padding:0}
 #opts{flex:none;display:flex;flex-direction:column;gap:var(--optG);padding-top:8px}
@@ -193,6 +194,7 @@ const he=c=>c.hun+' '+c.eum;
 const jaOn=c=>{const o=c.ja&&c.ja.on;return Array.isArray(o)?o.join('・'):o||''};
 const jaKun=c=>{const o=c.ja&&c.ja.kun;return Array.isArray(o)?o.join('・'):o||''};
 const onSet=c=>new Set([].concat((c.ja&&c.ja.on)||[]));
+const jaW=c=>{const w=c.ja&&c.ja.word;return w&&w.jp&&w.ko?w:null};   // 일본 낱말(天気 てんき = 날씨) · 1000자 중 773자
 const bonusOK=c=>c.edu!==false&&!!(c.ko_words&&c.ko_words.length)&&!!(c.ja&&c.ja.word);   // 盈·昃 처럼 낱말이 빈(옛 글) 글자는 덤에서 뺌
 const guAudio=g=>g.audio||`hanja/audio/${g.id}.mp3`;
 const ONS={};const guOnsets=g=>{if(g.onsets)return Promise.resolve(g.onsets);if(SHOT)return Promise.resolve(null);const u=guAudio(g).replace(/\.mp3$/,'.json');return ONS[u]||(ONS[u]=fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>j&&j.onsets||null).catch(()=>{delete ONS[u];return null}))};                           // 훈음(전통 · 가락용) 「하늘 천」
@@ -209,18 +211,20 @@ function buildRound(){
  const prev=PART==='pm'&&D.pairs[0]?shuffle(D.pairs[0].gu.flatMap(guChars)).slice(0,2):[];   // 저녁 = 아침 쌍 다시 보기 2문제(4문제면 저녁 판이 100초 · 12-09 실측)(빠른 복습 · 잠금 없음)
  const t2=new Set(gus.flatMap(g=>shuffle(guChars(g)).slice(0,2)));   // 한 글자에 문제 하나 · 「훈음 듣고 글자」는 쌍마다 4자(구마다 2자) — 나머지 4자는 「글자 보고 훈음」
  const og=[shuffle(gus.slice())[0]];   // 구 순서 놓기는 판마다 한 구
- return {pair,gus,cs,prev,t2,og,bonusT:PART==='am'?'kw':'ja'}}
+ const jt=new Map();let k=Math.random()<.5?0:1;   // h7 사용자 「일본어 음독과 뜻도」 — 글자마다 일본어 문제 하나: ⑥ 음독 · ⑦ 일본 낱말 뜻을 번갈아(자료 없는 쪽은 다른 쪽 · 둘 다 없으면 없음)
+ for(const c of cs){const a=!!jaOn(c),b=!!jaW(c);if(!a&&!b)continue;jt.set(c,a&&b?(k++%2?7:6):a?6:7)}
+ return {pair,gus,cs,prev,t2,og,jt,bonusT:'kw'}}   // 덤은 이제 한국어 낱말만(음독은 본 문제로 옮김)
 function newStats(){return {done:0,first:0,firstOk:0,streak:0,maxStreak:0,P:{},retry:[],out:new Set(),learned:[],last:null,lastIx:{},q:0,pos:[],orderOk:0,qlog:[],bonusDone:false,met:false}}
 function openStart(){
  RD=buildRound();show('start');
  $('stTitle').textContent=`${DAY}단계 · ${partName(PART)}`;
  $('stGu').innerHTML=RD.gus.map(g=>`<div class="guline hj">${esc(g.han)}<small>${esc(g.hunum||'')} · ${esc(g.ko||'')}</small></div>`).join('');
  const dr=REC.days[DAY]||{};
- $('stInfo').innerHTML=`새 글자 <b>${RD.cs.length}자</b>${RD.prev.length?` · 앞 쌍 다시 보기 ${RD.prev.length}문제`:''} · 약 1분<br><span class="sub">앞 쌍 ${dr.am?'✓':'○'} · 뒤 쌍 ${dr.pm?'✓':'○'} · 지금까지 ${Object.values(REC.c).filter(r=>r.s>=1).length}/1000자 · 소리를 켜 주세요</span><br><a href="bushu.html" style="color:var(--sky);font-size:14px">🧩 부수부터 익히기 ▶</a><div id="stNoSnd" class="sub" style="color:var(--gold)" hidden>🔇 이 단계 소리는 아직 준비 중이에요 · 글로 진행해요</div>`;
+ $('stInfo').innerHTML=`새 글자 <b>${RD.cs.length}자</b>${RD.prev.length?` · 앞 쌍 다시 보기 ${RD.prev.length}문제`:''} · 약 2분<br><span class="sub">앞 쌍 ${dr.am?'✓':'○'} · 뒤 쌍 ${dr.pm?'✓':'○'} · 지금까지 ${Object.values(REC.c).filter(r=>r.s>=1).length}/1000자 · 소리를 켜 주세요</span><br><a href="bushu.html" style="color:var(--sky);font-size:14px">🧩 부수부터 익히기 ▶</a><div id="stNoSnd" class="sub" style="color:var(--gold)" hidden>🔇 이 단계 소리는 아직 준비 중이에요 · 글로 진행해요</div>`;
  if(!SHOT){const c=RD.cs[0];fetch(audioOf(c),{method:'HEAD',cache:'no-cache'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{const e=$('stNoSnd');if(e)e.hidden=false})}}   // 12-10 사용자 「소리가 안 나는 게 있어」 — 소리 파일이 아직 없는 단계(29~)는 알려 줌
 
 // ── 진행
-const needT=c=>RD.t2.has(c)?[2]:[1];
+const needT=c=>[RD.t2.has(c)?2:1,...(RD.jt.has(c)?[RD.jt.get(c)]:[])];   // 한국 훈음 먼저 · 일본어 다음
 const nextT=c=>needT(c).find(t=>!(G.P[c.id]||[]).includes(t));
 function remainQ(){let n=0;for(const c of RD.cs){if(G.learned.includes(c)||G.out.has(c))continue;n+=needT(c).filter(t=>!(G.P[c.id]||[]).includes(t)).length}return n+G.retry.length}
 function pickNext(){
@@ -274,10 +278,13 @@ function card(c,i,n){
   show('card');$('cHead').textContent=`만나기 ${i}/${n}`;$('cK').textContent=c.k;$('cHE').textContent=he(c);
   const st=heStd(c),ev=c.eum_in_verse&&c.eum_in_verse!==c.eum?`구절에서는 「${c.eum_in_verse}」`:'';$('cStd').textContent=[st?`대표 훈: ${st}`:'',ev].filter(Boolean).join(' · ');$('cStd').hidden=!(st||ev);
   const kw=(c.ko_words||[])[0];$('cKw').innerHTML=kw?`${esc(kw.w)} <span class="hj">${esc(kw.han)}</span>`:'';$('cKw').hidden=!kw;
-  const ja=c.ja||{},on=jaOn(c),kun=jaKun(c);$('cJa').innerHTML=on||kun?`일본어 <span class="jpf">${esc([on,kun].filter(Boolean).join(' / '))}</span>`+(ja.form&&ja.form!==c.k?` · 일본 글자 <span class="jpf">${esc(ja.form)}</span>`:''):'';$('cJa').hidden=!(on||kun);
+  const ja=c.ja||{},on=jaOn(c),kun=jaKun(c),jw=jaW(c);   // h7 사용자 「일본어 음독과 뜻도」 — 음독 · 훈독(일본 뜻 읽기) · 일본 낱말과 뜻을 줄마다
+  $('cJa').innerHTML=[on?`<div><span class="lb">일본 음독</span><span class="jpf on">${esc(on)}</span>${ja.form&&ja.form!==c.k?` <span class="lb">일본 글자</span><span class="jpf">${esc(ja.form)}</span>`:''}</div>`:'',
+   kun?`<div><span class="lb">일본 훈독(뜻)</span><span class="jpf">${esc(kun)}</span></div>`:'',
+   jw?`<div><span class="lb">일본 낱말</span><span class="jpf">${esc(jw.jp)}</span> <span class="jpf lb">${esc(jw.kana||'')}</span> = ${esc(jw.ko)}</div>`:''].join('');$('cJa').hidden=!(on||kun||jw);
   let d=false;const next=()=>{if(d)return;d=true;$('cGo').onclick=null;$('cBody').onclick=null;res()};
   $('cSnd').onclick=e=>{e.stopPropagation();say(c)};$('cGo').onclick=next;$('cBody').onclick=()=>{if(!SHOT)next()};
-  if(!SHOT)afterFirst(c,()=>setTimeout(next,500))})}
+  if(!SHOT)afterFirst(c,()=>setTimeout(next,1500))})}   // h7 일본어 줄이 늘어 읽을 틈 0.5 → 1.5초(탭하면 바로)
 
 // ── 고르기 문제: 1 글자→훈음 · 2 훈음 소리(+글)→글자 · 5 덤 한국 한자어 · 6 덤 일본 음독 짐작
 function distinct(list,bad,n){const out=[],seen=new Set(bad);for(const x of list){if(x==null||x==='')continue;if(seen.has(x))continue;seen.add(x);out.push(x);if(out.length>=n)break}return out}
@@ -290,10 +297,12 @@ function options(c,t){
  else if(t===5){const kw=c.ko_words[0];ans=kw.w;const mine=new Set(c.ko_words.map(w=>w.w));
   dis=distinct(shuffle(D.chars.filter(x=>x!==c)).flatMap(x=>x.ko_words||[]).filter(w=>!String(w.han).includes(c.k)&&!mine.has(w.w)).map(w=>w.w),[ans],3)}
  else if(t===6){ans=jaOn(c);const me=onSet(c);dis=distinct(day.filter(x=>![...onSet(x)].some(o=>me.has(o))).map(jaOn),[ans],3)}   // 음독이 겹치는 글자(黃·荒·洪 = コウ)는 서로의 오답에서 뺌
+ else if(t===7){ans=jaW(c).ko;   // 오답 = 이 단계 다른 글자들의 일본 낱말 뜻
+  dis=distinct([...day.map(jaW).filter(Boolean).map(w=>w.ko),...day.flatMap(x=>x.ko_words||[]).map(w=>w.w)],[ans],3)}   // 낱말이 적은 단계(63)는 다른 글자의 한국어 낱말로 채움
  const o=shuffle([ans,...dis]);
  const p2=G.pos.slice(-2);if(p2.length===2&&p2[0]===p2[1]&&o.indexOf(ans)===p2[0]&&o.length>1){const i=o.indexOf(ans),j=(i+1)%o.length;[o[i],o[j]]=[o[j],o[i]]}
  G.pos.push(o.indexOf(ans));return {ans,opts:o,grid}}
-const TN={1:'글자 보고 훈음',2:'훈음 듣고 글자',5:'덤 · 이 글자가 든 한국어 낱말',6:'덤 · 일본어 음독 짐작'};
+const TN={1:'글자 보고 훈음',2:'훈음 듣고 글자',5:'덤 · 이 글자가 든 한국어 낱말',6:'일본 음독 고르기',7:'일본 낱말 뜻 고르기'};
 function topBar(ok,barId,comboId){
  const rem=remainQ()+(G.met?0:RD.og.length),tot=G.done+rem;$(barId).style.width=(tot?Math.min(100,G.done/tot*100):0)+'%';
  if(ok){const b=$(barId);b.classList.remove('glow');void b.offsetWidth;b.classList.add('glow')}
@@ -311,7 +320,8 @@ function ask(c,t,meta){
   if(t===1){main.textContent=c.k;sub.textContent='한국 훈음은?'}
   else if(t===2){main.className='ko';main.textContent=he(c);sub.textContent='어느 글자예요?'}
   else if(t===5){main.textContent=c.k;sub.textContent=`${he(c)} · 이 글자가 든 한국어 낱말은?`}
-  else if(t===6){main.textContent=c.k;sub.innerHTML=`${esc(he(c))} · 받침 규칙으로 일본 음독을 짐작해요`}
+  else if(t===6){main.textContent=c.k;sub.innerHTML=`${esc(he(c))} · 일본 음독은?`}
+  else if(t===7){const w=jaW(c);main.className='jpf jw';main.textContent=w.jp;sub.innerHTML=`<span class="jpf">${esc(w.kana||'')}</span> · ${esc(c.k)} ${esc(he(c))} · 뜻은?`}
   const box=$('opts');box.innerHTML='';box.className=O.grid?'grid hj':'';
   const bs=O.opts.map(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x;if(t===6)b.classList.add('jpf');b.disabled=true;box.appendChild(b);return b});
   const cur={c:c.id,t,ans:O.ans,opts:O.opts,re:!!meta.re,fast:!!meta.fast,bonus:!!meta.bonus};window.HG.cur=cur;
@@ -391,7 +401,8 @@ function shotScene(s){
  document.body.classList.add('still');RD=buildRound();G=newStats();const c=RD.cs[0];
  if(s==='listen')return listen(RD.gus[0]);if(s==='card')return card(RD.cs[1],2,8);
  if(s==='q1')return ask(c,1,{});if(s==='q2')return ask(RD.cs[2],2,{});if(s==='order')return order(RD.gus[0]);
- if(s==='bonus')return ask(RD.cs.find(bonusOK)||c,PART==='am'?5:6,{bonus:true});
+ if(s==='bonus')return ask(RD.cs.find(bonusOK)||c,5,{bonus:true});
+ if(s==='q6')return ask(RD.cs.find(x=>jaOn(x))||c,6,{});if(s==='q7')return ask(RD.cs.find(x=>jaW(x))||c,7,{});   // h7 일본어 문제 장면
  if(s==='result'){for(const x of RD.cs.slice(0,7))REC.c[x.id]={s:1,at:today()};G.learned=RD.cs.slice(0,7);G.first=9;G.firstOk=8;G.orderOk=1;G.maxStreak=6;REC.days[DAY]={am:today()};return showResult()}
  openStart()}
 
