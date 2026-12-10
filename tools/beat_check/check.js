@@ -77,7 +77,8 @@ async function smoke(br, pg) {
   const ctx = await br.newContext(ctxOpt(390, 844, true)); const p = await ctx.newPage(); const errs = watchErrors(p); const f = [];
   await p.goto(URL_(pg)); await p.waitForTimeout(1200);
   // 설치 때 받기(5.8MB · 91개)를 11쪽이 한꺼번에 하면 바쁜 기계에선 5~7초 걸림(12-05 재어 봄) → 15초까지 기다림
-  const sw = await p.evaluate(() => Promise.race([navigator.serviceWorker ? navigator.serviceWorker.ready.then(r => r.active ? r.active.state : 'none') : 'none', new Promise(r => setTimeout(() => r('none'), 15000))]));
+  // 12-10 45초로: 설치 목록이 438개(9.3MB · 천자문 자료)로 늘어 여러 세션이 함께 점검을 돌리면 15초 안에 다 못 받음(sw=none · 게임 문제 아님 · 다 받으면 붙음)
+  const sw = await p.evaluate(() => Promise.race([navigator.serviceWorker ? navigator.serviceWorker.ready.then(r => r.active ? r.active.state : 'none') : 'none', new Promise(r => setTimeout(() => r('none'), 45000))]));
   const w = await p.evaluate(() => document.documentElement.scrollWidth);
   if (w > 390) f.push(`가로 넘침 ${w}>390`);
   if (pg.sw && sw === 'none') f.push('서비스 워커 안 붙음');
