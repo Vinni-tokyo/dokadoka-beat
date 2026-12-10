@@ -160,7 +160,7 @@ function showHumSel(){document.querySelectorAll('#humsel button').forEach(b=>{b.
 document.querySelectorAll('#humsel button').forEach(b=>b.onclick=()=>{tapOnly=b.dataset.v==='1';LS.set('taponly',tapOnly);showHumSel()});showHumSel();
 $('nohum').onclick=()=>{noHum=!noHum;LS.set('nohum',noHum);showNoHum();loadList()};showNoHum();
 
-let zhFont=0;function needZh(){if(zhFont)return;zhFont=1;const k=document.createElement('link');k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@600;700&display=swap';document.head.appendChild(k)}
+let zhFont=0;function needZh(){if(zhFont)return;zhFont=1;const k=document.createElement('link');k.rel='stylesheet';k.href='fonts/notosanssc.css';document.head.appendChild(k)}
 async function loadList(){
   const box=$('songs'),best=LS.get('best',{});
   $('todayn').textContent=today();   // [talk] 모든 판 합계

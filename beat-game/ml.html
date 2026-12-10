@@ -3,8 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache"><meta http-equiv="Pragma" content="no-cache">
 <title>도카도카 비트 · 다국어 샘플</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link href="fonts/dotgothic16.css" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d1624"><link rel="apple-touch-icon" href="art/icons/icon-maskable-512.png"><script src="pwa.js?v=1" defer></script>
 <style>
 /* 화면 명세 SCREENS_v1 (390×844 세로 · 왼손 엄지) · 손맛 FEEL_SPEC_v1 */
@@ -517,7 +516,7 @@ const chipN=(c,l)=>SONGS.filter(x=>langOf(x)===LANG&&catOf(x)===c&&lvOf(x)===l).
 function pickTabs(){for(const b of $('langs').children)b.classList.toggle('on',b.dataset.g===LANG);for(const b of $('cats').children)b.classList.toggle('on',b.dataset.c===pickF.c);for(const b of $('lvls').children){b.classList.toggle('on',b.dataset.l===pickF.l);b.innerHTML=b.dataset.l+' <small>· '+chipN(pickF.c,b.dataset.l)+'</small>'}}
 // [ml] 언어 바꾸기: 레벨 칩 다시 · 그 언어의 고르기 칸·마지막 곡 · 없으면 곡이 있는 첫 칸
 function mkLvls(){const e=$('lvls');e.innerHTML='';for(const l of LVL_ORDER){const b=document.createElement('button');b.dataset.l=l;b.textContent=l;b.onclick=()=>setPickF('l',l);e.appendChild(b)}}
-let zhFont=0;function needZh(){if(zhFont||LANG!=='zh')return;zhFont=1;const k=document.createElement('link');k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family=Noto+Sans+SC&display=swap';document.head.appendChild(k)}   // 중국어를 고를 때만 읽음(일본어 화면은 그대로)
+let zhFont=0;function needZh(){if(zhFont||LANG!=='zh')return;zhFont=1;const k=document.createElement('link');k.rel='stylesheet';k.href='fonts/notosanssc.css';document.head.appendChild(k)}   // 중국어를 고를 때만 읽음(일본어 화면은 그대로)
 function setLang(g){if(!LVLS[g])return;if(g!==LANG&&S()&&langOf(S())===LANG)LS.set(lastKey(),S().id);LANG=g;if(LS.get('dkbeat.ml.lang',null)!==g)LS.set('dkbeat.ml.lang',g);LVL_ORDER=LVLS[g];needZh();mkLvls();
  pickF=Object.assign({c:'situation',l:LVL_ORDER[0]},LS.get(pfKey(),{}));if(!LVL_ORDER.includes(pickF.l))pickF.l=LVL_ORDER[0];
  const li=SONGS.findIndex(x=>x.id===LS.get(lastKey(),null)&&langOf(x)===g);if(li>=0){si=li;followSong()}
