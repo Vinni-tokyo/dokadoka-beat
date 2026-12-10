@@ -1205,14 +1205,14 @@ function frogSnd(kind){if(!actx||SHOT||!playing)return;const at=actx.currentTime
  o.connect(f).connect(gg).connect(sfxBus);o.start(t);lf.start(t);o.stop(t+.62);lf.stop(t+.62)}catch(e){}}
 // 누름이 개구리 창 안이면(진짜 공은 근처에 없게 놓았음) = 개구리 실수: 콤보만 끊김(♥·반복 수·점수 그대로 · 연타로 안 셈)
 function frogPress(t){const F=FS.rally.frog,f=FROGS.find(x=>!x.hit&&!x.pass&&Math.abs(t-x.T)<=F.win);if(!f)return false;const p=frogPos(f,Math.min(tVis()+BL(),f.T+F.win));
- f.hit=fxT;f.hx=p.x;f.hy=p.y;combo=0;fever=0;FME.sup=fxT;vib([20,40,20]);frogSnd('aah');if(window.FROGLOG)FROGLOG.push({k:'hit',t,T:f.T,combo});return true}
+ f.hit=fxT;f.hx=p.x;f.hy=p.y;combo=0;fever=0;FME.sup=fxT;vib([20,40,20]);frogSnd('aah');if(WU)wuEv('frog',0);if(window.FROGLOG)FROGLOG.push({k:'hit',t,T:f.T,combo});return true}
 function frogDraw(s,tvb,live){const F=FS.rally.frog;if(live&&FROGN!==notes){FROGN=notes;FROGS=frogBuild(s)}
  for(const f of FROGS){if(f.gone)continue;const B=s.B;if(!f.hit&&tvb<f.T-F.in*B-.05)continue;if(!FROGG&&!f.hit&&live)FROGG={t0:tvb};
   if(f.hit!=null){const u=(fxT-f.hit)/F.fly[0];if(u>=1){f.gone=1;continue}const D=DEEP()?FG.deep:null,tx=D?D.vx:f.hx-f.sg*20*FS.S,ty=D?D.fy-14*FS.S*D.sc:f.hy-12*FS.S,
     x=f.hx+(tx-f.hx)*u,y=f.hy+(ty-f.hy)*u-F.fly[1]*FS.S*4*u*(1-u),sc=1-(D?.7:.45)*u;   /* 빙글빙글 날아감(뒷다리 쭉 뻗은 채 · 작아지며) + 별·하트 반짝 */
    if(!RED&&Math.random()<.35)fx.push({x:x+(Math.random()-.5)*12,y:y+(Math.random()-.5)*12,vx:(Math.random()-.5)*.8,vy:-.4,life:16,c:['#ffe066','#ff9ab0','#ffffff'][Math.floor(Math.random()*3)]});
    fFrog(x,y,1,-f.sg,{rot:RED?0:u*F.fly[2]*6.2832*-f.sg,sc,a:u>.8?(1-u)/.2:1});continue}
-  if(!f.pass&&tvb>f.T+F.win){f.pass=1;frogSnd('gaegul');if(window.FROGLOG)FROGLOG.push({k:'pass',T:f.T,combo})}
+  if(!f.pass&&tvb>f.T+F.win){f.pass=1;frogSnd('gaegul');if(WU)wuEv('frog',1);if(window.FROGLOG)FROGLOG.push({k:'pass',T:f.T,combo})}
   const p=frogPos(f,tvb);if(p.x<-30||p.x>FG.Wd+30){if(f.pass)f.gone=1;continue}
   if(f.lc!==p.c){if(f.lc!=null&&!RED)for(const v of [-1,0,1])fx.push({x:p.x+v*5,y:FG.GY-2,vx:v*.6,vy:-.5,life:12,c:'#fff4e0'});f.lc=p.c}   // 착지마다 먼지
   g.fillStyle='rgba(20,10,30,.22)';g.fillRect(Math.round(p.x)-8,FG.GY,16,2);fFrog(p.x,p.y+1,p.fm,p.dir)}}
@@ -1709,7 +1709,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st60';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st61';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -2933,7 +2933,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
  if(!$('playv').hidden){const f=info(s),lp=call&&s.lp||null,fl=lp?info(lp):f,cur=call?(lp?chunkIn(lp.chunks,k):chunkOf(k)):resp?chunkOf(k):-1,ci=!s.duo&&live&&sNow()<s.intro*B?Math.max(1,Math.min(s.intro,Math.ceil(s.intro-sNow()/B))):0;   // [12-06 대화] 듣기 표현이 따로(lp) 있으면 말풍선은 그쪽 덩어리 · [12-07 v5] 대화 곡은 카운트인 숫자 없음(마디 0 = 들어가기 · 소리에도 카운트 없음)
    const pSpk=lp?lp.speaker==='partner':s.__f1||s.turn==='partner',bk=(lp?'L':'')+cur;if(faceOn())faceBub(call,resp,cur,f,fl,pSpk,s);else{$('bubN').style.display=call?'block':'none';$('bubN').classList.toggle('partner',!!call&&pSpk);if(call&&$('bubN').dataset.c!==bk){const c=fl.chunks[cur]||{};$('bubN').innerHTML=esc(c.text)+(c.ko_sound?'<small>'+esc(c.ko_sound)+'</small>':'');$('bubN').dataset.c=bk;clampBub()}if(!call)$('bubN').dataset.c='';}
    if(s.lp)laneText(lp?lp:s);{const sy=resp&&s.__say?s.__say[s.pc]||[]:[];[...$('lchunks').children].forEach((e,i)=>{e.classList.toggle('lit',i===cur);e.classList.toggle('say',sy.includes(i))})}$('lchunks').classList.toggle('late',inPlay&&(s.duo?s.act===2:nb>=s.cyc*s.P));   // [12-06 대화 ③] 대화 곡은 본번(2막)부터 읽기 숨김   // [12-06 대화] 2막: 듣기 마디 = 상대 말 띠(소리 따라 덩어리 켜짐) · 치기 마디 = 내 말 띠 · [12-05 사용자] 뒤 절반부터 칸의 한글 읽기 숨김(fa0bf56 에서 주석에 묻혔던 것 복구)
-   {const rn=sg?{1:'연습',2:'본번',3:'역할 바꾸기'}[sg.round]||(s.act===2?(s.tapFirst?'역할 바꾸기':'본번'):'연습'):'',sl=x=>String(x).replace(/\s*[（(][^)）]*[)）]\s*/g,'').trim()||x,tg=s.prac?(en()?'Practice':'연습장'):s.__f1?(faceOn()?(call?s.__fnm+' 듣기':resp?'따라 치기':''):''):s.duo?(faceOn()?(call?sl(sg.listen_label||'상대')+' 듣기':resp?sl(sg.tap_label||'내 말')+' 치기':rn):call?rn+' · '+(sg.listen_label||'상대')+' 듣기':resp?rn+' · '+(sg.tap_label||'내 말')+' 치기':rn):'';   /* [st43] 마주 보기 = 짧은 꼬리표(「A 치기」) */if($('mean').dataset.tag!==tg){$('mean').dataset.tag=tg;fitLane()}}   // [12-06 대화 ③] 뜻 줄 앞 이름표 = 막 · 누구 말(A(남자)/B(여자)) · 듣기/치기
+   {const rn=sg?{1:'연습',2:'본번',3:'역할 바꾸기'}[sg.round]||(s.act===2?(s.tapFirst?'역할 바꾸기':'본번'):'연습'):'',sl=x=>String(x).replace(/\s*[（(][^)）]*[)）]\s*/g,'').trim()||x,tg=s.prac?(WU?(en()?'Warm-up':'손 풀기'):en()?'Practice':'연습장'):s.__f1?(faceOn()?(call?s.__fnm+' 듣기':resp?'따라 치기':''):''):s.duo?(faceOn()?(call?sl(sg.listen_label||'상대')+' 듣기':resp?sl(sg.tap_label||'내 말')+' 치기':rn):call?rn+' · '+(sg.listen_label||'상대')+' 듣기':resp?rn+' · '+(sg.tap_label||'내 말')+' 치기':rn):'';   /* [st43] 마주 보기 = 짧은 꼬리표(「A 치기」) */if($('mean').dataset.tag!==tg){$('mean').dataset.tag=tg;fitLane()}}   // [12-06 대화 ③] 뜻 줄 앞 이름표 = 막 · 누구 말(A(남자)/B(여자)) · 듣기/치기
    // [12-07 v5] 안내 마디 덮개 삭제(사용자 「안내 가이드 자체를 없애도 되겠다」) · 묶음(기·승·전·결)의 첫 듣기 마디에 들어갈 때만 「👂 듣기」 띠
    {const pk=inSeg?SA?s.pc+(call?'c':'r'):'p':'';
     if(pk!==lastPk){lastPk=pk;const first=sg&&(s.pc===0||(s.segs[s.pc-1]||{}).block!==sg.block);if(s.duo&&live&&inSeg&&first&&call&&!faceOn()){$('fev').textContent='👂 듣기';bannerS={t:fxT}}   /* 마주 보기는 말풍선·몸짓이 「누가 말하나」를 보여 주므로 큰 띠를 안 띄움(말풍선 자리와 겹침) */}}
@@ -2980,6 +2980,7 @@ if(HC.on)requestAnimationFrame(hcDraw);
 function hcInit(){if(!HC.on)return false;try{history.replaceState(null,'',location.pathname+'?from=home')}catch(e){}   /* 뒤로 가기·새로 고침으로 다시 와도 판이 저절로 또 시작되지 않게 꼬리(go·cal·tab)는 지움 */
  if(HC.go&&HQ.get('due')==='1'&&dueNow().L.length){const t0=jTarget();mSel=t0?{ch:t0.ch,k:t0.k}:null;mOpen=t0?t0.ch:NCH-1;hcGate(()=>jDueStart());return true}   // [개인 여정] 홈 「다시 들를 곳」 → go=1&due=1 · 없으면 아래 W1(다음 판)
  const t=HC.go?jTarget():null;
+ if(t&&t.kind!=='boss'&&wuNeed()){const lg=HQ.get('lang');location.replace('stage.html?practice=1&warm=go'+(lg?'&lang='+lg:''));return true}   // [st61] 처음 사람의 첫 판 전 손 풀기(막은 닫힌 채 넘어감)
  if(t){mSel={ch:t.ch,k:t.k};mOpen=t.ch;hcGate(()=>{if(t.kind==='boss')openBossIn(t.ch,false);else jStart(t.ch,t.k,false)});return true}   // W1: 지도 「▶ 시작 / 이어 가기 / 보스 도전」과 같은 길
  if(HC.go||HC.map){jMap();hcOpen();return true}   // W3: 저장된 탭과 상관없이 지도 · 여정을 다 끝냈으면(go) 지도
  hcOpen();return false}
@@ -2988,6 +2989,16 @@ function pickOpen(id){const PQ=(/[?&]play=(face|classic)(&|$)/.exec(location.sea
 // ── [st57] 연습장(?practice=1 · 사용자 「방향 이동 파워샷 등을 연습 전용 공간 · 공을 고를 수 있게」): move=1 의 모든 것 + 곡·대사·말풍선 없음 · 반주 = 킥·하이햇 한 마디 고리(AudioBuffer loop · 시계는 그대로 AudioContext)
 //  랠리 = 한 마디 치기 + 한 마디 쉼(상대가 받고 다시 서브) · 공 종류는 고른 것 중 랠리마다 섞음 · 끝없이 이어짐(앞으로 몇 마디씩 덧붙임) · 기록·등급·도장·여정 기억에는 손대지 않음
 const PRC={k:{n:1,fire:0,pop:0,chance:0,frog:0,crit:0},dir:'mix',bpm:100,sp:'mix',pw:0,h:12345,errs:[],fire1:0};
+// [st61] 첫 판 손 풀기: 연습장 엔진 그대로 3단계(링에 맞춰 탭 · 불꽃볼 꾹 모아 → 닿을 때 떼 · 개구리 피하기) · 단계마다 3번 성공 → 다음 · 3번 실패해도 그냥 다음 · 건너뛰기
+//  warm=go = 홈 「▶」 첫 판(여정 기록 없는 처음 사람) → 끝나면 그 판으로 · warm=1 = 연습장 「손 풀기」 칩에서 다시 · 한 번 본 뒤 깃발 dkbeat.warm(여정 기록·mem.js 는 안 건드림)
+const WUQ=(/[?&]warm=(1|go)(&|$)/.exec(location.search)||[])[1]||null;let WU=PRAC&&WUQ?{st:0,ok:0,bad:0,done:0}:null;
+const WUS=[{k:'n',t:['1/3 · 공이 링에 닿을 때 탭!','1/3 · Tap on the ring!']},{k:'fire',t:['2/3 · 불꽃볼 꾹 → 닿을 때 떼!','2/3 · Hold… release on the ring!']},{k:'frog',t:['3/3 · 개구리는 치지 마세요!',"3/3 · Don't hit the frog!"]}];
+function wuNeed(){if(LS.get('dkbeat.warm',0))return false;if(Object.keys(J.done||{}).length){LS.set('dkbeat.warm',1);return false}return true}   // 여정을 이미 해 본 사람은 안 보임(깃발만 세움)
+function wuSet(){const k=WUS[WU.st].k;PRK.forEach(x=>PRC.k[x]=x===k?1:0);PRC.sp='lob';PRC.pw=0;PRC.dir='mix';if(k==='fire')PRC.fire1=1}   // 느린 공 · 고른 것만
+function wuEv(k,ok){if(!WU||WU.done||WUS[WU.st].k!==k)return;if(ok)WU.ok++;else WU.bad++;if(WU.ok>=3||WU.bad>=3){WU.st++;WU.ok=WU.bad=0;if(WU.st>=WUS.length){wuEnd();return}wuSet();prChange()}prStats()}
+function wuEnd(){if(!WU||WU.done)return;WU.done=1;LS.set('dkbeat.warm',1);prStats();const lg=(/[?&](lang=[a-z]+)/.exec(location.search)||[])[1];
+ if(WUQ==='go'){setTimeout(()=>location.replace('stage.html?go=1&from=home'+(lg?'&'+lg:'')),1200);return}
+ setTimeout(()=>{WU=null;PRK.forEach(x=>PRC.k[x]=x==='n'?1:0);PRC.sp='mix';prChange();const b=$('prBar');if(b)b.remove();prUI();prStats()},1200)}   // 연습장에서 다시 본 손 풀기 → 끝나면 보통 연습장
 const PRK=['n','fire','pop','chance','frog','crit'],PRN={n:['일반볼','Normal'],fire:['불꽃볼','Fire'],pop:['연타','Rapid'],chance:['찬스 공','Chance'],frog:['개구리 미끼','Frog'],crit:['자연 친구','Critter']},
  PRD={l:['← 왼쪽','← Left'],c:['가운데','Center'],r:['오른쪽 →','Right →'],mix:['섞기','Mix']},PRB={80:['느림','Slow'],100:['보통','Mid'],130:['빠름','Fast']},PRS={mix:['섞기','Mix'],lob:['느린 공','Slow'],mid:['보통','Mid'],drive:['빠른 공','Fast']};   // [st58] 박 빠르기(Tempo) ≠ 공 빠르기(Shot speed)
 const prRnd=()=>(PRC.h=(Math.imul(PRC.h,1103515245)+12345)>>>0)/4294967296;
@@ -3020,20 +3031,21 @@ function prChange(){const s=S();if(!s||!s.prac)return;if(!playing){SONGS[si]=prS
  for(let i=FROGS.length-1;i>=0;i--)if(FROGS[i].T>=tc)FROGS.splice(i,1);for(let i=CRS.length-1;i>=0;i--)if(CRS[i].T0>=tc)CRS.splice(i,1);
  s.segs.length=cut;for(let i=0;i<3;i++)s.segs.push(prRally(s,cut+i));prNotes(s,cut);prDeco(s,cut)}
 function prJudge(n,j,t){if(!S()||!S().prac)return;const E=en(),e=prErr(),d=Math.round((t-n.t)*1000);   // 오차 숫자(+ 늦게 · − 일찍 · 불꽃볼 = 떼는 때) · 최근 10타
- PRC.errs.push({j,d:j==='miss'?null:d});if(PRC.errs.length>10)PRC.errs.shift();
+ PRC.errs.push({j,d:j==='miss'?null:d});if(WU){const g=S().segs[n.c],ok=j==='perfect'||j==='good';if(g&&g.prk==='n'&&n.type==='tap')wuEv('n',ok);if(g&&g.prk==='fire'&&n.type==='hold')wuEv('fire',ok)}if(PRC.errs.length>10)PRC.errs.shift();
  if(j==='miss'){e.textContent='';}else e.textContent=d===0?'±0ms':d>0?`+${d}ms ${E?'late':'늦게'}`:`−${-d}ms ${E?'early':'일찍'}`;e.style.color=j==='perfect'?'#ffe066':j==='good'?'#9be7ff':'#e7a0b4';e.dataset.t=fxT;prStats()}
 function prErr(){let e=$('prErr');if(!e){e=document.createElement('div');e.id='prErr';$('stage').appendChild(e)}return e}
-function prStats(){const L=PRC.errs,h=L.filter(x=>x.d!=null),av=h.length?Math.round(h.reduce((a,x)=>a+x.d,0)/h.length):null,pf=L.filter(x=>x.j==='perfect').length,E=en(),m=$('mean');
+function prStats(){if(WU){const m=$('mean'),E=en();m.textContent=WU.done?(E?'Warm-up done!':'손 풀기 끝!')+(WUQ==='go'?(E?' Off you go →':' 이제 여정으로 →'):''):'●'.repeat(WU.ok)+'○'.repeat(3-WU.ok)+' '+WUS[WU.st].t[E?1:0];fitLane();return}const L=PRC.errs,h=L.filter(x=>x.d!=null),av=h.length?Math.round(h.reduce((a,x)=>a+x.d,0)/h.length):null,pf=L.filter(x=>x.j==='perfect').length,E=en(),m=$('mean');
  m.textContent=L.length?`${E?'Last 10':'최근 10타'} ${E?'avg':'평균'} ${av==null?'-':(av>0?'+':av<0?'−':'±')+Math.abs(av)+'ms'} · PERFECT ${pf}/${L.length}`:(E?'Pick balls below · tap to hit':'아래에서 공을 고르고 · 박에 맞춰 치기');fitLane()}
 function prDraw(){{const q=$('fpw'),b=$('prBar');if(q&&b&&!FG.land){const r=q.getBoundingClientRect(),rb=b.getBoundingClientRect();if(r.height&&r.bottom>rb.top-2)q.style.top=Math.round(parseFloat(q.style.top||0)-(r.bottom-rb.top+4))+'px'}}   // 파워볼·개구리 안내 줄이 칩 줄에 닿으면 위로
  const e=$('prErr');if(!e||!e.dataset.t)return;const u=fxT-(+e.dataset.t);e.style.opacity=u<.8?1:Math.max(0,1-(u-.8)/.3);let T=Math.round((FG.band||0)+6);const q=$('fpw'),st=$('stage').getBoundingClientRect();if(q&&+getComputedStyle(q).opacity>0){const r=q.getBoundingClientRect();if(r.bottom>st.top+T&&r.top<st.top+T+24)T=Math.round(r.bottom-st.top+4)}e.style.left=Math.round(FG.W/2)+'px';e.style.top=T+'px'}   // 위 띠 바로 아래 가운데(판정 글·점수 튐과 자리를 나눔)
 function prUI(){if($('prBar'))return;const E=en(),b=document.createElement('div');b.id='prBar';
  const chip=(g,k,t,on)=>`<button class="prc${on?' on':''}" data-g="${g}" data-k="${k}">${t}</button>`;
- b.innerHTML=`<div class="r">${PRK.map(k=>chip('b',k,PRN[k][E?1:0],PRC.k[k])).join('')}</div><div class="r">${chip('d','d','',1)}${chip('s','s','',1)}${chip('v','v','',1)}${chip('p','pw',E?'Charge drill':'파워샷 연습',PRC.pw)}</div>`;
+ b.innerHTML=WU?`<div class="r">${chip('w','skip',E?'Skip':'건너뛰기',0)}</div>`:`<div class="r">${PRK.map(k=>chip('b',k,PRN[k][E?1:0],PRC.k[k])).join('')}</div><div class="r">${chip('d','d','',1)}${chip('s','s','',1)}${chip('v','v','',1)}${chip('p','pw',E?'Charge drill':'파워샷 연습',PRC.pw)}${chip('w','wu',E?'Warm-up':'손 풀기',0)}</div>`;   // [st61] 손 풀기 중엔 건너뛰기 하나만 · 보통 땐 「손 풀기」 다시 보기
  b.addEventListener('pointerdown',e=>e.stopPropagation());
  b.onclick=e=>{const c=e.target.closest('.prc');if(!c)return;e.stopPropagation();const g=c.dataset.g,k=c.dataset.k;
   if(g==='b'){const v=!PRC.k[k];if(!v&&PRK.filter(x=>PRC.k[x]).length<=1)return;PRC.k[k]=v?1:0;if(k==='fire'&&v)PRC.fire1=1;prChange()}   // 적어도 하나는 켜 둠
   else if(g==='d'){const L=Object.keys(PRD);PRC.dir=L[(L.indexOf(PRC.dir)+1)%L.length];DKS={}}   // 누를 때마다 왼쪽 → 가운데 → 오른쪽 → 섞기
+  else if(g==='w'){if(WU)wuEnd();else{const q=new URLSearchParams(location.search);q.set('warm','1');location.href='stage.html?'+q}return}
   else if(g==='p'){PRC.pw=PRC.pw?0:1;prChange()}
   else if(g==='v'){const L=Object.keys(PRS);PRC.sp=L[(L.indexOf(PRC.sp)+1)%L.length];prChange()}   // [st58] 섞기 → 느린 공 → 보통 → 빠른 공
   else if(g==='s'){const L=Object.keys(PRB).map(Number);PRC.bpm=L[(L.indexOf(PRC.bpm)+1)%L.length];const was=playing;if(playing)stopSong();SONGS[si]=prSong();if(was)start()}
@@ -3041,7 +3053,7 @@ function prUI(){if($('prBar'))return;const E=en(),b=document.createElement('div'
  $('playv').appendChild(b);prChips()}
 function prChips(){const b=$('prBar'),E=en();if(!b)return;b.querySelectorAll('.prc').forEach(x=>{const G=x.dataset.g,K=x.dataset.k;x.classList.toggle('on',G==='b'?!!PRC.k[K]:G==='p'?!!PRC.pw:false);if(G==='b'&&(K==='frog'||K==='crit'))x.innerHTML=PRN[K][E?1:0]+(PRC.k[K]&&!PRC.k.n?`<small class="prw">${E?'with Normal':'일반볼과 함께'}</small>`:'');   // [st59] 개구리·자연 친구는 공이 아님 → 일반볼을 끄고 켜면 일반볼 랠리 위에 나옴을 칩에 적음
   if(G==='d')x.textContent=(E?'Aim lane: ':'방향 ')+PRD[PRC.dir][E?1:0];if(G==='s')x.textContent=(E?'Tempo ':'박 빠르기 ')+PRB[PRC.bpm][E?1:0]+' '+PRC.bpm;if(G==='v')x.textContent=(E?'Shot speed ':'공 빠르기 ')+PRS[PRC.sp][E?1:0]})}
-function prBoot(){{const m=/practice_(lob|drive)/.exec(SHOTQ||'');if(m)PRC.sp=m[1]}SONGS.push(prSong());si=SONGS.length-1;$('playv').classList.add('prac');prUI()}
+function prBoot(){{const m=/practice_(lob|drive)/.exec(SHOTQ||'');if(m)PRC.sp=m[1]}if(WU)wuSet();SONGS.push(prSong());si=SONGS.length-1;$('playv').classList.add('prac');prUI()}
 // ════════ 시작 ════════
 // [여정 N4~N1] 지도 5 + 보스 5 를 한 번에(없는 지역의 파일은 null → 그 지역은 칩에 안 나옴) · 지도 이름: N5 = journey_map.json · 그 외 journey_map_<lv>.json · 보스 = journey_audio/boss_<lv>.json
 const JMAP_FILES=REGIONS.map(r=>r==='N5'?'journey_map.json':`journey_map_${RLV(r)}.json`),BOSS_FILES=REGIONS.map(r=>`journey_audio/boss_${RLV(r)}.json`);
