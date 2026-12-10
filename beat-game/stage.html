@@ -455,6 +455,43 @@ html{background:#1d1624}
 @keyframes hcBlink{0%{opacity:1}50%{opacity:.4}100%{opacity:1}}
 /* [홈 W6] 결과 화면 「⌂ 홈」(48px 이상 · 옆 버튼보다 좁게) */
 button.hHome{flex:none!important;min-height:48px;padding:0 10px;font-size:16px!important;white-space:nowrap}#cGo small{white-space:nowrap}
+
+/* [st64] 여정 지도 = 「말 수첩」: 바탕 밤 보라 그대로 · 종이 #f3e4c4 · 쪽 그림자 #e6d2a8 · 도장 빨강 #c8473a · 금 · 초록 */
+:root{--paper:#f3e4c4;--paper2:#e6d2a8;--red:#c8473a;--line:#b89c6e}
+#mReg button{border-radius:8px 8px 3px 3px;background:#5a3a3a;color:#e9cfa8;box-shadow:none}#mReg button.on{background:var(--red);color:#fff;box-shadow:0 0 0 2px var(--gold)}#mReg button.lk{background:#3a2e42;color:#8f8299;opacity:1}
+.nbCov{border:3px solid var(--ink);border-radius:6px 14px 14px 6px;background:#7a2f2a;padding:10px 14px 10px 20px;margin:2px 0 10px;box-shadow:inset 8px 0 0 #5a201c}
+.nbCov b{display:block;font-weight:normal;font-size:20px;color:#ffe6b0}.nbCov span{display:block;font-size:12px;color:#f0c9a0;margin-top:4px}
+.nbCov .bar{height:8px;border-radius:4px;background:#0004;margin-top:8px;overflow:hidden}.nbCov .bar i{display:block;height:100%;background:var(--gold)}
+.nbLeg{display:flex;gap:10px;font-size:11px;color:var(--sub);margin:0 0 10px;flex-wrap:wrap}.nbLeg span{display:flex;align-items:center;gap:4px}.nbLeg .nbS{width:14px;height:14px;flex:none;animation:none;transform:none}
+.nbPg{position:relative;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:4px 12px 12px 4px;padding:10px 12px 12px 16px;margin-bottom:12px;box-shadow:inset 6px 0 0 var(--paper2),3px 3px 0 #0006;background-image:repeating-linear-gradient(transparent 0 27px,#b89c6e33 27px 28px)}
+.nbPg.lk{filter:saturate(.3) brightness(.62)}
+.nbPg h4{margin:0 0 2px;font-weight:normal;font-size:17px;display:flex;align-items:center;gap:6px;min-width:0}.nbPg h4>span:first-of-type{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nbPg h4 em{flex:none;font-style:normal;font-size:11px;background:var(--ink);color:var(--paper);border-radius:4px;padding:1px 5px}
+.nbSgn{flex:none;font-size:12px;color:var(--red);border:2px solid var(--red);border-radius:8px;padding:2px 6px;margin-right:64px;cursor:pointer}
+.nbPg.lk .nbSgn{display:none}
+.nbTk{position:absolute;right:-3px;top:10px;background:var(--gold);color:var(--ink);border:3px solid var(--ink);border-right:0;border-radius:8px 0 0 8px;padding:2px 8px;font-size:12px}
+.nbPg:not(:has(.nbTk)) .nbSgn{margin-right:0}
+.nbSg{display:block;width:100%;min-height:32px;margin:6px 0 4px;padding:2px 6px;border:0;border-radius:6px;background:none;box-shadow:none;color:#5a4436;font-size:13px;text-align:left;line-height:1.3}
+.nbSg small{font-size:11px;color:var(--red)}.nbSg.sel{background:#f2c94c55;color:var(--ink);box-shadow:inset 0 0 0 2px #b8901f}
+.nbSl{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;align-items:center}
+.nbS{aspect-ratio:1;width:100%;min-height:0;padding:0;border:2px dashed var(--line);border-radius:50%;display:grid;place-items:center;font-size:11px;line-height:1;color:#9c8466;background:none;box-shadow:none;font-family:inherit;overflow:hidden;white-space:nowrap}
+.nbS.lt,.nbS.dk{border:3px solid var(--red);color:var(--red);transform:rotate(-8deg)}.nbS.lt{opacity:.45}.nbS.dk{background:#c8473a14;box-shadow:inset 0 0 0 2px #c8473a55}
+.nbS.nx{border:3px solid var(--ink);color:var(--ink);background:#ffd970;opacity:1;transform:none;animation:nbBob 1.1s ease-in-out infinite}
+.nbS.dn:not(.nx){outline:2px dashed var(--sky);outline-offset:1px}.nbS.cp{position:relative}.nbS.cp::after{content:'⚑';position:absolute;left:0;right:0;bottom:1px;text-align:center;font-size:8px;line-height:1;color:var(--red)}
+.nbS.boss{border-radius:10px;font-size:15px}.nbBn{grid-column:2/9;font-size:11px;color:#7a6450;padding-left:4px}.nbSl:has(.nbSeal) .nbBn{grid-column:2/7}
+@keyframes nbBob{50%{transform:translateY(-3px)}}@media (prefers-reduced-motion:reduce){.nbS.nx{animation:none}}
+.nbSeal{grid-column:7/9;justify-self:end;width:48px;height:48px;font-style:normal;border:4px solid var(--red);color:var(--red);border-radius:10px;display:grid;place-items:center;font-size:24px;transform:rotate(10deg);opacity:.85;background:#f3e4c4cc;pointer-events:none}
+.nbCd{font-size:12px;color:#5a4436;margin-top:4px;line-height:1.45}
+#mSheet{position:fixed;inset:0;z-index:30;background:#000a;display:none;align-items:flex-end}#mSheet.on{display:flex}
+#mSheet .in{width:100%;background:var(--paper);color:var(--ink);border-top:3px solid var(--ink);border-radius:18px 18px 0 0;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+#mSheet .jp{font-size:22px;margin:6px 0 2px;line-height:1.7}#mSheet .jp rt{font-size:11px;color:#5a4436}#mSheet .s{font-size:12px;color:#5a4436}#mSheet .ko{font-size:16px;margin-top:8px}
+#jSign .jw{width:calc(100% - 24px);margin:6px auto 0;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:4px 12px 12px 4px;box-shadow:inset 6px 0 0 var(--paper2);padding:0 12px 8px 18px}   /* [st64] 할 말 판 = 수첩 한 쪽 */
+#jSign .hd b{color:var(--red)}#jSign .hd small{color:#5a4436}#jSign .sbox{background:var(--paper2)}#jSign .sbox p{color:var(--ink)}#jSign .sbox p em{color:var(--red)}
+#jSign .sch span{color:#5a4436;border-color:var(--line)}#jSign .sch span.l2{border-color:var(--red);color:var(--red)}#jSign .sch span.l1{border-color:#c8473a77;color:#c8473a99}#jSign .sch b{color:#5a4436}
+#jSign .spr{background:#0001}#jSign .spr .l2{background:var(--red)}#jSign .spr .l1{background:#c8473a66}
+#jSign .sg{color:#7a6450}#jSign .sr{border-bottom-color:#b89c6e88}#jSign .sr .t b{color:var(--ink)}#jSign .sr .t small{color:#5a4436}#jSign .sr .r{color:#7a6450}#jSign .sr.no .t b{color:#2b1d2e77}#jSign .sr.no .t small{color:#5a443699}#jSign .sr .dn{color:#2a7fa8}#jSign .snote{color:#5a4436}
+#jSign .sr .nbS{width:34px;flex:none}
+#mSheet .stt{display:inline-block;margin-top:10px;font-size:12px;border:2px solid var(--red);color:var(--red);border-radius:6px;padding:2px 6px}
 html.noshop .coin,html.noshop #mShop:not(.due){display:none!important}   /* [st62] ♪ 숫자 숨김(가게 열리기 전) */
 #playv.nosc #sc,#playv.nosc #combo{visibility:hidden}   /* [st62] 점수·콤보는 대화 곡 경기에서만 */
 </style><script>/* [홈 W8] 스크립트를 기다리지 않고 첫 그림에 막 */if(/[?&]from=home(&|$)/.test(location.search)&&!/[?&]shot=/.test(location.search))document.documentElement.classList.add('hc')</script></head>
@@ -473,13 +510,14 @@ html.noshop .coin,html.noshop #mShop:not(.due){display:none!important}   /* [st6
 </section>
 <!-- ── 여정 지도(SCREENS_JOURNEY_v1 §1 · UJ1) -->
 <section class="screen" id="map" hidden>
- <div id="mTop"><button id="mHome" class="hHome" title="홈">⌂</button><b><span id="mRegT">N5</span> 여정<small id="mStat"></small></b><span>오늘 <i id="mToday">×0</i> 반복</span></div><!-- [12-05 사용자] 지도에도 홈 단추 · 게임 중 방향을 잃지 않게 -->
+ <div id="mTop"><button id="mHome" class="hHome" title="홈">⌂</button><b><span id="mRegT">N5</span> 수첩<small id="mStat"></small></b><span>오늘 <i id="mToday">×0</i> 반복</span></div><!-- [12-05 사용자] 지도에도 홈 단추 · 게임 중 방향을 잃지 않게 -->
  <div id="mReg"></div>
  <div id="mBar"><div id="mHp"><small id="mHpL">장 1</small><div class="hearts" id="mHs"></div></div><div id="mCoin" class="coin"><i>♪</i><span id="mCoinN">0</span></div><button id="mShop">🛒 곧</button></div>
  <div id="mList"></div>
  <button id="mGo" class="go">▶ 시작<small></small></button>
  <div id="mRule">곡 80% 못 맞히면 ♥−1 · 점검·스테이지 끝 ♥+1</div>
  <div id="mToast"></div>
+ <div id="mSheet"></div><!-- [st64] 도장 칸 쪽지 -->
 </section>
 <!-- ── 점검(§3 · UJ5) · 보스 시작·끝(§4 · UJ6) · ♥0(§5 · UJ7) -->
 <div class="ov" id="chk">
@@ -1715,7 +1753,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st63';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st64';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -2579,46 +2617,57 @@ function jDueEnd(){const R=STG.J,S2=STG.songs.filter(Boolean),ok=S2.filter(r=>r.
 // 간판 판(#jSign · 목업 s1_sign): 장 표현 모두 · 한국어 뜻(16px · 가장 큼) · 일본어(12px) · 등 · 그 말을 친 반복 수 · 켜짐/등불/아직 · 진행 막대 · 이 장 반복
 function jSignOpen(c){const M=window.DKMem;if(!M)return;const ch=JMAP.chapters[c],L=jStages(c),cm=memCh(c),dueS=new Set(M.due());let reps=0;
  const rows=L.map(id=>{const S3=stSet(id).map(i=>SONGS[i]);return `<div class="sg">${esc(stTitle(id))} (${S3.length})</div>`+S3.map(x=>{const f=info(x),lp=M.lamp(x.id),e=M.get(x.id),rp=(J.sr[x.id]||{}).reps||0,dn=!!e&&e.due<=new Date().toLocaleDateString('sv')&&(e.box<=1||e.weak);reps+=rp;
-   return `<div class="sr${e&&e.box>=1||rp?'':' no'}">${lampH(lp,dn)}<div class="t"><b>${esc(koS(f.m))}</b><small>${e&&e.box>=1||rp?esc(x.jp||f.chunks.map(k=>k.text).join('')):'아직 안 만남'}${dn?' · <span class="dn">다시 들를 차례</span>':''}</small></div><span class="r">${rp?'×'+rp:''}</span></div>`}).join('')}).join('');
+   const pst=!!J.done[id]||e&&e.box>=1||rp,sc=lp>=2?'dk':lp===1||pst?'lt':'',mk=esc(String(x.jp||f.chunks.map(k=>k.text).join('')).replace(/[、。,.!?！？「」\s]/g,'').slice(0,2));   // [st64] 등 → 도장
+   return `<div class="sr${e&&e.box>=1||rp?'':' no'}"><i class="nbS ${sc}${dn?' dn':''}">${sc?mk:''}</i><div class="t"><b>${esc(koS(f.m))}</b><small>${e&&e.box>=1||rp?esc(x.jp||f.chunks.map(k=>k.text).join('')):'아직 안 만남'}${dn?' · <span class="dn">다시 들를 차례</span>':''}</small></div><span class="r">${rp?'×'+rp:''}</span></div>`}).join('')}).join('');
  const g=$('mGo');
  $('jSign').innerHTML=`<div class="jw"><div class="hd"><b id="sgBack">‹ 장 ${c+1} · ${esc(ch.name)}</b><small>${REG}</small></div>
- <div class="sbox"><p><em>「${esc(ch.name)}」</em> 장을 마치면<br>이렇게 말할 수 있어요</p><div class="sch"><span class="l2">켜짐 ${cm.lit}</span><span class="l1">등불 ${cm.met-cm.lit}</span><span>아직 ${cm.m-cm.met}</span><b>이 장 ×${reps} 반복</b></div>
+ <div class="sbox"><p><em>「${esc(ch.name)}」</em> 장을 마치면<br>이렇게 말할 수 있어요</p><div class="sch"><span class="l2">진한 도장 ${cm.lit}</span><span class="l1">연한 도장 ${cm.met-cm.lit}</span><span>아직 ${cm.m-cm.met}</span><b>이 장 ×${reps} 반복</b></div>
  <div class="spr"><i class="l2" style="width:${100*cm.lit/(cm.m||1)}%"></i><i class="l1" style="width:${100*(cm.met-cm.lit)/(cm.m||1)}%"></i></div></div>
- ${rows}<div class="snote">등불 = 곡을 넘음 · 다른 날 다시 맞히면 켜짐(할 수 있는 말)</div></div>
+ ${rows}<div class="snote">연한 도장 = 한 번 해 봄 · 다른 날 다시 맞히면 진한 도장(할 수 있는 말)</div></div>
  <div class="btnrow"><button class="go" id="sgGo"${g.disabled?' disabled':''}>${g.innerHTML}</button><button id="sgMap">지도</button></div>`;
  $('jSign').classList.add('on');const cl=()=>$('jSign').classList.remove('on');$('sgBack').onclick=cl;$('sgMap').onclick=cl;$('sgGo').onclick=()=>{cl();$('mGo').onclick()}}
 // ── 지도 §1
 function jMap(){stopSong();if(STG)stEnd();['result','pause','sheet','inter','lis','sres','stAsk','chk','bossIn','bossEnd','h0','jSign'].forEach(k=>$(k).classList.remove('on'));clearTimeout(qTm);if(QA)try{QA.stop()}catch(e){}QZ=null;JRP=null;
- $('playv').hidden=true;$('pick').hidden=true;$('map').hidden=false;LS.set(JTAB,'map');const t=jTarget();if(!mSel||mSel.stale){mSel=t?{ch:t.ch,k:t.k}:null;mOpen=t?t.ch:NCH-1}jMapUI()}
+ $('playv').hidden=true;$('pick').hidden=true;$('map').hidden=false;LS.set(JTAB,'map');$('mSheet').classList.remove('on');const t=jTarget();if(!mSel||mSel.stale){mSel=t?{ch:t.ch,k:t.k}:null;mOpen=t?t.ch:NCH-1}jMapUI()}
 function mToast(s){const e=$('mToast');e.textContent=s;e.classList.add('on');clearTimeout(mToast.t);mToast.t=setTimeout(()=>e.classList.remove('on'),1600)}
 function mShake(e){if(!RED)e.animate([{transform:'translateX(0)'},{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}],{duration:120*2})}
 function nodeState(c,k){const done=k==='b'?!!J.boss[c]:!!J.done[jStages(c)[k]],t=jTarget(),cur=!!t&&t.ch===c&&t.k===k;return done?'done':cur?'cur':JOPEN?'open':'lock'}
-function jMapUI(){const t=jTarget(),R=J.run;const M=window.DKMem;$('mStat').textContent=`장 ${Math.min(J.chapter+1,NCH)}/${NCH} · ★ ${jStars()}/${NCH*2*3}`+(M?` · 말 ${M.count().lit}`:'');{const e=$('mTop');if(innerWidth<380||e.scrollWidth>e.clientWidth+1)$('mStat').textContent=$('mStat').textContent.replace(/ · /g,'·').replace(/★ /,'★')}   // [개인 여정 §4-1] 「말 N」 = 켜진(다른 날 다시 맞힌) 말 수$('mToday').textContent='×'+today();
+function jMapUI(){const t=jTarget(),R=J.run;const M=window.DKMem;$('mStat').textContent='';   // [개인 여정 §4-1] 「말 N」 = 켜진(다른 날 다시 맞힌) 말 수$('mToday').textContent='×'+today();
  $('mHpL').textContent=J.chapter<NCH?'장 '+(J.chapter+1):REG;$('mHs').innerHTML=heartsHTML(J.heart);
  $('mRegT').textContent=REG;{const e=$('mReg');e.innerHTML='';REGIONS.forEach(r=>{if(!JMAPS[r])return;const b=document.createElement('button'),op=jRegOpen(r),dn=jRegDone(r);b.className=(r===REG?'on':'')+(op?'':' lk')+(dn?' dn':'');b.textContent=(op?'':'🔒 ')+r+(dn?' ✓':'');b.setAttribute('aria-label',r+' 여정'+(op?'':' · 잠김'));
   b.onclick=()=>{if(r===REG)return;if(!op){mShake(b);const i=REGIONS.indexOf(r);mToast(`${REGIONS[i-1]} 장을 모두 넘으면 열려요`);return}jRegion(r);jMap()};e.appendChild(b)})}   // [여정 N4~N1] 지역 칩
  {const c=coins(),e=$('mCoinN');if(mCoin0==null||mCoin0>=c||RED||SHOT)e.textContent=fmtN(c);else{const a=mCoin0,t0p=performance.now(),f=now=>{const u=Math.min(1,(now-t0p)/600);e.textContent=fmtN(Math.round(a+(c-a)*eOut(u)));if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f);
    const p=document.createElement('em');p.textContent='+'+fmtN(c-a);$('mCoin').appendChild(p);p.animate([{transform:'translate(-50%,0)',opacity:1},{transform:'translate(-50%,-12px)',opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>p.remove()}mCoin0=c}
- const box=$('mList');box.innerHTML='';
- JMAP.chapters.forEach((ch,c)=>{const L=jStages(c),st=L.reduce((a,id)=>a+(J.done[id]||0),0),open=c===mOpen&&(JOPEN||c<=J.chapter);
-  if(!open){const d=document.createElement('div'),dn=!!J.boss[c],lk=!JOPEN&&c>J.chapter;d.className='mchC'+(dn?' done':'');
-   const cm=lk?null:memCh(c),cw=cm?`${lampH(cm.open?2:dn?1:0,cm.due>0)}말 ${cm.lit}/${cm.m} · `:'';   // [개인 여정 §4-1] 접힌 장 = 등(장 불빛) + 「말 a/b」 · 다시 들를 차례면 하늘 점선 테
-   d.innerHTML=dn?`<span class="seal">${c+1}</span><b>장 ${c+1} · ${esc(ch.name)}</b><small>${cw}<span class="stx">★ ${st}/${L.length*3}</span>${cm?'':' · 보스 ✓'}</small>`:lk?`🔒 <b>장 ${c+1} · ${esc(ch.name)}</b><small>스테이지 ${L.length} + 보스</small>`:`<span class="seal">${c+1}</span><b>장 ${c+1} · ${esc(ch.name)}</b><small>${cw}★ ${st}/${L.length*3}</small>`;
-   if(cm){box.appendChild(d);const bb=d.querySelector('b'),sm=d.querySelector('small');if(bb.scrollWidth>bb.clientWidth)sm.innerHTML=sm.innerHTML.replace(/★ /,'★');if(bb.scrollWidth>bb.clientWidth)sm.innerHTML=`${lampH(cm.open?2:dn?1:0,cm.due>0)}말 ${cm.lit}/${cm.m}`}   // 좁은 폰: 장 이름이 잘리면 ★ 칸을 줄이고 → 그래도 잘리면 「말 a/b」만(반복 > 말 > 별 · G4)
-   d.onclick=()=>{if(lk){mShake(d);mToast(`장 ${c} 보스를 넘으면 열려요`);return}mOpen=c;const tt=jTarget();mSel=tt&&tt.ch===c?{ch:c,k:tt.k}:{ch:c,k:0};jMapUI()};box.appendChild(d);return}
-  const h=document.createElement('div'),hm=memCh(c);h.className='mchH';h.innerHTML=`<span>장 ${c+1} · ${esc(ch.name)}</span><span class="mR"><small>★ ${st}/${L.length*3}</small>${hm?`<span class="sgn" role="button">이 장에서 할 말 ${hm.lit}/${hm.m} ›</span>`:''}</span>`;box.appendChild(h);
-  if(hm){const g=h.querySelector('.sgn');g.onclick=()=>jSignOpen(c);const f0=h.firstChild;if(f0.scrollWidth>f0.clientWidth+1)g.textContent=`할 말 ${hm.lit}/${hm.m} ›`}   // [개인 여정 W-P1] 펼친 장 머리 칩 → 간판 판 · 좁은 폰이면 짧은 글
-  const pa=document.createElement('div');pa.className='mpath';box.appendChild(pa);
-  const node=(k,html)=>{const s=nodeState(c,k),d=document.createElement('div'),sel=mSel&&mSel.ch===c&&mSel.k===k;d.className='mnode '+s+(k==='b'?' boss':'')+(sel?' sel':'');d.innerHTML=html(s);
-   d.onclick=()=>{if(s==='lock'){mShake(d);mToast(k==='b'?'앞 스테이지를 끝내면 열려요':'앞 스테이지를 끝내면 열려요');return}mSel={ch:c,k,user:1};jMapUI()};pa.appendChild(d)};   // user = 손으로 고른 곳(이때는 큰 버튼이 「다시 들를 곳」 대신 그 판)
-  L.forEach((id,k)=>{const n=stSet(id).length,x0=SONGS[stSet(id)[0]],cat={situation:'상황',grammar:'문법',topic:'주제',story:'스토리'}[catOf(x0)];
-   node(k,s=>{const run=s==='cur'&&R&&R.kind==='stage'&&R.set===id?R:null,stars=J.done[id]||0;
-    return (s==='cur'?'<span class="me">지금</span>':'')+`<div class="dot">${s==='lock'?'🔒':k+1}</div><div class="nm"><b>${esc(stTitle(id))}</b>`+
-     (run?`<div class="pg">${Array.from({length:n},(_,i)=>`<i class="${i<run.i?'d':''}${run.quiz&&i===run.cpI?' cp':''}"></i>`).join('')}</div>`:`<small>${cat} · ${n}곡</small>`)+'</div>'+
-     `<div class="sw">${run&&run.quiz?`<div class="flag">⚑ 체크포인트 ${run.cpI}/${n}곡</div>`:''}<div class="st">${'<i>★</i>'.repeat(stars)}${'★'.repeat(3-stars)}</div></div>`})});
-  const bx=jBossX(c);node('b',s=>`<div class="dot"><span>${s==='lock'?'🔒':'👑'}</span></div><div class="nm"><b>보스 곡 · ${esc(bx?bx.title_ko:'(음원 없음)')}</b><small>이 장 표현 ${bx?bx.parts.length:0}개 이어 치기 + 점검</small></div>`)});
- {const d=document.createElement('div');d.className='mrb';d.innerHTML=`👑 <b>종장 · ${esc(JMAP.rboss.title)}</b><small>${JMAP.rboss.n}화</small>`;d.onclick=()=>{mShake(d);mToast('종장은 다음 단계에서 열려요')};box.appendChild(d)}
- const g=$('mGo'),DU=dueNow(),dm=DU.L.length>0&&!(mSel&&mSel.user);let a='',b='';g.dataset.due=dm?1:'';g.dataset.reg='';
+ /* [st64] 여정 지도 = 「말 수첩」(사용자 12-11 「권고대로 하고 올려」 · 앱 시안 lab/concept.html?tab=book · 홈 jpageUI 와 같은 규칙)
+    단계 = 수첩 한 권(표지 = 이야기 제목) · 장 = 한 쪽 · 곡(표현) = 도장 한 칸(무늬 = 그 말 첫 두 글자) · 보스 = 쪽 끝 인장 「済」 · 종장 = 끝쪽
+    도장: 표현 기억 lamp 2 = 진한 · lamp 1 = 연한 · 기억이 없어도 넘은 판·이번 판에서 지난 칸은 연한 · 노란 칸 하나 = 초록 단추가 칠 곡 · 보여 주는 꼴만(기록·진도 규칙 그대로) */
+ const DU=dueNow(),dm=DU.L.length>0&&!(mSel&&mSel.user),dueS=new Set(M?M.due():[]);let NX=null;
+ if(dm)NX={id:SONGS[DU.L[0]].id};
+ else if(mSel){const s=nodeState(mSel.ch,mSel.k);if(s!=='lock'){if(mSel.k==='b')NX={ch:mSel.ch,k:'b'};else{const id=jStages(mSel.ch)[mSel.k],run=s!=='done'&&R&&R.kind==='stage'&&R.set===id?R:null;NX={ch:mSel.ch,k:mSel.k,j:run?run.i:0}}}}
+ const mk=x=>esc(String(x.jp||info(x).chunks.map(k=>k.text).join('')).replace(/[、。,.!?！？「」\s]/g,'').slice(0,2));
+ let tot=0,got=0,h='';
+ JMAP.chapters.forEach((ch,c)=>{const L=jStages(c),lk=!JOPEN&&c>J.chapter,dn=!!J.boss[c],now=!lk&&!dn&&c===J.chapter,hm=lk?null:memCh(c);
+  h+=`<div class="nbPg${lk?' lk':''}" id="pg${c}">${now?'<span class="nbTk">지금 여기</span>':''}<h4><em>${c+1}쪽</em><span>${esc(ch.name)}</span>${hm?`<span class="nbSgn" data-sg="${c}" role="button">할 말 ›</span>`:''}</h4>`;
+  L.forEach((id,k)=>{const sel=!dm&&mSel&&mSel.ch===c&&mSel.k===k,run=R&&R.kind==='stage'&&R.set===id?R:null,done=!!J.done[id];
+   h+=`<button class="nbSg${sel?' sel':''}" data-c="${c}" data-k="${k}">${esc(stTitle(id))}${run&&run.quiz&&!done?' <small>⚑ 체크포인트</small>':''}</button><div class="nbSl">`;
+   stSet(id).forEach((i,j)=>{const x=SONGS[i],lp=M?M.lamp(x.id):0,past=done||(run&&j<run.i);let cl=lp>=2?'dk':lp===1||past?'lt':'';tot++;if(cl)got++;
+    const nx=!lk&&NX&&(NX.id?NX.id===x.id:NX.ch===c&&NX.k===k&&NX.j===j);if(nx)cl='nx';
+    h+=`<button class="nbS ${cl}${dueS.has(x.id)&&!nx?' dn':''}${run&&run.quiz&&j===run.cpI&&!done?' cp':''}" data-c="${c}" data-k="${k}" data-j="${j}" aria-label="${esc(koS(info(x).m))}">${nx?'▶':cl&&!lk?mk(x):''}</button>`});
+   h+='</div>'});
+  const bx=jBossX(c),bsel=!dm&&mSel&&mSel.ch===c&&mSel.k==='b',bnx=!lk&&NX&&NX.ch===c&&NX.k==='b';
+  h+=`<button class="nbSg${bsel?' sel':''}" data-c="${c}" data-k="b">보스 곡 · ${esc(bx?bx.title_ko:'(음원 없음)')}</button><div class="nbSl"><button class="nbS boss ${bnx?'nx':dn?'dk':''}" data-c="${c}" data-k="b">${bnx?'▶':dn?'済':'👑'}</button><span class="nbBn">이 쪽 말 ${bx?bx.parts.length:0}개 이어 치기 + 점검</span>${dn?'<i class="nbSeal">済</i>':''}</div>`;
+  h+='</div>'});
+ const cov=`<div class="nbCov"><b>${esc(JMAP.rboss.title)}</b><span>${REG} 수첩 · ${NCH}쪽 + 마지막 이야기 · 도장 ${got}/${tot}</span><div class="bar"><i style="width:${Math.round(100*got/(tot||1))}%"></i></div></div>
+ <div class="nbLeg"><span><i class="nbS"></i>아직</span><span><i class="nbS lt"></i>한 번 해 봄</span><span><i class="nbS dk"></i>다음 날에도 됨</span><span><i class="nbS nx"></i>다음</span></div>`;
+ const box=$('mList');box.innerHTML=cov+h+`<div class="nbPg lk nbEnd"><h4><em>끝쪽</em><span>이야기 · ${esc(JMAP.rboss.title)}</span></h4><div class="nbCd">${NCH}쪽을 다 찍으면 열려요 · ${JMAP.rboss.n}곡 이어 치기 · 다음 단계에서 열려요</div></div>`;
+ box.onclick=e=>{const q=e.target.closest('[data-sg],.nbSg,.nbS[data-c],.nbEnd');if(!q)return;
+  if(q.dataset.sg!=null){jSignOpen(+q.dataset.sg);return}
+  if(q.classList.contains('nbEnd')){mShake(q);mToast('종장은 다음 단계에서 열려요');return}
+  const c=+q.dataset.c,k=q.dataset.k==='b'?'b':+q.dataset.k,s=nodeState(c,k);
+  if(q.classList.contains('nbS')&&k!=='b'){mSheet(c,k,+q.dataset.j);return}
+  if(s==='lock'){mShake(q);mToast(!JOPEN&&c>J.chapter?`장 ${c} 보스를 넘으면 열려요`:'앞 스테이지를 끝내면 열려요');return}
+  mSel={ch:c,k,user:1};jMapUI()};
+ const g=$('mGo');let a='',b='';g.dataset.due=dm?1:'';g.dataset.reg='';
  {const e=$('mShop');e.style.display=DU.L.length?'':'none';e.classList.toggle('due',DU.L.length>0);e.innerHTML=DU.L.length?`${lampH(1,true)}<span>${DU.L.length}곡</span>`:'🛒 곧';e.setAttribute('aria-label',DU.L.length?`다시 들를 곳 ${DU.L.length}곡`:'가게 · 곧')}   // [개인 여정 W-P2] 가게 칸 = 「다시 들를 곳 ○곡」 칩(0곡이면 「🛒 곧」 그대로)
  if(dm){a='▶ 다시 들를 곳부터';const t=jTarget(),R0=t&&t.kind==='stage'&&R&&R.kind==='stage'&&R.set===t.set&&R.i>0?R:null;g.disabled=false;
   b=`${DU.L.length}곡 · 약 ${DU.min}분`+(t?` → ${t.kind==='boss'?`장 ${t.ch+1} 보스`:esc(stTitle(t.set))+(R0?` ${R0.i+1}/${stSet(t.set).length}곡부터`:'')} · ♥ ${J.heart}`:'')}
@@ -2628,7 +2677,12 @@ function jMapUI(){const t=jTarget(),R=J.run;const M=window.DKMem;$('mStat').text
   else{const id=jStages(c)[k],n=stSet(id).length;if(s==='done'){a='▶ 다시 · 별 올리기';b=`${stTitle(id)} · 이 판만 ♥ 3`}
    else{const run=R&&R.kind==='stage'&&R.set===id&&R.i>0?R:null;a=run?'▶ 이어 가기':'▶ 시작';b=`${stTitle(id)} · ${run?(run.i+1)+'/'+n+'곡부터':n+'곡'} · ♥ ${J.heart}`}}}
  g.innerHTML=esc(a)+(b?'<small>'+(dm?b:esc(b))+'</small>':'');
- const on=box.querySelector('.mnode.sel');if(on)on.scrollIntoView({block:'nearest'})}
+ {const on=(dm?null:box.querySelector('.nbSg.sel'))||box.querySelector('.nbPg .nbS.nx');const go=()=>{if(!on||!on.isConnected)return;const r=on.getBoundingClientRect(),b=box.getBoundingClientRect();box.scrollTop+=r.top-b.top-Math.max(8,b.height*.25)};go();requestAnimationFrame(go)}}   // 고른 판(없으면 노란 칸)이 위 1/4 쯤
+// [st64] 도장 칸을 누르면 그 말(일본어 · 읽기 · 뜻 · 도장 상태) — 수첩 종이 쪽지
+function mSheet(c,k,j){const id=jStages(c)[k],i=stSet(id)[j],x=SONGS[i];if(!x)return;const f=info(x),M=window.DKMem,lp=M?M.lamp(x.id):0,lk=!JOPEN&&c>J.chapter,R=J.run,run=R&&R.kind==='stage'&&R.set===id?R:null,past=!!J.done[id]||(run&&j<run.i),e=$('mSheet');
+ const stt=lk?'아직 못 가는 쪽이에요':lp>=2?'다음 날에도 됨 · 진한 도장':lp===1||past?'한 번 해 봄 · 다른 날 다시 맞히면 진해져요':'아직 안 만난 말';
+ e.innerHTML=`<div class="in"><div class="s">${c+1}쪽 · ${esc(stTitle(id))} · ${j+1}번째 칸</div>${lk?'':`<div class="jp">${f.chunks.map(jpHTML).join('')}</div><div class="s">${esc(f.chunks.map(q=>q.reading||'').join(''))}</div>`}<div class="ko">${esc(koS(f.m))}</div><span class="stt">${stt}</span></div>`;
+ e.classList.add('on');e.onclick=ev=>{if(ev.target===e)e.classList.remove('on')}}
 $('mGo').onclick=()=>{if($('mGo').dataset.due){jDueStart();return}if($('mGo').dataset.reg){jRegion($('mGo').dataset.reg);jMap();return}if(!mSel)return;const s=nodeState(mSel.ch,mSel.k);if(s==='lock')return;if(mSel.k==='b')openBossIn(mSel.ch,s==='done');else jStart(mSel.ch,mSel.k,s==='done')};
 $('mShop').onclick=()=>{if(dueNow().L.length)jDueStart();else mToast('2단계에 열려요')};
 for(const b of $('pTabs').children)b.onclick=()=>{if(b.dataset.m==='map')jMap()};
@@ -2829,7 +2883,7 @@ function pHpTick(ph){const e=$('pHp'),R=jR();if(!R){if(!e.hidden)e.hidden=true;r
 function jBar(){const b=$('stbar');if(!(STG&&STG.J&&STG.J.kind==='boss'))return false;b.hidden=false;const R=STG.J,d=R.phase==='quiz'||STG.i>=1;b.innerHTML=`<span style="font-size:12px;line-height:8px">👑</span><i class="${d?'d':'c'}"></i><i style="flex:2" class="${d?'c':''}"></i>`;return true}
 // ?shot= 장면(UJ8 · J7): map · check1 · check1ok · check2no · check3 · checkend · boss · bossclear · heart0 · heart0boss · interfail (+ 옛 이름 quiz=check1 · chapterend=bossclear)
 function jShot(name){name={quiz:'check1',chapterend:'bossclear'}[name]||name;
- if(!['map','check1','check1ok','check2no','check3','checkend','boss','bossq','bossclear','heart0','heart0boss','interfail','stageend','bossre','sign','signall','due0','duepl','duerun','dueend','sres','signmax','rlj','rljc','rlboss','rldue','rlone','rlend','rlres'].includes(name))return false;
+ if(!['map','mapsheet','mapsel','check1','check1ok','check2no','check3','checkend','boss','bossq','bossclear','heart0','heart0boss','interfail','stageend','bossre','sign','signall','due0','duepl','duerun','dueend','sres','signmax','rlj','rljc','rlboss','rldue','rlone','rlend','rlres'].includes(name))return false;
  SHOT={t:100};const MS=memShot();if(REG!=='N5')jRegion('N5',1);J=J0();JLOG.length=0;   /* 장면 고정은 늘 N5 지도 */ const fk=(L,a)=>L.map((i,k)=>Object.assign(fakeRes(SONGS[i],k),{pg:a,pass:a>=JPG,coin:a>=JPG?SONGS[i].cyc*2+5:Math.floor(SONGS[i].cyc*2/2),hp:4}));
  const ready=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{window.SHOT_READY=1}));
  const prog=(c,st)=>{J.chapter=c;for(let i=0;i<c;i++){J.boss[i]=1;jStages(i).forEach((id,k)=>J.done[id]=k?2:3)}J.stage=st;for(let k=0;k<st;k++)J.done[jStages(c)[k]]=2};
@@ -2843,7 +2897,8 @@ function jShot(name){name={quiz:'check1',chapterend:'bossclear'}[name]||name;
   rlFreeze(name==='rljc'?'call':/^rl(end|res)$/.test(name)?'end':'mid');
   if(name==='rlres'){playing=false;FRES={n:FL.filter(x=>x>=2).length,of:FL.length};cnt={perfect:41,good:7,bad:2,miss:2};score=31480;maxCombo=23;const o=LS.set;LS.set=()=>{};try{showResult()}finally{LS.set=o}}
   ready();return true}
- if(name==='map'){prog(2,0);J.heart=4;const id=jStages(2)[0],n=stSet(id).length;J.run=Object.assign(newRun('stage',2,id,0),{i:4,quiz:2,cpI:4});mCoin0=null;LS.set('dkbeat.coins',1240);mSel=null;jMap()}
+ if(name==='map'||name==='mapsheet'||name==='mapsel'){prog(2,0);J.heart=4;const id=jStages(2)[0],n=stSet(id).length;J.run=Object.assign(newRun('stage',2,id,0),{i:4,quiz:2,cpI:4});mCoin0=null;LS.set('dkbeat.coins',1240);mSel=null;jMap();
+  if(name==='mapsel'){mSel={ch:1,k:1,user:1};jMapUI()}if(name==='mapsheet')mSheet(2,0,1)}   // [st64] 수첩: 넘은 판을 손으로 고름(노란 칸 = 그 판 첫 칸 · 「다시」) · 도장 칸 쪽지
  if(name==='check1'||name==='check1ok'){prog(2,0);J.heart=4;midRun(2,0);if(name==='check1ok'){const Q=QZ.qs[0];jAns(true,$('cOpts').children[Q.ans])}}
  if(name==='check2no'){prog(2,0);J.heart=4;midRun(2,0);QZ.qs[0].got=true;QZ.res[0]=true;QZ.ok=1;QZ.k=1;jQShow();const Q=QZ.qs[1];jAns(false,$('cOpts').children[(Q.ans+1)%3])}
  if(name==='check3'){prog(2,0);J.heart=4;midRun(2,0);QZ.res=[true,false];QZ.ok=1;QZ.k=2;jQShow();const Q=QZ.qs[2],i=Q.cards.findIndex(x=>x.i===0);cardTap(Q,Q.cards[i],$('cCards').children[i])}
