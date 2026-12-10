@@ -86,6 +86,7 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}
 #morn{display:block;width:100%;margin:0 0 6px;min-height:48px;border-radius:12px;border:3px solid var(--dk-ink);background:var(--dk-panel-hi);box-shadow:inset 0 -3px 0 var(--dk-panel);color:var(--dk-text);font-size:var(--fs-body)}
 #toast{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:92%;background:var(--dk-ink);color:var(--dk-text);border:2px solid var(--dk-gold);border-radius:10px;padding:8px 12px;font-size:14px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
 #toast.on{opacity:1}
+#app.end #toast{bottom:auto;top:6px}   /* 끝 카드: 위 띠 위에(아래 점선 칸 글을 가리지 않게) */
 @media (max-height:820px){#pic{height:120px}#loop{height:100px}}
 
 /* 끝 · 오늘 할 수 있게 된 말(결과 틀 §3-6) */
@@ -247,11 +248,11 @@ function stamp(txt,q,o){o=o||{};const S_=o.size||40,r=S_/2-S_*.09,w=Math.max(2,M
  const fs=Math.round(S_*.3);h+=`<text x="${c}" y="${c+fs*.36}" text-anchor="middle" font-size="${fs}" fill="${any?'#a8382d':EMPTY}" fill-opacity="${any?1:.7}" font-family="DotGothic16">${esc(txt)}</text>`;return h+'</svg>'}
 
 // ── 그리기 ──────────────────────────────────────────────────────────────
-let tT=0;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),2200)}
+let tT=0;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),2000)}
 function stepSmall(k){const dn=S.done[k],now=S.step===k,st=STEPS[k];
  if(k===1)return dn==='ok'?t(`${S.ear}곡 끝 ✔`,`${S.ear} songs ✔`):dn==='skip'?t('건너뜀','skipped'):now?t(`지금 · ${S.ear}/${EARS.length}곡`,`now · ${S.ear}/${EARS.length}`):t(`${EARS.length}곡`,`${EARS.length} songs`);
  return dn==='ok'?t('끝 ✔','done ✔'):dn==='skip'?t('건너뜀','skipped'):dn==='home'?t('집에서','at home'):now?t('지금 · ','now · ')+st.len:st.len}
-function render(){const end=S.step>=5;
+function render(){const end=S.step>=5;$('app').classList.toggle('end',end);
  ['pic','loop','words','foot'].forEach(id=>$(id).hidden=end);$('end').hidden=!end;
  const d=new Date();$('day').innerHTML=EN?d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+'<br>about 7 min':`${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}<br>약 7분`;
  $('ttl').textContent=end?t('오늘 할 수 있게 된 말','What you can say today'):t('오늘의 장면','Today’s scene');
