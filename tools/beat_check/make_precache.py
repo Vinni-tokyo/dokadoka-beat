@@ -9,6 +9,7 @@
   journey = 홈 설정 「여정 소리 받아 두기」가 받는 소리(N5 만 · N4~N1 지역은 검사만 · 12-05). stage.html 이 실제로 부르는 주소와 같게 만든다
             journey_map.json 의 장 세트 → 곡 목록 JSON(stage.html 의 SET_LISTS 순서 · 같은 id 는 먼저 읽은 것) → src(fixSrc 규칙)
             + 장 보스 곡(journey_audio/boss_n5.json 의 src) + 막간 소리(stage/inter_*.mp3 · ISND)
+            + 대화 곡 소리(홈 「대화 주고받기」가 여는 목록 · duo_files · 12-10)
   audio_cache = sw.js 의 AUDIO 캐시 이름(홈이 그 칸에 넣고 지움)
 sw.js 의 `const LIST = 'precache.json?r=…'` 의 r 은 core 목록의 지문 → 목록이 바뀌면 sw.js 가 바뀌어 워커가 다시 설치되며 새 목록을 받는다.
 """
@@ -89,6 +90,7 @@ def journey_list():
             if c['boss'] not in bsrc: die('%s 보스 곡 %s 가 boss_%s.json 에 없음' % (lv, c['boss'], lv))
             files.append(bsrc[c['boss']]); n += 1
         files += inter
+        if lv == 'n5': files += duo_files()
         seen = []
         for f in files:
             if f not in seen: seen.append(f)
@@ -98,6 +100,20 @@ def journey_list():
         if lv == 'n5': out = (n, [[f, os.path.getsize(os.path.join(G, f))] for f in seen])
     print('- 지역 검사 ok: ' + ' · '.join(info))
     return out
+
+
+# [12-10 h56] 대화 곡(홈 첫 화면 「대화 주고받기」)도 받아 두기에 — 홈 LINKS.duo 의 voice=gN 이 부르는 try/duo_n5_gN.dat(없으면 journey_audio/duo_n5.json)의 src
+def duo_files():
+    hm = open(os.path.join(G, 'home.html'), encoding='utf-8').read()
+    m = re.search(r"duo: pageUrl\('stage', '([^']*)'\)", hm) or die('home.html 에서 LINKS.duo 를 못 찾음(→ 이 스크립트를 고칠 것)')
+    v = re.search(r'(?:^|&)voice=(g\d)(?:&|$)', m.group(1))
+    f = 'try/duo_n5_%s.dat' % v.group(1) if v else 'journey_audio/duo_n5.json'
+    if not os.path.isfile(os.path.join(G, f)): die('대화 곡 목록 파일이 없음: ' + f)
+    J = json.load(open(os.path.join(G, f), encoding='utf-8'))
+    L = [e['src'] for e in J.values() if isinstance(e, dict) and e.get('src')]
+    if not L: die('대화 곡 목록에 곡이 없음: ' + f)
+    print('- 대화 곡 %d곡(%s) 받아 두기에 넣음' % (len(L), f))
+    return L
 
 
 def audio_cache():
