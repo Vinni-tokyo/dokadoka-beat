@@ -197,12 +197,12 @@ function sig(step,i){return (step===1?LS.raw('dkbeat.mem.'+EARS[i].duo):LS.raw(S
 function results(){const T=dayKey(),R={};
  const ad=((LS.get('dkbeat.proto.answer',{})||{}).day||{})[T]||null,aOk=(ad&&ad.firstOk)||[],aMiss=(ad&&ad.missed)||[];
  const et0=LS.get('dkbeat.errand.today',null),et=et0&&et0.d===T?et0:null,has=(L,id)=>(L||[]).some(e=>e&&(e.id||e)===id);
- const said=+((LS.get('dkbeat.proto.speak',{})||{})[T])||0,spLast=LS.get('dkbeat.proto.speak.last','');
+ const spv=(LS.get('dkbeat.proto.speak',{})||{})[T],said=typeof spv==='number'?spv:+((spv||{}).n)||0,spSongs=(spv&&typeof spv==='object'&&spv.songs)||{},spLast=LS.get('dkbeat.proto.speak.last','');   // speak 새 꼴 {n, songs:{곡:{pass}}} · 옛 숫자 꼴도 읽음
  W.forEach(w=>{const r={ear:null,mean:null,hand:0,mouth:0,miss:0};
   if(w.duo){const h=((memOf(w.duo)||{}).hist||[]).filter(x=>x[0]===T);r.ear=h.some(x=>x[2])?2:h.length||S.done[1]==='ok'?1:0;if(h.length&&!h.some(x=>x[2]))r.miss+=1;
    r.mean=aOk.includes(w.duo)?2:aMiss.includes(w.duo)?1:S.done[2]==='ok'?1:0;if(aMiss.includes(w.duo))r.miss+=2}
   r.hand=et&&has(et.ok,w.s2)?2:et&&has(et.miss,w.s2)?1:S.done[3]==='ok'?1:0;if(r.hand===1&&et&&has(et.miss,w.s2))r.miss+=2;
-  r.mouth=said>0&&spLast===w.s2?2:S.done[4]==='ok'&&S.mouthK===w.k?1:0;
+  r.mouth=(spSongs[w.s2]||{}).pass?2:spSongs[w.s2]?1:said>0&&spLast===w.s2?2:S.done[4]==='ok'&&S.mouthK===w.k?1:0;
   r.can=r.hand===2&&(r.mean===2||r.mean===null);   // 「할 수 있게 된 말」 = 뜻 ✔ + 손 ✔(대답 랠리에 없는 말 K4~K6 은 손만)
   // 도장 호(§3-4): 오늘 처음 해 냄 = 연한(1) · 진한(2) = 다른 날에도 됨(귀는 mem.js 켜짐) · 해 봄은 호 없음
   r.q=[w.duo&&lamp(w.duo)>=2?2:r.ear===2?1:0,r.mean===2?1:0,r.hand===2?1:0,r.mouth===2?1:0];
