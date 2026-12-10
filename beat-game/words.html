@@ -28,6 +28,7 @@ button:disabled{opacity:.45;cursor:default}
 /* 위 막대 */
 .top{flex:none;height:var(--topH);display:flex;align-items:center;gap:8px}
 .top .x{flex:none;min-width:64px;height:40px;min-height:40px;padding:0 8px;font-size:15px}
+.top .x.home{min-width:44px;width:44px;height:44px;min-height:44px;padding:0;font-size:18px}   /* 12-10 ⌂ 44px · 다른 화면과 같게 */
 .bar{flex:1;height:12px;border-radius:6px;background:#ffffff18;overflow:hidden;min-width:40px}
 .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
 .bar i.glow{animation:glow .35s ease-out}@keyframes glow{from{box-shadow:0 0 10px 3px #fff8}to{box-shadow:none}}
@@ -100,7 +101,7 @@ button:disabled{opacity:.45;cursor:default}
 </style></head><body>
 <div id="app">
  <section id="pick" class="scr" hidden>
-  <div class="top"><button class="x" id="pHome">← 홈</button><span class="ttl"></span></div>
+  <div class="top"><button class="x home" id="pHome" aria-label="홈">⌂</button><span class="ttl"></span></div>
   <h1>단어 게임</h1>
   <div class="sub" style="margin:4px 0 6px">곡에 나오는 말을 먼저 익히고 노래하러 가요.</div>
   <div id="songs"></div>
