@@ -33,6 +33,7 @@ small{color:var(--sub)}
 table{border-collapse:collapse;width:100%;font-size:14px}
 td,th{border-bottom:1px solid var(--panel);padding:4px 2px;text-align:left}
 nav.toc a{color:var(--sub)}
+a.try{display:inline-block;color:#fff;text-decoration:none;background:#3f7a4a;border:3px solid var(--ink);border-radius:10px;padding:8px 14px;box-shadow:inset 0 -3px 0 #2d5a36}
 @media (max-width:380px){.row{flex-direction:column}.row img{width:100%;max-width:260px}}
 </style></head>
 <body><main>
@@ -45,7 +46,8 @@ nav.toc a{color:var(--sub)}
 <li><a href="#power">파워샷과 불꽃볼</a></li>
 <li><a href="#frog">치면 안 되는 개구리</a></li>
 <li><a href="#result">점수와 결과</a></li>
-<li><a href="#move">시험판: 뛰며 받기 · 겨누기 · 得点!</a></li>
+<li><a href="#move">시험판: 뛰며 받기 · 겨누기 · 得点! · 점수판</a></li>
+<li><a href="#practice">연습장</a></li>
 </ol></nav>
 
 <h2 id="basic">1. 기본: 박에 맞춰 치기</h2>
@@ -125,8 +127,29 @@ nav.toc a{color:var(--sub)}
 </table>
 <p>결과 화면의 <b>보너스</b> 줄에 맞힌 낱말과 <span class="jp">得点</span> 수가 나오고, <b>총점</b>에 더해져요. 별·성공에는 들어가지 않아요.</p>
 
-<h3>점수판 <span class="tag">곧</span></h3>
-<p>경기 중 위쪽에 「나 3 : 2 상대」가 보이고, 끝나면 승리·패배가 나와요. 찬스 공을 PERFECT로 치면 내 점수, 공을 놓치면 상대 점수예요.</p>
+<h3>점수판</h3>
+<ul>
+<li>경기 중 위쪽에 <b>「나 3 : 2 상대」</b>가 보여요. 주고받기 한 번이 랠리 한 번이에요.</li>
+<li>찬스 공을 <b>PERFECT</b>로 치면 내 점수예요(<span class="jp">得点!</span>이 아니어도 상대 공이 네트에 걸려요).</li>
+<li>공을 놓치거나 찬스 공을 제대로 못 치면 상대 점수예요.</li>
+<li>이번 랠리로 승부가 나면 점수판이 <b>금색 테두리</b>, 마지막 랠리면 「마지막」이 붙어요.</li>
+<li>상대가 두 번 연속 점수를 내면 「GOOD 도 OK」 — 다음 찬스 공은 GOOD 으로도 내 점수예요.</li>
+<li>진 곡을 곧바로 다시 하면 땀 흘리는 <b>지친 상대</b>가 나와 조금 쉬워져요.</li>
+<li>결과 화면에 「승리 7–5 · <span class="jp">得点!</span> 3」처럼 나와요. 이기고 지는 것은 별·성공에 들어가지 않아요.</li>
+</ul>
+<p><a class="try" href="stage.html?move=1&amp;set=n5-duo&amp;song=duo-shashin">▶ 시험판 해 보기</a></p>
+
+<h2 id="practice">6. 연습장</h2>
+<p>곡과 대사 없이 <b>박 소리만</b> 흐르는 연습 전용 공간이에요. 끝이 없고 실패도 없어요. 기록에도 남지 않아요.</p>
+<ul>
+<li><b>공 고르기</b>(여러 개 함께): 일반볼 · 불꽃볼 · 연타 · 찬스 공 · 개구리 미끼 · 자연 친구</li>
+<li><b>방향</b>: 누를 때마다 왼쪽 → 가운데 → 오른쪽 → 섞기</li>
+<li><b>빠르기</b>: 80 → 100 → 130</li>
+<li><b>파워샷 연습</b>: 켜면 공 사이에 틈이 생겨 미리 모으기를 연습할 수 있어요.</li>
+<li>칠 때마다 「+23ms 늦게」처럼 <b>얼마나 빗나갔는지</b> 숫자로 보여 주고, 위에 최근 10타 평균이 떠요.</li>
+</ul>
+<p><a class="try" href="stage.html?practice=1">▶ 연습장 들어가기</a></p>
+<p><small>게임 중 ⏸ 메뉴에도 「🏸 연습장」과 「❓ 노는 법」 단추가 있어요.</small></p>
 
 <p style="margin-top:28px"><a href="home.html" style="color:var(--sub)">← 홈으로</a></p>
 </main></body></html>
