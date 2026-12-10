@@ -1681,7 +1681,7 @@ const FEEL={
  shScale:[1,0,2,0.1,'×','흔들림 세기','basic'],
  showBand:[1,0,1,1,'','박 칸 보이기','basic'],
  l1On:[1,0,1,1,'','박 타격음','basic'],l2On:[1,0,1,1,'','맞힘음','basic'],
- sfxVol:[0.55,0,1,0.05,'','효과음 크기','basic'],
+ sfxVol:[0.45,0,1,0.05,'','효과음 크기','basic'],   // [st63] 목소리 우선 기본 0.55 → 0.45
  fakeBT:[0,0,300,10,'ms','가짜 BT 지연','dev'],
  visAuto:[1,0,1,1,'','그림 늦추기 A−V','dev'],
  visManual:[0,-100,300,5,'ms','그림 늦추기 수동','dev'],
@@ -1710,12 +1710,12 @@ const SHOP=(LS.get('dkbeat.shop',null)||{}).open===1;if(!SHOP)document.documentE
 const PROF_DEF={speaker:{name:'📱 폰 스피커',short:'📱 스피커',A:40,Vv:20,sfx:'instant',l1On:0,l2Crack:1},wired:{name:'🎧 유선',short:'🎧 유선',A:30,Vv:20,sfx:'instant',l1On:0,l2Crack:1},bt:{name:'🎧 블루투스(에어팟)',short:'🎧 블루투스',A:200,Vv:20,sfx:'baked',l1On:1,l2Crack:0}};
 const base=p=>Object.assign(Object.fromEntries(Object.entries(FEEL).map(([k,s])=>[k,s[0]])),{A:PROF_DEF[p].A,Vv:PROF_DEF[p].Vv,sfx:PROF_DEF[p].sfx,l1On:PROF_DEF[p].l1On,l2Crack:PROF_DEF[p].l2Crack,feelVer:2});
 // 실험실에서 v1 로 맞춰 둔 장치값도 그대로 읽는다. feelVer 가 없으면(처음) v2 표 그대로
-const loadFeel=p=>{const st=LS.get('dkbeat.feel.'+p,{}),b=base(p);if(!st.feelVer){const keep={};for(const k of ['A','Vv','autoFit','vibScale','shScale','showBand','fakeBT','lastOL'])if(k in st)keep[k]=st[k];return Object.assign(b,keep)}return Object.assign(b,st)};
+const loadFeel=p=>{const st=LS.get('dkbeat.feel.'+p,{}),b=base(p);if(!st.feelVer){const keep={};for(const k of ['A','Vv','autoFit','vibScale','shScale','showBand','fakeBT','lastOL'])if(k in st)keep[k]=st[k];return Object.assign(b,keep)}const o=Object.assign(b,st);if(!st.sfx63){if(st.sfxVol===.55)o.sfxVol=FEEL.sfxVol[0];o.sfx63=1}return o};   // [st63] 옛 기본값(0.55) 그대로인 사람만 새 기본값으로 한 번
 let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st62';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st63';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -1768,9 +1768,9 @@ function info(s){const p=(s.id&&PH[s.pid||s.id])||{},e=EN_MAP[s.pid||s.id]||s.en
  chunks:s.chunks.map((c,i)=>({text:c[0],beats:c[1],...((p.chunks&&p.chunks.length===s.chunks.length&&p.chunks[i])||{})}))}}
 const jpHTML=c=>c.ruby||esc(c.text);
 // ════════ 오디오: 하나의 AudioContext · 곡·효과음 → master → (가짜 BT 지연) → 출력 ════════
-let actx=null,master,delayN,sfxBus,bufs={},srcNode=null,t0=0,noiseBuf=null;
+let actx=null,master,delayN,sfxBus,sfxOut,bufs={},srcNode=null,t0=0,noiseBuf=null;
 function AC(){if(actx)return actx;actx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
- master=actx.createGain();delayN=actx.createDelay(1);sfxBus=actx.createGain();sfxBus.connect(master);/* [12-03 리드] 출력 리미터: 효과음 키운 뒤 반주 피크와 겹칠 때 클리핑 방지 · 음악·효과음 같은 경로라 동기 변화 없음 */const lim=actx.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.06;master.connect(delayN).connect(lim).connect(actx.destination);setFake();
+ master=actx.createGain();delayN=actx.createDelay(1);sfxBus=actx.createGain();sfxOut=actx.createGain();sfxBus.connect(sfxOut).connect(master);/* [12-03 리드] 출력 리미터: 효과음 키운 뒤 반주 피크와 겹칠 때 클리핑 방지 · 음악·효과음 같은 경로라 동기 변화 없음 */const lim=actx.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.06;master.connect(delayN).connect(lim).connect(actx.destination);setFake();
  try{navigator.mediaDevices&&navigator.mediaDevices.addEventListener('devicechange',()=>{dlog('devicechange · outputLatency='+olMs()+'ms');askDevice('🔊 소리 장치가 바뀌었나요? 다시 맞추기 ›')})}catch(e){}
  return actx}
 function setFake(){if(delayN)delayN.delayTime.value=V.fakeBT/1000}
@@ -1802,6 +1802,16 @@ function noise(at,dur,vol,hp,bus){if(!noiseBuf){noiseBuf=actx.createBuffer(1,act
  if(!vol)return;const s=actx.createBufferSource(),f=actx.createBiquadFilter(),gg=actx.createGain();s.buffer=noiseBuf;f.type='highpass';f.frequency.value=hp||3000;gg.gain.setValueAtTime(vol,at);gg.gain.exponentialRampToValueAtTime(.0008,at+dur);
  s.connect(f).connect(gg).connect(bus||sfxBus);s.start(at);s.stop(at+dur+.02)}
 const semi=n=>Math.pow(2,n/12);
+// [st63] 목소리 우선(사용자 「음성이 중요해 · 이 표현을 듣고 학습하는 게 목적」): 곡 안 목소리 구간(콜 마디·따라 치기 마디의 첫 음절 ~ 끝 음절+1박)엔 효과음 길 전체를 −10dB(sfxOut 예약 · 오디오 시계)
+//  말 마디 안 내 타격음은 짧고 가볍게(딱 ×0.4 · 맞힘음 = 짧은 한 음) · 큰 소리(스매시·得点·울음·FEVER)는 틈에서만 제 크기 · 판정·박은 그대로
+const VDUCK=Math.pow(10,-10/20),VLIGHT=.4;
+function voiceWins(s){if(s.__vw)return s.__vw;const B=s.B,P=s.P||4,W=[];   // 마디 단위: 콜 마디·치기 마디 = 목소리(마지막 반 박은 틈) · 음절(hits)은 단계마다 줄어 쓰지 않음
+ if(!s.prac)for(const g of s.segs||[]){const L=(g.nb||1)*P*B-.5*B;if(g.t_resp!=null)W.push([g.t_resp-.05,g.t_resp+L]);if(g.t_call!=null)W.push([g.t_call-.05,g.t_call+L]);for(const h of g.hits||[])if(h.t!=null)W.push([h.t-.05,h.t+.5*B])}   // 마디 앞 당김음(엇박 곡 첫 음절이 마디 직전)도 목소리
+ W.sort((x,y)=>x[0]-y[0]);const M=[];for(const w of W){const l=M[M.length-1];if(l&&w[0]<=l[1]+.15)l[1]=Math.max(l[1],w[1]);else M.push(w.slice())}return s.__vw=M}
+function inVoice(T){const s=S();if(!s)return false;for(const w of voiceWins(s))if(T>=w[0]&&T<w[1])return true;return false}
+function duckOff(){if(!actx||!sfxOut)return;const g=sfxOut.gain,n=actx.currentTime;g.cancelScheduledValues(n);g.setValueAtTime(1,n)}
+function duckPlan(){duckOff();const s=S();if(!s||s.prac||SHOT)return;const g=sfxOut.gain,n=actx.currentTime+.01;
+ for(const [a0,b0] of voiceWins(s)){const a=t0+a0-.03,b=t0+b0;if(b<=n)continue;if(a<=n)g.setValueAtTime(VDUCK,n);else{g.setValueAtTime(1,a);g.linearRampToValueAtTime(VDUCK,a+.03)}g.setValueAtTime(VDUCK,b);g.linearRampToValueAtTime(1,b+.06)}}
 const SFX={
  tick(at){noise(at,.018,.5*V.tapTick*V.sfxVol,4000)},
  fever(at){for(let i=0;i<8;i++)tone(at+i*.025,784*semi(i*2),.05,.22*V.sfxVol);noise(at+.2,.25,.3*V.sfxVol,5000)},
@@ -1826,13 +1836,16 @@ const SFX2={
  bad(at){const v=V.l2Vol*V.sfxVol;nz(at,.06,.3*v,'lowpass',900);tone(at,300,.06,.18*v,'triangle',220)},
  miss(at){const v=V.l2Vol*V.sfxVol;tone(at,1400,.28,.14*v,'square',260)},
  hold(at,k){SFX2.perfect(at,k);[1568,1976,2349].forEach((f,i)=>tone(at+.06+i*.045,f*k,.08,.2*V.l2Vol*V.sfxVol))},
+ ping(at,k){tone(at,2637*k,.04,.3*V.l2Vol*V.sfxVol)},   // [st63] 말 마디 안 맞힘음: 짧은 한 음(울림·관중 없음)
 };
 // 즉시 소리: 축하음(FEVER·결과)은 언제나 즉시(P8) · 판정 없는 탭 딸깍은 스피커·유선만 · ② 맞힘음
 function hitSound(kind,c){if(!actx)return;const at=actx.currentTime;sfxBus.gain.setValueAtTime(1,at);
  if(kind==='fever'||kind==='rank'){SFX[kind](at);return}
  if(kind==='tick'){if(V.l2Crack)SFX.tick(at);return}
  if(!V.l2On)return;const k=semi(Math.min(7,c||0));
- if(V.l2Crack&&(kind==='perfect'||kind==='good'||kind==='hold'))SFX2.crack(at,V.l2Vol,kind!=='good');
+ const vo=playing&&!paused&&inVoice(at-t0);   // [st63] 지금 소리가 날 곡 자리가 목소리 구간이면 가볍게
+ if(V.l2Crack&&(kind==='perfect'||kind==='good'||kind==='hold'))SFX2.crack(at,V.l2Vol*(vo?VLIGHT:1),kind!=='good');
+ if(vo&&(kind==='perfect'||kind==='good'||kind==='hold')){SFX2.ping(at,k);return}
  SFX2[kind](at,k)}
 // ════════ 상태 ════════
 let theme=LS.get('dkbeat.look',{}).theme||'forest',char=LS.get('dkbeat.look',{}).char||'haru',si=0;
@@ -1966,7 +1979,7 @@ onVP();addEventListener('resize',onVP);if(window.visualViewport)visualViewport.a
 function chunkOf(k){let b=0;for(let i=0;i<S().chunks.length;i++){b+=S().chunks[i][1];if(k<b)return i}return 0}
 const chunkIn=(C,k)=>{let b=0;for(let i=0;i<C.length;i++){b+=C[i][1];if(k<b)return i}return 0};   // [12-06] 임의 덩어리 목록의 박 k 번째 덩어리(대화 듣기 표현)
 // ════════ 판 시작·끝 ════════
-function stopSong(){if(playing&&reps>0&&S()&&!S().prac)addToday(S().id,reps,STG&&STG.J&&STG.J.kind!=='due'?Math.floor(reps/2):reps);   /* [개인 여정] 다시 들를 곳 판 동전 = 자유 연습 규칙 */   /* [여정 ② · game_v10 v10e E1 과 같게] 판 중간에 그만둬도 실제 지난 반복만 셈 */
+function stopSong(){duckOff();if(playing&&reps>0&&S()&&!S().prac)addToday(S().id,reps,STG&&STG.J&&STG.J.kind!=='due'?Math.floor(reps/2):reps);   /* [개인 여정] 다시 들를 곳 판 동전 = 자유 연습 규칙 */   /* [여정 ② · game_v10 v10e E1 과 같게] 판 중간에 그만둬도 실제 지난 반복만 셈 */
  self.dkWake&&dkWake(0);missWatchEnd();if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}playing=false;paused=false;SM.v=SM.last=null;holdPulse(false);songReset()}   // [12-05 사용자 · 앱 세션] ↺ 로 곡 중간에 다시 시작하면 그림 시계(SM.last · 뒤로 안 감)가 안 풀려 새 음원이 그 시각을 지날 때까지 캐릭터가 멈춰 있었음 → 멈출 때 바로 비움
 async function start(){if(cal)return;$('playv').classList.toggle('nosc',!scoreOn());
  if(!LS.has('dkbeat.feel.'+prof)&&!askedCal){openCal('A',true);return}   // 이 장치를 처음 쓰면 🔊 맞추기(전체 화면)
@@ -1982,13 +1995,13 @@ async function start(){if(cal)return;$('playv').classList.toggle('nosc',!scoreOn
  ciTaps=[];freeTs=[];lateTs=[];lateC=0;lateRun=null;limSaid=false;extraN=0;ciDone=false;ciWeak=false;hadA=!!V.Asrc;missWatchEnd();$('result').classList.remove('on');
  // outputLatency 가 지난번보다 50ms 넘게 바뀌면 묻는다(R12)
  setTimeout(()=>{if(!playing)return;const ol=olMs();if(ol<10)return;if(V.lastOL!=null&&V.lastOL>=10&&Math.abs(ol-V.lastOL)>50)askDevice('🔊 소리 장치가 바뀌었나요? 다시 맞추기 ›');V.lastOL=ol;saveFeel()},1000);
- srcNode=actx.createBufferSource();srcNode.buffer=buf;srcNode.loop=!!s.prac;srcNode.connect(songGain());latP=lat();t0=actx.currentTime+.08;srcNode.start(t0);
+ srcNode=actx.createBufferSource();srcNode.buffer=buf;srcNode.loop=!!s.prac;srcNode.connect(songGain());latP=lat();t0=actx.currentTime+.08;srcNode.start(t0);duckPlan();
  srcNode.onended=()=>{if(!paused)finish()};playing=true;paused=false;self.dkWake&&dkWake(1);if(s.prac)prStart()}   // [st57] 연습장: 드럼 고리는 끝없이
-function pauseSong(){if(!playing||paused)return;pauseAt=sNow();paused=true;self.dkWake&&dkWake(0);if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}holdPulse(false);
+function pauseSong(){if(!playing||paused)return;duckOff();pauseAt=sNow();paused=true;self.dkWake&&dkWake(0);if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}holdPulse(false);
  for(const n of notes)if(n.hold==='on')endHold(n,tJ())}
 async function resumeSong(){if(!paused)return;const buf=await getBuf(S().src);await actx.resume();
  srcNode=actx.createBufferSource();srcNode.buffer=buf;srcNode.connect(songGain());latP=lat();const off=pauseAt+latP,at=actx.currentTime+.08;
- t0=at-off;srcNode.loop=!!S().prac;srcNode.start(at,Math.max(0,S().prac?off%buf.duration:off));srcNode.onended=()=>{if(!paused)finish()};paused=false;self.dkWake&&dkWake(1)}
+ t0=at-off;duckPlan();srcNode.loop=!!S().prac;srcNode.start(at,Math.max(0,S().prac?off%buf.duration:off));srcNode.onended=()=>{if(!paused)finish()};paused=false;self.dkWake&&dkWake(1)}
 // 곡 전용 음량(결과 때 곡만 0.3초에 줄여 끔 · 효과음은 master 로 그대로 · 12-03 v7)
 let songG=null;function songGain(){if(songG)try{songG.disconnect()}catch(e){}songG=actx.createGain();songG.connect(master);return songG}
 function fadeSong(){if(!srcNode||!songG)return;const n=srcNode,g=songG,at=actx.currentTime;n.onended=null;g.gain.setValueAtTime(1,at);g.gain.linearRampToValueAtTime(0,at+.3);try{n.stop(at+.32)}catch(e){}srcNode=null}
@@ -1996,7 +2009,7 @@ function fadeSong(){if(!srcNode||!songG)return;const n=srcNode,g=songG,at=actx.c
 const EPN=(()=>{const n=+(new URLSearchParams(location.search).get('ep')||0);return Number.isInteger(n)&&n>0?n:0})(),EPSET=new URLSearchParams(location.search).get('set')||'';
 function epRet(F){const n=notes.length||1;LS.set('dkbeat.ep.ret',{v:1,set:EPSET,ep:EPN,song:S().id,big:F.filter(x=>x===3).length,n:F.filter(x=>x>=2).length,of:F.filter(x=>x!==-1).length,mash:extraN>.5*n?1:0,reps:nReps(S()),at:Date.now()})}   // big = 활짝(그 문장 음표가 모두 GOOD 이상 = 등불 3) · n = 활짝+끄덕(「대화가 통했다」 수) · mash = 빈 자리 탭이 음표 수의 절반을 넘음
 if(EPN){const b=document.createElement('button');b.id='epGo';b.className='go rN';b.innerHTML='▶ 다음<small>이야기 이어 가기</small>';b.onclick=()=>{location.href='episode.html?set='+encodeURIComponent(EPSET)+'&ep='+EPN+'&at=end'};$('other').before(b);$('other').hidden=true}   /* 큰 단추는 윗줄 전체 · 「한 번 더」·「다른 표현」·「홈」은 아랫줄 그대로 */
-function finish(){if(!playing||S()&&S().prac)return;   /* [st57] 연습장은 끝이 없음(⏸ → 홈) */const epF=EPN&&faceOn()?FL.slice():null;playing=false;self.dkWake&&dkWake(0);fadeSong();missWatchEnd();paused=false;bowT=1.6;holdPulse(false);songReset();addToday(S().id,nReps(S()),STG&&STG.J?0:nReps(S()));if(!(STG&&STG.J)&&window.DKMem){const n=notes.length||1;DKMem.pass(S().id,(cnt.perfect+cnt.good)/n,'free',extraN>.5*n)}if(epF)epRet(epF);   /* [개인 여정 W-P3] 자유 연습(한 곡·스테이지) 곡 끝 → 표현 기억 칸 · 여정 판은 jSongEnd */if(STG){stSongEnd();return}showResult();if(calAfter){calAfter=false;setTimeout(()=>openCal('A',false),1500)}}
+function finish(){if(!playing||S()&&S().prac)return;duckOff();   /* [st57] 연습장은 끝이 없음(⏸ → 홈) */const epF=EPN&&faceOn()?FL.slice():null;playing=false;self.dkWake&&dkWake(0);fadeSong();missWatchEnd();paused=false;bowT=1.6;holdPulse(false);songReset();addToday(S().id,nReps(S()),STG&&STG.J?0:nReps(S()));if(!(STG&&STG.J)&&window.DKMem){const n=notes.length||1;DKMem.pass(S().id,(cnt.perfect+cnt.good)/n,'free',extraN>.5*n)}if(epF)epRet(epF);   /* [개인 여정 W-P3] 자유 연습(한 곡·스테이지) 곡 끝 → 표현 기억 칸 · 여정 판은 jSongEnd */if(STG){stSongEnd();return}showResult();if(calAfter){calAfter=false;setTimeout(()=>openCal('A',false),1500)}}
 // ════════ 자동 맞춤(탭 기준 적응 보정 · FEEL_SPEC §4-5 · 실험실 fitPush/ciFinish 와 같은 규칙) ════════
 let fitBuf=[],fitIds=[],fitRun=0,fitLog=[],ciTaps=[],ciDone=false,freeTs=[],extraN=0;   // extraN = 치기 마디에서 음표 없는 자리 탭(여정 관문② ③)
 // ════════ [12-04 늦음] 지연이 8분 하나쯤 모자랄 때(스스로 숨는 오류 · 폰 앱 + 에어팟) ════════
@@ -2880,7 +2893,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
      if(n.st==='miss'&&!n.ns&&tj>n.t+FIT.nearMs/1000)nearSample(n);
      if(n.st==='miss'&&!n.mw&&tj>n.t+B/2){n.mw=1;missWatch('miss',pressTs.some(x=>Math.abs(x-n.t)<=B/2))}
      if(n.hold==='on'&&tj>n.te+V.winB/1000)endHold(n,tj);   // 끝을 BAD 창 넘게 지나도 쥐고 있으면 늦게
-     if(!n.baked&&V.l1On&&n.t-sn<.25&&n.t>sn){n.baked=1;SFX2.crack(t0+n.t,V.l1Vol,n.pos===0);if(n.type==='hold')SFX2.crack(t0+n.te,V.l1Vol,true)}}   // ① 박 타격음: 곡 시각 그대로 예약(0ms 차)}
+     if(!n.baked&&V.l1On&&n.t-sn<.25&&n.t>sn){n.baked=1;SFX2.crack(t0+n.t,V.l1Vol*(inVoice(n.t)?VLIGHT:1),n.pos===0);if(n.type==='hold')SFX2.crack(t0+n.te,V.l1Vol*(inVoice(n.te)?VLIGHT:1),true)}}   // ① 박 타격음: 곡 시각 그대로 예약(0ms 차)}
    const r=repsAt(s,sn);if(r>reps){reps=r;$('reps').animate([{transform:'scale(1.35)',color:'#fff'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}
    if(notes.length&&tj>Math.max(Math.max(...notes.map(n=>n.te)),s.segs&&s.segs[0].t_resp!=null?Math.max(...s.segs.map(g=>Math.max(g.t_call??0,g.t_resp)))+s.P*B:0)+2*B)finish()}   // 역할 바꾸기(치고 → 듣기)는 마지막 듣기 마디까지 기다림
  g.setTransform(1,0,0,1,0,0);g.fillStyle='#1d1624';g.fillRect(0,0,cv.width,cv.height);g.save();
