@@ -336,7 +336,10 @@ const FRIEND={male:['aka','haru','tama','yuki'],female:['yuki','tama','haru','ak
 const TOOLS={racket:{me:{R:'#e4604e',N:'#fff4e0',G:'#8a5a3a'},pt:{R:'#4f86d9',N:'#fff4e0',G:'#8a5a3a'}}};
 const PHONE={T:'#3d3a4e',U:'#9be7ff'};
 
-function pick(s,char,CH){const m=ID_MAP[s.id]||{},fp=PLACES[QP('place')]?QP('place'):null,place=fp||s.place||m.place;if(!place||!PLACES[place])return null;
+// [12-10] 대화 곡에 장소 꼬리표가 없으면(n5 은행 곡 등) 옛 마주 보기 화면으로 떨어지던 것 — 곡 theme · 대신 넣은 장소(place_stand_in 「party→cafe」) · 대화 곡이면 street2 로 채움
+const THEME_PL={shrine:'temple',town:'street2'};
+function autoPlace(s){const si=(s.place_stand_in||'').split('→')[1];if(si&&PLACES[si])return si;const t=THEME_PL[s.theme]||s.theme;if(t&&PLACES[t])return t;return s.kind==='duo'||/^duo-/.test(s.id||'')?'street2':null}
+function pick(s,char,CH){const m=ID_MAP[s.id]||{},fp=PLACES[QP('place')]?QP('place'):null,place=fp||s.place||m.place||autoPlace(s);if(!place||!PLACES[place])return null;
  const role=(ROLES[QP('partner')]&&QP('partner'))||(fp?null:s.partner||m.partner)||PLACES[place].role;
  const pp=(s.parts||[]).find(q=>q.speaker==='partner')||{},voice=QP('pvoice')==='female'||QP('pvoice')==='male'?QP('pvoice'):pp.voice==='female'?'female':'male';let pt;
  if(role&&ROLES[role])pt=role+':'+voice;else{const L=FRIEND[voice].filter(k=>CH&&CH[k]&&k!==char);pt=L[0]||Object.keys(CH||{}).find(k=>k!==char)||'npc'}
