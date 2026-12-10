@@ -5,7 +5,7 @@
    - mp3: 캐시 먼저 · 없으면 받아서 저장(한 번 들은 곡만 · 미리 받기 없음). Range 요청은 손대지 않는다(네트워크 그대로).
        파일 이름이 곧 판(…_97bpm_long.mp3)이라 같은 이름은 같은 바이트로 본다.
        같은 이름의 mp3 를 다시 만들어 덮어쓸 때는 AUDIO 이름의 숫자를 올린다(그래야 옛 소리가 안 남음).
-   - 글꼴(Google Fonts CSS·woff2): 캐시 먼저 저장.
+   - 글꼴(Google Fonts CSS·woff2 · 자체 보관 fonts/*.woff2): 캐시 먼저 저장. fonts/*.css 는 core(설치 때 받아 둠).
    - skipWaiting + clients.claim: 새 워커가 판 도중 넘겨받아도 바뀌는 것은 「다음 요청을 어디서 주나」뿐이다
        (해독한 음원은 페이지 메모리에 있음 · HTML/JSON 은 어차피 네트워크 먼저) → 바로 넘겨받아 고친 워커가 곧장 적용되게.
        판을 끊지 않도록 controllerchange 로 새로고침하지 않는다.
@@ -74,6 +74,8 @@ self.addEventListener('fetch', e => {
     if (u.pathname.endsWith('.mp3')) {
       if (req.headers.has('range')) return;   // 부분 요청은 네트워크 그대로(저장본은 전체 200 만)
       e.respondWith(cacheFirst(req, AUDIO, r => r.status === 200 && r.type === 'basic'));
+    } else if (u.pathname.endsWith('.woff2')) {   // 자체 보관 글꼴(fonts/ · 12-11): 이름이 곧 판(Google 조각 번호) → 캐시 먼저 · 한 번 쓴 조각만
+      e.respondWith(cacheFirst(req, FONT, r => r.status === 200 && r.type === 'basic'));
     } else if (isCore(u, req)) e.respondWith(netFirst(req));
   } else if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') {
     e.respondWith(cacheFirst(req, FONT, r => r.ok || r.type === 'opaque'));
