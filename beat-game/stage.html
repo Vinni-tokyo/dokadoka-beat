@@ -673,7 +673,7 @@ FS.rally.far={on:1,sc:.62,lift:2.5,pw:60,winR:8,winCol:'#bfcbf3'};
 //  깊이 = 크기 배율 s(1 = 내 발 줄 · 작을수록 멂): 화면 x = 소실점 x + (x − 소실점 x)·s · 땅 y = 지평선 + (발 줄 − 지평선)·s · 높이 h 는 h·s 로 줄여 그림
 FS.rally.deep={on:!/[?&](rally|wall)=/.test(location.search)||/[?&]rally=deep(&|$)/.test(location.search),
  sc:[.22,.42],head:19,gap:2,room:[.5,14],court:[.4,34],courtCol:['rgba(255,255,255,.16)','rgba(255,255,255,.55)'],   // 상대 크기 배율[가장 작게,가장 크게] · 내 머리 높이(p) · 상대 발과 내 머리 사이 p · 코트 반폭[화면 폭 비율,최대 p] · 코트 색[바닥,줄]
- rally:{max:4,short:1,serve:2,catchB:1.5,jug0:4,hang:.5,jug:3,low:4,g:420,minTop:.5,maxTop:60,holdK:1.5,popMin:3,passU:.45,passMs:400,minFly:.06,powK:.35,badK:.3,goodK:1.25,tok:[1500,900,.035],reel:[520,10,45,6]},   /* [st43] 진짜 랠리: 이 박보다 넓으면 서브 · 좁으면 연타 공 · 서브 박(T 전) · 받아 둠(박) · 첫 공 톡톡 시작(서브 전 박) · 새 공 꺼냄(박) · 톡톡 높이 p · BAD 받는 자리 낮춤 p · 중력 p/초² · 솟음 한계 p · 불꽃 공 솟음 배 · 연타 공 최소 솟음 p · 지나감[몫,ms] · 가장 짧은 날기(초) · 솟음 배[파워·BAD·GOOD] · 톡[Hz,끝 Hz,크기] · 받는 휘청[ms,흔들림 도트,빠르기 ms,BAD 주저앉음 도트] */
+ rally:{max:4,short:1,serve:2,catchB:1.5,jug0:4,hang:.5,jug:3,low:4,g:420,minTop:.5,maxTop:60,holdK:1.5,popMin:9,passU:.45,passMs:400,minFly:.06,powK:.35,badK:.3,goodK:1.25,tok:[1500,900,.035],reel:[520,10,45,6]},   /* [st43] 진짜 랠리: 이 박보다 넓으면 서브 · 좁으면 연타 공 · 서브 박(T 전) · 받아 둠(박) · 첫 공 톡톡 시작(서브 전 박) · 새 공 꺼냄(박) · 톡톡 높이 p · BAD 받는 자리 낮춤 p · 중력 p/초² · 솟음 한계 p · 불꽃 공 솟음 배 · 연타 공 최소 솟음 p · 지나감[몫,ms] · 가장 짧은 날기(초) · 솟음 배[파워·BAD·GOOD] · 톡[Hz,끝 Hz,크기] · 받는 휘청[ms,흔들림 도트,빠르기 ms,BAD 주저앉음 도트] */
  ang:65,ghost:{perfect:4,good:3},   // 치는 라켓 면 각(도 · 90 = 위 = 안쪽) · 잔상 수
  phone:{pt:[5,12.5],me:[4.5,11.5],size:[2,4],col:['#3a3f58','#9be7ff','#ffe066'],wave:3,hz:4},   // [st44] 전화 곡 휴대폰: 자리[몸 가운데에서 바깥 칸,발 위 칸](상대 · 나) · 크기 칸 · 색[몸,화면,단추] · 전파 간격 칸 · 깜빡 Hz
  back:{on:1,lead:.5,turn:70,sq:.45,hit:35,ax:{ready:-120,idle:-120,ready1:-120,ready2:-125,charge:-165,whiff:25,scoop:80,follow2:95,hold:-120,serve:-120}},   // [st43] 뒷모습: 첫 마디 이 박 전부터 · 돌아섬 ms · 그때 가로 눌림 · 치는 자리(휘두르는 손에서 자루 각 도) · 손에서 자루 각(도 · 0 = 앞 · 90 = 위 · −120 = 아래 뒤)
@@ -891,7 +891,7 @@ function dkTop(G,dur,k){const R=FS.rally.deep.rally,D=FG.deep;G.top=Math.max(R.m
 function deepIn(s,n,tvb){deepSch(s);const R=FS.rally.deep.rally,B=s.B,d=n.dk,T=n.t,H=FG.H,D=FG.deep,pv=d.prev,y0=D.y0;
  if(n.st==='miss'&&n.dkN&&n.dkN.dk.k==='pop'&&tvb>n.dkN.dk.o)return null;   // 다음이 연타 공이면 그 공이 이어받음(공 하나)
  let G,t0,big=n.type==='hold'?R.holdK:1;
- if(d.k==='pop'){t0=d.o;if(tvb<t0)return null;G=dkTop({s0:1,s1:1,x0:H[0],x1:H[0],h0:y0-H[1],h1:y0-H[1]},T-t0,big);G.top=Math.max(G.top,R.popMin*FS.S)}
+ if(d.k==='pop'){t0=d.o;if(tvb<t0)return null;G=dkTop({s0:1,s1:1,x0:H[0],x1:H[0],h0:y0-H[1],h1:y0-H[1]},T-t0,big);G.top=Math.max(G.top,R.popMin*FS.S);G.top-=Math.max(0,D.yT-dkAt(G,.5)[1])}   /* [st50] 촘촘한 공(8분)도 눈에 띄게 솟았다 T 에 라켓으로 떨어짐(3p ≈ 20px 는 라켓 둘레에 머물러 언제 치는지 안 보였음) · 말풍선 아래까지만 */
  else{t0=d.Ts;const low=d.k==='rally'&&pv&&pv.fj==='bad'&&pv.st!=='miss',cp=dkCp(low),[x0,h0]=dkW(cp,D.sc);
   if(tvb<t0){const fresh=!pv||pv.st==='miss',Tj=d.k==='serve'?(fresh?(pv?pv.t+.3:t0-R.jug0*B):pv.st?pv.dkR.t:1e9):fresh&&pv?Math.max(pv.t+.3,t0-R.hang*B):1e9;
    if(tvb<Tj)return null;const k=Math.floor((tvb-t0)/B),a=Math.max(Tj,t0+k*B),b=t0+(k+1)*B,w=(tvb-a)/(b-a),hh=R.jug*FS.S*Math.min(1,((b-a)/B)**2)*4*w*(1-w);   // 톡톡: 박마다 라켓에 닿음(서브 박 Ts 에 맞춰 센 격자)
@@ -1408,7 +1408,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st49';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st50';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
