@@ -192,7 +192,11 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
 .ov{position:fixed;inset:0;background:#1d1624f5;display:none;z-index:20}
 .ov.on{display:flex}
 /* 3-4 결과 */
-#result{flex-direction:column;align-items:center;overflow-y:auto;background:#1d1624}
+#result{flex-direction:column;align-items:center;overflow-y:auto;background:#1d1624;height:100vh;height:100dvh;max-height:var(--appH,none)}   /* [st53] 보이는 높이(앱 안 브라우저 주소줄) */
+/* [st53] 결과가 보이는 높이를 넘으면 차례로 줄임: fit1 도장 → fit2 줄 간격 → fit3 문장 카드 글자 · 그래도 넘치면 세로 스크롤(아래 여백 = 단추 줄 높이) */
+#result.fit1 #rbig{font-size:48px}#result.r37.fit1 #rstamp{width:56px;height:56px;font-size:32px;border-width:3px}
+#result.fit2 .wrap{gap:6px;padding-top:10px}#result.r37.fit2 .wrap{gap:8px}#result.fit2 #r7top{gap:3px}#result.fit2 .rcard{padding:8px 12px}#result.r37.fit2 .rcard{gap:6px}#result.fit2 #rbon{margin:0}
+#result.fit3 .r7l .j{font-size:17px;line-height:1.45}#result.fit3 .r7l .k{font-size:14px}#result.fit3 .r7l .j rt{font-size:10px}#result.fit3 .rcard .k{font-size:18px}#result.fit3 .rcard .j{font-size:16px}
 #result .wrap{width:100%;max-width:520px;padding:16px 16px 96px;display:flex;flex-direction:column;gap:10px;position:relative}
 #rbig{font-size:64px;color:var(--gold);line-height:1}
 #rstamp{position:absolute;right:16px;top:12px;width:72px;height:72px;border-radius:50%;border:4px solid var(--gold);color:var(--gold);font-size:44px;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);opacity:0}
@@ -1552,7 +1556,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st52';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st53';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -2118,6 +2122,9 @@ function setScN(v){const n=$('scN'),r=Math.round(v),k=String(r).length;
  const t=scFit.comma?fmtN(r):String(r);if(n.textContent!==t)n.textContent=t}
 try{new ResizeObserver(()=>{scFit.k=-1;setScN(scShown)}).observe($('sc'))}catch(e){}   // 반복 수·콤보 글자 폭이 바뀌어 칸이 좁아지거나 넓어질 때 다시 잼
 function rollTick(){if(rollRaf)return;const f=now=>{const r=scRoll;if(!r){rollRaf=0;return}const u=r.R?Math.min(1,(now-r.t0)/r.R):1;scShown=Math.max(scShown,r.from+(r.to-r.from)*eOut(u));setScN(scShown);rollRaf=u<1?requestAnimationFrame(f):0};rollRaf=requestAnimationFrame(f)}
+function resFit(){const R=$('result'),w=$('rwrap'),b=$('rbtns');if(!R||!R.classList.contains('on'))return;R.classList.remove('fit1','fit2','fit3');w.style.paddingBottom=(b.offsetHeight+12)+'px';   // [st53] 결과 화면 맞춤
+ for(const c of ['fit1','fit2','fit3']){if(w.scrollHeight<=R.clientHeight+1)break;R.classList.add(c)}}
+addEventListener('resize',()=>resFit());
 function showResult(){const s=S(),f=info(s),tot=notes.length||1,acc=(cnt.perfect+cnt.good*.7+cnt.bad*.3)/tot,rk=acc>=.95?'S':acc>=.85?'A':acc>=.7?'B':'C';
  const h=notes.filter(n=>n.st&&n.st!=='miss'),b=notes.filter(n=>n.st==='bad'),late=b.filter(n=>n.jt>n.t).length,side=b.length?Math.max(late,b.length-late)/b.length:0,
   m=h.length?Math.round(h.reduce((a,n)=>a+(n.jt-n.t),0)/h.length*1000):0,skew=Math.abs(m)>60&&side>=.7;
@@ -2127,7 +2134,7 @@ function showResult(){const s=S(),f=info(s),tot=notes.length||1,acc=(cnt.perfect
  const trend=a2>a1+.1?'점점 좋아졌어요':a2<a1-.1?'뒤로 갈수록 흔들렸어요':'꾸준했어요';
  const colOf=x=>x>=.95?COL.perfect:x>=.7?COL.good:x>=.3?COL.bad:COL.miss;
  /* [12-03 v9 · G22 · E24] 곡별 최고 dkbeat.best.<id>: 점수가 더 높을 때만 갈아 씀 · 최고 콤보는 따로 최댓값 */
- const CB=MOVE&&CRB&&CRB.seen?CRB:null,scT=score+(CB?CB.pts:0),K7=CB&&CRIT[CB.kind],bonH=CB?`<div id="rbon" style="text-align:center;font-size:14px;line-height:1.5;margin:2px 0"><div style="${CB.hit?'':'opacity:.45'}"><span style="color:var(--sub)">${en()?'Bonus':'보너스'}</span> ${K7.j}${CB.hit?` ${K7.r} ×${CB.hit} <b style="color:#ffe066;font-weight:normal">+${fmtN(CB.pts)}</b>`:' ×0'}</div><div><span style="color:var(--sub)">${en()?'Total':'총점'}</span> <b style="color:#fff;font-weight:normal">${fmtN(scT)}</b></div></div>`:'';   /* [st52] move=1 보너스 칸 · 최고 기록은 총점 */
+ const CB=MOVE&&CRB&&CRB.seen?CRB:null,scT=score+(CB?CB.pts:0),K7=CB&&CRIT[CB.kind],bonH=CB?`<div id="rbon" style="text-align:center;font-size:14px;line-height:1.5;margin:2px 0"><span style="${CB.hit?'':'opacity:.45'}"><span style="color:var(--sub)">${en()?'Bonus':'보너스'}</span> ${K7.j}${CB.hit?` ${K7.r} ×${CB.hit} <b style="color:#ffe066;font-weight:normal">+${fmtN(CB.pts)}</b>`:' ×0'}</span>${CB.hit?` · <span style="color:var(--sub)">${en()?'Total':'총점'}</span> <b style="color:#fff;font-weight:normal">${fmtN(scT)}</b>`:''}</div>`:'';   /* [st52] move=1 보너스 칸 · 최고 기록은 총점 */
  const bk='dkbeat.best.'+s.id,prev=LS.get(bk,null),first=!prev||typeof prev.score!=='number',isNew=!first&&scT>prev.score,same=!first&&scT===prev.score;
  if(first||isNew)LS.set(bk,{v:1,score:scT,maxCombo:Math.max(maxCombo,first?0:prev.maxCombo||0),at:Date.now()});else if(maxCombo>(prev.maxCombo||0))LS.set(bk,Object.assign({},prev,{maxCombo}));
  const D7=!!(s.duo&&s.parts&&s.parts.length>1);$('result').classList.toggle('r37',D7);$('other').textContent=D7?'다른 곡':'다른 표현';   /* [st37] 대화 곡 묶음만 간추린 결과 화면(다른 묶음은 그대로) */
@@ -2148,7 +2155,7 @@ function showResult(){const s=S(),f=info(s),tot=notes.length||1,acc=(cnt.perfect
  <div id="rdrift"><div class="sub">${Math.abs(m)<30?'박에 딱 맞췄어요':`박보다 ${Math.abs(m)>=120?'많이':'조금'} ${m>=0?'늦게':'일찍'} 쳤어요`}</div><div class="bar"><i class="nd" style="left:${50+Math.max(-48,Math.min(48,m/200*50))}%"></i></div><div class="lb"><span>일찍</span><span>딱</span><span>늦게</span></div>
   ${skew?`<div style="margin-top:6px">${lastResDrift.length===2&&lastResDrift.every(Boolean)?'<span style="color:#e7a0b4">소리 장치가 바뀌었나요?</span> ':''}<button id="rcal" style="min-height:36px">🔊 다시 맞추기</button></div>`:''}</div>
  <div><div class="sub" style="margin-bottom:4px">반복마다 · ${trend}</div><div id="rreps" style="--n:${nReps(s)}">${pr.map((x,c)=>`${s.segs&&noCall(s.segs[c])?'':'<i style="background:var(--sky);opacity:.45" title="들음"></i>'}<i style="background:${colOf(x)}"></i>`).join('')}</div><div class="sub" style="display:flex;justify-content:space-between"><span>흐린 칸 = 들음 · 진한 칸 = 친 판정</span></div></div>`;
- $('result').classList.add('on');if($('rnext'))$('rnext').onclick=()=>{DLVQ=null;LS.set('dkbeat.duo.lv.'+s.id,(s.__lv||0)+1);$('result').classList.remove('on');start()};if($('rcal'))$('rcal').onclick=()=>{$('result').classList.remove('on');openCal('A',false)};
+ $('result').classList.add('on');resFit();setTimeout(resFit,350);try{document.fonts.ready.then(resFit)}catch(e){}if($('rnext'))$('rnext').onclick=()=>{DLVQ=null;LS.set('dkbeat.duo.lv.'+s.id,(s.__lv||0)+1);$('result').classList.remove('on');start()};if($('rcal'))$('rcal').onclick=()=>{$('result').classList.remove('on');openCal('A',false)};
  /* 연출(G22 = 야구 §12-4): 600ms 뒤 점수 0 → 총점 롤업 600ms(줄이기 120) → 새 기록이면 금색 + 칩 0→1.2→1 + 진동 + 팡파레 · 첫 판은 칩만 → 도장은 롤업 150ms 뒤 */
  const k=$('rstamp'),rN=$('rsN'),RR=RED?120:600,rt0=performance.now()+600;const stamp=()=>setTimeout(()=>{k.style.opacity=1;k.animate([{transform:'rotate(-12deg) scale(3)',opacity:.3},{transform:'rotate(-12deg) scale(.9)',opacity:1,offset:.7},{transform:'rotate(-12deg) scale(1)'}],{duration:220,easing:'ease-in'})
    .onfinish=()=>{hitstop(V.hsRank);doShake(rk==='S'?6:4);vib(rk==='C'?10:[25,30,40]);if(actx)hitSound('rank')}},150);
