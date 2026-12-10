@@ -166,6 +166,9 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
 .ask .btns{display:flex;gap:8px}.ask .btns button{min-height:56px;font-size:17px}
 .ask .keep{flex:2;background:var(--go);box-shadow:inset 0 -4px 0 var(--go2);color:#fff}.ask .del{flex:1;color:#e7a0b4}
 .ask .del:disabled{opacity:.45}
+.mvP{margin:4px 2px 4px;font-size:15px;line-height:1.5;color:var(--txt);word-break:keep-all}
+#mvTx{display:block;width:100%;height:84px;margin:0 0 8px;padding:8px 10px;border:3px solid var(--ink);border-radius:12px;background:#2a2232;color:var(--txt);font:13px/1.3 monospace;resize:none}
+#mvTx::placeholder{color:#8a7c96;font-family:"DotGothic16",system-ui,sans-serif}
 
 /* ── 첫 실행 세 물음(JOURNEY_PERSONAL_v1 §3-2 · 목업 first_run 의 1단계판 — 관심 장면 칸 없음) */
 #first .frTop{flex:none;height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -273,7 +276,8 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
    <div class="grp">시험판</div>
    <button class="row" data-go="epi"><span class="rt">📖 이야기로 배우기<small>시제품 · 컷→단어→대화 곡</small></span><span class="ar">›</span></button>
    <button class="row" data-go="words"><span class="rt">🔤 낱말 익히기<small>시제품 · 뜻·소리·한자 훈음</small></span><span class="ar">›</span></button>
-   <button class="row danger gapT" id="toWipe"><span class="rt">기록 지우기<small>반복 수·여정·최고 점수를 모두 지워요</small></span><span class="ar">›</span></button>
+   <button class="row gapT" id="toMove"><span class="rt">기록 옮기기<small>폰을 바꿀 때 · 파일이나 글로 옮겨요</small></span><span class="ar">›</span></button>
+   <button class="row danger" id="toWipe"><span class="rt">기록 지우기<small>반복 수·여정·최고 점수를 모두 지워요</small></span><span class="ar">›</span></button>
    <div class="foot">기록은 이 폰 안에만 저장돼요. 밖으로 보내지 않아요.<br><span id="sVer"></span></div>
   </div>
  </div>
@@ -295,6 +299,21 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
   <div class="ovH"><b>내 기록</b><button id="recordX" aria-label="닫기">✕</button></div>
   <div class="ovB" id="recordB"></div>
  </div>
+ <!-- h66 기록 옮기기(제품화 · PM 권고 C · 계정 대신 · 서버 없음): 꺼내기(파일 · 글 복사) · 넣기(파일 고르기 · 붙여 넣기) → 한 번 묻고 바꿈 · 이어폰 맞춤(dkbeat.feel.*)은 폰마다 달라 뺌 -->
+ <div class="ov" id="move">
+  <div class="ovH"><b>기록 옮기기</b><button id="moveX" aria-label="닫기">✕</button></div>
+  <div class="ovB">
+   <p class="mvP">폰을 바꾸거나 앱을 다시 깔 때 써요. 기록은 어디로도 보내지 않아요. 내가 고른 곳에만 저장돼요.</p>
+   <div class="grp">1 · 지금 폰에서 꺼내기</div>
+   <div class="row stk"><div class="rt">내 기록<small id="mvSum"></small></div><button class="tog" id="mvFile">파일로 저장</button><button class="tog" id="mvCopy">글로 복사</button></div>
+   <div class="grp">2 · 새 폰에서 넣기</div>
+   <div class="row stk"><div class="rt">받은 기록<small>파일을 고르거나, 복사한 글을 아래에 붙여 넣어요</small></div><button class="tog" id="mvPick">파일 고르기</button><input type="file" id="mvIn" accept=".json,.txt,application/json,text/plain" hidden></div>
+   <textarea id="mvTx" placeholder="복사한 글을 여기에 붙여 넣기" spellcheck="false"></textarea>
+   <button class="row" id="mvGo"><span class="rt">붙여 넣은 글로 넣기</span><span class="ar">›</span></button>
+   <div class="foot">이어폰 맞춤 값은 폰마다 달라서 옮기지 않아요.</div>
+  </div>
+ </div>
+ <div class="ov ask" id="mvAsk"><div class="box"><h3>이 기록으로 바꿀까요?</h3><ul id="mvL"></ul><p>지금 이 폰에 있는 기록은 사라지고, 받은 기록으로 바뀌어요.</p><div class="btns"><button class="keep" id="mvNo">그만두기</button><button class="del" id="mvYes">바꾸기</button></div></div></div>
  <!-- 기록 지우기: 두 번 묻기 -->
  <div class="ov ask" id="wipe"><div class="box"><h3>기록을 모두 지울까요?</h3><p>이 폰에 쌓인 기록이 사라져요.</p><ul id="wipeL"></ul><p style="color:var(--sub);font-size:13px">이어폰 맞춤 값과 설정은 남겨 둬요.</p><div class="btns"><button class="keep" id="wipeNo">그만두기</button><button class="del" id="wipeGo">지우기</button></div></div></div>
  <div class="ov ask" id="wipe2"><div class="box"><h3>정말 지워요</h3><p>되돌릴 수 없어요. 반복 수와 여정이 처음으로 돌아가요.</p><div class="btns"><button class="keep" id="wipe2No">그만두기</button><button class="del" id="wipe2Go" disabled>지우기</button></div></div></div>
@@ -314,7 +333,7 @@ div.row.stk .rt{flex:0 0 100%}div.row.stk .tog{flex:1;min-width:0;padding:0 4px}
 </div>
 <script>
 'use strict';
-const VER = 'h64';   /* 12-11 · h64 = 디자인 콘셉트 「말 수첩」(사용자 「권고대로 하고 올려」): 큰 그림 칸 → 오늘 한 줄(작은 고리 · 요일 · 할 일) · 수첩 한 쪽(도장 칸 · 다음 도장 · 누르면 지도) · 놀이 다섯 칸 한 줄 · 캐릭터는 타이틀에만 · 12-10 · h63 = PV.stage st63(웹 759390f 목소리 우선 효과음 · 01e1f13 여정 998곡 다시 섞기 AUDIO v4) · h62 = PV.stage st62(웹 3193f7b 결과 화면 한 틀 · ♪ 숨김 · 점수·콤보는 대화 경기만 · ⌂ 44px) · h61 = PV.stage st61(웹 cfbc72f 첫 판 앞 손 풀기 3단계 · ae4e551 장소 없는 대화 곡 그림) · h60 = PV.stage st60(웹 ef89623 뛰는 랠리 기본 · 대화 묶음만 · ⏸ 44px) · PV.index 9g(챈트 시작 단추 잘림 고침) · h59 = PV.book bk11(책장 준비 중 칸 뺌) · 미니 게임 준비 중 칸 뺌·⌂ 44px · h58 = PV.stage st59(웹 4e05303 불꽃볼 모았다가 닿을 때 떼기 · 연습장 고른 공만) · UI 검토 권고(사용자 「권고대로」): 첫 실행 물음 6 → 2(설명 말 · 알림 시각 · 나머지는 기본값·설정) · 설정 시제품 줄은 맨 아래 「시험판」 · 배울 말 준비 중 칸 뺌 · 도움말 = 노는 법 한 줄 · 내 기록 음표·가게 숨김 · h57 = PV.stage st58(웹 40bccd7 불꽃볼 떼도 못 맞추던 것 고침) · h56 = 설정 「🏸 노는 법」 줄(howto.html · 도움말 위) · h55 = PV.stage st55(웹 5c6c69d 불꽃볼 단계 안내 · 그사이 st46 모든 곡 랠리~st53) · 대화 주고받기 글에서 곡 수 뺌(곡이 계속 늚) · h54 = 작은 칸 넷째 「🀄 천자문」(hanja.html · 사용자 「직접해」「올려」 · 천자문 세션) · h53 = 첫 화면 맨 위 「💬 대화 주고받기」(노란 한 줄) + 챈트·미니·독서 작은 칸 셋(사용자 「올려」 · 「너가 직접해」 · 웹 세션이 만듦) · h52 = PV.stage st45(웹 9d946f5 대화 곡 4곡 · 장소 8곳) · h51 = PV.stage st44(웹 f12b602 전화 곡도 원근 랠리) · h50 = PV.stage st43(웹 a0cc982 주고받는 랠리·주인공 뒷모습·위쪽 띠 정리) · h49 = PV.stage st42(웹 ca89084 대화 곡 결과 화면 가림 고침) · h48 = PV.stage st41(웹 5ae665c 원근 랠리·파워샷·배드민턴 채·개구리) · h47 = PV.stage st40(웹 910134b 대화 시제품 파워볼·난이도 ★1~★5) · h46 = 써 보기: 대화 주고받기에 voice=g2·play=face · 「이야기로 배우기」(episode)·「낱말 익히기」(words) 줄 더함 · h45 = PV.stage st38(웹 3c836a7 마주 보기 받아 올리기→스매시) · h44 = PV.stage st37(웹 27dc67b 대화 곡 결과 화면 단순화 · 오른쪽 공 중력) · h43 = PV.stage st36(웹 8bc2cb6 마주 보기 파워샷·주인공 비중·전화 곡 통화 창) · h42 = PV.stage st35(웹 119fbdc 마주 보기 가짜 공 뺌 · song=/ep= 꼬리) · h41 = PV.stage st34(웹 b420cde 마주 보기 중력 포물선) · h40 = PV.stage st33(웹 3c19c09 마주 보기 끝에서 오는 공) · h39 = PV.stage st32(웹 c097bc0 마주 보기 벽 랠리) · h38 = PV.stage st31(웹 90d62b0 마주 보기 거리 넓힘 · 라켓 각) · h37 = PV.stage st30(웹 6f518c2 마주 보기 라켓 랠리) · h36 = PV.stage st2z(웹 d4e47d6 마주 보기 2차 그림 scene_art.js) · h35 = PV.stage st2y(웹 7867cfc 마주 보기 시제품 play=face · 대화 띠·패드 발음·뜻 · 스테이지 시작이 고른 곡) · h34 = PV.stage st2w(웹 3f68675 대화 새 목소리 시험판 voice=g1) · h33 = PV.stage st2v(웹 dabf6fa 점심 대화 v8 · 食べていません 칠 자리 せ · 띠 고침) · h32 = PV.stage st2u(웹 b106d86 대화 v7 · 통나무 타기) · h31 = PV.stage st2t(웹 455b7e7 대화 v6 · 듣기 1 → 치기 2) · h30 = PV.stage st2s(웹 53b340d 대화 v5 안내 삭제·18마디) · h29 = PV.stage st2r(웹 26f2c0f 대화 v4 카운트 삭제) · h28 = PV.stage st2q(웹 0249edf 대화 안내 마디·A 목소리) · h27 = PV.stage st2p(웹 8366b00 대화 2막 역할 바꾸기) · h26 = ⚙ 설정 맨 위에 임시 「대화 주고받기」 줄(stage.html?set=n5-duo · 시제품 2곡) · PV.stage st2o · h25 = JMAP 장·세트 이름을 장면 이름으로(journey_map·phrases_bank 와 맞춤) · h24 = 큰 단추 「오늘의 여정」은 판을 바로 시작하지 않고 여정 지도(장 목록) 화면으로 · h23 = 늘 stage 로(index 로 안 보냄) */
+const VER = 'h66';   /* 12-11 · h66 = 설정 「기록 옮기기」(제품화 · PM 권고 C · 계정 대신 · 서버 없음 · 파일로 저장/글로 복사 → 파일 고르기/붙여 넣기 · 한 번 묻고 바꿈 · 이어폰 맞춤 값은 뺌) · 안드로이드 뒤로 단추 window.dkBack(앱 1.8 · 열린 창 닫기 · 홈 첫 화면이면 앱 닫기) · 수첩 도장은 1MB 표현 목록 대신 도장 색인 journey_stamps.json(약 60KB) · h65 = PV.hanja 1211(천자문 16e028e 배드민턴 한자 판 링크) · PV.stage st64(웹 6a37843 여정 지도 「말 수첩」 꼴) · h64 = 디자인 콘셉트 「말 수첩」(사용자 「권고대로 하고 올려」): 큰 그림 칸 → 오늘 한 줄(작은 고리 · 요일 · 할 일) · 수첩 한 쪽(도장 칸 · 다음 도장 · 누르면 지도) · 놀이 다섯 칸 한 줄 · 캐릭터는 타이틀에만 · 12-10 · h63 = PV.stage st63(웹 759390f 목소리 우선 효과음 · 01e1f13 여정 998곡 다시 섞기 AUDIO v4) · h62 = PV.stage st62(웹 3193f7b 결과 화면 한 틀 · ♪ 숨김 · 점수·콤보는 대화 경기만 · ⌂ 44px) · h61 = PV.stage st61(웹 cfbc72f 첫 판 앞 손 풀기 3단계 · ae4e551 장소 없는 대화 곡 그림) · h60 = PV.stage st60(웹 ef89623 뛰는 랠리 기본 · 대화 묶음만 · ⏸ 44px) · PV.index 9g(챈트 시작 단추 잘림 고침) · h59 = PV.book bk11(책장 준비 중 칸 뺌) · 미니 게임 준비 중 칸 뺌·⌂ 44px · h58 = PV.stage st59(웹 4e05303 불꽃볼 모았다가 닿을 때 떼기 · 연습장 고른 공만) · UI 검토 권고(사용자 「권고대로」): 첫 실행 물음 6 → 2(설명 말 · 알림 시각 · 나머지는 기본값·설정) · 설정 시제품 줄은 맨 아래 「시험판」 · 배울 말 준비 중 칸 뺌 · 도움말 = 노는 법 한 줄 · 내 기록 음표·가게 숨김 · h57 = PV.stage st58(웹 40bccd7 불꽃볼 떼도 못 맞추던 것 고침) · h56 = 설정 「🏸 노는 법」 줄(howto.html · 도움말 위) · h55 = PV.stage st55(웹 5c6c69d 불꽃볼 단계 안내 · 그사이 st46 모든 곡 랠리~st53) · 대화 주고받기 글에서 곡 수 뺌(곡이 계속 늚) · h54 = 작은 칸 넷째 「🀄 천자문」(hanja.html · 사용자 「직접해」「올려」 · 천자문 세션) · h53 = 첫 화면 맨 위 「💬 대화 주고받기」(노란 한 줄) + 챈트·미니·독서 작은 칸 셋(사용자 「올려」 · 「너가 직접해」 · 웹 세션이 만듦) · h52 = PV.stage st45(웹 9d946f5 대화 곡 4곡 · 장소 8곳) · h51 = PV.stage st44(웹 f12b602 전화 곡도 원근 랠리) · h50 = PV.stage st43(웹 a0cc982 주고받는 랠리·주인공 뒷모습·위쪽 띠 정리) · h49 = PV.stage st42(웹 ca89084 대화 곡 결과 화면 가림 고침) · h48 = PV.stage st41(웹 5ae665c 원근 랠리·파워샷·배드민턴 채·개구리) · h47 = PV.stage st40(웹 910134b 대화 시제품 파워볼·난이도 ★1~★5) · h46 = 써 보기: 대화 주고받기에 voice=g2·play=face · 「이야기로 배우기」(episode)·「낱말 익히기」(words) 줄 더함 · h45 = PV.stage st38(웹 3c836a7 마주 보기 받아 올리기→스매시) · h44 = PV.stage st37(웹 27dc67b 대화 곡 결과 화면 단순화 · 오른쪽 공 중력) · h43 = PV.stage st36(웹 8bc2cb6 마주 보기 파워샷·주인공 비중·전화 곡 통화 창) · h42 = PV.stage st35(웹 119fbdc 마주 보기 가짜 공 뺌 · song=/ep= 꼬리) · h41 = PV.stage st34(웹 b420cde 마주 보기 중력 포물선) · h40 = PV.stage st33(웹 3c19c09 마주 보기 끝에서 오는 공) · h39 = PV.stage st32(웹 c097bc0 마주 보기 벽 랠리) · h38 = PV.stage st31(웹 90d62b0 마주 보기 거리 넓힘 · 라켓 각) · h37 = PV.stage st30(웹 6f518c2 마주 보기 라켓 랠리) · h36 = PV.stage st2z(웹 d4e47d6 마주 보기 2차 그림 scene_art.js) · h35 = PV.stage st2y(웹 7867cfc 마주 보기 시제품 play=face · 대화 띠·패드 발음·뜻 · 스테이지 시작이 고른 곡) · h34 = PV.stage st2w(웹 3f68675 대화 새 목소리 시험판 voice=g1) · h33 = PV.stage st2v(웹 dabf6fa 점심 대화 v8 · 食べていません 칠 자리 せ · 띠 고침) · h32 = PV.stage st2u(웹 b106d86 대화 v7 · 통나무 타기) · h31 = PV.stage st2t(웹 455b7e7 대화 v6 · 듣기 1 → 치기 2) · h30 = PV.stage st2s(웹 53b340d 대화 v5 안내 삭제·18마디) · h29 = PV.stage st2r(웹 26f2c0f 대화 v4 카운트 삭제) · h28 = PV.stage st2q(웹 0249edf 대화 안내 마디·A 목소리) · h27 = PV.stage st2p(웹 8366b00 대화 2막 역할 바꾸기) · h26 = ⚙ 설정 맨 위에 임시 「대화 주고받기」 줄(stage.html?set=n5-duo · 시제품 2곡) · PV.stage st2o · h25 = JMAP 장·세트 이름을 장면 이름으로(journey_map·phrases_bank 와 맞춤) · h24 = 큰 단추 「오늘의 여정」은 판을 바로 시작하지 않고 여정 지도(장 목록) 화면으로 · h23 = 늘 stage 로(index 로 안 보냄) */
 /* ════════ 0. 주소 값 ════════ */
 const QS = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -366,7 +385,7 @@ const EN = {
   '▶ 첫 판 시작': '▶ Start first round', '여정 장 1 · 처음 만난 자리 · 약 1분': 'Journey ch. 1 · First meeting · about 1 min', '▶ 복습 {n}곡부터': '▶ Review {n} songs', '약 {m}분 → {w}': 'about {m} min → {w}',
   '▶ 더 하기': '▶ Keep going', '더 하기': 'Keep going', '첫 판': 'First round', '복습 {n}곡부터': 'Review {n} songs first', '▶ 오늘의 여정': '▶ Today\'s journey', '{w} · 약 {m}분': '{w} · about {m} min', '장 {n} · {c} · 보스 곡': 'Ch. {n} · {c} · boss song', '장 {n} · {c} · {i}/{t}곡': 'Ch. {n} · {c} · song {i}/{t}', '장 {n} · {c} · {t}곡': 'Ch. {n} · {c} · {t} songs',
   '첫 판은 1분이면 돼요': 'The first round takes 1 minute', '말 {n}개 만났어요! 내일 또 오면 불이 켜져요': 'You met {n} words! Come back tomorrow to light them up', '오늘 몫 끝! 내일 또 봐요': 'Done! See you tomorrow', '다시 왔네요! 반가워요': 'Welcome back!', '오늘도 톡톡 쳐 볼까요': 'Ready to tap today?', '한 곡만 더!': 'One more song!', '{n}곡만 더!': '{n} more songs!',
-  '대화': 'Talk', '새': 'New', '할 일': 'To-do', '다음 도장': 'Next stamp', '보스 곡': 'Boss song', '수첩': 'Notebook', '할 수 있는 말 {n}': 'Can say {n}', '장 {n} · {c}': 'Ch. {n} · {c}', '{r} 수첩을 다 찍었어요': '{r} notebook complete', '{n}번째 판': 'Part {n}',
+  '대화': 'Talk', '새': 'New', '할 일': 'To-do', '다음 도장': 'Next stamp', '보스 곡': 'Boss song', '수첩': 'Notebook', '할 수 있는 말 {n}': 'Can say {n}', '장 {n} · {c}': 'Ch. {n} · {c}', '{r} 수첩을 다 찍었어요': '{r} notebook complete', '기록 옮기기': 'Move records', '복사한 글을 여기에 붙여 넣기': 'Paste the copied text here', '폰을 바꾸거나 앱을 다시 깔 때 써요. 기록은 어디로도 보내지 않아요. 내가 고른 곳에만 저장돼요.': 'Use this when you change phones or reinstall. Records are never sent anywhere — only saved where you choose.', '1 · 지금 폰에서 꺼내기': '1 · Take out from this phone', '2 · 새 폰에서 넣기': '2 · Put in on the new phone', '파일로 저장': 'Save file', '글로 복사': 'Copy text', '받은 기록': 'Received records', '파일을 고르거나, 복사한 글을 아래에 붙여 넣어요': 'Pick the file, or paste the copied text below', '파일 고르기': 'Pick file', '붙여 넣은 글로 넣기': 'Import pasted text', '이어폰 맞춤 값은 폰마다 달라서 옮기지 않아요.': 'Earphone timing differs per phone, so it is not moved.', '이 기록으로 바꿀까요?': 'Replace with these records?', '지금 이 폰에 있는 기록은 사라지고, 받은 기록으로 바뀌어요.': 'Records on this phone will be replaced.', '바꾸기': 'Replace', '폰을 바꿀 때 · 파일이나 글로 옮겨요': 'For a new phone · by file or text', '반복 ×{n} · {d}일 · 칸 {k}개': '{n} reps · {d} days · {k} items', '아직 기록이 없어요': 'No records yet', '도카도카 비트 기록': 'Dokadoka Beat records', '파일로 저장했어요': 'Saved as a file', '파일 저장이 안 돼요 · 글로 복사를 써 주세요': 'Can\'t save a file · use Copy as text', '복사했어요 · 새 폰에서 붙여 넣어요': 'Copied · paste it on the new phone', '아래 글을 길게 눌러 복사해 주세요': 'Long-press the text below to copy', '도카도카 비트 기록이 아니에요': 'Not a Dokadoka Beat record', '반복 ×{n} · {d}일': '{n} reps · {d} days', '{d} 에 꺼낸 기록': 'Saved on {d}', '넣기가 안 돼요 · 폰 저장 공간을 봐 주세요': 'Import failed · check phone storage', '{n}번째 판': 'Part {n}',
   '처음 만남': 'First meeting', '나의 하루': 'My day', '가게에서': 'At the shop', '식당에서': 'At a restaurant', '길·교통': 'Streets & transit', '날씨·몸': 'Weather & body', '약속·이유': 'Plans & reasons',
   '환영회 · 처음 만남': 'Welcome Party · First Meeting', '아침 · 집에서': 'Morning at Home', '편의점 계산대': 'Convenience Store Counter', '식당 자리에서': 'At the Restaurant Table', '역 · 길에서': 'Station and Street', '감기 든 날 · 집': 'Home With a Cold', '한잔 약속': 'Drinks Plan',
   '하루 목표': 'Daily goal', '오늘 고리가 꽉 차는 반복 수': 'Reps that fill today\'s ring', '가볍게': 'Light', '보통': 'Normal', '열심히': 'Hard', '약 3분': '~3 min', '약 6분': '~6 min', '약 13분': '~13 min',
@@ -499,7 +518,7 @@ function fakeStore(state, now) {
   }
   return { keys: () => [...m.keys()], get: k => m.get(k), set: (k, v) => m.set(k, v), del: k => m.delete(k), real: false };
 }
-const SHOT_STATE = { title: 'empty', empty: 'empty', mid: 'mid', done: 'done', broken: 'broken', last: 'last', set: 'mid', help: 'mid', wipe: 'mid', wipe2: 'mid', launch: 'mid', first1: 'empty', first2: 'empty', first3: 'empty', first4: 'empty', first5: 'empty', first6: 'empty', say: 'say', offpre: 'mid', offing: 'mid', offok: 'mid', record: 'mid' };
+const SHOT_STATE = { title: 'empty', empty: 'empty', mid: 'mid', done: 'done', broken: 'broken', last: 'last', set: 'mid', help: 'mid', wipe: 'mid', wipe2: 'mid', launch: 'mid', first1: 'empty', first2: 'empty', first3: 'empty', first4: 'empty', first5: 'empty', first6: 'empty', say: 'say', offpre: 'mid', offing: 'mid', offok: 'mid', record: 'mid', move: 'mid', moveask: 'mid' };
 let STORE, P;
 const NOW = () => new Date();
 function load() { STORE = SHOT ? fakeStore(SHOT_STATE[SHOT] || 'mid', NOW()) : realStore; P = readProfile(STORE, NOW()); P.mem = memOf(); P.dueN = dueOf(); if (SHOT && QS.get('lang') === 'en') P.set.ui = 'en'; }
@@ -510,7 +529,7 @@ function dueOf() { const M = window.DKMem; if (!M) return 0; try { return (STORE
 
 /* ════════ 3. 누르면 가는 곳(A) — 꼬리 from=home · go=1 · tab=map · cal=1 (받는 쪽 W1~W4) ════════
    ?v= = 각 판 파일의 메뉴 줄이 쓰는 값과 같게(예: index.html 메뉴의 baseball.html?v=10g) · 판 VER 이 바뀌면 이 한 곳만 고친다 */
-const PV = { index: '9g', stage: 'st63', mini: '1', v10: '10z', ml: 'ml5', book: 'bk11', episode: '1209', words: '1209', hanja: '1210', howto: '1210' };   /* h46 episode·words 는 VER 상수가 없어 날짜값 */   /* 12-05 야구·먹의 박자는 mini.html(미니 게임 고르기)을 거쳐 감 */
+const PV = { index: '9g', stage: 'st64', mini: '1', v10: '10z', ml: 'ml5', book: 'bk11', episode: '1209', words: '1209', hanja: '1211', howto: '1210' };   /* h46 episode·words 는 VER 상수가 없어 날짜값 */   /* 12-05 야구·먹의 박자는 mini.html(미니 게임 고르기)을 거쳐 감 */
 const pageUrl = (f, q) => f + '.html?v=' + PV[f] + '&from=home' + (q ? '&' + q : '');
 const LINKS = {
   beat: pageUrl('index'), mini: pageUrl('mini'), book: pageUrl('book'), duo: pageUrl('stage', 'set=n5-duo&voice=g2&play=face'),   /* h26 임시 · 대화 시제품 바로 가기 · h46 새 목소리·마주 보기 */
@@ -769,11 +788,11 @@ function layoutHero() { heroG = { small: 1 }; }
 function drawHero() {}
 /* 오늘 펼친 수첩 한 쪽(h64): 지금 장 · 지금 판의 도장 칸(+ 보스 칸) · 다음 도장
    도장 = 표현 기억(mem.js lamp · 1 연한 도장 = 한 번 해 봄 · 2 진한 도장 = 다음 날에도 됨) · 기억이 없어도 이번 판에서 지난 칸은 연한 도장
-   도장 무늬 = 그 말의 첫 두 글자 · 표현 목록 phrases_bank_n5_n3.json(N2·N1 은 아직 없어 빈 칸 · 다음 말 줄 숨김) */
+   도장 무늬 = 그 말의 첫 두 글자 · 도장 색인 journey_stamps.json(N5~N3 · N2·N1 은 아직 없어 빈 칸 · 다음 말 줄 숨김) */
 let BANK = null;
-const bankReady = fetch('phrases_bank_n5_n3.json').then(r => r.ok ? r.json() : []).then(L => {
-  BANK = {}; for (const x of L) (BANK[x.set_id] = BANK[x.set_id] || []).push(x);
-  for (const k in BANK) BANK[k].sort((a, b) => a.order - b.order);
+/* h66 성능: 1MB 표현 목록 대신 도장 색인 journey_stamps.json(약 60KB · make_precache.py 가 만듦 · 세트마다 [id, 무늬, 짧은 뜻, 일본어]) */
+const bankReady = fetch('journey_stamps.json').then(r => r.ok ? r.json() : { sets: {} }).then(J => {
+  BANK = {}; for (const k in (J.sets || {})) BANK[k] = J.sets[k].map(([id, mark, ko_short, text]) => ({ id, mark, ko_short, text }));
   if (P && scr === 'home') jpageUI();
 }).catch(() => { BANK = {}; });
 function jpageUI() {
@@ -783,7 +802,7 @@ function jpageUI() {
   if (j.done) { $('jpT').textContent = tf('{r} 수첩을 다 찍었어요', { r: JREG }); $('jpR').textContent = lit; $('jpS').innerHTML = ''; $('jpN').textContent = t('▶ 여정 지도 열기'); return; }
   const ch = JMAP[Math.min(j.ch, JMAP.length - 1)], boss = j.kind === 'boss', st = boss ? ch.stages.length : j.st;
   const stamp = (p, on) => { const lp = p && mem ? mem.lamp(p.id) : 0; return lp >= 2 ? 'dk' : lp === 1 || on ? 'lt' : ''; };
-  const mk = (c, p) => '<i class="' + c + '">' + (c === 'nx' ? '▶' : c && p ? esc(String(p.text || '').replace(/[、。,!?！？\s]/g, '').slice(0, 2)) : '') + '</i>';
+  const mk = (c, p) => '<i class="' + c + '">' + (c === 'nx' ? '▶' : c && p ? esc(p.mark || '') : '') + '</i>';
   let h = '';
   ch.stages.forEach((S, si) => {   /* 키 큰 화면은 장 전체(판 둘 · 판 이름) · 낮은 화면은 지금 판만(.oth 숨김) */
     const list = (BANK && BANK[S[0]]) || [], n = list.length || S[1];
@@ -967,6 +986,72 @@ function wipeAsk() { $('wipeL').innerHTML = '<li>' + tf('지금까지 ×{n}번',
 function wipeAsk2() { ov('wipe', false); ov('wipe2', true); const b = $('wipe2Go'); b.disabled = true; b.textContent = tf('지우기 ({n})', { n: 2 }); let n = 2; clearInterval(wipeTm);
   if (SHOT) return;
   wipeTm = setInterval(() => { n--; if (n <= 0) { clearInterval(wipeTm); b.disabled = false; b.textContent = t('지우기'); } else b.textContent = tf('지우기 ({n})', { n }); }, 750); }
+/* ════════ 8-1. 기록 옮기기(h66 · 제품화 · 계정 대신 · 서버 없음) ════════
+   꺼내는 칸 = dkbeat.* · dkgroove.* 전부(dkbeat.feel.* 이어폰 맞춤은 폰마다 달라 뺌) · 글 꼴 {app, kind, v, at, from, data{열쇠: 저장 글 그대로}}
+   파일 저장: 앱(1.8~ · Filesystem+Share 플러그인)이면 파일을 만들어 공유 창으로 · 웹이면 내려받기 · 둘 다 안 되면 글 복사만
+   넣기: 모양 검사 → 한 번 묻기 → 지금 칸을 지우고 받은 칸을 넣은 뒤 다시 읽음 */
+const MV_OK = k => !!k && /^(dkbeat|dkgroove)\./.test(k) && !/^dkbeat\.feel\./.test(k);
+function mvPack() { const d = {}; for (const k of realStore.keys()) if (MV_OK(k)) { try { d[k] = localStorage.getItem(k); } catch (e) {} }
+  return JSON.stringify({ app: 'dokadoka-beat', kind: 'records', v: 1, at: dayStr(NOW()), from: VER, data: d }); }
+function mvRead(txt) {
+  try { const o = JSON.parse(String(txt || '').trim()); if (!o || o.app !== 'dokadoka-beat' || o.kind !== 'records' || o.v !== 1 || !o.data || typeof o.data !== 'object') return null;
+    const d = {}; for (const [k, v] of Object.entries(o.data)) if (MV_OK(k) && typeof v === 'string') d[k] = v;
+    return Object.keys(d).length ? { at: String(o.at || ''), data: d } : null; } catch (e) { return null; } }
+function mvStat(d) { let tot = 0, days = 0; for (const k in d) if (/^dkbeat\.reps\.\d{4}-\d\d-\d\d$/.test(k)) { const n = +d[k] || 0; tot += n; if (n > 0) days++; } return { tot, days, n: Object.keys(d).length }; }
+const capP = n => { try { const C = window.Capacitor; return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins[n] ? C.Plugins[n] : null; } catch (e) { return null; } };
+const mvName = () => 'dokadoka-beat-records-' + dayStr(NOW()) + '.json';
+function moveUI() {
+  const d = {}; if (SHOT) { d['dkbeat.reps.2026-12-01'] = '104'; d['dkbeat.reps.2026-12-02'] = '63'; d['dkbeat.journey'] = '{}'; } else for (const k of realStore.keys()) if (MV_OK(k)) d[k] = '' + (localStorage.getItem(k) || '');
+  const st = SHOT ? { tot: P.total, days: P.days, n: 120 } : mvStat(d);
+  $('mvSum').textContent = st.n ? tf('반복 ×{n} · {d}일 · 칸 {k}개', { n: fmtN(st.tot), d: st.days, k: st.n }) : t('아직 기록이 없어요');
+  $('mvTx').placeholder = t('복사한 글을 여기에 붙여 넣기');
+  $('mvFile').hidden = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && !(capP('Filesystem') && capP('Share')));
+}
+async function mvFile() {
+  if (SHOT) return; const txt = mvPack();
+  const FS = capP('Filesystem'), SH = capP('Share');
+  try {
+    if (FS && SH) { const r = await FS.writeFile({ path: mvName(), data: txt, directory: 'CACHE', encoding: 'utf8' }); await SH.share({ title: t('도카도카 비트 기록'), files: [r.uri] }); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = mvName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast(t('파일로 저장했어요'));
+  } catch (e) { if (!/cancel/i.test(String(e && e.message))) toast(t('파일 저장이 안 돼요 · 글로 복사를 써 주세요')); }
+}
+async function mvCopy() {
+  if (SHOT) return; const txt = mvPack();
+  try { await navigator.clipboard.writeText(txt); toast(t('복사했어요 · 새 폰에서 붙여 넣어요')); return; } catch (e) {}
+  const ta = $('mvTx'); ta.value = txt; ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  toast(t(ok ? '복사했어요 · 새 폰에서 붙여 넣어요' : '아래 글을 길게 눌러 복사해 주세요'));
+}
+let MV_IN = null;
+function mvAsk(txt) {
+  const r = mvRead(txt); if (!r) { toast(t('도카도카 비트 기록이 아니에요')); return; }
+  MV_IN = r; const st = mvStat(r.data);
+  $('mvL').innerHTML = '<li>' + tf('반복 ×{n} · {d}일', { n: fmtN(st.tot), d: st.days }) + '</li>' + (r.at ? '<li>' + tf('{d} 에 꺼낸 기록', { d: r.at.slice(0, 10) }) + '</li>' : '');
+  ov('mvAsk', true);
+}
+function mvApply() {
+  if (!MV_IN || SHOT) return;
+  try { for (const k of realStore.keys()) if (MV_OK(k)) localStorage.removeItem(k); for (const [k, v] of Object.entries(MV_IN.data)) localStorage.setItem(k, v); }
+  catch (e) { toast(t('넣기가 안 돼요 · 폰 저장 공간을 봐 주세요')); return; }
+  try { sessionStorage.setItem('dkhome.in', '1'); } catch (e) {}
+  location.reload();
+}
+/* h66 안드로이드 뒤로 단추(앱 1.8 MainActivity 가 먼저 물음): 열린 창이 있으면 맨 위 하나를 닫고 "done" · 홈 첫 화면이면 "exit"(앱 닫기 · 전 페이지로 돌아가지 않음) */
+window.dkBack = () => {
+  if ($('curtain').classList.contains('on')) return 'done';
+  for (const id of ['mvAsk', 'wipe2', 'wipe', 'move', 'record', 'help', 'set']) if ($(id).classList.contains('on')) { if (id === 'wipe2') clearInterval(wipeTm); ov(id, false); return 'done'; }
+  if (!$('todoL').hidden) { $('todoL').hidden = true; return 'done'; }
+  return 'exit';
+};
+$('toMove').addEventListener('click', () => { moveUI(); ov('move', true); });
+$('moveX').addEventListener('click', () => ov('move', false));
+$('mvFile').addEventListener('click', mvFile);
+$('mvCopy').addEventListener('click', mvCopy);
+$('mvPick').addEventListener('click', () => $('mvIn').click());
+$('mvIn').addEventListener('change', () => { const f = $('mvIn').files && $('mvIn').files[0]; if (!f) return; const fr = new FileReader(); fr.onload = () => mvAsk(fr.result); fr.readAsText(f); $('mvIn').value = ''; });
+$('mvGo').addEventListener('click', () => mvAsk($('mvTx').value));
+$('mvNo').addEventListener('click', () => { MV_IN = null; ov('mvAsk', false); });
+$('mvYes').addEventListener('click', mvApply);
 $('toWipe').addEventListener('click', wipeAsk);
 $('wipeNo').addEventListener('click', () => ov('wipe', false));
 $('wipeGo').addEventListener('click', wipeAsk2);
@@ -1073,6 +1158,8 @@ function boot() {
   if (SHOT === 'set' || /^off/.test(SHOT)) { setUI(); ov('set', true); }
   if (SHOT === 'help') ov('help', true);
   if (SHOT === 'record' || rec0) { recordUI(); $('record').classList.add('on'); }   /* 소리·진동 없이 연다(아직 손을 안 댄 화면) */
+  if (SHOT === 'move') { moveUI(); $('move').classList.add('on'); }   /* h66 기록 옮기기 */
+  if (SHOT === 'moveask') { moveUI(); $('move').classList.add('on'); mvAsk(JSON.stringify({ app: 'dokadoka-beat', kind: 'records', v: 1, at: '2026-12-11T08:00:00Z', data: { 'dkbeat.reps.2026-12-01': '104', 'dkbeat.reps.2026-12-02': '63' } })); }
   if (SHOT === 'wipe') wipeAsk();
   if (SHOT === 'wipe2') { wipeAsk(); wipeAsk2(); }
   if (SHOT === 'launch') launch(PLAN.href, false);

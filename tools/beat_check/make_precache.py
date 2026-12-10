@@ -128,10 +128,26 @@ def build():
                  'journey': {'songs': n, 'bytes': sum(s for _, s in jf), 'files': jf}}
 
 
+# [12-11 h66] 홈 「수첩 한 쪽」 도장 색인 — phrases_bank_n5_n3.json(1MB) 대신 홈이 읽는 작은 파일(세트마다 [id, 도장 무늬(첫 두 글자), 한국어 짧은 뜻, 일본어])
+STAMPS, BANK = os.path.join(G, 'journey_stamps.json'), os.path.join(G, 'phrases_bank_n5_n3.json')
+def stamps_text():
+    if not os.path.isfile(BANK): die('표현 목록이 없음: phrases_bank_n5_n3.json')
+    S = {}
+    for x in json.load(open(BANK, encoding='utf-8')):
+        if not x.get('set_id') or not x.get('id'): continue
+        S.setdefault(x['set_id'], []).append((x.get('order', 0), x['id'], re.sub(r'[、。,!?！？\s]', '', x.get('text', ''))[:2], x.get('ko_short', ''), x.get('text', '')))
+    J = lambda v: json.dumps(v, ensure_ascii=False)
+    rows = ['%s: %s' % (J(k), J([list(r[1:]) for r in sorted(S[k])])) for k in sorted(S)]
+    return '{"v": 1, "made_by": "tools/beat_check/make_precache.py · 손으로 고치지 마세요",\n"sets": {\n' + ',\n'.join(rows) + '\n}}\n'
+
+
 LIST_RE = re.compile(r"const LIST = 'precache\.json\?r=([0-9a-f]*)';")
 
 
 def main():
+    st = stamps_text()
+    if '--check' not in sys.argv and (not os.path.isfile(STAMPS) or open(STAMPS, encoding='utf-8').read() != st):
+        open(STAMPS, 'w', encoding='utf-8').write(st); print('- 도장 색인 씀: journey_stamps.json %.1fKB' % (len(st.encode()) / 1e3))
     rev, D = build()
     core_b = sum(os.path.getsize(os.path.join(G, f)) for f in D['core'])
     info = '설치 때 받기 %d개 %.2fMB · 여정 소리 %d곡 + 막간 = %d개 %.1fMB' % (len(D['core']), core_b / 1e6, D['journey']['songs'], len(D['journey']['files']), D['journey']['bytes'] / 1e6)
@@ -151,6 +167,9 @@ def main():
             for f in sorted(set(oj) & set(nj)):
                 if oj[f] != nj[f]: bad.append('여정 소리 크기가 바뀜: %s %d→%d' % (f, oj[f], nj[f]))
             if old.get('audio_cache') != D['audio_cache']: bad.append('소리 캐시 이름이 sw.js 와 다름: %s ≠ %s' % (old.get('audio_cache'), D['audio_cache']))
+        try: old_st = open(STAMPS, encoding='utf-8').read()
+        except Exception: old_st = None
+        if old_st != st: bad.append('도장 색인 journey_stamps.json 이 표현 목록과 다름(없거나 낡음)')
         if m.group(1) != rev: bad.append('sw.js 의 LIST 지문(%s)이 목록(%s)과 다름' % (m.group(1), rev))
         for x in bad: print('- ' + x)
         print(('낡음 · 고치려면: ' + FIX + ' · ' if bad else 'ok · ') + info)
