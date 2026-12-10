@@ -44,7 +44,7 @@ module.exports = [
       ...[['map', '#map'], ['check1', '#chk'], ['check1ok', '#chk'], ['check2no', '#chk'], ['check3', '#chk'], ['checkend', '#chk'], ['bossq', '#chk'], ['boss', '#bossIn'], ['bossre', '#bossIn'], ['bossclear', '#bossEnd'], ['heart0', '#h0'], ['heart0boss', '#h0'], ['interfail', '#inter']]
         .map(([q, root]) => ({ q, root, ready: true, qs: [''], ignore: ['겹침 .*#cPop×\\.copt', '겹침 .*\\.copt×#cPop'] })),
       // 개인 여정 1단계(st2e · mem.js): 장 간판 · 간판 전체 · 다시 들를 곳 없음/있음 · 복습 판 · 복습 끝 · 스테이지 결과 말 · 간판 가장 긴 것
-      ...[['sign', '#map'], ['signall', '#jSign'], ['due0', '#map'], ['duepl', '#inter'], ['duerun', '#playv'], ['dueend', '#bossEnd'], ['sres', '#sres'], ['signmax', '#map'], ['mapsel', '#map'], ['mapsheet', '#mSheet']]   // [st64] 말 수첩: 넘은 판 고름 · 도장 칸 쪽지
+      ...[['sign', '#map'], ['signall', '#jSign'], ['due0', '#map'], ['duepl', '#inter'], ['duerun', '#playv'], ['dueend', '#bossEnd'], ['sres', '#sres'], ['signmax', '#map'], ['mapsel', '#map'], ['mapsheet', '#mSheet'], ['interfirst', '#inter'], ['pausej', '#pause']]   // [st64] 말 수첩: 넘은 판 고름 · 도장 칸 쪽지
         .map(([q, root]) => ({ q, root, ready: true, qs: [''] })),
       // 마주 보기 · 말 건네기(st2y · FACE_MODE_SPEC 12-08 · 대화 곡 · 주소 꼬리 play=face): 들어가기 · A/B 듣기·치기 · 탁·날아감·놓침 · 누르기·떼기 · 반응 3단 · 끝마디 · 결과 · 전화 곡 두 칸 · 작은 화면
       ...['face_in', 'face_al', 'face_at', 'face_bl', 'face_bt', 'face_hit', 'face_fly', 'face_miss', 'face_hold', 'face_rel', 'face_r3', 'face_r2', 'face_r1', 'face_end', 'face_tel_al', 'face_tel_bt', 'face_min']
