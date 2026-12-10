@@ -133,6 +133,7 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
 #playv.face #stage,#playv.face.land #stage{position:absolute;inset:0;width:auto;height:auto;margin:0}
 #playv.face #top,#playv.face.land #top{position:absolute;top:0;left:0;right:0;height:30px;z-index:20;gap:8px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#1a1024a6;pointer-events:none}
 #playv.face #top button,#playv.face.land #top button{width:34px;height:26px;min-height:0;font-size:12px;border-width:2px;border-radius:7px;box-shadow:inset 0 -2px 0 var(--panel2);pointer-events:auto}
+#playv.face:not(.land) #top #menu{width:44px;height:44px;align-self:flex-start;font-size:18px;border-radius:9px}#playv.face:not(.land) #mean{left:52px}   /* [st60] 세로: ⏸ = 손가락 크기 44px 네모(띠 아래로 14px 내려옴) · 뜻 줄은 그 오른쪽부터(겹침 없음) · 가로(띠 40px)는 그대로 */
 #playv.face #bFit,#playv.face #bRefit{display:none!important}
 #playv.face #reps{font-size:18px}#playv.face #reps small{font-size:11px}
 #playv.face #sc,#playv.face.land #sc{flex:none;width:auto;height:auto;margin-left:auto;flex-direction:row;align-items:baseline;gap:2px;background:none}#playv.face #scN{font-size:16px}#playv.face #scU{font-size:11px;margin-top:0}
@@ -637,7 +638,7 @@ function runBudget(real){if(!RUNM||!playing||paused)return;RFR.n++;if(real>.025)
 // ════════ [st2y] 대화 곡 무대 놀이 「마주 보기 · 말 건네기」(FACE_MODE_SPEC 1.0 · 주소 꼬리 play=face · 대화 곡만 · 꼬리가 없으면 아래 코드는 한 줄도 돌지 않음) ════════
 //  소리·판정·점수·진동·패드·박 띠는 통 넘기 판과 같다. 바뀌는 것은 무대 그림(달리기 → 마주 선 두 사람 + 말 구슬)뿐.
 // [st46] 모든 곡의 기본 놀이 = 랠리(꼬리 없이 열어도) · 예전 화면 = 주소 꼬리 play=classic(장면 고정 face_·big_·land_ 은 늘 랠리)
-const PRAC=/[?&]practice=1(&|$)/.test(location.search),MOVE=PRAC||/[?&]move=1(&|$)/.test(location.search);   // [st57] 연습장 = move=1 의 모든 것   // [st52] 시제품: 상대가 좌·가운데·우로 보내고 내가 뛰어가 받음(포핸드·백핸드) — 꼬리 없으면 예전 그대로
+const PRAC=/[?&]practice=1(&|$)/.test(location.search),MOVE=PRAC||/[?&]move=1(&|$)/.test(location.search)||!/[?&](move=0|play=classic)(&|$)/.test(location.search);   // [st60] 사용자 「이 게임 메카닉을 디폴트로」: 뛰며 받기·겨누기·得点!·미리 지키기·자연 친구·공 빠르기·점수판이 랠리 기본 · move=0 = st59 이전 랠리 · play=classic = 옛 화면   // [st57] 연습장 = move=1 의 모든 것   // [st52] 시제품: 상대가 좌·가운데·우로 보내고 내가 뛰어가 받음(포핸드·백핸드) — 꼬리 없으면 예전 그대로
 const FACEQ=/[?&]shot=(face|big|land)_/.test(location.search)||!/[?&]play=classic(&|$)/.test(location.search);
 const faceOn=()=>FACEQ&&RUNM&&!!S()&&!!(S().duo||S().__f1);
 // ── 손맛 값 한곳(도트 = 무대 256×144 · 시간 ms · 박 = 박 수) — 여기만 만지면 됨
@@ -1708,7 +1709,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st59';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st60';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -1873,11 +1874,11 @@ for(const b of $('lvls').children)b.onclick=()=>setPickF('l',b.dataset.l);
 function followSong(){const x=S();if(!x)return;pickF.c=catOf(x);if(x.level)pickF.l=x.level;openG=null}   // 마지막 곡이 보이는 탭·레벨로
 function mkSongs(){const sb=$('songs');sb.innerHTML='';pickTabs();const x=S(),ok=x&&inCell(x,pickF.c,pickF.l);$('oneb').disabled=!ok||!stSel;   /* [관문②+] 안 골랐으면 「이 곡만」도 막음 */
  if(openG===null)openG=new Set(ok?[x.set_id||'set1']:[]);
- const G=new Map();SONGS.forEach((x,i)=>{if(catOf(x)!==pickF.c||x.level&&x.level!==pickF.l)return;const k=x.set_id||'set1';if(!G.has(k))G.set(k,[]);G.get(k).push(i)});
+ const G=new Map();SONGS.forEach((x,i)=>{if(catOf(x)!==pickF.c||x.level&&x.level!==pickF.l)return;const k=x.set_id||'set1';if(PONLY&&k!==PONLY)return;if(!G.has(k))G.set(k,[]);G.get(k).push(i)});
  const keys=[...G.keys()].sort((a,b)=>(SONGS[G.get(a)[0]].level?1:0)-(SONGS[G.get(b)[0]].level?1:0));   // level 없는 묶음(일상 중급) 맨 위 · 나머지는 목록 순
  if(!keys.length){const e=document.createElement('div');e.className='snone';e.textContent='이 레벨의 곡은 아직 없어요';sb.appendChild(e);const li=LVL_ORDER.indexOf(pickF.l),cand=[...LVL_ORDER.slice(0,li).reverse(),...LVL_ORDER.slice(li+1)].filter(l=>cellN(pickF.c,l));if(cand.length){const l=cand[0],b=document.createElement('button');b.className='sgo';b.textContent=l+' '+$('cats').querySelector(`[data-c=${pickF.c}]`).textContent+' '+cellN(pickF.c,l)+'곡 보기 ›';b.onclick=()=>setPickF('l',l);sb.appendChild(b)}return}
  for(const k of keys){const L=G.get(k).sort((a,b)=>(SONGS[a].order??0)-(SONGS[b].order??0)),h=document.createElement('button'),x0=SONGS[L[0]];
-  const op=openG.has(k);h.className='sgrp'+(k===stSel?' on':'');h.setAttribute('aria-expanded',op);h.innerHTML='<span class="ar">'+(op?'▼':'▶')+'</span><span class="t">'+esc(x0.title_ko||'일상 중급')+(x0.set_type==='story'&&op?' <small>· 순서대로 이어지는 이야기</small>':'')+stInfo(k)+'</span>'+(stSet(k).length?'':'<small>'+L.length+'곡</small>')   /* [D9] 스테이지 줄에 곡 수가 있으면 오른쪽 칸 뺌 */;h.onclick=()=>{if(op)openG.delete(k);else{openG.add(k);stSel=k;si=L[0];startLbl()}   /* [관문② ②] 펼침과 동시에 첫 곡 고름 */const y=sb.scrollTop;mkSongs.kept=1;mkSongs();sb.scrollTop=y;mkSongs.kept=0};sb.appendChild(h);
+  const op=openG.has(k);h.className='sgrp'+(k===stSel?' on':'');h.setAttribute('aria-expanded',op);h.innerHTML='<span class="ar">'+(op?'▼':'▶')+'</span><span class="t">'+esc(stSet(k).length?stTitle(k):x0.title_ko||'일상 중급')+(x0.set_type==='story'&&op?' <small>· 순서대로 이어지는 이야기</small>':'')+stInfo(k)+'</span>'+(stSet(k).length?'':'<small>'+L.length+'곡</small>')   /* [D9] 스테이지 줄에 곡 수가 있으면 오른쪽 칸 뺌 */;h.onclick=()=>{if(op)openG.delete(k);else{openG.add(k);stSel=k;si=L[0];startLbl()}   /* [관문② ②] 펼침과 동시에 첫 곡 고름 */const y=sb.scrollTop;mkSongs.kept=1;mkSongs();sb.scrollTop=y;mkSongs.kept=0};sb.appendChild(h);
   if(op)for(const i of L){sb.appendChild(card(SONGS[i],i));if(i===si&&SONGS[i].duo&&dlvOf(SONGS[i])!=null)sb.appendChild(dlvRow(SONGS[i]))}}
  const on=sb.querySelector('.scard.on');if(on&&!mkSongs.kept){const hd=on.previousElementSibling;(hd&&hd.classList.contains('sgrp')?hd:on).scrollIntoView({block:'nearest'})}}   // [스테이지] 묶음 첫 곡이면 스테이지 카드(묶음 머리)가 보이게
 // [st40] 단계 고르기 줄(고른 대화 곡 카드 바로 아래): 큰 별 5개 · 고른 단계 이름 · 처음이면 ★1 권함 · 고르면 기기에 기억
@@ -2151,7 +2152,7 @@ function feel(kind,word){const cp=Math.min(7,Math.floor(combo/5)*V.comboPitch),t
  doShake(V.shPerfect*m,1,1,'hold');impact(m*1.2);vib(V.vHoldOk);hitSound('hold',cp)}
  // DYN 판정 조각(MISS 는 넘기지 않음: dyn 쪽 MISS 흔들림·빨간 조각을 피함) · 흔들림은 아래 doShake 한 곳(FEEL 값)에서만
  if(kind!=='miss'){if(!dyn('judge',kind,...hitXY(4))||kind==='perfect'||kind==='hold')burst(kind,Math.round((kind==='perfect'||kind==='hold'?V.partPerfect:kind==='good'?V.partGood:4)*(kind==='good'||kind==='bad'?1:m)))}
- padEdge(COL[kind]);pop(kind,word||WORD[kind],combo>=2&&kind!=='miss'&&kind!=='bad'?combo+' COMBO':'')}
+ padEdge(COL[kind]);pop(kind,word||(kind==='hold'&&RLY()?'SMASH!':WORD[kind]),combo>=2&&kind!=='miss'&&kind!=='bad'?combo+' COMBO':'')}
 function comboStep(){if(combo===5)vib([12,30,12]);
  if(combo===10||combo===20){fever=combo===20?2:1;$('fev').textContent=combo===20?'SUPER FEVER!':'FEVER!';bannerS={t:fxT};hitstop(V.hsFever);doShake(V.shFever);if(V.vFever)vib([30,40,30,40,80]);hitSound('fever')}}
 const hitXY=d=>faceOn()&&FHIT?FHIT:[PXc,GY-d];   // [st2y] 충격 고리·불씨 자리: 마주 보기 = 친 구슬이 있던 자리
@@ -2291,7 +2292,7 @@ function showResult(){const s=S(),f=info(s),tot=notes.length||1,acc=(cnt.perfect
  const trend=a2>a1+.1?'점점 좋아졌어요':a2<a1-.1?'뒤로 갈수록 흔들렸어요':'꾸준했어요';
  const colOf=x=>x>=.95?COL.perfect:x>=.7?COL.good:x>=.3?COL.bad:COL.miss;
  /* [12-03 v9 · G22 · E24] 곡별 최고 dkbeat.best.<id>: 점수가 더 높을 때만 갈아 씀 · 최고 콤보는 따로 최댓값 */
- const MR=MOVE&&MSC.n===notes&&MSC.rl.length?scFinal():null,mH=MR?`<div id="rmatch" style="text-align:center;font-size:15px;line-height:1.4;margin:1px 0;color:${MR.r==='win'?'#ffe066':MR.r==='lose'?'#d9cfe6':'#ffffff'}">${en()?{win:'Win',lose:'Lose',draw:'Draw'}[MR.r]:{win:'승리',lose:'아쉽게 패배',draw:'비김'}[MR.r]} ${MR.m}–${MR.p}${MR.r==='win'&&MR.w?` · 得点! ${MR.w}`:''}</div>`:'';   /* [st56] 경기 결과 한 줄(패배도 빨간 큰 글씨 아님) */
+ const MR=MOVE&&MSC.n===notes&&MSC.rl.length?scFinal():null,mH=MR?`<div id="rmatch" style="text-align:center;font-size:${STG?12:15}px;line-height:1.4;margin:1px 0;color:${STG?'#bfb3d0':MR.r==='win'?'#ffe066':MR.r==='lose'?'#d9cfe6':'#ffffff'}">${en()?{win:'Win',lose:'Lose',draw:'Draw'}[MR.r]:{win:'승리',lose:'아쉽게 패배',draw:'비김'}[MR.r]} ${MR.m}–${MR.p}${MR.r==='win'&&MR.w?` · 得点! ${MR.w}`:''}</div>`:'';   /* [st56] 경기 결과 한 줄(패배도 빨간 큰 글씨 아님) · [st60] 여정 판(STG)은 작고 흐린 한 줄(주인공은 반복·별·하트) */
  if(MR&&!SHOT){const m=LS.get(SCC.key,{})||{};if(MR.r==='lose')m[s.id]=Date.now();else delete m[s.id];LS.set(SCC.key,m)}   // 진 곡만 한 칸(지친 상대)
  const CB=MOVE&&CRB&&CRB.seen?CRB:null,WB=MOVE&&WINB.n?WINB:null,scT=score+(CB?CB.pts:0)+(WB?WB.pts:0),K7=CB&&CRIT[CB.kind],bPart=[CB?`<span style="white-space:nowrap;${CB.hit?'':'opacity:.45'}">${K7.j}${CB.hit?` ${K7.r} ×${CB.hit} <b style="color:#ffe066;font-weight:normal">+${fmtN(CB.pts)}</b>`:' ×0'}</span>`:'',WB?`<span style="white-space:nowrap">得点 ×${WB.n} <b style="color:#ffe066;font-weight:normal">+${fmtN(WB.pts)}</b></span>`:''].filter(Boolean).join(' · '),bonH=CB||WB?`<div id="rbon" style="text-align:center;font-size:14px;line-height:1.5;margin:2px 0"><span style="color:var(--sub)${CB&&!CB.hit&&!WB?';opacity:.45':''}">${en()?'Bonus':'보너스'}</span> ${bPart}${scT>score?` · <span style="white-space:nowrap"><span style="color:var(--sub)">${en()?'Total':'총점'}</span> <b style="color:#fff;font-weight:normal">${fmtN(scT)}</b></span>`:''}</div>`:'';   /* [st52] move=1 보너스 칸 · 최고 기록은 총점 */
  const bk='dkbeat.best.'+s.id,prev=LS.get(bk,null),first=!prev||typeof prev.score!=='number',isNew=!first&&scT>prev.score,same=!first&&scT===prev.score;
@@ -2335,7 +2336,8 @@ const setOf=x=>x.set_id||'set1',rkOf=a=>a>=.95?'S':a>=.85?'A':a>=.7?'B':'C',accO
 const barHTML=(n,d,c)=>Array.from({length:n},(_,k)=>`<i class="${k<d?'d':k===c?'c':''}"></i>`).join('');
 function stSet(id){return SONGS.map((x,i)=>i).filter(i=>setOf(SONGS[i])===id).sort((a,b)=>(SONGS[a].order??0)-(SONGS[b].order??0))}
 function stSets(c,l){const K=[];SONGS.forEach(x=>{if(catOf(x)!==c||x.level&&x.level!==l)return;if(!K.includes(setOf(x)))K.push(setOf(x))});const lv=k=>SONGS.find(x=>setOf(x)===k).level?1:0;return K.sort((a,b)=>lv(a)-lv(b))}   // 고르기 목록과 같은 순서
-const stTitle=id=>{const L=stSet(id);return L.length?SONGS[L[0]].title_ko||'일상 중급':''};
+const stTitle=id=>{const L=stSet(id);return !L.length?'':L.every(i=>SONGS[i].duo)?(UI_EN?'Talk rally':'대화 주고받기'):SONGS[L[0]].title_ko||'일상 중급'};   // [st60] 대화 곡 묶음 = 「대화 주고받기」(전엔 첫 곡 이름 「늦을 때 전화」)
+let PONLY=null;   // [st60] 홈 「대화 주고받기」(set=대화 묶음)로 열면 그 묶음만 보임
 // §9 테마: 스토리 = 앞 40%(올림) 숲 · 다음 30% 신사 · 나머지 밤 · 그 밖 = 목록 안 순서로 숲 → 신사 → 밤 돌림
 function stThemes(id){const L=stSet(id),x=SONGS[L[0]],n=L.length;if(x.set_type==='story'){const a=Math.ceil(n*.4),b=Math.ceil(n*.7);return L.map((_,k)=>k<a?'forest':k<b?'shrine':'night')}
  const j=Math.max(0,stSets(catOf(x),x.level||pickF.l).indexOf(id));return L.map(()=>STH[j%3])}
@@ -2372,7 +2374,7 @@ function themeFade(th){if(!th||th===theme)return;if(!RED){const c=document.creat
 function openInter(r){const n=STG.L.length,last=STG.i>=n,nx=last?null:SONGS[STG.L[STG.i]],story=SONGS[STG.L[0]].set_type==='story'&&!(STG.J&&STG.J.kind==='due'),acc=accOf(r);
  $('iTtl').textContent=STG.title||stTitle(STG.id);$('iNo').textContent=`${STG.i}/${n}곡`;$('iBar').innerHTML=barHTML(n,STG.i,-1);
  $('iReps').textContent='×0';[...$('iDist').children].forEach(e=>e.style.width='0');const rk=$('iRk');rk.innerHTML=`${rkOf(acc)} <small>맞힘 ${Math.round(acc*100)}%</small>`;rk.style.opacity=0;   // [12-05 UI 점검 ⑧] 등급 옆에 맞힘 비율
- $('iCnt').textContent=(r.jmsg?r.jmsg+' · ':'')+`PERFECT ${r.p} · GOOD ${r.g} · BAD ${r.b} · MISS ${r.m} · 최대 콤보 ${r.maxCombo}`;$('iCnt').style.opacity=0;
+ $('iCnt').textContent=(r.jmsg?r.jmsg+' · ':'')+(MOVE&&MSC.n===notes&&MSC.rl.length?(M=>`${{win:'승리',lose:'패배',draw:'비김'}[M.r]} ${M.m}–${M.p} · `)(scFinal()):'')+`PERFECT ${r.p} · GOOD ${r.g} · BAD ${r.b} · MISS ${r.m} · 최대 콤보 ${r.maxCombo}`;$('iCnt').style.opacity=0;   /* [st60] 경기 결과는 이 작은 줄 앞에 한 마디만(기록에는 안 남김) */
  if(nx){const f=info(nx),p=PH[nx.id]||{};$('iNx').textContent='다음 · '+(story?nx.order+'화':(STG.i+1)+'/'+n);$('iKo').textContent=f.m;$('iJp').textContent=nx.jp||f.chunks.map(c=>c.text).join('');
   $('iSnd').textContent=f.chunks.map(c=>c.ko_sound||'').join(' ').trim();$('iMemo').textContent=story?String(p.story_line_ko||p.note_ko||'').replace(/^[^\s:：]{1,4}\s*[:：]\s*/,''):''}   // [관문② ⑤] 「처음:/중간:/끝:」 머리말 빼고 장면 한 줄만
  else{$('iNx').textContent='다음';$('iKo').textContent=STG.J&&STG.J.kind==='due'?'🏁 다시 들를 곳 끝':STG.J&&STG.J.kind!=='stage'?'📝 보스 점검 '+(STG.J.kind==='rboss'?10:8)+'문제':story?'🎧 이야기 전체 이어 듣기':'🏁 스테이지 결과';$('iJp').textContent=$('iSnd').textContent=$('iMemo').textContent=''}
@@ -2982,7 +2984,7 @@ function hcInit(){if(!HC.on)return false;try{history.replaceState(null,'',locati
  if(HC.go||HC.map){jMap();hcOpen();return true}   // W3: 저장된 탭과 상관없이 지도 · 여정을 다 끝냈으면(go) 지도
  hcOpen();return false}
 // [12-06] ?set=<set_id> → 고르기 화면 · 그 묶음의 탭·레벨로 맞추고 묶음만 펼쳐 첫 곡 고름(「한 곡만」·「▶ n곡」 둘 다 바로 누를 수 있게)
-function pickOpen(id){const PQ=(/[?&]play=(face|classic)(&|$)/.exec(location.search)||[])[1];const L=stSet(id),x0=SONGS[L[0]];pickF.c=catOf(x0);if(x0.level)pickF.l=x0.level;LS.set(PICKF_KEY,pickF);stSel=id;si=L[0];openG=new Set([id]);showPick();try{const vq=new URLSearchParams(location.search).get('voice');history.replaceState(null,'',location.pathname+(HC.from?'?from=home':'')+(/^g\d$/.test(vq||'')?(HC.from?'&':'?')+'voice='+vq:'')+(PQ&&!SHOTQ?(HC.from||/^g\d$/.test(vq||'')?'&':'?')+'play='+PQ:''))}catch(e){}}   /* [st2y] 놀이 꼬리(play=face)도 남김 · [st46] 기본이 랠리 → 남기는 것은 적혀 있던 꼬리(play=classic·play=face) 그대로 */   /* [12-08] 목소리 시험판 꼬리(voice)는 남김: 새로 고침하면 지금 목소리로 돌아가던 것 */   /* 새로 고침·뒤로 가기 때 다시 안 펼치게 꼬리(set)는 지움 · from=home 은 hcInit 와 같이 남김 */
+function pickOpen(id){const PQ=(/[?&]play=(face|classic)(&|$)/.exec(location.search)||[])[1];const L=stSet(id),x0=SONGS[L[0]];if(L.every(i=>SONGS[i].duo)){PONLY=id;$('cats').hidden=$('lvls').hidden=true}pickF.c=catOf(x0);if(x0.level)pickF.l=x0.level;LS.set(PICKF_KEY,pickF);stSel=id;si=L[0];openG=new Set([id]);showPick();try{const vq=new URLSearchParams(location.search).get('voice');history.replaceState(null,'',location.pathname+(HC.from?'?from=home':'')+(/^g\d$/.test(vq||'')?(HC.from?'&':'?')+'voice='+vq:'')+(PQ&&!SHOTQ?(HC.from||/^g\d$/.test(vq||'')?'&':'?')+'play='+PQ:''))}catch(e){}}   /* [st2y] 놀이 꼬리(play=face)도 남김 · [st46] 기본이 랠리 → 남기는 것은 적혀 있던 꼬리(play=classic·play=face) 그대로 */   /* [12-08] 목소리 시험판 꼬리(voice)는 남김: 새로 고침하면 지금 목소리로 돌아가던 것 */   /* 새로 고침·뒤로 가기 때 다시 안 펼치게 꼬리(set)는 지움 · from=home 은 hcInit 와 같이 남김 */
 // ── [st57] 연습장(?practice=1 · 사용자 「방향 이동 파워샷 등을 연습 전용 공간 · 공을 고를 수 있게」): move=1 의 모든 것 + 곡·대사·말풍선 없음 · 반주 = 킥·하이햇 한 마디 고리(AudioBuffer loop · 시계는 그대로 AudioContext)
 //  랠리 = 한 마디 치기 + 한 마디 쉼(상대가 받고 다시 서브) · 공 종류는 고른 것 중 랠리마다 섞음 · 끝없이 이어짐(앞으로 몇 마디씩 덧붙임) · 기록·등급·도장·여정 기억에는 손대지 않음
 const PRC={k:{n:1,fire:0,pop:0,chance:0,frog:0,crit:0},dir:'mix',bpm:100,sp:'mix',pw:0,h:12345,errs:[],fire1:0};

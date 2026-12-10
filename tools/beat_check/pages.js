@@ -103,8 +103,8 @@ module.exports = [
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
     pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구',
-    shots: [...['rlj', 'rljc', 'rlboss', 'rldue', 'rlone', 'rlend'].map(q => ({ q, root: '#playv', play: true, ready: true, qs: [''] })),
-      { q: 'rlres', root: '#result', ready: true, qs: [''], ignore: ['겹침 \\.sub×#rbig'] }] },   // 결과 화면 큰 숫자 글자 상자(face_res 와 같은 까닭)
+    shots: [...['rlj', 'rljc', 'rlboss', 'rldue', 'rlone', 'rlend'].map(q => ({ q, root: '#playv', play: true, ready: true, qs: ['', 'move=0'] })),   // [st60] 기본 = 뛰는 랠리(점수판·달리기) · 예전 모양은 move=0
+      { q: 'rlres', root: '#result', ready: true, qs: ['', 'move=0'], ignore: ['겹침 \\.sub×#rbig'] }] },   // 결과 화면 큰 숫자 글자 상자(face_res 와 같은 까닭)
   { name: 'v10',      file: 'beat-game/v10.html',      game: true, sw: true, hold: true, late: true,   // 새 판 시험(웹 세션 · 4막) — 상자 id 는 본편과 같음 · 4막 장면 고정 주소는 아직 없음
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
