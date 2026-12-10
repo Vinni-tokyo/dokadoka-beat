@@ -28,6 +28,7 @@ button:disabled{opacity:.45;cursor:default}
 .scr{position:absolute;inset:0;display:flex;flex-direction:column;padding:0 16px calc(10px + env(safe-area-inset-bottom))}
 @media (max-height:700px){:root{--topH:48px;--optH:54px;--optG:8px;--mainH:60px;--big:76px}}
 .top{flex:none;height:var(--topH);display:flex;align-items:center;gap:8px}
+.top .x.home{min-width:44px;width:44px;height:44px;min-height:44px;padding:0;font-size:18px;flex:none}.top .ttl.mid{text-align:center}.top .pad{width:44px;flex:none}   /* 12-10 맨 위 줄 맞춤(앱 세션 UI 검토 · 사용자 「권고대로 개선」): ⌂ 44px 네모 · 가운데 이름 */
 .top .x{flex:none;min-width:64px;height:40px;min-height:40px;padding:0 8px;font-size:15px}
 .bar{flex:1;height:12px;border-radius:6px;background:#ffffff18;overflow:hidden;min-width:40px}
 .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
@@ -89,11 +90,12 @@ button:disabled{opacity:.45;cursor:default}
 </style></head><body>
 <div id="app">
  <section id="start" class="scr" hidden>
-  <div class="top"><button class="x" id="sBack">← 천자문</button><span class="ttl">음독 규칙 익히기</span></div>
+  <div class="top"><button class="x home" id="sBack" aria-label="홈">⌂</button><span class="ttl mid">음독 규칙 익히기</span><span class="pad"></span></div>
   <h1>한국 음으로 일본 음독 짐작하기</h1>
   <div id="stBody">
    <div id="stInfo">한국 한자음을 알면 일본 음독을 <b>열에 여덟</b>은 짐작할 수 있어요. 받침이 어떻게 바뀌는지 규칙을 하나씩 익히고, 처음 보는 글자로 짐작해 봐요.</div>
    <div id="stList"></div>
+   <a href="hanja.html" style="color:var(--sky);font-size:14px">🀄 천자문 글자 카드로 ▶</a>
   </div>
  </section>
  <section id="rule" class="scr" hidden>
@@ -179,7 +181,7 @@ function openStart(){
   if(best!=null&&best>=6)b.classList.add('done');
   b.innerHTML=`<span class="n">${l.id}</span><span class="t">${esc(l.t)}<small>${l.mix?'1~5 섞어서':`천자문 ${l.items.length}자`}</small></span><span class="s">${best!=null?`최고 ${best}/${NQ}`:''}</span>`;
   b.onclick=()=>{location.href=`onyomi.html?lesson=${l.id}`};box.appendChild(b)}
- $('sBack').onclick=()=>{location.href='hanja.html'}}
+ $('sBack').onclick=()=>{location.href='home.html'}}
 
 // ── 규칙 카드
 function pickEx(l){   // 끝 소리가 둘인 규칙은 둘 다 보이게 · 규칙 카드에는 규칙대로인 글자만(京 경 → キョウ 같은 규칙 밖은 문제에서)

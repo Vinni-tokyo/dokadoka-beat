@@ -27,6 +27,7 @@ button:disabled{opacity:.45;cursor:default}
 .scr{position:absolute;inset:0;display:flex;flex-direction:column;padding:0 16px calc(10px + env(safe-area-inset-bottom))}
 @media (max-height:700px){:root{--topH:48px;--optH:56px;--optG:8px;--mainH:60px;--big:76px}}
 .top{flex:none;height:var(--topH);display:flex;align-items:center;gap:8px}
+.top .x.home{min-width:44px;width:44px;height:44px;min-height:44px;padding:0;font-size:18px;flex:none}.top .ttl.mid{text-align:center}.top .pad{width:44px;flex:none}   /* 12-10 맨 위 줄 맞춤(앱 세션 UI 검토 · 사용자 「권고대로 개선」): ⌂ 44px 네모 · 가운데 이름 */
 .top .x{flex:none;min-width:64px;height:40px;min-height:40px;padding:0 8px;font-size:15px}
 .bar{flex:1;height:12px;border-radius:6px;background:#ffffff18;overflow:hidden;min-width:40px}
 .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
@@ -94,7 +95,7 @@ button:disabled{opacity:.45;cursor:default}
 </style></head><body>
 <div id="app">
  <section id="start" class="scr" hidden>
-  <div class="top"><button class="x" id="sHome">← 홈</button><span class="ttl">천자문 · 부수 익히기</span></div>
+  <div class="top"><button class="x home" id="sHome" aria-label="홈">⌂</button><span class="ttl mid">천자문 · 부수 익히기</span><span class="pad"></span></div>
   <h1 id="stTitle"></h1>
   <div id="stBody"><div id="stRads" class="hj"></div><div id="stInfo"></div></div>
   <button class="mainb go" id="stGo">시작</button>
