@@ -164,7 +164,7 @@ function openStart(){
  show('start');$('stTitle').textContent=`${SET}판 · 부수 ${RS.length}개`;
  $('stRads').innerHTML=RS.map(r=>`<span><b>${esc(r.shape)}</b><small>${esc(r.name)}</small></span>`).join('');
  const n=RS.reduce((a,r)=>a+r.cjm_n,0);
- $('stInfo').innerHTML=`이 다섯 부수가 천자문 <b>${n}자</b>에 들어 있어요.<br>부수 카드 → 문제 10개(이름 · 글자 속 부수 · <b>합체</b>) · 약 1분 반<br><span class="sub">5개 중 4개를 익히면 통과</span><br><span class="sub">합체하면 그 글자의 한국 훈음과 일본어 음독이 함께 열려요 · 소리를 켜 주세요</span>`}
+ $('stInfo').innerHTML=`이 다섯 부수가 천자문 <b>${n}자</b>에 들어 있어요.<br>부수 카드 → 문제 10개(이름 · 글자 속 부수 · <b>합체</b>) · 약 1분 반<br><span class="sub">5개 중 4개를 익히면 통과</span><br><span class="sub">합체하면 그 글자의 한국 훈음과 일본어 음독이 함께 열려요 · 소리를 켜 주세요</span><br><a href="stage.html?set=hanja-bushu&voice=h1&play=face&song=hj-bushu-${SET}" style="color:var(--gold);font-size:14px">🏸 이 부수로 배드민턴 치기(시험판) ▶</a>`}
 // 부수마다 2문제(설계 HANJA_BEST_GAME §6 권고 · 3문제면 처음 하는 사람 118초): 이름 / 글자 속 부수를 번갈아 하나 + 합체 하나
 const typesOf=r=>[RS.indexOf(r)%2?2:1,3];
 const nextT=r=>typesOf(r).find(t=>!(G.P[r.id]||[]).includes(t));
