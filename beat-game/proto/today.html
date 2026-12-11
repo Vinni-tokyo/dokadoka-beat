@@ -165,12 +165,12 @@ if(EN)document.documentElement.lang='en';
 // ── 편의점 말 6개(설계 1절 표) · duo = 대화 곡(소리 있는 것만) · s2 = 한 곡(set2) = 심부름 표현 id · snd = ▶ 소리 구간(errand.html 과 같은 조각 · 속도 그대로)
 const DK='../journey_audio/duo-konbini_115bpm_g2.mp3',D2='../journey_audio/duo-n5-03-02_123bpm_g2.mp3',D3='../journey_audio/duo-n5-03-03_119bpm_g2.mp3',S2='errand_audio/konbini-';
 const W=[
- {k:'K1',st:'お箸',jp:'お箸、一つください',ko:'젓가락 하나 주세요',en:'One pair of chopsticks, please',duo:'duo-konbini',s2:'ja-n5-sit-konbini-08',snd:[DK,8.292,10.185],can:['편의점에서 젓가락을 달라고 할 수 있어요','You can ask for chopsticks at the store'],use:['도시락 살 때','when buying a bento']},
- {k:'K2',st:'これ',jp:'これだけでいいです',ko:'이거면 돼요',en:"That's all, thanks",duo:'duo-n5-03-02',s2:'ja-n5-sit-konbini-04',snd:[D2,7.723,8.919],can:['계산할 때 「이것만 살게요」로 마무리할 수 있어요','You can finish up at the register'],use:['계산 마무리','finishing at the register']},
+ {k:'K1',st:'お箸',jp:'お箸、一つください',ko:'젓가락 하나 주세요',en:'One pair of chopsticks, please',duo:'duo-konbini',s2:'ja-n5-sit-konbini-08',snd:[DK,8.292,10.185],can:['편의점에서 젓가락을 달라고 할 수 있어요','You can ask for chopsticks at a convenience store'],use:['도시락 살 때','when buying a bento']},
+ {k:'K2',st:'これ',jp:'これだけでいいです',ko:'이거면 돼요',en:"That's all, thanks",duo:'duo-n5-03-02',s2:'ja-n5-sit-konbini-04',snd:[D2,7.723,8.919],can:['계산할 때 더 살 것 없다고 말할 수 있어요','You can tell the clerk that’s all you’re buying'],use:['계산 마무리','finishing at the register']},
  {k:'K3',st:'カー',jp:'カードで払います',ko:'카드로 낼게요',en:"I'll pay by card",duo:'duo-n5-03-03',s2:'ja-n5-sit-konbini-03',snd:[D3,8.012,9.163],can:['계산할 때 카드로 낸다고 말할 수 있어요','You can say you’ll pay by card'],use:['낼 방법 말하기','saying how you pay']},
- {k:'K4',st:'温か',jp:'温かいお茶ありますか',ko:'따뜻한 차 있어요?',en:'Do you have hot tea?',duo:null,s2:'ja-n5-sit-konbini-02',snd:[S2+'02.mp3',0,null],can:['찾는 물건이 있는지 물어볼 수 있어요','You can ask if they have something'],use:['물건 찾기','looking for an item']},
- {k:'K5',st:'おに',jp:'おにぎりとお茶をください',ko:'주먹밥이랑 차 주세요',en:'Rice ball and tea, please',duo:null,s2:'ja-n5-sit-konbini-05',snd:[S2+'05.mp3',0,null],can:['두 가지를 한 번에 주문할 수 있어요','You can order two things at once'],use:['두 개 주문','ordering two things']},
- {k:'K6',st:'この',jp:'この水を二つください',ko:'이 물 두 개 주세요',en:'Two of this water, please',duo:null,s2:'ja-n5-sit-konbini-01',snd:[S2+'01.mp3',0,null],can:['개수를 말해서 살 수 있어요','You can buy by saying how many'],use:['개수 말하기','saying how many']},
+ {k:'K4',st:'温か',jp:'温かいお茶ありますか',ko:'따뜻한 차 있어요?',en:'Do you have hot tea?',duo:null,s2:'ja-n5-sit-konbini-02',snd:[S2+'02.mp3',0,null],can:['따뜻한 차가 있는지 물어볼 수 있어요','You can ask if they have hot tea'],use:['물건 찾기','looking for an item']},
+ {k:'K5',st:'おに',jp:'おにぎりとお茶をください',ko:'주먹밥이랑 차 주세요',en:'Rice ball and tea, please',duo:null,s2:'ja-n5-sit-konbini-05',snd:[S2+'05.mp3',0,null],can:['주먹밥과 차를 한 번에 달라고 할 수 있어요','You can ask for a rice ball and tea together'],use:['두 가지 달라고 하기','asking for two things']},
+ {k:'K6',st:'この',jp:'この水を二つください',ko:'이 물 두 개 주세요',en:'Two bottles of this water, please',duo:null,s2:'ja-n5-sit-konbini-01',snd:[S2+'01.mp3',0,null],can:['물건을 가리키며 개수를 말해 살 수 있어요','You can point at an item and say how many'],use:['개수 말하기','saying how many']},
 ];
 const mean=w=>EN?w.en:w.ko;
 const WK=Object.fromEntries(W.map(w=>[w.k,w]));

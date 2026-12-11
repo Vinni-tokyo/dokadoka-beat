@@ -294,7 +294,7 @@ const PAYT={card:['card','card','카드 단말기','Card reader'],cash:['cash','
  done:['done','🧾','이걸로 끝 · 계산','That is all · ring up'],wait:['wait','⏳','더 고를 때까지 기다리기','Wait for more'],more:['more','🧺','더 담아 주기','Add more']};
 const pt=k=>{const v=PAYT[k];return [v[0],v[1],t(v[2],v[3])]};
 const A1={k01:['water+water',()=>n2('water',2)],k08:['hashi',()=>n2('hashi',1)],k02:['teaH',()=>hot('tea')],k05:['onigiri+tea',()=>t('주먹밥 + 녹차','Rice ball + tea')],
- k06:['bread+water',()=>t('빵·음료 칸','Bread & drinks shelf')],k03:['card',()=>t('카드 단말기','Card reader')],k04:['🧾',()=>t('이걸로 끝 · 계산','That is all · ring up')]};
+ k06:['👉+bread+water',()=>t('빵·음료 칸 알려 주기','Show the bread & drinks shelf')],k03:['card',()=>t('카드 단말기','Card reader')],k04:['🧾',()=>t('이걸로 끝 · 계산','That is all · ring up')]};
 const a1=id=>[id,A1[id][0],A1[id][1]()];
 // 2단계: 계산대 여섯 칸은 k03·k04 가 함께 씀 · 칸(가게 선반) 6/7 · 메모 날짜 5/6 — 정답 칸 + 나머지에서 뽑음
 const POOLS2={pay:{n:6,tiles:['card','cash','qr','done','wait','more'].map(pt)},
