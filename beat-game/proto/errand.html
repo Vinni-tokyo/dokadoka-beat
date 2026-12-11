@@ -52,7 +52,7 @@ button:disabled{opacity:.45;cursor:default}
 .scorebox b{font-weight:normal;font-size:22px;color:#fff;font-variant-numeric:tabular-nums}.scorebox i{font-style:normal;font-size:11px;color:var(--dk-text-sub);margin-top:2px}
 .scorebox.bump b{animation:bm .3s}@keyframes bm{50%{transform:scale(1.2);color:var(--dk-gold)}}
 .pop{position:fixed;z-index:9;font-size:30px;line-height:1;pointer-events:none;transform:translate(-50%,-50%);text-shadow:3px 3px 0 var(--dk-ink),-2px -2px 0 var(--dk-ink),2px -2px 0 var(--dk-ink),-2px 2px 0 var(--dk-ink)}
-.pop small{display:block;font-size:var(--fs-sub);text-align:center;color:#fff;margin-top:4px}
+.pop small{display:table;margin:4px auto 0;padding:2px 8px;border-radius:6px;background:rgba(20,10,30,.88);text-shadow:none;font-size:var(--fs-sub);text-align:center;color:#fff;white-space:nowrap}   /* 작은 글씨는 어두운 바탕(12-12) */
 /* 무대(그림만 · 글은 종이 띠) */
 #stage{position:relative;flex:1 1 0;min-height:72px;max-height:min(30vh,250px);margin:8px 0 0;border:3px solid var(--dk-ink);border-radius:var(--r-card);overflow:hidden;background:#f4f4f6}
 #cv{width:100%;height:100%;object-fit:cover;object-position:50% 80%;display:block}
@@ -83,7 +83,12 @@ button:disabled{opacity:.45;cursor:default}
 #sBtns .pbtn{flex:1;font-size:var(--fs-body)}
 #bHint.pulse{animation:pl 1s ease-in-out infinite alternate}@keyframes pl{to{box-shadow:inset 0 -3px 0 var(--dk-paper-edge),0 0 0 3px var(--dk-next)}}
 /* 손 띠: 선반 칸 + 큰 초록 */
-#hand{flex:none;display:flex;flex-direction:column;gap:8px;margin-top:8px}
+#hand{flex:none;display:flex;flex-direction:column;gap:8px;margin-top:8px;position:relative}
+#hand.lock #tiles,#hand.lock #bGive{opacity:.35;pointer-events:none;filter:saturate(.4)}
+#lockTag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;padding:8px 18px;font-size:18px;white-space:nowrap;pointer-events:none}
+#lockTag .w{display:inline-block;width:4px;height:12px;margin:0 2px;background:var(--dk-ink);animation:wv .6s infinite alternate}#lockTag .w:nth-child(2){animation-delay:.2s}#lockTag .w:nth-child(3){animation-delay:.4s}
+.tile.gold{border-color:var(--dk-gold);background:#6a5420;box-shadow:inset 0 -4px 0 var(--dk-panel),inset 0 0 0 3px var(--dk-gold)}
+.tile.off{opacity:.3}
 #strip{margin-bottom:auto}
 #tiles{display:grid;gap:8px;min-height:0;overflow:auto;padding:2px}
 #tiles.c2{grid-template-columns:repeat(2,1fr)}#tiles.c3{grid-template-columns:repeat(3,1fr)}#tiles.c4{grid-template-columns:repeat(4,1fr)}
@@ -180,7 +185,7 @@ h1{font-size:var(--fs-title);font-weight:normal;margin:0 0 6px}
     <div id="trayRow" hidden><div class="lb" data-en="Tray">쟁반</div><div id="tray"></div><div id="trayN"><span data-en="In tray">담은 것</span><br><b id="trayC">0</b></div></div>
     <div id="sBtns"><button class="pbtn" id="bAgain" data-en="▶ Listen again">▶ 다시 듣기</button><button class="pbtn" id="bHint" hidden data-en="Show text ★−">글자·뜻 보기 ★−</button></div>
   </div>
-  <div id="hand"><div id="tiles"></div><button class="go" id="bGive" hidden>건네기 ▶<small id="giveSub"></small></button></div>
+  <div id="hand"><div id="lockTag" class="paper" hidden><span data-en="Listening">듣는 중</span> <i class="w"></i><i class="w"></i><i class="w"></i></div><div id="tiles"></div><button class="go" id="bGive" hidden>건네기 ▶<small id="giveSub"></small></button></div>
 </section>
 
 <section class="scr" id="res" hidden>
@@ -213,7 +218,7 @@ const TR={'주먹밥':'Rice ball','찬 녹차':'Cold tea','따뜻한 녹차':'Ho
  '주먹밥 + 녹차':'Rice ball + tea','주먹밥 + 물':'Rice ball + water','빵 + 녹차':'Bread + tea','물 2개':'2 waters','물 1개':'1 water','녹차 2개':'2 teas',
  '젓가락 1개':'1 pair of chopsticks','젓가락 2개':'2 pairs of chopsticks','숟가락 1개':'1 spoon','카드 단말기':'Card reader','현금 서랍':'Cash drawer','QR 코드':'QR code','포인트 카드':'Point card','영수증만':'Receipt only',
  '바로 계산':'Ring it up','더 담아 주기':'Add more','더 고를 때까지 기다리기':'Wait for more','기다리기':'Wait','데워 주기':'Heat it up','봉투 하나 더':'Extra bag',
- '빵·음료 칸':'Bread & drinks','주먹밥·도시락 칸':'Rice balls & bento','잡지·아이스크림 칸':'Magazines & ice cream','빵 칸':'Bread shelf','음료 칸':'Drinks shelf','주먹밥 칸':'Rice ball shelf','도시락 칸':'Bento shelf','잡지 칸':'Magazine shelf','아이스크림 칸':'Ice cream shelf',
+ '과자 칸':'Snacks shelf','주말':'Weekend','정답은 금빛 칸이에요. 이 손님은 다음 판에 단골로 와요.':'The gold tile was the answer. This customer comes back next round.','빵·음료 칸':'Bread & drinks','주먹밥·도시락 칸':'Rice balls & bento','잡지·아이스크림 칸':'Magazines & ice cream','빵 칸':'Bread shelf','음료 칸':'Drinks shelf','주먹밥 칸':'Rice ball shelf','도시락 칸':'Bento shelf','잡지 칸':'Magazine shelf','아이스크림 칸':'Ice cream shelf',
  '오늘 밤':'Tonight','내일':'Tomorrow','모레':'Day after','다음 주':'Next week','안 와요':'Not coming','가리키기 ▶':'Point ▶','메모 남기기 ▶':'Leave note ▶','건네기 ▶':'Hand over ▶',
  '손님이 계산대로 와요.':'A customer comes to the counter.','손님이 계산대로 왔어요.':'A customer comes to the counter.','손님이 물건을 올렸어요. 내가 먼저 물어요.':'The customer puts items down. You ask first.',
  '손님이 계산대로 와요. 내가 먼저 물어요.':'A customer comes to the counter. You ask first.','손님이 말을 걸어요.':'A customer talks to you.',
@@ -262,35 +267,55 @@ const ITEMS={
  coffee:['...o.o.o....','....o.o.....','..kkkkkkk...','..kHHHHHk...','..kwwwwwkkk.','..kwrrrwk.k.','..kwrrrwk.k.','..kwwwwwkkk.','..kwwwwwk...','...kkkkk....'],
  spoon:['.....kkk....','....kWWWk...','....kWwWk...','....kWWWk...','.....kWk....','.....kWk....','.....kWk....','.....kWk....','.....kWk....','.....kWk....','.....kkk....'],
  card:['.kkkkkkkkk..','.kcccccccck.','.kcbbbbbbck.','.kcbbbbbbck.','.kcccccccck.','.kcwcwcwcck.','.kcccccccck.','.kcwcwcwcck.','.kcccccccck.','.kkkkkkkkkk.','...kyyyyyk..','...kyYYyyk..','...kkkkkkk..'],
+ coffeeC:null,waterH:null,waterC:null,   /* 12-12 온도 2×2 용(아래에서 김·얼음 줄을 붙여 만듦) */
  cash:['.kkkkkkkkkk.','.kWWWWWWWWk.','.kWgGgWgGgk.','.kWyYWyYWWk.','kkkkkkkkkkkk','kSSSSSSSSSSk','kSSSkkkkSSSk','kSSSSSSSSSSk','kkkkkkkkkkkk'],
 };
+{const HOT=['.o..o..o....','..o..o..o...'],ICE=['..b.....b...','.bwb...bwb..'];ITEMS.coffeeC=ICE.concat(ITEMS.coffee.slice(2));ITEMS.waterH=HOT.concat(ITEMS.water);ITEMS.waterC=ICE.concat(ITEMS.water)}
 function pxItem(name,scale){const grid=ITEMS[name],H=grid.length,W=grid[0].length,cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;cv.className='px';
  const x=cv.getContext('2d');grid.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='.')return;x.fillStyle=PXC[ch]||'#f0f';x.fillRect(i*scale,j*scale,scale,scale)}));return cv}
-function iconHTML(ic){return ic[0]==='@'?'':ic}
-function iconFill(el,ic,scale){if(ic[0]!=='@')return;const ns=ic.slice(1).split('+');ns.forEach(n=>el.appendChild(pxItem(n,ns.length>1?Math.max(3,scale-1):scale)))}
+function iconHTML(ic){return ''}
+function iconFill(el,ic,scale){const ns=ic.replace(/^@/,'').split('+');ns.forEach(n=>{if(ITEMS[n])el.appendChild(pxItem(n,ns.length>1?Math.max(3,scale-1):scale));else{const e=document.createElement('span');e.textContent=n;el.appendChild(e)}})}
 
 // ── 선반 물건(2단계 쟁반) ──
 const GOODS=[['onigiri','@onigiri','주먹밥'],['teaC','@teaC','찬 녹차'],['teaH','@teaH','따뜻한 녹차'],['water','@water','물'],['bread','@bread','빵'],['coffee','@coffee','따뜻한 커피'],['chop','@hashi','젓가락'],['spoon','@spoon','숟가락']];
 
-// ── 주문 ── s1: 고를 것 3개(첫 칸이 정답 · 화면에선 섞음) · s2: tray(쟁반 · 맞는 꼴 여럿) | multi(여럿 고르기) | one(하나)
+// ── 주문 ── s2: tray(쟁반 · 맞는 꼴 여럿) | multi(여럿 고르기) | one(하나) · pool = 판마다 칸을 뽑는 묶음(POOLS2)
+// 손님 말은 모두 같은 줄(「손님이 계산대로 와요.」) — 상황 줄로 주문을 알 수 없게(12-12) · k07 만 메모 틀이 필요해 따로
 const O={
- k05:{line:'k05',s1:[['a','@onigiri+tea','주먹밥 + 녹차'],['b','@onigiri+water','주먹밥 + 물'],['c','@bread+tea','빵 + 녹차']],
-      s2:{mode:'tray',ans:[{onigiri:1,teaC:1},{onigiri:1,teaH:1}]},ok:'주먹밥이랑 차, 딱 맞아요!'},
- k01:{line:'k01',cap:'손님이 계산대로 와요.',s1:[['a','@water+water','물 2개'],['b','@water','물 1개'],['c','@tea+tea','녹차 2개']],
-      s2:{mode:'tray',ans:[{water:2}]},ok:'물 두 병, 맞아요!'},
- k08:{line:'k08',pre:'q08',cap:'손님이 물건을 올렸어요. 내가 먼저 물어요.',s1:[['a','@hashi','젓가락 1개'],['b','@hashi+hashi','젓가락 2개'],['c','@spoon','숟가락 1개']],
-      s2:{mode:'tray',ans:[{chop:1}]},ok:'젓가락 하나, 맞아요!'},
- k02:{line:'k02',cap:'손님이 계산대로 와요.',s1:[['a','@teaH','따뜻한 녹차'],['b','@teaC','찬 녹차'],['c','@coffee','따뜻한 커피']],
-      s2:{mode:'tray',ans:[{teaH:1}]},ok:'따뜻한 차를 찾고 있었대요!'},
- k03:{line:'k03',pre:'q03',cap:'손님이 계산대로 와요. 내가 먼저 물어요.',s1:[['a','@card','카드 단말기'],['b','@cash','현금 서랍'],['c','📱','QR 코드']],
-      s2:{mode:'one',tiles:[['a','@card','카드 단말기'],['b','@cash','현금 서랍'],['c','📱','QR 코드'],['d','🎫','포인트 카드'],['e','🧾','영수증만']]},ok:'삑! 카드로 계산 끝.'},
- k04:{line:'k04',pre:'q04',cap:'손님이 물건을 올렸어요. 내가 먼저 물어요.',s1:[['a','🧾','바로 계산'],['b','🧺','더 담아 주기'],['c','⏳','더 고를 때까지 기다리기']],
-      s2:{mode:'one',tiles:[['a','🧾','바로 계산'],['b','🧺','더 담아 주기'],['c','⏳','기다리기'],['d','🔥','데워 주기'],['e','🛍','봉투 하나 더']]},ok:'그것만 산대요. 바로 계산!'},
- k06:{line:'k06',cap:'손님이 말을 걸어요.',s1:[['a','@bread+water','빵·음료 칸'],['b','@onigiri','주먹밥·도시락 칸'],['c','📚','잡지·아이스크림 칸']],
-      s2:{mode:'multi',btn:'가리키기 ▶',tiles:[['bread','@bread','빵 칸'],['drink','@water','음료 칸'],['oni','@onigiri','주먹밥 칸'],['bento','🍱','도시락 칸'],['book','📚','잡지 칸'],['ice','🍦','아이스크림 칸']],ans:['bread','drink']},ok:'빵이랑 음료 칸으로 갔어요!'},
- k07:{line:'k07',cap:'찾던 물건이 다 팔렸어요. 손님이 말해요. 점장님께 남길 메모 — 언제 다시 온대요?',
-      s2:{mode:'multi',btn:'메모 남기기 ▶',tiles:[['tn','🌙','오늘 밤'],['tm','☀️','내일'],['da','🌤','모레'],['nw','📅','다음 주'],['no','🙅','안 와요']],ans:['tm','da']},ok:'내일이나 모레! 메모 완료.'},
+ k05:{line:'k05',s2:{mode:'tray',ans:[{onigiri:1,teaC:1},{onigiri:1,teaH:1}]},ok:'주먹밥이랑 차, 딱 맞아요!'},
+ k01:{line:'k01',s2:{mode:'tray',ans:[{water:2}]},ok:'물 두 병, 맞아요!'},
+ k08:{line:'k08',pre:'q08',s2:{mode:'tray',ans:[{chop:1}]},ok:'젓가락 하나, 맞아요!'},
+ k02:{line:'k02',s2:{mode:'tray',ans:[{teaH:1}]},ok:'따뜻한 차를 찾고 있었대요!'},
+ k03:{line:'k03',pre:'q03',s2:{mode:'one',pool:'pay',ans:['card']},ok:'삑! 카드로 계산 끝.'},
+ k04:{line:'k04',pre:'q04',s2:{mode:'one',pool:'pay',ans:['done']},ok:'그것만 산대요. 바로 계산!'},
+ k06:{line:'k06',s2:{mode:'multi',btn:'가리키기 ▶',pool:'shelf',ans:['bread','drink']},ok:'빵이랑 음료 칸으로 갔어요!'},
+ k07:{line:'k07',cap:'찾던 물건이 다 팔렸어요. 손님이 말해요. 점장님께 남길 메모 — 언제 다시 온대요?',s2:{mode:'multi',btn:'메모 남기기 ▶',pool:'day',ans:['tm','da']},ok:'내일이나 모레! 메모 완료.'},
 };
+/* 칸 뽑기(12-12 · 외워서 이김·겹치는 칸 막기)
+   · 1단계 = 두 주문이 한 묶음을 나눠 씀: 2×2 의 대각선 두 칸이 각 주문의 정답 → 같은 네 칸인데 들은 말에 따라 답이 다름(묶음만 보고는 모름)
+   · 두 축 2×2 라 어느 칸이든 다른 두 칸과 낱말 하나씩 겹침(정답도 오답도 같음) · 칸 위치는 늘 섞음
+   · 물·젓가락 × 2개·1개(k01 ↔ k08) · 물·녹차 × 2개·따뜻한(k01 ↔ k02) · 주먹밥·빵 × 녹차 건네기·음료 칸 가리키기(k05 ↔ k06) · 계산대 네 칸(k03 ↔ k04) */
+const NM={water:['물','Water'],tea:['녹차','Tea'],hashi:['젓가락','Chopsticks'],onigiri:['주먹밥','Rice ball'],bread:['빵','Bread']};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const n2=(x,n)=>t(NM[x][0]+' '+n+'개',n+' × '+NM[x][1]),hot=x=>t('따뜻한 '+NM[x][0],'Hot '+NM[x][1].toLowerCase());
+const PAYT={card:['card','card','카드 단말기','Card reader'],cash:['cash','cash','현금 서랍','Cash drawer'],qr:['qr','📱','QR 코드','QR code'],
+ done:['done','🧾','이걸로 끝 · 계산','That is all · ring up'],wait:['wait','⏳','더 고를 때까지 기다리기','Wait for more'],more:['more','🧺','더 담아 주기','Add more']};
+const pt=k=>{const v=PAYT[k];return [v[0],v[1],t(v[2],v[3])]};
+const G1={
+ wh:()=>[['w2','water+water',n2('water',2)],['w1','water',n2('water',1)],['h2','hashi+hashi',n2('hashi',2)],['h1','hashi',n2('hashi',1)]],
+ wt:()=>[['w2','water+water',n2('water',2)],['wH','waterH',hot('water')],['t2','tea+tea',n2('tea',2)],['tH','teaH',hot('tea')]],
+ os:()=>[['ot','onigiri+tea',t('주먹밥 + 녹차','Rice ball + tea')],['bt','bread+tea',t('빵 + 녹차','Bread + tea')],['os','onigiri+water',t('주먹밥·음료 칸','Rice balls & drinks shelf')],['bs','bread+water',t('빵·음료 칸','Bread & drinks shelf')]],
+ pay:()=>[pt('card'),pt(pick(['cash','qr'])),pt('done'),pt(pick(['wait','more']))]};
+const S1={k01:[['wh','wt'],'w2'],k08:[['wh'],'h1'],k02:[['wt'],'tH'],k05:[['os'],'ot'],k06:[['os'],'bs'],k03:[['pay'],'card'],k04:[['pay'],'done']};
+// 2단계: 계산대 여섯 칸은 k03·k04 가 함께 씀 · 칸(가게 선반) 6/7 · 메모 날짜 5/6 — 정답 칸 + 나머지에서 뽑음
+const POOLS2={pay:{n:6,tiles:['card','cash','qr','done','wait','more'].map(pt)},
+ shelf:{n:6,tiles:[['bread','@bread','빵 칸'],['drink','@water','음료 칸'],['oni','@onigiri','주먹밥 칸'],['bento','🍱','도시락 칸'],['book','📚','잡지 칸'],['ice','🍦','아이스크림 칸'],['snack','🍪','과자 칸']]},
+ day:{n:5,tiles:[['tn','🌙','오늘 밤'],['tm','☀️','내일'],['da','🌤','모레'],['nw','📅','다음 주'],['no','🙅','안 와요'],['wk','🎌','주말']]}};
+function makeSpec(id,st){const od=O[id];
+ if(st===1)return {mode:'one',tiles:shuffle(G1[pick(S1[id][0])]()),ans:[S1[id][1]]};
+ const s=od.s2;if(s.mode==='tray')return {mode:'tray',tiles:shuffle(GOODS),ans:s.ans,btn:'건네기 ▶'};
+ const P=POOLS2[s.pool],keep=P.tiles.filter(x=>s.ans.includes(x[0])),rest=shuffle(P.tiles.filter(x=>!s.ans.includes(x[0]))).slice(0,P.n-keep.length);
+ return {mode:s.mode,tiles:shuffle(keep.concat(rest)),ans:s.ans,btn:s.btn}}
 const meanOf=k=>{const id=PID[k],e=EN&&id&&ENM[id];return e?e.replace(/\s*\([^)]*\)\s*$/,''):L[k].ko};
 const PID={k01:'ja-n5-sit-konbini-01',k02:'ja-n5-sit-konbini-02',k03:'ja-n5-sit-konbini-03',k04:'ja-n5-sit-konbini-04',k05:'ja-n5-sit-konbini-05',k06:'ja-n5-sit-konbini-06',k07:'ja-n5-sit-konbini-07',k08:'ja-n5-sit-konbini-08'};   /* 주문 → 표현 id(phrases) */
 function today(){const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
@@ -317,7 +342,8 @@ function sfx(kind){if(!ac||speaking())return;const t=ac.currentTime+0.01,seq={ta
  for(const [ty,f,d] of seq){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(kind==='tap'?SFX*2:SFX,x);g.gain.exponentialRampToValueAtTime(0.0005,x+d);o.connect(g).connect(master);o.start(x);o.stop(x+d+0.02);x+=d}}
 function vib(p){try{if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(p)}catch(e){}}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function waitVoice(){while(speaking())await wait(50)}
+/* 12-12 고침: 예전엔 speaking() 로 기다려 소리가 시작되기 30ms 전에 바로 끝났음(→ 빠르기가 소리 시작부터 · 먼저 묻는 말이 잘림) · 이제 소리 끝(spk.b)까지 · 시계가 멈추면 벽시계로 빠져나옴 */
+async function waitVoice(){const w=performance.now()+Math.max(0,spk.b-now())*1000+500;while(now()<spk.b&&performance.now()<w)await wait(30)}
 
 // ── 무대 그림(scene_art konbini · 손님은 역할 몸 틀) ──
 const cv=$('cv'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;
@@ -339,7 +365,7 @@ requestAnimationFrame(frame);
 let PL=null;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function regs(st){return LS.get('dkbeat.errand.reg'+st,[])}
-function pickOrders(st){const R=regs(st).filter(id=>POOL[st].includes(id)),rest=shuffle(POOL[st].filter(id=>!R.includes(id)));return R.concat(rest).slice(0,6).map(id=>({id,reg:R.includes(id)}))}
+function pickOrders(st){const R=shuffle(regs(st).filter(id=>POOL[st].includes(id))),   /* 단골도 순서는 섞음(12-12 · 「몇 번째 손님 → 답」 외우기 막기) */rest=shuffle(POOL[st].filter(id=>!R.includes(id)));return R.concat(rest).slice(0,6).map(id=>({id,reg:R.includes(id)}))}
 async function startRun(st){initAudio();if(ac&&ac.state==='suspended')ac.resume();
  const list=window.__FORCE||pickOrders(st);$('loadMsg').textContent=t('소리 불러오는 중…','Loading sound…');
  await loadAll(list.flatMap(o=>[L[O[o.id].line].src].concat(O[o.id].pre?[L[O[o.id].pre].src]:[])));$('loadMsg').textContent='';
@@ -348,21 +374,22 @@ async function startRun(st){initAudio();if(ac&&ac.state==='suspended')ac.resume(
 async function nextOrder(){const p=PL;p.i++;if(p.i>=p.list.length)return showResult();
  $('cnt').innerHTML=(p.i+1)+'<small>/'+p.list.length+t(' 손님',' customers')+'</small>';
  const o=p.list[p.i],od=O[o.id];
- p.q={id:o.id,reg:o.reg,wrong:0,hint:false,sel:{},done:false,tEnd:0,tries:[]};
+ p.q={id:o.id,reg:o.reg,wrong:0,hint:false,sel:{},done:false,tEnd:0,tries:[],heard:false,sp:makeSpec(o.id,p.st)};
  $('hint').hidden=true;$('bHint').hidden=true;$('bHint').classList.remove('pulse');$('tray').className='';$('tag').hidden=!o.reg;
  // 손님 들어옴
  if(CU.key){CU.tx=240;await wait(380)}
- CU.key=ROLES[POOL[2].indexOf(o.id)%ROLES.length]+':female';CU.x=-40;CU.tx=98;   /* 주문마다 같은 손님 → 단골은 같은 얼굴로 다시 옴 */
- $('cap').textContent=(o.reg?t('단골 손님이 또 왔어요! ','A regular is back! '):'')+tr(od.cap||'손님이 계산대로 왔어요.');
- renderTiles();setBub('');await wait(650);
+ CU.key=pick(ROLES.filter(r=>CU.key!==r+':female'))+':female';CU.x=-40;CU.tx=98;   /* 얼굴은 무작위(12-12 · 얼굴로 주문을 외우지 않게) · 단골은 꼬리표로만 */
+ $('cap').textContent=(o.reg?t('단골 손님이 또 왔어요! ','A regular is back! '):'')+tr(p.st===2&&od.cap||'손님이 계산대로 와요.');
+ renderTiles();setLock(true);setBub('');await wait(650);
  if(od.pre){p.preOn=true;setBub('me');playLine(od.pre);await waitVoice();p.preOn=false;await wait(250)}
- await sayOrder();p.q.tEnd=performance.now()}
+ const q=p.q;await sayOrder();if(PL!==p||p.q!==q)return;q.heard=true;setLock(false);q.tEnd=performance.now()}   // 빠르기 = 주문 소리가 처음 끝난 때부터
+/* 듣기 전 잠금(12-12): 주문 소리가 한 번 끝날 때까지 칸은 흐리게 + 「듣는 중」 · 누를 수 없음 */
+function setLock(on){$('hand').classList.toggle('lock',on);$('lockTag').hidden=!on}
 async function sayOrder(){PL.heard++;setBub('talk');playLine(O[PL.q.id].line);await waitVoice();if(PL&&PL.q)setBub('')}
 const WAVE='<i class="w"></i>'.repeat(9);
 function setBub(m){const b=$('bub');b.className='paper'+(m==='me'?' me talk':m==='talk'?' talk':'');
  b.innerHTML=m==='me'?'<span class="who">'+t('나','Me')+'</span>'+WAVE:m==='ng'?t('어라?','Huh?'):m==='ok'?t('고마워요!','Thanks!'):WAVE}   // 판정 낱말(BRAND §3-5): 「고마워요!」·「어라?」 · 손님 말은 소리 물결만
-function spec(){const od=O[PL.q.id];if(PL.st===1)return {mode:'one',tiles:PL.q.s1||(PL.q.s1=shuffle(od.s1)),ans:['a']};
- const s=od.s2;return s.mode==='tray'?{mode:'tray',tiles:GOODS,ans:s.ans,btn:'건네기 ▶'}:{mode:s.mode,tiles:s.tiles,ans:s.ans||['a'],btn:s.btn}}
+function spec(){return PL.q.sp}
 function renderTiles(){const sp=spec(),T=$('tiles'),n=sp.tiles.length;T.className=n<=4?'c2':n<=6?'c3':'c4';
  T.innerHTML=sp.tiles.map(([k,e,l])=>`<button class="tile" data-k="${k}"><span class="e">${iconHTML(e)}</span><span class="l">${tr(l)}</span></button>`).join('');
  [...T.children].forEach((b,i)=>iconFill(b.querySelector('.e'),sp.tiles[i][1],n>6?4:5));
@@ -379,18 +406,18 @@ function flyToTray(b,k){const sp=spec();if(sp.mode!=='tray')return;const it=GOOD
  c.animate([{transform:'translate(0,0)'},{transform:`translate(${dx/2}px,${Math.min(dy,0)/2-24}px)`},{transform:`translate(${dx}px,${dy}px)`}],{duration:180,easing:'linear'}).onfinish=()=>{c.remove();to.style.visibility='';to.classList.add('in')}}   // 날아감 180ms · 꼭짓점 24px · 쟁반 칸 1.15→1
 function tok(b){const r=b.getBoundingClientRect(),t=document.createElement('div');t.className='tok';t.textContent=EN?'Pop!':'톡!';t.style.left=(r.left+6)+'px';t.style.top=(r.top+4)+'px';document.body.appendChild(t);
  t.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-12px)',opacity:0}],{duration:420}).onfinish=()=>t.remove()}
-$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b||!PL||PL.q.done||PL.busy)return;const k=b.dataset.k,q=PL.q,sp=spec();sfx('tap');vib(10);
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b||!PL||!PL.q.heard||PL.q.done||PL.busy)return;const k=b.dataset.k,q=PL.q,sp=spec();sfx('tap');vib(10);
  if(sp.mode==='one'){q.sel={[k]:1};updSel();return give()}
  if(sp.mode==='multi')q.sel[k]=q.sel[k]?0:1;else q.sel[k]=Math.min(5,(q.sel[k]||0)+1);
  updSel();if(sp.mode==='tray'){tok(b);flyToTray(b,k)}});
 $('tiles').addEventListener('contextmenu',e=>e.preventDefault());
 // 쟁반을 누르면 다 비움
-$('trayRow').addEventListener('click',()=>{if(PL&&!PL.q.done&&!PL.busy&&spec().mode==='tray'){PL.q.sel={};updSel()}});
+$('trayRow').addEventListener('click',()=>{if(PL&&PL.q.heard&&!PL.q.done&&!PL.busy&&spec().mode==='tray'){PL.q.sel={};updSel()}});
 function judge(sel,sp){const ks=Object.keys(sel).filter(k=>sel[k]>0).sort();
  if(sp.mode==='one')return ks.length===1&&sp.ans.includes(ks[0]);
  if(sp.mode==='multi')return ks.join()===sp.ans.slice().sort().join();
  return sp.ans.some(a=>Object.keys(a).sort().join()===ks.join()&&ks.every(k=>a[k]===sel[k]))}
-async function give(){const p=PL,q=p.q,sp=spec();if(q.done||p.busy)return;p.busy=true;
+async function give(){const p=PL,q=p.q,sp=spec();if(!q.heard||q.done||p.busy)return;p.busy=true;
  const ok=judge(q.sel,sp),given=Object.entries(q.sel).filter(([k,n])=>n>0).map(([k,n])=>{const tl=sp.tiles.find(x=>x[0]===k);return tr(tl[2])+(sp.mode==='tray'&&n>1?t(' '+n+'개',' ×'+n):'')});
  q.tries.push({given,ok});
  $('tray').className='give';
@@ -403,8 +430,16 @@ async function give(){const p=PL,q=p.q,sp=spec();if(q.done||p.busy)return;p.busy
  for(const b of $('tiles').children)if(q.sel[b.dataset.k])b.classList.add('shake');
  $('cap').textContent=EN?`"${given.join(' + ')}"… The customer tilts their head. Listen again.`:`「${given.join(' + ')}」… 손님이 고개를 갸웃해요. 다시 들어 봐요.`;
  await wait(1100);$('tray').className='';q.sel={};updSel();for(const b of $('tiles').children)b.classList.remove('shake');
- $('bHint').hidden=q.hint;if(q.wrong>=2&&!q.hint)$('bHint').classList.add('pulse');
+ if(q.wrong>=2)return reveal();
+ $('bHint').hidden=q.hint;
  p.busy=false;await sayOrder();q.tEnd=performance.now()}
+/* 두 번째 틀림(12-12 · 지워 가며 맞히기 막기): 정답 칸 금빛 + 정답 소리 + 일본어·읽기·뜻을 저절로 → ★1(힌트와 같음 · 점수 0) · 다음 판 단골 */
+async function reveal(){const p=PL,q=p.q,sp=spec(),a=sp.mode==='tray'?sp.ans[0]:Object.fromEntries(sp.ans.map(k=>[k,1]));
+ q.done=true;q.sel=Object.assign({},a);updSel();
+ for(const b of $('tiles').children)b.classList.add(a[b.dataset.k]?'gold':'off');
+ showHint();$('cap').textContent=t('정답은 금빛 칸이에요. 이 손님은 다음 판에 단골로 와요.','The gold tile was the answer. This customer comes back next round.');
+ PL.heard++;setBub('talk');playLine(O[q.id].line);await waitVoice();setBub('');
+ await wait(1800);if(PL!==p)return;q.stars=1;q.ms=0;p.res.push(q);addScore(q);p.busy=false;return nextOrder()}
 // ── 점수(G22 공통 식 · 등급은 빠르기로: 주문이 끝나고 맞게 건넬 때까지 ≤2초 PERFECT 300 · ≤5초 GOOD 150 · 그 뒤·두 번째에 BAD 50 · 힌트 0) × (1+min(콤보,40)/40) · 콤보 = 한 번에 맞힌 손님이 이어진 수 ──
 const GR={P:['PERFECT',300,30,'var(--dk-perfect)'],G:['GOOD',150,24,'var(--dk-good)'],B:['BAD',50,18,'var(--dk-bad)']};
 function addScore(q){const p=PL;q.gr=q.hint?null:q.wrong?'B':q.ms<=2000?'P':q.ms<=5000?'G':'B';if(q.stars===3){p.combo++;p.maxCombo=Math.max(p.maxCombo,p.combo)}else p.combo=0;
@@ -446,9 +481,9 @@ function showResult(){const p=PL,st=p.st,R=p.res,first=R.filter(q=>q.stars===3).
  const SS=R.map(q=>({t:[...L[O[q.id].line].jp].slice(0,2).join(''),v:q.stars===3?[0,0,1,0]:[0,0,0,0],hit:q.stars===3}));
  $('stamps').innerHTML=SS.map(s=>`<span class="st">${stamp(s.t,s.hit?[0,0,0,0]:s.v,{size:48})}</span>`).join('');
  $('rLab').textContent=first?t('「손」 호가 찍혔어요 · 다른 날에도 맞히면 진하게','Hand mark stamped · get it on another day to darken it'):t('한 번에 맞힌 말이 없어 도장은 다음에','No first-try answers · stamps next time');
- // 놓친 말(≤2) · 어디서 다시 오는지
+ // 놓친 말(전부 · 12-12) · 어디서 다시 오는지
  const miss=R.filter(q=>q.stars<3);
- $('missBox').innerHTML=miss.length?`<div class="k">${t('놓친 말','Missed')} ${miss.length}</div>`+miss.slice(0,2).map(q=>{const l=L[O[q.id].line];return `<div class="miss"><button class="pbtn" data-l="${O[q.id].line}" aria-label="다시 듣기">▶</button><div><div class="m">${meanOf(O[q.id].line)}</div><div class="j">${l.jp}</div></div><div class="when">${t('다음 판에<br>단골로','Back next<br>round')}</div></div>`}).join(''):'';
+ $('missBox').innerHTML=miss.length?`<div class="k">${t('놓친 말','Missed')} ${miss.length}</div>`+miss.map(q=>{const l=L[O[q.id].line];return `<div class="miss"><button class="pbtn" data-l="${O[q.id].line}" aria-label="다시 듣기">▶</button><div><div class="m">${meanOf(O[q.id].line)}</div><div class="j">${l.jp}</div></div><div class="when">${t('다음 판에<br>단골로','Back next<br>round')}</div></div>`}).join(''):'';
  // 늘었나: 지난 판 놓친 말(단골) → 이번에 바로
  const regQ=R.filter(q=>q.reg),regOk=regQ.filter(q=>q.stars===3).length;
  $('rGrow').hidden=!regQ.length;$('rGrow').innerHTML=EN?`Missed last time ${regQ.length} → <b>right away ${regOk}</b>`:`지난번 놓친 말 ${regQ.length}개 → 이번엔 <b>바로 맞힘 ${regOk}</b>`;
