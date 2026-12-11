@@ -178,7 +178,7 @@ button,a{font-family:inherit;cursor:pointer}
 <script src="answer_data.js"></script>
 <script>
 'use strict';
-const PAIRS=window.ANS_PAIRS,BY={};PAIRS.forEach(p=>BY[p.id]=p);
+const PAIRS=window.ANS_PAIRS,BY={},POOL=window.ANS_POOL;PAIRS.forEach(p=>BY[p.id]=p);
 const WIN=5,LOSE=3,RESERVE=2;            // 5점 먼저 · 상대 3점이면 짐 · 놓친 말은 2점 뒤 다시
 const WIN_POST=.2,JP=.05,JG=.12,JW=.2;   // 고르기 창 = 도착 반 박 전 ~ 도착 뒤 200ms · 박 판정 PERFECT/GOOD/창(초)
 const LS_KEY='dkbeat.proto.answer';
@@ -226,15 +226,29 @@ function tVis(){if(!ac)return 0;const a=ac.currentTime,p=performance.now();if(a!
 
 // ═════════ 판 ═════════
 let G=null,P=null,Pn=null;   // 판 · 지금 점 · 예약된 다음 점
-function label(id){const a=BY[id].a;return LV===1?{t:mean(a),s:''}:{t:a.jp,s:a.rd}}
-function newGame(){const dd=(lsGet(LS_KEY,{}).day||{})[today()];G={queue:shuffle(PAIRS.map(p=>p.id)),qi:0,me:0,op:0,log:[],first:{},beat:{p:0,g:0,m:0},over:false,base:dd&&dd.points||0};
+function label(id){const a=POOL[id];return LV===1?{t:mean(a),s:''}:{t:a.jp,s:a.rd}}
+function newGame(){const dd=(lsGet(LS_KEY,{}).day||{})[today()];G={queue:shuffle(PAIRS.map(p=>p.id)),qi:0,me:0,op:0,log:[],first:{},beat:{p:0,g:0,m:0},over:false,base:dd&&dd.ok||0};   // 반복 = 정답 셔틀을 친 점만(12-12 검수)
  setScore();P=null;Pn=null;
  P=makePoint(ac.currentTime+.3);startPoint(P)}
 function nextId(){if(!G.mini&&G.qi>=G.queue.length)G.queue=G.queue.concat(shuffle(PAIRS.map(p=>p.id)));return G.queue[G.qi++]}
+// 후보 3개(12-12 검수: 후보 묶음만 외워 이기던 구멍) — 점마다 새로 뽑음
+//  · 오답 = 전체 대화 곡의 대답(POOL)에서, 그 질문에 맞을 수도 있는 것(no)은 뺌 · 하나는 늘 3·4장 질문의 정답(정답만 골라내기 막기)
+//  · 앞서 본 묶음에 지금 정답이 오답으로 끼어 있었으면 반쯤은 그 묶음을 그대로 다시 냄(같은 묶음 · 다른 정답)
+//  · 같은 말이 다시 오면(놓친 말 다시 서브 · 다음 판) 지난번과 다른 묶음 · 정답 자리도 다르게
+const SEEN=[],LASTS={};   // 이 화면에서 낸 묶음들(판을 넘어 기억) · 말마다 지난 묶음·정답 자리
+function pickOpts(id){const p=BY[id],can=w=>w!==id&&!p.no.includes(w),prev=LASTS[id]||{},key=a=>a.slice().sort().join(' ');
+ const pick=a=>a[(rnd()*a.length)|0],inS=PAIRS.map(q=>q.id).filter(can),all=Object.keys(POOL).filter(can);
+ const traps=SEEN.filter(e=>e.ans!==id&&e.ids.includes(id)&&e.key!==prev.key&&e.ids.every(w=>w===id||can(w)));
+ let wr=null;
+ if(traps.length&&rnd()<.5)wr=pick(traps).ids.filter(w=>w!==id);
+ for(let i=0;!wr&&i<20;i++){const a=pick(inS),b=pick(all.filter(w=>w!==a));if(key([id,a,b])!==prev.key||i===19)wr=[a,b]}
+ let opts;for(let i=0;i<20;i++){opts=shuffle([{id,ok:true}].concat(wr.map(w=>({id:w,ok:false}))));if(opts.findIndex(o=>o.ok)!==prev.ci)break}
+ const ids=opts.map(o=>o.id),k=key(ids);if(!SEEN.some(e=>e.key===k&&e.ans===id))SEEN.push({key:k,ids,ans:id});
+ LASTS[id]={key:k,ci:opts.findIndex(o=>o.ok)};return opts}
 // 한 점의 시각표(모두 오디오 시계). 곡 초 x → 실제 시각
 function makePoint(Tb){const id=nextId(),p=BY[id],B=p.B,L1=p.aEnd-p.s1;
  const real=x=>x<p.aEnd-1e-6?Tb+(x-p.s1):Tb+L1+(x-p.bCall);
- const opts=shuffle([{id,ok:true}].concat(p.wr.map(w=>({id:w,ok:false}))));
+ const opts=pickOpts(id);
  const balls=opts.map((o,k)=>({...o,T:real(p.aTap)+(k+1)*B,L:real(p.aTap)+(k+1)*B-1.5*B}));
  const first=!G.mini&&!(id in G.first);if(first)G.first[id]=null;
  return {id,p,B,Tb,real,first,balls,ci:opts.findIndex(o=>o.ok),
@@ -314,18 +328,18 @@ function finish(){const o=lsGet(LS_KEY,{});o.v=1;o.st=o.st||{};o.day=o.day||{};c
  if(missed.length)h+='<h3>'+t('놓친 말 ','Missed ')+missed.length+'</h3>'+missed.slice(0,2).map(id=>missRow(id,okSet.has(id)?t('다시 와서<br>맞힘','got it<br>2nd time'):'')).join('');
  h+='<div class="grow">'+(pm.length?t('지난번 놓친 말 '+pm.length+'개 → 오늘 <em>바로 알아들음 '+grown+'</em>','Missed last time '+pm.length+' → today <em>got '+grown+'</em>'):t('처음 들은 말 '+fs.length+'개 · 다음에 바로 알아들으면 여기 보여요','New phrases '+fs.length+' · progress shows here next time'))+'</div>';
  if(FROM_TODAY)h+='<div class="loop">'+t('오늘의 장면 ','Today ')+'<i>'+t('귀','Ear')+'</i>-<i'+(okSet.size?' class="done"':'')+'>'+t('뜻','Mng')+'</i>-<i>'+t('손','Hand')+'</i>-<i>'+t('입','Say')+'</i></div>';
- h+='<div class="small">'+t('맞는 대답 친 횟수 ','Right replies ')+G.me+'/'+G.log.length+(mashN?t(' · 연타로 잃은 점 ',' · lost by mashing ')+mashN+t(' · 한 번만 쳐요',' · one tap only'):'')+(BEAT?' · PERFECT '+bt.p+' · GOOD '+bt.g:'')+'<br>'+t('오늘 '+dd.games+'판 · 주고받기 '+dd.points+'번 · 맞는 대답 '+dd.ok+'번','Today '+dd.games+' games · '+dd.points+' exchanges · '+dd.ok+' right')+'</div>';
+ h+='<div class="small">'+t('맞는 대답 친 횟수 ','Right replies ')+G.me+'/'+G.log.length+(mashN?t(' · 연타로 잃은 점 ',' · lost by mashing ')+mashN+t(' · 한 번만 쳐요',' · one tap only'):'')+(BEAT?' · PERFECT '+bt.p+' · GOOD '+bt.g:'')+'<br>'+t('오늘 '+dd.games+'판 · 주고받기 '+dd.points+'번 · 반복 '+dd.ok+'번','Today '+dd.games+' games · '+dd.points+' exchanges · '+dd.ok+' reps')+'</div>';
  const tail=!win&&missed.length?missed.slice(0,2):null;   // 진 판 끝: 놓친 말 2개 바로 다시(설계서 2-5 ③)
  if(tail&&FROM_TODAY)h+='<a class="btn" href="'+TODAY_URL+'" style="margin-top:10px">'+t('오늘의 장면으로','Back to today')+'</a>';
  const foot=tail?'<button class="go" id="tail">'+t('▶ 놓친 말 '+tail.length+'개 다시<small>바로 · 약 15초</small>','▶ Missed '+tail.length+' again<small>now · about 15 s</small>')+'</button><button class="btn" id="again">'+t('다시','Again')+'</button>':
   FROM_TODAY?'<a class="go gotoday" href="'+TODAY_URL+'">'+t('▶ 오늘의 장면으로<small>다음 놀이로</small>','▶ Back to today<small>next game</small>')+'</a><button class="btn" id="again">'+t('다시','Again')+'</button>':
   '<button class="go" id="again">'+t('▶ 한 번 더<small>새 판 · 약 1분</small>','▶ One more<small>new game · about 1 min</small>')+'</button><button class="btn" id="rHome2">'+t('⌂ 홈','⌂ Home')+'</button>';
- resShow(h,foot,dd.points);
+ resShow(h,foot,dd.ok);
  $('again').onclick=()=>{$('res').classList.remove('on');newGame()};
  if($('rHome2'))$('rHome2').onclick=goHome;
  if(tail)$('tail').onclick=()=>{$('res').classList.remove('on');newMini(tail)}}
 // 놓친 말 다시 치기(점수 규칙 없이 그 말들만 한 번씩 · 기록의 「첫 서브」에는 안 씀)
-function newMini(ids){G={mini:true,queue:ids.slice(),qi:0,me:0,op:0,log:[],first:{},beat:{p:0,g:0,m:0},over:false,base:G?G.base+G.log.length:0};setScore();Pn=null;P=makePoint(ac.currentTime+.3);startPoint(P)}
+function newMini(ids){G={mini:true,queue:ids.slice(),qi:0,me:0,op:0,log:[],first:{},beat:{p:0,g:0,m:0},over:false,base:G?G.base+G.me:0};setScore();Pn=null;P=makePoint(ac.currentTime+.3);startPoint(P)}
 function finishMini(){const ok=G.log.filter(l=>l.ok).length,n=G.log.length,okSet=new Set(G.log.filter(l=>l.ok).map(l=>l.id));
  const st0=lsGet(LS_KEY,{}).st||{},prevOk=new Set(Object.keys(st0).filter(k=>st0[k].dark));
  const h='<div class="head"><b>'+(ok===n?t('이번엔 다 알아들었어요!','Got them all this time!'):t('한 번 더 들어 봐요','Listen once more'))+'</b></div>'+
@@ -335,7 +349,7 @@ function finishMini(){const ok=G.log.filter(l=>l.ok).length,n=G.log.length,okSet
   '<h3>'+t('다시 친 말','Played again')+'</h3>'+G.log.map(l=>missRow(l.id,l.ok?t('✓ 알아들음','✓ got it'):t('한 번 더<br>들어 봐요','listen<br>again'))).join('');
  const foot=FROM_TODAY?'<a class="go gotoday" href="'+TODAY_URL+'">'+t('▶ 오늘의 장면으로<small>다음 놀이로</small>','▶ Back to today<small>next game</small>')+'</a><button class="btn" id="again">'+t('새 판','New game')+'</button>':
   '<button class="go" id="again">'+t('▶ 새 판 · 다시 도전<small>약 1분</small>','▶ New game<small>about 1 min</small>')+'</button><button class="btn" id="rHome2">'+t('⌂ 홈','⌂ Home')+'</button>';
- resShow(h,foot,G.base+G.log.length);
+ resShow(h,foot,G.base+ok);
  $('again').onclick=()=>{$('res').classList.remove('on');newGame()};if($('rHome2'))$('rHome2').onclick=goHome}
 
 // ═════════ 화면(BRAND §3-5 판 틀 네 칸) ═════════
@@ -402,7 +416,7 @@ function draw(t){const c=$('court'),g=c.getContext('2d');g.setTransform(DPR,0,0,
  if(!G.mini&&!G.morning&&t<P.tTap&&(G.me===WIN-1||G.op===LOSE-1))popText(g,G.op===LOSE-1&&G.me===WIN-1?tx('둘 다 매치 포인트!','Match point both!'):G.me===WIN-1?tx('내 매치 포인트!','My match point!'):tx('상대 매치 포인트!','Their match point!'),W/2,my0+8,'#ffe066',1)}
 // 글(종이 띠 · 손 띠)을 시각표대로 · 바뀔 때만 다시 씀
 let whoKey='',sayKey='';
-function setScore(){$('sMe').textContent=G.me;$('sOp').textContent=G.op;$('reps').innerHTML='×'+(G.base+G.log.length)+'<small>'+t('반복','reps')+'</small>';const r=RULE();if($('rule').innerHTML!==r)$('rule').innerHTML=r;$('board').style.display=G.morning?'none':''}
+function setScore(){$('sMe').textContent=G.me;$('sOp').textContent=G.op;$('reps').innerHTML='×'+(G.base+G.me)+'<small>'+t('반복','reps')+'</small>';const r=RULE();if($('rule').innerHTML!==r)$('rule').innerHTML=r;$('board').style.display=G.morning?'none':''}
 function ui(t){if(!P)return;if(listFor!==P)buildList();setScore();const items=$('list').children,B=P.B;
  // 종이 띠 첫 줄: 상대 말은 소리 물결만(글 숨김) → 정답 듣기 마디부터 글 + 뜻
  let wk=t>=P.tB-.1?'q'+P.id:t>=P.tA-.05?(t>=P.tTap?'w2':'w1'):'s';
@@ -439,7 +453,7 @@ function tick(){requestAnimationFrame(tick);if(!ac)return;const now=ac.currentTi
   if(now>=P.tEnd+.05){if(G.over&&!G.done){G.done=true;P=null;$('list').innerHTML='';$('who').innerHTML='';$('say').innerHTML='';whoKey=sayKey='';G.morning?finishMorning():G.mini?finishMini():finish()}else if(Pn){P=Pn;Pn=null}}
  }
  draw(t);ui(t);window.__ans.t=now}
-window.__ans={get P(){return P&&{id:P.id,res:P.res,ci:P.ci,T:P.balls.map(b=>b.T),notes:P.notes.map(n=>({T:n.T,j:n.j,err:n.err})),tB:P.tB,tBT:P.tBT,tEnd:P.tEnd,B:P.B}},get G(){return G&&{me:G.me,op:G.op,n:G.log.length,beat:G.beat}},press,done:false,seed,LAT};
+window.__ans={get P(){return P&&{id:P.id,res:P.res,ci:P.ci,ids:P.balls.map(b=>b.id),T:P.balls.map(b=>b.T),notes:P.notes.map(n=>({T:n.T,j:n.j,err:n.err})),tB:P.tB,tBT:P.tBT,tEnd:P.tEnd,B:P.B}},get G(){return G&&{me:G.me,op:G.op,n:G.log.length,beat:G.beat,reps:$('reps').textContent}},press,done:false,seed,LAT};
 
 function goHome(){location.href='../home.html'}
 $('home').onclick=goHome;$('home2').onclick=goHome;
@@ -471,7 +485,7 @@ function finishMorning(){const o=lsGet(LS_KEY,{});o.v=1;o.st=o.st||{};o.morning=
   '<h3>'+t('어제 만난 말','Yesterday’s phrases')+'</h3>'+G.log.map(l=>missRow(l.id,l.ok?t('✓ 진한 도장','✓ dark arc'):t('오늘 다시<br>와요','again<br>today'))).join('')+
   (firstToday?'':'<div class="small">'+t('오늘 아침 확인은 이미 남겼어요 · 이번 판은 기록에 안 넣어요','Today’s check was already saved · this one is not recorded')+'</div>');
  const foot='<a class="go gotoday" href="'+TODAY_URL+'">'+t('▶ 오늘의 장면으로<small>오늘 고리 시작</small>','▶ Back to today<small>start today’s loop</small>')+'</a><button class="btn" id="rHome2">'+t('⌂ 홈','⌂ Home')+'</button>';
- resShow(h,foot,n);$('rHome2').onclick=goHome}
+ resShow(h,foot,ok);$('rHome2').onclick=goHome}
 // 영어 화면: data-en 을 가진 글을 바꿈 · 아침 확인이면 시작 글을 바꿈
 if(EN){document.documentElement.lang='en';document.body.classList.add('en');document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=e.dataset.en});document.title='Reply rally · Dokadoka Beat (prototype)'}
 if(MORNING){const sc=Q.get('scene')||'konbini',n=(SCENE_IDS[sc]||SCENE_IDS.konbini).length;
