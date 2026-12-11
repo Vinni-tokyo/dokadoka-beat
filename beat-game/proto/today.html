@@ -85,7 +85,9 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}
 #morn{display:block;width:100%;margin:0 0 6px;min-height:48px;border-radius:12px;border:3px solid var(--dk-ink);background:var(--dk-panel-hi);box-shadow:inset 0 -3px 0 var(--dk-panel);color:var(--dk-text);font-size:var(--fs-body)}
 #toast{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:92%;background:var(--dk-ink);color:var(--dk-text);border:2px solid var(--dk-gold);border-radius:10px;padding:8px 12px;font-size:14px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
 #toast.on{opacity:1}
-#app.end #toast{bottom:auto;top:6px}   /* 끝 카드: 위 띠 위에(아래 점선 칸 글을 가리지 않게) */
+#app.end .bar{order:-2}
+#app.end #toast{order:-1;position:static;transform:none;margin:6px auto 0;flex:none;transition:none}   /* 끝 카드: 위 띠 아래 제자리 한 줄(제목·종이를 가리지 않게 · 검수 12-12) */
+#app.end #toast:not(.on){display:none}
 @media (max-height:820px){#pic{height:120px}#loop{height:100px}}
 
 /* 끝 · 오늘 할 수 있게 된 말(결과 틀 §3-6) */
@@ -98,8 +100,8 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}
 #endHd .t{flex:1;min-width:0;font-size:var(--fs-body);line-height:1.35;color:var(--dk-paper-sub)}
 #endHd .reps{flex:none;text-align:center;font-size:var(--fs-sub);color:var(--dk-paper-sub);line-height:1.2}
 #endHd .reps b{display:block;font-weight:normal;font-size:28px;color:var(--dk-paper-text)}
-#endNote{flex:none;margin:0 12px 0 18px;font-size:var(--fs-sub);color:var(--dk-paper-sub)}
-#cards{flex:1;min-height:0;overflow-y:auto;padding:6px 8px 4px 14px}
+#endNote{flex:none;margin:0 12px 0 18px;font-size:var(--fs-sub);color:var(--dk-paper-sub);line-height:1.35}
+#cards{flex:1;min-height:0;overflow-y:auto;padding:6px 8px 4px 14px;margin-top:4px;border-top:2px solid var(--dk-paper-rule)}   /* 넘겨 올린 카드가 위 설명 줄에 붙어 겹쳐 보이지 않게 */
 .cd{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid rgba(184,156,110,.45)}
 .cd .sw{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:50%}
 .cd.gold .sw{box-shadow:0 0 0 3px var(--dk-seal),0 0 0 5px var(--dk-paper),0 0 0 7px var(--dk-seal-light)}   /* 입까지 한 말 = 금테 대신 종이 위 겹 테(금은 종이 위에 안 씀) */
@@ -113,6 +115,12 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}
 .cd .q i.ok{border:1.5px solid var(--dk-seal);color:var(--dk-seal-text);background:var(--dk-seal-wash)}
 .cd .q i.tr{border:1.5px solid var(--dk-paper-sub);color:var(--dk-paper-sub)}
 .cd .q i.na{opacity:.6}
+.cd .q i.ear{border-style:dotted;opacity:.75}   /* 귀(박) = 박 맞추기 · 일본어 확인 칸과 떼어 둠 */
+.cd .q i.ear.na{opacity:.45}
+.cd .q .sep{flex:none;width:2px;margin:0 2px;background:var(--dk-paper-rule)}
+.cd .sit{font-size:var(--fs-sub);color:var(--dk-paper-sub);line-height:1.3;margin-top:2px}
+.cd .sit.can{color:var(--dk-go-on-paper)}
+#endHd .t .hv{display:block;font-size:var(--fs-sub);margin-top:2px}
 .cd .q .tag{padding:2px 5px;border-width:1.5px}
 #grow{flex:none;margin:4px 12px 6px 18px;padding:6px 10px;border:2px dashed var(--dk-paper-rule);border-radius:10px;font-size:var(--fs-sub);color:var(--dk-paper-sub);line-height:1.45}
 #grow b{font-weight:normal;color:var(--dk-go-on-paper)}
@@ -157,18 +165,18 @@ if(EN)document.documentElement.lang='en';
 // ── 편의점 말 6개(설계 1절 표) · duo = 대화 곡(소리 있는 것만) · s2 = 한 곡(set2) = 심부름 표현 id · snd = ▶ 소리 구간(errand.html 과 같은 조각 · 속도 그대로)
 const DK='../journey_audio/duo-konbini_115bpm_g2.mp3',D2='../journey_audio/duo-n5-03-02_123bpm_g2.mp3',D3='../journey_audio/duo-n5-03-03_119bpm_g2.mp3',S2='errand_audio/konbini-';
 const W=[
- {k:'K1',st:'お箸',jp:'お箸、一つください',ko:'젓가락 하나 주세요',en:'One pair of chopsticks, please',duo:'duo-konbini',s2:'ja-n5-sit-konbini-08',snd:[DK,8.292,10.185]},
- {k:'K2',st:'これ',jp:'これだけでいいです',ko:'이거면 돼요',en:"That's all, thanks",duo:'duo-n5-03-02',s2:'ja-n5-sit-konbini-04',snd:[D2,7.723,8.919]},
- {k:'K3',st:'カー',jp:'カードで払います',ko:'카드로 낼게요',en:"I'll pay by card",duo:'duo-n5-03-03',s2:'ja-n5-sit-konbini-03',snd:[D3,8.012,9.163]},
- {k:'K4',st:'温か',jp:'温かいお茶ありますか',ko:'따뜻한 차 있어요?',en:'Do you have hot tea?',duo:null,s2:'ja-n5-sit-konbini-02',snd:[S2+'02.mp3',0,null]},
- {k:'K5',st:'おに',jp:'おにぎりとお茶をください',ko:'주먹밥이랑 차 주세요',en:'Rice ball and tea, please',duo:null,s2:'ja-n5-sit-konbini-05',snd:[S2+'05.mp3',0,null]},
- {k:'K6',st:'この',jp:'この水を二つください',ko:'이 물 두 개 주세요',en:'Two of this water, please',duo:null,s2:'ja-n5-sit-konbini-01',snd:[S2+'01.mp3',0,null]},
+ {k:'K1',st:'お箸',jp:'お箸、一つください',ko:'젓가락 하나 주세요',en:'One pair of chopsticks, please',duo:'duo-konbini',s2:'ja-n5-sit-konbini-08',snd:[DK,8.292,10.185],can:['편의점에서 젓가락을 달라고 할 수 있어요','You can ask for chopsticks at the store'],use:['도시락 살 때','when buying a bento']},
+ {k:'K2',st:'これ',jp:'これだけでいいです',ko:'이거면 돼요',en:"That's all, thanks",duo:'duo-n5-03-02',s2:'ja-n5-sit-konbini-04',snd:[D2,7.723,8.919],can:['계산할 때 「이것만 살게요」로 마무리할 수 있어요','You can finish up at the register'],use:['계산 마무리','finishing at the register']},
+ {k:'K3',st:'カー',jp:'カードで払います',ko:'카드로 낼게요',en:"I'll pay by card",duo:'duo-n5-03-03',s2:'ja-n5-sit-konbini-03',snd:[D3,8.012,9.163],can:['계산할 때 카드로 낸다고 말할 수 있어요','You can say you’ll pay by card'],use:['낼 방법 말하기','saying how you pay']},
+ {k:'K4',st:'温か',jp:'温かいお茶ありますか',ko:'따뜻한 차 있어요?',en:'Do you have hot tea?',duo:null,s2:'ja-n5-sit-konbini-02',snd:[S2+'02.mp3',0,null],can:['찾는 물건이 있는지 물어볼 수 있어요','You can ask if they have something'],use:['물건 찾기','looking for an item']},
+ {k:'K5',st:'おに',jp:'おにぎりとお茶をください',ko:'주먹밥이랑 차 주세요',en:'Rice ball and tea, please',duo:null,s2:'ja-n5-sit-konbini-05',snd:[S2+'05.mp3',0,null],can:['두 가지를 한 번에 주문할 수 있어요','You can order two things at once'],use:['두 개 주문','ordering two things']},
+ {k:'K6',st:'この',jp:'この水を二つください',ko:'이 물 두 개 주세요',en:'Two of this water, please',duo:null,s2:'ja-n5-sit-konbini-01',snd:[S2+'01.mp3',0,null],can:['개수를 말해서 살 수 있어요','You can buy by saying how many'],use:['개수 말하기','saying how many']},
 ];
 const mean=w=>EN?w.en:w.ko;
 const WK=Object.fromEntries(W.map(w=>[w.k,w]));
 const EARS=W.filter(w=>w.duo);   // 귀 판 = 소리 있는 대화 곡 3곡(K4~K6 대화 곡이 생기면 duo 만 채우면 6곡)
 const STEPS=[null,
- {ring:t('귀','E'),name:t('랠리','Rally'),go:t('귀 · 랠리','Ear · Rally'),len:t('곡당 약 1분','~1 min each')},
+ {ring:t('귀','E'),name:t('랠리','Rally'),go:t('귀 · 랠리','Ear · Rally'),len:t('곡당 약 1분','~1 min each'),beat:t('박 맞추기','beat timing')},
  {ring:t('뜻','M'),name:t('대답 랠리','Reply'),go:t('뜻 · 대답 랠리','Meaning · Reply rally'),sub:t('점원 말만 듣고 맞는 대답 치기 · 약 1분','Hear the clerk, hit the right reply · ~1 min'),len:t('약 1분','~1 min')},
  {ring:t('손','H'),name:t('심부름','Errand'),go:t('손 · 심부름','Hands · Errand'),sub:t('손님 주문대로 담아 건네기 · 약 50초','Hand over what the customer asks · ~50 sec'),len:t('약 50초','~50 sec')},
  {ring:t('입','V'),name:t('소리 내어','Say it'),go:t('입 · 소리 내어 치기','Voice · Say it'),sub:t('집중할 말 한 곡을 내 목소리로 · 마이크','Say your focus phrase on the beat · mic'),len:t('집에서','at home')}];
@@ -191,22 +199,26 @@ function startFocus(){return W.slice().sort((a,b)=>(lamp(a.s2)+lamp(a.duo))-(lam
 const SIGK={2:'dkbeat.proto.answer',3:'dkbeat.errand.today',4:'dkbeat.proto.speak',9:'dkbeat.proto.answer'};
 function sig(step,i){return (step===1?LS.raw('dkbeat.mem.'+EARS[i].duo):LS.raw(SIGK[step]))||''}   // 판의 「지문」: 다녀온 뒤 바뀌었으면 그 판을 끝낸 것
 
-// 말마다 오늘 결과: 2 = 됨(✔) · 1 = 해 봄(판은 했지만 그 말이 됐는지 읽을 수 없거나 놓침) · 0 = 아직 · null = 그 판에 없는 말
-//   miss = 놓친 말 점수(설계 3절): 랠리 80% 아래 +1 · 대답 랠리 놓침 +2 · 심부름 놓침 +2 · (소리 판은 말별 기록이 없어 셈 안 함)
+// 말마다 오늘 결과(검수 12-12 · 판이 남긴 기록에 실제로 나온 말만): 2 = 됨(✔) · 1 = 해 봄(나왔지만 못 함) · null = 안 나옴(—)
+//   귀 = 박 맞추기(일본어 확인 아님) · 뜻 = 대답 랠리 첫 서브에 맞힘 · 손 = 심부름 한 번에 맞힘 · 입 = 소리 판 통과
+//   heard(알아들은 말) = 뜻 ✔ 또는 손 ✔ · voiced(소리 내어 해 본 말) = 입 ✔ · can(할 수 있게 된 말) = 둘 다
+//   miss = 놓친 말 점수(설계 3절): 랠리 박 못 맞춤 +1 · 대답 랠리 놓침 +2 · 심부름 놓침 +2
 function results(){const T=dayKey(),R={};
- const ad=((LS.get('dkbeat.proto.answer',{})||{}).day||{})[T]||null,aOk=(ad&&ad.firstOk)||[],aMiss=(ad&&ad.missed)||[];
+ const ans=LS.get('dkbeat.proto.answer',{})||{},ad=(ans.day||{})[T]||null,aOk=(ad&&ad.firstOk)||[],aMiss=(ad&&ad.missed)||[],aSt=ans.st||{};
  const et0=LS.get('dkbeat.errand.today',null),et=et0&&et0.d===T?et0:null,has=(L,id)=>(L||[]).some(e=>e&&(e.id||e)===id);
- const spv=(LS.get('dkbeat.proto.speak',{})||{})[T],said=typeof spv==='number'?spv:+((spv||{}).n)||0,spSongs=(spv&&typeof spv==='object'&&spv.songs)||{},spLast=LS.get('dkbeat.proto.speak.last','');   // speak 새 꼴 {n, songs:{곡:{pass}}} · 옛 숫자 꼴도 읽음
- W.forEach(w=>{const r={ear:null,mean:null,hand:0,mouth:0,miss:0};
-  if(w.duo){const h=((memOf(w.duo)||{}).hist||[]).filter(x=>x[0]===T);r.ear=h.some(x=>x[2])?2:h.length||S.done[1]==='ok'?1:0;if(h.length&&!h.some(x=>x[2]))r.miss+=1;
-   r.mean=aOk.includes(w.duo)?2:aMiss.includes(w.duo)?1:S.done[2]==='ok'?1:0;if(aMiss.includes(w.duo))r.miss+=2}
-  r.hand=et&&has(et.ok,w.s2)?2:et&&has(et.miss,w.s2)?1:S.done[3]==='ok'?1:0;if(r.hand===1&&et&&has(et.miss,w.s2))r.miss+=2;
-  r.mouth=(spSongs[w.s2]||{}).pass?2:spSongs[w.s2]?1:said>0&&spLast===w.s2?2:S.done[4]==='ok'&&S.mouthK===w.k?1:0;
-  r.can=r.hand===2&&(r.mean===2||r.mean===null);   // 「할 수 있게 된 말」 = 뜻 ✔ + 손 ✔(대답 랠리에 없는 말 K4~K6 은 손만)
+ const spv=(LS.get('dkbeat.proto.speak',{})||{})[T],said=typeof spv==='number'?spv:+((spv||{}).n)||0,spSongs=(spv&&typeof spv==='object'&&spv.songs)||{},spLast=LS.get('dkbeat.proto.speak.last','');   // speak 새 꼴 {n, songs:{곡:{pass}}} · 옛 숫자 꼴은 곡별 기록이 없어 마지막 곡만 「해 봄」
+ W.forEach(w=>{const r={ear:null,mean:null,hand:null,mouth:null,miss:0};
+  if(w.duo){const h=((memOf(w.duo)||{}).hist||[]).filter(x=>x[0]===T);if(h.length){r.ear=h.some(x=>x[2])?2:1;if(r.ear===1)r.miss+=1}
+   if(aOk.includes(w.duo))r.mean=2;else if(aMiss.includes(w.duo)||(aSt[w.duo]||{}).last===T)r.mean=1;if(aMiss.includes(w.duo))r.miss+=2}
+  if(et){if(has(et.ok,w.s2))r.hand=2;else if(has(et.miss,w.s2)){r.hand=1;r.miss+=2}}
+  const sp=spSongs[w.s2];r.mouth=sp?(sp.pass?2:1):typeof spv==='number'&&said>0&&spLast===w.s2?1:null;
+  r.heard=r.mean===2||r.hand===2;r.voiced=r.mouth===2;r.can=r.heard&&r.voiced;
   // 도장 호(§3-4): 오늘 처음 해 냄 = 연한(1) · 진한(2) = 다른 날에도 됨(귀는 mem.js 켜짐) · 해 봄은 호 없음
   r.q=[w.duo&&lamp(w.duo)>=2?2:r.ear===2?1:0,r.mean===2?1:0,r.hand===2?1:0,r.mouth===2?1:0];
   R[w.k]=r});
  return {R,said}}
+// 귀 판을 이 기기에서 처음 하면 stage 가 박 맞추기(10초)를 먼저 연다 — stage 와 같은 판단(dkbeat.feel.cur 의 장치 칸 dkbeat.feel.<장치> 가 없으면)
+function calFirst(){let p=LS.get('dkbeat.feel.cur','bt');if(!['speaker','wired','bt'].includes(p))p='bt';return LS.raw('dkbeat.feel.'+p)==null}
 // 다음 판에 넘길 「집중할 말」: 놓친 말 점수 1·2위(동점이면 아침에 정한 것 → 긴 말)
 function focusNow(R){const f=S.focus||[];return W.slice().sort((a,b)=>R[b.k].miss-R[a.k].miss||(f.includes(b.k)-f.includes(a.k))||b.jp.length-a.jp.length).slice(0,2).map(w=>w.k)}
 
@@ -226,7 +238,7 @@ function settle(){const p=S.pend;if(!p)return;S.pend=null;
  if(p.step===9){S.morning=1;save();toast(t('아침 확인 끝 ✔','Morning check done ✔'));return}
  if(p.step===1){S.ear++;if(S.ear>=EARS.length){S.done[1]='ok';S.step=2}}else{S.done[p.step]='ok';if(S.step<=p.step)S.step=p.step+1}
  if(S.step===5)finishDay();save();
- toast(S.step===5?t('오늘 고리 끝!','Today’s loop done!'):p.step===1&&S.step===1?t(`✔ 귀 ${S.ear}/${EARS.length}곡 · 다음 곡`,`✔ Ear ${S.ear}/${EARS.length} · next song`):t('✔ '+STEPS[p.step].name+' 끝 · 다음 칸이 켜졌어요','✔ '+STEPS[p.step].name+' done · next step is on'))}
+ toast(S.step===5?t('오늘 고리 끝!','Today’s loop done!'):p.step===1&&S.step===1?t(`✔ 귀 ${S.ear}/${EARS.length}곡 박 맞추기 끝 · 다음 곡`,`✔ Ear ${S.ear}/${EARS.length} beat timing done · next song`):t('✔ '+STEPS[p.step].name+' 끝 · 다음 칸이 켜졌어요','✔ '+STEPS[p.step].name+' done · next step is on'))}
 function skip(){if(S.step===1)S.done[1]=S.ear?'ok':'skip';else S.done[S.step]=S.step===4?'home':'skip';S.step++;S.pend=null;if(S.step===5)finishDay();save();render()}
 function finishDay(){const {R}=results();S.endMiss=W.filter(w=>R[w.k].miss>0).sort((a,b)=>R[b.k].miss-R[a.k].miss).map(w=>w.k);S.endCan=W.filter(w=>R[w.k].can).length}
 
@@ -263,25 +275,28 @@ function render(){const end=S.step>=5;$('app').classList.toggle('end',end);
  const fo=focusNow(R);
  $('wl').innerHTML=W.map(w=>`<div class="w">${stamp(w.st,R[w.k].q)}<div class="tx"><div class="m">${esc(mean(w))}${fo.includes(w.k)?`<span class="tag seal">${t('오늘 집중','focus')}</span>`:''}</div><div class="j">${esc(w.jp)}</div></div><button class="pl" data-k="${w.k}" aria-label="${t('소리 듣기','listen')}">▶</button></div>`).join('');
  const st=STEPS[S.step],eo=earOrder()[S.ear];
- $('go').innerHTML=S.step===1?`▶ ${st.go} ${S.ear+1}/${EARS.length}<small>「${esc(mean(eo))}」 ${t('대화 곡','duet')} · ${st.len}</small>`:`▶ ${st.go}<small>${esc(st.sub)}</small>`;
- $('hint').textContent=S.step===4?t('집중할 말: ','Focus: ')+mean(WK[fo[0]]):S.step===1&&!S.ear?t('끝나면 이 화면으로 돌아와요','Come back here after each song'):'';
+ $('go').innerHTML=S.step===1?`▶ ${st.go} ${S.ear+1}/${EARS.length}<small>「${esc(mean(eo))}」 · ${st.beat} · ${st.len}</small>`:`▶ ${st.go}<small>${esc(st.sub)}</small>`;
+ $('hint').textContent=S.step===4?t('집중할 말: ','Focus: ')+mean(WK[fo[0]]):S.step===1&&calFirst()?t('처음 한 번 박 맞추기(10초)가 있어요','First, a one-time 10-sec beat check'):S.step===1&&!S.ear?t('끝나면 이 화면으로 돌아와요','Come back here after each song'):'';
  $('skip').textContent=S.step===4?t('입은 집에서 → 오늘 결과','Voice at home → results'):S.step===1&&S.ear?t('귀는 여기까지 · 다음 →','Enough ear · next →'):t('건너뛰고 다음 →','Skip →');
  $('morn').textContent=t('☀ 아침 확인 · 어제 말 듣고 대답 고르기 30초','☀ Morning check · yesterday’s phrases · 30 sec');
  $('morn').hidden=!(S.prev&&!S.morning&&S.step===1&&!S.ear)}
-function renderEnd(R,said){const can=W.filter(w=>R[w.k].can);
+function renderEnd(R,said){const can=W.filter(w=>R[w.k].can),hN=W.filter(w=>R[w.k].heard).length,vN=W.filter(w=>R[w.k].voiced).length;
  $('canN').textContent=can.length;$('canM').textContent='/'+W.length;$('saidN').textContent=said;$('saidL').textContent=t('말한 수','said');
- $('endT').innerHTML=t('오늘 편의점에서<br>할 수 있게 된 말','phrases you can<br>use at the store');
- $('endNote').textContent=t('오늘 찍힌 호는 연하게 · 내일 아침에 맞히면 진하게','Today’s arcs are light · get them right tomorrow to darken');
- const lab=(n,v)=>v===null?`<i class="na">${n} —</i>`:v===2?`<i class="ok">${n} ✔</i>`:v===1?`<i class="tr">${n} ${t('해 봄','tried')}</i>`:`<i>${n} ${t('아직','—')}</i>`;
- const N=STEPS.slice(1).map(s=>s.ring),ord=W.slice().sort((a,b)=>R[b.k].can-R[a.k].can);
+ $('endT').innerHTML=t('오늘 편의점에서<br>할 수 있게 된 말','phrases you can<br>use at the store')+`<span class="hv">${t(`알아들음 ${hN} · 소리 냄 ${vN}`,`understood ${hN} · said ${vN}`)}</span>`;
+ $('endNote').innerHTML=t('할 수 있게 된 말 = 알아들음(뜻·손) + 소리 냄(입)<br>귀(박)는 박 맞추기 기록 · 일본어 확인 아님','Can say = understood (M·H) + said aloud (V)<br>E (beat) = beat timing only, not a Japanese check');
+ const lab=(n,v,c)=>`<i class="${c||''}${v===2?' ok':v===1?' tr':' na'}">${n} ${v===2?'✔':v===1?t('해 봄','tried'):'—'}</i>`;
+ const N=STEPS.slice(1).map(s=>s.ring),rank=r=>r.can*4+r.heard*2+r.voiced,ord=W.slice().sort((a,b)=>rank(R[b.k])-rank(R[a.k]));
  $('cards').innerHTML=ord.map((w,i)=>{const r=R[w.k],gold=r.mouth===2;
+  const tag=r.can?`<span class="tag seal">${t('할 수 있게 된 말','can say')}</span>`:r.heard?`<span class="tag sub">${t('알아들음 · 입은 아직','understood · not said yet')}</span>`:r.voiced?`<span class="tag sub">${t('소리 내어 함 · 뜻은 아직','said aloud · meaning not yet')}</span>`:'';
+  const sit=r.can?esc(EN?w.can[1]:w.can[0]):t('쓰는 곳: ','Used: ')+esc(EN?w.use[1]:w.use[0]);
   return `<div class="cd${gold?' gold':''}"><div class="sw">${stamp(w.st,r.q,{size:48,delay:480+i*120})}</div><div class="tx"><div class="m">${esc(mean(w))}</div><div class="j">${esc(w.jp)}</div>
-   <div class="q">${lab(N[0],r.ear)}${lab(N[1],r.mean)}${lab(N[2],r.hand)}${lab(N[3],r.mouth)}${r.can?`<span class="tag seal">${t('할 수 있게 된 말','can say')}</span>`:''}${gold?`<span class="tag seal">${t('입으로 함','said it')}</span>`:r.can?`<span class="tag sub">${t('내일 입으로','voice tomorrow')}</span>`:''}</div></div>
+   <div class="sit${r.can?' can':''}">${sit}</div>
+   <div class="q">${lab(N[0]+t('(박)','(beat)'),r.ear,'ear')}<b class="sep"></b>${lab(N[1],r.mean)}${lab(N[2],r.hand)}${lab(N[3],r.mouth)}${tag}</div></div>
    <button class="pl" data-k="${w.k}" aria-label="${t('소리 듣기','listen')}">▶</button></div>`}).join('');
- // 늘었나 한 줄 · 단골 · 내일
- const pm=(S.prev&&S.prev.miss)||[],grown=pm.filter(k=>R[k]&&(R[k].mean===2||R[k].hand===2)).length,reg=(S.endMiss||[]).find(k=>R[k]&&R[k].hand===1);
+ // 늘었나 한 줄 · 단골(수만 · 답이 될 문장은 안 보임) · 내일
+ const pm=(S.prev&&S.prev.miss)||[],grown=pm.filter(k=>R[k]&&R[k].heard).length,regN=W.filter(w=>R[w.k].hand===1).length;
  $('grow').innerHTML=(pm.length?t(`어제 놓친 말 ${pm.length}개 → 오늘 <b>바로 알아들음 ${grown}</b><br>`,`Missed yesterday ${pm.length} → <b>got it today ${grown}</b><br>`):'')
-  +(reg?t(`내일 오는 단골: 「${esc(WK[reg].ko)}」 손님<br>`,`Tomorrow’s regular: “${esc(WK[reg].en)}”<br>`):'')
+  +(regN?t(`내일 단골 ${regN}명이 와요<br>`,`${regN} regular${regN>1?'s':''} will come tomorrow<br>`):'')
   +t('내일 아침 30초: 점원 말 듣고 대답 고르기 → 맞히면 진한 도장','Tomorrow morning, 30 sec: pick the reply → dark arc');
  const home=S.done[4]==='home';
  $('endGo').innerHTML=t('⌂ 홈으로','⌂ Home')+`<small>${t('오늘 고리 끝 · 내일 아침 30초','Loop done · 30 sec tomorrow')}</small>`;
