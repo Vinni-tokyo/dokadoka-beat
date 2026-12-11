@@ -69,6 +69,8 @@ button,a{font-family:inherit;cursor:pointer}
 .cand .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;border:3px solid var(--dk-ink);background:#fff;color:var(--dk-ink)}
 .cand .t{flex:1;min-width:0;font-size:20px;line-height:1.05;word-break:keep-all;overflow-wrap:anywhere}
 .en .cand .t{font-size:16px;line-height:1.1}   /* 영어 뜻은 길어 두 줄까지(자르지 않음 · BRAND §3-2) */
+.cand .t.long{font-size:16px;line-height:1.1}   /* 한국어·일본어도 긴 후보(전체 대답에서 뽑아 길이가 들쭉날쭉)는 두 줄 16px */
+.cand .t.tight{font-size:14px}.cand .t.tight small{display:none}   /* 그래도 넘치면 14px · ★2 읽기 줄 숨김(fitCand) */
 .cand .t small{display:block;font-size:var(--fs-ruby);color:var(--dk-paper-sub)}
 .cand .s{flex:none;margin-left:auto;font-size:var(--fs-sub);color:var(--dk-paper-sub);white-space:nowrap}
 .cand.gone{opacity:.45}.cand.gone .t{text-decoration:line-through 2px}
@@ -164,7 +166,7 @@ button,a{font-family:inherit;cursor:pointer}
     <p>번호 붙은 셔틀 3개가 하나씩 와요.</p>
     <p>알맞은 대답의 번호가 오면 탭.</p>
     <p>아니면 보내요. 한 점에 한 번만 쳐요.</p>
-    <p class="sub">세 번 넘게 누르면 그 점은 상대 점수예요 · 놓친 말은 바로 다음 마디에 들려요 · 5점 먼저 이기기 · 상대 3점이면 짐</p></div>
+    <p class="sub">한 점에 세 번 누르면 그 점은 상대 점수예요 · 놓친 말은 바로 다음 마디에 들려요 · 5점 먼저 이기기 · 상대 3점이면 짐</p></div>
    </div>
    <div class="lv"><button id="lv1" class="on" data-en="★1 Meaning<small>Choices in English</small>">★1 뜻 고르기<small>후보 = 한국어 뜻</small></button><button id="lv2" data-en="★2 Japanese<small>Choices in Japanese · kana</small>">★2 일본어 고르기<small>후보 = 일본어 · 읽기</small></button></div>
    <div id="ld"></div>
@@ -201,6 +203,10 @@ const EN=Q.get('lang')==='en',t=(k,e)=>EN?e:k,tx=t;   // ?lang=en 영어 화면(
 const mean=x=>EN&&x.en?x.en:x.ko,LG=EN?'?lang=en':'',TODAY_URL='today.html'+LG;
 const MORNING=Q.get('mode')==='morning';        // 아침 확인: 장면 말 중 대답 랠리 곡이 있는 것만 첫 서브 한 번씩 · 승패 없음 · 맞히면 진한 도장
 const SCENE_IDS={konbini:['duo-konbini','duo-n5-03-02','duo-n5-03-03']};   // 편의점 말 6개 중 대답 랠리 곡이 있는 K1~K3(day_loop 1절 표) · K4~K6 은 곡이 없어 건너뜀
+const KMAP={K1:'duo-konbini',K2:'duo-n5-03-02',K3:'duo-n5-03-03'};   // today.html 의 focus=K1,K2 → 곡 id
+// scene=… 로 오면(오늘의 장면 꼬리) 질문은 그 장면 말만 · focus 말 먼저(12-12 2차 검수) · 다른 장소 말은 틀린 후보로만
+const SCENE_Q=Q.get('scene')&&SCENE_IDS[Q.get('scene')]||null,FOCUS=(Q.get('focus')||'').split(',').map(k=>KMAP[k]).filter(id=>SCENE_Q&&SCENE_Q.includes(id));
+const qIds=()=>(SCENE_Q||PAIRS.map(p=>p.id)).filter(id=>BY[id]);
 const RULE=()=>G&&G.morning?t('아침 확인<br>','Morning check<br>')+G.log.length+'/'+G.queue.length:G&&G.mini?t('놓친 말 '+G.queue.length+'개<br>바로 다시','Missed '+G.queue.length+'<br>once more'):t('5점 먼저<br>상대 3점이면 짐','First to 5<br>lose at 3');
 
 // ═════════ 소리: AudioContext 하나 ═════════
@@ -227,21 +233,22 @@ function tVis(){if(!ac)return 0;const a=ac.currentTime,p=performance.now();if(a!
 // ═════════ 판 ═════════
 let G=null,P=null,Pn=null;   // 판 · 지금 점 · 예약된 다음 점
 function label(id){const a=POOL[id];return LV===1?{t:mean(a),s:''}:{t:a.jp,s:a.rd}}
-function newGame(){const dd=(lsGet(LS_KEY,{}).day||{})[today()];G={queue:shuffle(PAIRS.map(p=>p.id)),qi:0,me:0,op:0,log:[],first:{},beat:{p:0,g:0,m:0},over:false,base:dd&&dd.ok||0};   // 반복 = 정답 셔틀을 친 점만(12-12 검수)
+function newGame(){const dd=(lsGet(LS_KEY,{}).day||{})[today()];G={queue:[...new Set(FOCUS.concat(shuffle(qIds())))],qi:0,me:0,op:0,log:[],first:{},beat:{p:0,g:0,m:0},over:false,base:dd&&dd.ok||0};   // 반복 = 정답 셔틀을 친 점만(12-12 검수)
  setScore();P=null;Pn=null;
  P=makePoint(ac.currentTime+.3);startPoint(P)}
-function nextId(){if(!G.mini&&G.qi>=G.queue.length)G.queue=G.queue.concat(shuffle(PAIRS.map(p=>p.id)));return G.queue[G.qi++]}
+function nextId(){if(!G.mini&&G.qi>=G.queue.length)G.queue=G.queue.concat(shuffle(qIds()));return G.queue[G.qi++]}
 // 후보 3개(12-12 검수: 후보 묶음만 외워 이기던 구멍) — 점마다 새로 뽑음
 //  · 오답 = 전체 대화 곡의 대답(POOL)에서, 그 질문에 맞을 수도 있는 것(no)은 뺌 · 하나는 늘 3·4장 질문의 정답(정답만 골라내기 막기)
+//    scene=… 이면 하나는 같은 장면 말(그 장면의 다른 대답 · 점원 말 「<id>#q」)에서, 다른 하나도 반은 그 장면에서(「장면 말이면 정답」 막기)
 //  · 앞서 본 묶음에 지금 정답이 오답으로 끼어 있었으면 반쯤은 그 묶음을 그대로 다시 냄(같은 묶음 · 다른 정답)
 //  · 같은 말이 다시 오면(놓친 말 다시 서브 · 다음 판) 지난번과 다른 묶음 · 정답 자리도 다르게
 const SEEN=[],LASTS={};   // 이 화면에서 낸 묶음들(판을 넘어 기억) · 말마다 지난 묶음·정답 자리
-function pickOpts(id){const p=BY[id],can=w=>w!==id&&!p.no.includes(w),prev=LASTS[id]||{},key=a=>a.slice().sort().join(' ');
- const pick=a=>a[(rnd()*a.length)|0],inS=PAIRS.map(q=>q.id).filter(can),all=Object.keys(POOL).filter(can);
+function pickOpts(id){const p=BY[id],can=w=>w!==id&&w!==id+'#q'&&!p.no.includes(w),prev=LASTS[id]||{},key=a=>a.slice().sort().join(' ');
+ const pick=a=>a[(rnd()*a.length)|0],sc=(SCENE_Q||[]).flatMap(x=>[x,x+'#q']).filter(can),inS=sc.length?sc:PAIRS.map(q=>q.id).filter(can),all=Object.keys(POOL).filter(w=>!w.includes('#')&&can(w));
  const traps=SEEN.filter(e=>e.ans!==id&&e.ids.includes(id)&&e.key!==prev.key&&e.ids.every(w=>w===id||can(w)));
  let wr=null;
  if(traps.length&&rnd()<.5)wr=pick(traps).ids.filter(w=>w!==id);
- for(let i=0;!wr&&i<20;i++){const a=pick(inS),b=pick(all.filter(w=>w!==a));if(key([id,a,b])!==prev.key||i===19)wr=[a,b]}
+ for(let i=0;!wr&&i<20;i++){const a=pick(inS),b=pick((sc.length>1&&rnd()<.5?sc:all).filter(w=>w!==a));if(key([id,a,b])!==prev.key||i===19)wr=[a,b]}
  let opts;for(let i=0;i<20;i++){opts=shuffle([{id,ok:true}].concat(wr.map(w=>({id:w,ok:false}))));if(opts.findIndex(o=>o.ok)!==prev.ci)break}
  const ids=opts.map(o=>o.id),k=key(ids);if(!SEEN.some(e=>e.key===k&&e.ans===id))SEEN.push({key:k,ids,ans:id});
  LASTS[id]={key:k,ci:opts.findIndex(o=>o.ok)};return opts}
@@ -356,6 +363,7 @@ function finishMini(){const ok=G.log.filter(l=>l.ok).length,n=G.log.length,okSet
 let W=390,H=800,DPR=1,BG=null;
 const bgImg=new Image();bgImg.onload=()=>{BG=bgImg};bgImg.src='art/konbini_front.png';   // 편의점 뒤 그림(랠리 무대에서 잘라 온 것 · mock_1212/art)
 // 다른 장소(restaurant·cafe 등)는 scene_art.js 의 SCENE.bg 로 도트(2배)를 그림 · 장소·크기마다 한 번만 · 안 되면 편의점 그림
+const STAGE_PLACE='street2';   // 12-12 2차 검수: 곡 장소 그림은 답을 알려 줌(그림 봇 첫 판 92.9%) → 판 내내 같은 거리 그림 · 안 되면 편의점 그림
 const placeCache=new Map();
 function placeBg(place,w,h){if(place==='konbini')return BG;const key=place+'@'+w+'x'+h;if(placeCache.has(key))return placeCache.get(key);let cv=null;
  try{const Wd=Math.ceil(w/2),Hd=Math.ceil(h/2);cv=document.createElement('canvas');cv.width=Wd;cv.height=Hd;if(!(window.SCENE&&SCENE.bg(cv.getContext('2d'),{Wd,Hd,GY:Hd-2,band:0,k:1},{place,time:'day'})))cv=null}catch(e){cv=null}
@@ -368,7 +376,10 @@ function resize(){const app=$('app');W=app.clientWidth;H=app.clientHeight;DPR=Ma
  $('pad').style.top=L.padTop+'px';$('board').style.top=(L.stTop+8)+'px'}
 let listFor=null;
 function buildList(){const box=$('list');box.innerHTML='';P.balls.forEach((b,k)=>{const l=label(b.id),d=document.createElement('div');d.className='cand';
-  d.innerHTML='<span class="n">'+(k+1)+'</span><span class="t">'+esc(l.t)+(l.s?'<small>'+esc(l.s)+'</small>':'')+'</span><span class="s"></span>';box.appendChild(d)});listFor=P}
+  d.innerHTML='<span class="n">'+(k+1)+'</span><span class="t">'+esc(l.t)+(l.s?'<small>'+esc(l.s)+'</small>':'')+'</span><span class="s">'+tx('지금 오는 공','coming now')+'</span>';box.appendChild(d);
+  fitCand(d.querySelector('.t'));d.querySelector('.s').textContent=''});listFor=P}   // 오른쪽 꼬리표 자리를 넣고 잼
+// 긴 후보(전체 대답에서 뽑아 길이가 들쭉날쭉): 두 줄 되면 16px · 그래도 칸(38px)을 넘으면 ★2 읽기 줄을 숨김
+function fitCand(te){te.classList.remove('long','tight');if(te.offsetHeight>(te.querySelector('small')?40:26))te.classList.add('long');if(te.offsetHeight>38)te.classList.add('tight')}
 // 도트 사람(정면 = 상대 · 뒷모습 = 나)
 const FRONT=["...hhhh...","..hhhhhh..","..hsssshh.","..sksskss.","..ssssss..","...srrs...","..cccccc..",".cccccccc.",".scccccc..",".scccccc..","..cccccc..","..pppppp..","..pp..pp..","..pp..pp..","..kk..kk.."];
 const BACKF=["...hhhh...","..hhhhhh..","..hhhhhh..",".shhhhhhs.","..hhhhhh..","...ssss...","..cccccc..",".cccccccc.","..ccccccs.","..ccccccs.","..cccccc..","..pppppp..","..pp..pp..","..pp..pp..","..kk..kk.."];
@@ -388,7 +399,7 @@ const lerp=(a,b,u)=>a+(b-a)*u,cl01=u=>Math.max(0,Math.min(1,u));
 function draw(t){const c=$('court'),g=c.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);g.imageSmoothingEnabled=false;const L=lay(),Hs=L.sh;
  // 바닥(밝은 타일) + 코트 줄 · 뒤 그림
  g.fillStyle='#d6d2dc';g.fillRect(0,0,W,Hs);g.fillStyle='#c6c1cf';for(let y=L.floor+14,k=0;y<Hs;y+=14+k*3,k++)g.fillRect(0,Math.round(y),W,1);
- const bgc=P?placeBg(P.p.place,W,L.bh)||BG:BG;if(bgc)g.drawImage(bgc,0,L.by,W,L.bh);else{g.fillStyle='#e9eef5';g.fillRect(0,0,W,L.floor)}
+ const bgc=placeBg(STAGE_PLACE,W,L.bh)||BG;if(bgc)g.drawImage(bgc,0,L.by,W,L.bh);else{g.fillStyle='#e9eef5';g.fillRect(0,0,W,L.floor)}
  g.strokeStyle='#ffffff';g.lineWidth=2;g.beginPath();g.moveTo(W*.36,L.floor);g.lineTo(W*.02,Hs);g.moveTo(W*.64,L.floor);g.lineTo(W*.98,Hs);const my0=L.floor+(Hs-L.floor)*.42;g.moveTo(W*.24,my0);g.lineTo(W*.76,my0);g.stroke();
  const ox=W/2-20,oy=L.opFoot-60,hO=[ox+36,oy+14];   // 상대 손(셔틀 나가는 곳)
  const mx=W/2-25,my=L.meFoot-75,hM=[mx+40,my+6];     // 내 라켓 면(셔틀 닿는 곳)
@@ -453,7 +464,7 @@ function tick(){requestAnimationFrame(tick);if(!ac)return;const now=ac.currentTi
   if(now>=P.tEnd+.05){if(G.over&&!G.done){G.done=true;P=null;$('list').innerHTML='';$('who').innerHTML='';$('say').innerHTML='';whoKey=sayKey='';G.morning?finishMorning():G.mini?finishMini():finish()}else if(Pn){P=Pn;Pn=null}}
  }
  draw(t);ui(t);window.__ans.t=now}
-window.__ans={get P(){return P&&{id:P.id,res:P.res,ci:P.ci,ids:P.balls.map(b=>b.id),T:P.balls.map(b=>b.T),notes:P.notes.map(n=>({T:n.T,j:n.j,err:n.err})),tB:P.tB,tBT:P.tBT,tEnd:P.tEnd,B:P.B}},get G(){return G&&{me:G.me,op:G.op,n:G.log.length,beat:G.beat,reps:$('reps').textContent}},press,done:false,seed,LAT};
+window.__ans={get P(){return P&&{id:P.id,res:P.res,ci:P.ci,ids:P.balls.map(b=>b.id),bg:placeBg(STAGE_PLACE,W,lay().bh)?STAGE_PLACE:'konbini',T:P.balls.map(b=>b.T),notes:P.notes.map(n=>({T:n.T,j:n.j,err:n.err})),tB:P.tB,tBT:P.tBT,tEnd:P.tEnd,B:P.B}},get G(){return G&&{me:G.me,op:G.op,n:G.log.length,beat:G.beat,reps:$('reps').textContent}},press,done:false,seed,LAT};
 
 function goHome(){location.href='../home.html'}
 $('home').onclick=goHome;$('home2').onclick=goHome;
