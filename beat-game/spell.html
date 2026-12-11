@@ -11,7 +11,8 @@
    결론: 성공 = 도장 ≥6/8 그리고 첫 시도 ≥5/8 · ★2 첫 시도 ≥7 · ★3 8개 모두 첫 바퀴 첫 시도 · 틀린 글자는 두 문제 뒤 한 번 더
    기록: localStorage dkbeat.seal {v:1,c:{c001:{mean,hun,on,snd,write}}}(날짜) — 천자문 카드 장부(dkbeat.cjm)는 건드리지 않음
    자료: hanja/cjm_dayNN.json · hanja/spell_mean.json(같은 소리 다른 글자 낱말 · spell_mean.py) · 소리 hanja/audio/c###.mp3 · jc###.mp3
-   장면 고정(점검용): ?shot=start|q|ok|ng|result */
+   장면 고정(점검용): ?shot=start|q|ok|ng|result · 쓰기 판 m=write: ?shot=start|w1|w2|w3|done|result
+   쓰기 판 획 자료: hanja/strokes/dNN.json(KanjiVG (C) Ulrich Apel · CC BY-SA 3.0 · strokes.py) · 3자씩(쓰기 도장 없는 글자 · 획 적은 순) */
 :root{--ink:#2b1d2e;--panel:#4a3b52;--panel2:#3a2e42;--gold:#f2c94c;--txt:#fff4e0;--sub:#cbb8d6;--sky:#9be7ff;--bg:#1d1624;--go:#3f7a4a;--go2:#2f5e39;--ok:#3fae5a;--ng:#c8453c}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overscroll-behavior:none;background:var(--bg)}
@@ -58,22 +59,39 @@ button.go{background:var(--go);color:#fff;box-shadow:inset 0 -3px 0 var(--go2)}
 #pad{flex:none;height:min(26vh,190px);border-radius:16px;border:3px solid var(--ink);background:#3a2e4280;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--sub);touch-action:manipulation}
 #pad.down{background:#4a3b52}
 #stamp{position:absolute;left:50%;top:22%;width:110px;height:110px;margin-left:-55px;border:6px solid #d9483b;border-radius:50%;color:#d9483b;font-size:40px;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg) scale(0);opacity:0;pointer-events:none}
-#stamp.on{animation:stamp .7s ease-out}@keyframes stamp{0%{transform:rotate(-12deg) scale(2.2);opacity:0}25%{transform:rotate(-12deg) scale(1);opacity:.95}80%{opacity:.95}100%{opacity:0;transform:rotate(-12deg) scale(1)}}
+#stamp.on,#stamp2.on{animation:stamp .7s ease-out}@keyframes stamp{0%{transform:rotate(-12deg) scale(2.2);opacity:0}25%{transform:rotate(-12deg) scale(1);opacity:.95}80%{opacity:.95}100%{opacity:0;transform:rotate(-12deg) scale(1)}}
 /* 결과 */
 #rBig{font-size:22px;color:var(--gold);margin:10px 0 4px}
 #rStat{font-size:15px;line-height:1.6}
 #rRow{display:flex;gap:8px}#rRow button{flex:1}
+/* 쓰기 판(§3-4 먹 주문 쓰기) */
+#wplay .stage{flex:1;display:flex;flex-direction:column;align-items:center;min-height:0;gap:6px}
+#wName{font-size:20px;margin-top:4px}#wName .hj{font-size:26px}
+#wPh{font-size:14px;color:var(--gold);min-height:20px}
+#wBox{width:min(88vw,50vh,400px);aspect-ratio:1;background:#f3e9d2;border:3px solid var(--ink);border-radius:12px;touch-action:none;flex:none}
+#wBox .grid{stroke:#b0412e;stroke-width:.5;stroke-dasharray:2 2;opacity:.45;fill:none}
+#wBox .gh path{stroke:#2b1d2e;opacity:.18;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#wBox .ink path,#wBox .live,#wBox .anim path{stroke:#2b1d2e;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#wBox .live{stroke:#3b4a8c;opacity:.75}
+#wBox .ink.gold path{stroke:#c9932a;transition:stroke .3s}
+#wBox .hint{fill:#e0533d}#wBox .hintl{stroke:#e0533d;stroke-width:1.6;fill:none;marker-end:url(#arr)}
+#wBox .blink{stroke:#e0533d!important;opacity:.85!important;animation:blk .4s 3}@keyframes blk{50%{opacity:.15}}
+#wBox.shake{animation:shk .25s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#wMsg{min-height:44px;text-align:center;font-size:16px;line-height:1.4}
+#wRow{display:flex;gap:8px;width:100%}#wRow button{flex:1}
+.cred{font-size:11px;color:var(--sub);text-align:center}.cred a{color:var(--sub)}
 </style></head><body><div id="app">
 
 <section id="start" class="scr">
  <div class="top"><button class="home" id="sHome" aria-label="홈">⌂</button><span class="ttl">한자 주문 확인</span><span class="pad"></span></div>
  <div id="stBody">
   <h1 id="stT"></h1>
-  <div class="tabs" id="tabs"><button data-m="mean">뜻</button><button data-m="hun">훈음</button><button data-m="on">음독</button></div>
+  <div class="tabs" id="tabs"><button data-m="mean">뜻</button><button data-m="hun">훈음</button><button data-m="on">음독</button><button data-m="write">쓰기</button></div>
   <div class="how" id="stHow"></div>
   <div class="book" id="book"></div>
-  <div class="sub">도장 넷: <b style="color:#d9483b">●</b> 소리 · 뜻 · 읽기(훈음+음독) · 쓰기(곧) — 셋이면 은 주문 · 넷이면 금 주문</div>
+  <div class="sub">도장 넷: <b style="color:#d9483b">●</b> 소리 · 뜻 · 읽기(훈음+음독) · 쓰기 — 셋이면 은 주문 · 넷이면 금 주문</div>
   <div><a class="lk" id="sndLk">🏸 소리 판(배드민턴)부터 ▶</a> &nbsp; <a class="lk" id="pLk"></a></div>
+  <div class="cred" id="stCred" hidden>획순 자료: <a href="https://kanjivg.tagaini.net/">KanjiVG</a> (C) Ulrich Apel · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> — 획순은 일본 기준이에요. 이 판의 획 자료(hanja/strokes)도 CC BY-SA 3.0 을 따릅니다.</div>
  </div>
  <button class="go mainb" id="goB">시작</button>
 </section>
@@ -90,6 +108,19 @@ button.go{background:var(--go);color:#fff;box-shadow:inset 0 -3px 0 var(--go2)}
  <div id="stamp" class="hj">印</div>
 </section>
 
+<section id="wplay" class="scr" hidden>
+ <div class="top"><button class="home" id="wHome" aria-label="홈">⌂</button><div class="bar"><i id="wBar"></i></div><span class="pad" id="wN" style="text-align:right;font-size:14px;color:var(--sub)"></span></div>
+ <div class="stage">
+  <div id="wName"></div><div id="wPh"></div>
+  <svg id="wBox" viewBox="0 0 109 109"><defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e0533d"/></marker></defs>
+   <path class="grid" d="M54.5,3V106M3,54.5H106"/><g class="gh" id="wGh"></g><g class="anim" id="wAn"></g><g class="ink" id="wInk"></g><g id="wHi"></g><polyline class="live" id="wLive" points=""/></svg>
+  <div id="wMsg"></div>
+ </div>
+ <div id="wRow"><button id="wHint">힌트</button><button id="wSay">🔊 소리</button><button class="go" id="wSkip">건너뛰기</button></div>
+ <div class="cred">획순: 일본 기준 · 획 자료 <a href="https://kanjivg.tagaini.net/">KanjiVG</a> (CC BY-SA 3.0)</div>
+ <div id="stamp2" class="hj" style="position:absolute;left:50%;top:30%;width:110px;height:110px;margin-left:-55px;border:6px solid #d9483b;border-radius:50%;color:#d9483b;font-size:40px;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg) scale(0);opacity:0;pointer-events:none">書</div>
+</section>
+
 <section id="result" class="scr" hidden>
  <div class="top"><button class="home" id="rHome" aria-label="홈">⌂</button><span class="ttl">결과</span><span class="pad"></span></div>
  <div style="flex:1;overflow-y:auto">
@@ -103,8 +134,9 @@ button.go{background:var(--go);color:#fff;box-shadow:inset 0 -3px 0 var(--go2)}
 const $=id=>document.getElementById(id),Q=new URLSearchParams(location.search),SHOT=Q.get('shot');
 const MODES={mean:{n:'뜻 판',how:'가운데 글자의 <b>훈음</b>을 듣고, 아래 낱말 가운데 <b>그 글자가 든 낱말</b>이 빛날 때 탭.<br><span class="sub">소리는 셋 다 같아요(천국 · 하천 · 귀천). 뜻으로 골라야 해요.</span>'},
  hun:{n:'훈음 판',how:'가운데 글자만 보고, <b>그 글자의 이름(훈음)</b>이 들릴 때 탭.'},
- on:{n:'음독 판',how:'가운데 글자만 보고, <b>일본어 음독</b>이 들릴 때 탭.<br><span class="sub">한국 음 받침이 힌트예요: ㄴ → ン · ㅇ → ウ·イ · ㄱ → ク·キ</span>'}};
-const ORDER=['mean','hun','on'];
+ on:{n:'음독 판',how:'가운데 글자만 보고, <b>일본어 음독</b>이 들릴 때 탭.<br><span class="sub">한국 음 받침이 힌트예요: ㄴ → ン · ㅇ → ウ·イ · ㄱ → ク·キ</span>'},
+ write:{n:'쓰기 판',how:'한 글자에 세 번: ① <b>획순 보기</b> → ② 흐린 밑그림 위에 <b>따라 쓰기</b>(빨간 점에서 화살표 쪽으로) → ③ 소리만 듣고 <b>안 보고 쓰기</b>.<br><span class="sub">안 보고 쓰기는 순서가 달라도 받아요. 힌트 없이, 틀림 2번 이하면 쓰기 도장.</span>'}};
+const ORDER=['mean','hun','on','write'];
 let M=MODES[Q.get('m')]?Q.get('m'):'mean',DAY=Math.max(1,Math.min(63,+Q.get('day')||1)),PART=Q.get('p')==='2'?2:1;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const MEM={},LS={get(k,d){try{const v=SHOT?MEM[k]:localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){const s=JSON.stringify(v);if(SHOT)MEM[k]=s;else try{localStorage.setItem(k,s)}catch(e){}}};
@@ -125,12 +157,12 @@ async function sayKJ(c){const d=await play(kAu(c));await sleep(d*1000+200);const
 function tone(seq,vol){if(SHOT||!ac)return;const t0=ac.currentTime+.01;for(const [f,st,du] of seq){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(vol,t0+st);g.gain.exponentialRampToValueAtTime(.0005,t0+st+du);o.connect(g).connect(ac.destination);o.start(t0+st);o.stop(t0+st+du+.02)}}
 const SFX={ok:()=>tone([[988,0,.07],[1319,.07,.08],[1760,.15,.12]],.05),ng:()=>tone([[147,0,.25]],.06),tick:()=>tone([[1760,0,.03]],.02)};
 // ── 자료
-let D=null,PREV=null,MEAN=null,CS=[];
+let D=null,PREV=null,MEAN=null,STK=null,CS=[];
 const jaOn=c=>c.ja&&c.ja.on&&c.ja.on[0];
 const getJ=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
-async function load(){[D,PREV,MEAN]=await Promise.all([getJ(`hanja/cjm_day${String(DAY).padStart(2,'0')}.json`),DAY>1?getJ(`hanja/cjm_day${String(DAY-1).padStart(2,'0')}.json`):null,getJ('hanja/spell_mean.json')]);
+async function load(){[D,PREV,MEAN]=await Promise.all([getJ(`hanja/cjm_day${String(DAY).padStart(2,'0')}.json`),DAY>1?getJ(`hanja/cjm_day${String(DAY-1).padStart(2,'0')}.json`):null,getJ('hanja/spell_mean.json')]);STK=(await getJ(`hanja/strokes/d${String(DAY).padStart(2,'0')}.json`)||{}).c||{};
  if(!D){$('stT').textContent='자료를 못 불러왔어요';return false}CS=D.chars.slice((PART-1)*8,PART*8);return true}
-const okIn=(c,m)=>m==='mean'?!!(MEAN&&MEAN[c.id]&&MEAN[c.id].ans.length&&MEAN[c.id].dis.length>=2):m==='on'?!!jaOn(c):true;
+const okIn=(c,m)=>m==='write'?!!STK[c.k]:m==='mean'?!!(MEAN&&MEAN[c.id]&&MEAN[c.id].ans.length&&MEAN[c.id].dis.length>=2):m==='on'?!!jaOn(c):true;
 // 후보 만들기: [{t:글, s:작은 글, au:소리, ok, k, info}]
 function cands(c){const pool=[...D.chars,...(PREV?PREV.chars:[])].filter(x=>x.k!==c.k);
  if(M==='mean'){const m=MEAN[c.id],a=m.ans[Math.random()*m.ans.length|0],dz=shuf(m.dis).slice(0,2);
@@ -144,19 +176,19 @@ function cands(c){const pool=[...D.chars,...(PREV?PREV.chars:[])].filter(x=>x.k!
 // ── 시작 화면
 function cellH(c,big){const s=sealOf(c.id),n=['snd','mean','read','write'].filter(k=>k==='read'?(s.hun&&s.on):s[k]).length;
  const cls=s.snd&&s.mean&&s.hun&&s.on?(s.write?'gold':'silver'):'';
- return `<div class="cell ${cls}"><b class="hj">${esc(c.k)}</b><small>${esc(c.hun+' '+c.eum)}</small><div class="seals">${[['snd','소'],['mean','뜻'],['read','읽'],['write','쓰']].map(([k,l])=>`<i class="${(k==='read'?(s.hun&&s.on):s[k])?'on':''} ${k==='write'?'soon':''}" title="${l}">${l[0]}</i>`).join('')}</div></div>`}
+ return `<div class="cell ${cls}"><b class="hj">${esc(c.k)}</b><small>${esc(c.hun+' '+c.eum)}</small><div class="seals">${[['snd','소'],['mean','뜻'],['read','읽'],['write','쓰']].map(([k,l])=>`<i class="${(k==='read'?(s.hun&&s.on):s[k])?'on':''} ${k==='write'&&!STK[c.k]?'soon':''}" title="${l}">${l[0]}</i>`).join('')}</div></div>`}
 function openStart(){show('start');const gu=Math.ceil(((DAY-1)*16+(PART-1)*8+1)/4);
  $('stT').textContent=`${DAY}단계 ${PART===1?'앞':'뒤'} 쌍 · ${MODES[M].n}`;
  for(const b of $('tabs').children){b.classList.toggle('on',b.dataset.m===M);b.onclick=()=>{M=b.dataset.m;openStart()}}
- const n=CS.filter(c=>okIn(c,M)).length;$('stHow').innerHTML=MODES[M].how+`<br><span class="sub">글자 ${n}개 · 약 1분 · 6개 이상 도장이면 통과</span>`;
+ const n=CS.filter(c=>okIn(c,M)).length;$('stHow').innerHTML=MODES[M].how+(M==='write'?`<br><span class="sub">이번 판 글자: <span class="hj">${esc(wPick().map(c=>c.k).join(' '))}</span> · 약 1~2분${n<CS.length?` · 획 자료 없는 ${CS.length-n}자는 준비 중`:''}</span>`:`<br><span class="sub">글자 ${n}개 · 약 1분 · 6개 이상 도장이면 통과</span>`);$('stCred').hidden=M!=='write';
  $('book').innerHTML=CS.map(c=>cellH(c)).join('');
  $('sndLk').href=`stage.html?set=hanja-cjm&voice=h1&play=face&song=hj-cjm-g${gu}`;$('sndLk').hidden=gu>8;
  const op=PART===1?2:1,od=PART===1?DAY:DAY+1;$('pLk').textContent=PART===1?'뒤 쌍 ▶':'다음 단계 ▶';$('pLk').href=`spell.html?m=${M}&day=${PART===1?DAY:Math.min(63,DAY+1)}&p=${op}`;
  $('goB').onclick=()=>{AC();startRun()}}
-function show(id){for(const s of ['start','play','result'])$(s).hidden=s!==id}
+function show(id){for(const s of ['start','play','wplay','result'])$(s).hidden=s!==id}
 // ── 판
 let G=null;
-function startRun(){const qs=shuf(CS.filter(c=>okIn(c,M)));G={q:qs.map(c=>({c,retry:0})),i:0,first:0,seal:new Set(),score:0,combo:0,all1:true,n:qs.length,wrong:[]};show('play');next()}
+function startRun(){if(M==='write')return startWrite();const qs=shuf(CS.filter(c=>okIn(c,M)));G={q:qs.map(c=>({c,retry:0})),i:0,first:0,seal:new Set(),score:0,combo:0,all1:true,n:qs.length,wrong:[]};show('play');next()}
 async function next(){if(G.i>=G.q.length)return finish();const it=G.q[G.i],c=it.c;
  $('pBar').style.width=(100*G.i/G.q.length)+'%';$('pN').textContent=`${Math.min(G.i+1,G.q.length)}/${G.q.length}`;
  $('bigK').textContent=c.k;$('hunL').textContent=M==='mean'?c.hun+' '+c.eum:'';$('msg').innerHTML='';
@@ -195,14 +227,82 @@ function finish(){const n=G.n,st=G.seal.size,pass=st>=Math.ceil(n*.75)&&G.first>
  $('rAgain').onclick=()=>startRun();const nm=ORDER[ORDER.indexOf(M)+1];
  if(nm){$('rNext').textContent=MODES[nm].n+' ▶';$('rNext').onclick=()=>{M=nm;startRun()}}else{$('rNext').textContent=PART===1?'뒤 쌍 ▶':'다음 단계 ▶';$('rNext').onclick=()=>{location.href=`spell.html?m=mean&day=${PART===1?DAY:Math.min(63,DAY+1)}&p=${PART===1?2:1}`}}
  window.HS.result={n,st,first:G.first,pass,star,score:G.score}}
+// ── 쓰기 판(§3-4): 획순 보기 → 따라 쓰기(다음 획만 · 12·18칸) → 안 보고 쓰기(남은 획 아무거나 · 16·24칸 · 위치 어긋남 뺌)
+// 판정: 그은 줄과 자료 획을 길이대로 24점으로 나눠 견줌 · 점(획 길이 <12칸)은 평균 거리만 · 거꾸로가 더 가까우면 「방향 반대」
+const NS='http://www.w3.org/2000/svg',SV=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const MEAS=SV('path',{});{const h=SV('svg',{width:0,height:0,style:'position:absolute;visibility:hidden'});h.appendChild(MEAS);document.body.appendChild(h)}
+const RP={};function refOf(k,i){const key=k+i;if(RP[key])return RP[key];MEAS.setAttribute('d',STK[k][i]);const L=MEAS.getTotalLength(),p=[];
+ for(let j=0;j<24;j++){const q=MEAS.getPointAtLength(L*j/23);p.push([q.x,q.y])}return RP[key]={L,p}}
+function resample(pts){const d=[0];for(let i=1;i<pts.length;i++)d.push(d[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const L=d[d.length-1],o=[];let j=0;
+ for(let i=0;i<24;i++){const t=L*i/23;while(j<pts.length-2&&d[j+1]<t)j++;const s=d[j+1]-d[j]||1,f=Math.min(1,Math.max(0,(t-d[j])/s));o.push([pts[j][0]+(pts[j+1][0]-pts[j][0])*f,pts[j][1]+(pts[j+1][1]-pts[j][1])*f])}return {L,p:o}}
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function cmp(u,r,A,E,DA,off){const p=u.p.map(q=>[q[0]-off[0],q[1]-off[1]]),R=r.p;let f=0,b=0;for(let i=0;i<24;i++){f+=dist(p[i],R[i]);b+=dist(p[i],R[23-i])}f/=24;b/=24;
+ if(r.L<12)return {ok:f<=DA,f,why:'far'};if(b<f&&b<=A)return {ok:false,f,why:'rev'};return {ok:f<=A&&dist(p[0],R[0])<=E&&dist(p[23],R[23])<=E,f,why:'far'}}
+const TH={trace:[12,18,14],blind:[16,24,19]};
+let W=null;
+function wPick(){return CS.filter(c=>STK[c.k]).map(c=>({c,s:sealOf(c.id).write?1:0,n:STK[c.k].length})).sort((a,b)=>a.s-b.s||a.n-b.n).slice(0,3).map(x=>x.c)}
+function startWrite(){const list=wPick();W={list,i:-1,res:[]};show('wplay');wNext()}
+function wSet(ph,msg){W.ph=ph;$('wPh').textContent={watch:'① 획순 보기',trace:'② 따라 쓰기',blind:'③ 안 보고 쓰기',done:'완성!'}[ph];$('wMsg').innerHTML=msg||'';
+ $('wSkip').hidden=ph!=='watch';$('wHint').hidden=ph==='watch'||ph==='done'}
+function wClear(){for(const id of ['wGh','wAn','wInk','wHi'])$(id).innerHTML='';$('wInk').classList.remove('gold');$('wLive').setAttribute('points','')}
+async function wNext(){W.i++;if(W.i>=W.list.length)return wFinish();const c=W.list[W.i],S=STK[c.k];
+ W.c=c;W.S=S;W.si=0;W.left=new Set(S.map((_,i)=>i));W.miss=0;W.help=0;W.wrong=0;W.tmiss=0;W.offs=[];W.tok=(W.tok||0)+1;const tok=W.tok;
+ $('wBar').style.width=(100*W.i/W.list.length)+'%';$('wN').textContent=`${W.i+1}/${W.list.length}`;
+ $('wName').innerHTML=`<span class="hj">${esc(c.k)}</span> ${esc(c.hun+' '+c.eum)} · <span class="jpf">${esc(jaOn(c)||'')}</span> <span class="sub">${S.length}획</span>`;
+ wClear();wSet('watch');if(!SHOT)play(kAu(c));
+ W.skip=false;for(let i=0;i<S.length;i++){if(W.tok!==tok)return;const e=SV('path',{d:S[i]});$('wAn').appendChild(e);const L=e.getTotalLength();
+  if(W.skip||SHOT){continue}e.style.strokeDasharray=L;e.style.strokeDashoffset=L;const dur=Math.max(250,Math.min(600,L*7));
+  await new Promise(r=>{const a=e.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:dur,fill:'forwards'});a.onfinish=r;W.stopAnim=()=>{a.finish()}});await sleep(W.skip?0:80)}
+ if(W.tok!==tok||SHOT)return;await sleep(W.skip?150:500);if(W.tok!==tok)return;wTrace()}
+function wTrace(){wClear();W.si=0;W.miss=0;for(const d of W.S)$('wGh').appendChild(SV('path',{d}));wSet('trace','빨간 점에서 화살표 쪽으로 그어요');wHintMark()}
+function wHintMark(){$('wHi').innerHTML='';if(W.ph!=='trace'||W.si>=W.S.length)return;const r=refOf(W.c.k,W.si),a=r.p[0],b=r.p[Math.min(23,r.L<12?23:5)];
+ $('wHi').appendChild(SV('circle',{class:'hint',cx:a[0],cy:a[1],r:3}));if(r.L>=12)$('wHi').appendChild(SV('path',{class:'hintl',d:`M${a[0]},${a[1]}L${a[0]+(b[0]-a[0])*.9},${a[1]+(b[1]-a[1])*.9}`}))}
+function wBlind(){wClear();W.left=new Set(W.S.map((_,i)=>i));W.miss=0;W.offs=[];wSet('blind',`소리만 듣고 써요 · <span class="sub">순서는 달라도 돼요</span>`);if(!SHOT)play(kAu(W.c))}
+function wInk(i){$('wInk').appendChild(SV('path',{d:W.S[i]}))}
+function wBlink(i){const e=SV('path',{d:W.S[i],class:'blink'});$('wGh').appendChild(e);setTimeout(()=>e.remove(),1300)}
+function wBad(why){SFX.ng();$('wBox').classList.remove('shake');void $('wBox').offsetWidth;$('wBox').classList.add('shake');$('wMsg').innerHTML=why==='rev'?'방향이 반대예요 — 화살표 쪽으로':why==='short'?'':'다시 한 번 — 밑그림 위를 따라'}
+function wStroke(pts){if(!W||(W.ph!=='trace'&&W.ph!=='blind'))return null;const u=resample(pts);const box=$('wBox').getBoundingClientRect().width||300;if(u.L<8*109/box)return null;
+ if(W.ph==='trace'){if(W.si>=W.S.length)return null;const [A,E,DA]=TH.trace,r=refOf(W.c.k,W.si),m=cmp(u,r,A,E,DA,[0,0]);
+  if(m.ok){SFX.tick();wInk(W.si);W.si++;W.miss=0;$('wMsg').innerHTML='';wHintMark();if(W.si>=W.S.length){wSet('trace','좋아요! 이제 안 보고');setTimeout(()=>{if(W.ph==='trace')wBlind()},700)}return m}
+  W.miss++;W.tmiss++;wBad(m.why);if(W.miss>=2)wBlink(W.si);return m}
+ const [A,E,DA]=TH.blind,off=W.offs.length?[W.offs.reduce((s,o)=>s+o[0],0)/W.offs.length,W.offs.reduce((s,o)=>s+o[1],0)/W.offs.length]:[0,0];
+ let best=null;for(const i of W.left){const r=refOf(W.c.k,i),m=cmp(u,r,A,E,DA,off);if(m.ok&&(!best||m.f<best.m.f))best={i,m,r}}
+ if(best){SFX.tick();W.left.delete(best.i);wInk(best.i);W.miss=0;$('wMsg').innerHTML='';const r=best.r;W.offs.push(r.L<12?[u.p[12][0]-r.p[12][0],u.p[12][1]-r.p[12][1]]:[u.p[0][0]-r.p[0][0],u.p[0][1]-r.p[0][1]]);
+  if(!W.left.size)wDone();return best.m}
+ W.miss++;W.wrong++;wBad('far');$('wMsg').innerHTML='그 획은 아니에요';if(W.miss>=2){W.help=1;W.miss=0;wBlink(Math.min(...W.left));$('wMsg').innerHTML='깜빡이는 획을 그어 봐요 <span class="sub">(도움)</span>'}return {ok:false}}
+async function wDone(){const c=W.c,seal=!W.help&&W.wrong<=2,tok=W.tok;wSet('done');$('wInk').classList.add('gold');SFX.ok();
+ W.res.push({c,help:W.help,wrong:W.wrong,seal});if(seal){const st=$('stamp2');st.classList.remove('on');void st.offsetWidth;st.classList.add('on')}
+ $('wMsg').innerHTML=seal?'쓰기 도장!':W.help?'완성! <span class="sub">도움을 받아서 도장은 다음에</span>':'완성! <span class="sub">틀림 3번 이상 · 도장은 다음에</span>';
+ if(SHOT)return;await sayKJ(c);await sleep(400);if(W.tok===tok)wNext()}
+function wFinish(){const R=W.res,n=R.length,st=R.filter(r=>r.seal).length,star=n?(R.every(r=>!r.help&&!r.wrong)?3:st>=2?2:1):0;
+ const d=today();for(const r of R)if(r.seal)SEAL.c[r.c.id]=Object.assign(sealOf(r.c.id),{write:d});LS.set('dkbeat.seal',SEAL);
+ show('result');$('rBig').innerHTML='<b>완성!</b> '+'★'.repeat(star)+'<span style="opacity:.3">'+'★'.repeat(3-star)+'</span>';
+ $('rStat').innerHTML=`쓰기 판 · 쓰기 도장 <b>${st}/${n}</b><br>`+R.map(r=>`<span class="hj" style="font-size:20px">${esc(r.c.k)}</span> ${r.seal?'도장':'—'} <span class="sub">틀림 ${r.wrong}${r.help?' · 도움':''}</span>`).join('<br>');
+ $('rBook').innerHTML=CS.map(c=>cellH(c)).join('');$('rAgain').onclick=()=>startRun();
+ const more=wPick().some(c=>!sealOf(c.id).write);$('rNext').textContent=more?'다음 글자 쓰기 ▶':PART===1?'뒤 쌍 ▶':'다음 단계 ▶';
+ $('rNext').onclick=more?()=>startRun():()=>{location.href=`spell.html?m=mean&day=${PART===1?DAY:Math.min(63,DAY+1)}&p=${PART===1?2:1}`};
+ window.HS.result={n,st,star,res:R.map(r=>({k:r.c.k,help:r.help,wrong:r.wrong,seal:r.seal}))}}
+{const box=$('wBox');let cur=null;const at=e=>{const r=box.getBoundingClientRect();return [(e.clientX-r.left)*109/r.width,(e.clientY-r.top)*109/r.height]};
+ const live=()=>$('wLive').setAttribute('points',cur.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '));
+ box.addEventListener('pointerdown',e=>{if(!W||(W.ph!=='trace'&&W.ph!=='blind'))return;e.preventDefault();box.setPointerCapture(e.pointerId);cur=[at(e)];live()});
+ box.addEventListener('pointermove',e=>{if(!cur)return;for(const ce of (e.getCoalescedEvents?e.getCoalescedEvents():[e]))cur.push(at(ce));live()});
+ const up=()=>{if(!cur)return;const p=cur;cur=null;$('wLive').setAttribute('points','');if(p.length>1)wStroke(p)};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up)}
+$('wSkip').onclick=()=>{if(W){W.skip=true;W.stopAnim&&W.stopAnim()}};
+$('wSay').onclick=()=>{AC();if(W&&W.c)play(kAu(W.c))};
+$('wHint').onclick=()=>{if(!W)return;if(W.ph==='trace'){wBlink(W.si)}else if(W.ph==='blind'&&W.left.size){W.help=1;wBlink(Math.min(...W.left));$('wMsg').innerHTML='깜빡이는 획을 그어 봐요 <span class="sub">(도움)</span>'}};
+// 시험용: 자료 획을 손 떨림(칸)만큼 흔들어 긋기 · rev=거꾸로
+function feed(i,noise=0,rev=false,shift=[0,0]){const r=refOf(W.c.k,i);let p=r.p.map(q=>[q[0]+shift[0]+(Math.random()-.5)*2*noise,q[1]+shift[1]+(Math.random()-.5)*2*noise]);if(rev)p=p.reverse();return wStroke(p)}
 // ── 입력
 const pad=$('pad');
 pad.addEventListener('pointerdown',e=>{e.preventDefault();pad.classList.add('down');press()});
 addEventListener('pointerup',()=>pad.classList.remove('down'));
 addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='KeyF'||e.code==='KeyJ')&&!$('play').hidden){e.preventDefault();press()}});
-for(const id of ['sHome','pHome','rHome'])$(id).onclick=()=>{location.href='home.html'};
-window.HS={get G(){return G},press,MODES};
+for(const id of ['sHome','pHome','wHome','rHome'])$(id).onclick=()=>{location.href='home.html'};
+window.HS={get G(){return G},get W(){return W},press,feed,wTrace,wBlind,MODES};
 (async()=>{if(!await load())return;openStart();
+ if(SHOT&&M==='write'){if(SHOT==='start')return;startWrite();await sleep(50);
+  if(SHOT==='w2'){wTrace();feed(0);feed(1)}else if(SHOT==='w3'){wTrace();wBlind();feed(0)}else if(SHOT==='done'){wTrace();wBlind();for(let i=0;i<W.S.length;i++)feed(i)}
+  else if(SHOT==='result'){W.res=W.list.map((c,i)=>({c,help:i===2?1:0,wrong:i,seal:i<2}));wFinish()}return}
  if(SHOT){if(SHOT==='start')return;startRun();await sleep(50);if(SHOT==='q'){G.cur.slot=1;[...$('cand').children][1].classList.add('now');return}
   if(SHOT==='ok'||SHOT==='ng'){const cd=G.cur.cd,i=cd.findIndex(x=>x.ok);G.cur.done=false;judge(SHOT==='ok'?i:(i+1)%3);return}
   if(SHOT==='result'){G.seal=new Set(CS.slice(0,7).map(c=>c.id));G.first=6;G.wrong=[CS[2].k];finish()}}})();
