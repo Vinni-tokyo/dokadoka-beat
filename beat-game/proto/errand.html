@@ -220,7 +220,7 @@ const TR={'주먹밥':'Rice ball','찬 녹차':'Cold tea','따뜻한 녹차':'Ho
  '손님이 계산대로 와요. 내가 먼저 물어요.':'A customer comes to the counter. You ask first.','손님이 말을 걸어요.':'A customer talks to you.',
  '찾던 물건이 다 팔렸어요. 손님이 말해요. 점장님께 남길 메모 — 언제 다시 온대요?':'What they wanted is sold out. The customer says something. Note for the manager: when will they come back?',
  '주먹밥이랑 차, 딱 맞아요!':'Rice ball and tea, exactly!','물 두 병, 맞아요!':'Two waters, right!','젓가락 하나, 맞아요!':'One pair of chopsticks, right!','따뜻한 차를 찾고 있었대요!':'They wanted hot tea!',
- '삑! 카드로 계산 끝.':'Beep! Paid by card.','그것만 산대요. 바로 계산!':'That is all. Ring it up!','빵이랑 음료 칸으로 갔어요!':'Off to bread and drinks!','내일이나 모레! 메모 완료.':'Tomorrow or the day after! Noted.'};
+ '삑! 카드로 계산 끝.':'Beep! Paid by card.','오늘 밤! 메모 완료.':'Tonight! Note done.','그것만 산대요. 바로 계산!':'That is all. Ring it up!','빵이랑 음료 칸으로 갔어요!':'Off to bread and drinks!','내일이나 모레! 메모 완료.':'Tomorrow or the day after! Noted.'};
 const tr=x=>EN&&TR[x]?TR[x]:x;
 let ENM={};   // 표현 id → 영어 뜻
 if(EN){document.documentElement.lang='en';document.title='Doka Doka Beat · Errand (konbini) prototype';
@@ -240,6 +240,8 @@ const L={
  k05:{src:S2+'05.mp3',t0:0,t1:null,jp:'おにぎりとお茶をください',rd:'おにぎりと おちゃをください',ko:'주먹밥이랑 차 주세요'},
  k06:{src:S2+'06.mp3',t0:0,t1:null,jp:'パンや飲み物はどこですか',rd:'パンやのみものは どこですか',ko:'빵이나 음료는 어디 있어요?'},
  k07:{src:S2+'07.mp3',t0:0,t1:null,jp:'明日か明後日にまた来ます',rd:'あしたかあさってに またきます',ko:'내일이나 모레 다시 올게요'},
+ /* k09(12-12 · 표현 담당 제안): 날짜 메모 칸을 k07 과 나눠 씀 · 소리 = konbini-01~07 과 같은 방식(edge-tts Nanami → 앞뒤 무음만 자름 → −18 LUFS · 44.1k 모노 64k) · 표현 id 아직 없음 */
+ k09:{src:S2+'08.mp3',t0:0,t1:null,jp:'じゃあ、今晩また来ます',rd:'じゃあ、こんばん またきます',ko:'그럼 오늘 밤에 다시 올게요',en:"Okay, I'll come back tonight"},
  k08:{src:DK,t0:8.292,t1:10.185,jp:'お箸、一つください',rd:'おはし、ひとつください',ko:'젓가락 하나 주세요'},
  k04:{src:D2,t0:7.723,t1:8.919,jp:'これだけでいいです',rd:'これだけで いいです',ko:'이거면 돼요'},
  k03:{src:D3,t0:8.012,t1:9.163,jp:'カードで払います',rd:'カードで はらいます',ko:'카드로 낼게요'},
@@ -273,7 +275,7 @@ function iconFill(el,ic,scale){const ns=ic.replace(/^@/,'').split('+');ns.forEac
 const GOODS=[['onigiri','@onigiri','주먹밥'],['teaC','@teaC','찬 녹차'],['teaH','@teaH','따뜻한 녹차'],['water','@water','물'],['bread','@bread','빵'],['coffee','@coffee','따뜻한 커피'],['chop','@hashi','젓가락'],['spoon','@spoon','숟가락']];
 
 // ── 주문 ── s2: tray(쟁반 · 맞는 꼴 여럿) | multi(여럿 고르기) | one(하나) · pool = 판마다 칸을 뽑는 묶음(POOLS2)
-// 손님 말은 모두 같은 줄(「손님이 계산대로 와요.」) — 상황 줄로 주문을 알 수 없게(12-12) · k07 만 메모 틀이 필요해 따로
+// 손님 말은 모두 같은 줄(「손님이 계산대로 와요.」) — 상황 줄로 주문을 알 수 없게(12-12) · 날짜 메모(k07·k09)만 메모 틀이 필요해 따로(둘이 같은 줄)
 const O={
  k05:{line:'k05',s2:{mode:'tray',ans:[{onigiri:1,teaC:1},{onigiri:1,teaH:1}]},ok:'주먹밥이랑 차, 딱 맞아요!'},
  k01:{line:'k01',s2:{mode:'tray',ans:[{water:2}]},ok:'물 두 병, 맞아요!'},
@@ -283,6 +285,7 @@ const O={
  k04:{line:'k04',s2:{mode:'one',pool:'pay',ans:['done']},ok:'그것만 산대요. 바로 계산!'},
  k06:{line:'k06',s2:{mode:'multi',btn:'가리키기 ▶',pool:'shelf',ans:['bread','drink']},ok:'빵이랑 음료 칸으로 갔어요!'},
  k07:{line:'k07',cap:'찾던 물건이 다 팔렸어요. 손님이 말해요. 점장님께 남길 메모 — 언제 다시 온대요?',s2:{mode:'multi',btn:'메모 남기기 ▶',pool:'day',ans:['tm','da']},ok:'내일이나 모레! 메모 완료.'},
+ k09:{line:'k09',cap:'찾던 물건이 다 팔렸어요. 손님이 말해요. 점장님께 남길 메모 — 언제 다시 온대요?',s2:{mode:'multi',btn:'메모 남기기 ▶',pool:'day',ans:['tn']},ok:'오늘 밤! 메모 완료.'},
 };
 /* 칸 뽑기(12-12 2차 검수)
    · 1단계 네 칸 = 이 주문의 정답 + 다른 주문의 정답 3개 → 어느 칸이든 어떤 주문의 정답(칸 생김새·겹치는 낱말·묶음으로는 4분의 1)
@@ -299,16 +302,16 @@ const a1=id=>[id,A1[id][0],A1[id][1]()];
 // 2단계: 계산대 여섯 칸은 k03·k04 가 함께 씀 · 칸(가게 선반) 6/7 · 메모 날짜 5/6 — 정답 칸 + 나머지에서 뽑음
 const POOLS2={pay:{n:6,tiles:['card','cash','qr','done','wait','more'].map(pt)},
  shelf:{n:6,tiles:[['bread','@bread','빵 칸'],['drink','@water','음료 칸'],['oni','@onigiri','주먹밥 칸'],['bento','🍱','도시락 칸'],['book','📚','잡지 칸'],['ice','🍦','아이스크림 칸'],['snack','🍪','과자 칸']]},
- day:{n:5,tiles:[['tn','🌙','오늘 밤'],['tm','☀️','내일'],['da','🌤','모레'],['nw','📅','다음 주'],['no','🙅','안 와요'],['wk','🎌','주말']]}};
+ day:{n:5,fixed:['tn','tm','da'],tiles:[['tn','🌙','오늘 밤'],['tm','☀️','내일'],['da','🌤','모레'],['nw','📅','다음 주'],['no','🙅','안 와요'],['wk','🎌','주말']]}};
 function makeSpec(id,st,regIds){const od=O[id];
  if(st===1){const rg=shuffle((regIds||[]).filter(x=>x!==id)),oth=rg.concat(shuffle(POOL[1].filter(x=>x!==id&&!rg.includes(x)))).slice(0,3);return {mode:'one',tiles:shuffle([id].concat(oth).map(a1)),ans:[id]}}
  const s=od.s2;if(s.mode==='tray')return {mode:'tray',tiles:shuffle(GOODS),ans:s.ans,btn:'건네기 ▶'};
- const P=POOLS2[s.pool],keep=P.tiles.filter(x=>s.ans.includes(x[0])),rest=shuffle(P.tiles.filter(x=>!s.ans.includes(x[0]))).slice(0,P.n-keep.length);
+ const P=POOLS2[s.pool],must=(P.fixed||[]).concat(s.ans),keep=P.tiles.filter(x=>must.includes(x[0])),rest=shuffle(P.tiles.filter(x=>!must.includes(x[0]))).slice(0,P.n-keep.length);   // fixed = 그 묶음을 나눠 쓰는 주문들의 정답 칸(늘 나옴)
  return {mode:s.mode,tiles:shuffle(keep.concat(rest)),ans:s.ans,btn:s.btn}}
-const meanOf=k=>{const id=PID[k],e=EN&&id&&ENM[id];return e?e.replace(/\s*\([^)]*\)\s*$/,''):L[k].ko};
-const PID={k01:'ja-n5-sit-konbini-01',k02:'ja-n5-sit-konbini-02',k03:'ja-n5-sit-konbini-03',k04:'ja-n5-sit-konbini-04',k05:'ja-n5-sit-konbini-05',k06:'ja-n5-sit-konbini-06',k07:'ja-n5-sit-konbini-07',k08:'ja-n5-sit-konbini-08'};   /* 주문 → 표현 id(phrases) */
+const meanOf=k=>{const id=PID[k],e=EN&&id&&ENM[id];return e?e.replace(/\s*\([^)]*\)\s*$/,''):(EN&&L[k].en)||L[k].ko};
+const PID={k01:'ja-n5-sit-konbini-01',k02:'ja-n5-sit-konbini-02',k03:'ja-n5-sit-konbini-03',k04:'ja-n5-sit-konbini-04',k05:'ja-n5-sit-konbini-05',k06:'ja-n5-sit-konbini-06',k07:'ja-n5-sit-konbini-07',k08:'ja-n5-sit-konbini-08',k09:'errand-konbini-tonight'};   /* k09 = 임시 id(표현 은행에 아직 없음) */   /* 주문 → 표현 id(phrases) */
 function today(){const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
-const POOL={1:['k05','k01','k08','k02','k03','k04','k06'],2:['k05','k01','k08','k02','k03','k04','k06','k07']};
+const POOL={1:['k05','k01','k08','k02','k03','k04','k06'],2:['k05','k01','k08','k02','k03','k04','k06','k07','k09']};
 const ROLES=['neighbor','senpai','teacher','guide','barista','doctor','ekiin','ramen'];   // 손님 옷(scene_art 역할 · 여자 머리 = 목소리)
 
 // ── 소리 ──
