@@ -58,13 +58,9 @@ button:disabled{opacity:.45;cursor:default}
 #cv{width:100%;height:100%;object-fit:cover;object-position:50% 80%;display:block}
 #bub{position:absolute;left:50%;top:8px;transform:translateX(-50%);min-width:110px;padding:6px 12px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:3px;font-size:var(--fs-body);white-space:nowrap}
 #bub::after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-8px;border:8px solid transparent;border-top:12px solid var(--dk-ink);border-bottom:0}
-#bub.me{left:auto;right:8px;top:auto;bottom:24%;transform:none}
-#bub.me::after{left:auto;right:18px}
 #bub .w{display:inline-block;width:4px;height:16px;background:var(--dk-paper-text);border-radius:1px;opacity:.3}
 #bub.talk .w{animation:wv .45s ease-in-out infinite alternate;opacity:1}#bub.talk .w:nth-child(2n){animation-delay:.15s}#bub.talk .w:nth-child(3n){animation-delay:.3s}
 @keyframes wv{from{transform:scaleY(.3)}to{transform:scaleY(1.1)}}
-#bub .who{font-size:var(--fs-sub);color:var(--dk-paper-sub);margin-right:4px}
-#tag{position:absolute;left:6px;top:6px;font-size:12px;line-height:1;padding:4px 6px;border-radius:6px;border:2px solid var(--dk-ink);background:var(--dk-next);color:var(--dk-ink)}
 /* 종이 띠(읽을 글 · 쟁반 · 다시 듣기) */
 #strip{flex:none;margin-top:8px;padding:8px 10px 8px 16px}
 #cap{font-size:var(--fs-body);line-height:1.45;min-height:22px;word-break:keep-all}
@@ -168,7 +164,7 @@ h1{font-size:var(--fs-title);font-weight:normal;margin:0 0 6px}
   <p class="dim" id="regInfo" style="margin-top:10px"></p>
   <p class="dim" id="loadMsg"></p>
   <div id="startBtns">
-    <button class="go" id="go1" data-en='▶ Level 1 · 6 customers<small style="color:#fff">Pick 1 of 3 · <span id="best1">~50s</span></small>'>▶ 1단계 · 손님 6명<small style="color:#fff">고를 것 3개 중 하나 · <span id="best1">약 50초</span></small></button>
+    <button class="go" id="go1" data-en='▶ Level 1 · 6 customers<small style="color:#fff">Pick 1 of 4 · <span id="best1">~50s</span></small>'>▶ 1단계 · 손님 6명<small style="color:#fff">고를 것 4칸 중 하나 · <span id="best1">약 50초</span></small></button>
     <button class="btn2" id="go2" data-en='Level 2 · Busy evening<small>8 shelves · get the count right · <span id="best2"></span></small>'>2단계 · 바쁜 저녁<small>선반 8칸에서 수까지 맞춰 담기 · <span id="best2"></span></small></button>
     <p class="dim protos"><span data-en="Other prototypes:">다른 시제품:</span> <a href="answer.html" data-en="Reply">대답 랠리</a> · <a href="speak.html" data-en="Say it">소리 내어 치기</a></p>
   </div>
@@ -178,7 +174,7 @@ h1{font-size:var(--fs-title);font-weight:normal;margin:0 0 6px}
   <div class="bar"><button class="ico" id="hm1" aria-label="홈">⌂</button><div class="reps" id="cnt">1<small>/6 손님</small></div><div style="flex:1"></div>
     <div class="scorebox" id="scoreBox"><b id="score">0</b><i data-en="pts · speed">점 · 빠르기</i></div></div>
   <div id="stage"><canvas id="cv" class="px" width="196" height="130"></canvas>
-    <div id="bub" class="paper"></div><span id="tag" hidden data-en="Regular">단골</span></div>
+    <div id="bub" class="paper"></div></div>
   <div id="strip" class="paper">
     <div id="cap"></div>
     <div id="hint" hidden><div class="ko" id="hKo"></div><div class="jp" id="hJp"></div><div class="rd" id="hRd"></div></div>
@@ -247,9 +243,6 @@ const L={
  k08:{src:DK,t0:8.292,t1:10.185,jp:'お箸、一つください',rd:'おはし、ひとつください',ko:'젓가락 하나 주세요'},
  k04:{src:D2,t0:7.723,t1:8.919,jp:'これだけでいいです',rd:'これだけで いいです',ko:'이거면 돼요'},
  k03:{src:D3,t0:8.012,t1:9.163,jp:'カードで払います',rd:'カードで はらいます',ko:'카드로 낼게요'},
- q08:{src:DK,t0:2.047,t1:3.885,jp:'お箸、おつけしますか',rd:'おはし、おつけしますか',ko:'젓가락 넣어 드릴까요?'},
- q04:{src:D2,t0:1.894,t1:3.076,jp:'以上でよろしいですか',rd:'いじょうで よろしいですか',ko:'이걸로 다 되셨어요?'},
- q03:{src:D3,t0:1.975,t1:3.361,jp:'お支払いはどうされますか',rd:'おしはらいは どうされますか',ko:'계산은 어떻게 하시겠어요?'},
 };
 
 // ── 도트 물건(12-12 · BRAND 목업 brand.js 의 임시 도트를 바탕으로 · 도트 담당 정식 그림이 오면 바꿈) ──
@@ -284,35 +277,31 @@ const GOODS=[['onigiri','@onigiri','주먹밥'],['teaC','@teaC','찬 녹차'],['
 const O={
  k05:{line:'k05',s2:{mode:'tray',ans:[{onigiri:1,teaC:1},{onigiri:1,teaH:1}]},ok:'주먹밥이랑 차, 딱 맞아요!'},
  k01:{line:'k01',s2:{mode:'tray',ans:[{water:2}]},ok:'물 두 병, 맞아요!'},
- k08:{line:'k08',pre:'q08',s2:{mode:'tray',ans:[{chop:1}]},ok:'젓가락 하나, 맞아요!'},
+ k08:{line:'k08',s2:{mode:'tray',ans:[{chop:1}]},ok:'젓가락 하나, 맞아요!'},
  k02:{line:'k02',s2:{mode:'tray',ans:[{teaH:1}]},ok:'따뜻한 차를 찾고 있었대요!'},
- k03:{line:'k03',pre:'q03',s2:{mode:'one',pool:'pay',ans:['card']},ok:'삑! 카드로 계산 끝.'},
- k04:{line:'k04',pre:'q04',s2:{mode:'one',pool:'pay',ans:['done']},ok:'그것만 산대요. 바로 계산!'},
+ k03:{line:'k03',s2:{mode:'one',pool:'pay',ans:['card']},ok:'삑! 카드로 계산 끝.'},
+ k04:{line:'k04',s2:{mode:'one',pool:'pay',ans:['done']},ok:'그것만 산대요. 바로 계산!'},
  k06:{line:'k06',s2:{mode:'multi',btn:'가리키기 ▶',pool:'shelf',ans:['bread','drink']},ok:'빵이랑 음료 칸으로 갔어요!'},
  k07:{line:'k07',cap:'찾던 물건이 다 팔렸어요. 손님이 말해요. 점장님께 남길 메모 — 언제 다시 온대요?',s2:{mode:'multi',btn:'메모 남기기 ▶',pool:'day',ans:['tm','da']},ok:'내일이나 모레! 메모 완료.'},
 };
-/* 칸 뽑기(12-12 · 외워서 이김·겹치는 칸 막기)
-   · 1단계 = 두 주문이 한 묶음을 나눠 씀: 2×2 의 대각선 두 칸이 각 주문의 정답 → 같은 네 칸인데 들은 말에 따라 답이 다름(묶음만 보고는 모름)
-   · 두 축 2×2 라 어느 칸이든 다른 두 칸과 낱말 하나씩 겹침(정답도 오답도 같음) · 칸 위치는 늘 섞음
-   · 물·젓가락 × 2개·1개(k01 ↔ k08) · 물·녹차 × 2개·따뜻한(k01 ↔ k02) · 주먹밥·빵 × 녹차 건네기·음료 칸 가리키기(k05 ↔ k06) · 계산대 네 칸(k03 ↔ k04) */
+/* 칸 뽑기(12-12 2차 검수)
+   · 1단계 네 칸 = 이 주문의 정답 + 다른 주문의 정답 3개 → 어느 칸이든 어떤 주문의 정답(칸 생김새·겹치는 낱말·묶음으로는 4분의 1)
+   · 이 판의 단골(최대 2명)의 정답은 늘 칸에 넣음 → 「단골 정답 칸」 고르기도 4분의 1 · 칸 위치는 늘 섞음 */
 const NM={water:['물','Water'],tea:['녹차','Tea'],hashi:['젓가락','Chopsticks'],onigiri:['주먹밥','Rice ball'],bread:['빵','Bread']};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const n2=(x,n)=>t(NM[x][0]+' '+n+'개',n+' × '+NM[x][1]),hot=x=>t('따뜻한 '+NM[x][0],'Hot '+NM[x][1].toLowerCase());
 const PAYT={card:['card','card','카드 단말기','Card reader'],cash:['cash','cash','현금 서랍','Cash drawer'],qr:['qr','📱','QR 코드','QR code'],
  done:['done','🧾','이걸로 끝 · 계산','That is all · ring up'],wait:['wait','⏳','더 고를 때까지 기다리기','Wait for more'],more:['more','🧺','더 담아 주기','Add more']};
 const pt=k=>{const v=PAYT[k];return [v[0],v[1],t(v[2],v[3])]};
-const G1={
- wh:()=>[['w2','water+water',n2('water',2)],['w1','water',n2('water',1)],['h2','hashi+hashi',n2('hashi',2)],['h1','hashi',n2('hashi',1)]],
- wt:()=>[['w2','water+water',n2('water',2)],['wH','waterH',hot('water')],['t2','tea+tea',n2('tea',2)],['tH','teaH',hot('tea')]],
- os:()=>[['ot','onigiri+tea',t('주먹밥 + 녹차','Rice ball + tea')],['bt','bread+tea',t('빵 + 녹차','Bread + tea')],['os','onigiri+water',t('주먹밥·음료 칸','Rice balls & drinks shelf')],['bs','bread+water',t('빵·음료 칸','Bread & drinks shelf')]],
- pay:()=>[pt('card'),pt(pick(['cash','qr'])),pt('done'),pt(pick(['wait','more']))]};
-const S1={k01:[['wh','wt'],'w2'],k08:[['wh'],'h1'],k02:[['wt'],'tH'],k05:[['os'],'ot'],k06:[['os'],'bs'],k03:[['pay'],'card'],k04:[['pay'],'done']};
+const A1={k01:['water+water',()=>n2('water',2)],k08:['hashi',()=>n2('hashi',1)],k02:['teaH',()=>hot('tea')],k05:['onigiri+tea',()=>t('주먹밥 + 녹차','Rice ball + tea')],
+ k06:['bread+water',()=>t('빵·음료 칸','Bread & drinks shelf')],k03:['card',()=>t('카드 단말기','Card reader')],k04:['🧾',()=>t('이걸로 끝 · 계산','That is all · ring up')]};
+const a1=id=>[id,A1[id][0],A1[id][1]()];
 // 2단계: 계산대 여섯 칸은 k03·k04 가 함께 씀 · 칸(가게 선반) 6/7 · 메모 날짜 5/6 — 정답 칸 + 나머지에서 뽑음
 const POOLS2={pay:{n:6,tiles:['card','cash','qr','done','wait','more'].map(pt)},
  shelf:{n:6,tiles:[['bread','@bread','빵 칸'],['drink','@water','음료 칸'],['oni','@onigiri','주먹밥 칸'],['bento','🍱','도시락 칸'],['book','📚','잡지 칸'],['ice','🍦','아이스크림 칸'],['snack','🍪','과자 칸']]},
  day:{n:5,tiles:[['tn','🌙','오늘 밤'],['tm','☀️','내일'],['da','🌤','모레'],['nw','📅','다음 주'],['no','🙅','안 와요'],['wk','🎌','주말']]}};
-function makeSpec(id,st){const od=O[id];
- if(st===1)return {mode:'one',tiles:shuffle(G1[pick(S1[id][0])]()),ans:[S1[id][1]]};
+function makeSpec(id,st,regIds){const od=O[id];
+ if(st===1){const rg=shuffle((regIds||[]).filter(x=>x!==id)),oth=rg.concat(shuffle(POOL[1].filter(x=>x!==id&&!rg.includes(x)))).slice(0,3);return {mode:'one',tiles:shuffle([id].concat(oth).map(a1)),ans:[id]}}
  const s=od.s2;if(s.mode==='tray')return {mode:'tray',tiles:shuffle(GOODS),ans:s.ans,btn:'건네기 ▶'};
  const P=POOLS2[s.pool],keep=P.tiles.filter(x=>s.ans.includes(x[0])),rest=shuffle(P.tiles.filter(x=>!s.ans.includes(x[0]))).slice(0,P.n-keep.length);
  return {mode:s.mode,tiles:shuffle(keep.concat(rest)),ans:s.ans,btn:s.btn}}
@@ -353,7 +342,7 @@ function drawBg(){bgCv=document.createElement('canvas');bgCv.width=196;bgCv.heig
  if(!(window.SCENE&&SCENE.bg(b,SG,{place:'konbini',time:'day'}))){b.fillStyle='#f4f4f6';b.fillRect(0,0,196,130)}}
 function frame(){requestAnimationFrame(frame);if(!bgCv)drawBg();g.drawImage(bgCv,0,0);
  CU.x+=(CU.tx-CU.x)*0.18;if(Math.abs(CU.tx-CU.x)<0.5)CU.x=CU.tx;
- if(CU.key&&window.SCENE){const pose=performance.now()<CU.until?CU.pose:'idle',mouth=speaking()&&cur&&!PL.preOn&&Math.floor(now()/0.12)%2===0;
+ if(CU.key&&window.SCENE){const pose=performance.now()<CU.until?CU.pose:'idle',mouth=speaking()&&cur&&Math.floor(now()/0.12)%2===0;
   const fr=SCENE.frame({place:'konbini'},CU.key,pose,mouth,{who:'pt'});if(fr){const s=3,walk=Math.abs(CU.tx-CU.x)>1?Math.round(Math.abs(Math.sin(performance.now()/90))*2):0;
    g.drawImage(fr,Math.round(CU.x-fr.ox*s),Math.round(SG.GY-fr.oy*s-walk),fr.width*s,fr.height*s)}}
  // 앞 계산대(나 = 계산대 안 · 종이 결 색 · 먹 테두리)
@@ -365,30 +354,31 @@ requestAnimationFrame(frame);
 let PL=null;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function regs(st){return LS.get('dkbeat.errand.reg'+st,[])}
-function pickOrders(st){const R=shuffle(regs(st).filter(id=>POOL[st].includes(id))),   /* 단골도 순서는 섞음(12-12 · 「몇 번째 손님 → 답」 외우기 막기) */rest=shuffle(POOL[st].filter(id=>!R.includes(id)));return R.concat(rest).slice(0,6).map(id=>({id,reg:R.includes(id)}))}
+/* 손님 6명(12-12 2차): 단골은 한 판에 2명까지(남은 단골은 다음 판으로) · 나머지 4명 이상은 주문을 겹쳐도 되게 뽑음(「아직 안 나온 주문」으로 지우기 막기) · 순서 전부 섞음 */
+function pickOrders(st){const R=shuffle([...new Set(regs(st))].filter(id=>POOL[st].includes(id))).slice(0,2),L6=R.map(id=>({id,reg:true}));
+ while(L6.length<6)L6.push({id:pick(POOL[st]),reg:false});return shuffle(L6)}
 async function startRun(st){initAudio();if(ac&&ac.state==='suspended')ac.resume();
  const list=window.__FORCE||pickOrders(st);$('loadMsg').textContent=t('소리 불러오는 중…','Loading sound…');
- await loadAll(list.flatMap(o=>[L[O[o.id].line].src].concat(O[o.id].pre?[L[O[o.id].pre].src]:[])));$('loadMsg').textContent='';
- PL={st,list,i:-1,res:[],preOn:false,score:0,shown:0,combo:0,maxCombo:0,heard:0};$('score').textContent='0';window.__ER.PL=PL;
+ await loadAll(list.map(o=>L[O[o.id].line].src));$('loadMsg').textContent='';
+ PL={st,list,regIds:list.filter(o=>o.reg).map(o=>o.id),i:-1,res:[],score:0,shown:0,combo:0,maxCombo:0,heard:0};$('score').textContent='0';window.__ER.PL=PL;
  $('start').hidden=true;$('res').hidden=true;$('play').hidden=false;CU.key=null;nextOrder()}
 async function nextOrder(){const p=PL;p.i++;if(p.i>=p.list.length)return showResult();
  $('cnt').innerHTML=(p.i+1)+'<small>/'+p.list.length+t(' 손님',' customers')+'</small>';
  const o=p.list[p.i],od=O[o.id];
- p.q={id:o.id,reg:o.reg,wrong:0,hint:false,sel:{},done:false,tEnd:0,tries:[],heard:false,sp:makeSpec(o.id,p.st)};
- $('hint').hidden=true;$('bHint').hidden=true;$('bHint').classList.remove('pulse');$('tray').className='';$('tag').hidden=!o.reg;
+ p.q={id:o.id,reg:o.reg,wrong:0,hint:false,sel:{},done:false,tEnd:0,tries:[],heard:false,sp:makeSpec(o.id,p.st,p.regIds)};
+ $('hint').hidden=true;$('bHint').hidden=true;$('bHint').classList.remove('pulse');$('tray').className='';
  // 손님 들어옴
  if(CU.key){CU.tx=240;await wait(380)}
- CU.key=pick(ROLES.filter(r=>CU.key!==r+':female'))+':female';CU.x=-40;CU.tx=98;   /* 얼굴은 무작위(12-12 · 얼굴로 주문을 외우지 않게) · 단골은 꼬리표로만 */
- $('cap').textContent=(o.reg?t('단골 손님이 또 왔어요! ','A regular is back! '):'')+tr(p.st===2&&od.cap||'손님이 계산대로 와요.');
+ CU.key=pick(ROLES.filter(r=>CU.key!==r+':female'))+':female';CU.x=-40;CU.tx=98;   /* 얼굴은 무작위(12-12 · 얼굴로 주문을 외우지 않게) · 단골 꼬리표는 판 안에서 안 보이고 결과에만(12-12 2차) */
+ $('cap').textContent=tr(p.st===2&&od.cap||'손님이 계산대로 와요.');
  renderTiles();setLock(true);setBub('');await wait(650);
- if(od.pre){p.preOn=true;setBub('me');playLine(od.pre);await waitVoice();p.preOn=false;await wait(250)}
  const q=p.q;await sayOrder();if(PL!==p||p.q!==q)return;q.heard=true;setLock(false);q.tEnd=performance.now()}   // 빠르기 = 주문 소리가 처음 끝난 때부터
 /* 듣기 전 잠금(12-12): 주문 소리가 한 번 끝날 때까지 칸은 흐리게 + 「듣는 중」 · 누를 수 없음 */
 function setLock(on){$('hand').classList.toggle('lock',on);$('lockTag').hidden=!on}
 async function sayOrder(){PL.heard++;setBub('talk');playLine(O[PL.q.id].line);await waitVoice();if(PL&&PL.q)setBub('')}
 const WAVE='<i class="w"></i>'.repeat(9);
-function setBub(m){const b=$('bub');b.className='paper'+(m==='me'?' me talk':m==='talk'?' talk':'');
- b.innerHTML=m==='me'?'<span class="who">'+t('나','Me')+'</span>'+WAVE:m==='ng'?t('어라?','Huh?'):m==='ok'?t('고마워요!','Thanks!'):WAVE}   // 판정 낱말(BRAND §3-5): 「고마워요!」·「어라?」 · 손님 말은 소리 물결만
+function setBub(m){const b=$('bub');b.className='paper'+(m==='talk'?' talk':'');
+ b.innerHTML=m==='ng'?t('어라?','Huh?'):m==='ok'?t('고마워요!','Thanks!'):WAVE}   // 판정 낱말(BRAND §3-5): 「고마워요!」·「어라?」 · 손님 말은 소리 물결만
 function spec(){return PL.q.sp}
 function renderTiles(){const sp=spec(),T=$('tiles'),n=sp.tiles.length;T.className=n<=4?'c2':n<=6?'c3':'c4';
  T.innerHTML=sp.tiles.map(([k,e,l])=>`<button class="tile" data-k="${k}"><span class="e">${iconHTML(e)}</span><span class="l">${tr(l)}</span></button>`).join('');
@@ -482,13 +472,13 @@ function showResult(){const p=PL,st=p.st,R=p.res,first=R.filter(q=>q.stars===3).
  $('stamps').innerHTML=SS.map(s=>`<span class="st">${stamp(s.t,s.hit?[0,0,0,0]:s.v,{size:48})}</span>`).join('');
  $('rLab').textContent=first?t('「손」 호가 찍혔어요 · 다른 날에도 맞히면 진하게','Hand mark stamped · get it on another day to darken it'):t('한 번에 맞힌 말이 없어 도장은 다음에','No first-try answers · stamps next time');
  // 놓친 말(전부 · 12-12) · 어디서 다시 오는지
- const miss=R.filter(q=>q.stars<3);
+ const miss=R.filter(q=>q.stars<3).filter((q,i,a)=>a.findIndex(x=>x.id===q.id)===i);   // 같은 주문이 두 번 나와도 한 줄
  $('missBox').innerHTML=miss.length?`<div class="k">${t('놓친 말','Missed')} ${miss.length}</div>`+miss.map(q=>{const l=L[O[q.id].line];return `<div class="miss"><button class="pbtn" data-l="${O[q.id].line}" aria-label="다시 듣기">▶</button><div><div class="m">${meanOf(O[q.id].line)}</div><div class="j">${l.jp}</div></div><div class="when">${t('다음 판에<br>단골로','Back next<br>round')}</div></div>`}).join(''):'';
  // 늘었나: 지난 판 놓친 말(단골) → 이번에 바로
  const regQ=R.filter(q=>q.reg),regOk=regQ.filter(q=>q.stars===3).length;
  $('rGrow').hidden=!regQ.length;$('rGrow').innerHTML=EN?`Missed last time ${regQ.length} → <b>right away ${regOk}</b>`:`지난번 놓친 말 ${regQ.length}개 → 이번엔 <b>바로 맞힘 ${regOk}</b>`;
- // 단골: 한 번에 못 맞힌 주문은 다음 판 첫 손님으로
- const reg=miss.map(q=>q.id);LS.set('dkbeat.errand.reg'+st,reg);
+ // 단골: 한 번에 못 맞힌 주문은 다음 판에 다시(한 판 2명까지 · 순서는 섞임)
+ const reg=[...new Set(miss.map(q=>q.id).concat(regs(st).filter(id=>!p.regIds.includes(id))))];LS.set('dkbeat.errand.reg'+st,reg);
  const best=LS.get('dkbeat.errand.best',{}),old=best[st]||0,isNew=p.score>old;if(isNew)best[st]=p.score;LS.set('dkbeat.errand.best',best);
  $('rFoot').innerHTML=`<b>${p.score.toLocaleString()}</b>${t('점','pts')}`+(isNew&&p.score>0?`<span class="new">${t('새 기록','New best')}</span>`:`<span>${t('최고','Best')} ${old.toLocaleString()}</span>`)+`<span style="margin-left:auto">${t('최고 콤보','Best combo')} ${p.maxCombo} · ${t('힌트','hints')} ${hints}</span>`;
  /* 오늘 기록(12-11): dkbeat.errand.today = {d:날짜(기기 시각) · ok:[한 번에 맞힌 문장] · miss:[놓친 문장(두 번째·힌트)]} — 같은 날 여러 판은 합침(한 번이라도 한 번에 맞히면 ok · 한 번이라도 놓치면 miss) · 문장 = {id(표현 id) · jp · ko} */
