@@ -841,7 +841,7 @@ function calTap(){if(!cal)return;const h=cal.kind==='A'?actx.currentTime-cal.lat
 function calTick(){if(!cal)return;const h=actx.currentTime-cal.st,k=Math.floor(h/cal.iv);
  if(cal.kind==='V'){const ph=h-k*cal.iv;$('calFlash').style.opacity=k>=0&&k<cal.n&&ph<.06?.9:0}
  if(h>cal.n*cal.iv+.3){const a=cal.taps.slice(-8).sort((x,y)=>x-y),c=cal;cal=null;
-   if(a.length>=4){const m=Math.round(med(a)*1000);if(c.kind==='A'){V.A=Math.max(FIT.lo,Math.min(Ahi(c.lat),m));V.Asrc='cal'}else V.Vv=m;saveFeel();askedCal=true;
+   if(a.length>=4){const m=Math.round(med(a)*1000);if(c.kind==='A'){V.A=Math.max(FIT.lo,Math.min(Ahi(c.lat),m));V.Asrc='cal'}else V.Vv=m;LS.set('dkbeat.calAt',Date.now());saveFeel();askedCal=true;   /* [st71 짝] 맞춘 시각 → 판(stage)이 20초 동안 「소리 장치 바뀜」 띠를 안 띄움 */
      $('calRes').innerHTML=c.kind==='A'?`<b>이 ${prof==='speaker'?'스피커는':'이어폰은'} ${m>=0?(m/1000).toFixed(2)+'초 늦게 들려요':'시계보다 '+(-m/1000).toFixed(2)+'초 빨리 들려요(브라우저 보고 보정)'}</b><br>${m<0?'<span class="sub">브라우저 보고를 자동으로 바로잡았어요</span>':prof==='bt'?'<span class="sub">블루투스는 150~250ms가 보통</span>':''}`:`<b>눈 지연 ${m}ms</b>`;
      if(c.kind==='A'&&V.A!==m)$('calRes').innerHTML+=`<br><b style="color:#e7a0b4">한계(${sgn(V.A)}ms)에 닿았어요 · 이어폰 지연이 아주 커요</b>`;$('calSay').textContent=c.then?'▶ 탭하면 시작':'✓ 저장했어요 · 탭하면 닫기';calDone=c}
    else{$('calRes').innerHTML='<b style="color:#e7a0b4">탭이 적어요 · 다시 맞춰 주세요</b>';$('calSay').textContent='탭하면 다시';calDone={retry:c}}
