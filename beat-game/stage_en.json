@@ -1481,6 +1481,20 @@
 "다시 들를 곳 · ♥ 그대로": "Revisit · ♥ kept",
 "다시 들를 곳": "Revisit",
 "다시 들렀어요!": "Revisited!",
+"다시 들렀어요 · ♥ 그대로": "Revisited · ♥ kept",
+"다시 들렀다": "Revisited",
+"80% 넘김": "80% cleared",
+"· 80% 넘김": "· 80% cleared",
+"넘김": "Cleared",
+"오늘 다시 들른 말": "Revisited today",
+"· 넘김": "· cleared",
+"다시 들를 곡": "To revisit",
+"한 번 더 들어 봐요": "Listen once more",
+"딱 맞아요": "Right on",
+"딸깍 12번에 맞춰 탭하면 이 장치 소리가 늦는 만큼 판정을 맞춰요": "Tap along to 12 clicks and we'll adjust timing for this device's sound delay",
+"번쩍 12번에 맞춰 탭하면 화면이 늦는 만큼 맞춰요": "Tap along to 12 flashes and we'll adjust for screen delay",
+"스피커 지연이 아주 커요": "Speaker delay is very large",
+"⏱ 지연 맞춤이 끝까지 닿았어요": "⏱ Delay fit reached its limit",
 "아직 안 만남": "Not met yet",
 "처음 만남": "First meeting",
 "장을 마치면": "when you finish the chapter",
@@ -2107,12 +2121,12 @@
 "⏱ Delay fit hit the limit ($1ms) · try sound calibration again"
 ],
 [
-"🎧 박이 (\\d+)ms (늦게|빨리) 들리는 것 같아요 · (.+)",
-"🎧 Beats seem $2 by $1ms · $3"
+"🎧 박이 (늦게|빨리) 들리는 것 같아요 · (.+)",
+"🎧 Beats seem $1 · $2"
 ],
 [
-"🎧 소리가 (늦게|빨리) 들려서 박을 ([+−-]?\\d+)ms 맞췄어요",
-"🎧 Sound is $1, so beats were shifted by $2ms"
+"🎧 소리가 (늦게|빨리) 들려서 박을 다시 맞췄어요",
+"🎧 Sound is $1, so beats were re-timed"
 ],
 [
 "(.+)ms",

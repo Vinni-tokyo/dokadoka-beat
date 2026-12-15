@@ -1512,7 +1512,7 @@ function faceDraw(dt,o){runEnsure();const s=S(),B=s.B,th=RUNTH(),tv=o.tv,tvb=tv+
   fpkDraw(tvb,PW&&live?pwn:null,B);
   if(FPLAY!==playing){FPLAY=playing;$('playv').classList.toggle('fplay',playing)}}
  const tg=ib>=0&&ib<3?1:0;if(+$('ftagM').style.opacity!==tg){$('ftagM').style.opacity=tg;$('ftagP').style.opacity=tg;$('ftagP').textContent=faceName(s)}
- const en=eb>=FS.endAt&&eb<FS.endAt+FS.endLen?1:0;if(en!==FEND){FEND=en;const e=$('fend');e.style.opacity=en;if(en){e.textContent=(s.__f1?'따라 말했다 ':TDY?'박을 맞췄다 ':'대화가 통했다 ')+FL.filter(x=>x>=2).length+'/'+FL.filter(x=>x!==-1).length;if(!RED&&!SHOT)[...$('flamps').children].forEach((d,i)=>d.animate([{filter:'brightness(2.2)',transform:'scale(1.4)'},{filter:'none',transform:'scale(1)'}],{duration:200,delay:i*40}))}}}
+ const en=eb>=FS.endAt&&eb<FS.endAt+FS.endLen?1:0;if(en!==FEND){FEND=en;const e=$('fend');e.style.opacity=en;if(en){e.textContent=beatsH();if(!RED&&!SHOT)[...$('flamps').children].forEach((d,i)=>d.animate([{filter:'brightness(2.2)',transform:'scale(1.4)'},{filter:'none',transform:'scale(1)'}],{duration:200,delay:i*40}))}}}
 // 말풍선(DOM #bubN): 말하는 사람 머리 위 · 3줄(일본어 / 발음 / 뜻 — 패드가 보여 주던 발음이 여기로) · 치기 마디에도 보임(90%) · 상대 말 = 파랑 · 내 말 = 크림 · 폭 200px 를 넘으면 글을 줄임
 function faceBub(call,resp,cur,f,fl,pSpk,s){const b=$('bubN'),on=(call||resp)&&cur>=0,pt=call?pSpk:s.turn==='partner',c=on?((call?fl:f).chunks[cur]||{}):{},say=resp&&s.__say&&(s.__say[s.pc]||[]).includes(cur),key=on?(pt?'P':'M')+(call?'c':'r')+s.pc+':'+cur+(say?'s':''):'';
  b.style.display=on?'block':'none';if(!on){b.dataset.c='';return}b.classList.toggle('partner',pt);b.classList.toggle('bigc',!!s.big_char&&/^\p{sc=Han}{1,2}$/u.test(c.text||''));b.classList.toggle('bgc',!!s.big_char);const op=resp?'0.9':'1';if(b.style.opacity!==op)b.style.opacity=op;
@@ -1768,7 +1768,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st70';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
+const DEV=/[?&]dev=1/.test(location.search),VER='st71';if(DEV)$('devlinks').style.display='contents';   // [12-05 UI 점검 ⑤]
 // ════════ 화면 글 영어(home.html 의 ui 설정 'en' · 점검 사진은 ?lang=en) ════════
 const UI_EN=/[?&]lang=en(&|$)/.test(location.search)||LS.get('dkbeat.set',{}).ui==='en',en=()=>UI_EN;
 // ════════ 곡(표현) ════════
@@ -2085,7 +2085,7 @@ const EPN=(()=>{const n=+(new URLSearchParams(location.search).get('ep')||0);ret
 function epRet(F){const n=notes.length||1;LS.set('dkbeat.ep.ret',{v:1,set:EPSET,ep:EPN,song:S().id,big:F.filter(x=>x===3).length,n:F.filter(x=>x>=2).length,of:F.filter(x=>x!==-1).length,mash:extraN>.5*n?1:0,reps:nReps(S()),at:Date.now()})}   // big = 활짝(그 문장 음표가 모두 GOOD 이상 = 등불 3) · n = 활짝+끄덕(「대화가 통했다」 수) · mash = 빈 자리 탭이 음표 수의 절반을 넘음
 if(EPN){const b=document.createElement('button');b.id='epGo';b.className='go rN';b.innerHTML='▶ 다음<small>이야기 이어 가기</small>';b.onclick=()=>{location.href='episode.html?set='+encodeURIComponent(EPSET)+'&ep='+EPN+'&at=end'};$('other').before(b);$('other').hidden=true}   /* 큰 단추는 윗줄 전체 · 「한 번 더」·「다른 표현」·「홈」은 아랫줄 그대로 */
 // [st65] 「오늘의 장면」 시제품(proto/today.html)에서 온 판(꼬리 from=today&song=<곡 id>): 목록 대신 「▶ 시작」 한 번(소리 풀기 = 이 탭) → 그 곡 한 판 · 결과 「▶ 다음」 자리 = 「▶ 오늘의 장면으로」 · 꼬리가 없으면 아무것도 안 함
-const TDY=(q=>q.get('from')==='today'&&!!q.get('song'))(new URLSearchParams(location.search));   /* [st70] 이 판의 끝 글·결과 「대화가 통했다」 → 「박을 맞췄다」(귀 칸 = 박 맞추기 · 일본어 실력 확인이 아님) */
+const TDY=(q=>q.get('from')==='today'&&!!q.get('song'))(new URLSearchParams(location.search));const beatsH=()=>'박을 맞췄다 '+((cnt.perfect|0)+(cnt.good|0))+'/'+((cnt.perfect|0)+(cnt.good|0)+(cnt.bad|0)+(cnt.miss|0));   /* [st71] 모든 판: 문장(마디) 수 「따라 말했다·대화가 통했다」 → 박 수(PERFECT+GOOD / 판정한 박) — 귀 판은 박 맞추기라 말한 것을 재지 않음 */   /* [st70] 이 판의 끝 글·결과 「대화가 통했다」 → 「박을 맞췄다」(귀 칸 = 박 맞추기 · 일본어 실력 확인이 아님) */
 if(TDY){const b=document.createElement('button');b.id='tdBack';b.className='go rN';b.style.fontSize='16px';b.textContent='▶ 오늘의 장면으로';   /* 19px 이면 390 폭에서 칸에 꽉 참(360 폭은 넘침) */b.onclick=()=>{location.href='proto/today.html'};$('other').before(b);$('other').hidden=true}
 function tdGate(){const s=S(),f=info(s),P=s.duo&&s.parts?s.parts:null,o=document.createElement('div');o.id='tdStart';o.className='ov on';o.style.cssText='flex-direction:column;align-items:center;justify-content:flex-end;padding:16px 16px calc(16px + env(safe-area-inset-bottom));gap:14px;text-align:center';
  o.innerHTML=`<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;max-width:488px;width:100%"><div style="font-size:14px;color:var(--sub)">오늘의 장면 · 대화 곡</div>${P?P.map(p=>`<div style="font-size:20px;line-height:1.35;color:#fff">${esc(p.jp)}</div>`).join(''):`<div style="font-size:20px;color:#fff">${f.chunks.map(c=>esc(c.text)).join('')}</div>`}<div style="font-size:15px;color:var(--gold)">${esc(f.m)}</div></div><button class="go" id="tdGo" style="width:100%;max-width:488px;min-height:96px;font-size:26px">▶ 시작</button>`;
@@ -2106,16 +2106,16 @@ let fitBuf=[],fitIds=[],fitRun=0,fitLog=[],ciTaps=[],ciDone=false,freeTs=[],extr
 //  조건: 그 마디에 MISS 있음 · 탭 수 ≤ 음표 수 + 2(연타 아님) · |s| 150~1000ms(한계를 넘으면 한계까지 + 안내) 하나로 모든 음표이 ±90ms 안 · 흩어짐 MAD ≤ 45ms → 두 마디 연속(s 차 ≤ 60ms)이면 A += s + 안내
 //  (자동 맞춤을 끈 사람은 안내만) · 판정·빈 탭 벌칙은 그대로(규칙 6-1)
 const SUM_HI=700,Ahi=l=>Math.max(FIT.hi,Math.round(SUM_HI-1000*l));   // 보정 합계(보고된 출력 지연 l + A) 상한: 앱 웹뷰가 블루투스 지연을 작게 알리면 A 400 한도로 480 을 못 잡았다 · 크게 알리는 기기는 예전 그대로 400
-let limSaid=false;function Acl(v,l){const h=Ahi(l);if((v>h||v<FIT.lo)&&playing&&!limSaid){limSaid=true;shint(`⏱ 지연 맞춤이 한계(${sgn(v>h?h:FIT.lo)}ms)에 닿았어요 · 소리 맞추기를 다시 해 보세요`)}return Math.round(Math.max(FIT.lo,Math.min(h,v)))}
+let limSaid=false;function Acl(v,l){const h=Ahi(l);if((v>h||v<FIT.lo)&&playing&&!limSaid){limSaid=true;shint(`⏱ 지연 맞춤이 끝까지 닿았어요 · 소리 맞추기를 다시 해 보세요`)}return Math.round(Math.max(FIT.lo,Math.min(h,v)))}
 let lateTs=[],lateC=0,lateRun=null;
 function lateCheck(tj){const s=S(),L=notes.filter(n=>n.c===lateC);if(!L.length){if(notes.some(n=>n.c>lateC))lateC++;return}
  const M=Math.min(1,s.P*s.B/2),t1=Math.max(...L.map(n=>n.te));if(tj<t1+M)return;lateC++;
  const a=V.A/1000,T=lateTs.map(x=>x-a).filter(t=>t>=L[0].t-M&&t<=t1+M),f=L.length>=2&&T.length&&T.length<=L.length+2&&L.some(n=>n.st==='miss')?lateFit(L,T):null;
  if(!f){lateRun=null;return}const r=f.s+a;if(lateRun===null||Math.abs(r-lateRun)>.06){lateRun=r;return}   // 탭은 「소리 시각」(A 를 빼기 전)으로 모아 둔다 — 마디 사이에 다른 맞춤이 A 를 옮겨도 두 번 더하지 않게
  const d=Math.round(((r+lateRun)/2-a)*1000);lateRun=null;
- if(!V.autoFit){shint(`🎧 박이 ${Math.abs(d)}ms ${d>0?'늦게':'빨리'} 들리는 것 같아요 · 소리 맞추기를 다시 해 보세요`);return}
+ if(!V.autoFit){shint(`🎧 박이 ${d>0?'늦게':'빨리'} 들리는 것 같아요 · 소리 맞추기를 다시 해 보세요`);return}
  const old=V.A;V.A=Acl(old+d,latP);V.Asrc='auto';fitBuf=[];fitIds=[];fitRun=0;flog(`치기 마디 두 번 모든 탭이 ${d}ms 한쪽(8분 하나 어긋남) → A ${old}→${V.A}`);saveFeel();devChip();
- if(V.A!==old&&!limSaid)shint(`🎧 소리가 ${d>0?'늦게':'빨리'} 들려서 박을 ${sgn(V.A-old)}ms 맞췄어요`)}
+ if(V.A!==old&&!limSaid)shint(`🎧 소리가 ${d>0?'늦게':'빨리'} 들려서 박을 다시 맞췄어요`)}
 function lateFit(L,T){const tol=2*FIT.maxMad/1000;let best=null;
  for(const t0 of T)for(const n0 of L){const s=t0-n0.t;if(Math.abs(s)<.15||Math.abs(s)>1)continue;
    const used=new Set(),es=[];for(const m of L){let k=-1,bd=tol;T.forEach((x,i)=>{const d=Math.abs(x-s-m.t);if(!used.has(i)&&d<=bd){bd=d;k=i}});if(k<0)break;used.add(k);es.push(T[k]-m.t)}
@@ -2281,7 +2281,7 @@ function ripple(x,y){if(faceOn()){faceRip(x,y);return}const r=document.createEle
 let bannerT=null;function banner(txt,fn){const b=$('banner');b.textContent=txt;b.style.display='block';b.onclick=()=>{b.style.display='none';fn&&fn()};clearTimeout(bannerT);bannerT=setTimeout(()=>b.style.display='none',6000)}
 // [R8 · G24] 소리 맞추기 안내는 지금 장치 프로필로
 const CALD={speaker:'폰 스피커 소리를 들으며 · 화면은 안 봐도 돼요',wired:'유선 이어폰을 낀 채로 · 화면은 안 봐도 돼요',bt:'블루투스 이어폰을 낀 채로 · 화면은 안 봐도 돼요'};
-let calAfter=false,calAt=-1e9;function askDevice(txt){if(performance.now()-calAt<20000)return;banner(txt,()=>{if(playing&&!paused){calAfter=true;banner('판이 끝나면 맞추기를 열게요')}else openCal('A',false)})}
+let calAfter=false,calAt=+LS.get('dkbeat.calAt',0)||0;function askDevice(txt){const d=Date.now()-calAt;if(d>=0&&d<20000)return;   /* [st71] 맞춘 시각(Date.now)을 저장 → 맞춘 직후 20초는 페이지가 바뀌어도(홈 ↔ 판) 띠 없음 */banner(txt,()=>{if(playing&&!paused){calAfter=true;banner('판이 끝나면 맞추기를 열게요')}else openCal('A',false)})}
 // 입력 연결: 패드·무대(놓친 엄지 보호) · 키(A·S·D·F·스페이스) · 자동 반복 무시
 function padDown(e){if(e.target.closest('button'))return;if(FCLS){e.stopPropagation();if(e.clientX<FS.lay.edge||e.clientX>innerWidth-FS.lay.edge)return}   /* 큰 무대: 화면 전체가 치는 곳 → 좌우 8px 에서 시작한 터치(쥔 손)는 안 셈 · 무대 칸의 옛 입력으로 번지지 않게 */e.preventDefault();const r=$('pad').getBoundingClientRect();press('p'+e.pointerId,e.clientX-r.left,e.clientY-r.top)}
 $('pad').addEventListener('pointerdown',padDown);['mean','lchunks','lcells'].forEach(id=>$(id).addEventListener('pointerdown',e=>{if(FCLS&&!FG.land)padDown(e)}));   /* 큰 무대 세로: 위 글 칸(뜻 줄·띠·박 칸)도 치는 곳 · 위 막대·등불 줄은 뺌 */['stage','sky','gnd'].forEach(id=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();const r=$('pad').getBoundingClientRect();press('p'+e.pointerId,r.width/2,r.height*.6)}));   // [12-03] 무대 위·아래 띠도 같은 입력
@@ -2305,20 +2305,21 @@ let cal=null,askedCal=false;
 function openCal(kind,thenStart){AC();actx.resume().then(()=>{if(playing)pauseSong();$('sheet').classList.remove('on');$('cal').classList.add('on');
  $('calT').textContent=kind==='A'?'🔊 딸깍 소리에 맞춰 탭':'👁 번쩍임에 맞춰 탭';
  $('calD').textContent=kind==='A'?CALD[prof]||CALD.bt:'소리 없음 · 화면이 번쩍일 때';
- $('calRes').innerHTML=prof==='bt'&&kind==='A'?'<span class="sub">블루투스는 보통 조금 늦게 들려요(0.2초쯤)</span>':'';
- $('calDots').innerHTML='<i></i>'.repeat(12);$('calSay').textContent='여기를 탭';
- const n=12,iv=.6,st=actx.currentTime+.8;cal={kind,n,iv,st,taps:[],then:thenStart,lat:lat()};   // lat 은 맞추기 시작 때 한 번 고정(12-02 검수 F)
- if(kind==='A')for(let i=0;i<n;i++)SFX.click(st+i*iv,i%4===0)})}
-function calTap(){if(!cal)return;const h=cal.kind==='A'?actx.currentTime-cal.lat-cal.st:actx.currentTime-cal.st,k=Math.round(h/cal.iv);vib(10);
+ $('calRes').innerHTML=`<span class="sub">${kind==='A'?'딸깍 12번에 맞춰 탭하면 이 장치 소리가 늦는 만큼 판정을 맞춰요':'번쩍 12번에 맞춰 탭하면 화면이 늦는 만큼 맞춰요'}</span>`+(prof==='bt'&&kind==='A'?'<br><span class="sub">블루투스는 보통 조금 늦게 들려요(0.2초쯤)</span>':'');   /* [st71] 시작 전 설명 한 줄(장치 글은 dkbeat.feel.cur 그대로 · 스피커·유선이면 블루투스 글 없음) */
+ $('calDots').innerHTML='<i></i>'.repeat(12);$('calSay').textContent='▶ 시작';
+ cal={kind,n:12,iv:.6,st:null,taps:[],then:thenStart,lat:0}})}   // [st71] 「▶ 시작」 한 번 누르면 딸깍 시작(전엔 열리고 0.8초 뒤 바로) · st=null = 아직 안 누름
+function calGo(){const c=cal;c.st=actx.currentTime+.6;c.lat=lat();$('calSay').textContent='여기를 탭';   // lat 은 맞추기 시작 때 한 번 고정(12-02 검수 F)
+ if(c.kind==='A')for(let i=0;i<c.n;i++)SFX.click(c.st+i*c.iv,i%4===0)}
+function calTap(){if(!cal)return;if(cal.st==null){calGo();return}const h=cal.kind==='A'?actx.currentTime-cal.lat-cal.st:actx.currentTime-cal.st,k=Math.round(h/cal.iv);vib(10);
  if(k<0||k>=cal.n)return;const d=h-k*cal.iv;if(Math.abs(d)<cal.iv/2)cal.taps.push(d);
  [...$('calDots').children].forEach((x,i)=>x.classList.toggle('on',i<cal.taps.length))}
-function calTick(){if(!cal)return;const h=actx.currentTime-cal.st,k=Math.floor(h/cal.iv);
+function calTick(){if(!cal||cal.st==null)return;const h=actx.currentTime-cal.st,k=Math.floor(h/cal.iv);
  if(cal.kind==='V'){const ph=h-k*cal.iv;$('calFlash').style.opacity=k>=0&&k<cal.n&&ph<.06?.9:0}
  if(h>cal.n*cal.iv+.3){const a=cal.taps.slice(-8).sort((x,y)=>x-y),c=cal;cal=null;
-   if(a.length>=4){const m=Math.round(med(a)*1000);if(c.kind==='A'){V.A=Math.max(FIT.lo,Math.min(Ahi(c.lat),m));V.Asrc='cal'}else V.Vv=m;try{V.lastOL=olMs()}catch(e){}calAt=performance.now();saveFeel();askedCal=true;   /* [st67] 맞춘 직후 「소리 장치가 바뀌었나요?」 띠가 바로 뜨던 것(검수 09): 기준 지연을 지금 값으로 · 20초 조용히 */
+   if(a.length>=4){const m=Math.round(med(a)*1000);if(c.kind==='A'){V.A=Math.max(FIT.lo,Math.min(Ahi(c.lat),m));V.Asrc='cal'}else V.Vv=m;try{V.lastOL=olMs()}catch(e){}calAt=Date.now();LS.set('dkbeat.calAt',calAt);saveFeel();askedCal=true;   /* [st67] 맞춘 직후 「소리 장치가 바뀌었나요?」 띠가 바로 뜨던 것(검수 09): 기준 지연을 지금 값으로 · 20초 조용히 */
     
      $('calRes').innerHTML=c.kind==='A'?`<b>이 ${prof==='speaker'?'스피커는':'이어폰은'} ${m>=0?(m/1000).toFixed(2)+'초 늦게 들려요':'시계보다 '+(-m/1000).toFixed(2)+'초 빨리 들려요(브라우저 보고 보정)'}</b><br>${m<0?'<span class="sub">브라우저 보고를 자동으로 바로잡았어요</span>':prof==='bt'?'<span class="sub">블루투스는 보통 조금 늦어요(0.2초쯤)</span>':''}`:`<b>눈 지연 ${m}ms</b>`;
-     if(c.kind==='A'&&V.A!==m)$('calRes').innerHTML+=`<br><b style="color:#e7a0b4">맞출 수 있는 끝(${(V.A/1000).toFixed(2)}초)에 닿았어요 · 이어폰 지연이 아주 커요</b>`;$('calSay').textContent=c.then?'▶ 탭하면 시작':'✓ 저장했어요 · 탭하면 닫기';calDone=c}
+     if(c.kind==='A'&&V.A!==m)$('calRes').innerHTML+=`<br><b style="color:#e7a0b4">맞출 수 있는 끝(${(V.A/1000).toFixed(2)}초)에 닿았어요 · ${prof==='speaker'?'스피커':'이어폰'} 지연이 아주 커요</b>`;$('calSay').textContent=c.then?'▶ 탭하면 시작':'✓ 저장했어요 · 탭하면 닫기';calDone=c}
    else{$('calRes').innerHTML='<b style="color:#e7a0b4">탭이 적어요 · 다시 맞춰 주세요</b>';$('calSay').textContent='탭하면 다시';calDone={retry:c}}
    devChip()}}
 let calDone=null;
@@ -2402,7 +2403,7 @@ function showResult(){const s=S(),f=info(s),tot=notes.length||1,acc=(cnt.perfect
  const trend=a2>a1+.1?'점점 좋아졌어요':a2<a1-.1?'뒤로 갈수록 흔들렸어요':'꾸준했어요';
  const colOf=x=>x>=.95?COL.perfect:x>=.7?COL.good:x>=.3?COL.bad:COL.miss;
  /* [12-03 v9 · G22 · E24] 곡별 최고 dkbeat.best.<id>: 점수가 더 높을 때만 갈아 씀 · 최고 콤보는 따로 최댓값 */
- const MR=MOVE&&MSC.n===notes&&MSC.rl.length?scFinal():null,mH=MR?`<div id="rmatch" style="text-align:center;font-size:${STG?12:15}px;line-height:1.4;margin:1px 0;color:${STG?'#bfb3d0':MR.r==='win'?'#ffe066':MR.r==='lose'?'#d9cfe6':'#ffffff'}">${en()?{win:'Win',lose:'Lose',draw:'Draw'}[MR.r]:{win:'승리',lose:'아쉽게 패배',draw:'비김'}[MR.r]} ${MR.m}–${MR.p}${MR.r==='win'&&MR.w?` · 得点! ${MR.w}`:''}</div>`:'';   /* [st56] 경기 결과 한 줄(패배도 빨간 큰 글씨 아님) · [st60] 여정 판(STG)은 작고 흐린 한 줄(주인공은 반복·별·하트) */
+ const MR=MOVE&&MSC.n===notes&&MSC.rl.length?scFinal():null,mH=MR?`<div id="rmatch" style="text-align:center;font-size:${STG?12:15}px;line-height:1.4;margin:1px 0;color:${STG?'#bfb3d0':MR.r==='win'?'#ffe066':MR.r==='lose'?'#d9cfe6':'#ffffff'}">${en()?{win:'Win',lose:'Listen once more ·',draw:'Draw'}[MR.r]:{win:'승리',lose:'한 번 더 들어 봐요 ·',draw:'비김'}[MR.r]} ${MR.m}–${MR.p}${MR.r==='win'&&MR.w?` · 得点! ${MR.w}`:''}</div>`:'';   /* [st56] 경기 결과 한 줄(패배도 빨간 큰 글씨 아님) · [st60] 여정 판(STG)은 작고 흐린 한 줄(주인공은 반복·별·하트) */
  if(MR&&!SHOT){const m=LS.get(SCC.key,{})||{};if(MR.r==='lose')m[s.id]=Date.now();else delete m[s.id];LS.set(SCC.key,m)}   // 진 곡만 한 칸(지친 상대)
  const CB=MOVE&&CRB&&CRB.seen?CRB:null,WB=MOVE&&WINB.n?WINB:null,scT=score+(CB?CB.pts:0)+(WB?WB.pts:0),K7=CB&&CRIT[CB.kind],bPart=[CB?`<span style="white-space:nowrap;${CB.hit?'':'opacity:.45'}">${K7.j}${CB.hit?` ${K7.r} ×${CB.hit} <b style="color:#ffe066;font-weight:normal">+${fmtN(CB.pts)}</b>`:' ×0'}</span>`:'',WB?`<span style="white-space:nowrap">得点 ×${WB.n} <b style="color:#ffe066;font-weight:normal">+${fmtN(WB.pts)}</b></span>`:''].filter(Boolean).join(' · '),bonH=CB||WB?`<div id="rbon" style="text-align:center;font-size:14px;line-height:1.5;margin:2px 0"><span style="color:var(--sub)${CB&&!CB.hit&&!WB?';opacity:.45':''}">${en()?'Bonus':'보너스'}</span> ${bPart}${scT>score?` · <span style="white-space:nowrap"><span style="color:var(--sub)">${en()?'Total':'총점'}</span> <b style="color:#fff;font-weight:normal">${fmtN(scT)}</b></span>`:''}</div>`:'';   /* [st52] move=1 보너스 칸 · 최고 기록은 총점 */
  const bk='dkbeat.best.'+s.id,prev=LS.get(bk,null),first=!prev||typeof prev.score!=='number',isNew=!first&&scT>prev.score,same=!first&&scT===prev.score;
@@ -2410,11 +2411,11 @@ function showResult(){const s=S(),f=info(s),tot=notes.length||1,acc=(cnt.perfect
  const D7=!!(s.duo&&s.parts&&s.parts.length>1);$('result').classList.add('r37');$('other').innerHTML='▶ '+(UI_EN?'Next':'다음')+'<small>'+(D7?'다른 곡':'다른 표현')+'</small>';$('other').hidden=!!EPN||TDY;   /* [st62] 결과 한 틀 = 대화 곡 결과(r37) 모양을 모든 한 곡 결과에 */   /* [st37] 대화 곡 묶음만 간추린 결과 화면(다른 묶음은 그대로) */
  if(D7){const ln=(p,me)=>`<div class="r7l${me?' me':''}"><span>${me?'나':'상대'}</span><div><div class="j">${(p.chunks_info||[]).map(c=>'<span>'+jpHTML(c)+'</span>').join(' ')||esc(p.jp)}</div><div class="k">${esc(p.ko_short||p.ko||'')}</div></div></div>`,Bp=s.parts.find(p=>p.speaker==='me')||s.parts[1],A=s.parts.find(p=>p!==Bp);
   const LV=s.__lv||0,LR=LV?dlvRes(s):null;if(LR&&LR.ok&&LV>dlvClr(s))LS.set('dkbeat.duo.clr.'+s.id,LV);
-  $('rwrap').innerHTML=`<div id="r7top"><div id="rstamp">${rk}</div>${LV?`<div id="rlv">${dlvStars(LV)} 단계 ${LV} · 활짝 ${LR.big}/${LR.of}${LR.ok?' · 성공':''}${LR.ok&&LV<5?`<br><button id="rnext">다음 단계 ★${LV+1} ▶</button>`:''}</div>`:''}${faceOn()&&FRES?`<div id="rface">${s.__f1?'따라 말했다':TDY?'박을 맞췄다':'대화가 통했다'} ${FRES.n}/${FRES.of}</div>`:''}${mH}<div class="rsc"><span id="rsN">0</span><span id="rsB">점</span><span id="rnew" class="${first?'first':''}"${first||isNew?'':' style="display:none"'}>${first?'첫 기록':'새 기록'}</span></div></div>${bonH}
+  $('rwrap').innerHTML=`<div id="r7top"><div id="rstamp">${rk}</div>${LV?`<div id="rlv">${dlvStars(LV)} 단계 ${LV} · 활짝 ${LR.big}/${LR.of}${LR.ok?' · 성공':''}${LR.ok&&LV<5?`<br><button id="rnext">다음 단계 ★${LV+1} ▶</button>`:''}</div>`:''}${faceOn()&&FRES?`<div id="rface">${beatsH()}</div>`:''}${mH}<div class="rsc"><span id="rsN">0</span><span id="rsB">점</span><span id="rnew" class="${first?'first':''}"${first||isNew?'':' style="display:none"'}>${first?'첫 기록':'새 기록'}</span></div></div>${bonH}
   <div class="rcard">${ln(A,0)}${ln(Bp,1)}</div>
   <div id="r7cnt">PERFECT ${cnt.perfect} · GOOD ${cnt.good} · BAD ${cnt.bad} · MISS ${cnt.miss}${skew?'<button id="rcal">🔊 다시 맞추기</button>':''}</div>`}
  else   /* [st62] 한 곡 결과 = 위 큰 한 줄(통했다 N/M · 없으면 ×반복) · 가운데 익힌 표현 · 판정 한 줄(점수·등급·콤보는 대화 곡 경기에서만) */
- $('rwrap').innerHTML=`<div id="rtop">${faceOn()&&FRES?`<div id="rface" class="rbl">${s.__f1?'따라 말했다':TDY?'박을 맞췄다':'대화가 통했다'} ${FRES.n}/${FRES.of}</div><div class="rsl">×${nReps(s)} 반복 · 오늘 <b>×${today()}</b></div>`:`<div><span id="rbig">×${nReps(s)}</span></div><div class="rsl">이번 판 듣고 쳤어요 · 오늘 <b>×${today()}</b></div>`}${mH}</div>
+ $('rwrap').innerHTML=`<div id="rtop">${faceOn()&&FRES?`<div id="rface" class="rbl">${beatsH()}</div><div class="rsl">×${nReps(s)} 반복 · 오늘 <b>×${today()}</b></div>`:`<div><span id="rbig">×${nReps(s)}</span></div><div class="rsl">이번 판 듣고 쳤어요 · 오늘 <b>×${today()}</b></div>`}${mH}</div>
  <div class="rcard"><div class="k">${esc(f.m)}</div><div class="j">${f.chunks.map(jpHTML).join(' ')}</div>${f.chunks.some(c=>c.ko_sound)?`<div class="s">${esc(f.chunks.map(c=>c.ko_sound||'').join(' '))}</div>`:''}</div>
  ${s.duo&&s.parts?`<div class="sub">💬 ${esc(s.parts[0].jp)} → ${esc(s.parts[1].jp)}<br>${esc(s.story_ko||'')}</div>`:''}
  <div id="r7cnt">PERFECT ${cnt.perfect} · GOOD ${cnt.good} · BAD ${cnt.bad} · MISS ${cnt.miss}${hcnt.tot?` · HOLD ${hcnt.ok}/${hcnt.tot}`:''}${skew?'<br><button id="rcal">🔊 다시 맞추기</button>':''}</div>`;
@@ -2479,7 +2480,7 @@ function themeFade(th){if(!th||th===theme)return;if(!RED){const c=document.creat
 function openInter(r){const n=STG.L.length,last=STG.i>=n,nx=last?null:SONGS[STG.L[STG.i]],story=SONGS[STG.L[0]].set_type==='story'&&!(STG.J&&STG.J.kind==='due'),acc=accOf(r);
  $('iTtl').textContent=STG.title||stTitle(STG.id);$('iNo').textContent=`${STG.i}/${n}곡`;$('iBar').innerHTML=barHTML(n,STG.i,-1);
  $('iReps').textContent='×0';[...$('iDist').children].forEach(e=>e.style.width='0');const rk=$('iRk');rk.innerHTML=`${rkOf(acc)} <small>맞힘 ${Math.round(acc*100)}%</small>`;rk.style.opacity=0;   // [12-05 UI 점검 ⑧] 등급 옆에 맞힘 비율
- $('iCnt').textContent=(r.jmsg?r.jmsg+' · ':'')+(MOVE&&MSC.n===notes&&MSC.rl.length?(M=>`${{win:'승리',lose:'패배',draw:'비김'}[M.r]} ${M.m}–${M.p} · `)(scFinal()):'')+`PERFECT ${r.p} · GOOD ${r.g} · BAD ${r.b} · MISS ${r.m}`+(scoreOn()?` · 최대 콤보 ${r.maxCombo}`:'');$('iCnt').style.opacity=0;   /* [st60] 경기 결과는 이 작은 줄 앞에 한 마디만(기록에는 안 남김) */
+ $('iCnt').textContent=(r.jmsg?r.jmsg+' · ':'')+(MOVE&&MSC.n===notes&&MSC.rl.length?(M=>`${{win:'승리 '+M.m+'–'+M.p,lose:'한 번 더 들어 봐요',draw:'비김 '+M.m+'–'+M.p}[M.r]} · `)(scFinal()):'')+`PERFECT ${r.p} · GOOD ${r.g} · BAD ${r.b} · MISS ${r.m}`+(scoreOn()?` · 최대 콤보 ${r.maxCombo}`:'');$('iCnt').style.opacity=0;   /* [st60] 경기 결과는 이 작은 줄 앞에 한 마디만(기록에는 안 남김) */
  if(nx){const f=info(nx),p=PH[nx.id]||{};$('iNx').textContent='다음 · '+(story?nx.order+'화':(STG.i+1)+'/'+n);$('iKo').textContent=f.m;$('iJp').textContent=nx.jp||f.chunks.map(c=>c.text).join('');
   $('iSnd').textContent=f.chunks.map(c=>c.ko_sound||'').join(' ').trim();$('iMemo').textContent=story&&!en()?String(p.story_line_ko||p.note_ko||'').replace(/^[^\s:：]{1,4}\s*[:：]\s*/,''):''}   // [관문② ⑤] 「처음:/중간:/끝:」 머리말 빼고 장면 한 줄만
  else{$('iNx').textContent='다음';$('iKo').textContent=STG.J&&STG.J.kind==='due'?'🏁 다시 들를 곳 끝':STG.J&&STG.J.kind!=='stage'?'📝 보스 점검 '+(STG.J.kind==='rboss'?10:8)+'문제':story?'🎧 이야기 전체 이어 듣기':'🏁 스테이지 결과';$('iJp').textContent=$('iSnd').textContent=$('iMemo').textContent=''}
@@ -2648,22 +2649,22 @@ const chIds=c=>{const o=[];jStages(c).forEach(id=>stSet(id).forEach(i=>{if(!o.in
 const memCh=c=>window.DKMem?DKMem.chapter(chIds(c)):null;
 // [st67] 도장 기준은 mem.js 등불 하나(검수 3): dk = 다른 날에도 통과(lamp 2) · lt = 80% 넘어 통과(lamp 1) · tr = 지나갔지만 못 넘음(기억 칸은 있는데 0 · 이번 판에서 지난 칸 · 여정에서 친 적 있음) · '' = 아직
 const stampOf=(id,past)=>{const M=window.DKMem,lp=M?M.lamp(id):0;return lp>=2?'dk':lp===1?'lt':past||(M&&M.get(id))||(J.sr[id]||{}).reps?'tr':''};
-function dueNow(){const M=window.DKMem;if(!M)return {L:[],min:0};const L=M.due().map(id=>SONGS.findIndex(x=>x.id===id)).filter(i=>i>=0);
- return {L,min:Math.max(1,Math.round(L.reduce((a,i)=>{const x=SONGS[i];return a+songLen(x)+4.5},0)/60))}}
+function dueNow(){const M=window.DKMem;if(!M)return {L:[]};const L=M.due().map(id=>SONGS.findIndex(x=>x.id===id)).filter(i=>i>=0);
+ return {L}}
 function memDay(){const M=window.DKMem;if(!M)return null;const t=new Date().toLocaleDateString('sv'),seen=new Set();let rev=0,ok=0,nw=0;   // 오늘 다시 떠올린 말(다른 날 넘었던 말을 오늘 다시 친 것) · 새로 만난 말(오늘 처음 넘음)
  for(const x of SONGS){if(seen.has(x.id))continue;seen.add(x.id);const e=M.get(x.id);if(!e)continue;if(e.first===t)nw++;const H=(e.hist||[]).filter(h=>h[0]===t&&h[1]>=1);if(H.length){rev++;if(H.some(h=>h[2]))ok++}}
  return {rev,ok,nw}}
-const memDayH=d=>d&&(d.rev||d.nw)?(d.rev?`오늘 다시 떠올린 말 <b>${d.ok}/${d.rev}</b>`:'')+(d.rev&&d.nw?' · ':'')+(d.nw?`새로 만난 말 <b>${d.nw}</b>`:''):'';
+const memDayH=d=>d&&(d.rev||d.nw)?(d.rev?`오늘 다시 들른 말 <b>${d.rev}</b> · 넘김 <b>${d.ok}</b>`:'')+(d.rev&&d.nw?' · ':'')+(d.nw?`새로 만난 말 <b>${d.nw}</b>`:''):'';
 function dueTag(r,after){if(!after)return `<span class="dtag">${lampH(window.DKMem?DKMem.lamp(r.id):0,true)}다시 들를 곳 · ♥ 그대로</span>`;
- const m=r.mem;return `<span class="dtag">${m&&m.up&&m.lit?lampH(2)+'등이 켜졌어요!':m&&m.up?lampH(1)+'등불이 켜졌어요':r.pass?lampH(m?Math.min(2,m.box):1)+'떠올렸어요 · ♥ 그대로':lampH(m?Math.min(2,m.box):0,true)+'내일 다시 만나요 · ♥ 그대로'}</span>`}
+ const m=r.mem;return `<span class="dtag">${r.pass?lampH(m?Math.min(2,m.box):1)+'다시 들렀어요 · ♥ 그대로':lampH(m?Math.min(2,m.box):0,true)+'내일 다시 만나요 · ♥ 그대로'}</span>`}
 function jDueStart(){const D=dueNow();if(!D.L.length){mToast('오늘 다시 들를 곳은 끝났어요');return false}
  const R=JRP=Object.assign(newRun('due',-1,null,1),{L:D.L});jlog({why:'start',kind:'due',ids:D.L.map(i=>SONGS[i].id)});jPlayRun(R);return true}
-function jDueEnd(){const R=STG.J,S2=STG.songs.filter(Boolean),ok=S2.filter(r=>r.pass).length,lit=S2.filter(r=>r.mem&&r.mem.up&&r.mem.lit).length,lp=S2.filter(r=>r.mem&&r.mem.up&&!r.mem.lit).length,M=window.DKMem,dd=memDayH(memDay()),T=M?M.today():null;JRP=null;jlog({why:'dueEnd',ok,n:S2.length});jSave();
+function jDueEnd(){const R=STG.J,S2=STG.songs.filter(Boolean),ok=S2.filter(r=>r.pass).length,M=window.DKMem,dd=memDayH(memDay()),T=M?M.today():null;JRP=null;jlog({why:'dueEnd',ok,n:S2.length});jSave();
  const t=jTarget(),rc=S2.reduce((a,r)=>a+(r.coin||0),0);
  $('bossEnd').innerHTML=`<div class="jw"><div class="hd"><b>↻ 다시 들를 곳</b><small>오늘 ${T?T.done:S2.length}/${T?T.max:5}곡</small></div>
  <span class="stamp" style="font-size:30px;line-height:44px;padding:0 16px;margin-top:16px">다시 들렀어요!</span><div class="rep" style="margin-top:18px">×${R.reps}<small>반복</small></div>
- <div class="lbl">떠올린 말 <b style="font-weight:normal;color:var(--gold)">${ok}/${S2.length}</b>${lit?` · 등 ${lit}개 켜짐`:''}${lp?` · 등불 ${lp}개`:''}</div>
- <div class="dl">${S2.map(r=>{const x=SONGS.find(y=>y.id===r.id),m=r.mem,st=m?Math.min(2,m.box):0;return `<div>${lampH(st,!r.pass)}<span>${esc(koS(x?info(x).m:r.id))}</span><small class="${r.pass?'on':''}">${m&&m.up&&m.lit?'켜짐!':m&&m.up?'등불':r.pass?'떠올림':'내일 다시'}</small></div>`}).join('')}</div>
+ <div class="lbl">다시 들렀다 <b style="font-weight:normal;color:var(--gold)">${S2.length}곡</b> · 80% 넘김 <b style="font-weight:normal;color:var(--gold)">${ok}곡</b></div>
+ <div class="dl">${S2.map(r=>{const x=SONGS.find(y=>y.id===r.id),m=r.mem,st=m?Math.min(2,m.box):0;return `<div>${lampH(st,!r.pass)}<span>${esc(koS(x?info(x).m:r.id))}</span><small class="${r.pass?'on':''}">${r.pass?'넘김':'내일 다시'}</small></div>`}).join('')}</div>
  <div class="lbl" style="font-size:14px;color:var(--sub)">다시 들를 곳은 ♥·별을 깎지 않아요${dd?'<br>'+dd:''}</div>
  <div class="coin" style="margin-top:10px;font-size:18px;padding:4px 12px;border-radius:10px;background:rgba(43,29,46,.8)"><i>♪</i>+${rc}</div></div>
  <div class="btnrow"><button class="go rN" id="beGo">▶ 다음<small>${t?'이어 가기':'지도'}</small></button><button id="beRe" class="rA"${dueNow().L.length?'':' hidden'}>다시</button><button id="beHome" class="rH" aria-label="홈">⌂</button></div>`;
@@ -2699,7 +2700,7 @@ function jMapUI(){const t=jTarget(),R=J.run;const M=window.DKMem;$('mStat').text
     단계 = 수첩 한 권(표지 = 이야기 제목) · 장 = 한 쪽 · 곡(표현) = 도장 한 칸(무늬 = 그 말 첫 두 글자) · 보스 = 쪽 끝 인장 「済」 · 종장 = 끝쪽
     도장: 표현 기억 lamp 2 = 진한 · lamp 1 = 연한 · 기억이 없어도 넘은 판·이번 판에서 지난 칸은 연한 · 노란 칸 하나 = 초록 단추가 칠 곡 · 보여 주는 꼴만(기록·진도 규칙 그대로) */
  const DU=dueNow(),dm=DU.L.length>0&&!(mSel&&mSel.user),dueS=new Set(M?M.due():[]);let NX=null;
- if(dm)NX={id:SONGS[DU.L[0]].id};
+ if(dm){if(t)NX=t.kind==='boss'?{ch:t.ch,k:'b'}:{ch:t.ch,k:t.k,j:R&&R.kind==='stage'&&R.set===t.set?R.i:0}}   /* [st71] 노란 ▶ = 홈 수첩(home.html jpageUI)과 같은 곡: 여정 다음 곡(지금 판의 run.i · 보스면 보스) — 복습이 있어도. 복습할 곡은 ▶ 로 덮지 않고 도장 위 하늘 점선(.dn · 홈 h71 #jpS i.dv 와 같은 뜻) */
  else if(mSel){const s=nodeState(mSel.ch,mSel.k);if(s!=='lock'){if(mSel.k==='b')NX={ch:mSel.ch,k:'b'};else{const id=jStages(mSel.ch)[mSel.k],run=s!=='done'&&R&&R.kind==='stage'&&R.set===id?R:null;NX={ch:mSel.ch,k:mSel.k,j:run?run.i:0}}}}
  const mk=x=>esc(String(x.jp||info(x).chunks.map(k=>k.text).join('')).replace(/[、。,.!?！？「」\s]/g,'').slice(0,2));
  let tot=0,got=0,h='';
@@ -2708,15 +2709,15 @@ function jMapUI(){const t=jTarget(),R=J.run;const M=window.DKMem;$('mStat').text
   L.forEach((id,k)=>{const sel=!dm&&mSel&&mSel.ch===c&&mSel.k===k,run=R&&R.kind==='stage'&&R.set===id?R:null,done=!!J.done[id];
    h+=`<button class="nbSg${sel?' sel':''}" data-c="${c}" data-k="${k}">${esc(stTitle(id))}${run&&run.quiz&&!done?' <small>⚑ 체크포인트</small>':''}</button><div class="nbSl">`;
    stSet(id).forEach((i,j)=>{const x=SONGS[i],past=done||(run&&j<run.i);let cl=stampOf(x.id,past);tot++;
-    const nx=!lk&&NX&&(NX.id?NX.id===x.id:NX.ch===c&&NX.k===k&&NX.j===j);if(nx)cl='nx';
-    h+=`<button class="nbS ${cl}${dueS.has(x.id)&&!nx?' dn':''}${run&&run.quiz&&j===run.cpI&&!done?' cp':''}" data-c="${c}" data-k="${k}" data-j="${j}" aria-label="${esc(koS(info(x).m))}">${nx?'▶':cl&&!lk?mk(x):''}</button>`});
+    const nx=!lk&&NX&&NX.ch===c&&NX.k===k&&NX.j===j,rv=!nx&&dueS.has(x.id);if(nx)cl='nx';
+    h+=`<button class="nbS ${cl}${rv?' dn':''}${run&&run.quiz&&j===run.cpI&&!done?' cp':''}" data-c="${c}" data-k="${k}" data-j="${j}" aria-label="${esc(koS(info(x).m))}">${nx?'▶':cl&&!lk?mk(x):''}</button>`});
    h+='</div>'});
   const bx=jBossX(c),bsel=!dm&&mSel&&mSel.ch===c&&mSel.k==='b',bnx=!lk&&NX&&NX.ch===c&&NX.k==='b';
   h+=`<button class="nbSg${bsel?' sel':''}" data-c="${c}" data-k="b">보스 곡 · ${esc(bx?bx.title_ko:'(음원 없음)')}</button><div class="nbSl"><button class="nbS boss ${bnx?'nx':dn?'dk':''}" data-c="${c}" data-k="b">${bnx?'▶':dn?'済':'👑'}</button><span class="nbBn">이 쪽 말 ${bx?bx.parts.length:0}개 이어 치기 + 점검</span>${dn?'<i class="nbSeal">済</i>':''}</div>`;
   h+='</div>'});
  {const C=JMAP.chapters.map((_,c)=>memCh(c)).filter(Boolean);got=C.reduce((a,q)=>a+q.met,0);if(C.length)tot=C.reduce((a,q)=>a+q.m,0)}   // [st67] 표지 「도장 n/m」 = 장 「할 말」 과 같은 DKMem.chapter(통과 1칸↑)
  const cov=`<div class="nbCov"><b>${esc(JMAP.rboss.title)}</b><span>${REG} 수첩 · ${NCH}쪽 + 마지막 이야기 · 도장 ${got}/${tot}</span><div class="bar"><i style="width:${Math.round(100*got/(tot||1))}%"></i></div></div>
- <div class="nbLeg"><span><i class="nbS"></i>아직</span><span><i class="nbS tr"></i>해 봄</span><span><i class="nbS lt"></i>통과</span><span><i class="nbS dk"></i>다음 날에도 됨</span><span><i class="nbS nx"></i>다음</span></div>`;
+ <div class="nbLeg"><span><i class="nbS"></i>아직</span><span><i class="nbS tr"></i>해 봄</span><span><i class="nbS lt"></i>통과</span><span><i class="nbS dk"></i>다음 날에도 됨</span><span><i class="nbS nx"></i>다음</span>${dueS.size?'<span><i class="nbS lt dn"></i>다시 들를 곡</span>':''}</div>`;
  const box=$('mList');box.innerHTML=cov+h+`<div class="nbPg lk nbEnd"><h4><em>끝쪽</em><span>이야기 · ${esc(JMAP.rboss.title)}</span></h4><div class="nbCd">${NCH}쪽을 다 찍으면 열려요 · ${JMAP.rboss.n}곡 이어 치기 · 다음 단계에서 열려요</div></div>`;
  box.onclick=e=>{const q=e.target.closest('[data-sg],.nbSg,.nbS[data-c],.nbEnd');if(!q)return;
   if(q.dataset.sg!=null){jSignOpen(+q.dataset.sg);return}
@@ -2728,7 +2729,7 @@ function jMapUI(){const t=jTarget(),R=J.run;const M=window.DKMem;$('mStat').text
  const g=$('mGo');let a='',b='';g.dataset.due=dm?1:'';g.dataset.reg='';
  {const e=$('mShop');e.style.display=DU.L.length?'':'none';e.classList.toggle('due',DU.L.length>0);e.innerHTML=DU.L.length?`${lampH(1,true)}<span>${DU.L.length}곡</span>`:'🛒 곧';e.setAttribute('aria-label',DU.L.length?`다시 들를 곳 ${DU.L.length}곡`:'가게 · 곧')}   // [개인 여정 W-P2] 가게 칸 = 「다시 들를 곳 ○곡」 칩(0곡이면 「🛒 곧」 그대로)
  if(dm){a='▶ 다시 들를 곳부터';const t=jTarget(),R0=t&&t.kind==='stage'&&R&&R.kind==='stage'&&R.set===t.set&&R.i>0?R:null;g.disabled=false;
-  b=`${DU.L.length}곡 · 약 ${DU.min}분`+(t?` → ${t.kind==='boss'?`장 ${t.ch+1} 보스`:esc(stTitle(t.set))+(R0?` ${R0.i+1}/${stSet(t.set).length}곡부터`:'')} · ♥ ${J.heart}`:'')}
+  b=`${DU.L.length}곡 · 약 ${Math.max(1,Math.round(DU.L.length*1.1))}분`   /* [st71] 홈 h71 과 같은 셈(곡 수 × 1.1분 반올림 · 1곡 = 약 1분) */+(t?` → ${t.kind==='boss'?`장 ${t.ch+1} 보스`:esc(stTitle(t.set))+(R0?` ${R0.i+1}/${stSet(t.set).length}곡부터`:'')} · ♥ ${J.heart}`:'')}
  else if(!mSel){const nr=REGIONS[REGIONS.indexOf(REG)+1];if(J.chapter>=NCH&&nr&&JMAPS[nr]){a=`▶ ${nr} 여정으로`;b=`${REG} 장 모두 통과!`;g.disabled=false;g.dataset.reg=nr}else{a=J.chapter>=NCH?`${REG} 장 모두 통과!`:'▶ 시작';g.disabled=true}}   // [여정 N4~N1] 다 넘었으면 큰 버튼 = 다음 지역
  else{const c=mSel.ch,k=mSel.k,s=nodeState(c,k);g.disabled=s==='lock';
   if(k==='b'){a=s==='done'?'▶ 보스 다시 · ♥3':'▶ 보스 도전';b=`장 ${c+1} 보스 곡 · ${jBossX(c)?jBossX(c).title_ko:''} · ♥ ${s==='done'?3:J.heart}`}
@@ -2779,7 +2780,7 @@ function jInterUI(r,u){const R=STG.J,I=IT;if(!R||!r||r.pass==null)return;
  if(u>=600&&!I.jp){I.jp=1;$('iPg').style.opacity=1;const c=$('iCoin');c.style.opacity=1;if(!RED)c.animate([{transform:'scale(0)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:180});
   if(due){$('iHs').innerHTML=dueTag(r,1);if(!SHOT&&actx&&r.pass)tone(actx.currentTime,2637,.03,.1*V.sfxVol,'square',3951)}else{$('iHs').innerHTML=heartsHTML(r.hp);if(!r.pass){const m=$('iMinus');m.style.display='block';if(!RED)m.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:200,fill:'forwards'});
    if(!SHOT&&actx){tone(actx.currentTime,660,.08,.2*V.sfxVol,'square');tone(actx.currentTime+.09,440,.12,.2*V.sfxVol,'square');vib(r.hp<=0?[15,60,15]:20)}}
-  else if(!SHOT&&actx)tone(actx.currentTime,2637,.03,.1*V.sfxVol,'square',3951)}}   /* 다시 들를 곳: ♥ 줄 대신 「다시 들를 곳 · ♥ 그대로」 → 600ms 에 등 결과(켜짐·등불·내일 다시) · ♥−1 표시·내림 소리 없음 */
+  else if(!SHOT&&actx)tone(actx.currentTime,2637,.03,.1*V.sfxVol,'square',3951)}}   /* 다시 들를 곳: ♥ 줄 대신 「다시 들를 곳 · ♥ 그대로」 → 600ms 에 결과(다시 들렀어요 · 내일 다시 · [st71] 같은 곡 다시 하기라 「떠올림·켜짐」 말은 안 씀) · ♥−1 표시·내림 소리 없음 */
  if(r.after==='quiz'&&u>=1200&&!SHOT){IT=null;openQuiz('mid');return true}
  if(r.after==='h0'&&u>=1800&&!SHOT){IT=null;jH0();return true}}
 function jInterOpen(r){const R=STG.J,on=!!(R&&r.pass!=null);$('inter').classList.toggle('jr',on);$('iMinus').style.display='none';$('iVerd').style.opacity=0;$('iPg').style.opacity=0;$('iCoin').style.opacity=0;if(!on)return;
@@ -3162,7 +3163,7 @@ function prChange(){const s=S();if(!s||!s.prac)return;if(!playing){SONGS[si]=prS
  s.segs.length=cut;for(let i=0;i<3;i++)s.segs.push(prRally(s,cut+i));prNotes(s,cut);prDeco(s,cut)}
 function prJudge(n,j,t){if(!S()||!S().prac)return;const E=en(),e=prErr(),d=Math.round((t-n.t)*1000);   // 오차 숫자(+ 늦게 · − 일찍 · 불꽃볼 = 떼는 때) · 최근 10타
  PRC.errs.push({j,d:j==='miss'?null:d});if(WU){const g=S().segs[n.c],ok=j==='perfect'||j==='good';if(g&&g.prk==='n'&&n.type==='tap')wuEv('n',ok);if(g&&g.prk==='fire'&&n.type==='hold')wuEv('fire',ok)}if(PRC.errs.length>10)PRC.errs.shift();
- if(j==='miss'){e.textContent='';}else e.textContent=d===0?'±0ms':d>0?`+${d}ms ${E?'late':'늦게'}`:`−${-d}ms ${E?'early':'일찍'}`;e.style.color=j==='perfect'?'#ffe066':j==='good'?'#9be7ff':'#e7a0b4';e.dataset.t=fxT;prStats()}
+ if(j==='miss'){e.textContent='';}else e.textContent=WU?(j==='perfect'?(E?'Right on':'딱 맞아요'):d>0?(E?'late':'늦게'):(E?'early':'일찍')):d===0?'±0ms':d>0?`+${d}ms ${E?'late':'늦게'}`:`−${-d}ms ${E?'early':'일찍'}`;e.style.color=j==='perfect'?'#ffe066':j==='good'?'#9be7ff':'#e7a0b4';e.dataset.t=fxT;prStats()}
 function prErr(){let e=$('prErr');if(!e){e=document.createElement('div');e.id='prErr';$('stage').appendChild(e)}return e}
 function prStats(){if(WU){const m=$('mean'),E=en();m.textContent=WU.done?(E?'Warm-up done!':'손 풀기 끝!')+(WUQ==='go'?(E?' Off you go →':' 이제 여정으로 →'):''):'●'.repeat(WU.ok)+'○'.repeat(3-WU.ok)+' '+WUS[WU.st].t[E?1:0];fitLane();return}const L=PRC.errs,h=L.filter(x=>x.d!=null),av=h.length?Math.round(h.reduce((a,x)=>a+x.d,0)/h.length):null,pf=L.filter(x=>x.j==='perfect').length,E=en(),m=$('mean');
  m.textContent=L.length?`${E?'Last 10':'최근 10타'} ${E?'avg':'평균'} ${av==null?'-':(av>0?'+':av<0?'−':'±')+Math.abs(av)+'ms'} · PERFECT ${pf}/${L.length}`:(E?'Pick balls below · tap to hit':'아래에서 공을 고르고 · 박에 맞춰 치기');fitLane()}
