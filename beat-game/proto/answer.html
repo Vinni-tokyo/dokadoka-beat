@@ -195,6 +195,8 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=(rnd()*(i+1))|0;[a[i],a[
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+/* 홈 「오늘 반복 수」(12-16): stage.html addToday 와 같은 칸 dkbeat.reps.<폰 날짜 YYYY-MM-DD> = 숫자(JSON) 에 더함 · 0 이면 안 씀 · 판(o)마다 한 번 · 저장이 막혀도 판은 돔 */
+function addHomeReps(o,n){n=n|0;if(!o||o.homeReps||n<=0)return;o.homeReps=n;try{const k='dkbeat.reps.'+new Date().toLocaleDateString('sv'),v=+JSON.parse(localStorage.getItem(k)||'0')||0;localStorage.setItem(k,JSON.stringify(v+n))}catch(e){}}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 // 지연 보정 A(ms): 본편이 이 기기에 저장해 둔 값을 읽기만(없으면 0)
 const LAT=(()=>{const p=lsGet('dkbeat.feel.cur','bt'),v=lsGet('dkbeat.feel.'+p,null);return v&&typeof v.A==='number'?v.A/1000:0})();
@@ -317,7 +319,7 @@ function resShow(h,foot,repsN){const r=$('res');
  r.classList.add('on');r.querySelector('.body').scrollTop=0;
  r.querySelectorAll('.row .pbtn').forEach(b=>b.onclick=()=>{const p=BY[b.dataset.id];getBuf(p.src).then(buf=>{const t=ac.currentTime+.05;seg(buf,p.q.cl[0],p.q.cl[1],t,.015);seg(buf,p.a.cl[0],p.a.cl[1],t+(p.q.cl[1]-p.q.cl[0])+.35,.015)})});
  $('rHome').onclick=goHome;takAll(r);window.__ans.done=true}
-function finish(){const o=lsGet(LS_KEY,{});o.v=1;o.st=o.st||{};o.day=o.day||{};const d=today(),dd=o.day[d]=o.day[d]||{games:0,wins:0,points:0,ok:0};
+function finish(){addHomeReps(G,G.log.filter(l=>l.ok).length);const o=lsGet(LS_KEY,{});o.v=1;o.st=o.st||{};o.day=o.day||{};const d=today(),dd=o.day[d]=o.day[d]||{games:0,wins:0,points:0,ok:0};
  const prevMiss=new Set(Object.keys(o.st).filter(k=>o.st[k].lastFirst===false));
  const prevOk=new Set(Object.keys(o.st).filter(k=>o.st[k].dark));   // 아침 확인에서 맞힌 말 → 진한 호(BRAND §3-4)
  G.log.forEach(l=>{const s=o.st[l.id]=o.st[l.id]||{ok:0,ng:0,firstOk:0,firstNg:0};if(l.ok)s.ok++;else s.ng++;if(l.first){if(l.ok)s.firstOk++;else s.firstNg++;s.lastFirst=l.ok}s.last=d});
@@ -347,7 +349,7 @@ function finish(){const o=lsGet(LS_KEY,{});o.v=1;o.st=o.st||{};o.day=o.day||{};c
  if(tail)$('tail').onclick=()=>{$('res').classList.remove('on');newMini(tail)}}
 // 놓친 말 다시 치기(점수 규칙 없이 그 말들만 한 번씩 · 기록의 「첫 서브」에는 안 씀)
 function newMini(ids){G={mini:true,queue:ids.slice(),qi:0,me:0,op:0,log:[],first:{},beat:{p:0,g:0,m:0},over:false,base:G?G.base+G.me:0};setScore();Pn=null;P=makePoint(ac.currentTime+.3);startPoint(P)}
-function finishMini(){const ok=G.log.filter(l=>l.ok).length,n=G.log.length,okSet=new Set(G.log.filter(l=>l.ok).map(l=>l.id));
+function finishMini(){addHomeReps(G,G.log.filter(l=>l.ok).length);const ok=G.log.filter(l=>l.ok).length,n=G.log.length,okSet=new Set(G.log.filter(l=>l.ok).map(l=>l.id));
  const st0=lsGet(LS_KEY,{}).st||{},prevOk=new Set(Object.keys(st0).filter(k=>st0[k].dark));
  const h='<div class="head"><b>'+(ok===n?t('이번엔 다 알아들었어요!','Got them all this time!'):t('한 번 더 들어 봐요','Listen once more'))+'</b></div>'+
   '<div class="hero"><b>'+ok+'/'+n+'</b><span>'+t('놓친 말<br>다시 알아들음','missed phrases<br>caught now')+'</span></div>'+
@@ -483,7 +485,7 @@ addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key.toLowerCase();
 // ═════════ 아침 확인(mode=morning · day_loop 3절): 어제 장면 말 중 대답 랠리 곡이 있는 것만 첫 서브 한 번씩 · 승패 없음 ═════════
 function newMorning(){const sc=Q.get('scene')||'konbini',ids=(SCENE_IDS[sc]||SCENE_IDS.konbini).filter(id=>BY[id]);
  G={morning:true,scene:sc,queue:shuffle(ids.slice()),qi:0,me:0,op:0,log:[],first:{},beat:{p:0,g:0,m:0},over:false,base:0};setScore();P=null;Pn=null;P=makePoint(ac.currentTime+.3);startPoint(P)}
-function finishMorning(){const o=lsGet(LS_KEY,{});o.v=1;o.st=o.st||{};o.morning=o.morning||{};const d=today();
+function finishMorning(){addHomeReps(G,G.log.filter(l=>l.ok).length);const o=lsGet(LS_KEY,{});o.v=1;o.st=o.st||{};o.morning=o.morning||{};const d=today();
  const okIds=G.log.filter(l=>l.ok).map(l=>l.id),missIds=G.log.filter(l=>!l.ok).map(l=>l.id);
  const firstToday=!o.morning[d];if(firstToday)o.morning[d]={ok:okIds,miss:missIds};   // 그날 첫 아침 확인만 남김(차가운 첫 반응)
  okIds.forEach(id=>{const s=o.st[id]=o.st[id]||{ok:0,ng:0,firstOk:0,firstNg:0};s.dark=d});   // 맞힌 말 → 진한 도장

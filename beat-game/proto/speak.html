@@ -219,6 +219,8 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 // 오늘 기록 dkbeat.proto.speak: {"<날짜>":{n, songs:{"<곡id>":{said,total,pass,best,plays}}}} · 옛 꼴 {"<날짜>":수} 는 n 으로 읽는다
 const SPK='dkbeat.proto.speak';
+/* 홈 「오늘 반복 수」(12-16): stage.html addToday 와 같은 칸 dkbeat.reps.<폰 날짜 YYYY-MM-DD> = 숫자(JSON) 에 더함 · 0 이면 안 씀 · 판(o)마다 한 번 · 저장이 막혀도 판은 돔 */
+function addHomeReps(o,n){n=n|0;if(!o||o.homeReps||n<=0)return;o.homeReps=n;try{const k='dkbeat.reps.'+new Date().toLocaleDateString('sv'),v=+JSON.parse(localStorage.getItem(k)||'0')||0;localStorage.setItem(k,JSON.stringify(v+n))}catch(e){}}
 function dayRec(o,d){const v=o&&o[d];return typeof v==='number'?{n:v,songs:{}}:v&&typeof v==='object'?{n:+v.n||0,songs:v.songs||{}}:{n:0,songs:{}}}
 const todayN=()=>dayRec(LS.get(SPK,{}),dayKey()).n;
 function saveRun(id,said,total,pass){const o=LS.get(SPK,{})||{},d=dayKey(),r=dayRec(o,d),p=r.songs[id]||{};
@@ -533,7 +535,7 @@ function stamp(txt,q,o){o=o||{};const S=o.size||40,r=S/2-S*.09,w=Math.max(2,Math
 async function finish(){if(!G||!G.on)return;
  if(G.mode==='mic'){await wait(400);pollMic();for(const ch of G.chunks)if(!ch.fin&&ch.st!=null)finChunk(ch)}
  stopSong();closeMic();const r=G,s=r.s,tot=r.chunks.length,need=Math.ceil(tot*J.pass),pass=r.mode==='mic'&&r.said>=need,done=r.chunks.filter(c=>c.fin);
- if(r.mode==='mic')saveRun(s.id,r.said,tot,pass);showToday();   /* 손 탭 판은 「말한 수」·곡 기록에 안 넣음(말했는지 모름) */
+ if(r.mode==='mic'){saveRun(s.id,r.said,tot,pass);addHomeReps(r,r.said)}showToday();   /* 손 탭 판은 「말한 수」·곡 기록에 안 넣음(말했는지 모름) */
  const n=done.length||1,hit=r.cnt.P+r.cnt.G,mean=r.dn?r.dsum/r.dn:0,sc=SCENES[Q.get('scene')];
  $('rHead').innerHTML=r.mode!=='mic'?'손으로 쳤어요 <small>· 친 수 '+r.said+'</small>':'소리 내어 따라 하기 <small>· 소리 낸 수 '+r.said+'</small>';   // 검수 12-12 두 번째: 다른 문장·거꾸로 튼 말·영어도 「말함」이 됨(무슨 말인지 안 잼) → 「말했다」「입(말할 수 있음)」이라 주장하지 않고 「소리 내어 함」으로 낮춤
  $('rSaid').textContent=r.said;$('rTot').textContent='/'+tot;$('rHeroL').innerHTML=r.mode==='mic'?'박에 맞춰<br>소리 낸 덩어리':'친 덩어리<br>(마이크 없이)';

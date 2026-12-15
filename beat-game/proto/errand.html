@@ -310,6 +310,8 @@ function makeSpec(id,st,regIds){const od=O[id];
  return {mode:s.mode,tiles:shuffle(keep.concat(rest)),ans:s.ans,btn:s.btn}}
 const meanOf=k=>{const id=PID[k],e=EN&&id&&ENM[id];return e?e.replace(/\s*\([^)]*\)\s*$/,''):(EN&&L[k].en)||L[k].ko};
 const PID={k01:'ja-n5-sit-konbini-01',k02:'ja-n5-sit-konbini-02',k03:'ja-n5-sit-konbini-03',k04:'ja-n5-sit-konbini-04',k05:'ja-n5-sit-konbini-05',k06:'ja-n5-sit-konbini-06',k07:'ja-n5-sit-konbini-07',k08:'ja-n5-sit-konbini-08',k09:'errand-konbini-tonight'};   /* k09 = 임시 id(표현 은행에 아직 없음) */   /* 주문 → 표현 id(phrases) */
+/* 홈 「오늘 반복 수」(12-16): stage.html addToday 와 같은 칸 dkbeat.reps.<폰 날짜 YYYY-MM-DD> = 숫자(JSON) 에 더함 · 0 이면 안 씀 · 판(o)마다 한 번 · 저장이 막혀도 판은 돔 */
+function addHomeReps(o,n){n=n|0;if(!o||o.homeReps||n<=0)return;o.homeReps=n;try{const k='dkbeat.reps.'+new Date().toLocaleDateString('sv'),v=+JSON.parse(localStorage.getItem(k)||'0')||0;localStorage.setItem(k,JSON.stringify(v+n))}catch(e){}}
 function today(){const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
 const POOL={1:['k05','k01','k08','k02','k03','k04','k06'],2:['k05','k01','k08','k02','k03','k04','k06','k07','k09']};
 const ROLES=['neighbor','senpai','teacher','guide','barista','doctor','ekiin','ramen'];   // 손님 옷(scene_art 역할 · 여자 머리 = 목소리)
@@ -463,7 +465,8 @@ function stamp(txt,q,o){o=o||{};const S=o.size||40,r=S/2-S*0.09,w=Math.max(2,Mat
  return h+'</svg>'}
 
 const FROM_TODAY=QS.get('from')==='today';
-function showResult(){const p=PL,st=p.st,R=p.res,first=R.filter(q=>q.stars===3).length,heard=R.filter(q=>!q.hint).length,hints=R.filter(q=>q.hint).length,stars=R.reduce((a,q)=>a+q.stars,0);
+function showResult(){addHomeReps(PL,PL.res.filter(q=>q.stars>=2).length);   /* 맞게 건넨 주문 = 내 손으로 맞힘(★3 한 번에 · ★2 다시 듣고) · 힌트·정답 보여 줌(★1)은 뺌 */
+const p=PL,st=p.st,R=p.res,first=R.filter(q=>q.stars===3).length,heard=R.filter(q=>!q.hint).length,hints=R.filter(q=>q.hint).length,stars=R.reduce((a,q)=>a+q.stars,0);
  const win=first>=5;$('play').hidden=true;$('res').hidden=false;stopVoice();
  $('rTtl').textContent=t('손 · 심부름 · 편의점 '+(st===1?'1단계':'2단계'),'Hand · Errand · Konbini L'+st);$('rReps').innerHTML='×'+p.heard+'<small>'+t('들음','heard')+'</small>';
  $('rHead').textContent=win?t('점장 칭찬!','The manager is proud!'):t('오늘 가게 일 끝','Shift over');
