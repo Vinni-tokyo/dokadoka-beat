@@ -135,6 +135,11 @@ module.exports = [
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
     pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true },
+  // 한국어 학습 시제품(일본인·영어권 · 12-16 · ml.html 엔진 그대로 · 한국어 6곡 고정 · 화면 글 일본어 / lang=en 영어) — 홈에 안 이음 · 서비스 워커 줄 없음 · 저장 칸 dkbeat.koproto.*
+  ...[['ko_ja', ''], ['ko_en', 'lang=en']].map(([name, tail]) => ({ name, file: 'beat-game/proto/ko.html', tail, game: true,
+    pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
+    board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
+    pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true })),
   { name: 'feel_lab', file: 'beat-game/lab/feel_lab.html', game: false, sw: true },
   { name: 'talk',     file: 'beat-game/talk.html',     game: false, sw: true,   // 💬 말 리듬(챈트 c8 세션 · 정식 판 12-04) — ?shot= 은 소리 없이 가짜 시각 · 저장 안 씀 · pwa.js 줄 들어옴(6fd51dd)
     shots: [['pick', '#pick'], ['play', '#play'], ['res', '#res']].map(([q, root]) => ({ q, root, on: root + '.on' + (q === 'pick' ? ' .song' : '') })) },   // SHOT_READY 가 없어 장면 화면에 .on 이 붙을 때까지 기다림(요청: SHOT_READY)
