@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>도카도카 비트 · 학습 과정 시제품</title>
+<link href="../fonts/dotgothic16.css" rel="stylesheet">
+<style>
+/* 학습 과정 시제품(12-16 · 앱 세션) — 기획서 dokadoka-beat-docs/beat_ux/LEARNING_PROCESS_PLAN_2026-12-16.md
+   ① 한 마디 판 · ② 하루 · ③ 며칠 을 편의점 장면 문장으로 보여 준다.
+   기존 게임은 화면 안 틀(iframe)로 그대로 띄운다(게임 파일 수정 0). 새 활동 「조각 맞추기」만 이 파일 안에 있다.
+   진행은 dkbeat.lab.process 에만 적는다(다른 저장 열쇠는 게임이 스스로 쓰는 것뿐). */
+:root{--night:#1d1624;--panel:#3a2e42;--panel2:#4a3b52;--text:#fff4e0;--sub:#cbb8d6;--dim:#8f8299;
+ --paper:#f3e4c4;--edge:#e6d2a8;--rule:#b89c6e;--ink:#2b1d2e;--psub:#5a4436;--seal:#c8473a;--gold:#f2c94c;--go:#3f7a4a;--sky:#7fc4ea;
+ --font:"DotGothic16",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--night);color:var(--text);font-family:var(--font)}
+button{font-family:inherit;cursor:pointer;border:0}
+#app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+header{padding:12px 14px 0}
+header h1{font-size:17px;font-weight:normal}
+header p{font-size:12px;color:var(--sub);margin-top:2px}
+#tabs{display:flex;gap:6px;padding:10px 14px}
+#tabs button{flex:1;height:48px;border-radius:12px;background:var(--panel);color:var(--sub);font-size:15px}
+#tabs button.on{background:var(--paper);color:var(--ink)}
+main{flex:1;padding:0 14px 24px}
+.pg{display:none}.pg.on{display:block}
+.card{background:var(--paper);color:var(--ink);border-radius:4px 12px 12px 4px;padding:14px;margin-bottom:10px;box-shadow:inset 6px 0 0 var(--edge)}
+.card h2{font-size:15px;font-weight:normal;color:var(--psub);margin-bottom:6px}
+.ja{font-size:22px}.ko{font-size:15px;color:var(--psub);margin-top:2px}
+.pick{display:flex;gap:6px;margin-bottom:10px}
+.pick button{flex:1;min-height:48px;border-radius:10px;background:var(--panel);color:var(--sub);font-size:13px;padding:4px}
+.pick button.on{background:var(--gold);color:var(--ink)}
+.step{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:12px;padding:10px 12px;margin-bottom:8px;min-height:60px}
+.step i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.step .t{flex:1}.step .t b{font-weight:normal;font-size:15px;display:block}.step .t small{font-size:12px;color:var(--sub)}
+.step .g{font-size:11px;color:var(--gold);display:block;margin-top:2px}
+.step em{font-style:normal;font-size:12px;color:var(--dim);flex:none}
+.step.now{outline:2px solid var(--gold)}
+.step.done i{background:var(--seal);color:#fff}
+.step.done{opacity:.75}
+.go{display:block;width:100%;height:64px;border-radius:14px;background:var(--go);color:#fff;font-size:19px;margin:12px 0 6px}
+.btn{height:48px;border-radius:12px;background:var(--panel2);color:var(--text);font-size:14px;padding:0 14px}
+.note{font-size:12px;color:var(--dim);line-height:1.5;margin:6px 2px}
+.dots{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--psub)}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--rule);display:inline-block}
+.dot.f{background:var(--seal);border-color:var(--seal)}
+.dot.n{border-color:var(--gold);box-shadow:0 0 0 2px rgba(242,201,76,.35)}
+.dots span.l{margin:0 4px 0 6px}
+.stamp{display:inline-block;border:3px solid var(--seal);color:var(--seal);border-radius:8px;padding:2px 8px;font-size:13px;transform:rotate(-6deg)}
+.stamp.light{opacity:.45}
+/* 판 틀 */
+#ov{position:fixed;inset:0;background:var(--night);display:none;flex-direction:column;z-index:10}
+#ov.on{display:flex}
+#ovTop{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--panel)}
+#ovTop b{flex:1;font-weight:normal;font-size:14px}
+#ovTop small{display:block;font-size:11px;color:var(--gold)}
+#ovBody{flex:1;position:relative;overflow:auto}
+#ovBody iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+#ovBot{display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--panel)}
+#ovBot .go{margin:0;height:56px;font-size:17px;flex:1}
+/* 조각 맞추기 */
+.inl{padding:16px 14px;max-width:480px;margin:0 auto}
+.slots{min-height:64px;display:flex;flex-wrap:wrap;gap:6px;padding:10px;border:2px dashed var(--rule);border-radius:12px;background:var(--paper);margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{min-height:52px;padding:0 14px;border-radius:12px;background:var(--panel2);color:var(--text);font-size:20px}
+.slots .chip{background:var(--gold);color:var(--ink)}
+.res{font-size:16px;min-height:24px;margin:6px 0}
+.res.ok{color:#9bffb0}.res.ng{color:#e7a0b4}
+.big{font-size:40px;text-align:center;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{border-bottom:1px solid var(--rule);padding:6px 4px;text-align:left;vertical-align:top}
+th{font-weight:normal;color:var(--psub)}
+.bar{display:flex;gap:3px;margin:8px 0}
+.bar span{flex:1;height:26px;border-radius:4px;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--sub)}
+.bar span.f{background:var(--seal);color:#fff}.bar span.n{outline:2px solid var(--gold)}.bar span.x{background:#2a2230;color:#555}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+</style></head>
+<body>
+<div id="app">
+<header>
+ <h1>학습 과정 시제품 · 편의점 계산대</h1>
+ <p>① 한 마디 판 → ② 하루 → ③ 며칠 · 기존 게임을 그대로 띄워요</p>
+</header>
+<nav id="tabs"><button data-p="p1" class="on">① 한 마디 판</button><button data-p="p2">② 하루</button><button data-p="p3">③ 며칠</button></nav>
+<main>
+ <!-- ① 한 마디 판 -->
+ <section class="pg on" id="p1">
+  <div class="pick" id="sPick"></div>
+  <div class="card"><h2>오늘 남길 문장</h2><div class="ja" id="sJa"></div><div class="ko" id="sKo"></div>
+   <div class="dots" style="margin-top:8px" id="sDots"></div></div>
+  <div id="steps1"></div>
+  <button class="go" id="go1">▶ 한 마디 판 시작 · 약 3분 30초</button>
+  <p class="note">점원 말을 듣고 → 따라 치고 → 글 없이 확인하고 → 조각으로 맞추고 → 입으로 대답하면 한 판이 끝나요.<br>노란 글씨는 지금 쓰는 실제 게임이에요.</p>
+ </section>
+
+ <!-- ② 하루 -->
+ <section class="pg" id="p2">
+  <div class="pick" id="tPick"></div>
+  <div class="card"><h2>오늘 할 일</h2><div id="dayHead"></div></div>
+  <div id="steps2"></div>
+  <p class="note">순서는 모든 시간판이 같아요. 시간을 더 고르면 아래 칸이 열려요.<br>드릴은 날마다 배드민턴과 야구를 번갈아 써요.</p>
+ </section>
+
+ <!-- ③ 며칠 -->
+ <section class="pg" id="p3">
+  <div class="card"><h2 id="dTitle"></h2><div id="dWhat"></div></div>
+  <div class="row"><button class="btn" id="dPrev">◀ 전날</button><button class="btn" id="dOk">확인 맞힘</button><button class="btn" id="dNg">확인 틀림</button><button class="btn" id="dNext">다음 날 ▶</button></div>
+  <div class="card"><h2>문장마다 반복 점</h2><div id="dRows"></div>
+   <p class="note" style="color:var(--psub)">오늘 ●●○ · 내일 · 사흘째 · 7일 · 30일. 놓친 점은 비워 둘 뿐 빨간 표시는 없어요.</p></div>
+  <div class="card"><h2>집중 모드 · 하루에 끝내기 (10시~20시 · 1시간마다 2분)</h2>
+   <div class="bar" id="fBar"></div><div id="fTxt" style="font-size:13px"></div>
+   <div class="row"><button class="btn" id="fDo">알림 받고 2분 판</button><button class="btn" id="fSkip">알림 넘기기</button><button class="btn" id="fReset">처음부터</button></div></div>
+  <button class="btn" id="dReset" style="width:100%">③ 처음부터 다시</button>
+ </section>
+</main>
+</div>
+
+<!-- 판 틀 -->
+<div id="ov"><div id="ovTop"><button class="btn" id="ovX">✕</button><b id="ovT"></b></div>
+ <div id="ovBody"></div>
+ <div id="ovBot"><button class="btn" id="ovSkip">건너뛰기</button><button class="go" id="ovDone">✓ 끝냈어요 · 다음</button></div></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const KEY='dkbeat.lab.process';
+let ST=LS.get(KEY,null);if(!ST||ST.v!==1)ST={v:1,s:'K3',t:10,d:1,hist:{},f:[]};
+const save=()=>LS.set(KEY,ST);
+
+// 편의점 문장(proto/today.html 과 같은 자료 · 소리 있는 대화 곡이 있는 3개)
+const W=[
+ {k:'K1',jp:'お箸、一つください',ko:'젓가락 하나 주세요',duo:'duo-konbini',s2:'ja-n5-sit-konbini-08',clerk:'お箸はお付けしますか？',ck:'젓가락 드릴까요?',
+  chunks:['お箸、','一つ','ください'],decoy:'ありますか',kana:{ko:'젓가락',ans:'はし',bad:['ほし','はじ']}},
+ {k:'K2',jp:'これだけでいいです',ko:'이거면 돼요',duo:'duo-n5-03-02',s2:'ja-n5-sit-konbini-04',clerk:'ほかにございますか？',ck:'더 필요한 건 있으세요?',
+  chunks:['これだけで','いいです'],decoy:'ください',kana:{ko:'이것',ans:'これ',bad:['こね','ごれ']}},
+ {k:'K3',jp:'カードで払います',ko:'카드로 낼게요',duo:'duo-n5-03-03',s2:'ja-n5-sit-konbini-03',clerk:'お支払いは？',ck:'계산은 어떻게 하세요?',
+  chunks:['カードで','払います'],decoy:'一つ',kana:{ko:'카드',ans:'カード',bad:['カート','ガード']}},
+];
+const WK=Object.fromEntries(W.map(w=>[w.k,w]));
+const cur=()=>WK[ST.s]||W[2];
+
+// 실제 게임 주소(lab/ 에서 상대 경로)
+const G={
+ rally:w=>({name:'배드민턴(여정 랠리)',url:'../stage.html?set=n5-duo&voice=g2&song='+w.duo,gap:'오늘 문장 곡이 골라져 있어요 · 「이 곡만」을 눌러요'}),
+ speak:w=>({name:'소리 내어 치기',url:'../proto/speak.html?scene=konbini&song='+w.s2+'&focus='+w.k}),
+ answer:w=>({name:'대답 랠리',url:'../proto/answer.html?scene=konbini&focus='+w.k}),
+ words:w=>({name:'단어 게임',url:'../words.html?set=n5-duo&song='+w.duo}),
+ face:w=>({name:'대화 마주 보기',url:'../stage.html?set=n5-duo&voice=g2&play=face&song='+w.duo,gap:'「이 곡만」을 눌러요'}),
+ faceAll:()=>({name:'대화 마주 보기 · 장면 전체',url:'../stage.html?set=n5-duo&voice=g2&play=face&song=duo-konbini',gap:'「대화 주고받기」로 이어서 해요'}),
+ morning:()=>({name:'아침 확인',url:'../proto/answer.html?mode=morning&scene=konbini'}),
+ answerAll:()=>({name:'대답 랠리 · 장면 전체',url:'../proto/answer.html?scene=konbini'}),
+ brush:()=>({name:'먹의 박자(붓)',url:'../brush.html',gap:'지금은 편의점 문장이 붓 자료에 없어 다른 문장으로 돌아요'}),
+ baseball:()=>({name:'말의 타석(야구)',url:'../baseball.html',gap:'지금은 문장을 정해 줄 수 없어 야구가 고른 문장으로 돌아요'}),
+ book:()=>({name:'독서 한 쪽',url:'../book.html',gap:'지금은 편의점 장면과 같은 낱말이 나오는 쪽이 없어요'}),
+ errand:w=>({name:'심부름',url:'../proto/errand.html?scene=konbini&focus='+w.k}),
+};
+
+// ── 판 틀 ────────────────────────────────────────────────
+let ovCb=null;
+function openGame(title,g,cb){ovCb=cb;$('ovT').innerHTML=esc(title)+'<small>'+esc(g.name)+(g.gap?' · '+esc(g.gap):'')+'</small>';
+ $('ovBody').innerHTML='<iframe allow="autoplay; microphone" src="'+esc(g.url)+'"></iframe>';$('ov').classList.add('on')}
+function openInline(title,html,cb,init){ovCb=cb;$('ovT').innerHTML=esc(title)+'<small>조각 맞추기 · 새로 만드는 활동</small>';
+ $('ovBody').innerHTML='<div class="inl">'+html+'</div>';$('ov').classList.add('on');init&&init()}
+function closeOv(r){$('ov').classList.remove('on');$('ovBody').innerHTML='';const cb=ovCb;ovCb=null;cb&&cb(r)}
+$('ovX').onclick=()=>closeOv('x');$('ovSkip').onclick=()=>closeOv('skip');$('ovDone').onclick=()=>closeOv('ok');
+
+// ── 소리(대화 곡의 문장 소리 대신 기기 낭독 · 시제품 한정) ──────────
+function say(txt){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ja-JP';u.rate=1;speechSynthesis.speak(u)}catch(e){}}
+
+// ── 조각 맞추기(새 활동) ────────────────────────────────
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function assemble(w,done){
+ let phase=0,got=[];
+ const html='<p style="font-size:13px;color:var(--sub)" id="aClerk"></p><div class="big" id="aQ"></div>'
+  +'<button class="btn" id="aPlay">🔊 다시 듣기</button><div class="slots" id="aSlots"></div><div class="chips" id="aChips"></div><div class="res" id="aRes"></div>';
+ openInline('④ 조립 · 들은 말을 조각으로',html,done,()=>{$('aPlay').onclick=()=>say(phase===0?w.jp:w.kana.ans);draw();say(w.jp)});
+ function draw(){
+  if(phase===0){$('aClerk').textContent='점원: '+w.clerk+' ('+w.ck+')';$('aQ').textContent='🏪 내 대답은?';
+   const pieces=shuffle(w.chunks.concat([w.decoy]));$('aChips').innerHTML=pieces.map((p,i)=>'<button class="chip" data-p="'+esc(p)+'">'+esc(p)+'</button>').join('');
+   $('aSlots').innerHTML='';got=[];
+   $('aChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{got.push(b.dataset.p);b.remove();$('aSlots').insertAdjacentHTML('beforeend','<span class="chip" style="display:flex;align-items:center">'+esc(b.dataset.p)+'</span>');
+    if(got.length===w.chunks.length){const ok=got.join('')===w.chunks.join('');$('aRes').className='res '+(ok?'ok':'ng');$('aRes').textContent=ok?'✔ 맞았어요 · 다음은 가나 조각':'✘ 순서가 달라요 · 다시 해 봐요';
+     setTimeout(()=>{if(ok){phase=1;$('aRes').textContent='';draw();say(w.kana.ans)}else draw()},900)}})}
+  else{$('aClerk').textContent='가나 조각 · 핵심 낱말 「'+w.kana.ko+'」';$('aQ').textContent='🔊 들은 낱말은?';$('aSlots').innerHTML='';
+   $('aChips').innerHTML=shuffle([w.kana.ans].concat(w.kana.bad)).map(p=>'<button class="chip" data-p="'+esc(p)+'">'+esc(p)+'</button>').join('');
+   $('aChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const ok=b.dataset.p===w.kana.ans;$('aRes').className='res '+(ok?'ok':'ng');
+    $('aRes').textContent=ok?'✔ 맞았어요 · 아래 「끝냈어요」를 눌러요':'✘ 비슷한 소리예요 · 한 번 더 들어 봐요';if(!ok)say(w.kana.ans)})}
+ }}
+
+// ── 듣기(이야기 도입 컷 자리 · 시제품은 장면 카드로) ─────────────
+function listen(w,done){
+ const html='<div class="big">🏪</div><div class="card"><h2>편의점 계산대</h2><div style="font-size:14px">점원</div><div class="ja">'+esc(w.clerk)+'</div><div class="ko">'+esc(w.ck)+'</div>'
+  +'<div style="font-size:14px;margin-top:10px">나</div><div class="ja">'+esc(w.jp)+'</div><div class="ko">'+esc(w.ko)+'</div></div><button class="btn" id="lP">🔊 두 사람 말 듣기</button>'
+  +'<p class="note">실제 판에서는 「이야기」의 도입 컷 한 장과 원어민 소리로 나와요. 시제품은 기기 낭독으로 대신해요.</p>';
+ openInline('① 듣기 · 장면과 문장 만나기',html,done,()=>{const p=()=>{say(w.clerk);setTimeout(()=>say(w.jp),1800)};$('lP').onclick=p;p()});
+ $('ovT').querySelector('small').textContent='이야기(도입 컷) 자리'}
+
+// ── ① 한 마디 판 ────────────────────────────────────────
+const S1=[
+ {n:'듣기',len:'20초',sub:'장면 그림과 함께 점원 말 · 내 말',game:'이야기 · 도입 컷',run:(w,cb)=>listen(w,cb)},
+ {n:'연습',len:'65초',sub:'내 말을 박에 맞춰 21번 (드릴)',game:'배드민턴 · 마이크 켜면 소리 내어 치기',run:(w,cb)=>openGame('② 연습 · 박에 맞춰 따라 치기',G.rally(w),cb),alt:w=>G.speak(w)},
+ {n:'확인',len:'30초',sub:'글 없이 듣고 대답 고르기 3번 + 뜻 1번',game:'대답 랠리 + 단어 게임',run:(w,cb)=>openGame('③ 확인 · 글 없이 듣고 고르기',G.answer(w),r=>r==='x'?cb(r):openGame('③ 확인 · 글만 보고 뜻',G.words(w),cb))},
+ {n:'조립',len:'30초',sub:'덩어리 조각 2번 + 가나 조각 1번',game:'조각 맞추기 (새로 만듦)',run:(w,cb)=>assemble(w,cb)},
+ {n:'주고받기',len:'30초',sub:'점원 말에 2박 안에 입으로 3번',game:'대화 마주 보기',run:(w,cb)=>openGame('⑤ 주고받기 · 입으로 대답',G.face(w),cb)},
+ {n:'도장',len:'10초',sub:'오늘 남은 문장 + 반복 점',game:'말 수첩',run:null},
+];
+let s1Done=0;
+function dotsHtml(k,todayN){const h=ST.hist[k]||{};const a=[0,1,2].map(i=>'<span class="dot'+(i<todayN?' f':i===todayN?' n':'')+'"></span>').join('');
+ return '<span>오늘</span>'+a+'<span class="l">내일</span><span class="dot'+(h.d2?' f':'')+'"></span><span class="l">사흘째</span><span class="dot'+(h.d3?' f':'')+'"></span><span class="l">7일</span><span class="dot"></span><span class="l">30일</span><span class="dot"></span>'}
+function render1(){const w=cur();
+ $('sPick').innerHTML=W.map(x=>'<button data-k="'+x.k+'" class="'+(x.k===w.k?'on':'')+'">'+esc(x.ko)+'</button>').join('');
+ $('sPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{ST.s=b.dataset.k;s1Done=0;save();render1()});
+ $('sJa').textContent=w.jp;$('sKo').textContent=w.ko+'  ·  점원: '+w.clerk;
+ $('sDots').innerHTML=dotsHtml(w.k,s1Done>=6?2:s1Done>=3?1:0);
+ $('steps1').innerHTML=S1.map((s,i)=>'<div class="step'+(i<s1Done?' done':i===s1Done?' now':'')+'"><i>'+(i<s1Done?'✓':i+1)+'</i><div class="t"><b>'+esc(s.n)+'</b><small>'+esc(s.sub)+'</small><span class="g">'+esc(s.game)+'</span></div><em>'+esc(s.len)+'</em></div>').join('')
+  +(s1Done>=6?'<div class="card" style="text-align:center"><div class="stamp light">연한 도장</div><div class="ja" style="margin-top:8px">'+esc(w.jp)+'</div><div class="ko">오늘 남은 문장 · 내일과 사흘째에 다시 확인하면 「할 수 있는 말」</div></div>':'');
+ $('go1').textContent=s1Done>=6?'↺ 같은 문장 처음부터':s1Done?'▶ 이어서 · '+S1[s1Done].n:'▶ 한 마디 판 시작 · 약 3분 30초'}
+function next1(){const w=cur();if(s1Done>=6){s1Done=0;render1();return}
+ const s=S1[s1Done];if(!s.run){s1Done++;render1();return}
+ s.run(w,r=>{if(r==='x'){render1();return}s1Done++;if(s1Done===5)s1Done=6;render1();if(s1Done<6&&r!=='x')setTimeout(next1,250)})}
+$('go1').onclick=next1;
+
+// ── ② 하루 ─────────────────────────────────────────────
+const DAY=[
+ {n:'어제 문장 확인',g:'아침 확인',m:{5:'40초',10:'1분',20:'1분 40초',30:'2분 30초'},go:()=>G.morning()},
+ {n:'새 문장 익히기',g:'한 마디 판 (①)',m:{5:'1개',10:'1개',20:'2개',30:'3개'},go:'p1'},
+ {n:'장면으로 잇기',g:'대화 마주 보기 · 장면 전체',m:{10:'1분',20:'1분',30:'2분 · 역할 바꿔'},go:()=>G.faceAll()},
+ {n:'쓰기',g:'조각 맞추기 + 먹의 박자(붓)',m:{10:'2분',20:'2분',30:'4분'},go:'brush'},
+ {n:'약한 문장 드릴',g:'배드민턴 ↔ 말의 타석(야구) 번갈아',m:{10:'1판',20:'1판',30:'3판'},go:'drill'},
+ {n:'읽기',g:'독서 한 쪽',m:{20:'2분',30:'4분'},go:()=>G.book()},
+ {n:'장면 전체 듣기 확인',g:'대답 랠리 · 장면 전체',m:{20:'1분',30:'1분'},go:()=>G.answerAll()},
+ {n:'마무리',g:'말 수첩 도장 · 사다리 한 칸',m:{5:'●',10:'●',20:'●',30:'●'},go:null},
+];
+let dayDone={};
+function render2(){const T=ST.t;
+ $('tPick').innerHTML=[5,10,20,30].map(m=>'<button data-m="'+m+'" class="'+(m===T?'on':'')+'">'+m+'분</button>').join('');
+ $('tPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{ST.t=+b.dataset.m;dayDone={};save();render2()});
+ const rows=DAY.filter(r=>r.m[T]);
+ $('dayHead').innerHTML='<div style="font-size:13px;color:var(--psub)">30일 목표: 편의점·식당·역에서 원어민 속도로 주문하고 묻기</div><div style="font-size:13px;color:var(--psub)">이번 주: 편의점 계산대 · 오늘 문장: '+esc(cur().jp)+'</div>'
+  +'<div style="margin-top:6px">할 일 '+rows.length+'개 · 끝낸 것 '+rows.filter(r=>dayDone[r.n]).length+'개</div>';
+ const drillBb=ST.d%2===0;
+ $('steps2').innerHTML=rows.map((r,i)=>'<div class="step'+(dayDone[r.n]?' done':'')+'" data-n="'+esc(r.n)+'" style="cursor:pointer"><i>'+(dayDone[r.n]?'✓':i+1)+'</i><div class="t"><b>'+esc(r.n)+'</b><span class="g">'+esc(r.go==='drill'?(drillBb?'오늘은 말의 타석(야구)':'오늘은 배드민턴')+' · 내일은 '+(drillBb?'배드민턴':'야구'):r.g)+'</span></div><em>'+esc(r.m[T])+'</em></div>').join('');
+ $('steps2').querySelectorAll('.step').forEach(el=>el.onclick=()=>{const r=DAY.find(x=>x.n===el.dataset.n),fin=()=>{dayDone[r.n]=1;render2()};
+  if(r.go==='p1'){tab('p1');return}
+  if(!r.go){fin();return}
+  if(r.go==='brush'){assemble(cur(),x=>{if(x==='x'){render2();return}openGame('쓰기 · 붓으로 써 내려가기',G.brush(),y=>{if(y!=='x')fin();else render2()})});return}
+  if(r.go==='drill'){openGame('약한 문장 드릴',drillBb?G.baseball():G.rally(cur()),y=>{if(y!=='x')fin();else render2()});return}
+  openGame(r.n,r.go(),y=>{if(y!=='x')fin();else render2()})})}
+
+// ── ③ 며칠 ─────────────────────────────────────────────
+// 문장 3개가 날마다 하나씩 들어오는 첫 주(10분판 · 1~3일차 5분판)
+const PLAN={1:'5분판 · 첫 문장 「カードで払います」를 배워요 · 4시간 뒤 1분 다시 듣기(배드민턴 짧은 곡)',
+ 2:'첫 화면 아침 확인: 어제 문장 → 맞히면 점 하나 · 새 문장 1개',
+ 3:'아침 확인: 사흘째 문장이 둘 다 맞으면 첫 「할 수 있는 말」 · 배운 두 마디로 3줄 대화',
+ 4:'10분판 시작 · 야구와 붓이 열려요 · 장면 4/6',5:'장면 5/6 · 대화가 4~5줄로 길어져요',6:'장면 6/6 · 졸업 준비 판(조각 맞추기 · 붓 · 독서)',
+ 7:'첫 주 결과 카드 · 졸업 시험 3분(보스 곡 + 점검 문제 · 듣기는 심부름)',8:'1일차 문장 7일 확인(아침 확인 한 문제) · 틀리면 야구로 다시',
+ 30:'30일 확인 · 1일차에 몰래 풀어 둔 같은 문제를 다시 풀어 「30일 전 1/6 → 오늘 6/6」'};
+const ORDER=['K3','K2','K1'];   // 배우는 날 순서
+const learnDay=k=>ORDER.indexOf(k)+1;
+function stateOf(k){const L=learnDay(k),h=ST.hist[k]||{},D=ST.d;if(D<L)return null;
+ return {L,today:D===L?3:0,d2:h.d2,d3:h.d3,deep:h.d2===1&&h.d3===1,miss:h.d2===-1||h.d3===-1}}
+function dueToday(){return ORDER.filter(k=>{const L=learnDay(k);return ST.d===L+1||ST.d===L+2})}
+function render3(){const D=ST.d;$('dTitle').textContent=(D===30?'30일째':D+'일차')+' · 10분을 고른 사람';
+ const due=dueToday();
+ $('dWhat').innerHTML='<div style="font-size:14px">'+esc(PLAN[D]||'아침 확인 · 한 마디 판 · 드릴')+'</div>'
+  +(due.length?'<div style="font-size:13px;color:var(--psub);margin-top:6px">오늘 확인할 문장: '+due.map(k=>esc(WK[k].jp)).join(' · ')+' <button class="btn" id="dGo" style="height:36px;font-size:12px">아침 확인 열기</button></div>':'');
+ if($('dGo'))$('dGo').onclick=()=>openGame('아침 확인',G.morning(),()=>{});
+ $('dRows').innerHTML=ORDER.map(k=>{const w=WK[k],s=stateOf(k);if(!s)return '<div style="margin:8px 0;color:var(--rule)">'+esc(w.jp)+' · '+learnDay(k)+'일차에 배워요</div>';
+  const dot=v=>'<span class="dot'+(v===1?' f':'')+'"></span>';
+  return '<div style="margin:8px 0"><div style="font-size:16px">'+esc(w.jp)+' '+(s.deep?'<span class="stamp">할 수 있는 말</span>':'<span class="stamp light">연한 도장</span>')+'</div>'
+   +'<div class="dots"><span>배운 날</span><span class="dot f"></span><span class="dot f"></span><span class="dot'+(D===s.L?' n':' f')+'"></span><span class="l">내일</span>'+dot(s.d2)+'<span class="l">사흘째</span>'+dot(s.d3)+'<span class="l">7일</span><span class="dot'+(D===s.L+7?' n':'')+'"></span><span class="l">30일</span><span class="dot"></span>'
+   +(s.miss?'<span class="l" style="color:var(--seal)">틀린 날은 그 문장을 다시 익혀요</span>':'')+'</div></div>'}).join('');
+ $('dOk').disabled=$('dNg').disabled=!due.length;$('dOk').style.opacity=$('dNg').style.opacity=due.length?1:.4;
+ renderF()}
+function mark(v){dueToday().forEach(k=>{const L=learnDay(k),h=ST.hist[k]=ST.hist[k]||{};if(ST.d===L+1)h.d2=v;if(ST.d===L+2)h.d3=v});save();render3()}
+$('dOk').onclick=()=>mark(1);$('dNg').onclick=()=>mark(-1);
+$('dNext').onclick=()=>{ST.d=ST.d>=8?30:ST.d+1;save();render3()};
+$('dPrev').onclick=()=>{ST.d=ST.d===30?8:Math.max(1,ST.d-1);save();render3()};
+$('dReset').onclick=()=>{ST.d=1;ST.hist={};ST.f=[];save();render3()};
+// 집중 모드 막대: 10~20시 · 9칸 + 졸업 판
+function renderF(){const f=ST.f,skipRun=(()=>{let n=0;for(let i=f.length-1;i>=0&&f[i]===0;i--)n++;return n})();
+ const done=f.filter(x=>x===1).length,stopped=skipRun>=3;
+ let cells='';for(let i=0;i<9;i++){const v=f[i];cells+='<span class="'+(v===1?'f':v===0?'x':i===f.length&&!stopped?'n':'')+'">'+(10+i)+'시</span>'}
+ cells+='<span class="'+(done>=5?'n':'')+'" style="flex:1.4">🏁졸업</span>';$('fBar').innerHTML=cells;
+ $('fTxt').innerHTML=stopped?'알림을 세 번 넘겨서 오늘 알림을 멈췄어요. 앱을 열면 「이어서 할까요?」가 나와요.'
+  :f.length>=9?(done>=5?'2분 판 '+done+'개 · 졸업 판이 열렸어요 → 대화 마주 보기 + 네 스킬 한 문제씩':'2분 판 '+done+'개 · 졸업 판은 5개부터 열려요'):
+  '다음 판 '+(10+f.length)+'시'+(skipRun>=2?' (두 번 넘겨서 간격을 90분으로 늘렸어요)':'')+' · 2분 판 = 배드민턴 짧은 곡 + 대답 랠리 1문 × 문장 3개 · 끝낸 판 '+done+'개';
+ $('fDo').disabled=$('fSkip').disabled=stopped||f.length>=9}
+$('fDo').onclick=()=>openGame('집중 모드 2분 판',G.rally(cur()),r=>{if(r!=='x'){ST.f.push(1);save()}renderF()});
+$('fSkip').onclick=()=>{ST.f.push(0);save();renderF()};
+$('fReset').onclick=()=>{ST.f=[];save();renderF()};
+
+// ── 탭 ────────────────────────────────────────────────
+function tab(p){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('on',s.id===p));
+ ({p1:render1,p2:render2,p3:render3})[p]();scrollTo(0,0)}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.p));
+const Q=new URLSearchParams(location.search);tab(['p1','p2','p3'].includes(Q.get('p'))?Q.get('p'):'p1');
+</script>
+</body></html>
