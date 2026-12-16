@@ -3,6 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <title>도카도카 비트 · 이어지는 학습 흐름 시제품</title>
 <link href="../fonts/dotgothic16.css" rel="stylesheet">
+<!-- 학습 글자(일본어)는 둥근 고딕 · 한글은 그대로 도트(글자마다 자동으로 넘어감) · 시제품은 웹 글꼴, 앱에 넣을 땐 fonts/ 에 직접 담기 -->
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* 이어지는 학습 흐름 시제품(12-16 · 앱 세션) — 기획서 dokadoka-beat-docs/beat_ux/LEARNING_PROCESS_PLAN_2026-12-16.md
    사용자 「조각을 이어 붙인 게 아니라 자연스럽게 연결되는 흐름」.
@@ -92,12 +94,21 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 .howto div{display:flex;align-items:center;gap:10px;font-size:17px}
 .howto b{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:normal;flex:none}
 .bub .ear.tap{cursor:pointer;z-index:3;font-size:24px;color:var(--ink)}
+.tabs{display:flex;gap:6px}.tabs button{flex:1;height:46px;border-radius:12px;background:var(--panel2);color:var(--sub);font-size:15px}.tabs button.on{background:var(--gold);color:var(--ink)}
+.cover.top{justify-content:flex-start}
+.pick{display:flex;flex-direction:column;gap:8px;margin-top:8px}.pick button{text-align:left;background:rgba(0,0,0,.06);border-radius:12px;padding:10px 12px;color:var(--ink);font-size:15px;line-height:1.6}
+.cyc{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;margin:6px 0}.cyc span{background:rgba(0,0,0,.07);border-radius:10px;padding:3px 8px}.cyc i{font-style:normal;color:var(--psub)}
+.cal{margin-top:8px}.cal .r{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:13px;align-items:baseline}.cal .r b{width:52px;flex:none}
+.cal .r.now{background:rgba(242,201,76,.35);border-radius:8px;padding-left:6px}.cal .r.past{color:var(--psub)}.cal .tag{display:inline-block;border-radius:8px;padding:1px 6px;margin:1px 3px 1px 0;background:rgba(0,0,0,.07)}
+.cal .tag.nw{background:var(--seal);color:#fff}.cal .tag.ok{background:#cfe8c8}.cal .tag.ng{background:rgba(0,0,0,.04);color:var(--psub)}
+.fx{margin-top:10px}.fx .times{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.fx .times span{font-size:12px;border-radius:8px;padding:2px 6px;background:rgba(0,0,0,.07)}.fx .times span.d{background:var(--go);color:#fff}
 .plan{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0 8px;font-size:12px}
 .plan span{padding:3px 8px;border-radius:10px;background:rgba(0,0,0,.07);color:var(--psub);white-space:nowrap}
 .plan span.on{background:var(--gold);color:var(--ink)}
 .plan span.done{color:var(--seal)}
 .plan i{font-style:normal;color:var(--psub)}
 .pv{background:rgba(0,0,0,.05);border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.8;margin-bottom:8px}
+.bub .ja,.bub .rd,.bub .note2,#opts button,#tiles button,#tiles .slot span,.pv,.big,.cal .tag{font-family:"Zen Maru Gothic","DotGothic16",system-ui,sans-serif;font-weight:500}
 .bub .ja.word{font-size:40px;text-align:center}
 .bub .ja.word.mid{font-size:28px}
 .bub .rd.word,.bub .ko.word{text-align:center}
@@ -170,6 +181,7 @@ const SONG={K1:'duo-konbini',K2:'duo-n5-03-02',K3:'duo-n5-03-03'};
 const DECOY={K1:'ください',K2:'ひとつ',K3:'ください'};
 // 익히기(반주 없음) 자료 · 소리 = lab/flow_audio/<id>.mp3 · 천천히 = <id>_s.mp3 (Nanami · 반주 없음)
 //  낱말 [글, 읽기, 뜻, 소리] · 조각 [글, 뜻, 소리, 붙는 말 설명] · 점원 조각 [글, 뜻, 소리]
+const LRN_KO={K1:['젓가락 넣어 드릴까요?','젓가락 하나 주세요'],K2:['이걸로 다 되셨어요?','이거면 돼요'],K3:['계산은 어떻게 하시겠어요?','카드로 낼게요']};
 const LRN={
  K1:{w:[['お箸','おはし','젓가락','k1w1'],['一つ','ひとつ','하나','k1w2'],['ください','ください','주세요','k1w3']],
   c:[['お箸、','젓가락','k1c1',''],['一つください','하나 주세요','k1c2','']],s:'k1s',
@@ -190,8 +202,13 @@ function fresh(){return {v:1,day:1,L:{},chk:{},redo:{},said:0}}
 if(!ST||ST.v!==1)ST=fresh();
 const save=()=>LS.set(KEY,ST);
 const learned=k=>ST.L[k]!=null;
-function dueToday(){return ORDER.filter(k=>learned(k)&&(ST.day===ST.L[k]+1||ST.day===ST.L[k]+2))}
-function deep(k){const L=ST.L[k],c=ST.chk[k]||{};return L!=null&&c[L+1]===1&&c[L+2]===1}
+const GAP=[1,1,5,23];   // 앞 확인(또는 배운 날)으로부터 며칠 뒤: 다음 날 · 그다음 날 · 7일 · 30일
+function passDays(k,S=ST){const L=S.L[k],c=S.chk[k]||{};return Object.keys(c).filter(d=>d!=='eve'&&+d>L&&c[d]===1).map(Number).sort((a,b)=>a-b)}
+function dueOn(k,day,S=ST){if(S.L[k]==null||S.redo[k]===day)return false;const p=passDays(k,S);if(p.length>=GAP.length)return false;
+ const last=p.length?p[p.length-1]:S.L[k];return day>=last+GAP[p.length]&&(S.chk[k]||{})[day]==null}
+function dueToday(){return ORDER.filter(k=>dueOn(k,ST.day))}
+function deep(k){return learned(k)&&passDays(k).length>=2}
+const ko0=t=>t.replace(/\s*\(.*\)\s*$/,'');
 function todayNew(){const r=ORDER.find(k=>ST.redo[k]===ST.day);if(r)return r;return ORDER.find(k=>!learned(k))||null}
 
 // ── 소리 ─────────────────────────────────────────────────────────
@@ -281,7 +298,7 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.rando
 
 // ── ① 한 마디 판 = 곡 한 곡 ───────────────────────────────────────
 function runSong(k){return new Promise(res=>{const d=D[k],e=d.e,B4=barLen(k),endT=(e.end_bar||25)*B4+B4*.9;
- const p=play(k,0,endT);RUN={k,t0:p.t0,off:0,seg:null,hitsOk:new Set()};blkNow=-1;
+ const p=play(k,0,endT);RUN={k,t0:p.t0,off:0,seg:null,hitsOk:new Set()};TAPS={ok:0,all:0};blkNow=-1;
  setBub('C',null);setBub('M',null);$('bC').classList.add('earOnly');$('bM').classList.add('earOnly');hand('pad');$('padT').textContent='곧 시작해요';cue('편의점 계산대','점원이 말을 걸어요');pathSet(0,0);
  const tick=()=>{const t=AC.currentTime-RUN.t0;if(t>=endT){RUN=null;pathOff();res();return}
   const bar=Math.floor(t/B4);
@@ -300,31 +317,40 @@ function runSong(k){return new Promise(res=>{const d=D[k],e=d.e,B4=barLen(k),end
   else if(bar>24){if(RUN.seg){scoreSeg();RUN.seg=null}talk(null);cue('잘했어요','');$('padT').textContent='';}
   requestAnimationFrame(tick)};
  requestAnimationFrame(tick)})}
-function scoreSeg(){const s=RUN.seg;if(s&&s.turn==='me'&&(RUN.hitsOk.size>0||spokeSeg)){ST.said++;save();repsUI()}}
+let TAPS={ok:0,all:0};
+function scoreSeg(){const s=RUN.seg;if(s){TAPS.all+=s.hits.length;TAPS.ok+=RUN.hitsOk.size}if(s&&s.turn==='me'&&(RUN.hitsOk.size>0||spokeSeg)){ST.said++;save();repsUI()}}
 
 // ── ② 하루 조각들(모두 같은 장면 · 같은 점원) ────────────────────────
-async function morning(list){const res={};
- for(const k of list){const day=ST.day-ST.L[k];
-  setBub('C',D[k].clerk,'ear');setBub('M',null);$('bM').classList.add('earOnly');hand('opts');$('opts').innerHTML='';
-  cue(day===1?'어제 배운 말 확인':'사흘째 확인','점원이 뭐라고 했는지 들은 말을 골라요');talk('C');pathOff();
+// 비슷하게 들리는 보기(아직 안 배운 문장을 보기로 쓰지 않음)
+const NEAR={K1:{c:['袋、おつけしますか','お弁当、温めますか'],m:['お箸、二つください','袋、一つください']},
+ K2:{c:['こちらでよろしいですか','以上でお願いします'],m:['これでいいです','それだけでいいです']},
+ K3:{c:['お支払いは現金ですか','ポイントカードはお持ちですか'],m:['現金で払います','カードでいいです']}};
+function pickText(list,right){return new Promise(r=>{$('opts').innerHTML=shuffle(list).map(x=>'<button>'+esc(x)+'</button>').join('');let done=false;
+ $('opts').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{if(done)return;done=true;const g=bt.textContent===right;bt.classList.add(g?'ok':'ng');
+  if(!g)[...$('opts').querySelectorAll('button')].find(b=>b.textContent===right).classList.add('ok');setTimeout(()=>r(g),1100)})})}
+async function morning(list){const res={};ST.miss=ST.miss||{};
+ for(const k of list){const ago=ST.day-ST.L[k],nm=ago===1?'어제 배운 말':ago===2?'그저께 배운 말':ago+'일 전에 배운 말',L=LRN[k];
+  setBub('C',D[k].clerk,'ear');setBub('M',null);$('bM').classList.add('earOnly');$('bM').querySelector('.ear').textContent='💭';hand('opts');$('opts').innerHTML='';
+  cue(nm+' 확인 · 1/3','점원 말을 듣고, 들은 말을 골라요');talk('C');pathOff();
   // 🔊 누르면 점원 말 다시 듣기(고르기 끝날 때까지)
   const ear=$('bC').querySelector('.ear');let busy=true;ear.classList.add('tap');ear.textContent='🔊 다시 듣기';
   ear.onclick=async()=>{if(busy)return;busy=true;await playClip(k,'clerk');busy=false};
   await playClip(k,'clerk');busy=false;
-  // 들은 말 고르기: 보기는 점원 말 셋(대답 고르기 아님)
-  const ok=await new Promise(r=>{$('opts').innerHTML=shuffle(ORDER).map(x=>'<button data-k="'+x+'">'+esc(D[x].clerk.jp)+'</button>').join('');let picked=false;
-   $('opts').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{if(picked)return;picked=true;const g=bt.dataset.k===k;bt.classList.add(g?'ok':'ng');
-    if(!g)$('opts').querySelector('[data-k="'+k+'"]').classList.add('ok');ear.onclick=null;ear.classList.remove('tap');ear.textContent='🔊 …';setBub('C',D[k].clerk,'all');setTimeout(()=>r(g),1200)})});
-  // ② 내 대답 고르기: 들은 말에 맞는 대답(보기 = 내 대답 셋)
-  hand('opts');$('opts').innerHTML='';cue('내 대답 고르기','점원 말에 맞는 대답을 눌러요');
-  const ok2=await new Promise(r=>makeOpts(k,false,g=>setTimeout(()=>r(g),900)));
-  // ③ 입으로 대답: 뜻만 보고 말한 뒤 → 원어민 대답으로 맞춰 보기
-  hand('pad');$('padD').innerHTML='';setBub('M',D[k].me,'koOnly');$('bM').classList.remove('earOnly');talk('M');$('pad').classList.add('hot');$('padT').textContent='지금 입으로 대답해요';
-  cue('입으로 대답','뜻만 보고 일본어로');await sleep(barLen(k)*1000);ST.said++;save();repsUI();
-  $('pad').classList.remove('hot');$('padT').textContent='🔊 원어민 대답';setBub('M',D[k].me,'all');
-  const both=ok&&ok2;cue(both?'✔ 아직 남아 있어요':'다시 붙잡을게요',both?'묻는 말도 대답도 기억해요':'오늘 이 말을 다시 익혀요');
-  await playClip(k,'me');const okAll=both;res[k]=okAll?1:-1;(ST.chk[k]=ST.chk[k]||{})[ST.day]=res[k];
-  if(!okAll)ST.redo[k]=ST.day;save();await sleep(500)}
+  const okEar=await pickText([D[k].clerk.jp,...NEAR[k].c],D[k].clerk.jp);
+  ear.onclick=null;ear.classList.remove('tap');ear.textContent='🔊 …';setBub('C',D[k].clerk,'all');
+  // ② 떠올려 말하기(보기를 보기 전에) · 말한 뒤 학습자가 누름
+  hand('lrn');setBub('M',D[k].me,'koOnly');$('bM').classList.remove('earOnly');talk('M');cue(nm+' 확인 · 2/3','뜻만 보고 일본어로 대답한 뒤 눌러요');
+  const b=$('lSaid');b.disabled=false;b.classList.add('ask');b.textContent='🗣 대답한 뒤 누르기';
+  $('lAgain').onclick=()=>say(L.ps,false);$('lSlow').onclick=()=>say(L.ps,true);
+  await new Promise(r=>b.onclick=()=>{b.onclick=null;r()});b.classList.remove('ask');b.disabled=true;ST.said++;save();repsUI();
+  // ③ 내가 한 대답과 같은 것 고르기 → 원어민 대답으로 맞춰 보기
+  hand('opts');$('opts').innerHTML='';cue(nm+' 확인 · 3/3','내가 말한 대답과 같은 것을 골라요');
+  const okAns=await pickText([D[k].me.jp,...NEAR[k].m],D[k].me.jp);
+  setBub('M',D[k].me,'all');talk('M');
+  const ok=okEar&&okAns;
+  cue(ok?'✔ 아직 남아 있어요':okEar?'묻는 말은 알아들었어요':okAns?'대답은 기억해요':'다시 붙잡을게요',ok?'원어민 대답으로 맞춰 봐요':'놓친 쪽만 오늘 짧게 다시 해요');
+  await playClip(k,'me');res[k]=ok?1:-1;ST.miss[k]=ok?null:(!okEar&&!okAns?'both':!okEar?'ear':'ans');(ST.chk[k]=ST.chk[k]||{})[ST.day]=res[k];
+  if(!ok)ST.redo[k]=ST.day;save();await sleep(500)}
  return res}
 async function scenePlay(list){// 배운 말로 장면 주고받기: 점원(글 없이) → 내 차례 한 마디(입으로) → 원어민 대답으로 맞춰 보기
  hand('pad');pathOff();$('padD').innerHTML='';
@@ -365,8 +391,25 @@ function coach(){return new Promise(r=>{if(ST.coach){r();return}const cv=$('cvEn
   +'<div class="note" style="color:var(--psub)">점원이 묻는 말 → 내 대답(낱말 → 뜻 맞히기 → 조각 → 문장) → 주고받기 → 곡<br>더 듣고 싶으면 언제든 「다시 듣기」「천천히」.<br>소리가 안 들리면 폰의 미디어 음량을 올려 주세요.</div></div>'
   +'<button class="go" id="cGo">▶ 해 볼게요</button>';cv.classList.add('on');
  $('cGo').onclick=()=>{ST.coach=1;save();cv.classList.remove('on');r()}})}
-async function learn(k,again){const L=LRN[k],d=D[k];preloadLearn(k);await coach();hand('lrn');lstep(0);const pre=again?'다시 익히기 · ':'';const s0=ST.said;
- const steps=L.p.length+1+L.w.length+1+L.c.length+1+2;let st=0;const prog=()=>{[...$('path').children].forEach((el,i)=>{el.classList.toggle('on',i===0);el.classList.remove('done');el.querySelector('i').style.width=(i===0?st/steps*100:0)+'%'})};prog();
+// 주고받기 2번: 점원이 묻고 → 내가 먼저 대답 → 원어민 대답으로 확인 · 두 번째는 뜻만 보고
+async function exchange(k,step=()=>{}){const L=LRN[k],d=D[k],b=$('lSaid');
+ for(let r=0;r<2;r++){cue('주고받기 '+(r+1)+' / 2',r?'이번엔 일본어를 가렸어요 · 뜻만 보고 대답해요':'점원 말을 듣고, 내 대답을 먼저 말해요');
+  setBub('C',d.clerk,'all');setBub('M',d.me,r?'koOnly':'all');$('wC').classList.remove('dim');$('wM').classList.add('dim');
+  b.disabled=true;b.classList.remove('ask');b.textContent='🔊 점원이 묻는 중…';await say(L.ps,false);
+  $('wC').classList.add('dim');$('wM').classList.remove('dim');b.disabled=false;b.classList.add('ask');b.textContent='🗣 대답한 뒤 누르기';
+  $('lAgain').onclick=()=>say(L.ps,false);$('lSlow').onclick=()=>say(L.ps,true);
+  await new Promise(res=>b.onclick=()=>{b.onclick=null;res()});ST.said++;save();repsUI();
+  b.disabled=true;b.classList.remove('ask');b.textContent='🔊 원어민 대답 확인';setBub('M',d.me,'all');await say(L.s,false);step();await sleep(300)}
+}
+// 틀린 다음 날: 놓친 쪽(묻는 말 / 대답)만 짧게 → 주고받기 2번 · 곡은 건너뜀(새 말은 내일로)
+async function relearn(k){const L=LRN[k],d=D[k],m=(ST.miss||{})[k]||'both',s0=ST.said,b=$('lSaid');preloadLearn(k);hand('lrn');lstep(-1);setBub('M',null,'all');
+ if(m!=='ans'){cue('놓친 말 다시 · 점원이 묻는 말','보통 → 천천히');await drill((n,of)=>cCard(L.p.map(c=>esc(c[0])).join(''),d.clerk.reading||'',ko0(d.clerk.ko),'',n,of,1),L.ps,2)}
+ if(m!=='ear'){setBub('C',d.clerk,'all');$('wC').classList.add('dim');cue('놓친 말 다시 · 내 대답','보통 → 천천히');await drill((n,of)=>meCard(L.c.map(c=>esc(c[0])).join(''),d.me.reading||'',ko0(d.me.ko),'',n,of,1),L.s,2)}
+ await exchange(k);
+ cue('다시 붙잡았어요 · 입으로 '+(ST.said-s0)+'번','내일 다시 물어요');hand('lrn');$('lAgain').onclick=()=>say(L.s,false);$('lSlow').onclick=()=>say(L.s,true);
+ b.disabled=false;b.textContent='▶ 다음';b.classList.add('ask');await new Promise(r=>b.onclick=()=>{b.onclick=null;r()});b.classList.remove('ask')}
+async function learn(k,again){if(again)return relearn(k);const L=LRN[k],d=D[k];preloadLearn(k);await coach();hand('lrn');lstep(0);const pre=again?'다시 익히기 · ':'';const s0=ST.said;
+ const W=L.w.filter(w=>!L.p.some(c=>c[0]===w[0]));const steps=L.p.length+1+W.length+1+L.c.length+1+2;let st=0;const prog=()=>{[...$('path').children].forEach((el,i)=>{el.classList.toggle('on',i===0);el.classList.remove('done');el.querySelector('i').style.width=(i===0?st/steps*100:0)+'%'})};prog();
  const clean=s=>s.replace(/\s*\(.*\)\s*$/,'');
  // ① 점원 말 먼저: 장면은 점원이 묻는 데서 시작 · 조각마다 뜻과 한 줄 풀이 · 조각 1번씩 → 전체 2번
  setBub('M',null,'all');
@@ -376,11 +419,11 @@ async function learn(k,again){const L=LRN[k],d=D[k];preloadLearn(k);await coach(
  await drill((n,of)=>cCard(L.p.map(c=>esc(c[0])).join(''),d.clerk.reading||'',clean(d.clerk.ko),'',n,of,1),L.ps,2);st++;prog();
  // ② 내 대답 낱말 · 2번씩(보통 → 천천히)
  lstep(1);setBub('C',d.clerk,'all');$('wC').classList.add('dim');
- for(let i=0;i<L.w.length;i++){const [ja,rd,ko,id]=L.w[i];cue('내 대답 · 낱말 '+(i+1)+' / '+L.w.length,'듣고 따라 말해요 · 반주 없이 내 속도로');
-  await drill((n,of)=>meCard(esc(ja),rd,ko,'',n,of),id,2);st++;prog()}
+ for(let i=0;i<W.length;i++){const [ja,rd,ko,id]=W[i];cue('내 대답 · 낱말 '+(i+1)+' / '+W.length,'듣고 따라 말해요 · 반주 없이 내 속도로');
+  await drill((n,of)=>meCard(esc(ja),rd,ko,'',n,of),id,1);st++;prog()}
  // ③ 뜻 맞히기 · 글 없이 소리만 · 점원 말 1문제 + 낱말 2문제
  lstep(2);cue('소리만 듣고 뜻 고르기','글은 가렸어요 · 들은 말의 뜻을 눌러요');
- const ask=async(id,ko,pool,showQ,showA)=>{showQ();hand('opts');const opts=shuffle([ko,...shuffle(pool.filter(x=>x!==ko)).slice(0,2)]);
+ const ask=async(id,ko,pool,showQ,showA)=>{cue('소리만 듣고 뜻 고르기','글은 가렸어요 · 들은 말의 뜻을 눌러요');showQ();hand('opts');const opts=shuffle([ko,...shuffle(pool.filter(x=>x!==ko)).slice(0,2)]);
   let ok=false;while(!ok){await say(id,false);
    ok=await new Promise(r=>{$('opts').innerHTML=opts.map(o=>'<button>'+esc(o)+'</button>').join('');
     $('opts').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{const g=bt.textContent===ko;bt.classList.add(g?'ok':'ng');$('opts').querySelectorAll('button').forEach(b=>b.onclick=null);setTimeout(()=>r(g),g?500:700)})});
@@ -389,7 +432,7 @@ async function learn(k,again){const L=LRN[k],d=D[k];preloadLearn(k);await coach(
  const cpool=[...new Set(Object.keys(D).map(x=>clean(D[x].clerk.ko)))],ck=clean(d.clerk.ko);
  await ask(L.ps,ck,cpool,()=>{setBub('M',null,'all');cCard('🔊','','점원이 뭐라고 물었을까요?')},()=>cCard(L.p.map(c=>esc(c[0])).join(''),d.clerk.reading||'',ck,'','','',1));
  const pool=[...new Set(Object.values(LRN).flatMap(x=>x.w.map(w=>w[2])))];
- for(const [ja,rd,ko,id] of shuffle(L.w).slice(0,2))await ask(id,ko,pool,()=>meCard('🔊','','… ?'),()=>meCard(esc(ja),rd,ko));
+ for(const [ja,rd,ko,id] of shuffle(W).slice(0,2))await ask(id,ko,pool,()=>meCard('🔊','','… ?'),()=>meCard(esc(ja),rd,ko));
  st++;prog();hand('lrn');
  // ④ 조각 쌓기 · 조각마다 2번(앞 조각은 붉게 · 아직 안 한 조각은 흐리게)
  const whole=i=>L.c.map((c,j)=>'<span class="'+(j===i?'lit2':j>i?'dim2':'')+'">'+esc(c[0])+'</span>').join('');
@@ -399,13 +442,7 @@ async function learn(k,again){const L=LRN[k],d=D[k];preloadLearn(k);await coach(
  await drill((n,of)=>meCard(L.c.map(c=>esc(c[0])).join(''),d.me.reading||'',clean(d.me.ko),'',n,of,1),L.s,2);st++;prog();
  // ⑤ 주고받기 2번: 점원이 묻고 → 내가 먼저 대답 → 원어민 대답으로 확인 · 두 번째는 뜻만 보고
  lstep(5);const b=$('lSaid');
- for(let r=0;r<2;r++){cue('주고받기 '+(r+1)+' / 2',r?'이번엔 일본어를 가렸어요 · 뜻만 보고 대답해요':'점원 말을 듣고, 내 대답을 먼저 말해요');
-  setBub('C',d.clerk,'all');setBub('M',d.me,r?'koOnly':'all');$('wC').classList.remove('dim');$('wM').classList.add('dim');
-  b.disabled=true;b.classList.remove('ask');b.textContent='🔊 점원이 묻는 중…';await say(L.ps,false);
-  $('wC').classList.add('dim');$('wM').classList.remove('dim');b.disabled=false;b.classList.add('ask');b.textContent='🗣 대답한 뒤 누르기';
-  $('lAgain').onclick=()=>say(L.ps,false);$('lSlow').onclick=()=>say(L.ps,true);
-  await new Promise(res=>b.onclick=()=>{b.onclick=null;res()});ST.said++;save();repsUI();
-  b.disabled=true;b.classList.remove('ask');b.textContent='🔊 원어민 대답 확인';setBub('M',d.me,'all');await say(L.s,false);st++;prog();await sleep(300)}
+ await exchange(k,()=>{st++;prog()});
  cue('익히기 끝 · 입으로 '+(ST.said-s0)+'번 말했어요','준비되면 박에 맞춰 원어민 속도로');
  // 곡으로 넘어갈 때는 학습자가 고름(내 속도) · 더 듣고 싶으면 문장을 다시
  hand('lrn');$('lAgain').textContent='🔊 문장 다시';$('lSlow').textContent='🐢 천천히';
@@ -415,46 +452,51 @@ async function learn(k,again){const L=LRN[k],d=D[k];preloadLearn(k);await coach(
  b.classList.remove('ask');$('lAgain').textContent='🔊 다시 듣기';lstep(-1)}
 
 // ── 하루 전체 ─────────────────────────────────────────────────────
-// 오늘 차례 띠: ① 어제 말 확인 → ② 오늘 말 익히기 → ③ 곡 (지금 단계 표시)
-function planHtml(hasDue,now){const st=[];if(hasDue)st.push('어제 말 확인');st.push('오늘 말 익히기','곡');
- return '<div class="plan">'+st.map((x,i)=>'<span class="'+(i<now?'done':i===now?'on':'')+'">'+(i<now?'✓ ':(i+1)+' ')+x+'</span>').join('<i>→</i>')+'</div>'}
-// 복습 → 본학습 사이 가벼운 넘김: 확인 결과 한 줄 + 오늘 익힐 장면(점원 묻는 말 → 내 대답) 미리 보기
-function bridge(res,k){return new Promise(r=>{const cv=$('cvEnd'),ks=Object.keys(res),okN=ks.filter(x=>res[x]===1).length,again=ST.L[k]!=null;
- const clean=t=>t.replace(/\s*\(.*\)\s*$/,'');
- cv.innerHTML='<div class="paper">'+planHtml(true,1)
-  +'<h2>'+(okN===ks.length?'✔ 어제 말 '+okN+'개, 그대로 남아 있어요':'어제 말 '+ks.length+'개 중 '+okN+'개 남아 있어요')+'</h2>'
-  +'<div style="font-size:14px;margin:10px 0 6px">'+(again?'놓친 말을 오늘 다시 익혀요':'이제 <b>오늘의 새 말</b>')+'</div>'
-  +'<div class="pv"><div>🧑‍💼 '+esc(clean(D[k].clerk.ko))+'</div><div>🙂 '+esc(clean(D[k].me.ko))+'</div></div>'
-  +'<div class="note" style="color:var(--psub)">점원이 묻는 말부터 반주 없이 천천히 · 2분쯤</div></div>'
-  +'<button class="go" id="cGo3">▶ 오늘 말 익히기</button>';cv.classList.add('on');
+// 오늘 할 일 띠: 그날 실제로 하는 일만(확인 · 오늘 말 또는 놓친 말 · 곡 · 장면 잇기)
+function planSteps(o){const s=[];if(o.due)s.push('배운 말 확인');if(o.k)s.push(o.again?'놓친 말 다시':'오늘 말 익히기');if(o.k&&!o.again)s.push('곡');if(o.scene)s.push('장면 잇기');return s}
+function planHtml(steps,now){return '<div class="plan">'+steps.map((x,i)=>'<span class="'+(i<now?'done':i===now?'on':'')+'">'+(i<now?'✓ ':(i+1)+' ')+x+'</span>').join('<i>→</i>')+'</div>'}
+const willKnow=k=>ORDER.filter(x=>learned(x)||x===k).length>=2;
+// 단계 사이 가벼운 넘김 카드
+function stepCard(steps,now,title,body,btn){return new Promise(r=>{const cv=$('cvEnd');
+ cv.innerHTML='<div class="paper">'+planHtml(steps,now)+'<h2>'+title+'</h2>'+body+'</div><button class="go" id="cGo3">'+btn+'</button>';cv.classList.add('on');
  $('cGo3').onclick=()=>{cv.classList.remove('on');r()}})}
+// 복습 → 본학습: 확인 결과(맞힌 쪽부터) + 오늘 익힐 주고받기 미리 보기
+function bridge(res,k,steps){const ks=Object.keys(res),okN=ks.filter(x=>res[x]===1).length,again=learned(k),m=(ST.miss||{})[k];
+ const title=okN===ks.length?'✔ 배운 말 '+okN+'개, 그대로 남아 있어요':m==='ans'?'묻는 말은 알아들었어요 · 대답을 다시 붙잡아요':m==='ear'?'대답은 기억해요 · 묻는 말을 다시 들어요':'이 말을 짧게 다시 붙잡아요';
+ const body='<div style="font-size:14px;margin:10px 0 6px">'+(again?'놓친 말 다시 · 1분쯤 · <b>새 말은 내일로</b> 미뤄요':'이제 <b>오늘의 새 말</b>')+'</div>'
+  +'<div class="pv"><div>🧑‍💼 '+esc(ko0(D[k].clerk.ko))+'</div><div>🙂 '+esc(ko0(D[k].me.ko))+'</div></div>'
+  +'<div class="note" style="color:var(--psub)">'+(again?'놓친 쪽만 듣고 말한 뒤 주고받기 2번':'점원이 묻는 말부터 반주 없이 천천히 · 2분쯤')+'</div>';
+ return stepCard(steps,steps.indexOf(again?'놓친 말 다시':'오늘 말 익히기'),title,body,again?'▶ 놓친 말 다시':'▶ 오늘 말 익히기')}
 async function runDay(){dayUI();repsUI();
  const due=dueToday();let res=null;
- if(due.length){toast('어제 문장부터 볼게요');res=await morning(due);}
- const k=todayNew();
- if(k){const again=ST.L[k]!=null;
-  if(res)await bridge(res,k);else{cue(again?'다시 익히는 말':'오늘 새 말','');toast(again?'아침 확인에서 놓친 말을 다시 익혀요':'오늘의 새 말',2200);await sleep(1400)}
-  await learn(k,again);await coachSong();await runSong(k);ST.L[k]=ST.day;save();}
+ if(due.length){toast('배운 말부터 볼게요');res=await morning(due);}
+ const k=todayNew(),again=!!k&&learned(k),steps=planSteps({due:due.length>0,k,again,scene:willKnow(k)});
+ if(k){
+  if(res)await bridge(res,k,steps);else{cue('오늘 새 말','');toast('오늘의 새 말',2200);await sleep(1400)}
+  await learn(k,again);if(!again){await coachSong();await runSong(k)}ST.L[k]=ST.day;if(ST.miss)ST.miss[k]=null;save();}
  const known=ORDER.filter(x=>learned(x));
- if(known.length>=2){toast('배운 말로 장면을 이어 봐요');await sleep(900);await scenePlay(known)}
+ if(known.length>=2){await stepCard(steps,steps.indexOf('장면 잇기'),(k?(again?'다시 붙잡기 끝':'곡 끝'):'확인 끝')+' · 마지막으로 장면 잇기',
+   '<div style="font-size:14px;margin:10px 0 6px">배운 말 '+known.length+'개를 점원과 차례로 주고받아요 · 30초쯤</div><div class="note" style="color:var(--psub)">점원 말을 듣고, 뜻만 보고 일본어로 대답해요</div>','▶ 장면 잇기');
+  await scenePlay(known)}
  showEnd(k)}
-
 // ── 수첩 쪽(하루 끝) ──────────────────────────────────────────────
-function dotsHtml(k){const L=ST.L[k],c=ST.chk[k]||{},D0=ST.day;if(L==null)return '<div class="dt">아직 안 배움</div>';
+function dotsHtml(k){if(!learned(k))return '<div class="dt">아직 안 배움</div>';const p=passDays(k).length;
+ return '<div class="dt"><em style="margin-left:0">배운 날</em><i class="f"></i>'+['다음 날','그다음 날','7일','30일'].map((l,i)=>'<em>'+l+'</em><i class="'+(p>i?'f':p===i?'n':'')+'"></i>').join('')+'</div>'}
+function dotsOld(k){const L=ST.L[k],c=ST.chk[k]||{},D0=ST.day;if(L==null)return '<div class="dt">아직 안 배움</div>';
  const st=v=>v===1?'f':v===-1?'':'';const n=(d)=>D0===d?' n':'';
  return '<div class="dt"><em style="margin-left:0">배운 날</em><i class="f"></i><i class="f"></i><i class="'+(c.eve&&c.eve===L?'f':'')+(D0===L&&!(c.eve===L)?' n':'')+'"></i>'
   +'<em>내일</em><i class="'+st(c[L+1])+n(L+1)+'"></i><em>사흘째</em><i class="'+st(c[L+2])+n(L+2)+'"></i><em>7일</em><i class="'+n(L+7)+'"></i><em>30일</em><i></i></div>'}
 function showEnd(newK){const cv=$('cvEnd');
  const rows=ORDER.filter(learned).map(k=>{const p=D[k].me,L=ST.L[k];const s=L==null?'<span class="stamp none">아직</span>':deep(k)?'<span class="stamp'+(ST.chk[k][ST.day]===1?' land':'')+'">할 수 있는 말</span>':'<span class="stamp light'+(k===newK?' land':'')+'">연한 도장</span>';
   return '<div class="line"><div class="t"><b>'+esc(p.jp)+'</b><small>'+esc(p.ko.replace(/\s*\(.*\)\s*$/,''))+'</small>'+dotsHtml(k)+'</div>'+s+'</div>'}).join('');
- const nextDue=ORDER.filter(k=>learned(k)&&(ST.day+1===ST.L[k]+1||ST.day+1===ST.L[k]+2)).length;
+ const nextDue=ORDER.filter(k=>dueOn(k,ST.day+1)).length;
  const allDeep=ORDER.every(deep);
  cv.innerHTML='<div class="paper"><h2>말 수첩 · 편의점 계산대 · '+ST.day+'일차</h2>'
   +(newK?'<div style="font-size:13px;color:var(--psub)">오늘 남은 문장</div><div class="big">'+esc(D[newK].me.jp)+'</div>':'<div class="big">오늘은 확인만 · 새 말 없이 끝</div>')
   +'<div style="font-size:13px;color:var(--psub);margin:6px 0 4px">입으로 말한 수 '+ST.said+'번 · 이번 주 장면 '+ORDER.filter(learned).length+' / '+ORDER.length+'문장'+(allDeep?' · <b style="color:var(--seal)">장면 졸업 준비 끝</b>':'')+'</div>'+rows+'</div>'
   +(newK&&!(ST.chk[newK]||{}).eve?'<button class="btn" id="eve">🔔 저녁 1분 · 오늘 문장 다시 듣기</button>':'')
   +'<button class="go" id="done">✓ 오늘은 여기까지</button>'
-  +'<p class="note">점: 배운 날 세 번(판 안 두 번 + 저녁 1분) · 내일 · 사흘째 · 7일 · 30일. 내일과 사흘째를 맞히면 「할 수 있는 말」. 틀리면 그 문장을 그날 다시 익혀요.</p>';
+  +'<p class="note">점: 배운 날 · 다음 날 · 그다음 날 · 7일 · 30일에 다시 물어요. 다음 날·그다음 날을 맞히면 「할 수 있는 말」. 하루 빠져도 다음에 들어온 날 물어요.</p>';
  cv.classList.add('on');
  if($('eve'))$('eve').onclick=async()=>{cv.classList.remove('on');setBub('C',null);$('bC').classList.add('earOnly');setBub('M',D[newK].me,'all');hand('pad');cue('저녁 1분','듣고 따라 4번');talk('M');
   for(let i=0;i<2;i++){await playClip(newK,'me');ST.said+=2;repsUI()}(ST.chk[newK]=ST.chk[newK]||{}).eve=ST.L[newK];save();showEnd(newK)};
@@ -463,10 +505,10 @@ function showEnd(newK){const cv=$('cvEnd');
 function dayDone(newK,nextDue){const cv=$('cvEnd');
  const tmNew=ORDER.find(k=>!learned(k));
  cv.innerHTML='<div class="paper" style="text-align:center"><h2>'+ST.day+'일차 끝</h2>'
-  +'<div class="big">오늘도 한 마디 남았어요</div>'+(newK?'<div style="font-size:20px;margin:8px 0">'+esc(D[newK].me.jp)+'</div>':'')
+  +'<div class="big">'+(newK?'오늘도 한 마디 남았어요':'오늘은 배운 말을 굳혔어요')+'</div>'+(newK?'<div style="font-size:20px;margin:8px 0">'+esc(D[newK].me.jp)+'</div>':'')
   +'<div class="note" style="color:var(--psub);margin-top:10px;text-align:left">내일 할 일<br>'
-  +(nextDue?'· 아침에 어제 배운 문장 '+nextDue+'개 확인 (점원이 물어요)<br>':'')
-  +(tmNew?'· 새 말 1개: 「'+esc(D[tmNew].me.ko.replace(/\s*\(.*\)\s*$/,''))+'」':'· 이번 주 장면을 처음부터 끝까지 주고받기')+'</div></div>'
+  +(nextDue?'· 아침에 배운 문장 '+nextDue+'개 확인 (점원이 물어요)<br>':'')
+  +(tmNew?'· 새 말 1개 (편의점 계산대 다음 장면)':'· 배운 말로 장면 처음부터 끝까지 주고받기'+(nextDue?'':((()=>{for(let d=ST.day+2;d<ST.day+40;d++)if(ORDER.some(k=>dueOn(k,d)))return '<br>· 다음 확인은 '+d+'일차';return ''})())))+'</div></div>'
   +'<p class="note" style="text-align:center">실제 앱에서는 여기서 끝나고, 내일 정한 시각에 알림이 와요.</p>'
   +'<div style="display:flex;gap:8px"><button class="btn" id="again" style="flex:1">오늘 다시</button><button class="btn" id="reset" style="flex:1">1일차부터</button></div>'
   +'<button class="btn" id="skip" style="width:100%;background:transparent;border:2px dashed var(--panel2);color:var(--sub)">⏭ 시제품 전용 · 하루 건너뛰어 '+(ST.day+1)+'일차 보기</button>';
@@ -475,16 +517,67 @@ function dayDone(newK,nextDue){const cv=$('cvEnd');
  $('again').onclick=()=>{cv.classList.remove('on');runDay()};
  $('reset').onclick=()=>{ST=fresh();save();cv.classList.remove('on');dayUI();repsUI();startCard();$('cvStart').classList.add('on')}}
 
-// ── 시작 ─────────────────────────────────────────────────────────
-function startCard(){cue('','');setBub('C',null);setBub('M',null);$('wC').classList.add('dim');$('wM').classList.add('dim');hand('pad');$('padT').textContent='';$('padD').innerHTML='';$('cvStart').innerHTML='<div class="paper"><h2>30일 뒤: 편의점·식당·역에서 원어민 속도로 주고받기</h2><div style="font-size:13px;color:var(--psub)">이번 주 · 편의점 계산대</div>'
+// ── 시작: 시제품 세 문 ① 한 판 · ② 하루 · ③ 며칠 ─────────────────────
+let MODE=({one:'one',day:'day',days:'days'})[new URLSearchParams(location.search).get('m')]||'day';
+async function ensureAudio(btn){if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent='소리 받는 중…'}AC=AC||new AudioContext();await AC.resume();
+ try{if(!D.K1)await loadAll();return true}catch(e){if(btn){btn.textContent='소리를 못 받았어요 · 다시';btn.disabled=false}return false}}
+function dayCard(){return '<div class="paper"><h2>30일 뒤: 편의점·식당·역에서 원어민 속도로 주고받기</h2><div style="font-size:13px;color:var(--psub)">이번 주 · 편의점 계산대</div>'
  +'<div class="big" style="margin:8px 0">'+(ST.day>1?ST.day+'일차 아침 · 하루가 지났어요':'1일차 · 오늘의 한 마디')+'</div>'
- +'<div style="font-size:14px;margin-bottom:4px">오늘 할 일</div>'+planHtml(dueToday().length>0,-1)
- +(dueToday().length?'<div style="font-size:13px;margin-bottom:6px">먼저 어제 배운 문장 '+dueToday().length+'개를 점원이 물어요 · 1분쯤</div>':'')
+ +'<div style="font-size:14px;margin-bottom:4px">오늘 할 일</div>'+(()=>{const k0=todayNew();return planHtml(planSteps({due:dueToday().length>0,k:k0,again:!!k0&&learned(k0),scene:willKnow(k0)}),-1)})()
+ +(dueToday().length?'<div style="font-size:13px;margin-bottom:6px">먼저 배운 문장 '+dueToday().length+'개를 점원이 물어요 · 문장마다 30초쯤</div>':'')
  +'<div class="note" style="color:var(--psub)">익히기: 반주 없이 점원 말 → 내 대답 → 주고받기, 내 속도로.<br>곡: 한 곡이 끝까지 이어져요 · 듣기 → 따라 하기 → 뜻 확인 → 조립·말하기</div></div>'
- +'<button class="go" id="go">▶ 시작</button><p class="note">이어폰을 끼면 더 잘 들려요. 🎤 소리로를 켜면 말한 것도 셉니다(소리 세기만 · 저장 안 함).</p>';
- $('go').onclick=async()=>{$('go').disabled=true;$('go').textContent='소리 받는 중…';AC=AC||new AudioContext();await AC.resume();
-  try{if(!D.K1)await loadAll()}catch(e){$('go').textContent='소리를 못 받았어요 · 다시';$('go').disabled=false;return}
-  $('cvStart').classList.remove('on');runDay()}}
+ +'<button class="go" id="go">▶ 시작</button><p class="note">이어폰을 끼면 더 잘 들려요. 🎤 소리로를 켜면 말한 것도 셉니다(소리 세기만 · 저장 안 함).</p>'}
+
+// ① 한 판: 문장 하나 · 익히기 → 곡 → 결과 (날짜 기록은 건드리지 않음)
+function oneCard(){return '<div class="paper"><h2>① 한 판 · 문장 하나를 끝까지</h2><div style="font-size:14px">반주 없이 익히기(2분쯤) → 곡 한 곡(1분) → 결과</div>'
+ +'<div class="pick">'+ORDER.map((k,i)=>'<button data-k="'+k+'"><b>'+(i+1)+'.</b> 🧑‍💼 '+esc(ko0(LRN_KO[k][0]))+'<br>&nbsp;&nbsp;&nbsp;&nbsp;🙂 '+esc(ko0(LRN_KO[k][1]))+'</button>').join('')+'</div>'
+ +'<div class="note" style="color:var(--psub);margin-top:8px">하루·며칠 기록과 따로 놀아요. 몇 번이든 해 볼 수 있어요.</div></div>'}
+async function runOne(k){const s0=ST.said;await learn(k,false);await coachSong();await runSong(k);
+ const cv=$('cvEnd');cv.innerHTML='<div class="paper" style="text-align:center"><h2>한 판 끝</h2><div class="big">'+esc(D[k].me.jp)+'</div><div style="margin:6px 0">'+esc(ko0(D[k].me.ko))+'</div>'
+  +'<div style="font-size:15px;margin-top:10px">입으로 <b>'+(ST.said-s0)+'번</b> · 박 맞춘 탭 <b>'+TAPS.ok+' / '+TAPS.all+'</b></div>'
+  +'<div class="note" style="color:var(--psub);margin-top:8px">하루 판에서는 이 판 앞뒤로 어제 말 확인과 장면 잇기가 붙고, 며칠에 걸쳐 다시 물어요.</div></div>'
+  +'<div style="display:flex;gap:8px"><button class="btn" id="oAgain" style="flex:1">같은 문장 다시</button><button class="btn" id="oOther" style="flex:1">다른 문장</button></div>';
+ cv.classList.add('on');$('oAgain').onclick=()=>{cv.classList.remove('on');runOne(k)};$('oOther').onclick=()=>{cv.classList.remove('on');startCard();$('cvStart').classList.add('on')}}
+// ③ 며칠: 반복 주기 달력(지난 날 = 실제 기록 · 오늘부터 = 다 맞힌다고 치고 미리 셈) + 집중 모드
+function calRows(){const rows={},doneToday=ORDER.some(k=>ST.L[k]===ST.day||(ST.chk[k]||{})[ST.day]!=null);
+ for(let d=1;d<ST.day+(doneToday?1:0);d++){rows[d]={past:1,chk:ORDER.filter(k=>(ST.chk[k]||{})[d]!=null).map(k=>[k,ST.chk[k][d]]),nw:ORDER.filter(k=>ST.L[k]===d)}}
+ const S=JSON.parse(JSON.stringify({L:ST.L,chk:ST.chk,redo:{}}));
+ for(let d=ST.day+(doneToday?1:0);d<=40;d++){const due=ORDER.filter(k=>dueOn(k,d,S));due.forEach(k=>(S.chk[k]=S.chk[k]||{})[d]=1);const nw=ORDER.find(k=>S.L[k]==null);if(nw)S.L[nw]=d;rows[d]={chk:due.map(k=>[k,0]),nw:nw?[nw]:[]}}
+ return rows}
+function daysCard(){const R=calRows(),nm=k=>'🧑‍💼'+(ORDER.indexOf(k)+1),canSay=ORDER.filter(deep).length,fr=(ST.fr||{})[ST.day]||0,F=ST.focus||{from:9};
+ const row=d=>{const r=R[d];if(!r||(!r.chk.length&&!r.nw.length))return '<div class="r'+(d===ST.day?' now':'')+(r&&r.past?' past':'')+'"><b>'+d+'일차</b><span>쉬는 날</span></div>';
+  return '<div class="r'+(d===ST.day?' now':'')+(r.past?' past':'')+'"><b>'+d+'일차'+(d===ST.day?'<br><small>오늘</small>':'')+'</b><span>'
+   +r.nw.map(k=>'<span class="tag nw">새 말 '+(ORDER.indexOf(k)+1)+'</span>').join('')
+   +r.chk.map(([k,v])=>'<span class="tag'+(v===1?' ok':v===-1?' ng':'')+'">확인 '+(ORDER.indexOf(k)+1)+(v===1?' ✔':v===-1?' · 다시 익힘':'')+'</span>').join('')+'</span></div>'};
+ const late=[];for(let d=11;d<=40;d++){const r=R[d];if(r&&(r.chk.length||r.nw.length))late.push(d)}
+ const hours=Array.from({length:9},(_,i)=>F.from+i);
+ return '<div class="paper"><h2>③ 며칠 · 한 문장이 남기까지</h2>'
+  +'<div class="cyc"><span>배운 날 · 익히기+곡+장면</span><i>→</i><span>다음 날</span><i>→</i><span>그다음 날</span><i>→</i><span>7일</span><i>→</i><span>30일</span></div>'
+  +'<div style="font-size:13px">다음 날·그다음 날 다시 맞히면 <b>「할 수 있는 말」</b> · 지금 '+canSay+' / '+ORDER.length+' · 하루 빠져도 다음에 들어온 날 물어요</div>'
+  +'<div class="cal">'+Array.from({length:10},(_,i)=>row(i+1)).join('')
+  +(late.length?'<div class="r"><b>'+late[0]+'~'+late[late.length-1]+'일</b><span><span class="tag">30일 확인 · '+ORDER.length+'문장</span></span></div>':'')+'</div>'
+  +'<div style="font-size:12px;color:var(--psub);margin-top:4px">새 말 n = 장면 n번째 문장 · ✔ 맞힘 · 놓친 날은 그날 짧게 다시 익힘 · 오늘부터는 다 맞힌다고 치고 셈</div></div>'
+  +'<div class="paper fx"><h2>🔔 집중 모드 · 오늘 한 문장을 꼭 남기는 날</h2><div style="font-size:13px">1시간마다 알림 → 그 자리에서 2분. 하루 많아야 9번.</div>'
+  +'<div class="times">'+hours.map((h,i)=>'<span class="'+(i<fr?'d':'')+'">'+h+':00</span>').join('')+'</div>'
+  +'<div style="font-size:13px">오늘 '+fr+' / 9번 · 2분 판 = 배운 문장마다 점원 말 알아듣기 → 주고받기 2번</div></div>'
+  +'<button class="go" id="fGo">🔔 지금 알림이 울렸다고 치고 2분</button>'}
+async function runFocus(){const ks=ORDER.filter(learned),k=ks[ks.length-1];
+ if(!k){toast('먼저 ② 하루에서 한 문장을 배워요',2200);startCard();$('cvStart').classList.add('on');return}
+ const T0=Date.now(),s0=ST.said,tm=setInterval(()=>{const r=Math.max(0,120-(Date.now()-T0)/1000|0);$('day').textContent='🔔 '+(r/60|0)+':'+String(r%60).padStart(2,'0')},250);
+ for(let i=0;i<ks.length;i++){const q=ks[i];setBub('C',D[q].clerk,'ear');setBub('M',null);$('bM').classList.add('earOnly');hand('opts');$('opts').innerHTML='';cue('집중 2분 · 문장 '+(i+1)+' / '+ks.length+' · 점원 말 알아듣기','들은 말을 골라요');talk('C');pathOff();
+  await say(LRN[q].ps,false);await pickText([D[q].clerk.jp,...NEAR[q].c],D[q].clerk.jp);setBub('C',D[q].clerk,'all');hand('lrn');lstep(-1);
+  await exchange(q)}clearInterval(tm);dayUI();ST.fr=ST.fr||{};ST.fr[ST.day]=((ST.fr[ST.day])||0)+1;save();
+ const cv=$('cvEnd');cv.innerHTML='<div class="paper" style="text-align:center"><h2>집중 '+ST.fr[ST.day]+' / 9 끝</h2><div style="font-size:15px">배운 문장 '+ks.length+'개를 한 바퀴</div><div style="font-size:15px;margin-top:8px">입으로 '+(ST.said-s0)+'번 · '+Math.round((Date.now()-T0)/1000)+'초</div>'
+  +'<div class="note" style="color:var(--psub);margin-top:8px">실제 앱에서는 다음 정각에 다시 알림이 와요.</div></div><button class="go" id="fBack">③ 며칠로 돌아가기</button>';
+ cv.classList.add('on');$('fBack').onclick=()=>{cv.classList.remove('on');startCard();$('cvStart').classList.add('on')}}
+function startCard(){cue('','');setBub('C',null);setBub('M',null);$('wC').classList.add('dim');$('wM').classList.add('dim');hand('pad');$('padT').textContent='';$('padD').innerHTML='';
+ const tabs='<div class="tabs">'+[['one','① 한 판'],['day','② 하루'],['days','③ 며칠']].map(([m,t])=>'<button data-m="'+m+'" class="'+(MODE===m?'on':'')+'">'+t+'</button>').join('')+'</div>';
+ $('cvStart').classList.toggle('top',MODE==='days');
+ $('cvStart').innerHTML=tabs+(MODE==='one'?oneCard():MODE==='days'?daysCard():dayCard());
+ $('cvStart').querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{MODE=b.dataset.m;history.replaceState(null,'','?m='+MODE);startCard()});
+ if(MODE==='day')$('go').onclick=async()=>{if(!await ensureAudio($('go')))return;$('cvStart').classList.remove('on');runDay()};
+ if(MODE==='one')$('cvStart').querySelectorAll('.pick button').forEach(b=>b.onclick=async()=>{if(!await ensureAudio(b))return;$('cvStart').classList.remove('on');runOne(b.dataset.k)});
+ if(MODE==='days')$('fGo').onclick=async()=>{if(!await ensureAudio($('fGo')))return;$('cvStart').classList.remove('on');runFocus()}}
 dayUI();repsUI();startCard();hand('pad');$('padT').textContent='';
 </script>
 </body></html>

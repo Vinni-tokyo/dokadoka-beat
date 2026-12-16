@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일본어 글꼴 비교 · 학습용</title>
+<!-- 시제품 비교 페이지(앱 세션 · lab) · 학습 글자에 어떤 글꼴이 맞는지 같은 문장으로 나란히 본다 -->
+<link href="../fonts/dotgothic16.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1d1624;--paper:#f3e4c4;--ink:#2b1d2e;--psub:#5a4436;--seal:#c8473a;--gold:#f2c94c}
+body{margin:0;background:var(--night);color:#eee;font-family:"DotGothic16",system-ui,sans-serif;padding:14px 12px 40px}
+h1{font-size:18px;margin:4px 0 4px}p.s{font-size:13px;color:#bba;margin:0 0 12px;line-height:1.6}
+.card{background:var(--paper);color:var(--ink);border-radius:4px 14px 14px 4px;padding:14px;margin-bottom:12px;box-shadow:inset 7px 0 0 #e6d2a8}
+.card h2{font-family:"DotGothic16",sans-serif;font-size:14px;margin:0 0 2px;display:flex;justify-content:space-between}
+.card h2 small{color:var(--psub);font-size:12px}
+.card .why{font-family:"DotGothic16",sans-serif;font-size:12px;color:var(--psub);margin-bottom:8px;line-height:1.5}
+.big{font-size:34px;line-height:1.3}.rd{font-size:15px;color:var(--psub);margin:2px 0 6px}
+.pairs{font-size:26px;letter-spacing:2px;margin-top:6px}.pairs span{display:inline-block;margin-right:12px}
+.small{font-size:14px;margin-top:6px}
+.pick{font-family:"DotGothic16",sans-serif;font-size:12px;background:var(--seal);color:#fff;border-radius:8px;padding:1px 6px}
+</style></head><body>
+<h1>일본어 글꼴 비교 · 학습 글자</h1>
+<p class="s">같은 문장 · 같은 크기(문장 34px · 읽기 15px · 작은 글 14px). 아래 줄은 학습자가 자주 헷갈리는 짝이에요: ば/ぱ · シ/ツ · ソ/ン · ー/一 · っ/つ · ょ/よ · さ/き · 箸/払.</p>
+<div id="list"></div>
+<script>
+const F=[
+ ['DotGothic16','지금 쓰는 도트 글꼴','게임 느낌은 좋지만 작은 가나·탁음·획 많은 한자가 뭉개져요.',''],
+ ['Klee One','교과서체(손글씨에 가까움) · 보통 굵기','획 모양이 교과서·손글씨와 같아요(さ·き·り가 떨어져 있음). 다만 폰에서는 가늘고 흐려요.','',400],
+ ['Klee One','교과서체 · 굵게','손글씨 모양 그대로 조금 더 또렷하게. 가나 모양 익히기·쓰기 화면에 맞아요.','추천 · 쓰기·가나 모양',600],
+ ['Zen Maru Gothic','둥근 고딕','부드럽고 작은 크기에서도 또렷해요. 헷갈리는 짝도 잘 갈려요. 다만 さ·き 획이 이어진 인쇄 모양이에요.','추천 · 문장·읽기',500],
+ ['Noto Sans JP','표준 고딕(시스템 기본에 가까움)','가장 무난하고 또렷해요. 게임 느낌은 가장 약해요.',''],
+];
+const S=[['お箸、一つください','おはし、ひとつください'],['お支払いはどうされますか','おしはらいは どうされますか']];
+document.getElementById('list').innerHTML=F.map(([f,n,w,pk,wt])=>'<div class="card"><h2><span>'+f+' · '+n+'</span>'+(pk?'<span class="pick">'+pk+'</span>':'')+'</h2><div class="why">'+w+'</div>'
+ +'<div style="font-family:\''+f+'\';font-weight:'+(wt||400)+'">'+S.map(([a,b])=>'<div class="big">'+a+'</div><div class="rd">'+b+'</div>').join('')
+ +'<div class="pairs">'+['ば ぱ','シ ツ','ソ ン','ー 一','っ つ','ょ よ','さ き','箸 払'].map(x=>'<span>'+x+'</span>').join('')+'</div>'
+ +'<div class="small">以上でよろしいですか · カードで払います · これだけでいいです</div></div></div>').join('');
+</script>
+</body></html>
