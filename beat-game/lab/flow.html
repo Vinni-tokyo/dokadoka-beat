@@ -84,6 +84,7 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 .howto{display:flex;flex-direction:column;gap:10px;margin:8px 0}
 .howto div{display:flex;align-items:center;gap:10px;font-size:17px}
 .howto b{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:normal;flex:none}
+.bub .ear.tap{cursor:pointer;z-index:3;font-size:24px;color:var(--ink)}
 .bub .ja.word{font-size:40px;text-align:center}
 .bub .ja.word.mid{font-size:28px}
 .bub .rd.word,.bub .ko.word{text-align:center}
@@ -285,9 +286,15 @@ function scoreSeg(){const s=RUN.seg;if(s&&s.turn==='me'&&(RUN.hitsOk.size>0||spo
 async function morning(list){const res={};
  for(const k of list){const day=ST.day-ST.L[k];
   setBub('C',D[k].clerk,'ear');setBub('M',null);$('bM').classList.add('earOnly');hand('opts');$('opts').innerHTML='';
-  cue(day===1?'어제 배운 말 확인':'사흘째 확인','점원이 물어요 · 글 없이 들어요');talk('C');pathOff();
-  await playClip(k,'clerk');
-  const ok=await new Promise(r=>makeOpts(k,false,r));
+  cue(day===1?'어제 배운 말 확인':'사흘째 확인','점원이 뭐라고 했는지 들은 말을 골라요');talk('C');pathOff();
+  // 🔊 누르면 점원 말 다시 듣기(고르기 끝날 때까지)
+  const ear=$('bC').querySelector('.ear');let busy=true;ear.classList.add('tap');ear.textContent='🔊 다시 듣기';
+  ear.onclick=async()=>{if(busy)return;busy=true;await playClip(k,'clerk');busy=false};
+  await playClip(k,'clerk');busy=false;
+  // 들은 말 고르기: 보기는 점원 말 셋(대답 고르기 아님)
+  const ok=await new Promise(r=>{$('opts').innerHTML=shuffle(ORDER).map(x=>'<button data-k="'+x+'">'+esc(D[x].clerk.jp)+'</button>').join('');let picked=false;
+   $('opts').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{if(picked)return;picked=true;const g=bt.dataset.k===k;bt.classList.add(g?'ok':'ng');
+    if(!g)$('opts').querySelector('[data-k="'+k+'"]').classList.add('ok');ear.onclick=null;ear.classList.remove('tap');ear.textContent='🔊 …';setBub('C',D[k].clerk,'all');setTimeout(()=>r(g),1200)})});
   setBub('M',D[k].me,'all');talk('M');cue(ok?'✔ 아직 남아 있어요':'다시 붙잡을게요',ok?'입으로 한 번 더':'오늘 이 말을 다시 익혀요');
   await playClip(k,'me');res[k]=ok?1:-1;(ST.chk[k]=ST.chk[k]||{})[ST.day]=res[k];
   if(!ok)ST.redo[k]=ST.day;save();await sleep(500)}
