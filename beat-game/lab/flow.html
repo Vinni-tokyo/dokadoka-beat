@@ -129,7 +129,7 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 details.sc summary{font-size:13px;margin:12px 0 0;color:var(--psub);cursor:pointer}
 .paper{background:var(--paper);color:var(--ink);border-radius:4px 14px 14px 4px;padding:16px;box-shadow:inset 7px 0 0 var(--edge)}
 .paper h2{font-size:14px;font-weight:normal;color:var(--psub);margin-bottom:8px}
-.big{font-size:24px;line-height:1.3}
+.big{font-size:24px;line-height:1.3}.nb{display:inline-block}
 .go{width:100%;height:64px;border-radius:14px;background:var(--go);color:#fff;font-size:19px}
 .btn{height:50px;border-radius:12px;background:var(--panel2);font-size:15px;padding:0 14px}
 .note{font-size:12px;color:var(--dim);line-height:1.6}
@@ -144,7 +144,7 @@ details.sc summary{font-size:13px;margin:12px 0 0;color:var(--psub);cursor:point
 .stamp.light{opacity:.45}.stamp.none{border-color:var(--rule);color:var(--rule)}
 @keyframes land{0%{transform:scale(2.6) rotate(-20deg);opacity:0}70%{transform:scale(.9) rotate(-7deg);opacity:1}100%{transform:scale(1) rotate(-7deg)}}
 .stamp.land{animation:land .45s cubic-bezier(.55,0,.9,.45) both}
-#toast{position:absolute;left:50%;top:96px;transform:translateX(-50%);background:var(--gold);color:var(--ink);border-radius:12px;padding:8px 14px;font-size:14px;opacity:0;transition:opacity .3s;z-index:6;white-space:nowrap}
+#toast{position:absolute;left:50%;top:96px;transform:translateX(-50%);background:var(--gold);color:var(--ink);border-radius:12px;padding:8px 14px;font-size:14px;opacity:0;transition:opacity .3s;z-index:6;pointer-events:none;width:max-content;max-width:calc(100% - 32px);text-align:center;line-height:1.4}
 #toast.on{opacity:1}
 #topL{align-items:center}
 #mic{height:30px;border-radius:15px;background:var(--panel);font-size:12px;padding:0 10px;color:var(--sub)}
@@ -211,6 +211,7 @@ function lastSeen(){let m=0;for(const k of ORDER){if(ST.L[k]!=null&&ST.L[k]<ST.d
 function markGrad(){ST.grad=ST.grad||{};const g=[];for(const sc of SCN)if(!ST.grad[sc.id]&&sc.ks.every(deep)){ST.grad[sc.id]=ST.day;g.push(sc)}return g}
 const gradToday=()=>SCN.filter(sc=>(ST.grad||{})[sc.id]===ST.day);
 function deep(k){return learned(k)&&passDays(k).length>=2}
+const jpc=k=>D[k].me.chunks.map(c=>'<span class="nb">'+esc(c[0])+'</span>').join('');   // 큰 글도 조각 단위로 줄바꿈
 const ko0=t=>t.replace(/\s*\(.*\)\s*$/,'');
 function todayNew(){const r=ORDER.find(k=>ST.redo[k]===ST.day);if(r)return r;return ORDER.find(k=>!learned(k))||null}
 
@@ -275,7 +276,7 @@ const BLK=[
  {r:0,C:'all',M:'all',hand:'pad',cue:['내 대답을 들어요','소리 내어 따라 하며 탭']},
  {r:1,C:'all',M:'all',hand:'pad',cue:['상대 말 한 번 더','따라 하며 탭']},
  {r:1,C:'all',M:'jaOnly',hand:'pad',cue:['뜻을 가렸어요','글만 보고 소리 내어 따라 하기']},
- {r:2,C:'ear',M:'none',hand:'opts',cue:['글 없이 들어요','상대에게 할 대답을 골라요']},
+ {r:2,C:'ear',M:'koOnly',hand:'opts',cue:['글 없이 들어요','내 대답의 뜻을 보고 같은 일본어를 골라요']},
  {r:2,C:'ear',M:'koOnly',hand:'pad',cue:['뜻만 남았어요','일본어로 말하며 탭']},
  {r:3,C:'ear',M:'none',hand:'tiles',cue:['조각으로 대답 맞추기','들은 순서대로 눌러요']},
  {r:3,C:'ear',M:'ear',hand:'pad',cue:['이제 글 없이','입으로 대답해요']},
@@ -337,7 +338,7 @@ async function morning(list){const res={};ST.miss=ST.miss||{};
  $('path').style.visibility='hidden';
  for(let qi=0;qi<list.length;qi++){const k=list[qi],ago=ST.day-ST.L[k],L=LRN[k],sc=sceneOf(k);
   // 어느 장면 · 누구 말인지 늘 보임(앞 장면 확인이 끼어들어도)
-  const nm=(list.length>1?'확인 '+(qi+1)+'/'+list.length+' · ':'')+'📍 '+sc.name+(ROLE[k]?' · '+ROLE[k]:'')+' · '+(ago===1?'어제':ago===2?'그저께':ago+'일 전');
+  const nm=(list.length>1?'확인 '+(qi+1)+'/'+list.length+' · ':'')+'📍 '+(ROLE[k]||'상대')+' · '+(ago===1?'어제':ago===2?'그저께':ago+'일 전');
   $('scene').textContent=sc.name;
   setBub('C',D[k].clerk,'ear');setBub('M',null);$('bM').classList.add('earOnly');$('bM').querySelector('.ear').textContent='💭';hand('opts');$('opts').innerHTML='';
   cue(nm+' · ①','상대 말을 듣고, 들은 말을 골라요');talk('C');pathOff();
@@ -367,9 +368,14 @@ async function morning(list){const res={};ST.miss=ST.miss||{};
  return res}
 async function scenePlay(list){// 배운 말로 장면 주고받기: 상대(글 없이) → 내 차례 한 마디(입으로) → 원어민 대답으로 맞춰 보기
  hand('pad');pathOff();$('padD').innerHTML='';
- for(const k of list){setBub('C',D[k].clerk,'ear');setBub('M',D[k].me,'koOnly');talk('C');cue('장면으로 이어 보기','상대 말 → 내 차례');$('padT').textContent='🔊 들어요';$('pad').classList.remove('hot');
-  await playClip(k,'clerk');talk('M');$('pad').classList.add('hot');$('padT').textContent='지금 입으로 대답해요';cue('내 차례','뜻만 보고 일본어로');
-  await sleep(barLen(k)*1000);ST.said++;save();repsUI();setBub('M',D[k].me,'all');$('padT').textContent='🔊 원어민 대답';$('pad').classList.remove('hot');await playClip(k,'me')}}
+ // 내 차례는 내 속도로: 대답한 뒤 학습자가 누름(익히기 주고받기와 같게)
+ hand('lrn');lstep(-1);const b=$('lSaid');
+ for(let i=0;i<list.length;i++){const k=list[i];setBub('C',D[k].clerk,'ear');setBub('M',D[k].me,'koOnly');talk('C');cue('장면으로 이어 보기 · '+(i+1)+' / '+list.length,'상대 말 → 내 차례');
+  b.disabled=true;b.classList.remove('ask');b.textContent='🔊 상대가 말하는 중…';
+  await playClip(k,'clerk');talk('M');cue('내 차례 · '+(i+1)+' / '+list.length,'뜻만 보고 일본어로 대답한 뒤 눌러요');
+  $('lAgain').onclick=()=>playClip(k,'clerk');$('lSlow').onclick=()=>say(LRN[k].ps,true);
+  b.disabled=false;b.classList.add('ask');b.textContent='🗣 대답한 뒤 누르기';await new Promise(r=>b.onclick=()=>{b.onclick=null;r()});
+  ST.said++;save();repsUI();setBub('M',D[k].me,'all');b.disabled=true;b.classList.remove('ask');b.textContent='🔊 원어민 대답';await playClip(k,'me')}}
 
 // ── 익히기(반주 없음 · 내 속도) ─────────────────────────────────────
 const FB={};
@@ -421,7 +427,7 @@ async function relearn(k){const L=LRN[k],d=D[k],m=(ST.miss||{})[k]||'both',s0=ST
  await exchange(k);
  cue('다시 붙잡았어요 · 입으로 '+(ST.said-s0)+'번','내일 다시 물어요');hand('lrn');$('lAgain').onclick=()=>say(L.s,false);$('lSlow').onclick=()=>say(L.s,true);
  b.disabled=false;b.textContent='▶ 다음';b.classList.add('ask');await new Promise(r=>b.onclick=()=>{b.onclick=null;r()});b.classList.remove('ask')}
-async function learn(k,again){if(again)return relearn(k);const L=LRN[k],d=D[k];preloadLearn(k);await coach();hand('lrn');lstep(0);const pre=again?'다시 익히기 · ':'';const s0=ST.said;
+async function learn(k,again){if(again)return relearn(k);const L=LRN[k],d=D[k];preloadLearn(k);bufs([k]);await coach();hand('lrn');lstep(0);const pre=again?'다시 익히기 · ':'';const s0=ST.said;
  const W=L.w.filter(w=>!L.p.some(c=>c[0]===w[0]));const steps=L.p.length+1+W.length+1+L.c.length+1+2;let st=0;const prog=()=>{[...$('path').children].forEach((el,i)=>{el.classList.toggle('on',i===0);el.classList.remove('done');el.querySelector('i').style.width=(i===0?st/steps*100:0)+'%'})};prog();
  const clean=s=>s.replace(/\s*\(.*\)\s*$/,'');
  // ① 상대 말 먼저: 장면은 상대가 묻는 데서 시작 · 조각마다 뜻과 한 줄 풀이 · 조각 1번씩 → 전체 2번
@@ -473,7 +479,7 @@ function planHtml(steps,now){return '<div class="plan">'+steps.map((x,i)=>'<span
 const willKnow=k=>(k?sceneOf(k):curScene()).ks.filter(x=>learned(x)||x===k).length>=2;
 // 단계 사이 가벼운 넘김 카드
 function stepCard(steps,now,title,body,btn){return new Promise(r=>{const cv=$('cvEnd');
- hand('none');cue('','');
+ hand('none');cue('','');setBub('C',null);setBub('M',null);
  cv.innerHTML='<div class="paper">'+planHtml(steps,now)+'<h2>'+title+'</h2>'+body+'</div><button class="go" id="cGo3">'+btn+'</button>';cv.classList.add('on');
  $('cGo3').onclick=()=>{cv.classList.remove('on');r()}})}
 // 복습 → 본학습: 확인 결과(맞힌 쪽부터) + 오늘 익힐 주고받기 미리 보기
@@ -499,12 +505,12 @@ async function runDay(onlyChk){dayUI();repsUI();
  showEnd(k)}
 // ── 수첩 쪽(하루 끝) ──────────────────────────────────────────────
 function dotsHtml(k){if(!learned(k))return '<div class="dt">아직 안 배움</div>';const p=passDays(k).length;
- return '<div class="dt"><em style="margin-left:0">배운 날</em><i class="f"></i>'+['다음 날','그다음 날','7일','30일'].map((l,i)=>'<em>'+l+'</em><i class="'+(p>i?'f':p===i?'n':'')+'"></i>').join('')+'</div>'}
+ return '<div class="dt"><em style="margin-left:0">배운 날</em><i class="f"></i>'+['다음 날','그다음 날','7','30'].map((l,i)=>'<em>'+l+'</em><i class="'+(p>i?'f':p===i?'n':'')+'"></i>').join('')+'</div>'}
 function dotsOld(k){const L=ST.L[k],c=ST.chk[k]||{},D0=ST.day;if(L==null)return '<div class="dt">아직 안 배움</div>';
  const st=v=>v===1?'f':v===-1?'':'';const n=(d)=>D0===d?' n':'';
  return '<div class="dt"><em style="margin-left:0">배운 날</em><i class="f"></i><i class="f"></i><i class="'+(c.eve&&c.eve===L?'f':'')+(D0===L&&!(c.eve===L)?' n':'')+'"></i>'
   +'<em>내일</em><i class="'+st(c[L+1])+n(L+1)+'"></i><em>사흘째</em><i class="'+st(c[L+2])+n(L+2)+'"></i><em>7일</em><i class="'+n(L+7)+'"></i><em>30일</em><i></i></div>'}
-function showEnd(newK){const cv=$('cvEnd');hand('none');cue('','');
+function showEnd(newK){const cv=$('cvEnd');hand('none');cue('','');setBub('C',null);setBub('M',null);
  const SC=newK?sceneOf(newK):curScene(),SK=SC.ks,redo=newK&&(ST.chk[newK]||{})[ST.day]===-1;
  const chkd=ORDER.filter(k=>(ST.chk[k]||{})[ST.day]===1);
  // 오늘 졸업한 장면 · 30문장 완주(마지막 새 말을 배운 날)
@@ -515,8 +521,8 @@ function showEnd(newK){const cv=$('cvEnd');hand('none');cue('','');
  const nextDue=dueCap(ST.day+1).length;
  const allDeep=SK.every(deep);
  cv.innerHTML='<div class="paper"><h2>말 수첩 · '+SC.name+' · '+ST.day+'일차</h2>'+top
-  +(newK?'<div style="font-size:13px;color:var(--psub)">'+(redo?'다시 붙잡은 문장':'오늘 남은 문장')+'</div><div class="big">'+esc(D[newK].me.jp)+'</div>'
-   :'<div style="font-size:13px;color:var(--psub)">오늘 다시 꺼낸 말 '+chkd.length+'개</div>'+(chkd.length?chkd.map(k=>'<div style="font-size:16px;margin:2px 0">'+esc(D[k].me.jp)+' <small style="color:var(--psub)">'+esc(sceneOf(k).name)+'</small></div>').join(''):'<div class="big">새 말 없이 끝</div>'))
+  +(newK?'<div style="font-size:13px;color:var(--psub)">'+(redo?'다시 붙잡은 문장':'오늘 남은 문장')+'</div><div class="big">'+jpc(newK)+'</div>'
+   :'<div style="font-size:13px;color:var(--psub)">오늘 다시 꺼낸 말 '+chkd.length+'개</div>'+(chkd.length?chkd.map(k=>'<div style="font-size:16px;margin:2px 0">'+jpc(k)+' <small style="color:var(--psub);white-space:nowrap">'+esc(sceneOf(k).name)+'</small></div>').join(''):'<div class="big">새 말 없이 끝</div>'))
   +'<div style="font-size:13px;color:var(--psub);margin:6px 0 4px">입으로 말한 수 '+ST.said+'번 · 지금 장면 '+SK.filter(learned).length+' / '+SK.length+'문장'+(allDeep?' · <b style="color:var(--seal)">장면 졸업 준비 끝</b>':'')+'</div>'+rows+'</div>'
   +(newK&&!redo&&!(ST.chk[newK]||{}).eve?'<button class="btn" id="eve">🔔 저녁 1분 · 오늘 문장 다시 듣기</button>':'')
   +'<button class="go" id="done">✓ 오늘은 여기까지</button>'
@@ -526,12 +532,14 @@ function showEnd(newK){const cv=$('cvEnd');hand('none');cue('','');
   for(let i=0;i<2;i++){await playClip(newK,'me');ST.said+=2;repsUI()}(ST.chk[newK]=ST.chk[newK]||{}).eve=ST.L[newK];save();showEnd(newK)};
  $('done').onclick=()=>dayDone(newK,nextDue)}
 // 오늘 끝: 오늘 남은 것 + 내일 할 일 미리 보기 · 하루 건너뛰기는 시제품 전용(작게)
-function dayDone(newK,nextDue){const cv=$('cvEnd');
+function dayDone(newK,nextDue){const cv=$('cvEnd');setBub('C',null);setBub('M',null);
  const tmNew=ORDER.find(k=>!learned(k)),redo=newK&&(ST.chk[newK]||{})[ST.day]===-1;
  const sc=newK&&sceneOf(newK),scDone=newK&&!redo&&sc.ks.every(learned)&&!(ST.grad||{})[sc.id];
  cv.innerHTML='<div class="paper" style="text-align:center"><h2>'+ST.day+'일차 끝</h2>'
   +'<div class="big">'+(redo?'놓친 말을 다시 붙잡았어요':newK?'오늘도 한 마디 남았어요':'오늘은 배운 말을 굳혔어요')+'</div>'
-  +(scDone?'<div style="font-size:14px;color:var(--seal);margin:4px 0">「'+esc(sc.name)+'」 문장 '+sc.ks.length+'개를 다 배웠어요 · 이틀 뒤 확인까지 맞히면 장면 졸업</div>':'')+(newK?'<div style="font-size:20px;margin:8px 0">'+esc(D[newK].me.jp)+'</div>':'')
+  +gradToday().map(g=>'<div class="grad">🎓 오늘 「'+esc(g.name)+'」 졸업</div>').join('')
+  +(newK&&!redo&&newK===ORDER[ORDER.length-1]?'<div class="grad">🎉 N5 '+ORDER.length+'문장을 다 배웠어요</div>':'')
+  +(scDone?'<div style="font-size:14px;color:var(--seal);margin:4px 0">「'+esc(sc.name)+'」 문장 '+sc.ks.length+'개를 다 배웠어요 · 이틀 뒤 확인까지 맞히면 장면 졸업</div>':'')+(newK?'<div style="font-size:20px;margin:8px 0">'+jpc(newK)+'</div>':'')
   +'<div class="note" style="color:var(--psub);margin-top:10px;text-align:left">내일 할 일<br>'
   +(nextDue?'· 아침에 배운 문장 '+nextDue+'개 확인 (상대가 물어요)<br>':'')
   +(tmNew?'· 새 말 1개 ('+(newK&&sceneOf(tmNew)!==sceneOf(newK)?'새 장면 「'+sceneOf(tmNew).name+'」':sceneOf(tmNew).name+' 다음 문장')+')':'· 배운 말로 장면 처음부터 끝까지 주고받기'+(nextDue?'':((()=>{for(let d=ST.day+2;d<ST.day+40;d++)if(ORDER.some(k=>dueOn(k,d)))return '<br>· 다음 확인은 '+d+'일차';return ''})())))+'</div></div>'
@@ -549,15 +557,17 @@ async function ensureAudio(btn){if(btn){btn.disabled=true;btn.dataset.t=btn.text
  try{if(!ORDER.length)await boot();return true}catch(e){if(btn){btn.textContent='소리를 못 받았어요 · 다시';btn.disabled=false}return false}}
 function dayCard(){const k0=todayNew(),again=!!k0&&learned(k0),due=dueToday().length,more=dueAll()-due,cs=curScene(),ls=lastSeen(),away=ls?ST.day-ls:0,allIn=ORDER.every(learned);
  const sc=k0&&sceneOf(k0),si=sc?SCN.indexOf(sc):-1,prev=si>0?SCN[si-1]:null,newSc=k0&&!again&&sc.ks[0]===k0&&prev&&prev.ks.every(learned);
- const scn=willKnow(k0),sec=due*20+(k0?(again?60:150):0)+(scn?30:0),min=Math.max(1,Math.round(sec/60));
+ const scn=willKnow(k0),sec=due*12+(k0?(again?60:150):0)+(scn?30:0),min=Math.max(1,Math.round(sec/60));
  return '<div class="paper"><h2>'+(allIn?'N5 장면 '+SCN.length+'개 · '+ORDER.length+'문장 다 배웠어요 · 이제 확인으로 굳혀요':'30일 뒤: 편의점·식당·역에서 원어민 속도로 주고받기')+'</h2><div style="font-size:13px;color:var(--psub)">지금 장면 · '+cs.name+' ('+(SCN.indexOf(cs)+1)+' / '+SCN.length+')</div>'
+ +(k0&&!again&&k0===ORDER[ORDER.length-1]?'<div style="font-size:14px;color:var(--seal);margin:6px 0 0">🎉 오늘이 N5 마지막 새 말 ('+ORDER.length+' / '+ORDER.length+')</div>':'')
  +(newSc?'<div style="font-size:14px;color:var(--seal);margin:6px 0 0">「'+esc(prev.name)+'」 '+prev.ks.length+'문장 다 배웠어요 → 오늘부터 새 장면 「'+esc(sc.name)+'」</div>':'')
  +'<div class="big" style="margin:8px 0">'+(ST.day===1?'1일차 · 오늘의 한 마디':away>=2?ST.day+'일차 · '+away+'일 만이에요, 반가워요':ST.day+'일차 아침 · 하루가 지났어요')+'</div>'
  +'<div style="font-size:14px;margin-bottom:4px">오늘 할 일 · '+min+'분쯤</div>'+planHtml(planSteps({due:due>0,k:k0,again,scene:scn}),-1)
- +(due?'<div style="font-size:13px;margin-bottom:6px">먼저 배운 문장 '+due+'개를 상대가 물어요 · 문장마다 20초쯤'+(more>0?'<br>남은 확인 '+more+'개는 내일로 넘겨요(하루 많아야 '+CAP+'개)':'')+'</div>':'')
+ +(due?'<div style="font-size:13px;margin-bottom:6px">먼저 배운 문장 '+due+'개를 상대가 물어요 · 문장마다 10~20초'+(more>0?'<br>남은 확인 '+more+'개는 내일로 넘겨요(하루 많아야 '+CAP+'개)':'')+'</div>':'')
  +(k0&&!again?'<div class="note" style="color:var(--psub)">익히기: 반주 없이 상대 말 → 내 대답 → 주고받기, 내 속도로.<br>곡: 한 곡이 끝까지 이어져요 · 듣기 → 따라 하기 → 뜻 확인 → 조립·말하기</div>':'')+'</div>'
+ // 이틀 넘게 빠졌다 온 날: 「확인만」을 시작 단추 위에
+ +(away>=3&&due&&k0&&!again?'<button class="btn" id="goChk" style="width:100%;margin-bottom:8px">오늘은 확인만 · 1분쯤 (새 말은 내일)</button>':'')
  +'<button class="go" id="go">▶ 시작</button>'
- +(away>=2&&due&&k0&&!again?'<button class="btn" id="goChk" style="width:100%;margin-top:8px">오늘은 확인만 · '+Math.max(1,Math.round((due*20+(scn?30:0))/60))+'분 (새 말은 내일)</button>':'')
  +'<p class="note">이어폰을 끼면 더 잘 들려요. 🎤 소리로를 켜면 말한 것도 셉니다(소리 세기만 · 저장 안 함).</p>'}
 
 // ① 한 판: 문장 하나 · 익히기 → 곡 → 결과 (날짜 기록은 건드리지 않음)
@@ -568,7 +578,7 @@ function oneCard(){return '<div class="paper"><h2>① 한 판 · 문장 하나�
  +SCN.map((sc,si)=>'<details class="sc"'+(sc===curScene()?' open':'')+'><summary>'+cn(si)+' '+esc(sc.name)+' <span style="letter-spacing:2px">'+sc.ks.map(k=>deep(k)?'●':learned(k)?'◐':'○').join('')+'</span>'+((ST.grad||{})[sc.id]?' 🎓':'')+'</summary><div class="pick">'+sc.ks.map(k=>'<button data-k="'+k+'">'+(deep(k)?'● ':learned(k)?'◐ ':'')+'<b>'+esc(ROLE[k]||'상대')+'</b>: '+esc(D[k].clerk.ko_short||ko0(D[k].clerk.ko))+'<br>🙂 '+esc(D[k].me.ko_short||ko0(D[k].me.ko))+'</button>').join('')+'</div></details>').join('')
  +'<div class="note" style="color:var(--psub);margin-top:8px">하루·며칠 기록과 따로 놀아요. 몇 번이든 해 볼 수 있어요.</div></div>'}
 async function runOne(k){const s0=ST.said;await learn(k,false);await coachSong();await runSong(k);
- const cv=$('cvEnd');cv.innerHTML='<div class="paper" style="text-align:center"><h2>한 판 끝</h2><div class="big">'+esc(D[k].me.jp)+'</div><div style="margin:6px 0">'+esc(ko0(D[k].me.ko))+'</div>'
+ const cv=$('cvEnd');cv.innerHTML='<div class="paper" style="text-align:center"><h2>한 판 끝</h2><div class="big">'+jpc(k)+'</div><div style="margin:6px 0">'+esc(ko0(D[k].me.ko))+'</div>'
   +'<div style="font-size:15px;margin-top:10px">입으로 <b>'+(ST.said-s0)+'번</b> · 박 맞춘 탭 <b>'+TAPS.ok+' / '+TAPS.all+'</b></div>'
   +'<div class="note" style="color:var(--psub);margin-top:8px">하루 판에서는 이 판 앞뒤로 어제 말 확인과 장면 잇기가 붙고, 며칠에 걸쳐 다시 물어요.</div></div>'
   +'<div style="display:flex;gap:8px"><button class="btn" id="oAgain" style="flex:1">같은 문장 다시</button><button class="btn" id="oOther" style="flex:1">다른 문장</button></div>';
