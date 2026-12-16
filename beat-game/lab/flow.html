@@ -382,31 +382,44 @@ function dotsHtml(k){const L=ST.L[k],c=ST.chk[k]||{},D0=ST.day;if(L==null)return
  return '<div class="dt"><em style="margin-left:0">배운 날</em><i class="f"></i><i class="f"></i><i class="'+(c.eve&&c.eve===L?'f':'')+(D0===L&&!(c.eve===L)?' n':'')+'"></i>'
   +'<em>내일</em><i class="'+st(c[L+1])+n(L+1)+'"></i><em>사흘째</em><i class="'+st(c[L+2])+n(L+2)+'"></i><em>7일</em><i class="'+n(L+7)+'"></i><em>30일</em><i></i></div>'}
 function showEnd(newK){const cv=$('cvEnd');
- const rows=ORDER.map(k=>{const p=D[k].me,L=ST.L[k];const s=L==null?'<span class="stamp none">아직</span>':deep(k)?'<span class="stamp'+(ST.chk[k][ST.day]===1?' land':'')+'">할 수 있는 말</span>':'<span class="stamp light'+(k===newK?' land':'')+'">연한 도장</span>';
+ const rows=ORDER.filter(learned).map(k=>{const p=D[k].me,L=ST.L[k];const s=L==null?'<span class="stamp none">아직</span>':deep(k)?'<span class="stamp'+(ST.chk[k][ST.day]===1?' land':'')+'">할 수 있는 말</span>':'<span class="stamp light'+(k===newK?' land':'')+'">연한 도장</span>';
   return '<div class="line"><div class="t"><b>'+esc(p.jp)+'</b><small>'+esc(p.ko.replace(/\s*\(.*\)\s*$/,''))+'</small>'+dotsHtml(k)+'</div>'+s+'</div>'}).join('');
  const nextDue=ORDER.filter(k=>learned(k)&&(ST.day+1===ST.L[k]+1||ST.day+1===ST.L[k]+2)).length;
  const allDeep=ORDER.every(deep);
  cv.innerHTML='<div class="paper"><h2>말 수첩 · 편의점 계산대 · '+ST.day+'일차</h2>'
   +(newK?'<div style="font-size:13px;color:var(--psub)">오늘 남은 문장</div><div class="big">'+esc(D[newK].me.jp)+'</div>':'<div class="big">오늘은 확인만 · 새 말 없이 끝</div>')
-  +'<div style="font-size:13px;color:var(--psub);margin:6px 0 4px">입으로 말한 수 '+ST.said+'번'+(allDeep?' · <b style="color:var(--seal)">장면 졸업 준비 끝</b>':'')+'</div>'+rows+'</div>'
+  +'<div style="font-size:13px;color:var(--psub);margin:6px 0 4px">입으로 말한 수 '+ST.said+'번 · 이번 주 장면 '+ORDER.filter(learned).length+' / '+ORDER.length+'문장'+(allDeep?' · <b style="color:var(--seal)">장면 졸업 준비 끝</b>':'')+'</div>'+rows+'</div>'
   +(newK&&!(ST.chk[newK]||{}).eve?'<button class="btn" id="eve">🔔 저녁 1분 · 오늘 문장 다시 듣기</button>':'')
-  +'<button class="go" id="next">내일로 ▶ <small style="font-size:13px">'+(nextDue?'어제 문장 '+nextDue+'개부터':'')+'</small></button>'
-  +'<div style="display:flex;gap:8px"><button class="btn" id="again" style="flex:1">오늘 다시</button><button class="btn" id="reset" style="flex:1">1일차부터</button></div>'
+  +'<button class="go" id="done">✓ 오늘은 여기까지</button>'
   +'<p class="note">점: 배운 날 세 번(판 안 두 번 + 저녁 1분) · 내일 · 사흘째 · 7일 · 30일. 내일과 사흘째를 맞히면 「할 수 있는 말」. 틀리면 그 문장을 그날 다시 익혀요.</p>';
  cv.classList.add('on');
  if($('eve'))$('eve').onclick=async()=>{cv.classList.remove('on');setBub('C',null);$('bC').classList.add('earOnly');setBub('M',D[newK].me,'all');hand('pad');cue('저녁 1분','듣고 따라 4번');talk('M');
   for(let i=0;i<2;i++){await playClip(newK,'me');ST.said+=2;repsUI()}(ST.chk[newK]=ST.chk[newK]||{}).eve=ST.L[newK];save();showEnd(newK)};
- $('next').onclick=()=>{ST.day++;save();cv.classList.remove('on');runDay()};
+ $('done').onclick=()=>dayDone(newK,nextDue)}
+// 오늘 끝: 오늘 남은 것 + 내일 할 일 미리 보기 · 하루 건너뛰기는 시제품 전용(작게)
+function dayDone(newK,nextDue){const cv=$('cvEnd');
+ const tmNew=ORDER.find(k=>!learned(k));
+ cv.innerHTML='<div class="paper" style="text-align:center"><h2>'+ST.day+'일차 끝</h2>'
+  +'<div class="big">오늘도 한 마디 남았어요</div>'+(newK?'<div style="font-size:20px;margin:8px 0">'+esc(D[newK].me.jp)+'</div>':'')
+  +'<div class="note" style="color:var(--psub);margin-top:10px;text-align:left">내일 할 일<br>'
+  +(nextDue?'· 아침에 어제 배운 문장 '+nextDue+'개 확인 (점원이 물어요)<br>':'')
+  +(tmNew?'· 새 말 1개: 「'+esc(D[tmNew].me.ko.replace(/\s*\(.*\)\s*$/,''))+'」':'· 이번 주 장면을 처음부터 끝까지 주고받기')+'</div></div>'
+  +'<p class="note" style="text-align:center">실제 앱에서는 여기서 끝나고, 내일 정한 시각에 알림이 와요.</p>'
+  +'<div style="display:flex;gap:8px"><button class="btn" id="again" style="flex:1">오늘 다시</button><button class="btn" id="reset" style="flex:1">1일차부터</button></div>'
+  +'<button class="btn" id="skip" style="width:100%;background:transparent;border:2px dashed var(--panel2);color:var(--sub)">⏭ 시제품 전용 · 하루 건너뛰어 '+(ST.day+1)+'일차 보기</button>';
+ cv.classList.add('on');
+ $('skip').onclick=()=>{ST.day++;save();cv.classList.remove('on');dayUI();startCard();$('cvStart').classList.add('on')};
  $('again').onclick=()=>{cv.classList.remove('on');runDay()};
- $('reset').onclick=()=>{ST=fresh();save();cv.classList.remove('on');runDay()}}
+ $('reset').onclick=()=>{ST=fresh();save();cv.classList.remove('on');dayUI();repsUI();startCard();$('cvStart').classList.add('on')}}
 
 // ── 시작 ─────────────────────────────────────────────────────────
 function startCard(){$('cvStart').innerHTML='<div class="paper"><h2>30일 뒤: 편의점·식당·역에서 원어민 속도로 주고받기</h2><div style="font-size:13px;color:var(--psub)">이번 주 · 편의점 계산대</div>'
- +'<div class="big" style="margin:8px 0">'+(ST.day>1?ST.day+'일차 · 어제 문장부터':'오늘의 한 마디')+'</div>'
+ +'<div class="big" style="margin:8px 0">'+(ST.day>1?ST.day+'일차 아침 · 하루가 지났어요':'1일차 · 오늘의 한 마디')+'</div>'
+ +(ST.day>1?'<div style="font-size:14px;margin-bottom:6px">'+(dueToday().length?'먼저 어제 배운 문장 '+dueToday().length+'개를 점원이 물어요. 그다음 새 말을 익혀요.':'오늘은 새 말을 익혀요.')+'</div>':'')
  +'<div class="note" style="color:var(--psub)">먼저 반주 없이 낱말 하나씩, 조각, 문장 순서로 내 속도에 맞춰 익혀요.<br>그다음 곡 한 곡이 끝까지 이어져요: 기 듣기 → 승 따라 하기 → 전 뜻 확인 → 결 조립·말하기 → 도장</div></div>'
  +'<button class="go" id="go">▶ 시작</button><p class="note">이어폰을 끼면 더 잘 들려요. 🎤 소리로를 켜면 말한 것도 셉니다(소리 세기만 · 저장 안 함).</p>';
  $('go').onclick=async()=>{$('go').disabled=true;$('go').textContent='소리 받는 중…';AC=AC||new AudioContext();await AC.resume();
-  try{await loadAll()}catch(e){$('go').textContent='소리를 못 받았어요 · 다시';$('go').disabled=false;return}
+  try{if(!D.K1)await loadAll()}catch(e){$('go').textContent='소리를 못 받았어요 · 다시';$('go').disabled=false;return}
   $('cvStart').classList.remove('on');runDay()}}
 dayUI();repsUI();startCard();hand('pad');$('padT').textContent='';
 </script>
