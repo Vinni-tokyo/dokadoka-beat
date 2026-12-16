@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>도카도카 비트 · 이어지는 학습 흐름 시제품</title>
+<link href="../fonts/dotgothic16.css" rel="stylesheet">
+<style>
+/* 이어지는 학습 흐름 시제품(12-16 · 앱 세션) — 기획서 dokadoka-beat-docs/beat_ux/LEARNING_PROCESS_PLAN_2026-12-16.md
+   사용자 「조각을 이어 붙인 게 아니라 자연스럽게 연결되는 흐름」.
+   한 장면(편의점 계산대) · 한 점원 · 한 곡이 끊기지 않고 흐른다.
+   ① 한 마디 판 = 대화 곡 한 곡(마디 24개 · 점원 말/내 말 3마디씩 번갈아). 곡을 멈추지 않고 바퀴마다 하는 일만 바뀐다:
+      기(듣기) → 승(따라 하기 · 뜻 가림) → 전(점원 글 가림 · 대답 고르기) → 결(조각으로 대답 · 글 없이 입으로) → 도장
+   ② 하루 = 같은 점원이 어제 문장부터 묻고(아침 확인) → 오늘 곡 → 배운 말로 장면 주고받기 → 수첩 쪽
+   ③ 며칠 = 「내일로 ▶」 → 다음 날 같은 화면이 어제·사흘째 문장부터 시작 · 둘 다 맞으면 진한 도장 · 틀리면 그 문장을 다시 익힘
+   소리: try/duo_n5_g2.dat 의 대화 곡 3곡(원어민 목소리 그대로) · 박 시각도 같은 자료. 진행은 dkbeat.lab.flow 에만. */
+:root{--night:#1d1624;--panel:#3a2e42;--panel2:#4a3b52;--text:#fff4e0;--sub:#cbb8d6;--dim:#8f8299;
+ --paper:#f3e4c4;--edge:#e6d2a8;--rule:#b89c6e;--ink:#2b1d2e;--psub:#5a4436;--seal:#c8473a;--gold:#f2c94c;--go:#3f7a4a;--sky:#7fc4ea;--ok:#9bffb0;--ng:#e7a0b4;
+ --font:"DotGothic16",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;background:var(--night);color:var(--text);font-family:var(--font);overflow:hidden}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit}
+#app{max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column;position:relative}
+/* 윗줄 */
+#top{padding:10px 14px 6px}
+#topL{display:flex;align-items:baseline;gap:8px}
+#day{font-size:15px}#scene{font-size:12px;color:var(--sub);flex:1}#reps{font-size:12px;color:var(--gold)}
+#path{display:flex;gap:4px;margin-top:8px}
+#path span{flex:1;height:30px;border-radius:8px;background:var(--panel);font-size:11px;color:var(--dim);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:color .3s}
+#path span i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(242,201,76,.28);transition:width .2s linear}
+#path span b{position:relative;font-weight:normal}
+#path span.on{color:var(--text);outline:2px solid var(--gold)}
+#path span.done{color:var(--ink);background:var(--gold)}
+/* 장면 */
+#stage{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:6px 14px;min-height:0}
+.who{display:flex;gap:10px;align-items:flex-start;transition:opacity .35s}
+.who.me{flex-direction:row-reverse}
+.face{width:52px;height:52px;border-radius:14px;background:var(--panel);display:flex;align-items:center;justify-content:center;font-size:28px;flex:none;transition:transform .15s}
+.who.talk .face{transform:scale(1.12);box-shadow:0 0 0 3px var(--gold)}
+.bub{flex:1;background:var(--paper);color:var(--ink);border-radius:14px;padding:10px 12px;min-height:76px;position:relative;transition:background .3s}
+.who.me .bub{background:#e9f4fb}
+.who.dim{opacity:.45}
+.bub .ja{font-size:22px;line-height:1.25;transition:opacity .4s,filter .4s}
+.bub .rd{font-size:12px;color:var(--psub);margin-top:2px;transition:opacity .4s}
+.bub .ko{font-size:14px;color:var(--psub);margin-top:4px;transition:opacity .4s}
+.bub .hide{opacity:0}
+.bub .blur{filter:blur(7px);opacity:.5}
+.bub .ear{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:26px;color:var(--psub)}
+.bub.earOnly .ear{display:flex}
+.bub.earOnly .ja,.bub.earOnly .rd,.bub.earOnly .ko{opacity:0}
+.bub .ck{display:inline-flex;gap:6px;flex-wrap:wrap}
+.bub .ck u{text-decoration:none;border-bottom:3px solid transparent;transition:border-color .1s}
+.bub .ck u.lit{border-color:var(--seal)}
+/* 할 일 줄 + 손 자리 */
+#cue{text-align:center;font-size:15px;min-height:22px;padding:0 14px;transition:opacity .25s}
+#cue small{display:block;font-size:12px;color:var(--sub)}
+#hand{height:200px;padding:8px 14px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:8px}
+#pad{flex:1;border-radius:20px;background:var(--panel);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--sub);position:relative;overflow:hidden;touch-action:manipulation}
+#pad.hot{background:var(--panel2);color:var(--text)}
+#pad .dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:10px}
+#pad .dots s{width:14px;height:14px;border-radius:50%;border:2px solid var(--dim);text-decoration:none}
+#pad .dots s.ok{background:var(--gold);border-color:var(--gold)}
+#pad .flash{position:absolute;inset:0;background:rgba(242,201,76,.25);opacity:0;transition:opacity .25s}
+#pad.f .flash{opacity:1;transition:none}
+#opts{display:none;flex-direction:column;gap:8px;flex:1}
+#opts button{flex:1;border-radius:14px;background:var(--panel2);font-size:19px;padding:0 10px}
+#opts button.ok{background:var(--go);color:#fff}#opts button.ng{background:#6a3344}
+#tiles{display:none;flex-direction:column;gap:8px;flex:1}
+#tiles .slot{min-height:56px;border-radius:14px;border:2px dashed var(--rule);display:flex;align-items:center;gap:6px;padding:0 10px;font-size:20px;color:var(--ink);background:var(--paper)}
+#tiles .slot span{background:var(--gold);border-radius:10px;padding:4px 10px}
+#tiles .row{display:flex;gap:8px;flex:1}
+#tiles .row button{flex:1;border-radius:14px;background:var(--panel2);font-size:20px}
+#tiles .row button:disabled{opacity:.2}
+/* 덮개 카드 */
+.cover{position:absolute;inset:0;background:rgba(29,22,36,.94);display:none;flex-direction:column;justify-content:center;padding:20px 16px;gap:12px;z-index:5;overflow:auto}
+.cover.on{display:flex}
+.paper{background:var(--paper);color:var(--ink);border-radius:4px 14px 14px 4px;padding:16px;box-shadow:inset 7px 0 0 var(--edge)}
+.paper h2{font-size:14px;font-weight:normal;color:var(--psub);margin-bottom:8px}
+.big{font-size:24px;line-height:1.3}
+.go{width:100%;height:64px;border-radius:14px;background:var(--go);color:#fff;font-size:19px}
+.btn{height:50px;border-radius:12px;background:var(--panel2);font-size:15px;padding:0 14px}
+.note{font-size:12px;color:var(--dim);line-height:1.6}
+.line{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.line:last-child{border-bottom:0}
+.line .t{flex:1}.line .t b{font-weight:normal;font-size:17px;display:block}.line .t small{font-size:12px;color:var(--psub)}
+.dt{display:flex;gap:3px;align-items:center;font-size:10px;color:var(--psub);margin-top:4px;flex-wrap:wrap}
+.dt i{width:12px;height:12px;border-radius:50%;border:2px solid var(--rule);display:inline-block}
+.dt i.f{background:var(--seal);border-color:var(--seal)}.dt i.n{border-color:var(--gold);box-shadow:0 0 0 2px rgba(242,201,76,.4)}
+.dt em{font-style:normal;margin:0 2px 0 5px}
+.stamp{border:3px solid var(--seal);color:var(--seal);border-radius:8px;padding:2px 6px;font-size:12px;transform:rotate(-7deg);white-space:nowrap}
+.stamp.light{opacity:.45}.stamp.none{border-color:var(--rule);color:var(--rule)}
+@keyframes land{0%{transform:scale(2.6) rotate(-20deg);opacity:0}70%{transform:scale(.9) rotate(-7deg);opacity:1}100%{transform:scale(1) rotate(-7deg)}}
+.stamp.land{animation:land .45s cubic-bezier(.55,0,.9,.45) both}
+#toast{position:absolute;left:50%;top:96px;transform:translateX(-50%);background:var(--gold);color:var(--ink);border-radius:12px;padding:8px 14px;font-size:14px;opacity:0;transition:opacity .3s;z-index:6;white-space:nowrap}
+#toast.on{opacity:1}
+#topL{align-items:center}
+#mic{height:30px;border-radius:15px;background:var(--panel);font-size:12px;padding:0 10px;color:var(--sub)}
+#mic.on{background:var(--go);color:#fff}
+</style></head>
+<body>
+<div id="app">
+ <div id="top">
+  <div id="topL"><span id="day"></span><span id="scene">편의점 계산대</span><span id="reps"></span><button id="mic">🎤 소리로</button></div>
+  <div id="path"></div>
+ </div>
+ <div id="stage">
+  <div class="who clerk dim" id="wC"><div class="face">🧑‍💼</div><div class="bub" id="bC"><div class="ear">🔊 …</div><div class="ja" id="cJa"></div><div class="rd" id="cRd"></div><div class="ko" id="cKo"></div></div></div>
+  <div class="who me dim" id="wM"><div class="face">🙂</div><div class="bub" id="bM"><div class="ear">💭</div><div class="ja" id="mJa"></div><div class="rd" id="mRd"></div><div class="ko" id="mKo"></div></div></div>
+ </div>
+ <div id="cue"></div>
+ <div id="hand">
+  <div id="pad"><span id="padT">박에 맞춰 탭</span><div class="dots" id="padD"></div><div class="flash"></div></div>
+  <div id="opts"></div>
+  <div id="tiles"><div class="slot" id="tSlot"></div><div class="row" id="tRow"></div></div>
+ </div>
+ <div class="cover on" id="cvStart"></div>
+ <div class="cover" id="cvEnd"></div>
+ <div id="toast"></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function toast(s,ms=1600){$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),ms)}
+
+// ── 장면 문장 3개(장면 순서 = 젓가락 → 이걸로 다 → 계산) ──────────────
+const ORDER=['K1','K2','K3'];
+const SONG={K1:'duo-konbini',K2:'duo-n5-03-02',K3:'duo-n5-03-03'};
+const DECOY={K1:'ください',K2:'ひとつ',K3:'ください'};
+let D={};   // K → {e(곡 자료), buf, clerk, me}
+
+// ── 진행 dkbeat.lab.flow ──────────────────────────────────────────
+const KEY='dkbeat.lab.flow';
+let ST=LS.get(KEY,null);
+function fresh(){return {v:1,day:1,L:{},chk:{},redo:{},said:0}}
+if(!ST||ST.v!==1)ST=fresh();
+const save=()=>LS.set(KEY,ST);
+const learned=k=>ST.L[k]!=null;
+function dueToday(){return ORDER.filter(k=>learned(k)&&(ST.day===ST.L[k]+1||ST.day===ST.L[k]+2))}
+function deep(k){const L=ST.L[k],c=ST.chk[k]||{};return L!=null&&c[L+1]===1&&c[L+2]===1}
+function todayNew(){const r=ORDER.find(k=>ST.redo[k]===ST.day);if(r)return r;return ORDER.find(k=>!learned(k))||null}
+
+// ── 소리 ─────────────────────────────────────────────────────────
+let AC=null;
+async function loadAll(){const r=await fetch('../try/duo_n5_g2.dat');const J=await r.json();
+ await Promise.all(ORDER.map(async k=>{const e=J[SONG[k]];const a=await (await fetch('../'+e.src)).arrayBuffer();
+  D[k]={e,buf:await AC.decodeAudioData(a),clerk:e.parts.find(p=>p.speaker==='partner'),me:e.parts.find(p=>p.speaker==='me')}}))}
+function play(k,off,dur){const s=AC.createBufferSource();s.buffer=D[k].buf;s.connect(AC.destination);const t0=AC.currentTime+.05;s.start(t0,off,dur);return {s,t0,off}}
+const barLen=k=>4*D[k].e.B;
+// 점원 말 · 내 말 한 마디 조각(곡 안 듣기 마디 · 반주 포함 · 속도 그대로)
+function clip(k,who){const s=D[k].e.segments.find(x=>x.turn===(who==='me'?'me':'partner')&&!x.no_call);return [s.t_call,barLen(k)]}
+async function playClip(k,who){const [o,d]=clip(k,who);play(k,o,d);await sleep(d*1000+80)}
+
+// ── 마이크(선택 · 소리 세기만 · 저장 없음) ──────────────────────────
+let AN=null,micBuf=null;
+$('mic').onclick=async()=>{if(AN){AN=null;$('mic').classList.remove('on');$('mic').textContent='🎤 소리로';return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}});AC=AC||new AudioContext();const src=AC.createMediaStreamSource(st);AN=AC.createAnalyser();AN.fftSize=1024;src.connect(AN);micBuf=new Float32Array(AN.fftSize);$('mic').classList.add('on');$('mic').textContent='🎤 켜짐'}catch(e){toast('마이크를 쓸 수 없어요 · 탭으로 해요')}};
+function micLevel(){if(!AN)return 0;AN.getFloatTimeDomainData(micBuf);let s=0;for(const v of micBuf)s+=v*v;return Math.sqrt(s/micBuf.length)}
+
+// ── 화면 조각 ─────────────────────────────────────────────────────
+const PATH=[['듣기','기'],['따라 하기','승'],['뜻 확인','전'],['조립·말하기','결']];
+$('path').innerHTML=PATH.map(p=>'<span><i></i><b>'+p[0]+'</b></span>').join('');
+function pathSet(round,frac){[...$('path').children].forEach((el,i)=>{el.classList.toggle('on',i===round);el.classList.toggle('done',i<round);el.querySelector('i').style.width=(i===round?frac*100:i<round?100:0)+'%'})}
+function pathOff(){[...$('path').children].forEach(el=>{el.classList.remove('on','done');el.querySelector('i').style.width='0'})}
+function chunkHtml(p){return '<span class="ck">'+p.chunks.map(c=>'<u>'+esc(c[0])+'</u>').join('')+'</span>'}
+function setBub(who,p,vis){const P=who==='C'?'c':'m',b=$('b'+who);
+ $(P+'Ja').innerHTML=p?chunkHtml(p):'';$(P+'Rd').textContent=p?(p.reading||''):'';$(P+'Ko').textContent=p?p.ko.replace(/\s*\(.*\)\s*$/,''):'';
+ b.classList.toggle('earOnly',vis==='ear');
+ $(P+'Ja').className='ja'+(vis==='koOnly'?' hide':vis==='blurJa'?' blur':'');
+ $(P+'Rd').className='rd'+(vis==='jaOnly'||vis==='koOnly'||vis==='blurJa'?' hide':'');
+ $(P+'Ko').className='ko'+(vis==='jaOnly'?' hide':'')}
+function talk(who){$('wC').classList.toggle('talk',who==='C');$('wM').classList.toggle('talk',who==='M');$('wC').classList.toggle('dim',who==='M');$('wM').classList.toggle('dim',who==='C')}
+function hand(mode){$('pad').style.display=mode==='pad'?'flex':'none';$('opts').style.display=mode==='opts'?'flex':'none';$('tiles').style.display=mode==='tiles'?'flex':'none'}
+function cue(a,b){$('cue').innerHTML=esc(a)+(b?'<small>'+esc(b)+'</small>':'')}
+function repsUI(){$('reps').textContent='입으로 '+ST.said+'번'}
+function dayUI(){$('day').textContent=ST.day+'일차'}
+
+// ── 탭 판정(박 자료 그대로 · 넉넉한 창) ────────────────────────────
+let RUN=null;   // {k,t0,off,seg,hitsOk:Set,mode}
+$('pad').addEventListener('pointerdown',e=>{e.preventDefault();$('pad').classList.add('f');setTimeout(()=>$('pad').classList.remove('f'),60);
+ if(!RUN||!RUN.seg)return;const t=AC.currentTime-RUN.t0+RUN.off;const h=RUN.seg.hits;
+ let bi=-1,bd=9;h.forEach((x,i)=>{const d=Math.abs(t-x.t);if(d<bd){bd=d;bi=i}});
+ if(bd<.22&&!RUN.hitsOk.has(bi)){RUN.hitsOk.add(bi);padDots();litChunk(bi)}});
+function padDots(){const h=RUN&&RUN.seg?RUN.seg.hits:[];$('padD').innerHTML=h.map((x,i)=>'<s class="'+(RUN.hitsOk.has(i)?'ok':'')+'"></s>').join('')}
+function litChunk(i){const who=RUN.seg.turn==='me'?'mJa':'cJa',u=$(who).querySelectorAll('u');const n=u.length,h=RUN.seg.hits.length;const ci=Math.min(n-1,Math.floor(i*n/h));if(u[ci])u[ci].classList.add('lit')}
+
+// ── 기 · 승 · 전 · 결: 블록마다 보이는 것과 손의 일 ─────────────────
+//  블록 0·2·4·6 = 점원 말 · 1·3·5·7 = 내 말 · 블록 = [듣기 마디 1 + 치기 마디 2]
+const BLK=[
+ {r:0,C:'all',M:'none',hand:'pad',cue:['점원 말을 들어요','뜻을 보며 박에 맞춰 탭']},
+ {r:0,C:'all',M:'all',hand:'pad',cue:['내 대답을 들어요','소리 내어 따라 하며 탭']},
+ {r:1,C:'all',M:'all',hand:'pad',cue:['점원 말 한 번 더','따라 하며 탭']},
+ {r:1,C:'all',M:'jaOnly',hand:'pad',cue:['뜻을 가렸어요','글만 보고 소리 내어 따라 하기']},
+ {r:2,C:'ear',M:'none',hand:'opts',cue:['글 없이 들어요','점원에게 할 대답을 골라요']},
+ {r:2,C:'ear',M:'koOnly',hand:'pad',cue:['뜻만 남았어요','일본어로 말하며 탭']},
+ {r:3,C:'ear',M:'none',hand:'tiles',cue:['조각으로 대답 맞추기','들은 순서대로 눌러요']},
+ {r:3,C:'ear',M:'ear',hand:'pad',cue:['이제 글 없이','입으로 대답해요']},
+];
+let blkNow=-1,optsDone=false,tilesDone=false,spokeSeg=null,said=0;
+function enterBlock(k,b){blkNow=b;const B=BLK[b],d=D[k];
+ setBub('C',d.clerk,B.C==='none'?null:B.C);setBub('M',B.M==='none'?null:d.me,B.M==='none'?'ear':B.M);
+ if(B.M==='none'){$('bM').classList.add('earOnly');$('bM').querySelector('.ear').textContent='💭'}
+ hand(B.hand);cue(...B.cue);
+ if(B.hand==='opts'){optsDone=false;makeOpts(k,true)}
+ if(B.hand==='tiles'){tilesDone=false;makeTiles(k)}}
+function makeOpts(k,inSong,onPick){const list=shuffle(ORDER.map(x=>({k:x,p:D[x].me})));
+ $('opts').innerHTML=list.map(o=>'<button data-k="'+o.k+'">'+esc(o.p.jp)+'</button>').join('');
+ let picked=false;
+ $('opts').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{if(picked||(inSong&&optsDone))return;picked=true;const ok=bt.dataset.k===k;bt.classList.add(ok?'ok':'ng');
+  if(!ok)$('opts').querySelector('[data-k="'+k+'"]').classList.add('ok');
+  if(inSong){optsDone=true;setBub('M',D[k].me,'all');talk('M');cue(ok?'✔ 맞아요':'이 대답이에요',ok?'점원에게 딱 맞는 말':'다음 바퀴에서 다시 만나요')}
+  onPick&&onPick(ok)})}
+function makeTiles(k){const ch=D[k].me.chunks.map(c=>c[0]);let got=[];
+ const pieces=shuffle(ch.concat([DECOY[k]]));$('tSlot').innerHTML='';
+ $('tRow').innerHTML=pieces.map(p=>'<button data-p="'+esc(p)+'">'+esc(p)+'</button>').join('');
+ $('tRow').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{if(tilesDone)return;const want=ch[got.length];
+  if(bt.dataset.p===want){got.push(want);bt.disabled=true;$('tSlot').insertAdjacentHTML('beforeend','<span>'+esc(want)+'</span>');
+   if(got.length===ch.length){tilesDone=true;setBub('M',D[k].me,'all');talk('M');cue('✔ 대답 완성','다음 바퀴는 글 없이 입으로')}}
+  else{bt.style.background='#6a3344';setTimeout(()=>bt.style.background='',300)}})}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// ── ① 한 마디 판 = 곡 한 곡 ───────────────────────────────────────
+function runSong(k){return new Promise(res=>{const d=D[k],e=d.e,B4=barLen(k),endT=(e.end_bar||25)*B4+B4*.9;
+ const p=play(k,0,endT);RUN={k,t0:p.t0,off:0,seg:null,hitsOk:new Set()};blkNow=-1;
+ setBub('C',null);setBub('M',null);$('bC').classList.add('earOnly');$('bM').classList.add('earOnly');hand('pad');$('padT').textContent='곧 시작해요';cue('편의점 계산대','점원이 말을 걸어요');pathSet(0,0);
+ const tick=()=>{const t=AC.currentTime-RUN.t0;if(t>=endT){RUN=null;pathOff();res();return}
+  const bar=Math.floor(t/B4);
+  if(bar>=1&&bar<=24){const b=Math.floor((bar-1)/3),inB=(bar-1)%3;if(b!==blkNow)enterBlock(k,b);
+   pathSet(BLK[b].r,((bar-1)-BLK[b].r*6+(t/B4-bar))/6);
+   const answered=BLK[b].hand!=='pad'&&(optsDone||tilesDone),turn=b%2||(answered&&inB>0)?'M':'C';
+   if(inB===0){talk(turn);if(RUN.seg)scoreSeg();RUN.seg=null;$('padT').textContent='🔊 들어요';$('pad').classList.remove('hot');padDots()}
+   else{const seg=e.segments.find(s=>s.resp_bar===bar);if(seg&&RUN.seg!==seg){if(RUN.seg)scoreSeg();RUN.seg=seg;RUN.hitsOk=new Set();spokeSeg=false;
+     $(turn==='M'?'mJa':'cJa').querySelectorAll('u').forEach(u=>u.classList.remove('lit'));padDots()}
+    talk(turn);$('pad').classList.add('hot');$('padT').textContent=turn==='M'?(AN?'소리 내어 말해요 · 탭도 좋아요':'소리 내어 말하며 탭'):'점원 말에 맞춰 탭';
+    if(AN&&turn==='M'&&micLevel()>.035)spokeSeg=true}
+   // 전 · 결의 손 일을 놓쳤으면 바퀴 끝에 답을 보여 줌
+   if(inB===2&&t/B4-bar>.8){if(BLK[b].hand==='opts'&&!optsDone){optsDone=true;setBub('M',d.me,'all');cue('이 대답이에요','다음 바퀴에서 다시 만나요')}
+    if(BLK[b].hand==='tiles'&&!tilesDone){tilesDone=true;setBub('M',d.me,'all');cue('이렇게 맞춰요','다음 바퀴는 글 없이 입으로')}}}
+  else if(bar>24){if(RUN.seg){scoreSeg();RUN.seg=null}talk(null);cue('잘했어요','');$('padT').textContent='';}
+  requestAnimationFrame(tick)};
+ requestAnimationFrame(tick)})}
+function scoreSeg(){const s=RUN.seg;if(s&&s.turn==='me'&&(RUN.hitsOk.size>0||spokeSeg)){ST.said++;save();repsUI()}}
+
+// ── ② 하루 조각들(모두 같은 장면 · 같은 점원) ────────────────────────
+async function morning(list){const res={};
+ for(const k of list){const day=ST.day-ST.L[k];
+  setBub('C',D[k].clerk,'ear');setBub('M',null);$('bM').classList.add('earOnly');hand('opts');$('opts').innerHTML='';
+  cue(day===1?'어제 배운 말 확인':'사흘째 확인','점원이 물어요 · 글 없이 들어요');talk('C');pathOff();
+  await playClip(k,'clerk');
+  const ok=await new Promise(r=>makeOpts(k,false,r));
+  setBub('M',D[k].me,'all');talk('M');cue(ok?'✔ 아직 남아 있어요':'다시 붙잡을게요',ok?'입으로 한 번 더':'오늘 이 말을 다시 익혀요');
+  await playClip(k,'me');res[k]=ok?1:-1;(ST.chk[k]=ST.chk[k]||{})[ST.day]=res[k];
+  if(!ok)ST.redo[k]=ST.day;save();await sleep(500)}
+ return res}
+async function scenePlay(list){// 배운 말로 장면 주고받기: 점원(글 없이) → 내 차례 한 마디(입으로) → 원어민 대답으로 맞춰 보기
+ hand('pad');pathOff();$('padD').innerHTML='';
+ for(const k of list){setBub('C',D[k].clerk,'ear');setBub('M',D[k].me,'koOnly');talk('C');cue('장면으로 이어 보기','점원 말 → 내 차례');$('padT').textContent='🔊 들어요';$('pad').classList.remove('hot');
+  await playClip(k,'clerk');talk('M');$('pad').classList.add('hot');$('padT').textContent='지금 입으로 대답해요';cue('내 차례','뜻만 보고 일본어로');
+  await sleep(barLen(k)*1000);ST.said++;save();repsUI();setBub('M',D[k].me,'all');$('padT').textContent='🔊 원어민 대답';$('pad').classList.remove('hot');await playClip(k,'me')}}
+
+// ── 하루 전체 ─────────────────────────────────────────────────────
+async function runDay(){dayUI();repsUI();
+ const due=dueToday();
+ if(due.length){toast('어제 문장부터 볼게요');await morning(due);}
+ const k=todayNew();
+ if(k){const again=ST.L[k]!=null;cue(again?'다시 익히는 말':'오늘 새 말','');toast(again?'놓친 말을 다시 익혀요':'오늘의 새 말 · 한 곡',1400);await sleep(1200);
+  await runSong(k);ST.L[k]=ST.day;save();}
+ const known=ORDER.filter(x=>learned(x));
+ if(known.length>=2){toast('배운 말로 장면을 이어 봐요');await sleep(900);await scenePlay(known)}
+ showEnd(k)}
+
+// ── 수첩 쪽(하루 끝) ──────────────────────────────────────────────
+function dotsHtml(k){const L=ST.L[k],c=ST.chk[k]||{},D0=ST.day;if(L==null)return '<div class="dt">아직 안 배움</div>';
+ const st=v=>v===1?'f':v===-1?'':'';const n=(d)=>D0===d?' n':'';
+ return '<div class="dt"><em style="margin-left:0">배운 날</em><i class="f"></i><i class="f"></i><i class="'+(c.eve&&c.eve===L?'f':'')+(D0===L&&!(c.eve===L)?' n':'')+'"></i>'
+  +'<em>내일</em><i class="'+st(c[L+1])+n(L+1)+'"></i><em>사흘째</em><i class="'+st(c[L+2])+n(L+2)+'"></i><em>7일</em><i class="'+n(L+7)+'"></i><em>30일</em><i></i></div>'}
+function showEnd(newK){const cv=$('cvEnd');
+ const rows=ORDER.map(k=>{const p=D[k].me,L=ST.L[k];const s=L==null?'<span class="stamp none">아직</span>':deep(k)?'<span class="stamp'+(ST.chk[k][ST.day]===1?' land':'')+'">할 수 있는 말</span>':'<span class="stamp light'+(k===newK?' land':'')+'">연한 도장</span>';
+  return '<div class="line"><div class="t"><b>'+esc(p.jp)+'</b><small>'+esc(p.ko.replace(/\s*\(.*\)\s*$/,''))+'</small>'+dotsHtml(k)+'</div>'+s+'</div>'}).join('');
+ const nextDue=ORDER.filter(k=>learned(k)&&(ST.day+1===ST.L[k]+1||ST.day+1===ST.L[k]+2)).length;
+ const allDeep=ORDER.every(deep);
+ cv.innerHTML='<div class="paper"><h2>말 수첩 · 편의점 계산대 · '+ST.day+'일차</h2>'
+  +(newK?'<div style="font-size:13px;color:var(--psub)">오늘 남은 문장</div><div class="big">'+esc(D[newK].me.jp)+'</div>':'<div class="big">오늘은 확인만 · 새 말 없이 끝</div>')
+  +'<div style="font-size:13px;color:var(--psub);margin:6px 0 4px">입으로 말한 수 '+ST.said+'번'+(allDeep?' · <b style="color:var(--seal)">장면 졸업 준비 끝</b>':'')+'</div>'+rows+'</div>'
+  +(newK&&!(ST.chk[newK]||{}).eve?'<button class="btn" id="eve">🔔 저녁 1분 · 오늘 문장 다시 듣기</button>':'')
+  +'<button class="go" id="next">내일로 ▶ <small style="font-size:13px">'+(nextDue?'어제 문장 '+nextDue+'개부터':'')+'</small></button>'
+  +'<div style="display:flex;gap:8px"><button class="btn" id="again" style="flex:1">오늘 다시</button><button class="btn" id="reset" style="flex:1">1일차부터</button></div>'
+  +'<p class="note">점: 배운 날 세 번(판 안 두 번 + 저녁 1분) · 내일 · 사흘째 · 7일 · 30일. 내일과 사흘째를 맞히면 「할 수 있는 말」. 틀리면 그 문장을 그날 다시 익혀요.</p>';
+ cv.classList.add('on');
+ if($('eve'))$('eve').onclick=async()=>{cv.classList.remove('on');setBub('C',null);$('bC').classList.add('earOnly');setBub('M',D[newK].me,'all');hand('pad');cue('저녁 1분','듣고 따라 4번');talk('M');
+  for(let i=0;i<2;i++){await playClip(newK,'me');ST.said+=2;repsUI()}(ST.chk[newK]=ST.chk[newK]||{}).eve=ST.L[newK];save();showEnd(newK)};
+ $('next').onclick=()=>{ST.day++;save();cv.classList.remove('on');runDay()};
+ $('again').onclick=()=>{cv.classList.remove('on');runDay()};
+ $('reset').onclick=()=>{ST=fresh();save();cv.classList.remove('on');runDay()}}
+
+// ── 시작 ─────────────────────────────────────────────────────────
+function startCard(){$('cvStart').innerHTML='<div class="paper"><h2>30일 뒤: 편의점·식당·역에서 원어민 속도로 주고받기</h2><div style="font-size:13px;color:var(--psub)">이번 주 · 편의점 계산대</div>'
+ +'<div class="big" style="margin:8px 0">'+(ST.day>1?ST.day+'일차 · 어제 문장부터':'오늘의 한 마디')+'</div>'
+ +'<div class="note" style="color:var(--psub)">곡 한 곡이 끝까지 이어져요. 바퀴마다 하는 일만 바뀌어요.<br>기 듣기 → 승 따라 하기 → 전 뜻 확인 → 결 조립·말하기 → 도장</div></div>'
+ +'<button class="go" id="go">▶ 시작</button><p class="note">이어폰을 끼면 더 잘 들려요. 🎤 소리로를 켜면 말한 것도 셉니다(소리 세기만 · 저장 안 함).</p>';
+ $('go').onclick=async()=>{$('go').disabled=true;$('go').textContent='소리 받는 중…';AC=AC||new AudioContext();await AC.resume();
+  try{await loadAll()}catch(e){$('go').textContent='소리를 못 받았어요 · 다시';$('go').disabled=false;return}
+  $('cvStart').classList.remove('on');runDay()}}
+dayUI();repsUI();startCard();hand('pad');$('padT').textContent='';
+</script>
+</body></html>
