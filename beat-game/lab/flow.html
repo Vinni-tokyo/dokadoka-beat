@@ -295,9 +295,16 @@ async function morning(list){const res={};
   const ok=await new Promise(r=>{$('opts').innerHTML=shuffle(ORDER).map(x=>'<button data-k="'+x+'">'+esc(D[x].clerk.jp)+'</button>').join('');let picked=false;
    $('opts').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{if(picked)return;picked=true;const g=bt.dataset.k===k;bt.classList.add(g?'ok':'ng');
     if(!g)$('opts').querySelector('[data-k="'+k+'"]').classList.add('ok');ear.onclick=null;ear.classList.remove('tap');ear.textContent='🔊 …';setBub('C',D[k].clerk,'all');setTimeout(()=>r(g),1200)})});
-  setBub('M',D[k].me,'all');talk('M');cue(ok?'✔ 아직 남아 있어요':'다시 붙잡을게요',ok?'입으로 한 번 더':'오늘 이 말을 다시 익혀요');
-  await playClip(k,'me');res[k]=ok?1:-1;(ST.chk[k]=ST.chk[k]||{})[ST.day]=res[k];
-  if(!ok)ST.redo[k]=ST.day;save();await sleep(500)}
+  // ② 내 대답 고르기: 들은 말에 맞는 대답(보기 = 내 대답 셋)
+  hand('opts');$('opts').innerHTML='';cue('내 대답 고르기','점원 말에 맞는 대답을 눌러요');
+  const ok2=await new Promise(r=>makeOpts(k,false,g=>setTimeout(()=>r(g),900)));
+  // ③ 입으로 대답: 뜻만 보고 말한 뒤 → 원어민 대답으로 맞춰 보기
+  hand('pad');$('padD').innerHTML='';setBub('M',D[k].me,'koOnly');$('bM').classList.remove('earOnly');talk('M');$('pad').classList.add('hot');$('padT').textContent='지금 입으로 대답해요';
+  cue('입으로 대답','뜻만 보고 일본어로');await sleep(barLen(k)*1000);ST.said++;save();repsUI();
+  $('pad').classList.remove('hot');$('padT').textContent='🔊 원어민 대답';setBub('M',D[k].me,'all');
+  const both=ok&&ok2;cue(both?'✔ 아직 남아 있어요':'다시 붙잡을게요',both?'묻는 말도 대답도 기억해요':'오늘 이 말을 다시 익혀요');
+  await playClip(k,'me');const okAll=both;res[k]=okAll?1:-1;(ST.chk[k]=ST.chk[k]||{})[ST.day]=res[k];
+  if(!okAll)ST.redo[k]=ST.day;save();await sleep(500)}
  return res}
 async function scenePlay(list){// 배운 말로 장면 주고받기: 점원(글 없이) → 내 차례 한 마디(입으로) → 원어민 대답으로 맞춰 보기
  hand('pad');pathOff();$('padD').innerHTML='';
