@@ -58,6 +58,13 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 #pad .dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:10px}
 #pad .dots s{width:14px;height:14px;border-radius:50%;border:2px solid var(--dim);text-decoration:none}
 #pad .dots s.ok{background:var(--gold);border-color:var(--gold)}
+#pad .tl{position:relative;width:calc(100% - 48px);height:30px}
+#pad .tl:before{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(255,255,255,.12)}
+#pad .tl b{position:absolute;top:7px;width:2px;height:16px;margin-left:-1px;background:rgba(255,255,255,.22)}
+#pad .tl s{position:absolute;top:50%;margin:-8px 0 0 -8px;width:16px;height:16px;box-sizing:border-box;transition:transform .08s}
+#pad .tl s.now{border-color:#fff;background:rgba(255,255,255,.35);transform:scale(1.45)}
+#pad .tl s.miss{opacity:.35}
+#pad .tl em{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--gold);border-radius:2px}
 #pad .flash{position:absolute;inset:0;background:rgba(242,201,76,.25);opacity:0;transition:opacity .25s}
 #pad.f .flash{opacity:1;transition:none}
 #opts{display:none;flex-direction:column;gap:8px;flex:1}
@@ -85,6 +92,12 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 .howto div{display:flex;align-items:center;gap:10px;font-size:17px}
 .howto b{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:normal;flex:none}
 .bub .ear.tap{cursor:pointer;z-index:3;font-size:24px;color:var(--ink)}
+.plan{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0 8px;font-size:12px}
+.plan span{padding:3px 8px;border-radius:10px;background:rgba(0,0,0,.07);color:var(--psub);white-space:nowrap}
+.plan span.on{background:var(--gold);color:var(--ink)}
+.plan span.done{color:var(--seal)}
+.plan i{font-style:normal;color:var(--psub)}
+.pv{background:rgba(0,0,0,.05);border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.8;margin-bottom:8px}
 .bub .ja.word{font-size:40px;text-align:center}
 .bub .ja.word.mid{font-size:28px}
 .bub .rd.word,.bub .ko.word{text-align:center}
@@ -222,7 +235,13 @@ $('pad').addEventListener('pointerdown',e=>{e.preventDefault();$('pad').classLis
  if(!RUN||!RUN.seg)return;const t=AC.currentTime-RUN.t0+RUN.off;const h=RUN.seg.hits;
  let bi=-1,bd=9;h.forEach((x,i)=>{const d=Math.abs(t-x.t);if(d<bd){bd=d;bi=i}});
  if(bd<.22&&!RUN.hitsOk.has(bi)){RUN.hitsOk.add(bi);padDots();litChunk(bi)}});
-function padDots(){const h=RUN&&RUN.seg?RUN.seg.hits:[];$('padD').innerHTML=h.map((x,i)=>'<s class="'+(RUN.hitsOk.has(i)?'ok':'')+'"></s>').join('')}
+// 탭 박 시간 띠: 이 마디(4박)를 가로로 펴고, 점은 실제 탭 시각 자리에 · 세로 눈금 = 박 · 금색 선 = 지금
+function padDots(){const sg=RUN&&RUN.seg;if(!sg){$('padD').innerHTML='';return}const B4=barLen(RUN.k),b0=sg.resp_bar*B4,x=t=>Math.max(0,Math.min(100,(t-b0)/B4*100));
+ $('padD').innerHTML='<div class="tl">'+[0,1,2,3,4].map(i=>'<b style="left:'+i*25+'%"></b>').join('')
+  +sg.hits.map((h,i)=>'<s data-i="'+i+'" class="'+(RUN.hitsOk.has(i)?'ok':'')+'" style="left:'+x(h.t)+'%"></s>').join('')+'<em id="ph"></em></div>'}
+function padTick(t){const sg=RUN&&RUN.seg,ph=$('ph');if(!sg||!ph)return;const B4=barLen(RUN.k),b0=sg.resp_bar*B4;ph.style.left=Math.max(0,Math.min(100,(t-b0)/B4*100))+'%';
+ $('padD').querySelectorAll('s').forEach(el=>{const i=+el.dataset.i,ht=sg.hits[i].t;if(RUN.hitsOk.has(i)){el.className='ok';return}
+  el.className=Math.abs(t-ht)<.12?'now':t-ht>.22?'miss':''})}
 function litChunk(i){const who=RUN.seg.turn==='me'?'mJa':'cJa',u=$(who).querySelectorAll('u');const n=u.length,h=RUN.seg.hits.length;const ci=Math.min(n-1,Math.floor(i*n/h));if(u[ci])u[ci].classList.add('lit')}
 
 // ── 기 · 승 · 전 · 결: 블록마다 보이는 것과 손의 일 ─────────────────
@@ -274,6 +293,7 @@ function runSong(k){return new Promise(res=>{const d=D[k],e=d.e,B4=barLen(k),end
      $(turn==='M'?'mJa':'cJa').querySelectorAll('u').forEach(u=>u.classList.remove('lit'));padDots()}
     talk(turn);$('pad').classList.add('hot');$('padT').textContent=turn==='M'?(AN?'소리 내어 말해요 · 탭도 좋아요':'소리 내어 말하며 탭'):'점원 말에 맞춰 탭';
     if(AN&&turn==='M'&&micLevel()>.035)spokeSeg=true}
+   padTick(t);
    // 전 · 결의 손 일을 놓쳤으면 바퀴 끝에 답을 보여 줌
    if(inB===2&&t/B4-bar>.8){if(BLK[b].hand==='opts'&&!optsDone){optsDone=true;setBub('M',d.me,'all');cue('이 대답이에요','다음 바퀴에서 다시 만나요')}
     if(BLK[b].hand==='tiles'&&!tilesDone){tilesDone=true;setBub('M',d.me,'all');cue('이렇게 맞춰요','다음 바퀴는 글 없이 입으로')}}}
@@ -395,11 +415,25 @@ async function learn(k,again){const L=LRN[k],d=D[k];preloadLearn(k);await coach(
  b.classList.remove('ask');$('lAgain').textContent='🔊 다시 듣기';lstep(-1)}
 
 // ── 하루 전체 ─────────────────────────────────────────────────────
+// 오늘 차례 띠: ① 어제 말 확인 → ② 오늘 말 익히기 → ③ 곡 (지금 단계 표시)
+function planHtml(hasDue,now){const st=[];if(hasDue)st.push('어제 말 확인');st.push('오늘 말 익히기','곡');
+ return '<div class="plan">'+st.map((x,i)=>'<span class="'+(i<now?'done':i===now?'on':'')+'">'+(i<now?'✓ ':(i+1)+' ')+x+'</span>').join('<i>→</i>')+'</div>'}
+// 복습 → 본학습 사이 가벼운 넘김: 확인 결과 한 줄 + 오늘 익힐 장면(점원 묻는 말 → 내 대답) 미리 보기
+function bridge(res,k){return new Promise(r=>{const cv=$('cvEnd'),ks=Object.keys(res),okN=ks.filter(x=>res[x]===1).length,again=ST.L[k]!=null;
+ const clean=t=>t.replace(/\s*\(.*\)\s*$/,'');
+ cv.innerHTML='<div class="paper">'+planHtml(true,1)
+  +'<h2>'+(okN===ks.length?'✔ 어제 말 '+okN+'개, 그대로 남아 있어요':'어제 말 '+ks.length+'개 중 '+okN+'개 남아 있어요')+'</h2>'
+  +'<div style="font-size:14px;margin:10px 0 6px">'+(again?'놓친 말을 오늘 다시 익혀요':'이제 <b>오늘의 새 말</b>')+'</div>'
+  +'<div class="pv"><div>🧑‍💼 '+esc(clean(D[k].clerk.ko))+'</div><div>🙂 '+esc(clean(D[k].me.ko))+'</div></div>'
+  +'<div class="note" style="color:var(--psub)">점원이 묻는 말부터 반주 없이 천천히 · 2분쯤</div></div>'
+  +'<button class="go" id="cGo3">▶ 오늘 말 익히기</button>';cv.classList.add('on');
+ $('cGo3').onclick=()=>{cv.classList.remove('on');r()}})}
 async function runDay(){dayUI();repsUI();
- const due=dueToday();
- if(due.length){toast('어제 문장부터 볼게요');await morning(due);}
+ const due=dueToday();let res=null;
+ if(due.length){toast('어제 문장부터 볼게요');res=await morning(due);}
  const k=todayNew();
- if(k){const again=ST.L[k]!=null;cue(again?'다시 익히는 말':'오늘 새 말','');toast(again?'아침 확인에서 놓친 말을 다시 익혀요':'오늘의 새 말',2200);await sleep(1400);
+ if(k){const again=ST.L[k]!=null;
+  if(res)await bridge(res,k);else{cue(again?'다시 익히는 말':'오늘 새 말','');toast(again?'아침 확인에서 놓친 말을 다시 익혀요':'오늘의 새 말',2200);await sleep(1400)}
   await learn(k,again);await coachSong();await runSong(k);ST.L[k]=ST.day;save();}
  const known=ORDER.filter(x=>learned(x));
  if(known.length>=2){toast('배운 말로 장면을 이어 봐요');await sleep(900);await scenePlay(known)}
@@ -442,10 +476,11 @@ function dayDone(newK,nextDue){const cv=$('cvEnd');
  $('reset').onclick=()=>{ST=fresh();save();cv.classList.remove('on');dayUI();repsUI();startCard();$('cvStart').classList.add('on')}}
 
 // ── 시작 ─────────────────────────────────────────────────────────
-function startCard(){$('cvStart').innerHTML='<div class="paper"><h2>30일 뒤: 편의점·식당·역에서 원어민 속도로 주고받기</h2><div style="font-size:13px;color:var(--psub)">이번 주 · 편의점 계산대</div>'
+function startCard(){cue('','');setBub('C',null);setBub('M',null);$('wC').classList.add('dim');$('wM').classList.add('dim');hand('pad');$('padT').textContent='';$('padD').innerHTML='';$('cvStart').innerHTML='<div class="paper"><h2>30일 뒤: 편의점·식당·역에서 원어민 속도로 주고받기</h2><div style="font-size:13px;color:var(--psub)">이번 주 · 편의점 계산대</div>'
  +'<div class="big" style="margin:8px 0">'+(ST.day>1?ST.day+'일차 아침 · 하루가 지났어요':'1일차 · 오늘의 한 마디')+'</div>'
- +(ST.day>1?'<div style="font-size:14px;margin-bottom:6px">'+(dueToday().length?'먼저 어제 배운 문장 '+dueToday().length+'개를 점원이 물어요. 그다음 새 말을 익혀요.':'오늘은 새 말을 익혀요.')+'</div>':'')
- +'<div class="note" style="color:var(--psub)">먼저 반주 없이 낱말 하나씩, 조각, 문장 순서로 내 속도에 맞춰 익혀요.<br>그다음 곡 한 곡이 끝까지 이어져요: 기 듣기 → 승 따라 하기 → 전 뜻 확인 → 결 조립·말하기 → 도장</div></div>'
+ +'<div style="font-size:14px;margin-bottom:4px">오늘 할 일</div>'+planHtml(dueToday().length>0,-1)
+ +(dueToday().length?'<div style="font-size:13px;margin-bottom:6px">먼저 어제 배운 문장 '+dueToday().length+'개를 점원이 물어요 · 1분쯤</div>':'')
+ +'<div class="note" style="color:var(--psub)">익히기: 반주 없이 점원 말 → 내 대답 → 주고받기, 내 속도로.<br>곡: 한 곡이 끝까지 이어져요 · 듣기 → 따라 하기 → 뜻 확인 → 조립·말하기</div></div>'
  +'<button class="go" id="go">▶ 시작</button><p class="note">이어폰을 끼면 더 잘 들려요. 🎤 소리로를 켜면 말한 것도 셉니다(소리 세기만 · 저장 안 함).</p>';
  $('go').onclick=async()=>{$('go').disabled=true;$('go').textContent='소리 받는 중…';AC=AC||new AudioContext();await AC.resume();
   try{if(!D.K1)await loadAll()}catch(e){$('go').textContent='소리를 못 받았어요 · 다시';$('go').disabled=false;return}
