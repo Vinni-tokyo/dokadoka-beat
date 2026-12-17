@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>도카도카 비트 · 말하기 확인 시제품</title>
+<link href="../fonts/dotgothic16.css" rel="stylesheet">
+<style>
+/* 말하기 확인 시제품(12-17 · 시제품 개발 세션 · 사용자 승인 「응 해줘」)
+   근거: 미래 학습 환경 연구 권고 1·2(기기 안 말하기 확인 · 틀린 덩어리를 짚는 되먹임) → beat_ux/design/FUTURE_TO_PROTO_2026-12-17.md 7번
+   편의점 6문장(오늘의 장면과 같은 순서) · 뜻 보고 일본어로 말하기 → 폰 안에서 알아듣기 → 조각마다 ✓/✗ → 원어민 소리 → 빨간 조각만 듣고 다시
+   알아듣는 방식 두 가지: ① 작은 일본어 모델(asr/ · 처음 한 번 약 50MB 받음 · 어느 폰이나) ② 폰 기본 기능(브라우저가 「기기 안에서만」을 약속할 때만 · 아니면 안 씀)
+   소리는 기기 밖으로 나가지 않는다. 기록은 dkbeat.lab.say 에만(잘못 알아들음 신고 수 · 걸린 시간 · 엔진). */
+:root{--night:#1d1624;--panel:#3a2e42;--panel2:#4a3b52;--text:#fff4e0;--sub:#cbb8d6;--dim:#8f8299;
+ --paper:#f3e4c4;--ink:#2b1d2e;--psub:#5a4436;--seal:#c8473a;--gold:#f2c94c;--go:#3f7a4a;--ok:#2f7d4a;--ng:#b23a48}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;background:var(--night);color:var(--text);font-family:"DotGothic16",system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit}
+#app{max-width:480px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;padding:12px 14px 18px}
+.scr{display:none;flex:1;flex-direction:column;gap:10px}.scr.on{display:flex}
+h1{font-size:21px}.lead{font-size:14px;color:var(--sub);line-height:1.6}
+.box{background:var(--panel);border-radius:14px;padding:12px;font-size:14px;line-height:1.6}
+.box b{color:var(--gold);font-weight:normal}
+.big{height:60px;border-radius:14px;background:var(--go);color:#fff;font-size:18px;width:100%}
+.big:disabled{opacity:.5}
+.row{display:flex;gap:8px}.row button{flex:1;height:46px;border-radius:12px;background:var(--panel2);font-size:14px}
+.eng{display:flex;flex-direction:column;gap:6px}
+.eng label{display:flex;gap:8px;align-items:flex-start;background:var(--panel2);border-radius:12px;padding:10px;font-size:14px;line-height:1.5}
+.eng label small{display:block;color:var(--sub);font-size:12px}
+#bar{height:10px;border-radius:5px;background:var(--panel2);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--gold)}
+#loadTx{font-size:13px;color:var(--sub);min-height:20px}
+#top{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--sub)}#top b{color:var(--text);font-size:15px;font-weight:normal}
+#card{background:var(--paper);color:var(--ink);border-radius:16px;padding:16px 14px;text-align:center;display:flex;flex-direction:column;gap:8px;min-height:230px}
+#use{font-size:13px;color:var(--psub)}#ko{font-size:24px;line-height:1.35}
+#chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.chip{min-width:84px;border-radius:12px;border:2px dashed #b89c6e;padding:8px 10px;display:flex;flex-direction:column;gap:2px;align-items:center}
+.chip .j{font-size:22px;font-family:system-ui,sans-serif;font-weight:500;line-height:1.5}.chip .j rt{font-size:10px}
+.chip .k{font-size:12px;color:var(--psub)}
+.chip.ok{border:2px solid var(--ok);background:#dcefd9}.chip.ng{border:2px solid var(--ng);background:#f6d6d8}
+.chip .m{font-size:13px}.chip.ok .m{color:var(--ok)}.chip.ng .m{color:var(--ng)}
+#heard{font-size:13px;color:var(--psub);min-height:18px;font-family:system-ui,sans-serif}
+#cue{text-align:center;font-size:16px;min-height:46px;line-height:1.45}#cue small{display:block;font-size:12px;color:var(--sub)}
+#meter{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden;visibility:hidden}#meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .08s}
+#mic{height:72px;border-radius:36px;background:var(--seal);color:#fff;font-size:20px;width:100%}
+#mic.on{animation:br 1s infinite}@keyframes br{50%{transform:scale(1.03);background:#e0574a}}
+#ctl{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+#report{font-size:11px;color:var(--dim);background:transparent;text-decoration:underline;height:28px}
+#endTb td{padding:4px 2px;font-size:14px}#endTb td:last-child{text-align:right;color:var(--gold)}
+.hide{display:none!important}
+.flash{animation:fl .5s 3}@keyframes fl{50%{background:var(--gold);color:var(--ink)}}
+#tMode{background:var(--panel2);border-radius:8px;padding:2px 8px;font-size:12px;color:var(--gold)}
+.es{background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:8px}
+.es .t{flex:1;min-width:0}.es .j{font-family:system-ui,sans-serif;font-size:17px}.es .k{font-size:12px;color:var(--psub)}
+.es .s{font-size:12px;white-space:nowrap}.es button{background:var(--panel2);color:#fff;border-radius:10px;width:40px;height:36px}
+#dbg{font-size:11px;color:var(--dim);white-space:pre-wrap;font-family:monospace}
+</style></head><body><div id="app">
+
+<section id="sIntro" class="scr on">
+ <h1>🎤 말하기 확인 <small style="font-size:12px;color:var(--dim)">시제품</small></h1>
+ <p class="lead">뜻을 보고 일본어로 말해요. 폰이 알아듣고, <b style="color:var(--gold);font-weight:normal">빠진 조각</b>을 짚어 줘요.<br>편의점 말 6개 · 약 3분.</p>
+ <div class="box">🔒 <b>소리는 이 폰 밖으로 나가지 않아요.</b><br>알아듣는 일은 이 페이지 안에서만 해요. 마이크 허락을 물으면 「허용」을 눌러 주세요.</div>
+ <div class="box" style="font-size:13px;color:var(--sub)">처음 보는 문장은 <b>듣고 따라 말하기</b>로, 한 번 통과한 문장은 다음부터 <b>뜻만 보고 말하기</b>로 올라가요.</div>
+ <div class="eng" id="eng">
+  <label><input type="radio" name="eng" value="vosk" checked><span>작은 일본어 모델로 알아듣기<small>처음 한 번만 약 50MB 받아요 — 와이파이에서 30초쯤. 다음부터는 바로 시작해요.</small></span></label>
+  <label id="webL" class="hide"><input type="radio" name="eng" value="web"><span>폰 기본 기능(시험)<small id="webTx">고르면 이 폰이 「기기 안에서만 알아듣기」를 지원하는지 확인해요.</small></span></label>
+ </div>
+ <div id="bar"><i></i></div><div id="loadTx"></div>
+ <div id="ctl"><button class="big" id="bStart">▶ 시작</button><button class="row" style="display:block;height:40px;border-radius:12px;background:var(--panel2);font-size:13px" onclick="location.href='./'">← 시험장</button></div>
+</section>
+
+<section id="sPlay" class="scr">
+ <div id="top"><b id="tN">1 / 6</b><span id="tTry"></span><span id="tMode"></span><span style="flex:1"></span><span id="tEng"></span></div>
+ <div id="card"><div id="use"></div><div id="ko"></div><div id="chips"></div><div id="heard"></div></div>
+ <div id="cue"></div>
+ <div id="meter"><i></i></div>
+ <div id="ctl">
+  <button id="mic">🎤 말하기</button>
+  <div class="row" id="rowA"><button id="bHear">🔊 들어 보기</button><button id="bSkip">넘어가기</button></div>
+  <div class="row hide" id="rowB"><button id="bRetry">🔁 빨간 조각 듣고 다시</button><button id="bAgainSay">🎤 한 번 더 말하기</button><button id="bNext">다음 ▶</button></div>
+  <button id="report" class="hide">맞게 말했는데 틀렸대요 / 틀렸는데 맞았대요</button>
+ </div>
+</section>
+
+<section id="sEnd" class="scr">
+ <h1>오늘 말한 편의점 말</h1>
+ <div id="endList" style="display:flex;flex-direction:column;gap:6px"></div>
+ <div class="box" id="endNext" style="font-size:13px"></div>
+ <details class="box" style="font-size:12px;color:var(--sub)"><summary>시험용 숫자</summary><table id="endTb" style="width:100%;margin-top:6px"></table><div id="endNote" style="margin-top:6px"></div></details>
+ <div id="ctl"><button class="big" id="bAgain">한 번 더</button><div class="row"><button onclick="location.href='./'">← 시험장</button></div></div>
+</section>
+<div id="dbg"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const Q=new URLSearchParams(location.search),DBG=Q.get('dbg')==='1';
+const MODEL='asr/ja-small.tar.gz',CACHE='dkbeat-asr-v1',KEY='dkbeat.lab.say';
+const log=(...a)=>{if(DBG)$('dbg').textContent+=a.join(' ')+'\n'};
+let DATA=[],ENG='vosk',M=null,ac=null,stream=null,proc=null,SR=null;
+let idx=0,tries=0,heardFirst=false,res=[],busy=false,lastHeard='',lastOk=null;
+let queue=[],qi=0,pass=1,mode='echo',reveal=[];   // mode: echo = 듣고 따라 · recall = 뜻만 보고
+
+// ── 맞춰 보기: 받아 적은 말 안에 조각이 들어 있나(글자·읽기·바꿔 쓰기 중 가장 가까운 것) ──
+const KD={'0':'〇','1':'一','2':'二','3':'三','4':'四','5':'五','6':'六','7':'七','8':'八','9':'九'};
+function norm(s){return s.normalize('NFKC').replace(/[\s、。，．,.!?！？「」『』…ー〜]/g,m=>m==='ー'?'ー':'').replace(/[0-9]/g,d=>KD[d])
+ .replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))}
+const isK=c=>/[一-鿿]/.test(c);
+function near(p,t){// p 전체가 t 의 어딘가와 얼마나 다른가(앞뒤는 공짜) · 한자 바꿈은 2
+ const P=[...p],T=[...t];let prev=new Array(T.length+1).fill(0),pc=0;
+ for(let i=1;i<=P.length;i++){pc+=isK(P[i-1])?2:1;const cur=[pc];for(let j=1;j<=T.length;j++){const sub=P[i-1]===T[j-1]?0:(isK(P[i-1])||isK(T[j-1]))?2:1;
+  cur[j]=Math.min(prev[j-1]+sub,prev[j]+(isK(P[i-1])?2:1),cur[j-1]+(isK(T[j-1])?2:1))}prev=cur}
+ return Math.min(...prev)}
+function chunkOK(ch,heard){const h=norm(heard);if(!h)return false;
+ const vs=[...new Set([ch.t,ch.r,...(ch.al||[])].map(norm))];
+ return vs.some(v=>near(v,h)<=Math.floor([...v].length/6))}
+window.SAY_TEST={norm,near,chunkOK};
+
+// ── 기록 ──
+function store(){try{return JSON.parse(localStorage.getItem(KEY))||{runs:[],report:0}}catch(e){return {runs:[],report:0}}}
+function save(f){const s=store();f(s);localStorage.setItem(KEY,JSON.stringify(s))}
+
+// ── 폰 기본 기능: 「기기 안에서만」을 약속할 때만 ──
+async function webCheck(){
+ SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const no=t=>{$('webTx').textContent=t;$('webL').style.opacity=.5;$('webL').querySelector('input').disabled=true};
+ $('webTx').textContent='확인 중…';
+ if(!SR)return no('이 브라우저에는 없어요(설치 앱 · 아이폰 등). 작은 일본어 모델을 쓰세요.');
+ if(typeof SR.available!=='function'||!('processLocally' in SR.prototype))return no('이 브라우저는 「기기 안에서만」을 약속하지 않아요. 소리가 밖으로 나갈 수 있어 쓰지 않아요.');
+ try{const st=await SR.available({langs:['ja-JP'],processLocally:true});log('web available',st);
+  if(st==='available')$('webTx').textContent='이 폰에서 바로 돼요. 받을 것 없음.';
+  else if(st==='downloadable'||st==='downloading')$('webTx').textContent='이 폰에서 돼요. 처음에 일본어 자료를 폰이 받아요.';
+  else no('이 폰은 일본어를 기기 안에서 알아듣지 못해요.')}catch(e){no('확인 못 함: '+e.message)}
+}
+
+// ── 작은 일본어 모델 받기(한 번 받으면 폰에 보관) ──
+async function modelBlobUrl(){
+ const c=await caches.open(CACHE);let r=await c.match(MODEL);
+ if(!r){const f=await fetch(MODEL);if(!f.ok)throw new Error('모델을 못 받았어요 '+f.status);
+  const total=+f.headers.get('content-length')||49705815,rd=f.body.getReader(),parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;
+   $('bar').firstChild.style.width=(got/total*100).toFixed(1)+'%';$('loadTx').textContent=`모델 받는 중 ${(got/1048576).toFixed(0)} / ${(total/1048576).toFixed(0)}MB`}
+  const b=new Blob(parts,{type:'application/gzip'});await c.put(MODEL,new Response(b));r=await c.match(MODEL)}
+ return URL.createObjectURL(await r.blob())}
+function loadScript(u){return new Promise((ok,ng)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>ng(new Error('vosk.js'));document.head.appendChild(s)})}
+
+async function start(){
+ ENG=document.querySelector('input[name=eng]:checked').value;$('bStart').disabled=true;
+ const t0=performance.now();
+ try{
+  if(ENG==='vosk'){
+   $('loadTx').textContent='준비 중…';
+   const [u]=await Promise.all([modelBlobUrl(),window.Vosk?0:loadScript('asr/vosk.js')]);
+   $('loadTx').textContent='모델을 여는 중…(몇 초)';$('bar').firstChild.style.width='100%';
+   M=await Vosk.createModel(u);
+   stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+   ac=new AudioContext({sampleRate:16000});
+   const src=ac.createMediaStreamSource(stream);proc=ac.createScriptProcessor(2048,1,1);const mute=ac.createGain();mute.gain.value=0;
+   src.connect(proc);proc.connect(mute);mute.connect(ac.destination);proc.onaudioprocess=onAudio;
+  }else{
+   const st=await SR.available({langs:['ja-JP'],processLocally:true});
+   if(st!=='available'){$('loadTx').textContent='폰이 일본어 자료를 받는 중…';const ok=await SR.install({langs:['ja-JP'],processLocally:true});if(!ok)throw new Error('폰이 일본어 자료를 못 받았어요')}
+   stream=await navigator.mediaDevices.getUserMedia({audio:true});ac=new AudioContext();
+  }
+ }catch(e){$('loadTx').textContent='⚠ '+(e.name==='NotAllowedError'?'마이크 허락이 필요해요. 주소창 옆 자물쇠에서 마이크를 허용해 주세요.':e.message);$('bStart').disabled=false;return}
+ const prep=Math.round(performance.now()-t0);save(s=>{s.prep=s.prep||{};s.prep[ENG]=prep});log('prep',prep);
+ DATA=await (await fetch('say_data.json')).json();
+ $('tEng').textContent=ENG==='vosk'?'':'폰 기본';begin()}
+
+function show(id){for(const s of document.querySelectorAll('.scr'))s.classList.toggle('on',s.id===id)}
+// state[i]: true ✓ · false ✗ · null 아직 / reveal[i]: 글자 보임
+function chips(state){const it=DATA[idx];
+ $('chips').innerHTML=it.ch.map((c,i)=>{const st=state?state[i]:null,show=st!==null||reveal[i];
+  return `<div class="chip ${st===true?'ok':st===false?'ng':''}" data-i="${i}"><span class="j">${show?c.ruby:'&nbsp;?&nbsp;'}</span><span class="k">${c.ko}</span>${st===null?'':`<span class="m">${st?'✓ 들렸어요':'✗ 안 들렸어요'}</span>`}</div>`}).join('')}
+const known=id=>!!(store().known||{})[id];
+function begin(){const miss=store().miss||[];queue=DATA.map((_,i)=>i).sort((a,b)=>miss.includes(DATA[b].id)-miss.includes(DATA[a].id));   // 지난번 못 한 문장 먼저
+ qi=0;pass=1;res=[];show('sPlay');card()}
+async function card(){gen++;stopAudio();idx=queue[qi];const it=DATA[idx];tries=0;heardFirst=false;lastOk=null;lastHeard='';
+ mode=known(it.id)?'recall':'echo';reveal=it.ch.map(()=>mode==='echo');
+ $('tN').textContent=pass===1?`${qi+1} / ${queue.length}`:`다시 ${qi+1} / ${queue.length}`;$('tTry').textContent='';$('tMode').textContent=mode==='echo'?'듣고 따라':'뜻만 보고';
+ $('use').textContent='🏪 '+it.use;$('ko').textContent=it.ko;$('heard').textContent='';chips(null);
+ $('rowA').classList.remove('hide');$('rowB').classList.add('hide');$('mic').classList.remove('hide');$('report').classList.add('hide');
+ if(mode==='echo'){await hear(true);if(DATA[idx]===it&&!busy)cue('들은 대로 따라 말해 보세요','조각 상자를 누르면 그 조각만 들려요')}
+ else cue('뜻을 보고 일본어로 말해 보세요','생각이 안 나면 🔊 들어 보기')}
+async function hear(auto){const it=DATA[idx],g=++gen;$('mic').disabled=true;$('bHear').disabled=true;cue('🔊 듣는 중…','');
+ await play(`say_audio/${it.id}.mp3`);if(g!==gen)return;
+ if(!auto&&mode==='recall'){heardFirst=true;if(res[idx])res[idx].hint=true}
+ reveal=it.ch.map(()=>true);chips(null);$('mic').disabled=false;$('bHear').disabled=false}
+function cue(a,b){$('cue').innerHTML=a+(b?`<small>${b}</small>`:'')}
+
+// ── 소리 ──
+let cur=null,curOk=null,gen=0;   // gen: 화면이 넘어가면 늦게 오는 소리는 안 틂
+function stopAudio(){if(cur)cur.pause();if(curOk){const f=curOk;curOk=null;f()}}
+function play(u){stopAudio();return new Promise(ok=>{const a=cur=new Audio(u);const done=()=>{if(curOk===done)curOk=null;ok()};curOk=done;a.onended=done;a.onerror=done;a.play().catch(done)})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+// ── 듣기(작은 모델) ──
+let L=null;   // {rec,started,silent,t0,tEnd,txt[],done}
+function onAudio(e){if(!L||L.done)return;const x=e.inputBuffer.getChannelData(0);
+ let s=0;for(let i=0;i<x.length;i++)s+=x[i]*x[i];const rms=Math.sqrt(s/x.length);
+ $('meter').firstChild.style.width=Math.min(100,rms*900)+'%';
+ L.rec.acceptWaveformFloat(new Float32Array(x),16000);
+ const now=performance.now();
+ if(rms>0.015){L.loud++;if(L.loud>=2&&!L.started){L.started=now;cue('듣고 있어요…','다 말하면 잠깐 멈추세요')}L.lastLoud=now}else L.loud=0;
+ if(L.started&&now-L.lastLoud>900)finishListen();
+ else if(!L.started&&now-L.t0>6000)finishListen();
+ else if(now-L.t0>9000)finishListen()}
+function listenVosk(){return new Promise(ok=>{const rec=new M.KaldiRecognizer(16000);
+ L={rec,t0:performance.now(),started:0,lastLoud:0,loud:0,txt:[],done:false,fin:false,ok};
+ rec.on('result',m=>{const t=m.result&&m.result.text;if(t)L.txt.push(t);if(L.fin&&!L.resolved){L.resolved=true;const ms=Math.round(performance.now()-L.tEnd);rec.remove();ok({text:L.txt.join(' '),ms,spoke:!!L.started})}});
+ if(ac.state!=='running')ac.resume()})}
+function finishListen(){if(!L||L.done)return;L.done=true;L.tEnd=performance.now();L.fin=true;L.rec.retrieveFinalResult();
+ const me=L;setTimeout(()=>{if(!me.resolved){me.resolved=true;me.rec.remove();me.ok({text:me.txt.join(' '),ms:-1,spoke:!!me.started})}},8000)}
+
+// ── 듣기(폰 기본 · 기기 안에서만) ──
+function listenWeb(){return new Promise(ok=>{const r=new SR();r.lang='ja-JP';r.processLocally=true;r.interimResults=false;r.maxAlternatives=3;
+ let tEnd=0,spoke=false,done=false;const fin=(text)=>{if(done)return;done=true;ok({text,ms:tEnd?Math.round(performance.now()-tEnd):-1,spoke})};
+ r.onspeechstart=()=>{spoke=true;cue('듣고 있어요…','다 말하면 잠깐 멈추세요')};r.onspeechend=()=>{tEnd=performance.now()};
+ r.onresult=e=>fin([...e.results[0]].map(a=>a.transcript).join(' ｜ '));
+ r.onerror=e=>{log('web err',e.error);fin('')};r.onend=()=>fin('');
+ L={done:false,stop:()=>r.stop()};r.start()})}
+
+async function speak(){if(busy)return;busy=true;gen++;stopAudio();$('mic').classList.add('on');$('mic').textContent='🎤 듣는 중… (누르면 끝)';$('meter').style.visibility='visible';
+ $('rowA').classList.add('hide');$('rowB').classList.add('hide');$('report').classList.add('hide');
+ cue('지금 말하세요','');tries++;
+ const r=await (ENG==='vosk'?listenVosk():listenWeb());
+ $('mic').classList.remove('on');$('mic').textContent='🎤 말하기';$('meter').style.visibility='hidden';busy=false;
+ log('heard',JSON.stringify(r));
+ const it=DATA[idx];
+ if(!r.spoke&&!r.text){cue('소리가 안 들렸어요','🔊 들어 보고 마이크 가까이에서 말해 주세요');$('rowA').classList.remove('hide');$('bHear').classList.add('flash');setTimeout(()=>$('bHear').classList.remove('flash'),1600);tries--;return}
+ // 폰 기본은 후보 여러 개 중 가장 많이 맞는 것
+ const cands=ENG==='web'&&r.text.includes('｜')?r.text.split(' ｜ '):[r.text];
+ let best=null;for(const c of cands){const st=it.ch.map(ch=>chunkOK(ch,c));const n=st.filter(Boolean).length;if(!best||n>best.n)best={st,n,c}}
+ lastHeard=best.c;const all=best.n===it.ch.length;lastOk=all;
+ chips(best.st);const hs=(best.c||'').replace(/\s+/g,'');
+ $('heard').innerHTML='들린 말: '+(hs?hs.replace(/</g,'&lt;')+(all&&norm(hs)!==norm(it.jp)?'<br><small>소리가 같으면 다른 글자로 적혀도 맞아요</small>':''):'(알아듣지 못함)');$('tTry').textContent=tries>1?`${tries}번째`:'';
+ res[idx]=res[idx]||{id:it.id,first:null,tries:0,ms:[],hint:heardFirst,mode};const R=res[idx];R.tries=tries;if(R.first===null)R.first=all;if(r.ms>=0)R.ms.push(r.ms);R.ok=R.ok||all;
+ if(all)save(x=>{x.known=x.known||{};x.known[it.id]=(x.known[it.id]||0)+1});
+ $('report').classList.remove('hide');$('mic').classList.add('hide');$('rowB').classList.remove('hide');
+ $('bNext').textContent=qi<queue.length-1||(pass===1&&queue.some(i=>!(res[i]&&res[i].ok))&&!all)?'다음 ▶':'끝 ▶';
+ if(all){cue('✓ 다 들렸어요!','원어민 소리로 한 번 더 들어 봐요');$('bRetry').classList.add('hide');$('bAgainSay').classList.remove('hide')}
+ else{const miss=best.st.filter(x=>!x).length;cue(`✗ 조각 ${miss}개가 안 들렸어요`,'빨간 조각을 듣고 다시 말할 수 있어요');$('bRetry').classList.remove('hide');$('bAgainSay').classList.add('hide');$('bNext').textContent='넘어가기'}
+ const g=gen;await wait(400);if(g===gen)await play(`say_audio/${it.id}.mp3`)}
+
+async function retry(){const g=++gen;const it=DATA[idx];const st=it.ch.map(ch=>chunkOK(ch,lastHeard));$('rowB').classList.add('hide');$('report').classList.add('hide');
+ reveal=it.ch.map(()=>true);chips(st);
+ for(let i=0;i<it.ch.length;i++)if(!st[i]){cue('🔊 빨간 조각',it.ch[i].ko);await play(`say_audio/${it.id}_c${i+1}.mp3`);if(g!==gen)return;await wait(250)}
+ cue('🔊 문장 전체','');await play(`say_audio/${it.id}.mp3`);if(g!==gen)return;
+ chips(null);$('heard').textContent='';cue('들은 대로 문장 전체를 말해 보세요','');$('mic').classList.remove('hide');$('rowA').classList.remove('hide')}
+
+function next(){if(qi<queue.length-1){qi++;card();return}
+ const left=queue.filter(i=>!(res[i]&&res[i].ok));
+ if(pass===1&&left.length){pass=2;queue=left;qi=0;card();return}
+ end()}
+function end(){gen++;stopAudio();show('sEnd');
+ const rs=DATA.map((it,i)=>({it,r:res[i]}));   // 끝 화면은 늘 처음 순서
+ $('endList').innerHTML=rs.map(({it,r},i)=>{const st=!r||!r.ok?'○ 다음에 먼저':r.first&&!r.hint?'✓ 처음에':'✓ 다시 해서';
+  return `<div class="es"><div class="t"><div class="j">${it.jp}</div><div class="k">${it.ko}</div></div><span class="s">${st}</span><button data-i="${i}">🔊</button></div>`}).join('');
+ const up=rs.filter(({it,r})=>r&&r.ok&&r.mode==='echo').length,miss=rs.filter(({r})=>!r||!r.ok).length;
+ $('endNext').innerHTML=[up?`🆙 따라 말하기로 통과한 ${up}문장은 다음에 <b>뜻만 보고 말하기</b>로 올라가요.`:'',miss?`○ 못 한 ${miss}문장은 다음에 먼저 나와요.`:'',!up&&!miss?'🎉 6문장 모두 뜻만 보고 말했어요.':''].filter(Boolean).join('<br>');
+ const first=rs.filter(({r})=>r&&r.first).length,ms=res.flatMap(r=>r?r.ms:[]),avg=ms.length?Math.round(ms.reduce((a,b)=>a+b,0)/ms.length):'-',s=store();
+ $('endTb').innerHTML=`<tr><td>처음 말해서 다 들림</td><td>${first} / ${DATA.length}</td></tr><tr><td>말 끝 → 결과까지</td><td>평균 ${avg}ms</td></tr><tr><td>시작 준비 시간</td><td>${s.prep&&s.prep[ENG]||'-'}ms</td></tr><tr><td>「틀렸대요」 신고(누적)</td><td>${s.report||0}</td></tr>`;
+ $('endNote').textContent=`알아듣는 방식: ${ENG==='vosk'?'작은 일본어 모델':'폰 기본 기능'} · 이 숫자는 이 폰에만 남아요.`;
+ save(x=>{x.miss=rs.filter(({r})=>!r||!r.ok).map(({it})=>it.id);x.runs.push({d:new Date().toISOString().slice(0,16),eng:ENG,ua:navigator.userAgent.slice(0,90),res});x.runs=x.runs.slice(-30)})}
+
+$('bStart').onclick=start;
+$('mic').onclick=()=>{if(busy){if(ENG==='vosk')finishListen();else L&&L.stop&&L.stop();return}speak()};
+$('bHear').onclick=async()=>{await hear(false);cue('들은 대로 말해 보세요','')};
+$('chips').onclick=e=>{const c=e.target.closest('.chip');if(!c||busy)return;play(`say_audio/${DATA[idx].id}_c${+c.dataset.i+1}.mp3`)};
+$('endList').onclick=e=>{const b=e.target.closest('button');if(b)play(`say_audio/${DATA[+b.dataset.i].id}.mp3`)};
+$('bAgainSay').onclick=()=>speak();
+$('bSkip').onclick=()=>{res[idx]=res[idx]||{id:DATA[idx].id,first:false,tries:tries,ms:[],ok:false,mode};next()};
+$('bRetry').onclick=retry;$('bNext').onclick=next;
+$('bAgain').onclick=begin;
+$('report').onclick=()=>{save(s=>{s.report=(s.report||0)+1;(s.rep=s.rep||[]).push({id:DATA[idx].id,heard:lastHeard,judged:lastOk,eng:ENG});s.rep=s.rep.slice(-50)});
+ $('report').textContent='알려 줘서 고마워요 · 기록했어요';$('report').disabled=true;setTimeout(()=>{$('report').textContent='맞게 말했는데 틀렸대요 / 틀렸는데 맞았대요';$('report').disabled=false},2000)};
+if(Q.get('web')==='1')$('webL').classList.remove('hide');   // 폰 기본 기능은 ?web=1 에서만(헤드리스에서 확인 부르면 탭이 죽음 · 실제 폰 확인 전)
+// 폰 기본 기능 확인은 고를 때만(처음 열 때 부르면 일부 브라우저가 멈춤 · 12-17 시험에서 봄)
+document.querySelector('input[value=web]').onchange=async e=>{if(!e.target.checked)return;$('bStart').disabled=true;await webCheck();
+ if(e.target.disabled)document.querySelector('input[value=vosk]').checked=true;$('bStart').disabled=false};
+</script></body></html>
