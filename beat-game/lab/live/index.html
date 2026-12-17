@@ -11,34 +11,53 @@
 </head><body>
 <div id="app">
 
- <!-- 홈 -->
+ <!-- 홈: 맨 위 주인공 = 오늘 배울 주고받기(상대 말 → 내 대답) · 기록은 작은 한 줄(눌러 펼침) -->
  <section id="home" class="scr">
   <header class="hTop"><span class="brand">dokadoka<i></i></span><span class="hDay" id="hDay"></span></header>
-  <div class="hNums">
-   <div class="hBig"><span class="lab">할 수 있는 말</span><b id="hCan">0</b></div>
-   <div class="hSide">
-    <div class="stat"><span class="lab">오늘 남은 문장</span><b id="hKept">0</b></div>
-    <div class="stat"><span class="lab">다시 들를 말</span><b id="hDue">0</b></div>
+  <div class="hBody" id="hBody">
+   <div class="hPre" id="hPre" hidden></div>
+   <div class="card hHero" id="hHero">
+    <div class="hHead"><b id="hTitle"></b><span id="hScene"></span><i class="hSeal" id="hSeal" hidden></i></div>
+    <button class="bub pa" id="hPa" type="button">
+     <span class="bTag"><i id="hRole"></i><svg class="spk" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+     <span class="bKana jp" lang="ja" id="hPaKana"></span>
+     <span class="bJp jp" lang="ja" id="hPaJp"></span>
+     <span class="bRd" id="hPaRd"></span>
+     <span class="bKo" id="hPaKo"></span>
+    </button>
+    <button class="bub me" id="hMe" type="button">
+     <span class="bTag"><i>내 대답</i><svg class="spk" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+     <span class="bKana jp" lang="ja" id="hKana"></span>
+     <span class="bJp jp" lang="ja" id="hJp"></span>
+     <span class="bRd" id="hRd"></span>
+     <span class="bKo" id="hKo"></span>
+    </button>
+    <div class="hListen"><canvas class="wave" id="hWave"></canvas>
+     <div class="hLRow"><button class="btnVoice" id="hPlay" type="button"><svg class="spk" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> 통째 듣기</button><span class="nDur" id="hDur"></span></div></div>
+   </div>
+   <div class="hTmr" id="hTmr" hidden><span class="lab">내일 배울 말</span><b id="hTmrKo"></b></div>
+   <div class="hDone" id="hDoneBox" hidden>
+    <div class="lab">지금까지 배운 말 <b id="hDoneN"></b></div>
+    <div class="hStrip" id="hStrip"></div>
+   </div>
+   <button class="hRec" id="hRec" type="button" aria-expanded="false" aria-controls="hMore">
+    <span class="z" id="hZero"></span><span>할 수 있는 말 <b id="hCan">0</b></span><span>오늘 익힌 문장 <b id="hKept">0</b></span><span>다시 들를 말 <b id="hDue">0</b></span><span><b id="hStn"></b> 역</span><span class="wk" id="hWk" aria-label="이번 주"></span><i class="chev" aria-hidden="true"></i>
+   </button>
+   <div class="hMore" id="hMore" hidden>
+    <div class="card hRoute"><div class="row"><span class="lab">노선 · 첫 동네선</span><span class="lab" id="hRouteN"></span></div><div class="route" id="hRoute"></div><div class="row routeNm"><b id="hNow"></b><span id="hNx"></span></div></div>
+    <div class="hWeek"><span class="lab">이번 주</span><div class="week" id="hWeek"></div></div>
    </div>
   </div>
-  <div class="card hNext" id="hNext">
-   <div class="row"><span class="lab voice" id="hScene"></span><span class="lab" id="hPos"></span></div>
-   <div class="nKo" id="hKo"></div>
-   <div class="nJp jp" lang="ja" id="hJp"></div>
-   <div class="nRd" id="hRd"></div>
-   <canvas class="wave" id="hWave"></canvas>
-   <div class="row"><button class="btnVoice" id="hPlay" type="button"><span aria-hidden="true">🔈</span> 원어민 소리</button><span class="nDur" id="hDur"></span></div>
-  </div>
-  <div class="card hRoute"><div class="row"><span class="lab">노선 · 첫 동네선</span><span class="lab" id="hRouteN"></span></div><div class="route" id="hRoute"></div><div class="row routeNm"><b id="hNow"></b><span id="hNx"></span></div></div>
-  <div class="hWeek"><span class="lab">이번 주</span><div class="week" id="hWeek"></div></div>
   <button class="btnMain" id="hGo" type="button"></button>
  </section>
 
- <!-- 넘김: 다음에 할 일 한 문장 + 칩 -->
+ <!-- 넘김: 다음에 할 일 한 문장(무엇을 · 어떻게) + 작은 그림 + 칩 -->
  <section id="pass" class="scr">
+  <div class="pFig" id="pFig" aria-hidden="true"></div>
   <div class="pText" id="pText"></div>
+  <div class="pSub" id="pSub"></div>
   <div class="chips" id="pChips"></div>
-  <div class="pHint">화면을 누르면 바로 넘어가요</div>
+  <div class="pFoot"><div class="btnMain" id="pGo">알겠어요 · 시작</div><div class="pHint" id="pHint">곧 시작해요 · 누르면 바로<i></i></div></div>
  </section>
 
  <!-- 판: 무대 껍데기 -->

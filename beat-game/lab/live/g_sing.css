@@ -1,70 +1,98 @@
-/* 받아 부르기(입 판) — 무대 창 안 그림.  보라 = 원어민 소리 · 연두 = 나(박 점 · 정답 칸) · 빨강 없음 */
+/* 받아 부르기(입 판) — 무대 창 안 그림.  보라 = 원어민 소리 · 연두 = 나(말할 시간 막대 · 내 목소리) · 빨강 없음 */
 .sg{position:absolute;inset:0;display:flex;flex-direction:column;padding:14px 14px 14px}
-.sgTop{flex:none;height:22px;display:flex;align-items:center;justify-content:space-between;padding:0 4px}
-.sgWho{font-size:13px;color:var(--voice);letter-spacing:.04em}
+.sgTop{flex:none;height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.sgWho{font-size:19px;color:var(--voice);letter-spacing:.02em}
 .sgWho.me{color:var(--me)}
 .sgBars{display:flex;gap:6px;align-items:center}
-.sgBars i{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 2px #4a4a5e}
+.sgBars i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 2px #4a4a5e}
+.sgBars i[data-sm]{width:6px;height:6px}
 .sgBars i.now{background:var(--txt);box-shadow:none}
 .sgBars i.ok{background:var(--me);box-shadow:none}
 .sgBars i.miss{box-shadow:inset 0 0 0 2px var(--sub)}
-/* 가운데 큰 물결 */
-.sgWave{flex:1 1 0;min-height:0;display:flex;align-items:center}
-.stage .sgWave canvas.wave{width:100%;height:82%;min-height:70px;max-height:320px}
-/* 아래 칸: 박 점 / 후보 셋 / 글 — 높이를 고정해 물결이 흔들리지 않게 */
-.sgPanel{flex:none;height:236px;position:relative}
+/* 가운데 큰 물결: 상대(보라) · 내 차례엔 보라를 흐리게 하고 내 목소리(연두)가 주인공 */
+.sgWave{flex:1 1 0;min-height:0;display:flex;align-items:center;position:relative}
+.stage .sgWave canvas.wave{width:100%;height:82%;min-height:70px;max-height:320px;transition:opacity .2s}
+.stage .sgWave canvas.sgMe{position:absolute;left:0;top:50%;transform:translateY(-50%);display:none}
+.sg[data-ph=turn] .sgWave canvas.wave:not(.sgMe),.sg[data-ph=hold] .sgWave canvas.wave:not(.sgMe),.sg[data-ph=heard] .sgWave canvas.wave:not(.sgMe),.sg[data-ph=opts] .sgWave canvas.wave:not(.sgMe){opacity:.16}
+.sg[data-ph=turn] canvas.sgMe,.sg[data-ph=hold] canvas.sgMe,.sg[data-ph=heard] canvas.sgMe,.sg[data-ph=opts] canvas.sgMe{display:block}
+/* 아래 칸: 말할 시간 / 후보 셋 / 글 — 높이를 고정해 물결이 흔들리지 않게 */
+.sgPanel{flex:none;height:252px;position:relative}
 .sgP{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center}
-.sg[data-ph=ready] .sgTurn,.sg[data-ph=listen] .sgTurn,.sg[data-ph=turn] .sgTurn,.sg[data-ph=hold] .sgTurn,.sg[data-ph=heard] .sgTurn{display:flex}
+.sg[data-ph=listen] .sgTurn,.sg[data-ph=turn] .sgTurn,.sg[data-ph=hold] .sgTurn,.sg[data-ph=heard] .sgTurn{display:flex}
 .sg[data-ph=opts] .sgOpts{display:flex}
 .sg[data-ph=text] .sgText{display:flex}
-/* 내 차례: 큰 연두 박 점 3개가 박마다 차오름 */
-.sgTurn{gap:26px}
-.sgDots{display:flex;gap:26px;align-items:center}
-.sgDots i{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 3px #4a4a5e;will-change:transform}
-.sg[data-ph=turn] .sgDots i{box-shadow:inset 0 0 0 3px #c8ff3e66}
-.sgDots i.f{background:var(--me);box-shadow:0 0 0 6px #c8ff3e26,0 0 22px #c8ff3e99!important}
-.sgSay{font-size:15px;color:var(--sub);height:30px;display:flex;align-items:center}
-.sgSay.on{font-family:var(--ff);font-weight:800;font-size:24px;letter-spacing:-.01em;color:var(--me)}
-/* 후보 셋: 박에 맞춰 하나씩 떠오름 */
+/* 내 차례: 마이크 그림 + 「지금 말해요」 + 차오르는 가로 막대(누르는 것이 아님) */
+.sgTurn{justify-content:flex-start;gap:12px;padding-top:6px;pointer-events:none}
+.sgSayRow{display:flex;align-items:center;gap:8px;height:34px;color:var(--dim)}
+.sgMic{width:26px;height:26px;flex:none}
+.sgSay{font-family:var(--ff);font-weight:800;font-size:17px;letter-spacing:-.01em}
+.sg[data-ph=turn] .sgSayRow,.sg[data-ph=hold] .sgSayRow,.sg[data-ph=heard] .sgSayRow{color:var(--me)}
+.sg[data-ph=turn] .sgSay,.sg[data-ph=hold] .sgSay,.sg[data-ph=heard] .sgSay{font-size:26px}
+.sgMeter{width:100%;height:10px;border-radius:5px;background:#2a2a38;overflow:hidden;flex:none}
+.sgMeter i{display:block;height:100%;width:0;border-radius:5px;background:var(--me)}
+.sg[data-ph=listen] .sgMeter i{width:0!important}
+.sgHelp{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:0 4px}
+.sg[data-ph=listen] .sgHelp{opacity:.55}
+.sgHelp .hLab{font-size:14px;color:var(--sub)}
+.sgHelp .hJp{font-family:var(--ff);font-size:24px;line-height:1.25;text-wrap:balance}
+.sgHelp .hRd{font-family:var(--ff);font-size:15px;color:var(--sub)}
+.sgHelp .hKo{font-family:var(--ff);font-weight:700;font-size:20px;word-break:keep-all;text-wrap:balance}
+.sgHelp .hBig{font-family:var(--ff);font-weight:800;font-size:28px;line-height:1.25;letter-spacing:-.01em;word-break:keep-all;text-wrap:balance}
+.sgHelp .hHead{font-family:var(--ff);font-size:26px;color:var(--dim)}
+/* 후보 셋: 한 번에 뜸 */
 .sgOpts{justify-content:flex-end;gap:8px}
-.sgAsk{font-size:14px;color:var(--sub);height:24px;display:flex;align-items:center}
-.sgOpts button{flex:none;width:100%;height:60px;border-radius:18px;background:var(--sf2);box-shadow:inset 0 0 0 1px #3a3a4c;color:var(--txt);
- font-family:var(--ff);font-weight:700;font-size:17px;line-height:1.2;letter-spacing:-.01em;padding:0 14px;word-break:keep-all;text-wrap:balance;
- opacity:0;transform:translateY(16px);pointer-events:none}
-.sgOpts button.up{opacity:1;transform:none;pointer-events:auto;transition:opacity .14s ease-out,transform .18s cubic-bezier(.2,1.4,.4,1)}
-.sgOpts button.up:active{transform:scale(.98)}
+.sgAsk{font-size:15px;color:var(--sub);height:26px;display:flex;align-items:center}
+.sgOpts button{flex:none;width:100%;height:62px;border-radius:18px;background:var(--sf2);box-shadow:inset 0 0 0 1px #3a3a4c;color:var(--txt);
+ font-family:var(--ff);font-weight:700;font-size:17px;line-height:1.2;letter-spacing:-.01em;padding:0 14px;word-break:keep-all;text-wrap:balance}
+.sg[data-ph=opts] .sgOpts button{animation:sgUp .18s ease-out both}
+@keyframes sgUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sgOpts button:active{transform:scale(.98)}
 .sgOpts button.ok{box-shadow:inset 0 0 0 3px var(--me);background:#c8ff3e1c;pointer-events:none}
-.sgOpts button.no,.sgOpts button.off{opacity:.38;pointer-events:none}
-/* 원어민 대답: 글 + 읽기 + 뜻 */
-.sgText{gap:6px;text-align:center;padding:0 6px}
-.sgCap{font-size:13px;color:var(--voice);margin-bottom:6px}
-.sgJp{font-family:var(--ff);font-size:26px;line-height:1.28;text-wrap:balance}
-.sgRd{font-family:var(--ff);font-size:15px;color:var(--sub)}
-.sgKo{font-family:var(--ff);font-weight:700;font-size:19px;margin-top:4px;word-break:keep-all;text-wrap:balance}
+.sgOpts button.ans{box-shadow:inset 0 0 0 3px var(--txt);pointer-events:none}
+.sgOpts button.no{box-shadow:inset 0 0 0 3px #6a6a80;color:var(--sub);pointer-events:none}
+.sgOpts button.off{opacity:.38;pointer-events:none}
+/* 원어민 대답: 글 · 읽기 · 뜻(일본어와 같은 급) · 덩어리 풀이 */
+.sgText{gap:5px;text-align:center;padding:0 4px}
+.sgCap{font-size:14px;color:var(--voice);margin-bottom:4px}
+.sgCap.plain{color:var(--txt);font-family:var(--ff);font-weight:800;font-size:18px}
+.sgJp{font-family:var(--ff);font-size:25px;line-height:1.25;text-wrap:balance}
+.sgRd{font-family:var(--ff);font-size:14px;color:var(--sub)}
+.sgKo{font-family:var(--ff);font-weight:800;font-size:24px;line-height:1.25;letter-spacing:-.01em;margin-top:4px;word-break:keep-all;text-wrap:balance}
+.sgGl{font-size:13px;line-height:1.45;color:var(--sub);margin-top:4px;word-break:keep-all;text-wrap:balance}
+.sgGl span{display:block}
+.sgTold{display:none;gap:8px;width:100%;margin-top:8px}
+.sg.told .sgTold{display:flex}.sg.told .sgGl{display:none}
+.sgTold button{flex:1;min-width:0;height:56px;border-radius:18px;background:var(--sf2);box-shadow:inset 0 0 0 1px #4a4a5e;color:var(--txt);font-family:var(--ff);font-weight:700;font-size:17px}
+.sgTold button:active{transform:scale(.98)}
+/* 준비: 할 일 세 줄 */
+.sgHow{position:absolute;inset:40px 14px 14px;display:flex;align-items:center;justify-content:center}
+.sgHow ol{list-style:none;display:flex;flex-direction:column;gap:22px}
+.sgHow li{font-family:var(--ff);font-weight:700;font-size:21px;line-height:1.3;display:flex;gap:10px;word-break:keep-all}
+.sgHow li b{color:var(--sub);font-weight:700}
 /* 말 알아듣기 묻기 · 받기 */
 .sgBox{position:absolute;inset:0;display:flex;flex-direction:column;padding:18px 14px 14px}
 .sgBoxIn{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
-.sgIco{display:flex;gap:7px;align-items:center;height:76px;margin-bottom:8px}
-.sgIco i{width:8px;border-radius:4px;background:var(--me)}
-.sgIco i:nth-child(1),.sgIco i:nth-child(5){height:22px}.sgIco i:nth-child(2),.sgIco i:nth-child(4){height:48px}.sgIco i:nth-child(3){height:76px}
+.sgIco{color:var(--me);margin-bottom:6px}.sgIco .sgMic{width:64px;height:64px}
 .sgQ{font-family:var(--ff);font-weight:800;font-size:25px;letter-spacing:-.01em;word-break:keep-all}
-.sgQs{font-size:14px;line-height:1.7;color:var(--sub)}
+.sgQs{font-family:var(--ff);font-weight:600;font-size:16px;line-height:1.6;color:var(--sub)}
 .sgBar{width:78%;height:8px;border-radius:4px;background:var(--sf2);overflow:hidden;margin-top:10px}
 .sgBar i{display:block;height:100%;width:0;border-radius:4px;background:var(--txt);transition:width .2s linear}
-.sgBarTx{font-size:13px;color:var(--sub);height:18px}
+.sgBarTx{font-size:14px;color:var(--sub);height:18px}
 .sgBtns{flex:none;display:flex;flex-direction:column;gap:8px}
 .sgB{height:60px;border-radius:30px;background:var(--sf2);color:var(--txt);font-family:var(--ff);font-weight:700;font-size:17px}
 .sgB.main{background:var(--me);color:var(--ink);font-weight:800;font-size:19px}
 .sgB:active{transform:scale(.98)}
 @media (max-height:700px){
  .sg{padding:10px 12px 12px}
- .sgPanel{height:222px}
- .sgOpts button{height:57px;font-size:16px}
+ .sgPanel{height:232px}
+ .sgOpts button{height:58px;font-size:16px}
  .sgOpts{gap:7px}
- .sgAsk{height:20px}
- .sgJp{font-size:23px}
- .sgDots i{width:36px;height:36px}
- .sgIco{height:60px}.sgIco i:nth-child(3){height:60px}.sgIco i:nth-child(2),.sgIco i:nth-child(4){height:40px}
+ .sgAsk{height:22px}
+ .sgJp{font-size:22px}.sgKo{font-size:21px}.sgText{gap:3px}
+ .sgHelp .hJp{font-size:21px}.sgHelp .hKo{font-size:18px}.sgHelp .hBig{font-size:25px}
+ .sgTurn{gap:9px;padding-top:2px}
+ .sgIco .sgMic{width:52px;height:52px}
  .sgQ{font-size:22px}
  .sgB{height:57px}
+ .sgHow li{font-size:19px}.sgHow ol{gap:16px}
 }

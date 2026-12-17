@@ -1,0 +1,57 @@
+/* 대답 랠리(g_answer.js) — 무대 창 안.  색: 보라 = 원어민 소리 · 연두 = 내가 누를 곳과 정답 칸 테 · 틀림에 빨강 · 흔들림 · X 없음 */
+.an{position:absolute;inset:0;display:flex;flex-direction:column;padding:12px 12px 14px;font-family:var(--ffDot)}
+.anTop{flex:none;height:24px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;font-size:12px;letter-spacing:.02em}
+.anNat{color:var(--voice)}
+.anNo{color:var(--sub)}
+.anIntro{flex:none;padding:10px 8px 0;text-align:center;font-size:14px;line-height:1.55;color:var(--txt);word-break:keep-all}
+
+/* 가운데: 듣는 동안은 큰 보라 물결만(글 0) */
+.anMid{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.anWave{flex:1 1 0;min-height:44px;max-height:230px;display:flex;align-items:center}
+.an .anWave canvas.wave{height:100%;min-height:0;max-height:none}
+.anBack{display:none}
+.an[data-ph=back] .anBack{display:flex;flex:1 1 0;min-height:0;flex-direction:column;justify-content:center;gap:12px;padding:4px 6px 0;animation:anRise .22s ease-out both}
+.an[data-ph=back] .anWave{flex:none;height:56px}
+@keyframes anRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.anRow{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;min-width:0}
+.anRow small{font-size:11px;color:var(--voice);letter-spacing:.04em;margin-bottom:3px}
+.anRow b{font-family:var(--ff);font-size:24px;line-height:1.28;color:var(--txt);max-width:100%}
+.anRow i{font-family:var(--ff);font-style:normal;font-size:14px;line-height:1.35;color:var(--sub);word-break:keep-all}
+.anRow span{font-family:var(--ff);font-weight:700;font-size:17px;line-height:1.35;color:var(--txt);word-break:keep-all;margin-top:2px}
+.anRow.dim b{font-size:16px;color:var(--sub)}
+.anRow.dim i{display:none}
+.anRow.dim span{font-size:14px;font-weight:600;color:var(--sub);margin-top:0}
+
+/* 물음 한 줄 + 고르기 창(얇은 줄 · 조급하지 않게 흐린 색) */
+.anAsk{flex:none;height:36px;display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-weight:800;font-size:19px;letter-spacing:-.01em;color:var(--txt)}
+.anTime{flex:none;height:3px;margin:0 4px 10px;border-radius:2px;background:#ffffff12;overflow:hidden}
+.anTime i{display:block;height:100%;border-radius:2px;background:#a3a3b8;transform-origin:left center}
+.an[data-ph=listen] .anAsk,.an[data-ph=listen] .anTime{visibility:hidden}
+.an[data-ph=back] .anTime i,.an[data-ph=again] .anTime i,.an[data-ph=held] .anTime i{opacity:0}
+
+/* 후보 셋: 엄지 닿는 아래쪽 · 높이 58 · 두 줄까지 */
+.anOpts{flex:none;display:flex;flex-direction:column;gap:8px}
+.anOpt{min-height:58px;padding:8px 16px;border-radius:18px;background:var(--sf2);box-shadow:inset 0 0 0 1.5px #c8ff3e66;
+ display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--ff);font-weight:700;font-size:17px;line-height:1.25;color:var(--txt);
+ transition:opacity .15s,background .15s}
+.anOpt span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.an[data-ph=pick] .anOpt:active{background:#2a2a3a;transform:scale(.985)}
+.an[data-ph=listen] .anOpt{background:var(--sf);box-shadow:inset 0 0 0 1.5px var(--line)}
+.an[data-ph=listen] .anOpt span{visibility:hidden}
+.anOpt.ok{background:#c8ff3e1f;box-shadow:inset 0 0 0 3px var(--me)}
+.anOpt.no,.anOpt.off{box-shadow:inset 0 0 0 1.5px var(--line);opacity:.5}
+.anOpt.sel{box-shadow:inset 0 0 0 3px var(--txt)}
+.an.ear[data-ph=held] .anOpt:not(.sel){opacity:.5}
+.anSkip{flex:none;height:48px;margin-top:2px;font-family:var(--ff);font-weight:600;font-size:14px;color:var(--sub);text-decoration:underline;text-underline-offset:4px}
+
+@media (max-height:700px){
+ .an{padding:10px 10px 12px}
+ .anOpt{min-height:56px;font-size:16px}
+ .anAsk{height:32px;font-size:18px}
+ .anRow b{font-size:21px}
+ .anRow span{font-size:16px}
+ .an[data-ph=back] .anBack{gap:8px}
+ .an[data-ph=back] .anWave{height:44px}
+ .anIntro{padding-top:6px;font-size:13px}
+ .anSkip{height:44px}
+}

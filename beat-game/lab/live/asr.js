@@ -100,7 +100,7 @@ function micClose(){if(cur)cur.stop();if(!M)return;const m=M;M=null;lv=0;
 const LOUD=.015;   // say.html 과 같은 문턱(RMS)
 function onAudio(e){
  const x=e.inputBuffer.getChannelData(0);let s=0;for(let i=0;i<x.length;i++)s+=x[i]*x[i];const rms=Math.sqrt(s/x.length);
- lv=Math.max(clamp(rms*7,0,1),lv*.6);
+ lv=Math.max(clamp(rms*5,0,1),lv*.6);
  const c=cur;if(!c||c.done)return;
  const now=c.clock(),blk=x.length/M.ac.sampleRate;
  if(c.rec)try{c.rec.acceptWaveformFloat(new Float32Array(x),M.ac.sampleRate)}catch(err){}
