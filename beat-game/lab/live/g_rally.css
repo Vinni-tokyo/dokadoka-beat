@@ -77,6 +77,8 @@
 .ryBlk i.now{background:var(--txt)}
 .ryBlk em{margin-left:4px;font:600 12px/1 var(--ff);font-style:normal;color:var(--sub)}
 .ryCombo{font:700 12px/1 var(--ffDot);color:var(--sub);white-space:nowrap}
+.ryFeel{margin:-14px -8px;padding:14px 8px;font:600 13px/1 var(--ff);color:var(--sub);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ryFeel[hidden]{display:none}
 .ryMid{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center}
 /* 예고 줄: 「다음 마디 · 내 차례」(듣는 마디 끝 두 박은 연두) · 「이번엔 하나 더」 */
 .ryCue{flex:none;height:20px;margin-bottom:6px;font:700 14px/20px var(--ff);color:var(--sub);text-align:center;white-space:nowrap;transition:color .12s}

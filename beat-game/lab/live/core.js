@@ -173,7 +173,7 @@
     넘김: 소리 점검 → 소개 사이 「지난 말 n/3 → 이제 오늘 새 말」 1.6초
     닫기 ✕: 판 도중에는 「그만할까요」 확인(소개는 바로 닫힘 · 시험 대본은 &noask=1 이면 바로 닫힘)
     쏠림 보정 LIVE.lat: add(dt) 「딱!·좋아」 표본 · near(dt) 「아슬」 표본(같은 쪽 6개가 이어지면 받아들임 · 한 음에 한 번 친 것만 넘길 것) · seed([dt…]) 「따라 쳐 보기」 탭으로 첫 쏠림(표본이 없을 때만) · 상한 ±160ms
-       손맛 실험실 값 승계(읽기만): localStorage dkbeat.feel.cur · dkbeat.feel.<speaker|wired|bt>{A, Vv, autoFit, visAuto, visManual} 가 있으면 A 가 판정 기준(tapZone 의 t = ctx − 출력 지연 − A)
+       손맛 실험실 값 승계(읽기만): localStorage dkbeat.feel.cur · dkbeat.feel.<speaker|wired|bt>{A, Vv, Asrc, autoFit, visAuto, visManual} 에 사람이 맞춘 값(Asrc 'cal')이 있으면 A 가 판정 기준(tapZone 의 t = ctx − 출력 지연 − A)
        · 판 중 표본은 A±40ms 안에서만 움직임 · 그림 시계 stage.now() = 판정 시계와 같되 autoFit 이 꺼져 있으면 그림 늦추기(A−Vv 또는 visManual)를 씀 · LIVE.lat.feel = {A, vis}|null
     LIVE.openFeel()   「이어폰 박 맞추기」: feel.html?back=<지금 주소> 로 감(홈 기록 줄 아래 작은 글 · 연습 판 맨 위 오른쪽에 링크가 있음 · 게임이 자기 화면에 두려면 이 함수를 부르면 됨)
  ════════════════════════════════════════════════════════════════════════ */
@@ -302,7 +302,7 @@ function env(buf){
  for(let i=0;i<n;i++)e[i]=Math.pow(e[i]/mx,.7);
  A.envs.set(buf,e);return e}
 function playBuf(buf,o){o=o||{};const c=ctx(),when=Math.max(o.when||0,c.currentTime+.02),src=c.createBufferSource(),g=c.createGain();
- src.buffer=buf;g.gain.value=o.gain==null?1:o.gain;src.connect(g);g.connect(A.voice);src.start(when);DBG.played++;   // 재생 속도는 건드리지 않음
+ src.buffer=buf;g.gain.value=o.gain==null?1:o.gain;src.connect(g);g.connect(A.voice);if(!LAT.out)LAT.fix();src.start(when);   /* 소리를 막 켠 직후엔 출력 지연이 0 으로 읽힘 → 아직 0 이면 소리 직전에 다시 읽음(한번 잡힌 값은 판 도중 안 바꿈) */DBG.played++;   // 재생 속도는 건드리지 않음
  const h={when,dur:buf.duration,buffer:buf,stop(){try{src.stop()}catch(e){}}};h.end=new Promise(r=>{src.onended=()=>r()});return h}
 function tone(type,f0,f1,dur,vol,when){const c=ctx(),t=Math.max(when||0,c.currentTime),o=c.createOscillator(),g=c.createGain();
  o.type=type;o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
@@ -326,7 +326,7 @@ LIVE.judge=dt=>{const a=Math.abs(dt),J=LIVE.JUDGE;return a<=J.perfect?'perfect':
 const FEEL={on:false,A:0,vd:null};
 function feelRead(){let on=false,a=0,vd=null;
  try{let p=JSON.parse(localStorage.getItem('dkbeat.feel.cur')||'"bt"');if(!/^(speaker|wired|bt)$/.test(p))p='bt';const v=JSON.parse(localStorage.getItem('dkbeat.feel.'+p)||'null');
-  if(v&&typeof v.A==='number'&&isFinite(v.A)){on=true;a=v.A;const af=v.autoFit==null?1:v.autoFit,va=v.visAuto==null?1:v.visAuto;vd=af?null:va?a-(typeof v.Vv==='number'?v.Vv:20):(+v.visManual||0)}}catch(e){}
+  if(v&&v.Asrc==='cal'&&typeof v.A==='number'&&isFinite(v.A)){on=true;   /* 사람이 맞춘 값(Asrc 'cal')만 씀 · 맞춘 적 없는 기본값(bt 200)은 안 씀 */a=v.A;const af=v.autoFit==null?1:v.autoFit,va=v.visAuto==null?1:v.visAuto;vd=af?null:va?a-(typeof v.Vv==='number'?v.Vv:20):(+v.visManual||0)}}catch(e){}
  FEEL.on=on;FEEL.A=a;FEEL.vd=vd;const tag=on?a:null;
  if((ST.latA==null?null:ST.latA)!==tag){ST.lat=[];ST.latA=tag;save()}}   /* 기준이 바뀌면 내 표본은 버림(내 저장 칸만 고침 · 실험실 값은 절대 안 씀) */
 const med=a=>{a=a.slice().sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
@@ -392,7 +392,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // ── 무대 껍데기 ──────────────────────────────────────────────────
 const MODS={};
 LIVE.reg=(name,mod)=>{MODS[name]=mod};
-let CUR=null;   // 지금 도는 판
+let CUR=null,LEAVING=false;   // 지금 도는 판 · 다른 화면(feel.html)으로 떠나는 중
 // 상태 띠 다섯 상태(UX_SPEC §2): 듣기 보라 · 내 차례(치기 · 말하기) 연두 · 고르기 흰색 · 되짚기 연보라
 const sIcon=p=>'<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 const STATE={listen:{cls:'v',text:'듣기',icon:sIcon('<path d="M9 19.5c0 3 2 4.500 4 4.500 3.500 0 3.500-4 6-6 1.600-1.300 3-3.300 3-6.500a8 8 0 0 0-16 0"/><path d="M10.500 11.500a3.500 3.500 0 0 1 7 0c0 2-2 2.500-2 4.500"/>')},
@@ -487,7 +487,7 @@ async function runMod(name,opts,meta){
  if(!opts.gate){ctx();LAT.fix()}                       /* 맨 처음 소개는 아직 누른 적이 없어 소리 장치를 못 깨움 → 소개의 ▶ 를 누를 때 깨움 */
  const S=CUR=makeStage();S.name=name;$('tFeel').hidden=name!=='rally';let res=null;
  try{res=await Promise.race([Promise.resolve().then(()=>mod.run(S.stage,opts)),S.abortP])}
- catch(e){console.error('['+name+']',e);res={ok:false,first:[],error:String(e)}}
+ catch(e){if(!LEAVING&&!S.aborted)console.error('['+name+']',e);res={ok:false,first:[],error:String(e)}}   /* 다른 화면으로 떠나는 중에 끊긴 내려받기는 오류로 안 침 */
  S.finish();CUR=null;$('quit').hidden=true;$('tFeel').hidden=true;
  return S.aborted?null:(res||{ok:false,first:[]})}
 
@@ -811,7 +811,7 @@ LIVE.go=()=>{const p=plan();ctx();homeStop();
 
 // 이어폰 박 맞추기(가10): 같은 폴더의 feel.html(라이브 무대 꼴의 손맛 조절기 · 저장 이름과 꼴은 lab/feel_lab.html 과 같음)로 감 · 돌아오기 = feel.html?back=<지금 주소>
 //  돌아오면 페이지를 새로 읽으며 값을 다시 읽음(뒤로 가기로 돌아와도 pageshow 에서 다시 읽음) · 판 도중에 가면 그 판은 버림
-LIVE.openFeel=()=>{homeStop();if(CUR)CUR.abort();location.href='feel.html?back='+encodeURIComponent(location.pathname+location.search)};
+LIVE.openFeel=()=>{LEAVING=true;homeStop();if(CUR)CUR.abort();location.href='feel.html?back='+encodeURIComponent(location.pathname+location.search)};
 
 // 혼자 돌려 보기(?only=) — 기록하지 않음.  &key=<문장 열쇠> 로 문장을 고를 수 있음
 const ONLY=Q.get('only');
@@ -885,7 +885,7 @@ function home(){
  // 기록 한 줄(기록이 하나도 없는 첫날은 0 을 늘어놓지 않고 안내 한 줄)
  const can=R.canSay().length,kept=R.kept().length,due=p.state==='start'?new Set(R.due().concat(R.owe())).size:dueNext(),zero=!can&&!kept&&!due&&!Object.keys(ST.days).some(x=>ST.days[x].act);
  $('hCan').textContent=can;$('hKept').textContent=kept;$('hDue').textContent=due;$('hStn').textContent=(si+1)+'/'+SCN.length;
- $('hDueL').textContent=p.state==='start'?'다시 들를 말':'내일 다시 볼 말';
+ $('hDueL').textContent=p.state==='start'?'다시 들를 말':'내일 볼 말';
  /* 다리 글(가5): 말하기는 됐는데 뜻 확인이 남은 말 · 뜻 확인은 찼는데 말하기가 남은 말 */
  {const a=ORDER.find(k=>R.spoken(k)&&!R.deep(k)),b=ORDER.find(k=>R.confirms(k)>=2&&!R.spoken(k)),n=a?2-R.confirms(a):0;
   $('hBr').textContent=a?(n===1?'한 번':'두 번')+' 더 맞히면 내 말':b?'말하기 한 번이면 내 말':''}
@@ -911,16 +911,18 @@ LIVE.boot=async function(){
  $('qNo').onclick=()=>{$('quit').hidden=true};$('qYes').onclick=()=>{$('quit').hidden=true;if(CUR)CUR.abort()};
  $('hEndMore').onclick=()=>LIVE.go();
  $('hFeel').onclick=$('tFeel').onclick=()=>LIVE.openFeel();
- addEventListener('pageshow',e=>{if(e.persisted)LAT.reload()});
+ addEventListener('pagehide',()=>{LEAVING=true});
+ addEventListener('pageshow',e=>{if(!e.persisted)return;LEAVING=false;LAT.reload();if(!CUR&&ORDER.length)home();else if(!ORDER.length)location.reload()});   /* 뒤로 가기로 돌아옴: 값을 새로 읽고 홈을 다시 그림(자료를 못 받은 채 얼어 있었으면 새로 읽음) */
  $('hGo').onclick=()=>LIVE.go();
  $('hPa').onclick=()=>{if(homeSent)homePlay([{id:homeSent.pa.audio,el:$('hPa')}])};                 /* 말 칸(소리 단추 48 포함)을 누르면 그 말의 원어민 소리 */
  $('hMe').onclick=()=>{if(homeSent)homePlay([{id:homeSent.me.audio,el:$('hMe')}])};
  $('hStrip').onclick=e=>{const b=e.target.closest('.mini');if(b&&sent(b.dataset.k))homePlay([{id:sent(b.dataset.k).me.audio,el:b}])};
  $('hRec').onclick=()=>homeMore($('hMore').hidden);
  addEventListener('resize',()=>{if($('home').classList.contains('on'))fitHero();if(homeWave)homeWave.redraw()});
- try{const [C,J,X]=await Promise.all([fetch(CURRI).then(r=>r.json()),fetch(TEXT).then(r=>r.json()),fetch('extra.json').then(r=>r.json()).catch(()=>({}))]);EX=X||{};
+ const get=u=>fetch(u).then(r=>r.json()).catch(()=>sleep(500).then(()=>fetch(u)).then(r=>r.json()));   /* 돌아온 직후 한 번 끊길 수 있어 한 번 더 받아 봄 */
+ try{const [C,J,X]=await Promise.all([get(CURRI),get(TEXT),get('extra.json').catch(()=>({}))]);EX=X||{};
   SCN=C.scenes.slice().sort((a,b)=>(TRAVEL.indexOf(a.id)+99)%99-(TRAVEL.indexOf(b.id)+99)%99);{const i=SCN.findIndex(s=>s.id===Q.get('scene'));if(i>0)SCN=SCN.slice(i).concat(SCN.slice(0,i))}ITEMS=C.items;ROLE=C.roles||{};ORDER=SCN.flatMap(s=>s.ks);for(const k of ORDER)TXT[k]=J[k]}
- catch(e){console.error(e);$('hKo').textContent='자료를 못 받았어요. 다시 열어 주세요.';show('home');return}
+ catch(e){if(LEAVING)return;console.error(e);$('hKo').textContent='자료를 못 받았어요. 다시 열어 주세요.';show('home');return}
  home();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitHero();if(homeWave)homeWave.redraw()});
  document.body.dataset.ready=1;
  if(!ONLY&&!Q.get('home')&&!LIVE.seen('intro')&&!Object.keys(ST.days).length&&!Object.keys(ST.s).length){const k=plan().key;if(k)runRound('quiet',k,true)}};

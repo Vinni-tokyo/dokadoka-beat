@@ -70,7 +70,7 @@ function view(sum,ans){
   if(sum.taps)sm.push('받아 친 수 '+fr({n:sum.taps,of:sum.tapsOf??20}));
   if(!V.big.of&&sum.base&&sum.base.of>=3)sm.push('처음엔 '+fr(sum.base));
   if(V.big.of)sm.push('오늘 익힌 문장 <b>'+(sum.kept||0)+'</b>');
-  V.grab=sum.regrab?'다시 붙잡은 문장 '+sum.regrab:''}
+  V.grab=sum.regrab?'내일 한 번 더 볼 말 '+sum.regrab:''}   /* 판 안 글(「이 말이었어요 · 내일 한 번 더」)과 같은 말로 */
  else{
   const f=sum.sing||sum.first||{n:0,of:0},th=sum.through||(f.of&&f.n*4<f.of*3?(sum.regrab?'regrab':'tomorrow'):'ok');
   V.word={ok:'통했다',regrab:'다시 붙잡았다',tomorrow:'내일 한 번 더'}[th];V.big=f;
@@ -86,6 +86,8 @@ function view(sum,ans){
   if(gok!==null)V.word=typeof gw==='string'&&gw&&(gw==='통했다')===gok?gw:gok?'통했다':(sum.singRes.caught??sum.regrab)?'다시 붙잡았다':'내일 한 번 더';   /* g_sing 판 끝 글과 같은 식 */
   V.ok=V.word==='통했다';V.spokeOk=gv(sum,'spokeOk')!==false}
  V.redo=gv(sum,'redo')===true;V.along=+gv(sum,'sayAlong')||0;V.myBuf=!quiet&&gv(sum,'myBuf')&&gv(sum,'myBuf').getChannelData?gv(sum,'myBuf'):null;
+ /* 카드에 뜬 문장의 녹음만 틀기: myRec 이 있으면 그 가운데 오늘 문장 것(도움 없는 마디 > 통과 > 뒤 마디). 2일차 첫 마디는 어제 문장이라 myBuf 가 다른 문장일 수 있음 */
+ {const rc=gv(sum,'myRec');if(!quiet&&Array.isArray(rc)&&rc.length&&sum.key){const m=rc.filter(x=>x&&x.key===sum.key&&x.buf&&x.buf.getChannelData).map((x,i)=>[(x.hint==null?8:0)+(x.ok?4:0)+i/100,x]).sort((p,q)=>q[0]-p[0])[0];V.myBuf=m?m[1].buf:null}}
  V.above=sum.big?!!sum.big.above:V.newDeep;
  if(sum.small){sm.length=0;for(const x of sum.small)if(x.id!=='regrab')sm.push(E(LAB(x.text)||LAB(x.label+' '+(x.of?x.n+'/'+x.of:x.n))).replace(/\+?\d+(?:\/\d+)?/g,m=>'<b>'+m+'</b>'))}
  if(V.along)sm.push('같이 말한 마디 <b>'+V.along+'</b>');
@@ -152,11 +154,12 @@ LIVE.reg('result',{async run(card,sum0){
  const later=(fn,sec)=>timers.push(setTimeout(()=>{if(!dead)fn()},sec*1000));
  const pause=sec=>new Promise(r=>later(r,sec));
  const onResize=()=>{if(redraw)redraw()};addEventListener('resize',onResize);
- const hush=()=>{tok++;if(playing){playing.stop();playing=null}for(const e of body.querySelectorAll('.rxSay'))e.classList.remove('rxSay')};
+ const hush=()=>{tok++;if(playing){playing.stop();playing=null;if(w1&&idle)w1.native(idle)}   /* 끊은 소리의 보라 물결은 멈춘 그림으로(다른 소리가 나는 동안 안 움직이게) */
+  for(const e of body.querySelectorAll('.rxSay'))e.classList.remove('rxSay')};
  const end=out=>{hush();dead=true;timers.forEach(clearTimeout);removeEventListener('resize',onResize);body.onclick=null;btns.className='rBtns';myDraw=null;demoBuf=null;sum=null;return out};   /* 내 목소리 버퍼는 여기서 놓음(저장한 적 없음) */
  const kind=sum0.kind;let demoBuf=null;
  if(demo&&kind==='voice'&&Q.get('my')!=='0')try{demoBuf=await card.load(LIVE.sent(DK[Math.min(3,Math.max(1,demo))-1]).me.audio)}catch(e){}   /* 본보기: 내 목소리 자리에 원어민 소리 버퍼 */
- const getSum=ans=>{if(!demo)return null;const x=demoSum(Math.min(3,Math.max(1,demo)),kind,ans);if(demoBuf)x.myBuf=demoBuf;return x};
+ const getSum=ans=>{if(!demo)return null;const x=demoSum(Math.min(3,Math.max(1,demo)),kind,ans);if(demoBuf){x.myBuf=demoBuf;if(Q.get('rec'))x.myRec=[{key:Q.get('rec')==='mine'?x.key:'-',bar:2,hint:null,ok:true,buf:demoBuf}]}return x};   /* &rec=mine|other: myRec 본보기 */
  let sum=getSum(kind==='voice'?'yes':null)||sum0;if(demo&&Q.get('said'))sum.said=Q.get('said');
  const ask=list=>card.buttons(list);
  const mark=v=>'<i class="mk v'+v+'"></i>';
@@ -251,7 +254,7 @@ LIVE.reg('result',{async run(card,sum0){
   const mineOld=!today&&V.rest.find(x=>x.key===k0&&x.mark==='mine');
   // 「말을 알아듣게 할까요」: 단추를 누른 뒤가 아니라 카드 안 한 줄(입 판 · 아직 안 물었을 때만)
   const A=LIVE.asr,offer=!quiet&&Q.get('offer')!=='0'&&(Q.get('offer')==='1'||!!(A&&A.stored&&A.stored()==null));
-  const offRow=offer?'<div class="card rxOff"><div class="ot"><b>다음부터 말을 알아듣게 할까요?</b><span>약 50MB 한 번 받기 · 소리는 폰 밖으로 안 나가요</span></div><button type="button" class="more on" data-off="on">켜기</button><button type="button" class="more" data-off="no">아니요</button></div>':'';
+  const offRow=offer?'<div class="card rxOff"><div class="ot"><b>다음부터 말을 알아듣게 할까요?</b><span>약 50MB 한 번 받기 · 소리는 폰 안에만</span></div><button type="button" class="more on" data-off="on">켜기</button><button type="button" class="more" data-off="no">아니요</button></div>':'';
   body.className='rx';
   body.innerHTML=sheet+thru+(s?heroPart(s,V,{seal:today?today.mark:mineOld?'mine':null,still:!today,use,link:okV}):'')
    +(alt?'<div class="card alt"><div class="ah"><b>이렇게도 말해요</b><span>맛보기 · 아직 안 배운 말</span></div>'+alt+'</div>':'')
