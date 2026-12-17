@@ -39,15 +39,24 @@ h2{font-size:17px;display:flex;align-items:baseline;gap:8px}h2 small{font-size:1
 <script>
 // 묶음 → 판. tag = 묶음 안 이름(A·B·C…) · key = 「처음부터」로 지울 기록 칸 앞머리(없으면 단추 없음)
 const LIST=[
+ {id:'curri',nm:'커리큘럼 판',sub:'실제 커리큘럼 자료로 늘린 판 · 먼저 보세요',items:[
+  {tag:'A',nm:'하루 한 마디 · 한 판',url:'flow.html?m=one',d:'실제 N5 커리큘럼 · 대화 곡 30개 · 장면 8개 · 장 순서대로 · 한 장면 한 곡 익히기 → 곡에서 주고받기',dt:'12-17',key:['dkbeat.lab.flow2']},
+  {tag:'B',nm:'하루 한 마디 · 하루',url:'flow.html?m=day',d:'실제 N5 커리큘럼 30문장을 하루 새 문장 하나씩 · 아침 확인 → 익히기 → 곡 · 다음 날·사흘·7일·30일 다시 확인 · 장면 졸업',dt:'12-17',key:['dkbeat.lab.flow2']},
+  {tag:'C',nm:'하루 한 마디 · 며칠',url:'flow.html?m=days',d:'실제 N5 커리큘럼 · 며칠 달력 + 집중 2분 판',dt:'12-17',key:['dkbeat.lab.flow2']},
+  {tag:'D',nm:'하루 한 마디 · 돌아오기',url:'flow.html?m=day&b=return',d:'B 의 B안 · 빠진 날 뒤 「지난번 것부터 1분」 · 실제 한 날만 셈 · 되살리기는 한 주 한 번',dt:'12-17',key:['dkbeat.lab.flow2b']},
+  {tag:'E',nm:'단어·문법 한 판',url:'word.html',d:'N5~N1 전체 · 단어 481판(단어+예문) + 문법 663판 = 1144판 · 레벨 골라 세트 10판 + 세트 복습 · 다음 날 확인',dt:'12-17',key:['dkbeat.lab.word1']},
+  {tag:'F',nm:'단어·문법 나눠 반복',url:'word.html?b=split',d:'E 의 B안(N5~N1 같음) · 그날은 박 2바퀴 · 다음 날 확인 문제 먼저 → 빈 박 채우기',dt:'12-17',key:['dkbeat.lab.word1b']},
+  {tag:'G',nm:'커리큘럼 보여 주기 시안',url:'curri.html',d:'N5~N1 커리큘럼을 한 줄 길·장 간판 등 세 방법으로 보여 주는 화면 시안(학습 판 아님)',dt:'12-11'},
+ ]},
  {id:'one',nm:'한 판',sub:'1~2분 한 판 학습 흐름',items:[
   {tag:'A',nm:'한 마디 판',url:'process.html?p=p1',d:'이야기 자리 → 배드민턴 → 대답 랠리·단어 → 조각 맞추기 → 마주 보기 → 도장',dt:'12-16',key:['dkbeat.lab.process']},
-  {tag:'B',nm:'장면 한 판',url:'flow.html?m=one',d:'한 장면·한 점원·한 곡 — 익히기(반주 없이) → 곡에서 주고받기',dt:'12-17',key:['dkbeat.lab.flow2']},
-  {tag:'C',nm:'단어·문법 한 판',url:'word.html',d:'N5~N1 단어 481판 + 문법 663판 · 듣기 → 연습 → 확인 2문제 → 박 3바퀴 · 세트 10판 + 복습',dt:'12-17',key:['dkbeat.lab.word1']},
+  {tag:'B',nm:'장면 한 판',url:'flow.html?m=one',d:'실제 N5 커리큘럼(대화 곡 30개 · 장면 8개) · 한 장면·한 점원·한 곡 — 익히기(반주 없이) → 곡에서 주고받기',dt:'12-17',key:['dkbeat.lab.flow2']},
+  {tag:'C',nm:'단어·문법 한 판',url:'word.html',d:'N5~N1 전체 1144판(단어 481 + 문법 663) · 듣기 → 연습 → 확인 2문제 → 박 3바퀴 · 세트 10판 + 복습',dt:'12-17',key:['dkbeat.lab.word1']},
   {tag:'D',nm:'단어·문법 나눠 반복',url:'word.html?b=split',d:'C 의 B안 · 그날은 박 2바퀴 · 빈 박 채우기는 다음 날 확인 문제 뒤로(몰아 반복 대신 날에 나눠 반복)',dt:'12-17',key:['dkbeat.lab.word1b']},
  ]},
  {id:'day',nm:'매일',sub:'하루치 학습',items:[
   {tag:'A',nm:'하루 시간 고르기',url:'process.html?p=p2',d:'5·10·20·30분 중 골라 하루 과정 — 붓 쓰기·배드민턴·랠리 배치',dt:'12-16',key:['dkbeat.lab.process']},
-  {tag:'B',nm:'하루 한 마디',url:'flow.html?m=day',d:'N5 30문장 · 하루 새 문장 하나 · 아침 확인 → 익히기 → 곡 → 「오늘은 여기까지」',dt:'12-17',key:['dkbeat.lab.flow2']},
+  {tag:'B',nm:'하루 한 마디',url:'flow.html?m=day',d:'실제 N5 커리큘럼 30문장 · 하루 새 문장 하나 · 아침 확인 → 익히기 → 곡 → 「오늘은 여기까지」',dt:'12-17',key:['dkbeat.lab.flow2']},
   {tag:'C',nm:'오늘의 장면(편의점)',url:'../proto/today.html',d:'편의점 말 6개를 하루 한 고리로 — 귀(박 맞추기)·대답 랠리·소리 내어 치기·심부름',dt:'12-12',key:['dkbeat.proto.today','dkbeat.errand.today']},
   {tag:'D',nm:'하루 한 마디 · 돌아오기',url:'flow.html?m=day&b=return',d:'B 의 B안 · 빠진 날 뒤 「지난번 것부터 1분」 → 빠진 날이 「돌아온 날」 도장으로 채워짐 · 이번 주 n/7일 · 하루 끝 「⏭ 사흘 빠지고」 시험 단추',dt:'12-17',key:['dkbeat.lab.flow2b']},
  ]},
