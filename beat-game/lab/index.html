@@ -39,6 +39,10 @@ h2{font-size:17px;display:flex;align-items:baseline;gap:8px}h2 small{font-size:1
 <script>
 // 묶음 → 판. tag = 묶음 안 이름(A·B·C…) · key = 「처음부터」로 지울 기록 칸 앞머리(없으면 단추 없음)
 const LIST=[
+ {id:'live',nm:'라이브 무대',sub:'새 기획(12-17) · 검은 무대 · 보라 = 원어민 · 연두 = 나',items:[
+  {tag:'A',nm:'라이브 무대 · 하루',url:'live/index.html',d:'홈 → 오늘의 여정(조용한 판 2분) → 이어서 말하기(입 판 1분) → 결과 카드 · N5 대화 30문장 · 뼈대 단계(게임은 붙이는 중)',dt:'12-17',key:['dkbeat.lab.live']},
+  {tag:'B',nm:'라이브 무대 · 다음 날로',url:'live/index.html?day=1',d:'A 를 하루 뒤로 넘겨 보기 · 꼬리 숫자를 2·3으로 바꾸면 사흘째·나흘째',dt:'12-17',key:['dkbeat.lab.live']},
+ ]},
  {id:'curri',nm:'커리큘럼 판',sub:'실제 커리큘럼 자료로 늘린 판 · 먼저 보세요',items:[
   {tag:'A',nm:'하루 한 마디 · 한 판',url:'flow.html?m=one',d:'실제 N5 커리큘럼 · 대화 곡 30개 · 장면 8개 · 장 순서대로 · 한 장면 한 곡 익히기 → 곡에서 주고받기',dt:'12-17',key:['dkbeat.lab.flow2']},
   {tag:'B',nm:'하루 한 마디 · 하루',url:'flow.html?m=day',d:'실제 N5 커리큘럼 30문장을 하루 새 문장 하나씩 · 아침 확인 → 익히기 → 곡 · 다음 날·사흘·7일·30일 다시 확인 · 장면 졸업',dt:'12-17',key:['dkbeat.lab.flow2']},

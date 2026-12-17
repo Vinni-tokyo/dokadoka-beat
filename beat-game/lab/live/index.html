@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0b10">
+<title>도카도카 비트 · 라이브 무대(시제품)</title>
+<!-- 2026-12-17 라이브 무대 시제품 뼈대
+     화면: 홈 → 넘김 → 판(무대 껍데기) → 결과 카드 → 홈
+     시험 꼬리: ?day=N(오늘 + N일) · ?reset=1(기록 지움) · ?only=rally|answer|sing|result[&mode=check|main|quiet|voice](그 판만 돌림)
+     게임 담당은 core.js 맨 위 주석(게임 모듈 인터페이스)만 보면 됩니다. -->
+<link rel="stylesheet" href="live.css">
+</head><body>
+<div id="app">
+
+ <!-- 홈 -->
+ <section id="home" class="scr">
+  <header class="hTop"><span class="brand">dokadoka<i></i></span><span class="hDay" id="hDay"></span></header>
+  <div class="hNums">
+   <div class="hBig"><span class="lab">할 수 있는 말</span><b id="hCan">0</b></div>
+   <div class="hSide">
+    <div class="stat"><span class="lab">오늘 남은 문장</span><b id="hKept">0</b></div>
+    <div class="stat"><span class="lab">다시 들를 말</span><b id="hDue">0</b></div>
+   </div>
+  </div>
+  <div class="card hNext" id="hNext">
+   <div class="row"><span class="lab voice" id="hScene"></span><span class="lab" id="hPos"></span></div>
+   <div class="nKo" id="hKo"></div>
+   <div class="nJp jp" lang="ja" id="hJp"></div>
+   <div class="nRd" id="hRd"></div>
+   <canvas class="wave" id="hWave"></canvas>
+   <div class="row"><button class="btnVoice" id="hPlay" type="button"><span aria-hidden="true">🔈</span> 원어민 소리</button><span class="nDur" id="hDur"></span></div>
+  </div>
+  <div class="card hRoute"><div class="row"><span class="lab">노선 · 첫 동네선</span><span class="lab" id="hRouteN"></span></div><div class="route" id="hRoute"></div><div class="row routeNm"><b id="hNow"></b><span id="hNx"></span></div></div>
+  <div class="hWeek"><span class="lab">이번 주</span><div class="week" id="hWeek"></div></div>
+  <button class="btnMain" id="hGo" type="button"></button>
+ </section>
+
+ <!-- 넘김: 다음에 할 일 한 문장 + 칩 -->
+ <section id="pass" class="scr">
+  <div class="pText" id="pText"></div>
+  <div class="chips" id="pChips"></div>
+  <div class="pHint">화면을 누르면 바로 넘어가요</div>
+ </section>
+
+ <!-- 판: 무대 껍데기 -->
+ <section id="play" class="scr">
+  <header id="top"><button class="pill" id="xClose" type="button" aria-label="닫기">✕</button><span id="tScene"></span><span id="tProg" aria-hidden="true"></span></header>
+  <div id="win"></div>
+  <footer id="bot">
+   <div class="bRow"><span id="dots"></span><span id="judge"></span></div>
+   <div id="line"></div>
+  </footer>
+ </section>
+
+ <!-- 결과 카드(속은 result.js 가 채움) -->
+ <section id="result" class="scr">
+  <header class="rTop"><span class="lab" id="rWhere"></span><span class="lab" id="rCount"></span></header>
+  <div id="rBody"></div>
+  <div class="rBtns" id="rBtns"></div>
+ </section>
+
+</div>
+<script src="core.js"></script>
+<script src="g_rally.js"></script>
+<script src="g_answer.js"></script>
+<script src="g_sing.js"></script>
+<script src="result.js"></script>
+<script>LIVE.boot()</script>
+</body></html>
