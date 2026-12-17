@@ -7,10 +7,8 @@
  --fJ1:32px;--fK1:24px;--fJ2:20px;--fK2:16px;--fG:14px;--fT:12px;--sealW:72px}   /* UX_SPEC §1-1 글자 여섯 단 */
 .rx .who,.alt .ah span{font-family:var(--ffDot);font-size:var(--fT);font-weight:700;letter-spacing:0;white-space:nowrap}   /* 도트 글꼴은 꼬리표 12px 에만 */
 
-/* 입 판: 「통했다」 */
-.thru{flex:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 2px;line-height:1.3}   /* 3차: 작은 한 줄(판 끝에서 이미 크게 한 번 봄) */
-.thru b{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--txt);white-space:nowrap}
-.thru.ok b{color:var(--me)}
+/* 입 판: 한 일 설명 한 줄(「통했다」 글은 판 끝에서만) */
+.thru{flex:none;padding:0 2px;line-height:1.3}
 .thru span{font-size:13px;font-weight:600;color:var(--sub);word-break:keep-all}
 
 /* 1. 주인공: 오늘 내 것이 된 말 */
@@ -84,7 +82,7 @@
 .hxCh small{flex-basis:100%;font-size:var(--fG);font-weight:400;color:var(--sub);line-height:1.35}
 .hxCh .use{font-size:var(--fG);font-weight:400;color:var(--sub);line-height:1.4;word-break:keep-all;margin-top:2px}
 
-/* 2. 이렇게도 말해요(맛보기) */
+/* 2. 이렇게도 말해요(맛보기 · 기록 펼침 안) */
 .alt{flex:none;padding:10px 16px 11px;display:flex;flex-direction:column;gap:5px}
 .alt .ah{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .alt .ah b{font-size:var(--fG);font-weight:800;white-space:nowrap}
@@ -199,7 +197,6 @@
 @media (max-height:760px){
  #result .rTop{height:38px}
  #rBody.rx{gap:8px;--fJ1:28px;--fK1:22px;--fJ2:18px;--fK2:15px;--fG:13px;--sealW:64px}
- .thru b{font-size:18px}
  .hx{padding:12px 14px 11px;gap:8px}
  .hx .sp{width:44px;height:44px}
  .hxPa{padding:6px 12px}
@@ -207,7 +204,6 @@
  .hxW{flex-basis:32px}
  .hxW>canvas{min-height:22px}
  .hxCh{padding-top:8px;gap:3px}
- .alt{padding:8px 14px 9px;gap:3px}
  .more{height:40px}
  .rxTmr b{font-size:14px}
  #rBtns.rxCol{padding-top:6px}
@@ -215,15 +211,14 @@
  #rBtns.rxAsk .btnMain,#rBtns.rxAsk .btnSub{height:56px;font-size:17px}
  .rxAskBox h2{font-size:20px}
 }
-/* 넘칠 때 차례로: 쪽지·쓰임 숨김 → 맛보기 한 줄 → 물결 낮게 → 글자 한 단 작게(26 아래 금지) → 맛보기 숨김 → (내 목소리 있을 때) 보라 물결 줄 · 알아듣기 줄 작은 글 숨김 → 덩어리 풀이 숨김 → 읽기 숨김 */
+/* 넘칠 때 차례로: 쪽지·쓰임 숨김 → 물결 낮게 → 글자 한 단 작게(26 아래 금지) → (내 목소리 있을 때) 보라 물결 줄 · 알아듣기 줄 작은 글 숨김 → 덩어리 풀이 숨김 → 읽기 숨김 */
 #rBody.f1 .hxCh small,#rBody.f1 .hxCh .use{display:none}
-#rBody.f2 .alt .al+.al{display:none}
 #rBody.f3 .hxW{flex-basis:18px}
 #rBody.f3 .hxW>canvas{min-height:18px}
 #rBody.f3 .hx{gap:6px}
 #rBody.f4{--fJ1:26px;--fK1:20px}
-#rBody.f5 .alt{display:none}
 #rBody.f6 .hx.cmp .hxW>canvas{display:none}   /* 내 목소리가 있을 때: 보라 물결 줄을 접음(연두 「나」 물결 · 두 단추는 남김) */
+#rBody.f6 .hx.cmp .hxW{flex:none}   /* 접은 물결 자리가 빈 채 늘어나지 않게 */
 #rBody.f6 .rxOff .ot span{display:none}
 #rBody.f6 .rxOff,#rBody.f6 .rec{min-height:44px;padding-top:2px;padding-bottom:2px}
 #rBody.f6{gap:6px}

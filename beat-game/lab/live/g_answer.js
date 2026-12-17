@@ -9,6 +9,12 @@
          아니면 반주 없이 목소리만(효과음은 그대로). 잰 값은 LIVE._dbg.ans.sync. 시험용: 주소에 &back=1(억지로 켬) · &back=0(끔)
    뜻 글(12-17 3차): 문장 뜻은 뼈대 LIVE.ko(key,'me'|'pa') · 덩어리 뜻은 LIVE.koChunks — 소개 · 홈 · 결과와 글자까지 같은 글(없으면 덩어리 뜻을 이은 옛 값).
          헷갈림 보기(extra.json nm · nc)는 정답과 물음표 · 쉼표 · 괄호 · 조사 한 글자만 다르면 버리고 다른 문장 뜻으로 채움. 정답에 쉼표가 있으면 헷갈림 보기도 같은 자리에 쉼표.
+   배운 대로 고르면 틀리는 보기 막기(12-17 4차 N1): 덩어리 뜻과 문장 뜻이 다른 낱말인 문장(예 よろしいですか = 덩어리 「괜찮으세요?」 · 문장 「이걸로 다 되셨어요?」)에서
+         ① 덩어리 문제의 정답 글 = 문장 뜻에 나오는 낱말(끝 덩어리 뜻이 문장 뜻의 끝과 다르면 문장 뜻 끝에서 같은 낱말 수 · 되짚기에 「낱말 그대로는 …」 한 줄)
+         ② 문장 뜻 문제의 오답에서 「그 문장 덩어리 뜻에는 있고 문장 뜻에는 없는 낱말」이 든 글은 뺌(예 「이쪽으로 괜찮으세요?」 · 「이름은 뭐예요?」)
+         ③ 덩어리 문제의 오답은 정답 · 낱말 그대로 뜻과 같은 낱말(조사만 다른 것 · 돼/되 첫 글자 같은 것)이 들면 뺌 · 괄호 풀이는 떼고 보임
+   같은 판에서 정답 글이 겹치지 않게(N8 · N9): 「대답 뜻」(amean) 문제가 같은 문장의 「핵심」과 한 판에 있으면 「상대 말 뜻」(pmean)으로 바꿈(둘 다 정답 글 = 내 대답 뜻이라).
+         다시 시작 판 본무대가 모두 「핵심」이면 둘을 상대 말 뜻 · 덩어리 문제로 — 그 판에서 두 번째로 나오는 문장 · 오늘 이미 핵심으로 물은 문장만 바꿈(그날 첫 핵심은 기록에 쓰이므로 그대로 둠)
    어느 문장을 어떤 꼴로 낼지는 core 가 opts.plan 으로 줌([{q:'core'|'pmean'|'amean'|'chunk', key, part, far2}]). 여기서는 후보 셋(G2~G4) · 자리(G7) · 화면 · 시간만.
    시계: AudioContext 하나 · 박 0.533초(112.5BPM) · 원어민 소리는 길이 · 빠르기 그대로. 고르기에는 박 판정이 없음(아무 때나 누름).
    돌려주는 값: {ok, mode, first:[{key,kind:'listen',ok,firstTry,q,bar,miss?}], taps:0, reps(원어민 소리 수), score:{n,of}(첫 번에 맞힌 마디), regrab(다시 붙잡은 문장 수),
@@ -37,6 +43,26 @@ function alike(a,b){a=core(a);b=core(b);if(a===b)return true;if(Math.abs(a.lengt
  let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;const A=a.slice(i),B=b.slice(i);
  if(a.length===b.length)return A.slice(1)===B.slice(1)&&PT.includes(A[0])&&PT.includes(B[0]);
  const l=A.length>B.length?A:B,sh=A.length>B.length?B:A;return l.slice(1)===sh&&PT.includes(l[0])}
+// 낱말 줄기: 괄호 풀이 · 문장 부호를 떼고, 낱말 끝 조사 하나를 뗌(「역무원이」 = 「역무원」 · 「커피나」 = 「커피랑」)
+const JOSA=/(으로|에서|은|는|이|가|을|를|도|에|엔|로|랑|나|와|과)$/;
+const stems=t=>bare(t).replace(/[·,.?!~]/g,' ').split(/\s+/).filter(Boolean).map(w=>w.replace(JOSA,'')||w);
+// 덫 낱말: 그 문장 덩어리 뜻에는 있는데 문장 뜻(정답 글)에는 없는 낱말 → 이것이 든 오답은 덩어리로 배운 사람에게 정답처럼 보임
+const trapOf=(chunks,right)=>{const r=new Set(stems(right));return new Set(chunks.flatMap(stems).filter(w=>!r.has(w)))};
+const hasAny=(t,set)=>set.size>0&&stems(t).some(w=>set.has(w));
+// 덩어리 문제 오답 거르기: 정답과 같은 낱말이 들었거나 첫 글자가 같은 낱말(돼요 · 되셨어요)이 있으면 가까운 글
+const head=w=>w.replace(/^[돼됐]/,'되')[0];
+const kin=(a,b)=>{const A=stems(a),B=stems(b);return A.some(x=>B.some(y=>x===y||head(x)===head(y)))};
+// 끝 덩어리의 뜻을 문장 뜻에 나오는 낱말로: 덩어리 뜻이 문장 뜻의 끝과 같으면 그대로, 아니면 문장 뜻 끝에서 같은 낱말 수만큼
+function tailOf(sent,chunk){const c=bare(chunk);if(!c||!sent||norm(sent).endsWith(norm(c)))return c;return sent.split(' ').slice(-c.split(' ').length).join(' ')}
+// 같은 판에서 정답 글이 겹치지 않게 문제 꼴 바꾸기(머리 주석 N8 · N9). CORED = 오늘 이미 핵심으로 물은 문장(이 페이지에서)
+const CORED=new Set();
+function vary(plan,restartMain){
+ plan=plan.map(p=>p.q==='amean'&&plan.some(x=>(x.q||'core')==='core'&&x.key===p.key)&&!plan.some(x=>x.q==='pmean'&&x.key===p.key)?{q:'pmean',key:p.key}:p);
+ if(restartMain&&plan.length>=3&&plan.every(p=>(p.q||'core')==='core')){
+  const seen=new Set(),day=LIVE.today(),ok=plan.map((p,i)=>{const dup=seen.has(p.key);seen.add(p.key);return dup||CORED.has(day+p.key)?i:-1}).filter(i=>i>=0).slice(-2);
+  ok.forEach((i,n)=>{plan[i]=n===ok.length-1&&ok.length>1?{q:'chunk',key:plan[i].key,part:'p'}:{q:'pmean',key:plan[i].key}})}
+ return plan}
+LIVE.answerPlan=vary;                                                                // 시험용
 // 문장을 덩어리 span 으로(쉼표는 앞 덩어리에 붙임) → 줄이 넘어갈 때 덩어리 사이에서 넘어감. 덩어리를 못 찾으면 글 그대로
 const chunked=(jp,ch)=>{let at=0;const cut=[];for(const c of ch){const j=jp.indexOf(c[0],at);if(j<0)return esc(jp);cut.push(j);at=j+c[0].length}
  return cut.map((j,i)=>'<span class="c">'+esc(jp.slice(i?cut[i]:0,i+1<cut.length?cut[i+1]:jp.length))+'</span>').join('')};
@@ -56,16 +82,19 @@ function makeQ(p,X,st){
  let right,wrong,listen,back;
  if(p.q==='chunk'){
   const side=p.part==='c'?'c':'p',i=it[side].length-1,ch=it[side][i],co=s[side==='c'?'me':'pa'].chunks[i]||{};
-  right=KC(p.key,side==='c'?'me':'pa')[i]||ch[1];listen=ch[2];
-  wrong=shuffle(it.p.concat(it.c).filter(c=>c!==ch).map(c=>c[1])).concat(far.flatMap(k=>shuffle(LIVE.item(k).c.concat(LIVE.item(k).p).map(c=>c[1]))));
-  back={audio:ch[2],pa:null,me:{tag:side==='c'?'내 대답 · 덩어리':who+' 말 · 덩어리',mine:side==='c',jp:ch[0],rd:rd(co)||(side==='c'&&x.cr?x.cr[i]||'':''),ko:right,note:ch[side==='c'?3:4]||'',inJp:s[side==='c'?'me':'pa'].jp,inKo:KO(p.key,side==='c'?'me':'pa')}}}
+  const sd=side==='c'?'me':'pa',lit=bare(KC(p.key,sd)[i]||ch[1]);
+  right=tailOf(KO(p.key,sd),lit)||lit;listen=ch[2];                       // 정답 글 = 문장 뜻에 나오는 낱말(다르면 되짚기에 낱말 그대로 뜻도)
+  const far0=w=>!kin(w,right)&&!kin(w,lit);                              // 같은 문장의 다른 덩어리: 보이는 글도 문장 뜻 낱말로 · 낱말 그대로 뜻이 정답과 가까워도 뺌(いいです 문제에 「괜찮으세요?」)
+  const own=['p','c'].flatMap(d=>it[d].map((c,j)=>{const l=bare(c[1]),t=j===it[d].length-1?tailOf(KO(p.key,d==='c'?'me':'pa'),l)||l:l;return c!==ch&&far0(l)&&far0(t)?t:''})).filter(Boolean);
+  wrong=shuffle(own).concat(far.flatMap(k=>shuffle(LIVE.item(k).c.concat(LIVE.item(k).p).map(c=>bare(c[1])))).filter(far0));
+  back={audio:ch[2],pa:null,me:{tag:side==='c'?'내 대답 · 덩어리':who+' 말 · 덩어리',mine:side==='c',jp:ch[0],rd:rd(co)||(side==='c'&&x.cr?x.cr[i]||'':''),ko:right,lit:alike(lit,right)?'':lit,note:ch[side==='c'?3:4]||'',inJp:s[sd].jp,inKo:KO(p.key,sd)}}}
  else if(p.q==='pmean'){
-  right=KO(p.key,'pa');listen=it.ps;const nr=near(x.nc,right,join(it.p));
-  wrong=nr.slice(0,1).concat(far.map(k=>KO(k,'pa')),nr.slice(1));
+  right=KO(p.key,'pa');listen=it.ps;const nr=near(x.nc,right,join(it.p)),trap=trapOf(KC(p.key,'pa'),right);
+  wrong=nr.slice(0,1).concat(far.map(k=>KO(k,'pa')),nr.slice(1)).filter(w=>!hasAny(w,trap));
   back={audio:it.s,pa:rowPa,me:rowMe}}
  else{
-  right=KO(p.key,'me');listen=p.q==='amean'?it.s:it.ps;const nr=near(x.nm,right,join(it.c)),fr=far.map(k=>KO(k,'me'));
-  wrong=p.far2?fr.concat(nr):nr.slice(0,1).concat(fr,nr.slice(1));
+  right=KO(p.key,'me');listen=p.q==='amean'?it.s:it.ps;const nr=near(x.nm,right,join(it.c)),fr=far.map(k=>KO(k,'me')),trap=trapOf(KC(p.key,'me'),right);
+  wrong=(p.far2?fr.concat(nr):nr.slice(0,1).concat(fr,nr.slice(1))).filter(w=>!hasAny(w,trap));
   back={audio:it.s,pa:p.q==='amean'?null:rowPa,me:rowMe}}
  // G4: 글자가 같은(물음표 · 쉼표 · 조사 한 글자만 다른 것도) 뜻은 버리고 다음 순위에서 채움. 정답 글은 손대지 않음(소개에서 본 글 그대로)
  const pick=[right];for(let w of wrong){if(pick.length>=3)break;w=String(w||'').trim();if(w&&!pick.some(o=>alike(o,w)))pick.push(w)}
@@ -82,6 +111,7 @@ LIVE.reg('answer',{async run(stage,o){
  if(stage.aborted)return;
  const plan=(o.plan&&o.plan.length?o.plan:mode==='main'?[{q:'chunk',key:o.key,part:'p'},{q:'pmean',key:o.key},{q:'chunk',key:o.key,part:'c'},{q:'core',key:o.key}]
   :(o.prev&&o.prev.length?o.prev:[o.key]).slice(0,3).map(key=>({q:'core',key}))).filter(p=>p&&LIVE.item(p.key));
+ if(!ear)plan.splice(0,plan.length,...vary(plan,mode==='main'&&!!o.restart));
  const st={pos:[],used:new Set()},A=stage.audio,dbg=LIVE._dbg.ans={mode,bar:0,ph:'',ok:-1};
  const rec=LIVE.rec,nth=rec&&rec.day?rec.day():o.day||1;                   // 몇 번째 하는 날(1부터)
  const newKey=rec.kept().concat(rec.learned(o.key)?[]:[o.key]);              // 오늘 새로 배우는(배운) 말 — 소리 점검 띠의 「어제 배운 말」은 이것이 아닌 문장에만
@@ -138,7 +168,7 @@ LIVE.reg('answer',{async run(stage,o){
 
  // ── 마디 하나 ──
  async function bar(q,i,total,again){
-  dbg.bar=i+1;dbg.ok=q.ok;dbg.q=q.q;dbg.key=q.key;
+  dbg.bar=i+1;dbg.ok=q.ok;dbg.q=q.q;dbg.key=q.key;if(q.q==='core'&&!ear)CORED.add(LIVE.today()+q.key);
   const from=mode==='check'&&!newKey.includes(q.key)&&rec.learned(q.key)?(rec.gap()===0&&nth<=2?'어제 배운 말':'전에 배운 말'):q.q==='amean'?'내 대답':q.q==='chunk'?q.back.me.tag:'상대 말',B=q.back;
   optEl.forEach((b,k)=>{b.className='anOpt';b.firstChild.textContent=q.opts[k]});
   hint.textContent=ear?'아직 안 배운 말이에요. 몇 개나 들리는지만 볼게요':nth<=3&&i===0&&!again?'듣고 나면 고를 뜻이 나와요':'';
@@ -171,7 +201,7 @@ LIVE.reg('answer',{async run(stage,o){
   const at=m.inJp?m.inJp.indexOf(m.jp):-1;
   meEl.innerHTML='<small>'+esc(m.tag)+'</small><b class="jp anJp" lang="ja">'+(m.html||esc(m.jp))+'</b>'
    +'<div class="anRow"><div class="anTx">'+(m.rd?'<i>'+esc(m.rd)+'</i>':'')+'<span>'+esc(m.ko)+'</span></div><button type="button" class="anSnd" aria-label="한 번 더 듣기">'+SPK+'</button></div>'
-   +(m.note?'<em>'+esc(m.note)+'</em>':'')
+   +(m.lit?'<em>낱말 그대로는 「'+esc(m.lit)+'」</em>':'')+(m.note?'<em>'+esc(m.note)+'</em>':'')
    +(m.parts?'<div class="anParts">'+m.parts.map(c=>'<div><b class="jp" lang="ja">'+esc(c.jp)+'</b>'+(c.rd?'<i>'+esc(c.rd)+'</i>':'')+'<span>'+esc(c.ko)+'</span></div>').join('')+'</div>'
      :at>=0?'<div class="anParts"><div class="anIn"><b class="jp" lang="ja">'+esc(m.inJp.slice(0,at))+'<u>'+esc(m.jp)+'</u>'+esc(m.inJp.slice(at+m.jp.length))+'</b><span>'+esc(m.inKo)+'</span></div></div>':'')
    +'<div class="anMoment"></div>';

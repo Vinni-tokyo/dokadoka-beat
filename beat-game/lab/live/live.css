@@ -60,6 +60,7 @@ canvas.wave{display:block;width:100%}
 .spk{width:20px;height:20px;color:var(--voice);flex:none}
 /* 카드 위 한 줄(소리 점검이 있는 날) */
 .hPre{display:flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:15px;background:var(--sf);font-size:13px;font-weight:700;white-space:nowrap}
+.hPre.gap::before{display:none}
 .hPre::before{content:"1";width:18px;height:18px;border-radius:50%;background:var(--sf2);color:var(--sub);font-size:11px;display:grid;place-items:center;flex:none}
 /* 주인공: 오늘 배울 주고받기(목업 M_home) — 상대 말 20/16 · 내 대답 32/14/24 · 소리 단추 48 */
 .hHead{display:flex;align-items:center;gap:6px;padding:0 6px;height:28px;font:700 var(--fT)/1 var(--ffDot);color:var(--sub)}
@@ -87,8 +88,9 @@ canvas.wave{display:block;width:100%}
 .say.snd .spkBtn{background:var(--voice)}
 .say.snd .spkBtn .spk{color:var(--ink)}
 .say:active .spkBtn{transform:scale(.94)}
-.hHero canvas.wave{flex:none;height:var(--wv);margin-top:-6px;opacity:0;transition:opacity .15s}
-.hHero canvas.wave.on{opacity:1}
+/* 물결 띠는 소리가 나는 동안에만 자리를 차지(N14 · 평소엔 카드 아래 빈 띠가 없음) */
+.hHero canvas.wave{display:none;flex:none;height:var(--wv);margin-top:-6px}
+.hHero canvas.wave.on{display:block}
 /* 넘침 사다리(3차): 1 쓰임 한 줄 숨김 → 2 덩어리 칸 숨김 → 3 글 28/22 → 4 26/20 · 상대 말 한 단 작게 → 5 읽기 줄 숨김 */
 .hHero:not([data-fit="0"]) .hUse,.hHero:not([data-fit="0"]):not([data-fit="1"]) .hEx{display:none}
 .hHero[data-fit="3"]{--fJ1:28px;--fK1:22px}
@@ -111,6 +113,7 @@ canvas.wave{display:block;width:100%}
 .hDone .lab b{color:var(--txt)}
 .hStrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
 .hStrip::-webkit-scrollbar{display:none}
+.hStrip.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent calc(100% - 18px));mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent calc(100% - 18px))}   /* 옆으로 더 있음(N10) */
 .mini{flex:none;min-width:118px;height:56px;padding:0 12px 0 10px;border-radius:14px;background:var(--sf);border:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-content:center;align-items:center;text-align:left}
 .mini .mk{grid-row:1/3;width:16px;height:16px;border-radius:50%;border:1.5px dashed #4a4a5e}
 .mini .mk.light{border:1.5px solid var(--seal);opacity:.65}
@@ -197,7 +200,8 @@ canvas.wave{display:block;width:100%}
 .mSent b{font:800 var(--fJ1)/1.22 var(--ff);text-wrap:balance}
 .mSent span{font:700 var(--fK2)/1.3 var(--ff);color:var(--sub)}
 #pass.won .pText{font-size:24px;font-weight:800;color:var(--txt)}
-#pass.won .pHint{display:none}
+#pass.won .pHint,#pass.hold .pHint{display:none}
+#pass.hold .pSub{font-weight:700;color:var(--me)}
 
 /* ── 판: 무대 껍데기 ──────────────────────────── */
 #top{flex:none;height:var(--topH);padding:0 10px;display:flex;align-items:center;gap:8px}
@@ -233,6 +237,7 @@ canvas.wave{display:block;width:100%}
 #band.r{background:#9d8cff12;color:#cfc8ff}
 #band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffff14}
 #band .bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:currentColor;transform-origin:left;transform:scaleX(0);z-index:1}
+#win.paused *,#win.paused *::before,#win.paused *::after{animation-play-state:paused!important}   /* 멈춤(N4) */
 #win.gTurn{box-shadow:0 0 0 1px var(--line),0 0 0 2px #c8ff3ecc,0 0 18px #c8ff3e44}
 #bot{flex:none;min-height:var(--botMin);padding:8px 16px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .bRow{display:flex;align-items:center;justify-content:center;gap:16px;height:26px}

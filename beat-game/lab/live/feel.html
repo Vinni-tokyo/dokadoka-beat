@@ -76,8 +76,8 @@ h1 em{font-style:normal;color:var(--voice)}h1 i{font-style:normal;color:var(--me
  <header id="top"><button id="back" type="button" aria-label="돌아가기">←</button><b>박 맞추기</b><button id="skip" type="button" hidden>건너뛰기</button></header>
 
  <section class="scr" id="sIntro">
-  <h1>이어폰마다 소리가 늦게 들려요.<br><em>들리는 박</em>에 맞춰 <i>8번 톡</i> 쳐 주세요</h1>
-  <p class="sub">20초면 끝나요. 지금 쓰는 이어폰을 낀 채로 해 주세요.</p>
+  <h1>이어폰마다 소리가 늦게 들려요.<br><em>들리는 박</em>에 맞춰 <i>톡 톡</i> 쳐 주세요</h1>
+  <p class="sub">귀로 12번 · 눈으로 12번, 두 단계예요. 20초면 끝나요. 지금 쓰는 이어폰을 낀 채로 해 주세요.</p>
   <div class="grow"></div>
   <div class="lab">지금 듣는 것</div>
   <div id="chips"></div>
@@ -133,7 +133,7 @@ function run(kind){app.dataset.s='run';app.dataset.run='go';$('skip').hidden=kin
  $('rT').innerHTML=kind==='A'?'<span>1 / 2</span>귀로 맞추기':'<span>2 / 2</span>눈으로 맞추기';
  $('rD').textContent=kind==='A'?'딸깍 소리가 들릴 때마다 톡. 화면은 안 봐도 돼요.':'소리는 없어요. 고리가 원에 닿을 때 톡.';
  $('ear').textContent=kind==='A'?'♪ 딸깍 · 딸깍 · 딸깍':'';$('tgtN').textContent=kind==='A'?'톡':'';
- $('dots').innerHTML='<i></i>'.repeat(USE);$('ring').style.opacity=0;
+ $('dots').innerHTML='<i></i>'.repeat(N);   /* 점도 12개(글과 같게) · 셈은 전과 같이 마지막 8번 */$('ring').style.opacity=0;
  cal={kind,st:ac.currentTime+(kind==='A'?1:1.2),lat:null,taps:[]};
  if(kind==='A')for(let i=0;i<N;i++)click(cal.st+i*IV,i%4===0)}
 /* 기기 보고 지연은 한 번만 읽어 고정. 소리를 막 켠 순간에는 outputLatency 가 아직 0 이라 첫 딸깍 바로 앞(또는 첫 탭)에서 읽는다 */
