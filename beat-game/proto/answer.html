@@ -144,6 +144,43 @@ button,a{font-family:inherit;cursor:pointer}
 #res .loop i.done{border:3px solid var(--dk-seal);color:var(--dk-seal-text)}
 #res .small{margin-top:10px;font-size:var(--fs-sub);color:var(--dk-paper-sub);line-height:1.5}
 #res .foot .go{flex:2}#res .foot .btn{flex:1}
+/* B안 · 둘이(?b=duo): 위 절반은 180° 돌려 맞은편 사람 쪽 · 가운데 띠 · 아래 절반은 내 쪽 */
+#duo .half{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:10px 12px;overflow:hidden;background:var(--dk-panel)}
+#duo .half.top{transform:rotate(180deg)}
+#duo .half.c{background:var(--dk-paper);color:var(--dk-paper-text)}
+#duo .dh{display:flex;align-items:center;gap:8px;flex:none}
+#duo .dh .tag{color:var(--dk-text-sub)}#duo .c .dh .tag{color:var(--dk-paper-sub)}
+#duo .dh .dn{margin-left:auto;font-size:var(--fs-sub);color:var(--dk-text-dim)}#duo .c .dh .dn{color:var(--dk-paper-sub)}
+#duo .dk{margin:0;font-size:var(--fs-body);line-height:1.35;color:var(--dk-text-sub)}#duo .c .dk{color:var(--dk-paper-sub)}
+#duo .dbig{font-size:var(--fs-title);line-height:1.3;text-align:center;margin:auto 0 0}
+#duo .dbig+.dk{text-align:center;margin-bottom:auto}
+#duo .dl{display:flex;flex-direction:column;gap:2px}
+#duo .dl b{font-weight:normal;font-size:26px;line-height:1.2;word-break:keep-all}
+#duo .dl small{font-size:var(--fs-sub);color:var(--dk-text-sub)}#duo .c .dl small{color:var(--dk-paper-sub)}
+#duo .dl span{font-size:var(--fs-sound);line-height:1.25}
+#duo .drow{display:flex;gap:8px;align-items:center;margin-top:auto}
+#duo .drow .go{flex:2;min-height:var(--btn-h)}#duo .drow .btn{flex:1}
+#duo .dsh{display:flex;align-items:center;gap:8px;min-height:52px;width:100%;padding:2px 8px;text-align:left;font-size:18px;line-height:1.15;color:var(--dk-paper-text);background:var(--dk-paper);border:var(--bd) solid var(--dk-ink);border-radius:var(--r-card);box-shadow:inset 0 -3px 0 var(--dk-paper-edge)}
+#duo .dsh canvas{flex:none;width:26px;height:34px}
+#duo .dsh .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;border:3px solid var(--dk-ink);background:var(--dk-next)}
+#duo .dsh .t{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere}#duo .dsh .t small{display:block;font-size:var(--fs-ruby);color:var(--dk-paper-sub)}
+#duo .dsh.ng{background:var(--dk-bad);opacity:.6}#duo .dsh.ng .t{text-decoration:line-through 2px}
+#duo .okc{color:var(--dk-hold)}#duo .c .okc{color:var(--dk-go-on-paper)}
+#duo .dlist{flex:1;min-height:0;overflow-y:auto;margin:0;padding:0;list-style:none}
+#duo .dlist li{display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid #ffffff22;font-size:var(--fs-body);line-height:1.3}
+#duo .dlist li .tag{color:var(--dk-text-sub)}#duo .dlist li small{display:block;font-size:var(--fs-sub);color:var(--dk-text-sub)}
+#dMid{flex:none;height:52px;display:flex;align-items:center;gap:8px;padding:0 8px;background:var(--dk-ink);border-top:3px solid #000;border-bottom:3px solid #000}
+#dMid .ico{width:44px;height:44px}
+#dMid .dB{font-size:var(--fs-sub);color:var(--dk-text-dim);border:2px solid currentColor;border-radius:6px;padding:2px 6px}
+#dMid #dCnt{margin-left:auto;font-size:22px;color:var(--dk-gold)}
+#duo .ks{font-size:var(--fs-sound);color:var(--dk-gold);line-height:1.25}#duo .c .ks{color:var(--dk-go-on-paper)}   /* 빨강은 도장에만 */
+#duo .lsn{flex:none;width:100%;min-height:52px;font-size:18px}#duo .c .lsn{background:var(--dk-next);color:var(--dk-ink);box-shadow:inset 0 -3px 0 var(--dk-gold)}
+#duo .btn{flex-direction:column;line-height:1.15}#duo .btn small{font-size:var(--fs-sub);opacity:.85}
+#duo .dpr{display:flex;gap:8px;align-items:flex-start;padding:4px 6px;border:3px solid transparent;border-radius:10px;opacity:.55}#duo .dpr.on{opacity:1;border-color:var(--dk-gold)}
+#duo .dpr .tag{color:var(--dk-text-sub);margin-top:4px}#duo .dpr .dl b{font-size:22px}
+#duo .dlist em{font-style:normal;font-size:var(--fs-sub);color:var(--dk-miss)}
+#intro p.flip{transform:rotate(180deg);color:var(--dk-paper-sub);border-bottom:2px dashed var(--dk-paper-rule);margin-bottom:6px}
+#dSh{position:absolute;left:50%;top:50%;width:44px;height:52px;margin:-26px 0 0 -22px;pointer-events:none;opacity:0;z-index:2}
 </style>
 </head>
 <body>
@@ -175,6 +212,7 @@ button,a{font-family:inherit;cursor:pointer}
    <div class="oth" id="oth" data-en="Other prototypes: <a href=&quot;errand.html?lang=en&quot;>Errand</a><a href=&quot;speak.html?lang=en&quot;>Say it</a>">다른 시제품: <a href="errand.html">심부름</a><a href="speak.html">소리 내어 치기</a></div></div>
  </div>
  <div class="ov" id="res"></div>
+ <div class="ov" id="duo"><div class="half top" id="dTop"></div><div id="dMid"><button class="ico" id="dHome" aria-label="홈">⌂</button><span class="dB" id="dB">B안 · 둘이</span><span id="dCnt"></span></div><div class="half bot" id="dBot"></div><canvas id="dSh" width="88" height="104"></canvas></div>
 </div>
 <script src="../scene_art.js"></script>
 <script src="answer_data.js"></script>
@@ -474,7 +512,7 @@ $('lv1').onclick=()=>{LV=1;$('lv1').classList.add('on');$('lv2').classList.remov
 $('lv2').onclick=()=>{LV=2;$('lv2').classList.add('on');$('lv1').classList.remove('on')};
 if(LV===2)$('lv2').onclick();
 $('go').onclick=()=>{audioInit();ac.resume();let n=0;$('go').disabled=true;$('ld').textContent=t('소리 불러오는 중 0/','Loading sound 0/')+PAIRS.length;
- Promise.all(PAIRS.map(p=>getBuf(p.src).then(()=>{$('ld').textContent=t('소리 불러오는 중 ','Loading sound ')+(++n)+'/'+PAIRS.length}))).then(()=>{$('ld').textContent='';$('go').disabled=false;$('intro').classList.remove('on');MORNING?newMorning():newGame()})
+ Promise.all(PAIRS.map(p=>getBuf(p.src).then(()=>{$('ld').textContent=t('소리 불러오는 중 ','Loading sound ')+(++n)+'/'+PAIRS.length}))).then(()=>{$('ld').textContent='';$('go').disabled=false;$('intro').classList.remove('on');DUO?newDuo():MORNING?newMorning():newGame()})
   .catch(e=>{console.warn(e);$('ld').textContent=t('소리를 못 불러왔어요. 다시 눌러 주세요','Could not load sound. Tap again');$('go').disabled=false})};
 // 1버튼: 판 화면 어디를 눌러도 침(⌂ · 겹 화면 빼고) · 손 띠는 누르는 순간 2px 내려앉음
 $('app').addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.ov'))return;e.preventDefault();const p=$('pad');p.classList.add('down');setTimeout(()=>p.classList.remove('down'),80);press()});
@@ -506,6 +544,112 @@ if(MORNING){const sc=Q.get('scene')||'konbini',n=(SCENE_IDS[sc]||SCENE_IDS.konbi
  $('iBody').innerHTML=t('<p>어제 만난 말 '+n+'개를 한 번씩 물어요.</p><p>상대 말만 듣고 알맞은 대답이 오면 탭.</p><p>승패는 없어요. 30초쯤 걸려요.</p><p class="sub">맞힌 말은 「뜻」 호가 진한 도장이 돼요 · 편의점 말 6개 중 대답 랠리 곡이 있는 말만 나와요</p>',
   '<p>'+n+' phrases from yesterday, once each.</p><p>Listen, then tap when the right reply comes.</p><p>No win or lose. About 30 seconds.</p><p class="sub">Right ones get a dark “Meaning” arc · only phrases with a reply-rally song</p>');
  document.querySelector('#intro .lv').style.display='none'}
+// ═════════ B안 · 둘이(?b=duo · 12-17 · FUTURE_TO_PROTO 5번): 폰 하나를 둘 사이에 놓고 점원 역·손님 역이 주고받음 · 소리 내어 말하고 판정은 사람 ═════════
+// pre 둘이 먼저 듣기(이번 판 주고받기 쌍을 뜻·한글 소리와 두 바퀴 · 약 30초 · 오디오 시계로 차례 표시) →
+// 한 번 주고받기: q 점원 역이 말함(🔊 도움) → pick 손님 역이 셔틀 3개 중 맞는 대답을 침 → say 손님 역이 소리 내어 말함 → 점원 역이 ✓/다시(다시는 한 번까지 · 두 번째는 skip)
+// 4번마다 역할 바꿈(swap) · 8번이면 끝(end) · 역할마다 처음 2번은 큰 「먼저 듣고 따라 말해요」 · 뒤쪽 4번 손님 역은 뜻만 보고 대답 · 기록 = dkbeat.proto.answer.duo 따로
+const DUO=Q.get('b')==='duo',DUO_KEY='dkbeat.proto.answer.duo',DUO_N=8,DUO_SWAP=4;
+let D=null;
+// 한글 소리: 표현 은행(phrases_bank_n5_n3.json) chunks[].ko_sound 를 문장 글로 찾아 이음 · 없으면 가나 읽기 → 한글(kanaKo)
+const KS={};let ksLoad=null;
+const ksNorm=s=>String(s).replace(/[、。，,！？!?\s]/g,'');
+function ksInit(){if(!ksLoad)ksLoad=fetch('../phrases_bank_n5_n3.json').then(r=>r.ok?r.json():[]).then(a=>{a.forEach(p=>{if(p.lang==='ja'&&p.chunks&&p.chunks.every(c=>c.ko_sound))KS[ksNorm(p.text)]=p.chunks.map(c=>c.ko_sound).join(' ')})}).catch(()=>{});return ksLoad}
+const KANA=(()=>{const m={},row=(ks,hs)=>[...ks].forEach((k,i)=>{m[k]=hs[i]});
+ row('あいうえおかきくけこがぎぐげごさしすせそざじずぜぞたちつてとだぢづでどなにぬねのはひふへほばびぶべぼぱぴぷぺぽまみむめもやゆよらりるれろわをゔ',
+  ['아','이','우','에','오','카','키','쿠','케','코','가','기','구','게','고','사','시','스','세','소','자','지','즈','제','조','타','치','츠','테','토','다','지','즈','데','도','나','니','누','네','노','하','히','후','헤','호','바','비','부','베','보','파','피','푸','페','포','마','미','무','메','모','야','유','요','라','리','루','레','로','와','오','부']);
+ const Y={き:'캬큐쿄',ぎ:'갸규교',し:'샤슈쇼',じ:'쟈쥬죠',ち:'챠츄쵸',に:'냐뉴뇨',ひ:'햐휴효',び:'뱌뷰뵤',ぴ:'퍄퓨표',み:'먀뮤묘',り:'랴류료'};
+ for(const k in Y)['ゃ','ゅ','ょ'].forEach((s,i)=>{m[k+s]=Y[k][i]});
+ Object.assign(m,{ぁ:'아',ぃ:'이',ぅ:'우',ぇ:'에',ぉ:'오',ゃ:'야',ゅ:'유',ょ:'요'});return m})();
+const KV=k=>/[あかがさざただなはばぱまやらわゃ]$/.test(k)?'a':/[いきぎしじちぢにひびぴみりぃ]$/.test(k)?'i':/[うくぐすずつづぬふぶぷむゆるゅゔ]$/.test(k)?'u':/[えけげせぜてでねへべぺめれぇ]$/.test(k)?'e':'o';
+function kanaKo(rd){const s=[...String(rd).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))];let out='',lv='',sok=false;
+ const jong=n=>{const c=out.charCodeAt(out.length-1);if(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28===0)out=out.slice(0,-1)+String.fromCharCode(c+n)};
+ const end=i=>i+1>=s.length||/[\s、。]/.test(s[i+1]);
+ for(let i=0;i<s.length;i++){const ch=s[i],two=ch+(s[i+1]||'');
+  if(/[\s、。？！]/.test(ch)){if(out&&!out.endsWith(' '))out+=' ';lv='';continue}
+  if(ch==='っ'){sok=true;continue}
+  if(ch==='ん'){jong(4);lv='';continue}
+  if(ch==='ー'){out+='-';continue}
+  const pk=s[i-1]||'',lng=(ch==='う'&&(lv==='o'||lv==='u'))||(ch==='あ'&&pk==='ゃ')||(ch==='い'&&(pk==='し'||pk==='い'||(lv==='e'&&!/[てでね]/.test(pk))));
+  if(lng&&s[i+1]!=='ん'&&s[i+1]!=='っ'){out+='-';lv='';continue}   /* 장음은 「-」(은행 표기 「소-지」·「이-데스」·「에-가」) · 「てい」「にい」 같은 낱말 사이는 그대로 */
+  let h,k;if(KANA[two]&&two.length===2&&/[ゃゅょ]/.test(two[1])){h=KANA[two];k=two;i++}else{h=KANA[ch];k=ch}
+  if(!h){out+=ch;continue}
+  if(ch==='は'&&end(i)&&i>0&&!/[\s、。]/.test(s[i-1]))h='와';   /* 조사 は·へ(낱말 끝) */
+  if(ch==='へ'&&end(i)&&i>0&&!/[\s、。]/.test(s[i-1]))h='에';
+  if(sok){jong(19);sok=false}   /* 촉음 = 앞 글자 받침 ㅅ(은행 「맛테」) */
+  out+=h;lv=KV(k)}
+ return out.trim()}
+const koSound=x=>KS[ksNorm(x.jp)]||kanaKo(x.rd);
+function newDuo(){const ids=(SCENE_IDS[Q.get('scene')]||SCENE_IDS.konbini).filter(id=>BY[id]);let q=[];
+ while(q.length<DUO_N){const s=shuffle(ids.slice());if(q.length&&s[0]===q[q.length-1])s.push(s.shift());q=q.concat(s)}   /* 같은 말이 잇달아 오지 않게 */
+ D={q:q.slice(0,DUO_N),i:0,ph:'pre',rally:0,retry:0,skip:0,wrong:0,tries:0,lines:{top:[],bot:[]},opts:pickOpts(q[0]),gone:[],t0:performance.now(),pre:[],src:[]};
+ $('duo').classList.add('on');ksInit().then(duoPre)}
+const duoClerk=()=>D.i<DUO_SWAP?'top':'bot';   /* 처음 4번은 위(맞은편 사람)가 점원 역 · 다음 4번은 아래(나) */
+const duoP=()=>BY[D.q[D.i]];
+const duoFirst=()=>D.i%DUO_SWAP<2;   /* 그 역할을 처음 맡은 2번 */
+function duoPlay(cl){if(!ac)return;const p=duoP();getBuf(p.src).then(buf=>seg(buf,cl[0],cl[1],ac.currentTime+.05,.015))}   /* 곡 구간 그대로(속도 1) */
+// 둘이 먼저 듣기: 이번 판에 나올 쌍(점원 말 → 대답)을 두 바퀴 · 곡 구간을 오디오 시계에 미리 예약 · 화면은 그 시계를 읽기만
+function duoPre(){const ids=[...new Set(D.q)];Promise.all(ids.map(id=>getBuf(BY[id].src))).then(bs=>{if(!D||D.ph!=='pre')return;let T=ac.currentTime+.4;
+  for(let r=0;r<2;r++)ids.forEach((id,j)=>{const p=BY[id];[['q',p.q.cl],['a',p.a.cl]].forEach(([part,cl],n)=>{const d=cl[1]-cl[0];D.src.push(seg(bs[j],cl[0],cl[1],T,.015));D.pre.push({id,part,T0:T,T1:T+d});T+=d+(n?1.1:.6)})});
+  D.preEnd=T;duoRender();(function loop(){if(!D||D.ph!=='pre')return;const now=ac.currentTime;if(now>=D.preEnd){D.ph='q';duoRender();return}
+   let k=D.pre.findIndex(e=>now<e.T1+(e.part==='q'?.6:1.1));if(k<0)k=D.pre.length-1;if(k!==D.preK){D.preK=k;duoRender()}requestAnimationFrame(loop)})()})}
+const dLine=(x,big)=>'<div class="dl"><b>'+esc(x.jp)+'</b><span class="ks">'+esc(koSound(x))+'</span><span>'+esc(mean(x))+'</span></div>';
+const lsnBtn=(act)=>duoFirst()?'<button class="btn lsn" data-act="'+act+'">'+t('🔊 먼저 듣고 따라 말해요','🔊 Listen first, then say it')+'</button>':'';
+function duoPanel(side){const p=duoP(),ph=D.ph,cs=duoClerk(),role=cs===side?'c':'u';
+ const head=r=>'<div class="dh"><span class="tag">'+(r==='c'?t('점원 역','Clerk'):t('손님 역','Customer'))+'</span><span class="dn">'+t('주고받기 ','Exchange ')+(D.i+1)+'/'+DUO_N+'</span></div>';
+ if(ph==='pre'){const e=D.pre[D.preK||0],pp=e?BY[e.id]:p,row=(x,part,who)=>'<div class="dpr'+(e&&e.part===part?' on':'')+'"><span class="tag">'+who+'</span><div class="dl"><b>'+esc(x.jp)+'</b><span class="ks">'+esc(koSound(x))+'</span><span>'+esc(mean(x))+'</span></div></div>';
+  return {cls:'',h:'<div class="dh"><span class="tag">'+t('👂 둘이 먼저 듣기','👂 Listen together first')+'</span><span class="dn">'+(((D.preK||0)>>1)%Math.max(1,D.pre.length/4)+1)+'/'+Math.max(1,D.pre.length/4)+(D.preK>=D.pre.length/2?t(' · 두 번째',' · 2nd'):'')+'</span></div>'+
+   row(pp.q,'q',t('점원','Clerk'))+row(pp.a,'a',t('손님','Cust.'))+'<div class="drow"><button class="btn" data-act="skippre" style="flex:1">'+t('바로 시작 ▶','Start now ▶')+'</button></div>'}}
+ if(ph==='end'){const L=[],seen={};D.lines[side].forEach(l=>{const k=l.r+l.id;if(seen[k]){seen[k].n++;if(l.miss)seen[k].miss=true}else L.push(seen[k]={...l,n:1})});   /* 같은 말은 한 줄 · ×횟수 */
+  return {cls:'',h:'<div class="dbig" style="margin:0">'+t('둘이 '+D.rally+'번 주고받았어요','You two traded '+D.rally+' times')+'</div><p class="dk">'+t((side==='top'?'맞은편':'내 쪽')+' 사람이 맡은 말','Lines '+(side==='top'?'the other side':'you')+' said')+'</p><ul class="dlist">'+
+   L.map(l=>{const x=l.r==='c'?BY[l.id].q:BY[l.id].a;return '<li><span class="tag">'+(l.r==='c'?t('점원','Clerk'):t('손님','Cust.'))+'</span><div>'+esc(x.jp)+(l.n>1?' ×'+l.n:'')+(l.miss?' <em>'+t('다시 연습','practice')+'</em>':'')+'<small>'+esc(koSound(x))+' · '+esc(mean(x))+'</small></div></li>'}).join('')+'</ul>'+
+   (side==='bot'?'<div class="drow" style="margin-top:4px"><button class="go" data-act="again">'+t('▶ 한 번 더<small>역할은 처음부터</small>','▶ Again<small>roles restart</small>')+'</button><button class="btn" data-act="home">'+t('⌂ 홈','⌂ Home')+'</button></div>':'')}}
+ if(ph==='swap'){const me=cs===side;
+  return {cls:me?'c':'',h:'<div class="dbig">'+t('🔄 역할 바꿔요','🔄 Switch roles')+'</div><p class="dk">'+(me?t('이제 점원 역이에요 · 뜨는 말을 소리 내어 읽어요','Now you are the clerk · read the line aloud'):t('이제 손님 역이에요 · 이번엔 뜻만 보고 일본어로 대답해요','Now you are the customer · reply in Japanese from the meaning'))+'</p><div class="drow"><button class="go" data-act="cont">'+t('▶ 계속','▶ Go on')+'</button></div>'}}
+ if(ph==='fly')return {cls:role,h:head(role)+'<div class="dbig okc">'+t('✓ 주고받았어요!','✓ Traded!')+'</div><p class="dk">🏸 '+D.rally+'</p>'};
+ if(ph==='skip')return {cls:role,h:head(role)+'<div class="dbig">'+t('괜찮아요 · 다음 말로','That’s OK · next line')+'</div><p class="dk">'+t('끝 화면에 「다시 연습」으로 남겨요','Kept as “practice” on the last screen')+'</p>'};
+ if(role==='c'){
+  if(ph==='q')return {cls:'c',h:head('c')+'<p class="dk">'+t('이 말을 소리 내어 말해요','Say this aloud')+'</p>'+dLine(p.q)+lsnBtn('hq')+'<div class="drow">'+(duoFirst()?'':'<button class="pbtn" data-act="hq" aria-label="'+t('듣기','Listen')+'">🔊</button>')+'<button class="go" data-act="said">'+t('말했어요 ▶','I said it ▶')+'</button></div>'};
+  if(ph==='pick')return {cls:'c',h:head('c')+'<div class="dbig">'+t('손님이 대답을 골라요…','The customer is choosing…')+'</div><p class="dk">'+esc(p.q.jp)+'</p>'};
+  return {cls:'c',h:head('c')+'<p class="dk">'+t('이 말처럼 들렸나요? 비슷하면 ✓ · 다른 말이거나 안 들리면 다시','Did it sound like this? Close → ✓ · different or not heard → again')+'</p>'+dLine(p.a)+'<div class="drow"><button class="btn" data-act="no">'+(D.tries?t('다시 ✗<small>마지막</small>','Again ✗<small>last</small>'):t('다시 ✗','Again ✗'))+'</button><button class="go" data-act="ok">'+t('들렸어요 ✓','Heard it ✓')+'</button></div>'}}
+ if(ph==='q')return {cls:'u',h:head('u')+'<div class="dbig">'+t('👂 점원 말을 들어요','👂 Listen to the clerk')+'</div><p class="dk">'+t('글은 숨겨요 · 다 들으면 여기에 대답 셔틀이 와요','Text hidden · reply shuttles come here next')+'</p>'};
+ if(ph==='pick')return {cls:'u',h:head('u')+'<p class="dk">'+t('맞는 대답 셔틀을 쳐요','Hit the shuttle with the right reply')+'</p>'+
+  D.opts.map((o,k)=>{const l=label(o.id);return '<button class="dsh'+(D.gone.includes(k)?' ng':'')+'" data-act="pick" data-k="'+k+'"'+(D.gone.includes(k)?' disabled':'')+'><canvas width="52" height="68"></canvas><span class="n">'+(k+1)+'</span><span class="t">'+esc(l.t)+(l.s?'<small>'+esc(l.s)+'</small>':'')+'</span></button>'}).join('')};
+ const back=D.i>=DUO_SWAP;   /* 역할 바꾼 뒤 손님 역: 일본어 글 대신 뜻만(+ 🔊 도움) */
+ return {cls:'u',h:head('u')+'<p class="dk">'+(D.tries?t('한 번 더 또렷하게 말해요','Say it again, clearly'):back?t('이 뜻을 일본어로 말해요','Say this in Japanese'):t('이 대답을 소리 내어 말해요','Say this reply aloud'))+'</p>'+
+  (back?'<div class="dl"><b>'+esc(mean(p.a))+'</b></div>':dLine(p.a))+lsnBtn('ha')+'<div class="drow">'+(duoFirst()?'':'<button class="pbtn" data-act="ha" aria-label="'+t('듣기','Listen')+'">🔊</button>')+'<span class="dk">'+t('점원 역이 ✓ 를 누르면 넘어가요','Moves on when the clerk taps ✓')+'</span></div>'}}
+function duoRender(){['top','bot'].forEach(side=>{const e=$(side==='top'?'dTop':'dBot'),r=duoPanel(side);e.className='half '+side+(r.cls?' '+r.cls:'');e.innerHTML=r.h;
+  e.querySelectorAll('.dsh canvas').forEach(c=>{const g=c.getContext('2d');shuttle(g,26,46,7,Math.PI)})});
+ $('dCnt').textContent='🏸 '+D.rally}
+/* 셔틀이 손님 쪽 → 점원 쪽으로 넘어감(그림만 · 0.6초) */
+function duoFly(){const c=$('dSh'),g=c.getContext('2d'),dy=$('duo').clientHeight*.3*(duoClerk()==='top'?1:-1);g.clearRect(0,0,88,104);shuttle(g,44,70,9,0,true);
+ if(c.animate)c.animate([{opacity:1,transform:'translate(0,'+dy+'px) scale(1.2)'},{opacity:1,transform:'translate(40px,0) scale(1.6)',offset:.5},{opacity:0,transform:'translate(0,'+(-dy)+'px) scale(1)'}],{duration:600,easing:'ease-out'})}
+function duoNext(ok){const p=duoP(),cs=duoClerk(),us=cs==='top'?'bot':'top';D.lines[cs].push({r:'c',id:p.id});D.lines[us].push({r:'u',id:p.id,miss:!ok});
+ if(ok){D.rally++;if(ac){sfx('hit',ac.currentTime);sfx('point',ac.currentTime+.12)}duoFly();D.ph='fly'}else{D.skip++;D.ph='skip'}duoRender();
+ setTimeout(()=>{D.i++;D.tries=0;if(D.i>=DUO_N)return duoEnd();D.opts=pickOpts(D.q[D.i]);D.ph=D.i===DUO_SWAP?'swap':'q';duoRender()},ok?900:1400)}
+function duoAct(a,k){if(!D)return;const p=duoP(),now=ac?ac.currentTime:0;
+ if(a==='hq')duoPlay(p.q.cl);
+ else if(a==='ha')duoPlay(p.a.cl);
+ else if(a==='skippre'&&D.ph==='pre'){D.src.forEach(s=>{try{s.stop()}catch(e){}});D.ph='q'}
+ else if(a==='said'&&D.ph==='q'){D.ph='pick';D.gone=[]}
+ else if(a==='pick'&&D.ph==='pick'){const o=D.opts[k];if(!o||D.gone.includes(k))return;if(navigator.vibrate)try{navigator.vibrate(6)}catch(e){}
+  if(o.ok){if(ac)sfx('hit',now);D.ph='say';D.tries=0}else{if(ac)sfx('ng',now);D.gone.push(k);D.wrong++}}
+ else if(a==='no'&&D.ph==='say'){D.retry++;if(ac)sfx('swing',now);if(D.tries++>=1)return duoNext(false)}   /* 다시는 한 번까지 · 두 번째 다시는 넘어감 */
+ else if(a==='ok'&&D.ph==='say')return duoNext(true);
+ else if(a==='cont'&&D.ph==='swap')D.ph='q';
+ else if(a==='again'){newDuo();return}
+ else if(a==='home'){goHome();return}
+ duoRender()}
+function duoEnd(){D.i=DUO_N-1;D.ph='end';D.sec=Math.round((performance.now()-D.t0)/1000);addHomeReps(D,D.rally);
+ const o=lsGet(DUO_KEY,{});o.v=1;o.day=o.day||{};const dd=o.day[today()]=o.day[today()]||{games:0,rally:0,retry:0,wrong:0,sec:0};
+ dd.games++;dd.rally+=D.rally;dd.retry+=D.retry;dd.wrong+=D.wrong;dd.skip=(dd.skip||0)+D.skip;dd.sec+=D.sec;lsSet(DUO_KEY,o);duoRender()}
+if(DUO){$('duo').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)duoAct(b.dataset.act,+b.dataset.k)});$('dHome').onclick=goHome;
+ if(EN)$('dB').textContent='Plan B · two players';
+ $('iH').textContent=t('대답 랠리 · 둘이','Reply rally · two players');
+ $('iTitle').innerHTML=t('대답 랠리 <span style="font-size:var(--fs-sub);color:var(--dk-text-sub)">B안 · 둘이 · 편의점</span>','Reply rally <span style="font-size:var(--fs-sub);color:var(--dk-text-sub)">Plan B · two · konbini</span>');
+ $('go').innerHTML=t('▶ 시작<small>이어폰 없이 · 스피커로 둘이 들어요</small>','▶ Start<small>no earphones · both hear the speaker</small>');
+ $('iBody').innerHTML='<p class="flip">'+t('맞은편 분께: 폰을 둘 사이에 놓아요 · 위쪽 절반이 당신 쪽이에요','To the person across: phone between you · the top half is yours')+'</p>'+t('<p>폰을 둘 사이 탁자에 놓아요.</p><p>위쪽은 맞은편 사람(점원 역), 아래쪽은 나(손님 역).</p><p>먼저 둘이 이번 판 말을 30초쯤 들어요.</p><p>점원 역이 소리 내어 말하면, 손님 역이 맞는 대답 셔틀을 치고 소리 내어 대답해요.</p><p>점원 역이 「들렸어요 ✓」를 누르면 셔틀이 넘어가요.</p><p class="sub">B안 시제품 · 8번 주고받기 · 4번마다 역할 바꿈 · 2분 반쯤</p>',
+  '<p>Put the phone on the table between you.</p><p>Top = the other person (clerk), bottom = you (customer).</p><p>First, listen to this round’s lines together (about 30 s).</p><p>The clerk says a line aloud; the customer hits the right reply shuttle and says it aloud.</p><p>When the clerk taps “Heard it ✓”, the shuttle goes over.</p><p class="sub">Plan B prototype · 8 exchanges · switch roles every 4 · about 2.5 min</p>')}
+window.__duo={get D(){return D&&{i:D.i,ph:D.ph,rally:D.rally,retry:D.retry,skip:D.skip,wrong:D.wrong,tries:D.tries,ci:D.opts.findIndex(o=>o.ok),id:D.q[D.i],clerk:duoClerk(),lines:D.lines,preN:D.pre.length,preEnd:D.preEnd}},act:duoAct,kanaKo,koSound,KS};
 $('rule').innerHTML=RULE();
 addEventListener('resize',resize);resize();requestAnimationFrame(tick);
 </script>

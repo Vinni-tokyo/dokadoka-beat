@@ -12,7 +12,8 @@
    저장 키: dkbeat.proto.speak = {"<날짜>":{n:말한 수, songs:{"<곡id>":{said,total,pass,best,plays}}}} (옛 꼴 {"<날짜>":수} 도 읽음) · dkbeat.proto.speak.lat.<장치> · dkbeat.proto.speak.last
    기존 dkbeat.feel.* 는 읽기만.
    주소 꼬리: ?song=<id>(어느 곡 목록이든) · &from=today(결과에 「▶ 오늘의 장면으로」) · &scene=konbini(제목에 장소)
-   시험 꼬리: ?synth=1 (가짜 목소리를 판정 길에 넣음 · 스피커 새는 소리 흉내 포함) · ?cyc=N (반복 수 줄이기) */
+   시험 꼬리: ?synth=1 (가짜 목소리를 판정 길에 넣음 · 스피커 새는 소리 흉내 포함) · ?cyc=N (반복 수 줄이기) · &skipk=K (가짜 목소리가 판에서 덩어리 K 만 늘 안 냄 · 「한 번 더」에선 냄)
+   B안 꼬리(12-17): ?b=chunk — 결과에 덩어리별 「🔈 소리 났어요 / 🔇 안 들렸어요」(색 없음) · 안 들린 덩어리만 「이 덩어리만 한 번 더」(원어민 소리 → 같은 박 판정으로 1~2번) · 꼬리 없으면 전과 같음 */
 :root{
   /* BRAND_2026-12-12 §4 변수 블록 그대로 */
   --dk-night:#1d1624; --dk-panel:#3a2e42; --dk-panel-hi:#4a3b52; --dk-ink:#2b1d2e;
@@ -152,6 +153,22 @@ h3{margin:14px 0 6px;font-size:var(--fs-body);color:var(--dk-gold);font-weight:n
 #rBtns{flex:none;display:flex;gap:8px;padding:8px 0 10px}
 #rBtns .go{flex:2}#rBtns .btn{flex:1}
 #dbg{position:absolute;left:0;right:0;bottom:0;z-index:20;pointer-events:none;background:rgba(0,0,0,.78);color:#cfe;font:13px/1.35 monospace;padding:4px 6px;white-space:pre-wrap;word-break:break-all;max-height:42%;overflow:hidden}
+/* B안 ?b=chunk: 덩어리별 줄 · 판 위 작은 표시 */
+#bTag{position:absolute;top:8px;right:8px;z-index:4;font-size:11px;line-height:1;padding:4px 6px;border:1px solid var(--dk-text-dim);border-radius:6px;color:var(--dk-text-sub)}
+#rCkN{font-size:var(--fs-sub);color:var(--dk-paper-sub);margin:0 0 6px}
+#rCkL .cr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:6px 8px;margin:0 0 6px;border:2px solid var(--dk-paper-rule);border-radius:8px}
+#rCkL .cr.on{background:var(--dk-next)}
+#rCkL .tx{flex:1;min-width:0;font-size:17px;line-height:1.4}
+#rCkL .tx rt{font-size:var(--fs-ruby);color:var(--dk-paper-sub)}
+#rCkL .tx small{display:block;font-size:var(--fs-sub);color:var(--dk-paper-sub)}
+#rCkL .v{flex:none;font-size:var(--fs-body);text-align:right;line-height:1.3}
+#rCkL .v small{display:block;font-size:var(--fs-sub);color:var(--dk-paper-sub)}
+#rCkW{font-size:var(--fs-body);color:var(--dk-paper-text);margin:0 0 4px}
+#rCkL .st{width:100%;font-size:var(--fs-sub);color:var(--dk-paper-sub);min-height:0}
+#rCkL .st:empty{display:none}
+#rCkL .pbtn{width:100%;justify-content:center;min-height:var(--tap-min)}
+#rCkL .pbtn:disabled{opacity:.5}
+#rCkL .pbtn.big,#rCkL .pbtn.big:disabled{font-size:26px;min-height:64px;opacity:1;color:var(--dk-paper-text);background:#fff8e6}
 #banner{position:absolute;left:10px;right:10px;top:62px;z-index:9;background:var(--dk-panel-hi);border:var(--bd) solid var(--dk-next);border-radius:var(--r-card);padding:10px;font-size:var(--fs-body);line-height:1.5}
 </style></head>
 <body>
@@ -179,6 +196,7 @@ h3{margin:14px 0 6px;font-size:var(--fs-body);color:var(--dk-gold);font-weight:n
   <header class="bar"><button class="ico" id="stop" aria-label="그만">❚❚</button><div class="reps" style="flex:1"><span id="nSaid">0</span><small>/<span id="nTot">0</span> <span id="nWord">소리 냄</span></small></div><span class="chip" id="micChip"><i></i><span>마이크</span></span></header>
   <div id="paperBand" class="paper"><div id="mean"></div><div id="card"></div></div>
   <div id="stageA">
+   <div id="bTag" hidden>B안 · 덩어리별</div>
    <div id="cue"></div>
    <div id="orb">🎤<div class="w w1"></div><div class="w w2"></div><div class="w w3"></div></div>
    <div id="hush" hidden>🤫 잠깐 듣기만 해요<small>곡 소리가 마이크에 얼마나 들어오는지 재는 중</small></div>
@@ -199,6 +217,7 @@ h3{margin:14px 0 6px;font-size:var(--fs-body);color:var(--dk-gold);font-weight:n
    <div id="rHead"></div>
    <div class="hero"><b><span id="rSaid">0</span><small id="rTot"></small></b><span id="rHeroL">박에 맞춰<br>소리 낸 덩어리</span></div>
    <div id="rStamp"><span id="rStampSvg"></span><span id="rStampL"></span></div>
+   <div id="rCk" hidden><div class="lbl">덩어리별 · B안</div><div id="rCkN">무슨 말인지는 재지 않아요 · 소리를 냈는지만 봐요</div><div id="rCkL"></div><div id="rCkW">말이 맞는지는 아직 몰라요 · 원어민과 견줘 들어 보세요</div></div>
    <div id="rAg" hidden><div class="lbl" id="rAgT">놓친 말 · 원어민 소리로 한 번 더</div><div id="rAgL"></div><button class="pbtn" id="rAgB">▶ 나란히 듣기</button></div>
    <div id="rToday">오늘 소리 내어 따라 한 수 <b id="rTodayN">0</b>번</div>
    <table id="rTab"></table>
@@ -214,6 +233,7 @@ h3{margin:14px 0 6px;font-size:var(--fs-body);color:var(--dk-gold);font-weight:n
 const $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search),SYN=Q.get('synth')==='1',FROM_TODAY=Q.get('from')==='today';
 const SCENES={konbini:'편의점'};
+const BCH=Q.get('b')==='chunk';   /* B안 · 덩어리별(12-17 · FUTURE_TO_PROTO 2번) */
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -400,7 +420,7 @@ function play(s,buf,mode){
  G={synR:SYN?synSegs.c:null,s,buf,mode,noKos:playsOf(s.id)>=3,on:true,chunks:buildChunks(s),env:songEnv(buf),latP:lat(),k:null,duck:J.duckSpk,said:0,cnt:{P:0,G:0,M:0},dsum:0,dn:0,tapM:lat()+tapA(),bleedSim:null,lastC:-1};
  $('nTot').textContent=G.chunks.length;$('nWord').textContent=mode==='mic'?'소리 냄':'친 덩어리';$('nSaid').textContent='0';$('pop').textContent='';$('tim').textContent='';$('mean').textContent=s.ko;
  $('card').innerHTML=s.ch.map((h,k)=>'<div class="ch" data-k="'+k+'"><span class="sd">'+(mode==='mic'?'냄':'침')+'</span><div class="cj">'+(h.ruby||esc(h.text))+'</div>'+(h.kos?'<div class="cs'+(G.noKos?' off':'')+'">'+esc(h.kos)+'</div>':'')+(h.ko?'<div class="ck">'+esc(h.ko)+'</div>':'')+'</div>').join('');
- $('dots').innerHTML='<i></i>'.repeat(P);
+ $('dots').innerHTML='<i></i>'.repeat(P);$('bTag').hidden=!BCH;
  $('hand').classList.toggle('tap',mode==='tap');$('orb').firstChild.textContent=mode==='mic'?'🎤':'👆';
  $('micChip').classList.toggle('off',mode!=='mic');$('micChip').lastChild.textContent=mode==='mic'?'마이크':'손 탭';
  $('padSub').textContent=mode==='mic'?'말하면 쳐요 · 녹음은 폰 밖으로 안 나가요':'소리 내어 말하며 여기를 탭 · 스페이스·F 키도 돼요';
@@ -409,7 +429,7 @@ function play(s,buf,mode){
  G.t0=actx.currentTime+.15;planDuck();srcNode.start(G.t0);srcNode.onended=()=>finish();
  if(SYN&&mode==='mic'){G.chunks.forEach((ch,i)=>ch.plan=SYNP.plan[i%SYNP.plan.length]);
   G.chunks.forEach(ch=>{if(ch.plan==='drone')G.chunks.forEach(x=>{if(x.c===ch.c)x.plan='drone'})});   // 「아—」는 그 마디 전체를 평평하게 끌기
-  G.chunks.forEach(ch=>{const p=ch.plan;if(p==='skip'||Q.get('voice')==='none')return;const at=G.t0+ch.T+SYNP.lat+(typeof p==='number'?p/1000:0);
+  G.chunks.forEach(ch=>{const p=ch.plan;if(p==='skip'||Q.get('voice')==='none'||(Q.has('skipk')&&ch.k===+Q.get('skipk')))return;const at=G.t0+ch.T+SYNP.lat+(typeof p==='number'?p/1000:0);
    if(p==='drone'){if(ch.k===0)synVoice(at,G.s.P*G.s.B*.95,.15,1);return}
    const vk=synKind(G.s),amp=p==='quiet'?.006:.15;
    if(vk==='real'&&G.synR){synReal(at,ch.k,p==='quiet'?.03:1,p==='short'?.08:0);return}
@@ -547,13 +567,49 @@ async function finish(){if(!G||!G.on)return;
   (r.dn?'<tr><td>말 시작 평균</td><td>'+(Math.abs(mean)<.02?'박에 딱':(mean>0?Math.round(mean*1000)+'ms 늦어요':Math.round(-mean*1000)+'ms 빨라요'))+'</td></tr>':'')+
   (r.mode==='mic'?'<tr><td>소리 상태</td><td>'+(r.spk?'스피커 · 반주 줄임':r.spk===false?'이어폰 · 새는 소리 없음':'잘 모름 · 반주 줄임')+'</td></tr>':'')+
   (DBG?'<tr><td colspan="2" style="text-align:left;color:var(--dk-paper-sub);border:none;padding-top:8px">잰 값(?dbg=1) · 마이크 박 맞춤 '+(r.mode==='mic'?Math.round((micM||0)*1000)+'ms'+(micSrc?' ('+micSrc+')':''):'—')+' · 출력 지연 '+Math.round(r.latP*1000)+'ms · 손 탭 보정 '+Math.round(tapA()*1000)+'ms · 주변 소리 '+(floor>0?Math.round(20*Math.log10(floor))+'dB':'—')+(r.k!=null?' · 새는 정도 '+r.k.toFixed(2)+(r.bleedLag!=null?' / '+Math.round(r.bleedLag*1000)+'ms':'')+' (상관 '+(r.bleedR||0).toFixed(2)+')':'')+' · 덩어리 길이 '+s.ch.map(h=>h.nat?Math.round(h.nat*1000)+'ms(원어민)':Math.round(natLen(h,9)*1000)+'ms(식)').join(' · ')+'</td></tr>':'');
- mkAgain(r);
+ mkAgain(r);if(BCH)mkChunks(r);
  $('rGo').innerHTML=FROM_TODAY?'▶ 오늘의 장면으로'+(sc?'<small>'+esc(sc)+'</small>':''):'▶ 한 번 더<small>같은 곡 · 약 1분</small>';$('rAlt').textContent=FROM_TODAY?'다시':'곡 고르기';
  show('res');$('sheet').scrollTop=0;
  if(pass){const sv=$('rStampSvg').firstChild;sv.animate([{transform:'rotate(-8deg) scale(1.6)'},{transform:'rotate(-8deg) scale(.92)',offset:.7},{transform:'rotate(-8deg) scale(1)'}],{duration:160,delay:480,easing:'cubic-bezier(.55,0,.9,.45)',fill:'backwards'})}}   // 종이가 다 올라온 뒤(280ms) 200ms · 진동 없음
 // 판 끝 「나란히 듣기」: 놓친 덩어리(많이 놓친 순 · 서로 다른 덩어리) 2개를 원어민 소리(그 반복의 듣는 마디 · 속도 그대로)로 이어 들려줌
 let agSrc=[];
-function agStop(){agSrc.forEach(x=>{try{x.stop()}catch(e){}});agSrc=[];[...$('rAgL').children].forEach(e=>e.classList.remove('on'))}
+function agStop(){agSrc.forEach(x=>{try{x.stop()}catch(e){}});agSrc=[];[...$('rAgL').children].forEach(e=>e.classList.remove('on'));
+ if(CK.busy){CK.cancel=true;CK.busy=false;closeMic();if(G&&G.mini){G.on=false;G=CK.r}}}   /* B안 「한 번 더」 도중 다른 단추 → 그만둠 */
+// ════════ B안 ?b=chunk: 덩어리별 결과 ════════
+// 덩어리 판정 기준: 곡 표현의 덩어리 k 마다, 이 판에서 판정이 끝난 그 덩어리 차례들(반복마다 1번 · 박 창·크기·길이·또박또박 = 위 finChunk 그대로)을 모아
+//  「소리 냄(said)」이 절반 이상이면 🔈 소리 났어요 · 절반 밑이면 🔇 안 들렸어요(검수 12-17: 초록 ✓ 는 「맞게 말함」으로 읽혀 색 없이) · 판정한 차례가 없으면(중간에 그만둠) — 못 잼.
+// 「이 덩어리만 한 번 더」: 원어민 소리(듣는 마디의 그 덩어리 · 속도 그대로) → 한 마디 뒤 같은 박에서 소리 내기(앞 박에 작은 똑) · 판정은 findOnset·finChunk 그대로 ·
+//  최대 2번 · 한 번이라도 소리 내면(2번 중 절반 이상) 그 줄을 🔈 로 바꿈. 무슨 말인지는 재지 않음(소리를 냈는지만).
+const CK={busy:false,cancel:false,r:null};
+function ckJudge(r){return r.s.ch.map((h,k)=>{const L=r.chunks.filter(c=>c.k===k&&c.fin),n=L.length,y=L.filter(c=>c.said).length,rt=r.retry&&r.retry[k];return {k,n,y,rt,ok:rt&&rt.y?true:n?y>=n/2:null}})}
+function mkChunks(r){CK.r=r;const on=r.mode==='mic';$('rCk').hidden=false;$('rCkW').hidden=!on;$('rCkN').textContent=on?'무슨 말인지는 재지 않아요 · 소리를 냈는지만 봐요':'마이크를 켜면 덩어리별로 보여요';if(!on){$('rCkL').innerHTML='';return}   /* 「나란히 듣기」(mkAgain)는 그대로 둠 — 원어민과 견줘 듣기(검수 12-17) */
+ const s=r.s;$('rCkL').innerHTML=ckJudge(r).map(x=>{const h=s.ch[x.k],cnt=x.n?'<small>판에서 '+x.y+'/'+x.n+'번'+(x.rt?' · 한 번 더 '+x.rt.y+'/'+x.rt.n:'')+'</small>':'';
+  const v=x.ok==null?'<span class="v">— 못 잼</span>':'<span class="v">'+(x.ok?'🔈 소리 났어요':'🔇 안 들렸어요')+cnt+'</span>';
+  return '<div class="cr" data-k="'+x.k+'"><div class="tx">'+(h.ruby||esc(h.text))+'<small>'+esc(h.ko||'')+(h.kos?' · '+esc(h.kos):'')+'</small></div>'+v+(x.ok===false?'<div class="st"></div><button class="pbtn">▶ 이 덩어리만 한 번 더</button>':'')+'</div>'}).join('');
+ [...$('rCkL').querySelectorAll('.pbtn')].forEach(b=>b.onclick=()=>ckRetry(r,+b.parentNode.dataset.k))}
+function addRetryReps(n){const o=LS.get(SPK,{})||{},d=dayKey(),x=dayRec(o,d);x.n+=n;o[d]=x;LS.set(SPK,o);try{const k='dkbeat.reps.'+new Date().toLocaleDateString('sv'),v=+JSON.parse(localStorage.getItem(k)||'0')||0;localStorage.setItem(k,JSON.stringify(v+n))}catch(e){}}   /* 「한 번 더」에서 소리 낸 수도 오늘 수에 더함 */
+async function ckRetry(r,k){if(CK.busy)return;CK.busy=true;CK.cancel=false;CK.r=r;const s=r.s,h=s.ch[k],B=s.B,P=s.P,row=$('rCkL').querySelector('.cr[data-k="'+k+'"]'),stE=row.querySelector('.st'),bigE=row.querySelector('.pbtn');bigE.classList.add('big');
+ $('rCkL').querySelectorAll('.pbtn').forEach(b=>b.disabled=true);row.classList.add('on');stE.textContent='마이크 여는 중…';
+ AC();try{await actx.resume()}catch(e){}
+ if(!await openMic()){CK.busy=false;stE.textContent='마이크를 쓸 수 없어요';bigE.classList.remove('big');$('rCkL').querySelectorAll('.pbtn').forEach(b=>b.disabled=false);row.classList.remove('on');return}
+ if(CK.cancel)return;
+ const c0=(r.chunks.find(c=>c.k===k&&c.fin&&!c.said)||{c:0}).c,D=h.beats*B,exp=natLen(h,D),off=(s.intro+c0*2*P+chunkStart(s,k))*B;
+ let y=0,n=0;
+ for(let rep=0;rep<2;rep++){n++;
+  const atN=actx.currentTime+.5,Ts=atN+P*B;   // 곡과 같은 사이: 원어민 그 덩어리 박 → 한 마디 뒤 같은 박에서 소리 냄
+  const src=actx.createBufferSource();src.buffer=r.buf;src.connect(master);src.start(atN-.02,Math.max(0,off-.02),Math.min(D,exp+.25)+.02);agSrc.push(src);
+  for(let q=1;q<P;q++){const tc=Ts-q*B;if(tc>atN+exp+.1&&Ts-tc>=.45)click(tc,false)}   /* 똑은 말 찾기 창(박 앞 0.3초) 밖에만 */
+  const ch={c:c0,k,T:Ts-atN,D,exp,st:null,on:null,d:null,fin:false,said:false,tag:''};
+  G={mini:1,s,synR:r.synR,mode:'mic',on:true,chunks:[ch],t0:atN,k:0,bleedLag:null,env:r.env,duck:1,said:0,cnt:{P:0,G:0,M:0},dsum:0,dn:0};
+  if(SYN&&syn&&Q.get('voice')!=='none'){const at=Ts+SYNP.lat,vk=synKind(s);if(vk==='real'&&r.synR)synReal(at,k,1,0);else synVoice(at,Math.min(D-.15,Math.max(.25,exp*1.1)),.15,vk==='buzz',vk==='wobble'?.333:0)}
+  const endT=Ts+(micM||0)+D+.15;
+  await new Promise(res=>{const f=()=>{if(CK.cancel)return res();const t=actx.currentTime;stE.textContent=n>1?'두 번째':'';bigE.textContent=t<atN+exp?'👂 듣기':t<Ts-.05?String(Math.max(1,Math.ceil((Ts-t)/B))):t<Ts+D?'🎤 지금':'…';if(t<endT)setTimeout(f,30);else res()};f()});
+  if(CK.cancel)return;
+  pollMic();if(!ch.fin){if(ch.st==null){ch.st='M';ch.tag='안 들려요';ch.fin=true;settle(ch)}else finChunk(ch)}
+  if(ch.said){y++;break}
+  bigE.textContent='🔇';stE.textContent=(ch.tag||'안 들렸어요')+(rep?'':' · 한 번 더');await wait(700);if(CK.cancel)return}
+ closeMic();G=r;CK.busy=false;r.retry=r.retry||{};r.retry[k]={y,n};if(y){addRetryReps(y);$('rTodayN').textContent=todayN();showToday()}
+ mkChunks(r)}
 function mkAgain(r){agStop();const s=r.s,miss=r.chunks.filter(c=>!c.said),by={};
  miss.forEach(c=>{(by[c.k]=by[c.k]||[]).push(c)});const pick=Object.values(by).sort((a,b)=>b.length-a.length).slice(0,2).map(L=>L[0]);
  $('rAg').hidden=!pick.length;if(!pick.length)return;

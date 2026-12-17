@@ -27,7 +27,7 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 #hd{font-size:44px;line-height:1.15}#hd.g{font-size:30px;color:var(--seal)}#hRd{font-size:16px;color:var(--psub)}#hKo{font-size:17px}
 #exJ{font-size:23px;line-height:1.4;margin-top:6px}#exJ span{display:inline-block}#exJ span.lit{color:var(--seal)}#exJ span.dim{opacity:.25}
 #exJ .bl{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--seal);color:transparent}
-#exJ .tg{color:var(--seal);font-weight:700}#exJ .gapc{color:transparent;border-bottom:3px solid var(--seal)}#hd.q{cursor:pointer}
+#exJ .tg{color:var(--seal);font-weight:700}#exJ .gapc{color:transparent;border-bottom:3px solid var(--seal)}#exJ span.gapc{color:transparent}#exJ span.gapc.lit{border-bottom-color:var(--gold)}#exJ.reveal span.gapc{color:var(--seal)}#hd.q{cursor:pointer}
 #exR{font-size:13px;color:var(--psub)}#exK{font-size:15px}#note{font-size:12px;color:var(--psub)}
 .hide{visibility:hidden}
 #cue{padding:10px 14px 0;font-size:16px;text-align:center;min-height:44px}#cue small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
@@ -92,7 +92,9 @@ function toast(s,ms=1800){$('toast').textContent=s;$('toast').classList.add('on'
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
 // ── 진행(dkbeat.lab.word1) · pass = 한 판 통과한 날(연한 도장) · deep = 다른 날 다시 맞힘(진한 도장 = 할 수 있는 말)
-const KEY='dkbeat.lab.word1';
+/* B안 ?b=split(12-17 · 미래 학습 환경 1·3번): 그날 박 3바퀴째(빈 박)를 빼고 다음 날 「어제 말 확인」 앞에 판마다 빈 박 한 바퀴(최대 5) · 진행은 따로 키 */
+const SPLIT=new URLSearchParams(location.search).get('b')==='split';
+const KEY=SPLIT?'dkbeat.lab.word1b':'dkbeat.lab.word1';
 let ST;try{ST=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!ST||ST.v!==1)ST={v:1,pass:{},deep:{},said:0,lv:'N5',chk:{}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
@@ -127,7 +129,7 @@ function exHtml(u,mode,lit){const T=tgt(u),b=u.ex.blank;if(!['all','blank','gap'
   return '<span class="'+cl+'">'+t+'</span>'}).join('')}
 // 카드: o = {hd: true|false|'?', ko, ex, lit, note}
 let CURQ=null;   // 「소리만 듣고」 문제의 소리(🔊를 누르면 다시)
-function card(u,o){const g=u.t==='g';$('hd').className='jp'+(g?' g':'')+(o.hd==='?'?' q':'');
+function card(u,o){const g=u.t==='g';$('exJ').classList.remove('reveal');$('hd').className='jp'+(g?' g':'')+(o.hd==='?'?' q':'');
  $('hd').textContent=o.hd==='?'?'🔊':o.hd===false?'':u.h;$('hRd').textContent=o.hd===true&&!g?u.rd:'';$('hKo').textContent=o.ko?u.ko:'';
  $('exJ').innerHTML=exHtml(u,o.ex||'none',o.lit);
  $('exR').textContent=o.ex==='all'?u.ex.rd:'';$('exK').textContent=['all','ko','blank','gap','hint'].includes(o.ex)?u.ex.ko:'';
@@ -174,6 +176,7 @@ async function lap(u,mode,X,beat,slot,count){const n=X.length,st=[];let acc=0;fo
   // 지금 조각에 불(카드)
   let li=-1;if(seg>=0){const b=(rel-seg*ph)/beat;for(let i=0;i<n;i++)if(b>=st[i])li=i}
   if(li!==lastLit&&ex!=='hint'){lastLit=li;[...$('exJ').children].forEach((el,i)=>el.classList.toggle('lit',i===li))}
+  if(ex==='gap')$('exJ').classList.toggle('reveal',seg>=0&&plan[seg]==='nat');if(SPLIT&&seg>=0&&plan[seg]==='gap')$('pad').classList.toggle('hot',li===T);
   dots();requestAnimationFrame(f)};f()});
  TAPS.ok+=RUN.hit.size;RUN=null;dots();said()}
 async function beatRound(u,laps,title){hand('pad');steps(3);const X=await Promise.all(u.ex.ch.map((c,i)=>load(u.id+'_c'+(i+1))));
@@ -181,7 +184,7 @@ async function beatRound(u,laps,title){hand('pad');steps(3);const X=await Promis
  const ds=X.map(x=>x.dur).sort((a,b)=>a-b),med=ds[Math.floor(ds.length/2)];
  const beat=Math.min(60/72,Math.max(60/120,med/1.7)),slot=X.map(x=>x.dur>beat*1.85?4:2);
  for(let j=0;j<laps.length;j++){const m=laps[j];
-  cue(title||['','실전 1/3 · 따라 하기','실전 2/3 · 뜻만 보고','실전 3/3 · 밑줄 조각 채우기'][m],m===1?'원어민 다음에 같은 박으로 따라 말하며 아래 칸을 탭':m===2?'첫 조각만 보여요 · 내가 먼저 말하고 원어민으로 확인':'밑줄 친 조각이 비어요 · 그 조각을 통째로 말해요');
+  const NL=SPLIT?2:3;cue(title||['','실전 1/'+NL+' · 따라 하기','실전 2/'+NL+' · 뜻만 보고','실전 3/3 · 밑줄 조각 채우기'][m],m===1?'원어민 다음에 같은 박으로 따라 말하며 아래 칸을 탭':m===2?'첫 조각만 보여요 · 내가 먼저 말하고 원어민으로 확인':'밑줄 친 조각이 비어요 · 그 조각을 통째로 말해요');
   await lap(u,m,X,beat,slot,j===0);await sleep(200)}}
 
 // ── 한 판
@@ -209,7 +212,7 @@ async function play(id){const u=U[id],g=u.t==='g';await preload(u);TAPS={ok:0,al
   ok2=await pick([a,...others],a);CURQ=null;if(!ok2){card(u,{hd:true,ko:true,ex:'all'});cue('정답은 이 뜻','뒤에 한 번 더 물어요');await say(sid)}};
  await q1();await q2();
  // 4 실전 3바퀴 → 틀린 문제가 있으면 다시 1바퀴 + 다시 물음(생명 없음)
- await beatRound(u,[1,2,3]);
+ await beatRound(u,SPLIT?[1,2]:[1,2,3]);
  if(!ok1||!ok2){await beatRound(u,[1],'다시 1바퀴 · 따라 하기');steps(2);if(!ok1)await q1(true);if(!ok2)await q2(true)}
  const pass=ok1&&(own2!==id||ok2);if(pass&&!ST.pass[id])ST.pass[id]=today();
  if(own2&&own2!==id&&!ok2){delete ST.pass[own2];toast('「'+U[own2].h+'」는 세트에서 한 번 더 만나요',2400)}   // 앞 판 단어를 두 번 틀리면 그 판을 다시
@@ -226,7 +229,7 @@ function result(u,pass,n){const cv=$('cvEnd'),ni=nextIdx(),nx=ni>=0?SET[ni]:null
  cv.innerHTML='<div class="paper" style="text-align:center"><h2>'+(pass?'✔ 한 판 통과':'다음에 다시 만나요')+'</h2><div class="big jp">'+esc(u.h)+'</div><div>'+esc(u.ko)+'</div>'
   +'<div class="ex" style="font-size:18px;margin-top:8px">'+exHtml(u,'all')+'</div><div style="font-size:13px;color:var(--psub)">'+esc(u.ex.ko)+'</div>'
   +'<div style="margin-top:8px;font-size:14px">입으로 <b>'+n+'번</b> · 박 맞춘 탭 <b>'+TAPS.ok+' / '+TAPS.all+'</b></div>'
-  +cells(SET,POS,pass?POS:-1)+todayLine()+'</div>'
+  +cells(SET,POS,pass?POS:-1)+todayLine()+(SPLIT?'<div style="font-size:12px;color:var(--psub)">내일 첫 화면: 오늘 말 떠올리기</div>':'')+'</div>'
   +(nx?'<button class="go" id="eNext">다음 판 ▶ '+(U[nx].t==='w'?'단어':'문법')+' '+(ni+1)+' / '+SET.length+'</button>':'<button class="go" id="eRev">세트 복습 10문제 ▶</button>')
   +'<button class="btn" id="eHome">세트 목록 · 여기서 그만</button>';
  cv.classList.add('on');cv.scrollTop=0;
@@ -260,7 +263,11 @@ async function morning(list){steps(null);let ok=0;$('tSet').textContent='지난�
  for(let i=0;i<list.length;i++){const u=U[list[i]],g=u.t==='g';await preload(u);blank();cue('지난번 배운 말 확인 '+(i+1)+' / '+list.length,'소리만 듣고 뜻을 골라요 · 🔊를 누르면 다시');
   const sid=g?u.id+'_e':u.id+'_h';card(u,{hd:'?',ko:false});CURQ=sid;await say(sid);const f=x=>x.t==='g'?x.ex.ko:x.ko;
   const r=await pick(opt3(u,f),f(u));CURQ=null;ST.chk[u.id]=today();if(r){ST.deep[u.id]=today();ok++}save();card(u,{hd:true,ko:true,ex:'all'});await say(u.id+'_e')}
- const cv=$('cvEnd');hand('none');cv.innerHTML='<div class="paper" style="text-align:center"><h2>지난번 배운 말 '+ok+' / '+list.length+'</h2><div class="big">진한 도장 '+ok+'개 · 할 수 있는 말</div>'+levelBar(ST.lv)
+ let gl=[];if(SPLIT){/* 떠올림(확인 문제)을 먼저 잰 뒤 빈 박 */gl=list.slice(0,5);hand('none');steps(null);const cv0=$('cvEnd');
+  cv0.innerHTML='<div class="paper" style="text-align:center"><h2>뜻 '+ok+' / '+list.length+'</h2><div class="big">이번엔 박에 맞춰 빈 조각만 말해요</div><div style="margin-top:6px">'+gl.length+'개 · 약 '+gl.length*9+'초</div></div><button class="go" id="gGo">빈 박 시작 ▶</button>';
+  cv0.classList.add('on');await new Promise(r=>$('gGo').onclick=()=>{cv0.classList.remove('on');r()});TAPS={ok:0,all:0};
+  for(let i=0;i<gl.length;i++){const u=U[gl[i]];await preload(u);blank();const pr=beatRound(u,[3],'지난번 말 · 빈 박 채우기 '+(i+1)+' / '+gl.length);steps(null);await pr;await sleep(300)}steps(null);}
+ const cv=$('cvEnd');hand('none');cv.innerHTML='<div class="paper" style="text-align:center"><h2>지난번 배운 말 '+ok+' / '+list.length+'</h2>'+(SPLIT?'<div style="font-size:15px">뜻 <b>'+ok+' / '+list.length+'</b> · 입으로 빈 조각 <b>'+gl.length+'번</b> · 박 맞춘 탭 '+TAPS.ok+' / '+TAPS.all+'</div>':'')+'<div class="big">진한 도장 '+ok+'개 · 할 수 있는 말</div>'+levelBar(ST.lv)
   +(list.length-ok?'<div class="note" style="color:var(--psub)">못 맞힌 '+(list.length-ok)+'개는 다음에 들어오면 다시 물어요.</div>':'')+'</div><button class="go" id="mGo">이어서 하기 ▶</button>';
  cv.classList.add('on');$('mGo').onclick=()=>{cv.classList.remove('on');home()}}
 
@@ -273,11 +280,12 @@ function home(){hand('none');cue('','');steps(null);blank();card({t:'w',h:'',rd:
  const lab=s=>esc(s.filter(id=>U[id].t==='w').slice(0,2).map(id=>U[id].ko).join(' · ')||U[s[0]].ko||U[s[0]].h);
  const vis=SHOWALL?S.map((s,i)=>i):S.map((s,i)=>i).filter(i=>i>=cur-1&&i<=cur+4);
  $('cvHome').innerHTML=tabs
-  +(due.length?'<button class="go" id="hDue">지난번 배운 말 확인 · '+due.length+'개 · 1분</button>':'<button class="go" id="hGo">'+(cp?'이어서':'시작')+' · 세트 '+(cur+1)+' · '+(cp+1)+'/'+cs.length+'판 · 한 판 1분쯤</button>')
+  +(due.length&&SPLIT?'<div style="text-align:center;font-size:15px;color:var(--gold)">하루 지났어요 · 지난번 말 '+due.length+'개 떠올리기 · 약 '+Math.max(1,Math.round((due.length*8+Math.min(5,due.length)*9)/60))+'분</div>':'')
+  +(due.length?'<button class="go" id="hDue">'+(SPLIT?'지난번 말 · ':'지난번 배운 말 확인 · ')+(SPLIT?'문제 '+due.length+' + 빈 박 '+Math.min(5,due.length):due.length+'개 · 1분')+'</button>'+(SPLIT?'<div class="note" style="text-align:center;margin-top:-4px">듣고 뜻 고르기 → 박에 맞춰 빈 조각 말하기</div>':''):'<button class="go" id="hGo">'+(cp?'이어서':'시작')+' · 세트 '+(cur+1)+' · '+(cp+1)+'/'+cs.length+'판 · 한 판 1분쯤</button>')
   +'<div class="paper"><h2>'+lv+' 한 판씩 · 단어 '+nW+' · 문법 '+nG+'</h2><div style="font-size:13px">한 판 = 단어(또는 문형) 하나 + 예문 하나<br>듣기 → 연습 → 확인 2문제 → 박에 맞춰 말하기 · 10판마다 세트 복습</div>'+levelBar(lv)
   +'<div class="sets">'+vis.map(i=>{const s=S[i],p=s.filter(id=>ST.pass[id]).length;return '<button data-i="'+i+'" class="'+(i===cur?'now':'')+'">세트 '+(i+1)+(ST.setDone&&ST.setDone[lv+i]?' 🎉':'')+'<br>'+lab(s)+'<br><small class="dots">'+s.map(id=>ST.deep[id]?'●':ST.pass[id]?'◐':'○').join('')+' '+p+'/'+s.length+'</small></button>'}).join('')+'</div>'
   +(S.length>vis.length||SHOWALL?'<button class="btn" id="hAll" style="width:100%;margin-top:8px;background:rgba(0,0,0,.08);color:var(--ink)">'+(SHOWALL?'가까운 세트만':'세트 '+S.length+'개 모두 보기')+'</button>':'')+'</div>'
-  +'<p class="note">시제품: 소리는 합성 목소리 · 진행은 이 브라우저에만 저장. 이어폰을 끼면 더 잘 들려요.</p>';
+  +(SPLIT?'<p class="note" style="color:var(--gold)">B안 · 나눠 반복: 오늘은 박 2바퀴 · 빈 박 채우기는 다음 날 첫 화면에서</p>':'')+'<p class="note">시제품: 소리는 합성 목소리 · 진행은 이 브라우저에만 저장. 이어폰을 끼면 더 잘 들려요.</p>';
  $('cvHome').classList.add('on');$('cvHome').scrollTop=0;
  $('cvHome').querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ST.lv=b.dataset.l;SHOWALL=false;save();$('tLv').textContent=ST.lv;home()});
  $('cvHome').querySelectorAll('.sets button').forEach(b=>b.onclick=async()=>{await audio();openSet(+b.dataset.i)});
@@ -288,6 +296,7 @@ async function audio(){AC=AC||new AudioContext();await AC.resume()}
 // 세트 열기: 통과 못 한 판부터 · 다 통과했으면 바로 세트 복습
 function openSet(i){SETI=i;SET=SETS[ST.lv][i];POS=SET.findIndex(id=>!ST.pass[id]);$('cvHome').classList.remove('on');
  if(POS<0){POS=0;toast('이 세트는 다 통과했어요 · 세트 복습',1800);review();return}LAST=POS>0?SET[POS-1]:null;play(SET[POS])}
+if(SPLIT)$('tLv').insertAdjacentHTML('afterend','<span id="tB" style="font-size:10px;color:var(--ink);background:var(--gold);border-radius:6px;padding:1px 5px;align-self:center">B안 · 나눠 반복</span>');
 $('tLv').textContent=ST.lv;$('tSaid').textContent='입으로 '+ST.said+'번';
 boot().then(home).catch(e=>{$('cvHome').innerHTML='<div class="paper">자료를 못 받았어요 · 새로 고쳐 주세요</div>'});
 </script></body></html>

@@ -149,6 +149,18 @@ details.sc summary{font-size:13px;margin:12px 0 0;color:var(--psub);cursor:point
 #topL{align-items:center}
 #mic{height:30px;border-radius:15px;background:var(--panel);font-size:12px;padding:0 10px;color:var(--sub)}
 #mic.on{background:var(--go);color:#fff}
+/* B안 · 돌아오기(?b=return) — 빠진 날 → 「지난번 것부터 1분」 → 빠진 날을 ↩ 돌아온 날 도장으로 채움 */
+#bTag{display:block;width:max-content;margin:4px 0 0 auto;font-size:10px;color:var(--ink);background:var(--sky);border-radius:8px;padding:1px 6px;white-space:nowrap}
+.week{margin:8px 0;font-size:13px}.week .wkr{display:flex;gap:4px;margin:6px 0 2px}
+.week .wk{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--psub)}
+.week .wk i{width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;border-radius:50%;border:2px solid var(--edge)}
+.week .wk.did i{background:var(--seal);border-color:var(--seal);color:#fff}
+.week .wk.bk i{border-radius:7px;border:2px dashed var(--seal);color:var(--seal);background:rgba(200,71,58,.08);transform:rotate(-8deg)}
+.week .wk.bk.new i{animation:land .45s cubic-bezier(.55,0,.9,.45) both}
+.week .wk.miss i{border:2px dotted var(--rule)}
+.week .wk.now small{color:var(--ink)}.week .wk.now i{box-shadow:0 0 0 3px rgba(242,201,76,.8)}
+.cbx{background:rgba(200,71,58,.08);border:2px dashed var(--seal);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.5;margin-bottom:8px;color:var(--ink)}
+.cal .tag.bk{border:2px dashed var(--seal);color:var(--seal);background:transparent}
 </style></head>
 <body>
 <div id="app">
@@ -190,7 +202,8 @@ const sceneKs=()=>curScene().ks;
 let D={};   // K → {e(곡 자료), buf, clerk, me}
 
 // ── 진행 dkbeat.lab.flow ──────────────────────────────────────────
-const KEY='dkbeat.lab.flow2';
+const BMODE=new URLSearchParams(location.search).get('b')==='return';   // B안 · 돌아오기(기록도 따로)
+const KEY=BMODE?'dkbeat.lab.flow2b':'dkbeat.lab.flow2';
 let ST=LS.get(KEY,null);
 function fresh(){return {v:1,day:1,L:{},chk:{},redo:{},said:0}}
 if(!ST||ST.v!==1)ST=fresh();
@@ -334,11 +347,12 @@ function scoreSeg(){const s=RUN.seg;if(s){TAPS.all+=s.hits.length;TAPS.ok+=RUN.h
 function pickText(list,right){return new Promise(r=>{$('opts').innerHTML=shuffle(list).map(x=>'<button>'+esc(x)+'</button>').join('');let done=false;
  $('opts').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{if(done)return;done=true;const g=bt.textContent===right;bt.classList.add(g?'ok':'ng');
   if(!g)[...$('opts').querySelectorAll('button')].find(b=>b.textContent===right).classList.add('ok');setTimeout(()=>r(g),1100)})})}
-async function morning(list){const res={};ST.miss=ST.miss||{};
+// rec = B안 「지난번 것부터 1분」: 같은 부품 · 오늘 확인할 차례인 문장만 확인 기록(아니면 기록 없이 다시 보기만)
+async function morning(list,rec){const res={};ST.miss=ST.miss||{};
  $('path').style.visibility='hidden';
- for(let qi=0;qi<list.length;qi++){const k=list[qi],ago=ST.day-ST.L[k],L=LRN[k],sc=sceneOf(k);
+ for(let qi=0;qi<list.length;qi++){const k=list[qi],ago=ST.day-ST.L[k],L=LRN[k],sc=sceneOf(k),rd=!rec||dueOn(k,ST.day);
   // 어느 장면 · 누구 말인지 늘 보임(앞 장면 확인이 끼어들어도)
-  const nm=(list.length>1?'확인 '+(qi+1)+'/'+list.length+' · ':'')+'📍 '+(ROLE[k]||'상대')+' · '+(ago===1?'어제':ago===2?'그저께':ago+'일 전');
+  const nm=(rec?'↩ 지난번 것부터 '+(qi+1)+'/'+list.length+' · ':list.length>1?'확인 '+(qi+1)+'/'+list.length+' · ':'')+'📍 '+(ROLE[k]||'상대')+' · '+(ago===1?'어제':ago===2?'그저께':ago+'일 전');
   $('scene').textContent=sc.name;
   setBub('C',D[k].clerk,'ear');setBub('M',null);$('bM').classList.add('earOnly');$('bM').querySelector('.ear').textContent='💭';hand('opts');$('opts').innerHTML='';
   cue(nm+' · ①','상대 말을 듣고, 들은 말을 골라요');talk('C');pathOff();
@@ -359,8 +373,8 @@ async function morning(list){const res={};ST.miss=ST.miss||{};
   setBub('M',D[k].me,'all');talk('M');
   const ok=okEar&&okAns;
   cue(ok?'✔ 아직 남아 있어요':okEar?'묻는 말은 알아들었어요':okAns?'대답은 기억해요':'다시 붙잡을게요',ok?'원어민 대답으로 맞춰 봐요':'놓친 쪽만 오늘 짧게 다시 해요');
-  await playClip(k,'me');res[k]=ok?1:-1;ST.miss[k]=ok?null:(!okEar&&!okAns?'both':!okEar?'ear':'ans');(ST.chk[k]=ST.chk[k]||{})[ST.day]=res[k];
-  if(!ok)ST.redo[k]=ST.day;
+  await playClip(k,'me');if(rd||!ok){res[k]=ok?1:-1;ST.miss[k]=ok?null:(!okEar&&!okAns?'both':!okEar?'ear':'ans');(ST.chk[k]=ST.chk[k]||{})[ST.day]=res[k];
+  if(!ok)ST.redo[k]=ST.day}
   // 이 확인으로 장면이 졸업하면 그 자리에서 도장
   for(const g of markGrad()){cue('📍 「'+g.name+'」 졸업','문장 '+g.ks.length+'개 모두 할 수 있는 말');toast('🎓 '+g.name+' 졸업 · '+g.ks.length+'문장 모두 할 수 있는 말',2600);await sleep(2200)}
   save();await sleep(500)}
@@ -474,9 +488,41 @@ async function learn(k,again){if(again)return relearn(k);const L=LRN[k],d=D[k];p
 
 // ── 하루 전체 ─────────────────────────────────────────────────────
 // 오늘 할 일 띠: 그날 실제로 하는 일만(확인 · 오늘 말 또는 놓친 말 · 곡 · 장면 잇기)
-function planSteps(o){const s=[];if(o.due)s.push('배운 말 확인');if(o.k)s.push(o.again?'놓친 말 다시':'오늘 말 익히기');if(o.k&&!o.again)s.push('곡');if(o.scene)s.push('장면 잇기');return s}
+function planSteps(o){const s=[];if(o.back)s.push(cbName(o.back));if(o.due)s.push('배운 말 확인');if(o.k)s.push(o.again?'놓친 말 다시':'오늘 말 익히기');if(o.k&&!o.again)s.push('곡');if(o.scene)s.push('장면 잇기');return s}
 function planHtml(steps,now){return '<div class="plan">'+steps.map((x,i)=>'<span class="'+(i<now?'done':i===now?'on':'')+'">'+(i<now?'✓ ':(i+1)+' ')+x+'</span>').join('<i>→</i>')+'</div>'}
 const willKnow=k=>(k?sceneOf(k):curScene()).ks.filter(x=>learned(x)||x===k).length>=2;
+// ── B안 · 돌아오기 ────────────────────────────────────────────────
+//  ST.act[날] = 그날 들어와 끝낸 날 · ST.back[빠진 날] = 돌아와 1분 판을 한 날
+const didDay=d=>!!(ST.act||{})[d]||ORDER.some(k=>ST.L[k]===d||(ST.chk[k]||{})[d]!=null);
+function lastAct(){let m=0;for(let d=ST.day-1;d>0;d--)if(didDay(d)||(ST.back||{})[d]){m=d;break}return m}
+// 마지막으로 한 날과 오늘 사이 빠진 날(많아야 최근 7일)
+function missed(){const la=lastAct(),a=[];if(!la)return a;for(let d=Math.max(la+1,ST.day-7);d<ST.day;d++)a.push(d);return a}
+const cameBack=()=>Object.values(ST.back||{}).includes(ST.day);
+// 되살리기는 한 주(7일 칸)에 한 번까지 · 판 이름의 시간은 문장 수(1개 약 20초 · 3개 약 1분)
+const wkOf=d=>Math.floor((d-1)/7);
+const canRevive=()=>!Object.values(ST.back||{}).some(r=>wkOf(r)===wkOf(ST.day));
+const cbName=n=>'지난번 것부터 '+(n>=3?'1분':n*20+'초');
+// 마지막으로 배운 문장 = 빠진 날 수만큼(많아야 3개 · 배운 순서대로)
+const cbList=()=>ORDER.filter(learned).sort((a,b)=>ST.L[b]-ST.L[a]||ORDER.indexOf(b)-ORDER.indexOf(a)).slice(0,Math.min(3,missed().length)).reverse();
+// 이번 주(1~7일차 · 8~14일차 …) 7칸: ✓ 한 날 · ↩ 돌아온 날 · 빈 점선 = 빠진 날
+function weekHtml(fresh){const w0=Math.floor((ST.day-1)/7)*7+1;let n=0,nb=0,gap=0,j=0;const cells=[];
+ for(let d=w0;d<w0+7;d++){const did=didDay(d),bk=!did&&(ST.back||{})[d];if(did)n++;else if(bk)nb++;else if(d<ST.day)gap++;const nw=bk&&fresh&&fresh.includes(d);
+  cells.push('<span class="wk'+(did?' did':bk?' bk':d<ST.day?' miss':'')+(nw?' new':'')+(d===ST.day?' now':'')+'"><i'+(nw?' style="animation-delay:'+(.25+.3*j++)+'s"':'')+'>'+(did?'✓':bk?'↩':'')+'</i><small>'+(d===ST.day?'오늘':d+'일')+'</small></span>')}
+ return '<div class="week"><div>이번 주 <b>'+n+'일</b>'+(nb?' · '+(gap?'':'끊김 없음 ')+'↩'+nb:'')+' <small style="color:var(--psub)">('+w0+'~'+(w0+6)+'일차)</small></div><div class="wkr">'+cells.join('')+'</div>'
+  +'<div style="font-size:11px;color:var(--psub)">✓ 한 날 · ↩ 돌아온 날 · 점선 = 빠진 날</div></div>'}
+// 「지난번 것부터 1분」: 아침 확인 부품 그대로 → 빠진 날을 돌아온 날로 채움 → 「돌아왔어요」 → 오늘 흐름
+async function comeback(){const miss=missed(),ks=cbList(),T0=Date.now();if(!miss.length||!ks.length||!canRevive())return null;
+ await bufs(ks);toast('↩ '+cbName(ks.length),1800);
+ const res=await morning(ks,true);
+ ST.back=ST.back||{};for(const d of miss)ST.back[d]=ST.day;(ST.cbn=ST.cbn||{})[ST.day]=ks.length;const ng=ks.filter(k=>ST.redo[k]===ST.day).length;(ST.act=ST.act||{})[ST.day]=1;save();
+ window.CB_SEC=Math.round((Date.now()-T0)/1000);
+ await new Promise(r=>{const cv=$('cvEnd');hand('none');cue('','');setBub('C',null);setBub('M',null);
+  cv.innerHTML='<div class="paper" style="text-align:center"><h2>'+cbName(ks.length)+' · 끝</h2><div class="big">돌아왔어요</div>'
+   +'<div style="font-size:14px;margin:6px 0">빠진 '+miss.length+'일이 ↩ 돌아온 날로 이어졌어요 · 세는 날은 실제로 한 날만</div>'+(ng?'<div style="font-size:13px;color:var(--seal)">놓친 문장 '+ng+'개는 오늘 다시 익혀요</div>':'')+weekHtml(miss)+'</div>'
+   +'<button class="go" id="cbGo">▶ 오늘 흐름으로</button>';cv.classList.add('on');
+  $('cbGo').onclick=()=>{cv.classList.remove('on');r()}});
+ return res}
+const cbFirst=()=>BMODE&&missed().length&&canRevive()?comeback():null;
 // 단계 사이 가벼운 넘김 카드
 function stepCard(steps,now,title,body,btn){return new Promise(r=>{const cv=$('cvEnd');
  hand('none');cue('','');setBub('C',null);setBub('M',null);
@@ -491,10 +537,11 @@ function bridge(res,k,steps){const ks=Object.keys(res),okN=ks.filter(x=>res[x]==
   +'<div class="note" style="color:var(--psub)">'+(again?'놓친 쪽만 듣고 말한 뒤 주고받기 2번':'상대가 하는 말부터 반주 없이 천천히 · 2분쯤')+'</div>';
  return stepCard(steps,steps.indexOf(again?'놓친 말 다시':'오늘 말 익히기'),title,body,again?'▶ 놓친 말 다시':'▶ 오늘 말 익히기')}
 // onlyChk = 오래 빠졌다 돌아온 날 「확인만」(놓친 말 다시는 그대로 · 새 말은 내일)
-async function runDay(onlyChk){dayUI();repsUI();
- const due=dueToday();let res=null;
- if(due.length){toast('배운 말부터 볼게요');res=await morning(due);}
- const k=onlyChk?(ORDER.find(x=>ST.redo[x]===ST.day)||null):todayNew(),again=!!k&&learned(k),steps=planSteps({due:due.length>0,k,again,scene:willKnow(k)});
+// pre = B안 「지난번 것부터 1분」에서 이미 확인한 결과(있으면 다리 카드에 함께 보임)
+async function runDay(onlyChk,pre){dayUI();repsUI();
+ const due=dueToday();let res=pre&&Object.keys(pre).length?pre:null;
+ if(due.length){toast('배운 말부터 볼게요');const r=await morning(due);res=res?Object.assign(res,r):r;}
+ const k=onlyChk?(ORDER.find(x=>ST.redo[x]===ST.day)||null):todayNew(),again=!!k&&learned(k),steps=planSteps({back:BMODE&&cameBack()?((ST.cbn||{})[ST.day]||1):0,due:due.length>0,k,again,scene:willKnow(k)});
  if(k){
   if(res)await bridge(res,k,steps);else{cue('오늘 새 말','');toast('오늘의 새 말',2200);await sleep(1400)}
   await learn(k,again);if(!again){await coachSong();await runSong(k)}ST.L[k]=ST.day;if(ST.miss)ST.miss[k]=null;save();}
@@ -510,7 +557,7 @@ function dotsOld(k){const L=ST.L[k],c=ST.chk[k]||{},D0=ST.day;if(L==null)return 
  const st=v=>v===1?'f':v===-1?'':'';const n=(d)=>D0===d?' n':'';
  return '<div class="dt"><em style="margin-left:0">배운 날</em><i class="f"></i><i class="f"></i><i class="'+(c.eve&&c.eve===L?'f':'')+(D0===L&&!(c.eve===L)?' n':'')+'"></i>'
   +'<em>내일</em><i class="'+st(c[L+1])+n(L+1)+'"></i><em>사흘째</em><i class="'+st(c[L+2])+n(L+2)+'"></i><em>7일</em><i class="'+n(L+7)+'"></i><em>30일</em><i></i></div>'}
-function showEnd(newK){const cv=$('cvEnd');hand('none');cue('','');setBub('C',null);setBub('M',null);
+function showEnd(newK){const cv=$('cvEnd');hand('none');cue('','');setBub('C',null);setBub('M',null);if(BMODE){(ST.act=ST.act||{})[ST.day]=1;save()}
  const SC=newK?sceneOf(newK):curScene(),SK=SC.ks,redo=newK&&(ST.chk[newK]||{})[ST.day]===-1;
  const chkd=ORDER.filter(k=>(ST.chk[k]||{})[ST.day]===1);
  // 오늘 졸업한 장면 · 30문장 완주(마지막 새 말을 배운 날)
@@ -523,7 +570,7 @@ function showEnd(newK){const cv=$('cvEnd');hand('none');cue('','');setBub('C',nu
  cv.innerHTML='<div class="paper"><h2>말 수첩 · '+SC.name+' · '+ST.day+'일차</h2>'+top
   +(newK?'<div style="font-size:13px;color:var(--psub)">'+(redo?'다시 붙잡은 문장':'오늘 남은 문장')+'</div><div class="big">'+jpc(newK)+'</div>'
    :'<div style="font-size:13px;color:var(--psub)">오늘 다시 꺼낸 말 '+chkd.length+'개</div>'+(chkd.length?chkd.map(k=>'<div style="font-size:16px;margin:2px 0">'+jpc(k)+' <small style="color:var(--psub);white-space:nowrap">'+esc(sceneOf(k).name)+'</small></div>').join(''):'<div class="big">새 말 없이 끝</div>'))
-  +'<div style="font-size:13px;color:var(--psub);margin:6px 0 4px">입으로 말한 수 '+ST.said+'번 · 지금 장면 '+SK.filter(learned).length+' / '+SK.length+'문장'+(allDeep?' · <b style="color:var(--seal)">장면 졸업 준비 끝</b>':'')+'</div>'+rows+'</div>'
+  +'<div style="font-size:13px;color:var(--psub);margin:6px 0 4px">입으로 말한 수 '+ST.said+'번 · 지금 장면 '+SK.filter(learned).length+' / '+SK.length+'문장'+(allDeep?' · <b style="color:var(--seal)">장면 졸업 준비 끝</b>':'')+'</div>'+(BMODE?weekHtml():'')+rows+'</div>'
   +(newK&&!redo&&!(ST.chk[newK]||{}).eve?'<button class="btn" id="eve">🔔 저녁 1분 · 오늘 문장 다시 듣기</button>':'')
   +'<button class="go" id="done">✓ 오늘은 여기까지</button>'
   +'<p class="note">점: 배운 날 · 다음 날 · 그다음 날 · 7일 · 30일에 다시 물어요. 다음 날·그다음 날을 맞히면 「할 수 있는 말」. 하루 빠져도 다음에 들어온 날 물어요.</p>';
@@ -545,9 +592,11 @@ function dayDone(newK,nextDue){const cv=$('cvEnd');setBub('C',null);setBub('M',n
   +(tmNew?'· 새 말 1개 ('+(newK&&sceneOf(tmNew)!==sceneOf(newK)?'새 장면 「'+sceneOf(tmNew).name+'」':sceneOf(tmNew).name+' 다음 문장')+')':'· 배운 말로 장면 처음부터 끝까지 주고받기'+(nextDue?'':((()=>{for(let d=ST.day+2;d<ST.day+40;d++)if(ORDER.some(k=>dueOn(k,d)))return '<br>· 다음 확인은 '+d+'일차';return ''})())))+'</div></div>'
   +'<p class="note" style="text-align:center">실제 앱에서는 여기서 끝나고, 내일 정한 시각에 알림이 와요.</p>'
   +'<div style="display:flex;gap:8px"><button class="btn" id="again" style="flex:1">오늘 다시</button><button class="btn" id="reset" style="flex:1">1일차부터</button></div>'
-  +'<button class="btn" id="skip" style="width:100%;background:transparent;border:2px dashed var(--panel2);color:var(--sub)">⏭ 시제품 전용 · 하루 건너뛰어 '+(ST.day+1)+'일차 보기</button>';
+  +'<button class="btn" id="skip" style="width:100%;background:transparent;border:2px dashed var(--panel2);color:var(--sub)">⏭ 시제품 전용 · 하루 건너뛰어 '+(ST.day+1)+'일차 보기</button>'
+  +(BMODE?'<button class="btn" id="skip3" style="width:100%;margin-top:8px;background:transparent;border:2px dashed var(--panel2);color:var(--sub)">⏭ 시제품 전용 · 사흘 빠지고 '+(ST.day+4)+'일차 보기</button>':'');
  cv.classList.add('on');
  $('skip').onclick=()=>{ST.day++;save();cv.classList.remove('on');dayUI();startCard();$('cvStart').classList.add('on')};
+ if(BMODE)$('skip3').onclick=()=>{ST.day+=4;save();cv.classList.remove('on');dayUI();startCard();$('cvStart').classList.add('on')};
  $('again').onclick=()=>{cv.classList.remove('on');runDay()};
  $('reset').onclick=()=>{ST=fresh();save();cv.classList.remove('on');dayUI();repsUI();startCard();$('cvStart').classList.add('on')}}
 
@@ -555,19 +604,27 @@ function dayDone(newK,nextDue){const cv=$('cvEnd');setBub('C',null);setBub('M',n
 let MODE=({one:'one',day:'day',days:'days'})[new URLSearchParams(location.search).get('m')]||'day';
 async function ensureAudio(btn){if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent='소리 받는 중…'}AC=AC||new AudioContext();await AC.resume();
  try{if(!ORDER.length)await boot();return true}catch(e){if(btn){btn.textContent='소리를 못 받았어요 · 다시';btn.disabled=false}return false}}
-function dayCard(){const k0=todayNew(),again=!!k0&&learned(k0),due=dueToday().length,more=dueAll()-due,cs=curScene(),ls=lastSeen(),away=ls?ST.day-ls:0,allIn=ORDER.every(learned);
+function dayCard(){const ms=BMODE?missed():[],cr=ms.length&&canRevive(),cbk=cr?cbList():[];
+ const k0=todayNew(),again=!!k0&&learned(k0),dueT=dueToday(),due=dueT.filter(k=>!cbk.includes(k)).length,more=dueAll()-dueT.length,cs=curScene(),ls=lastSeen(),away=ls?ST.day-ls:0,allIn=ORDER.every(learned);
  const sc=k0&&sceneOf(k0),si=sc?SCN.indexOf(sc):-1,prev=si>0?SCN[si-1]:null,newSc=k0&&!again&&sc.ks[0]===k0&&prev&&prev.ks.every(learned);
- const scn=willKnow(k0),sec=due*12+(k0?(again?60:150):0)+(scn?30:0),min=Math.max(1,Math.round(sec/60));
- return '<div class="paper"><h2>'+(allIn?'N5 장면 '+SCN.length+'개 · '+ORDER.length+'문장 다 배웠어요 · 이제 확인으로 굳혀요':'30일 뒤: 편의점·식당·역에서 원어민 속도로 주고받기')+'</h2><div style="font-size:13px;color:var(--psub)">지금 장면 · '+cs.name+' ('+(SCN.indexOf(cs)+1)+' / '+SCN.length+')</div>'
+ const scn=willKnow(k0),sec=cbk.length*20+due*12+(k0?(again?60:150):0)+(scn?30:0),min=Math.max(1,Math.round(sec/60));
+ const bigH='<div class="big" style="margin:8px 0">'+(ST.day===1?'1일차 · 오늘의 한 마디':away>=2?ST.day+'일차 · '+away+'일 만이에요, 반가워요':ST.day+'일차 아침 · 하루가 지났어요')+'</div>';
+ return '<div class="paper">'
+ // B안: 맨 앞에 「N일 만이에요」 → 되살리기 상자(한 주에 한 번) → 이번 주 7칸
+ +(BMODE?bigH:'')
+ +(cbk.length?'<div class="cbx">↩ <b>'+cbName(cbk.length)+'</b> · 마지막에 배운 문장 '+cbk.length+'개를 다시 꺼내요<br>끝내면 빠진 '+ms.length+'일이 「돌아온 날」로 이어져요</div>'
+  :ms.length&&BMODE?'<div class="cbx" style="border-style:dotted;color:var(--psub)">이번 주 되살리기를 이미 썼어요 · 빠진 '+ms.length+'일은 빈칸으로 남아요</div>':'')
+ +(BMODE?weekHtml():'')
+ +'<h2>'+(allIn?'N5 장면 '+SCN.length+'개 · '+ORDER.length+'문장 다 배웠어요 · 이제 확인으로 굳혀요':'30일 뒤: 편의점·식당·역에서 원어민 속도로 주고받기')+'</h2><div style="font-size:13px;color:var(--psub)">지금 장면 · '+cs.name+' ('+(SCN.indexOf(cs)+1)+' / '+SCN.length+')</div>'
  +(k0&&!again&&k0===ORDER[ORDER.length-1]?'<div style="font-size:14px;color:var(--seal);margin:6px 0 0">🎉 오늘이 N5 마지막 새 말 ('+ORDER.length+' / '+ORDER.length+')</div>':'')
  +(newSc?'<div style="font-size:14px;color:var(--seal);margin:6px 0 0">「'+esc(prev.name)+'」 '+prev.ks.length+'문장 다 배웠어요 → 오늘부터 새 장면 「'+esc(sc.name)+'」</div>':'')
- +'<div class="big" style="margin:8px 0">'+(ST.day===1?'1일차 · 오늘의 한 마디':away>=2?ST.day+'일차 · '+away+'일 만이에요, 반가워요':ST.day+'일차 아침 · 하루가 지났어요')+'</div>'
- +'<div style="font-size:14px;margin-bottom:4px">오늘 할 일 · '+min+'분쯤</div>'+planHtml(planSteps({due:due>0,k:k0,again,scene:scn}),-1)
+ +(BMODE?'':bigH)
+ +'<div style="font-size:14px;margin-bottom:4px">오늘 할 일 · '+min+'분쯤</div>'+planHtml(planSteps({back:cbk.length,due:due>0,k:k0,again,scene:scn}),-1)
  +(due?'<div style="font-size:13px;margin-bottom:6px">먼저 배운 문장 '+due+'개를 상대가 물어요 · 문장마다 10~20초'+(more>0?'<br>남은 확인 '+more+'개는 내일로 넘겨요(하루 많아야 '+CAP+'개)':'')+'</div>':'')
  +(k0&&!again?'<div class="note" style="color:var(--psub)">익히기: 반주 없이 상대 말 → 내 대답 → 주고받기, 내 속도로.<br>곡: 한 곡이 끝까지 이어져요 · 듣기 → 따라 하기 → 뜻 확인 → 조립·말하기</div>':'')+'</div>'
  // 이틀 넘게 빠졌다 온 날: 「확인만」을 시작 단추 위에
  +(away>=3&&due&&k0&&!again?'<button class="btn" id="goChk" style="width:100%;margin-bottom:8px">오늘은 확인만 · 1분쯤 (새 말은 내일)</button>':'')
- +'<button class="go" id="go">▶ 시작</button>'
+ +'<button class="go" id="go">'+(cbk.length?'▶ '+cbName(cbk.length):'▶ 시작')+'</button>'
  +'<p class="note">이어폰을 끼면 더 잘 들려요. 🎤 소리로를 켜면 말한 것도 셉니다(소리 세기만 · 저장 안 함).</p>'}
 
 // ① 한 판: 문장 하나 · 익히기 → 곡 → 결과 (날짜 기록은 건드리지 않음)
@@ -590,7 +647,9 @@ function calRows(){const rows={},doneToday=ORDER.some(k=>ST.L[k]===ST.day||(ST.c
  for(let d=ST.day+(doneToday?1:0);d<=90;d++){const due=dueCap(d,S);due.forEach(k=>(S.chk[k]=S.chk[k]||{})[d]=1);const nw=ORDER.find(k=>S.L[k]==null);if(nw)S.L[nw]=d;rows[d]={chk:due.map(k=>[k,0]),nw:nw?[nw]:[]}}
  return rows}
 function daysCard(){const R=calRows(),canSay=ORDER.filter(deep).length,fr=(ST.fr||{})[ST.day]||0,F=ST.focus||{from:9},cs=curScene();
- const row=d=>{const r=R[d];if(!r||(!r.chk.length&&!r.nw.length))return '<div class="r'+(d===ST.day?' now':'')+(r&&r.past?' past':'')+'"><b>'+d+'일차</b><span>'+(r&&r.past?'빠진 날':'확인 없음')+'</span></div>';
+ const row=d=>{const r=R[d];
+  if(BMODE&&r&&r.past&&!r.chk.length&&!r.nw.length&&!didDay(d)&&(ST.back||{})[d])return '<div class="r past"><b>'+d+'일차</b><span><span class="tag bk">↩ 돌아온 날</span><small>'+ST.back[d]+'일차에 1분</small></span></div>';
+  if(!r||(!r.chk.length&&!r.nw.length))return '<div class="r'+(d===ST.day?' now':'')+(r&&r.past?' past':'')+'"><b>'+d+'일차</b><span>'+(r&&r.past?'빠진 날':'확인 없음')+(BMODE&&r&&r.past&&canRevive()&&missed().includes(d)?' <small style="color:var(--seal)">· 오늘 하루 탭에서 '+cbName(Math.min(3,missed().length)).replace('지난번 것부터 ','')+'이면 ↩</small>':'')+'</span></div>';
   return '<div class="r'+(d===ST.day?' now':'')+(r.past?' past':'')+'"><b>'+d+'일차'+(d===ST.day?'<br><small>오늘</small>':'')+'</b><span>'
    +r.nw.map(k=>'<span class="tag nw" data-k="'+k+'">새 말 '+tagOf(k)+'</span>').join('')
    +r.chk.map(([k,v])=>'<span class="tag'+(v===1?' ok':v===-1?' ng':'')+'" data-k="'+k+'">확인 '+tagOf(k)+(v===1?' ✔':v===-1?' · 다시 익힘':'')+'</span>').join('')+'</span></div>'};
@@ -599,6 +658,7 @@ function daysCard(){const R=calRows(),canSay=ORDER.filter(deep).length,fr=(ST.fr
  // 장면 진도: ○ 아직 · ◐ 배움(연한 도장) · ● 할 수 있는 말
  const prog=SCN.map((sc,si)=>'<div class="r'+(sc===cs?' now':'')+'"><b style="width:auto;min-width:22px">'+cn(si)+'</b><span style="flex:1">'+esc(sc.name)+'</span><span style="letter-spacing:2px">'+sc.ks.map(k=>deep(k)?'●':learned(k)?'◐':'○').join('')+((ST.grad||{})[sc.id]?' 🎓':'')+'</span></div>').join('');
  return '<div class="paper"><h2>③ 며칠 · N5 장면 '+SCN.length+'개 · 문장 '+ORDER.length+'개</h2>'
+  +(BMODE?weekHtml():'')
   +'<div class="cyc"><span>배운 날 · 익히기+곡+장면</span><i>→</i><span>다음 날</span><i>→</i><span>그다음 날</span><i>→</i><span>7일</span><i>→</i><span>30일</span></div>'
   +'<div style="font-size:13px">다음 날·그다음 날 다시 맞히면 <b>「할 수 있는 말」</b> · 지금 '+canSay+' / '+ORDER.length+' · 하루 빠져도 다음에 들어온 날 물어요</div>'
   +'<div class="cal">'+prog+'</div><div style="font-size:12px;color:var(--psub);margin-top:4px">○ 아직 · ◐ 배움 · ● 할 수 있는 말 · 장면 하나가 다 ●이면 🎓 장면 졸업 · 날짜 꼬리표를 누르면 뜻</div></div>'
@@ -621,12 +681,13 @@ function startCard(){cue('','');setBub('C',null);setBub('M',null);$('wC').classL
  const tabs='<div class="tabs">'+[['one','① 한 판'],['day','② 하루'],['days','③ 며칠']].map(([m,t])=>'<button data-m="'+m+'" class="'+(MODE===m?'on':'')+'">'+t+'</button>').join('')+'</div>';
  $('cvStart').classList.toggle('top',MODE==='days');
  $('cvStart').innerHTML=tabs+(MODE==='one'?oneCard():MODE==='days'?daysCard():dayCard());
- $('cvStart').querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{MODE=b.dataset.m;history.replaceState(null,'','?m='+MODE);startCard()});
- if(MODE==='day')$('go').onclick=async()=>{if(!await ensureAudio($('go')))return;$('cvStart').classList.remove('on');runDay()};
- if(MODE==='day'&&$('goChk'))$('goChk').onclick=async()=>{if(!await ensureAudio($('goChk')))return;$('cvStart').classList.remove('on');runDay(true)};
+ $('cvStart').querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{MODE=b.dataset.m;history.replaceState(null,'','?m='+MODE+(BMODE?'&b=return':''));startCard()});
+ if(MODE==='day')$('go').onclick=async()=>{if(!await ensureAudio($('go')))return;$('cvStart').classList.remove('on');runDay(undefined,await cbFirst())};
+ if(MODE==='day'&&$('goChk'))$('goChk').onclick=async()=>{if(!await ensureAudio($('goChk')))return;$('cvStart').classList.remove('on');runDay(true,await cbFirst())};
  if(MODE==='days')$('cvStart').querySelectorAll('.tag[data-k]').forEach(t=>t.onclick=()=>{const k=t.dataset.k;toast(tagOf(k)+' · '+(D[k].clerk.ko_short||ko0(D[k].clerk.ko))+' → '+(D[k].me.ko_short||ko0(D[k].me.ko)),2600)});
  if(MODE==='one')$('cvStart').querySelectorAll('.pick button').forEach(b=>b.onclick=async()=>{if(!await ensureAudio(b))return;$('cvStart').classList.remove('on');runOne(b.dataset.k)});
  if(MODE==='days')$('fGo').onclick=async()=>{if(!await ensureAudio($('fGo')))return;$('cvStart').classList.remove('on');runFocus()}}
+if(BMODE)$('topL').insertAdjacentHTML('afterend','<span id="bTag">B안 · 돌아오기</span>');
 hand('pad');$('padT').textContent='';repsUI();boot().then(()=>{dayUI();startCard()}).catch(e=>{$('cvStart').innerHTML='<div class="paper">자료를 못 받았어요 · 새로 고쳐 주세요</div>'});
 </script>
 </body></html>
