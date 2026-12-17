@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>도카도카 비트 · 시제품 시험장</title>
+<link href="../fonts/dotgothic16.css" rel="stylesheet">
+<style>
+/* 시제품 시험장(12-17 · 시험장 세션). 사용자 「기존에 만든 시제품들을 모두 가져와서 시제품만 모아서 테스트할 수 있는 테스트배드 ·
+   메인화면에 다양한 테스트버전을 선택할 수 있는 메뉴 · 한판 a 타입, 한판 b 타입, 매일 a 타입, 매일 b 타입 등등」.
+   시제품 파일은 고치지 않고 주소로만 연다. 「처음부터」는 그 시제품만 쓰는 기록 칸만 지운다(소리 맞추기·홈 반복 수·표현 기억은 그대로).
+   새 시제품이 생기면 아래 LIST 에 한 줄 더한다. */
+:root{--night:#1d1624;--panel:#3a2e42;--panel2:#4a3b52;--text:#fff4e0;--sub:#cbb8d6;--dim:#8f8299;
+ --paper:#f3e4c4;--ink:#2b1d2e;--psub:#5a4436;--seal:#c8473a;--gold:#f2c94c;--go:#3f7a4a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--night);color:var(--text);font-family:"DotGothic16",system-ui,sans-serif}
+#app{max-width:480px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:22px}#lead{font-size:13px;color:var(--sub);margin:4px 0 10px;line-height:1.5}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;background:var(--night);padding:6px 0 8px;z-index:2}
+#tabs button{font-family:inherit;border:0;border-radius:10px;background:var(--panel);color:var(--sub);font-size:13px;padding:7px 10px;cursor:pointer}
+#tabs button.on{background:var(--gold);color:var(--ink)}
+section{margin-top:14px}
+h2{font-size:17px;display:flex;align-items:baseline;gap:8px}h2 small{font-size:12px;color:var(--dim)}
+.card{display:flex;gap:10px;align-items:stretch;background:var(--paper);color:var(--ink);border-radius:14px;margin-top:8px;overflow:hidden}
+.card a{flex:1;display:flex;gap:10px;padding:12px;color:inherit;text-decoration:none;min-width:0}
+.tag{flex:none;width:44px;height:44px;border-radius:10px;background:var(--seal);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
+.tx{min-width:0}.nm{font-size:17px}.ds{font-size:13px;color:var(--psub);margin-top:3px;line-height:1.45}
+.mt{font-size:11px;color:var(--psub);margin-top:4px;opacity:.8}
+.rs{flex:none;width:58px;border:0;border-left:1px dashed #b89c6e;background:transparent;font-family:inherit;font-size:12px;color:var(--psub);cursor:pointer}
+.rs:active{background:#e6d3ad}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--go);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+#foot{margin-top:22px;font-size:12px;color:var(--dim);line-height:1.6}#foot a{color:var(--sub)}
+</style></head><body><div id="app">
+<h1>🧪 시제품 시험장</h1>
+<p id="lead">지금까지 만든 시제품을 모았어요. 묶음마다 A·B·C 를 골라 해 보고 견줘 보세요.<br>「처음부터」는 그 시제품 기록만 지워요.</p>
+<nav id="tabs"></nav>
+<div id="list"></div>
+<p id="foot">시제품은 본 게임과 따로 돌아요(홈·여정 기록은 그대로).<br><a href="../home.html">⌂ 본 게임 홈으로</a></p>
+</div><div id="toast"></div>
+<script>
+// 묶음 → 판. tag = 묶음 안 이름(A·B·C…) · key = 「처음부터」로 지울 기록 칸 앞머리(없으면 단추 없음)
+const LIST=[
+ {id:'one',nm:'한 판',sub:'1~2분 한 판 학습 흐름',items:[
+  {tag:'A',nm:'한 마디 판',url:'process.html?p=p1',d:'이야기 자리 → 배드민턴 → 대답 랠리·단어 → 조각 맞추기 → 마주 보기 → 도장',dt:'12-16',key:['dkbeat.lab.process']},
+  {tag:'B',nm:'장면 한 판',url:'flow.html?m=one',d:'한 장면·한 점원·한 곡 — 익히기(반주 없이) → 곡에서 주고받기',dt:'12-17',key:['dkbeat.lab.flow2']},
+  {tag:'C',nm:'단어·문법 한 판',url:'word.html',d:'N5~N1 단어 481판 + 문법 663판 · 듣기 → 연습 → 확인 2문제 → 박 3바퀴 · 세트 10판 + 복습',dt:'12-17',key:['dkbeat.lab.word1']},
+ ]},
+ {id:'day',nm:'매일',sub:'하루치 학습',items:[
+  {tag:'A',nm:'하루 시간 고르기',url:'process.html?p=p2',d:'5·10·20·30분 중 골라 하루 과정 — 붓 쓰기·배드민턴·랠리 배치',dt:'12-16',key:['dkbeat.lab.process']},
+  {tag:'B',nm:'하루 한 마디',url:'flow.html?m=day',d:'N5 30문장 · 하루 새 문장 하나 · 아침 확인 → 익히기 → 곡 → 「오늘은 여기까지」',dt:'12-17',key:['dkbeat.lab.flow2']},
+  {tag:'C',nm:'오늘의 장면(편의점)',url:'../proto/today.html',d:'편의점 말 6개를 하루 한 고리로 — 귀(박 맞추기)·대답 랠리·소리 내어 치기·심부름',dt:'12-12',key:['dkbeat.proto.today','dkbeat.errand.today']},
+ ]},
+ {id:'days',nm:'며칠',sub:'여러 날 이어 보기',items:[
+  {tag:'A',nm:'며칠 과정',url:'process.html?p=p3',d:'하루 과정이 여러 날 이어지는 모습',dt:'12-16',key:['dkbeat.lab.process']},
+  {tag:'B',nm:'달력 + 집중 2분',url:'flow.html?m=days',d:'며칠 달력 · 하루에 몰아 하고 싶으면 집중 2분 판',dt:'12-17',key:['dkbeat.lab.flow2']},
+ ]},
+ {id:'act',nm:'활동 하나',sub:'과정 안에 넣을 게임 활동',items:[
+  {tag:'A',nm:'대답 랠리',url:'../proto/answer.html',d:'상대 말(소리만) → 대답 후보 셋이 붙은 셔틀 중 맞는 걸 치기',dt:'12-16',key:['dkbeat.proto.answer']},
+  {tag:'B',nm:'심부름(편의점)',url:'../proto/errand.html',d:'점원 자리 · 손님 일본어 주문(소리만) → 물건 건네기',dt:'12-16',key:['dkbeat.errand.']},
+  {tag:'C',nm:'소리 내어 치기',url:'../proto/speak.html',d:'따라 하는 마디에서 탭 대신 마이크로 소리 내기(마이크 허락 필요)',dt:'12-16',key:['dkbeat.proto.speak']},
+  {tag:'D',nm:'이야기(에피소드)',url:'../episode.html',d:'컷 → 단어 → 다리 컷 → 노래로 잇는 이야기 한 편',dt:'12-09'},
+  {tag:'E',nm:'단어 게임',url:'../words.html',d:'낱말 만나기 카드(소리·읽기·뜻·한국 한자음) · 리듬 게임과 별개',dt:'12-09'},
+  {tag:'F',nm:'새 판 시험 v10',url:'../v10.html',d:'지루함 개선 1차 — 한 곡 4막',dt:'12-04'},
+ ]},
+ {id:'kanji',nm:'한자',sub:'천자문 · 한자 익히기',items:[
+  {tag:'A',nm:'한자 주문 확인',url:'../spell.html',d:'같은 소리 가려내기 · 뜻 판·쓰기 판',dt:'12-11'},
+  {tag:'B',nm:'음독 규칙 익히기',url:'../onyomi.html',d:'한국 음 → 일본 음독 받침 규칙 7판',dt:'12-10'},
+  {tag:'C',nm:'부수 익히기',url:'../bushu.html',d:'천자문에 많은 부수 20개를 5개씩 4판',dt:'12-09'},
+ ]},
+ {id:'lang',nm:'다른 언어',sub:'일본인·영어권용',items:[
+  {tag:'A',nm:'한국어 판(일본어 화면)',url:'../proto/ko.html',d:'한국어 6곡 · 한글 아래 가타카나 읽기 + 뜻',dt:'12-16',key:['dkbeat.koproto.']},
+  {tag:'B',nm:'한국어 판(영어 화면)',url:'../proto/ko.html?lang=en',d:'같은 판 · 화면 글과 읽기를 영어·로마자로',dt:'12-16',key:['dkbeat.koproto.']},
+  {tag:'C',nm:'다국어 샘플',url:'../ml.html',d:'일본어·영어·한국어 곡 견본',dt:'12-04'},
+ ]},
+ {id:'look',nm:'화면 시안',sub:'디자인·손맛 견본',items:[
+  {tag:'A',nm:'디자인 콘셉트 「말 수첩」',url:'concept.html',d:'단계 = 수첩 · 장 = 쪽 · 표현 = 도장',dt:'12-11'},
+  {tag:'B',nm:'여정 보여 주기 세 방법',url:'curri.html',d:'커리큘럼을 한 줄 길·장 간판 등으로 보여 주기',dt:'12-11'},
+  {tag:'C',nm:'일본어 글꼴 비교',url:'font_lab.html',d:'학습용 일본어 글꼴 견주기',dt:'12-17'},
+  {tag:'D',nm:'손맛 실험실',url:'feel_lab.html',d:'타격감·소리 맞추기 조율',dt:'12-11'},
+  {tag:'E',nm:'리듬 패턴 10개 듣기',url:'../try/rhythm/index.html',d:'반주 리듬 견본 10개',dt:'12-09'},
+ ]},
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur=new URLSearchParams(location.search).get('g')||'all';
+function draw(){
+ $('tabs').innerHTML=[{id:'all',nm:'전체'},...LIST].map(g=>`<button data-g="${g.id}" class="${g.id===cur?'on':''}">${esc(g.nm)}</button>`).join('');
+ $('list').innerHTML=LIST.filter(g=>cur==='all'||g.id===cur).map(g=>`<section><h2>${esc(g.nm)} <small>${esc(g.sub)}</small></h2>`+
+  g.items.map((it,i)=>`<div class="card"><a href="${esc(it.url)}"><span class="tag">${it.tag}</span><span class="tx">
+   <div class="nm">${esc(g.nm)} ${it.tag} · ${esc(it.nm)}</div><div class="ds">${esc(it.d)}</div><div class="mt">마지막 손봄 ${it.dt}</div></span></a>`+
+   (it.key?`<button class="rs" data-g="${g.id}" data-i="${i}">처음<br>부터</button>`:'')+`</div>`).join('')+`</section>`).join('');
+}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.g;history.replaceState(null,'',cur==='all'?location.pathname:'?g='+cur);draw()};
+$('list').onclick=e=>{const b=e.target.closest('.rs');if(!b)return;
+ const it=LIST.find(g=>g.id===b.dataset.g).items[+b.dataset.i];
+ if(!confirm(`「${it.nm}」 기록을 지우고 처음부터 할까요?`))return;
+ let n=0;for(const k of Object.keys(localStorage))if(it.key.some(p=>k.startsWith(p))){localStorage.removeItem(k);n++}
+ const t=$('toast');t.textContent=n?`기록 ${n}개를 지웠어요`:'지울 기록이 없어요';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)};
+draw();
+</script></body></html>
