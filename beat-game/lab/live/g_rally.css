@@ -3,7 +3,7 @@
    색: 보라 = 원어민 소리(물결 · 말하는 중인 덩어리 막대) · 연두 = 내가 칠 것(박 점 · 고리 · 칠 덩어리 막대) · 흰색 = 배울 글.
    글꼴: 도트(Galmuri)는 꼬리표 12 · 상태 글 24 · 판정 글 24 에만. 나머지는 Pretendard. 배울 글에는 말줄임 없음(줄바꿈). */
 .stage .ry{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;font-family:var(--ff);word-break:keep-all;
- --j1:var(--fJ1,32px);--k1:var(--fK1,24px);--j2:var(--fJ2,20px);--k2:var(--fK2,16px);--g:var(--fG,14px);--lane:110px}
+ --j1:var(--fJ1,32px);--k1:var(--fK1,24px);--j2:var(--fJ2,20px);--k2:var(--fK2,16px);--g:var(--fG,14px);--lane:120px}
 .stage .ry.n3,.stage .ry.f2{--j1:28px;--k1:22px}
 .stage .ry.n3.f2{--j1:26px;--k1:20px}
 .stage .ry.f1 .ryBub .br{display:none}
@@ -68,8 +68,26 @@
 .ryBand.m .ic::after{content:"";position:absolute;inset:8px;border-radius:50%;background:currentColor}
 
 /* ── 손 자리: 박 줄 = 한 마디(8분 여덟 칸). 큰 점 = 칠 음(빈 점 → 친 점) · 작은 점 = 그 밖의 박(지금 박이 밝아짐) · 고리가 닫히는 순간 = 칠 때 ── */
-.ryHand{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:0 16px;position:relative}
-.ryLane{display:flex;flex-direction:column;height:var(--lane)}
+.ryHand{flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding:12px 16px 14px;position:relative}
+/* 맨 위 작은 줄: 묶음 진행(4칸) · 이어 맞힘 */
+.ryTop{flex:none;height:16px;display:flex;align-items:center;justify-content:space-between}
+.ryBlk{display:flex;align-items:center;gap:5px}
+.ryBlk i{width:18px;height:4px;border-radius:2px;background:#ffffff1f}
+.ryBlk i.f{background:var(--sub)}
+.ryBlk i.now{background:var(--txt)}
+.ryBlk em{margin-left:4px;font:600 12px/1 var(--ff);font-style:normal;color:var(--sub)}
+.ryCombo{font:700 12px/1 var(--ffDot);color:var(--sub);white-space:nowrap}
+.ryMid{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center}
+/* 예고 줄: 「다음 마디 · 내 차례」(듣는 마디 끝 두 박은 연두) · 「이번엔 하나 더」 */
+.ryCue{flex:none;height:20px;margin-bottom:6px;font:700 14px/20px var(--ff);color:var(--sub);text-align:center;white-space:nowrap;transition:color .12s}
+.ryCue.soon{color:var(--me)}
+.ryLane{flex:none;display:flex;flex-direction:column;height:var(--lane)}
+/* 곡 끝 「한 번 더」 권하기(절반 아래일 때만) */
+.ry[data-view=ask] .ryLane,.ry[data-view=ask] .ryCue,.ry[data-view=ask] .ryTop{display:none}
+.ryAsk{display:flex;flex-direction:column;gap:10px}
+.ryAsk[hidden]{display:none}
+.ryAsk p{margin:0 0 6px;font:600 15px/1.45 var(--ff);color:var(--txt);text-align:center;text-wrap:balance}
+.ryAsk .btnSub{height:52px;background:none;color:var(--sub);font-size:15px}
 .ryTrk{flex:1;position:relative;min-height:0}
 .ryLbls{flex:none;display:flex;height:44px}
 .ryN,.ryTk{position:absolute;top:50%;width:0;height:0}
@@ -89,16 +107,21 @@
 .ryLane.pre .ryN b{box-shadow:inset 0 0 0 3px #4a4a5c}
 .ryLane.pre .ryLbl{border-top-color:#4a4a5c;color:var(--sub)}
 .ryLane.pre .ryLbl.rest{border-top-color:transparent}
+/* 「글 없이」 마디: 박 줄의 한글 읽기도 가림(줄만 남김) */
+.stage .ry.hide .ryLbl{color:transparent}
 .ryPop{position:absolute;left:0;bottom:24px;font:700 24px/1 var(--ffDot);font-style:normal;white-space:nowrap;pointer-events:none;transform:translateX(-50%)}
 .ryPop.perfect{color:var(--me)}
 .ryPop.good{color:var(--txt)}
 .ryPop.near{color:#f5f5f7b3}
-.ryGuide{flex:none;margin-top:10px;min-height:18px;font-size:14px;line-height:18px;color:var(--sub);text-align:center}
+.ryGuide{flex:none;margin-top:6px;min-height:18px;font-size:14px;line-height:18px;color:var(--sub);text-align:center}
 
 /* 누른 순간 창 안쪽 둘레 연두 빛(딱! 은 더 밝게) */
 .ryFlash{position:absolute;inset:0;border-radius:var(--winR);box-shadow:inset 0 0 0 2px var(--me),inset 0 0 28px #c8ff3e40;opacity:0;pointer-events:none}
 @media (max-height:700px){
  .rySay{padding:10px 14px 6px;gap:8px}
- .ryHand{padding:0 14px}
- .ryGuide{margin-top:4px}
+ .ryHand{padding:6px 14px 8px}
+ .ryCue{margin-bottom:2px}
+ .ryGuide{margin-top:2px}
+ .ryAsk{gap:6px}
+ .ryAsk p{font-size:14px;margin-bottom:2px}
 }

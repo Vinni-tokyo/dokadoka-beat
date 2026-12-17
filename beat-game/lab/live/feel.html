@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0b10">
+<title>도카도카 비트 · 박 맞추기</title>
+<!-- 2026-12-17 라이브 무대 「이어폰 박 맞추기」 — 손맛 실험실(lab/feel_lab.html)의 지연 맞추기만 떼어 라이브 무대 꼴로.
+     재는 법·저장 꼴은 실험실·본 게임(stage.html · index.html)과 같음:
+       dkbeat.feel.cur            = "bt" | "wired" | "speaker"  (지금 장치 · JSON 글자)
+       dkbeat.feel.<장치>          = { A, Vv, Asrc, lastOL, …그 장치의 다른 손맛 값은 그대로 둠 }
+         A  (ms) 소리 지연 = 딸깍 12번에 맞춘 탭의 마지막 8개 중앙값 − 기기가 알려 준 출력 지연(outputLatency+baseLatency)
+                  → 판정 시각 = ctx.currentTime − (outputLatency+baseLatency) − A/1000
+         Vv (ms) 눈 지연  = 닫히는 고리 12번에 맞춘 탭의 마지막 8개 중앙값(소리 없음 · 출력 지연 안 뺌)
+                  → 그림 늦추기 = autoFit(기본 켬)이면 A · 끄면 A − Vv
+       dkbeat.calAt               = 맞춘 시각(Date.now())
+     꼬리: ?back=<같은 사이트 주소> 로 돌아감 · 없으면 index.html -->
+<style>
+@font-face{font-family:Pret;font-weight:400;font-display:swap;src:url(fonts/Pretendard-Regular.woff2) format("woff2")}
+@font-face{font-family:Pret;font-weight:700;font-display:swap;src:url(fonts/Pretendard-Bold.woff2) format("woff2")}
+@font-face{font-family:Pret;font-weight:800;font-display:swap;src:url(fonts/Pretendard-ExtraBold.woff2) format("woff2")}
+:root{--bg:#0b0b10;--sf:#16161f;--sf2:#1f1f2b;--line:#2a2a38;--txt:#f5f5f7;--sub:#a3a3b8;--me:#c8ff3e;--voice:#9d8cff;--ink:#0b0b10;
+ --ff:Pret,"Noto Sans CJK KR",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);overflow:hidden;overscroll-behavior:none}
+body{color:var(--txt);font:400 15px/1.4 var(--ff);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#app{position:fixed;inset:0;max-width:480px;margin:0 auto;display:flex;flex-direction:column;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#top{flex:none;height:48px;display:flex;align-items:center;gap:4px;padding:0 8px}
+#back,#skip{height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;color:var(--sub);font-weight:700}
+#skip[hidden]{display:none}
+#back{font-size:22px}#skip{margin-left:auto;padding:0 12px;font-size:14px}
+#top b{font-size:15px;font-weight:700}
+.scr{display:none;flex:1;min-height:0;flex-direction:column;padding:8px 20px 20px}
+#app[data-s=intro] #sIntro,#app[data-s=run] #sRun,#app[data-s=res] #sRes{display:flex}
+h1{font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.01em;word-break:keep-all}
+h1 em{font-style:normal;color:var(--voice)}h1 i{font-style:normal;color:var(--me)}
+.sub{color:var(--sub);font-size:15px;margin-top:8px;word-break:keep-all}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--sub)}
+.grow{flex:1;min-height:12px}
+.btnMain{flex:none;width:100%;height:64px;border-radius:32px;background:var(--me);color:var(--ink);font-weight:800;font-size:19px}
+.btnMain:active,.btnSub:active,.chip:active,.adj button:active{transform:scale(.98)}
+.btnSub{flex:none;width:100%;height:52px;border-radius:26px;background:var(--sf2);font-weight:700;font-size:16px;margin-top:10px}
+/* 처음 */
+#chips{display:flex;gap:8px;margin-top:10px}
+.chip{flex:1;height:48px;border-radius:14px;background:var(--sf);border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--sub);white-space:nowrap}
+.chip.on{color:var(--txt);border-color:var(--me);background:var(--sf2)}
+#cur{margin-top:12px;font-size:14px;color:var(--sub)}
+/* 재는 중 */
+#rT{font-size:22px;font-weight:800}#rT span{color:var(--sub);font-size:14px;font-weight:700;margin-right:8px}
+#dots{display:flex;gap:8px;margin:16px 0 14px}
+#dots i{flex:1;height:8px;border-radius:4px;background:var(--sf2)}#dots i.on{background:var(--me)}
+#pad{flex:1;min-height:0;border-radius:22px;background:var(--sf);border:2px solid var(--line);position:relative;overflow:hidden;touch-action:none;
+ display:flex;align-items:center;justify-content:center}
+#app[data-run=go] #pad{border-color:var(--me)}
+#pad.down{background:var(--sf2)}
+#tgt{width:88px;height:88px;border-radius:50%;border:3px solid var(--me);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:var(--me);position:relative}
+#tgt.hit{background:#c8ff3e33}
+#ring{position:absolute;inset:-3px;border-radius:50%;border:3px solid var(--txt);opacity:0;pointer-events:none;will-change:transform}
+#ear{position:absolute;top:16px;left:0;right:0;text-align:center;font-size:13px;font-weight:700;color:var(--voice)}
+#msg{display:none;text-align:center;padding:0 20px}#msg b{display:block;font-size:20px;font-weight:800;word-break:keep-all}#msg span{display:block;margin-top:6px;color:var(--sub);font-size:14px;word-break:keep-all}
+#app[data-run=fail] #msg{display:block}#app[data-run=fail] #tgt,#app[data-run=fail] #ear{display:none}
+#rFoot{display:none;margin-top:12px}#app[data-run=fail] #rFoot{display:block}
+/* 결과 */
+#resBig{font-size:26px;font-weight:800;line-height:1.3;word-break:keep-all}#resBig em{font-style:normal;color:var(--voice)}
+#resOk{margin-top:8px;font-size:17px;font-weight:700;color:var(--me)}
+.adj{margin-top:20px;background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:14px}
+.adj .r{display:flex;align-items:center;gap:10px;margin-top:8px}
+.adj button{flex:none;width:84px;height:52px;border-radius:14px;background:var(--sf2);font-weight:800;font-size:17px}
+.adj output{flex:1;text-align:center;font-size:22px;font-weight:800}
+.adj p{margin-top:10px;font-size:13px;color:var(--sub);word-break:keep-all}
+#resNote{margin-top:14px;font-size:14px;color:var(--sub);word-break:keep-all}
+#resV{margin-top:4px;font-size:12px;color:var(--sub)}
+@media (max-height:700px){h1{font-size:21px}#resBig{font-size:22px}.adj{margin-top:12px;padding:12px}.btnMain{height:56px}.btnSub{height:48px}.scr{padding-bottom:14px}}
+</style></head><body>
+<div id="app" data-s="intro">
+ <header id="top"><button id="back" type="button" aria-label="돌아가기">←</button><b>박 맞추기</b><button id="skip" type="button" hidden>건너뛰기</button></header>
+
+ <section class="scr" id="sIntro">
+  <h1>이어폰마다 소리가 늦게 들려요.<br><em>들리는 박</em>에 맞춰 <i>8번 톡</i> 쳐 주세요</h1>
+  <p class="sub">20초면 끝나요. 지금 쓰는 이어폰을 낀 채로 해 주세요.</p>
+  <div class="grow"></div>
+  <div class="lab">지금 듣는 것</div>
+  <div id="chips"></div>
+  <div id="cur"></div>
+  <div class="grow"></div>
+  <button class="btnMain" id="go" type="button">시작</button>
+ </section>
+
+ <section class="scr" id="sRun">
+  <div id="rT"></div>
+  <p class="sub" id="rD"></p>
+  <div id="dots"></div>
+  <div id="pad"><div id="ear"></div><div id="tgt"><span id="tgtN">톡</span><i id="ring"></i></div>
+   <div id="msg"><b id="msgB"></b><span id="msgS"></span></div></div>
+  <div id="rFoot"><button class="btnMain" id="again" type="button">다시 한 번</button></div>
+ </section>
+
+ <section class="scr" id="sRes">
+  <div id="resBig"></div>
+  <div id="resOk">맞췄어요</div>
+  <div class="adj"><div class="lab">손으로 조금 고치기</div>
+   <div class="r"><button id="aM" type="button">− 10</button><output id="aV"></output><button id="aP" type="button">+ 10</button></div>
+   <p>게임에서 자꾸 「늦어요」가 나오면 +, 「빨라요」가 나오면 − 를 눌러 주세요.</p></div>
+  <p id="resNote">이어폰을 바꾸면 다시 재 주세요.</p>
+  <p id="resV"></p>
+  <div class="grow"></div>
+  <button class="btnMain" id="done" type="button">돌아가기</button>
+  <button class="btnSub" id="redo" type="button">다시 재기</button>
+ </section>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),app=$('app');
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// ── 저장: 실험실·본 게임과 같은 칸. 그 장치의 다른 값은 건드리지 않고 A · Vv · Asrc · lastOL 만 바꿔 넣는다
+const PROF={bt:{name:'블루투스',A:200,Vv:20},wired:{name:'유선',A:30,Vv:20},speaker:{name:'폰 스피커',A:40,Vv:20}};   // 기본값 = 실험실 PROF_DEF
+let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF[prof])prof='bt';
+const stored=()=>{const o=LS.get('dkbeat.feel.'+prof,null);return o&&typeof o==='object'?o:{}};
+const getA=()=>{const o=stored();return typeof o.A==='number'?o.A:PROF[prof].A},getV=()=>{const o=stored();return typeof o.Vv==='number'?o.Vv:PROF[prof].Vv};
+function put(patch){LS.set('dkbeat.feel.'+prof,Object.assign(stored(),patch));LS.set('dkbeat.feel.cur',prof);LS.set('dkbeat.calAt',Date.now())}
+// 본 게임(stage.html)과 같은 끝: −300 … max(400, 700 − 기기 보고 지연)
+const A_LO=-300,aHi=l=>Math.max(400,Math.round(700-1000*l)),clampA=(x,l)=>Math.max(A_LO,Math.min(aHi(l),x));
+// ── 소리
+let ac=null;
+const lat=()=>ac?(ac.outputLatency||0)+(ac.baseLatency||0):0;
+function click(at,acc){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.setValueAtTime(acc?1500:1000,at);
+ g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.5,at+.003);g.gain.exponentialRampToValueAtTime(.0008,at+.04);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+.06)}
+const med=a=>{const b=[...a].sort((x,y)=>x-y),n=b.length;return n?(n%2?b[n>>1]:(b[n/2-1]+b[n/2])/2):0};
+// ── 재기: 🔊 딸깍 12번(화면에 박 표시 없음) → A · 👁 닫히는 고리 12번(소리 없음) → Vv. 마지막 8번 중앙값(실험실과 같음)
+const N=12,IV=.6,USE=8,MIN=6,MAD_MAX=.045;   // MIN·MAD_MAX: 탭이 모자라거나 들쭉날쭉하면 「다시 한 번」(자동 맞춤 FIT.maxMad 와 같은 45ms)
+let cal=null,calLat=0;
+function run(kind){app.dataset.s='run';app.dataset.run='go';$('skip').hidden=kind!=='V';
+ $('rT').innerHTML=kind==='A'?'<span>1 / 2</span>귀로 맞추기':'<span>2 / 2</span>눈으로 맞추기';
+ $('rD').textContent=kind==='A'?'딸깍 소리가 들릴 때마다 톡. 화면은 안 봐도 돼요.':'소리는 없어요. 고리가 원에 닿을 때 톡.';
+ $('ear').textContent=kind==='A'?'♪ 딸깍 · 딸깍 · 딸깍':'';$('tgtN').textContent=kind==='A'?'톡':'';
+ $('dots').innerHTML='<i></i>'.repeat(USE);$('ring').style.opacity=0;
+ cal={kind,st:ac.currentTime+(kind==='A'?1:1.2),lat:null,taps:[]};
+ if(kind==='A')for(let i=0;i<N;i++)click(cal.st+i*IV,i%4===0)}
+/* 기기 보고 지연은 한 번만 읽어 고정. 소리를 막 켠 순간에는 outputLatency 가 아직 0 이라 첫 딸깍 바로 앞(또는 첫 탭)에서 읽는다 */
+function fixLat(){if(cal&&cal.lat==null)cal.lat=calLat=lat()}
+function tap(){const pad=$('pad');pad.classList.add('down');setTimeout(()=>pad.classList.remove('down'),80);
+ if(!cal)return;fixLat();const h=cal.kind==='A'?ac.currentTime-cal.lat-cal.st:ac.currentTime-cal.st,k=Math.round(h/IV);
+ try{navigator.userActivation&&navigator.userActivation.hasBeenActive&&navigator.vibrate&&navigator.vibrate(10)}catch(e){}
+ if(k<0||k>=N)return;const d=h-k*IV;if(Math.abs(d)<IV/2)cal.taps.push(d);
+ [...$('dots').children].forEach((x,i)=>x.classList.toggle('on',i<cal.taps.length))}
+function fail(kind,b,s){app.dataset.run='fail';$('msgB').textContent=b;$('msgS').textContent=s;$('ring').style.opacity=0;$('again').onclick=()=>run(kind)}
+function finish(){const c=cal,a=c.taps.slice(-USE);cal=null;
+ if(a.length<MIN)return fail(c.kind,'탭이 모자라요','끝까지 박마다 한 번씩 쳐 주세요.');
+ const m=med(a),mad=med(a.map(x=>Math.abs(x-m)));
+ if(mad>MAD_MAX)return fail(c.kind,'박이 들쭉날쭉했어요','한 번만 더 해 볼까요? 박마다 한 번씩, 편하게 쳐 주세요.');
+ const ms=Math.round(m*1000);
+ if(c.kind==='A'){put({A:clampA(ms,c.lat),Asrc:'cal',lastOL:Math.round(c.lat*1000)});run('V')}
+ else{put({Vv:ms});showRes()}}
+// 그림 시계: 오디오 시계를 performance.now 로 매끈하게(오디오 시계는 계단이라 고리가 끊김)
+let smo=null;
+function vNow(){const p=performance.now()/1000,a=ac.currentTime;if(smo==null||Math.abs(a-(smo+p))>.15)smo=a-p;else smo+=(a-(smo+p))*.1;return smo+p}
+function frame(){requestAnimationFrame(frame);if(!cal)return;
+ if(ac.currentTime>=cal.st-.1)fixLat();
+ if(ac.currentTime-cal.st>N*IV+.3)return finish();
+ if(cal.kind!=='V')return;
+ const h=vNow()-cal.st,k=Math.ceil(h/IV),due=k*IV-h,r=$('ring');   // due = 다음 닫힘까지(초)
+ if(k<0||k>=N){r.style.opacity=0}else{r.style.opacity=1-due/IV*.5;r.style.transform='scale('+(1+2.2*due/IV).toFixed(3)+')'}
+ const ph=h-Math.floor(h/IV)*IV;$('tgt').classList.toggle('hit',h>=0&&h<N*IV&&ph<.08)}
+// ── 화면
+function chips(){$('chips').innerHTML='';for(const k in PROF){const b=document.createElement('button');b.type='button';b.className='chip'+(k===prof?' on':'');b.textContent=PROF[k].name;
+  b.onclick=()=>{prof=k;LS.set('dkbeat.feel.cur',prof);chips()};$('chips').appendChild(b)}
+ $('cur').textContent=typeof stored().A==='number'?'지금 맞춰 둔 값: 소리 '+getA()+'ms':'아직 맞춘 적이 없어요.'}
+function showRes(){app.dataset.s='res';$('skip').hidden=true;const A=getA();
+ $('resBig').innerHTML=A>=0?'소리가 약 <em>'+A+'ms</em> 늦게 들려요':'소리가 기기가 알려 준 것보다 약 <em>'+(-A)+'ms</em> 빨리 들려요';
+ $('aV').textContent=(A>0?'+':'')+A+'ms';
+ $('resV').textContent=PROF[prof].name+' · 소리 A '+A+'ms · 눈 V '+getV()+'ms · 기기가 알려 준 지연 '+Math.round(calLat*1000)+'ms'}
+function adj(d){put({A:clampA(getA()+d,calLat),Asrc:'cal'});showRes()}
+async function begin(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});await ac.resume();run('A')}
+const BACK=(()=>{const b=new URLSearchParams(location.search).get('back');if(b){try{const u=new URL(b,location.href);if(u.origin===location.origin)return u.href}catch(e){}}return 'index.html'})();
+const goBack=()=>{location.href=BACK};
+$('go').onclick=begin;$('redo').onclick=begin;$('done').onclick=goBack;$('back').onclick=goBack;
+$('skip').onclick=()=>{cal=null;showRes()};$('aM').onclick=()=>adj(-10);$('aP').onclick=()=>adj(10);
+$('pad').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();tap()});
+const KEYS=new Set(['KeyF','KeyD','KeyS','KeyA','Space']);
+addEventListener('keydown',e=>{if(!KEYS.has(e.code)||e.repeat||app.dataset.s!=='run')return;e.preventDefault();tap()});
+chips();requestAnimationFrame(frame);
+window.__feel={get cal(){return cal},get ac(){return ac},lat};   // 시험용(읽기만)
+</script></body></html>

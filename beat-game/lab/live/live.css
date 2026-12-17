@@ -89,9 +89,19 @@ canvas.wave{display:block;width:100%}
 .say:active .spkBtn{transform:scale(.94)}
 .hHero canvas.wave{flex:none;height:var(--wv);margin-top:-6px;opacity:0;transition:opacity .15s}
 .hHero canvas.wave.on{opacity:1}
-.hHero[data-fit="1"]{--fJ1:28px;--fK1:22px}
-.hHero[data-fit="2"],.hHero[data-fit="3"]{--fJ1:26px;--fK1:20px;--fJ2:17px;--fK2:14px;gap:10px;padding:12px 14px}
-.hHero[data-fit="3"] .sR{display:none}
+/* 넘침 사다리(3차): 1 쓰임 한 줄 숨김 → 2 덩어리 칸 숨김 → 3 글 28/22 → 4 26/20 · 상대 말 한 단 작게 → 5 읽기 줄 숨김 */
+.hHero:not([data-fit="0"]) .hUse,.hHero:not([data-fit="0"]):not([data-fit="1"]) .hEx{display:none}
+.hHero[data-fit="3"]{--fJ1:28px;--fK1:22px}
+.hHero[data-fit="4"],.hHero[data-fit="5"]{--fJ1:26px;--fK1:20px;--fJ2:17px;--fK2:14px;gap:10px;padding:12px 14px}
+.hHero[data-fit="5"] .sR{display:none}
+/* 카드 아래: 덩어리 풀이 칸 + 쓰임 한 줄(L24) */
+.hEx{flex:none;display:flex;flex-direction:column;gap:8px}
+.hCh{display:flex;gap:6px}
+.hCh:empty,.hUse:empty{display:none}
+.hC{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1px;padding:7px 10px 8px;border-radius:12px;background:var(--sf2)}
+.hC b{font:700 16px/1.25 var(--ff);overflow-wrap:anywhere}
+.hC i{font:600 13px/1.25 var(--ff);font-style:normal;color:var(--sub);word-break:keep-all}
+.hUse{font:400 var(--fG)/1.4 var(--ff);color:var(--sub);word-break:keep-all}
 /* 내일 배울 말 맛보기 */
 .hTmr{display:flex;align-items:center;gap:10px;padding:0 8px;height:22px}
 .hTmr b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -101,12 +111,17 @@ canvas.wave{display:block;width:100%}
 .hDone .lab b{color:var(--txt)}
 .hStrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
 .hStrip::-webkit-scrollbar{display:none}
-.mini{flex:none;min-width:118px;max-width:230px;height:56px;padding:0 12px 0 10px;border-radius:14px;background:var(--sf);border:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-content:center;align-items:center;text-align:left}
+.mini{flex:none;min-width:118px;height:56px;padding:0 12px 0 10px;border-radius:14px;background:var(--sf);border:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-content:center;align-items:center;text-align:left}
 .mini .mk{grid-row:1/3;width:16px;height:16px;border-radius:50%;border:1.5px dashed #4a4a5e}
 .mini .mk.light{border:1.5px solid var(--seal);opacity:.65}
 .mini .mk.deep{border:3px solid var(--seal);background:#ff5a4a33}
-.mini b{font-size:16px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini span{font-size:14px;line-height:17px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini b{font-size:16px;line-height:20px;white-space:nowrap}
+.mini span{font-size:14px;line-height:17px;color:var(--sub);white-space:nowrap}   /* 칸은 글 길이만큼(잘림 없음 · 줄이 가로로 넘어감) */
+.hDone .lab{display:flex;align-items:center;gap:6px}
+.hDone .lg{margin-left:auto;display:flex;align-items:center;gap:4px;font-weight:600;letter-spacing:0;font-size:11px;color:var(--dim)}
+.hDone .lg .mk{width:10px;height:10px;border-radius:50%;border:1.5px dashed #4a4a5e;margin-left:5px}
+.hDone .lg .mk.light{border:1.5px solid var(--seal);opacity:.65}
+.hDone .lg .mk.deep{border:2.5px solid var(--seal);background:#ff5a4a33}
 .mini.snd{box-shadow:0 0 0 2px var(--voice)}
 /* 기록 한 줄(눌러 펼침) */
 .hRec{display:flex;align-items:center;justify-content:space-between;gap:6px;height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden}
@@ -138,6 +153,26 @@ canvas.wave{display:block;width:100%}
 .week span.today{border-color:var(--sub);color:var(--txt)}
 .week span.on.today{border-color:var(--me);color:var(--ink)}
 @media (max-width:379px){.hRec{font-size:11px;padding:0 10px;gap:4px}.hRec .wk{display:none}}
+/* 기록 줄 아래 작은 줄: 다리 글 + 이어폰 박 맞추기 */
+.hSub{display:flex;align-items:center;justify-content:space-between;gap:8px;height:28px;padding:0 6px 0 10px;font-size:12px}
+.hSub .br{color:var(--txt);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hFeel,#tFeel{flex:none;margin-left:auto;height:28px;padding:0 4px;font-size:12px;font-weight:600;color:var(--sub);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+#tFeel{height:44px;padding:0 6px}
+#top:has(#tFeel:not([hidden])) #tProg{margin-right:0}
+/* 하루 끝(가5): 큰 단추 자리에 끝 문구 · 「한 판 더」는 작은 글 */
+.hEnd{flex:none;min-height:64px;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 20px;border-radius:22px;box-shadow:inset 0 0 0 1px var(--line)}
+.hEnd .eT{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hEnd .eT b{font-weight:800;font-size:19px;letter-spacing:-.01em}
+.hEnd .eT span{font-size:14px;font-weight:600;color:var(--sub);word-break:keep-all}
+.hEnd .eMore{flex:none;height:44px;padding:0 12px;font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap}
+/* 닫기 확인(L25) */
+#quit{position:absolute;inset:0;z-index:20;background:#0b0b10cc;display:flex;align-items:flex-end;padding:0 16px 28px}
+.qBox{flex:1;background:var(--sf);border:1px solid var(--line);border-radius:22px;padding:20px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.qBox>b{font-size:20px;font-weight:800}
+.qBox>span{font-size:14px;color:var(--sub)}
+.qRow{display:flex;gap:10px;margin-top:12px}
+.qRow .btnSub{flex:1;min-width:0;height:56px}
+.qRow .btnMain{flex:1.4;min-width:0;height:56px}
 
 /* ── 넘김 ─────────────────────────────────────── */
 #pass{align-items:center;justify-content:center;padding:0 24px 40px;gap:18px;text-align:center}
@@ -173,6 +208,7 @@ canvas.wave{display:block;width:100%}
 #foot{flex:none;padding:12px 16px 28px;display:flex;flex-direction:column}
 #foot .btnMain.inGo{background:none;box-shadow:inset 0 0 0 2px #c8ff3e80;color:var(--me);position:relative;overflow:hidden}
 #foot .btnMain.inGo.ready{background:var(--me);color:var(--ink);box-shadow:none}
+#foot .btnMain.inGo.lock{opacity:.38}   /* 처음 보는 날: 내 대답 소리가 끝날 때까지 잠금 */
 #foot .btnMain.inGo.auto::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:5px;background:#0b0b1066;transform-origin:left;transform:scaleX(0);animation:pbar 4s linear forwards}
 /* 무대 창: 가로 = 화면 폭 − 20 · 세로 = 남은 높이 전부(위 56 · 아래 줄 최소 64 뺌) · 모서리 22 */
 #win{flex:1 1 0;min-height:0;margin:0 var(--winX);border-radius:var(--winR);position:relative;overflow:hidden;background:#000;
@@ -259,6 +295,8 @@ canvas.wave{display:block;width:100%}
 .inNote{flex:none;font:400 var(--fG)/1.45 var(--ff);color:var(--sub);word-break:keep-all;min-height:calc(var(--fG)*1.45*2)}
 .inNote.use{color:var(--txt);padding:9px 12px;border-radius:12px;box-shadow:inset 0 0 0 1.5px #c8ff3e99}
 .inStart{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:var(--voice);display:grid;place-items:center;box-shadow:0 0 0 14px #9d8cff22,0 0 0 30px #9d8cff11}
+.inStartT{position:absolute;left:0;right:0;top:calc(50% + 86px);text-align:center;font:700 var(--fG)/1 var(--ff);color:var(--voice)}
+.inNew{flex:none;align-self:flex-start;height:24px;padding:0 10px;border-radius:12px;background:var(--sf2);font:700 var(--fT)/24px var(--ffDot);color:var(--txt);white-space:nowrap;margin-bottom:-4px}
 .inStart i{display:block;border-style:solid;border-width:15px 0 15px 25px;border-color:transparent transparent transparent var(--ink);margin-left:7px}
 @media (max-height:700px){
  .stage .in{gap:9px;padding:12px 14px 10px}

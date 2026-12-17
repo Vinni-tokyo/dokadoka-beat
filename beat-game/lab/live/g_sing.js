@@ -14,7 +14,15 @@
    { ok(통했다), first:[{key, kind:'speak', ok, firstTry, how:'echo'|'asr'|'none'|'self?', hint:'text'|'mean'|'head'|null, bar, spoke, rt, heard, pick?, told?}] (마디마다 한 줄),
      said(도움 없는 마디(hint:null) 중 말함이 잡힌 수 — 인식: 맞다고 함 · 꺼짐: 마이크로 소리 시작이 잡힘 · 마이크 없으면 0),
      asr, mic, voiced(따라 말하기 마디를 뺀 마디 중 내 차례에 소리가 시작된 수 · 마이크 없으면 null), rt:[ms|null …],
-     retried, caught, retry:[{key,bar,ok}], passN, of:3, meWave:[0~1 …]|null, heard, taps:0, reps, secs }
+     retried, caught, retry:[{key,bar,ok}], passN, of:3, meWave:[0~1 …]|null, heard, taps:0, reps, secs,
+     word('통했다'|'다시 붙잡았다'|'내일 한 번 더' — 판 끝에 실제로 띄운 글 · ok 와 늘 같은 판정),
+     spokeOk(인식이 켜져 있었는데 한 번도 못 알아들음 = false · 한 번이라도 알아들음 = true · 인식을 안 씀 = null),
+     asked(판 안에서 「말했어요 / 아직이에요」를 이미 물었나),
+     myRec:[{key,bar,hint,ok,buf(AudioBuffer)}](내 차례에 담은 내 목소리 · 조용했던 마디는 없음) · myBuf(그 가운데 하나: 도움 없는 마디 > 통과 > 뒤 마디) · myKey }
+   내 목소리 다시 듣기(12-17 밤 · 사용자 요청): 마이크가 열린 판에서만, 내 차례 동안의 소리를 이 페이지 메모리(AudioBuffer)에만 담음 — 저장 칸 · 파일 · 전송 없음.
+     되짚기(원어민 대답이 나올 때) 손 자리에 「내 목소리 ▶」(연두) · 「원어민 ▶」(보라). 안 누르면 흐름 그대로, 누르면 그 소리가 끝나고 0.9초까지 기다림.
+     돌려준 myRec · myBuf 를 놓으면(결과 화면을 떠나면) 사라짐. 마이크 줄기는 asr.js 가 연 것을 그대로 씀(새로 열지 않음).
+   뜻 글: LIVE.ko(key,'me')(소개 · 홈 · 결과와 같은 글). 헷갈림 보기는 정답과 물음표 · 쉼표 · 조사 한 글자만 다르면 뺌(g_answer.js 와 같은 규칙).
    말하기 확인(진한 도장 몫)으로 셀 줄 = hint:null 이고 (how:'asr' 이거나, how:'self?' + 결과 카드 답 「안 듣고 말했어요」). hint:'mean'·'head' 는 ◐.
 
    LIVE.asrOffer() -> Promise<'on'|'self'|null>   「다음부터 말을 알아듣게 할까요?」 화면(화면 전체 덮개). 이미 물었으면 바로 null.
@@ -22,14 +30,26 @@
 (function(){'use strict';
 const L=window.LIVE,esc=L.esc,GAP=.35,PICK=3.2;   // 숨(목소리 끝 → 다음 칸) · 후보 고르는 시간(초)
 const here=((document.currentScript&&document.currentScript.src)||'').replace(/[^/]*$/,'');
-{const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_sing.css';document.head.append(k)}
+{const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_sing.css?v=4';document.head.append(k)}
 const asrReady=new Promise(r=>{if(L.asr)return r();const s=document.createElement('script');s.src=here+'asr.js';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
 let DATA=null;
 const data=()=>DATA||(DATA=Promise.all(['extra.json','asr_alias.json'].map(f=>fetch(here+f).then(r=>r.json()).catch(()=>({})))).then(([ex,al])=>({ex,al})));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-// 후보 글: 덩어리 뜻을 띄어 이음(G4) · 쉼표는 모두 뺌(자료마다 쉼표가 달라 정답이 티 나지 않게)
+// 후보 글: 정답 = LIVE.ko 글 그대로(소개에서 본 글)
 const clean=t=>String(t||'').replace(/,/g,' ').replace(/\s+/g,' ').trim();
-const meanOf=k=>clean(L.item(k).c.map(c=>c[1]).join(' '));
+const joined=k=>clean(L.item(k).c.map(c=>c[1]).join(' '));                       // 옛 값: 덩어리 뜻을 이은 글
+const meanOf=k=>(L.ko&&L.ko(k,'me'))||joined(k);                                 // 문장 뜻 한 곳(소개 · 홈 · 결과와 같은 글)
+// 헷갈림 보기 다듬기(g_answer.js 와 같은 규칙): 괄호 풀이는 빼고 · 정답에 쉼표가 있으면 같은 자리에 쉼표 · 정답과 물음표 · 쉼표 · 조사 한 글자만 다르면 버림
+const bare=t=>String(t||'').replace(/\s*\(.*?\)/g,'').replace(/\s+/g,' ').trim(),nrm=t=>bare(t).replace(/[\s·,.?!~]/g,'');
+function likeRight(w,right){w=bare(w);const i=right.indexOf(',');if(i<0||w.includes(','))return w;
+ const head=right.slice(0,i),ws=w.split(' ');if(w.startsWith(head+' '))return head+','+w.slice(head.length);
+ const nt=right.slice(i+1).trim().split(' ').length,nh=head.split(' ').length,at=ws.length>nt?ws.length-nt:nh<ws.length?nh:0;
+ return at?ws.slice(0,at).join(' ')+', '+ws.slice(at).join(' '):w}
+const PT='은는이가을를도에';
+function alike(a,b){a=nrm(a);b=nrm(b);if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;
+ let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;const A=a.slice(i),B=b.slice(i);
+ if(a.length===b.length)return A.slice(1)===B.slice(1)&&PT.includes(A[0])&&PT.includes(B[0]);
+ const l=A.length>B.length?A:B,sh=A.length>B.length?B:A;return l.slice(1)===sh&&PT.includes(l[0])}
 // 목소리 구간(앞뒤 조용한 곳 뺌): a = 첫소리 · b = 끝(파일 처음부터 초)
 function voiceSpan(buf){const e=L.audio.env(buf);let a=0,b=e.length-1;while(a<b&&e[a]<.1)a++;while(b>a&&e[b]<.1)b--;return {a:a*.01,b:Math.min(buf.duration,(b+1)*.01)}}
 const IC={
@@ -43,8 +63,8 @@ function build(o,ex,al){
  const info=k=>{const s=L.sent(k);return {key:k,jp:s.me.jp,chunks:s.me.chunks.map((c,j)=>({t:c.jp,r:((ex[k]||{}).cr||[])[j]||c.kana||''})),alias:(al[k]||{}).alias||[]}};
  const others=known.map(info),pos=[];
  const opts=(k,nearN)=>{
-  const sc=L.sceneOf(k),ans=meanOf(k),nm=((ex[k]||{}).nm||[]).map(clean).filter(t=>t&&t!==ans),far=[];
-  const add=list=>shuffle(list.slice()).forEach(x=>{const t=meanOf(x);if(x!==k&&t!==ans&&!nm.includes(t)&&!far.includes(t))far.push(t)});
+  const sc=L.sceneOf(k),ans=meanOf(k),old=joined(k),nm=((ex[k]||{}).nm||[]).filter(t=>t&&!alike(t,ans)&&!alike(t,old)).map(t=>likeRight(t,ans)),far=[];
+  const add=list=>shuffle(list.slice()).forEach(x=>{const t=meanOf(x);if(x!==k&&!alike(t,ans)&&!nm.some(m=>alike(m,t))&&!far.includes(t))far.push(t)});
   const lr=known.filter(x=>x!==k);
   add(lr.filter(x=>sc.ks.includes(x)));add(lr.filter(x=>!sc.ks.includes(x)));   // 먼 것 ① 이미 배운 다른 대답(같은 장면 먼저)
   add(sc.ks.filter(x=>!lr.includes(x)));add(order);                             //       ② 같은 장면의 아직 안 배운 대답 (③ 모자라면 다른 장면)
@@ -62,7 +82,21 @@ L.reg('sing',{async run(stage,o){
  await asrReady;const A=L.asr||null,{ex,al}=await data();
  const ac=stage.audio.ctx,clock=()=>ac.currentTime,out=L.lat.out||0;
  const gone=stage.wait(1e5).then(()=>null),live=p=>Promise.race([p,gone]);
- let dead=false,mic=false,T=0,heard=0,env=null;
+ let dead=false,mic=false,T=0,heard=0,env=null,tape=null,asked=false;const myRec=[];
+ // 테이프: 내 차례 동안의 마이크 소리를 메모리에만 모음 → 앞뒤 조용한 곳을 자르고 크기만 맞춘 AudioBuffer(속도 · 높이는 안 건드림). 소리가 0.25초도 안 되면 null
+ function Tape(st){const src=ac.createMediaStreamSource(st),pr=ac.createScriptProcessor(2048,1,1),z=ac.createGain();z.gain.value=0;src.connect(pr);pr.connect(z);z.connect(ac.destination);
+  let parts=null;pr.onaudioprocess=e=>{if(parts&&parts.length<160)parts.push(new Float32Array(e.inputBuffer.getChannelData(0)))};   /* 160토막 ≈ 7초 상한 */
+  return {start(){parts=[]},
+   stop(){const p=parts;parts=null;if(!p||!p.length)return null;
+    const n=p.reduce((a,x)=>a+x.length,0),d=new Float32Array(n);let o=0;for(const x of p){d.set(x,o);o+=x.length}
+    const sr=ac.sampleRate,w=Math.round(sr*.01),m=Math.floor(n/w);let a=-1,b=-1,pk=0;
+    for(let i=0;i<m;i++){let q=0;for(let j=i*w;j<(i+1)*w;j++)q+=d[j]*d[j];if(Math.sqrt(q/w)>.012){if(a<0)a=i;b=i}}
+    if(a<0||(b-a+1)*.01<.25)return null;
+    const i0=Math.max(0,a-12)*w,i1=Math.min(m,b+18)*w,len=i1-i0;for(let i=i0;i<i1;i++){const v=Math.abs(d[i]);if(v>pk)pk=v}
+    const g=Math.min(8,.8/Math.max(pk,1e-4)),buf=ac.createBuffer(1,len,sr),c=buf.getChannelData(0),fd=Math.min(Math.round(sr*.01),len>>1);
+    for(let i=0;i<len;i++)c[i]=d[i0+i]*g;for(let i=0;i<fd;i++){c[i]*=i/fd;c[len-1-i]*=i/fd}
+    return buf},
+   close(){parts=null;pr.onaudioprocess=null;try{src.disconnect();pr.disconnect();z.disconnect()}catch(e){}}}}
  const win=stage.win,root=document.createElement('div');root.className='sg';root.dataset.ph='wait';
  root.innerHTML='<div class="sgSayZ">'
   +'<div class="sgPa"><div class="t">상대</div><div class="j jp" lang="ja"></div><div class="k"></div></div>'
@@ -70,6 +104,7 @@ L.reg('sing',{async run(stage,o){
   +'<div class="sgWv"></div></div>'
   +'<div class="sgGap"></div>'
   +'<div class="sgHand">'
+  +'<div class="sgRe"><button type="button" data-v="me">내 목소리 ▶</button><button type="button" data-v="nat">원어민 ▶</button></div>'
   +'<div class="sgMicBox"><div class="sgDisc"><i></i><i></i>'+IC.mic+'</div><div class="sgNote">막대가 차는 동안 소리 내어 말해요</div></div>'
   +'<div class="sgOpts"><button type="button"></button><button type="button"></button><button type="button"></button></div>'
   +'<div class="sgTold"><button type="button" data-v="yes">말했어요</button><button type="button" data-v="no">아직이에요</button></div>'
@@ -83,8 +118,14 @@ L.reg('sing',{async run(stage,o){
  try{
  // ── 마이크 · 말 알아듣기(묻지 않고 바로 시작) ───────────────────
  const want=!!A&&A.pref()==='on';
+ // 내 목소리 담기용: asr.js 가 마이크를 여는 그 순간의 줄기를 그대로 받아 둠(마이크를 한 번 더 열지 않음 · 끝나면 원래 함수로 되돌림)
+ const md=navigator.mediaDevices,gum0=md&&md.getUserMedia,own=!!md&&Object.prototype.hasOwnProperty.call(md,'getUserMedia');let micSt=null;
+ if(gum0)md.getUserMedia=function(){return gum0.apply(md,arguments).then(st=>{micSt=st;return st})};
  if(A&&(want||await live(A.micGranted())===true)){mic=(await live(A.micOpen().then(v=>{if(dead)A.micClose();return v})))===true}   // 꺼짐: 권한이 이미 있을 때만
+ if(gum0){if(own)md.getUserMedia=gum0;else delete md.getUserMedia}
  if(stage.aborted)return;
+ if(mic&&micSt)try{tape=Tape(micSt)}catch(e){tape=null}
+ root.classList.toggle('nomic',!mic);
  if(want&&!mic)A.setPref('off');            // 마이크 거부 → 조용히 스스로 확인
  if(want&&mic&&!A.ready)A.load();           // 이미 켠 사람: 뒤에서 조용히 준비(되는 마디부터 알아들음)
  const asrOn=()=>want&&mic&&A.ready;
@@ -121,24 +162,37 @@ L.reg('sing',{async run(stage,o){
  const seg=t=>stage.at(t-.2);   // 소리 예약은 0.2초 앞에서(물결 · 보라 빛이 너무 일찍 바뀌지 않게)
  function choose(deadline){return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;res(v)}};
   btns.forEach((b,i)=>{b.onpointerdown=e=>{e.preventDefault();fin(i)}});stage.at(deadline).then(()=>fin(-1))})}
+ // 다시 듣기 줄(내 목소리 ▶ · 원어민 ▶): 그 마디에 담긴 내 목소리가 있을 때만 뜸. 누르면 지금 나는 소리 뒤에 이어 틀고, 그 소리가 끝난 뒤 0.9초까지 다음 칸을 미룸
+ const re={el:$('.sgRe'),open:false,end:0,mine:null,nat:null};
+ re.el.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||!re.open||stage.aborted)return;e.preventDefault();
+  const me=b.dataset.v==='me',buf=me?re.mine:re.nat,now=clock();if(!buf||re.end-now>3)return;   /* 밀린 소리가 3초 넘으면 더 안 쌓음 */
+  const when=Math.max(now+.05,re.end+.15);stage.audio.playBuf(buf,me?{when,wave:false,glow:false}:{when});if(!me)heard++;
+  re.end=when+buf.duration;T=Math.max(T,re.end+.9);
+  stage.at(when+out).then(v=>{if(!v||!re.open)return;b.classList.add('on');if(me)stage.glow('me')});
+  stage.at(when+buf.duration+out).then(v=>{b.classList.remove('on');if(v&&me&&re.open)stage.glow(null)})});
+ const reOpen=(q,until)=>{if(!q.my)return;re.mine=q.my;re.nat=q.sBuf;re.end=until;re.open=true;root.classList.add('re')};
+ const reClose=()=>{re.open=false;re.mine=re.nat=null;root.classList.remove('re');for(const b of re.el.children)b.classList.remove('on')};
+ // 다음 칸 시작(T) 0.2초 앞까지 기다림 — 다시 듣기를 누르면 T 가 밀리므로 T 를 매번 다시 읽음
+ const linger=async()=>{while(clock()<T-.2){if(!await stage.at(Math.min(T-.2,clock()+.1)))return false}reClose();return true};
  // 되짚기: 원어민 대답 + 상대 말 글 + 내 대답 글 · 읽기 · 뜻
  const reveal=async(q,r,after,sub,ask)=>{
   const TR=clock()+after;
   if(!await seg(TR))return false;stage.audio.playBuf(q.sBuf,{when:TR});heard++;
   if(!await stage.at(TR+out))return false;
   root.dataset.ph='text';root.classList.toggle('told',!!ask);say(q.sent,{pa:'text',me:'text'});band('review','이 말이에요',ask?'소리 내어 말했나요?':sub);
-  T=TR+q.sv.b+GAP;
-  if(ask){   // 스스로 확인: 같은 무게의 두 단추(원어민 대답이 끝나고 2.5초까지)
-   const v=await Promise.race([click(told),stage.at(T+out+2.5).then(()=>null)]);if(stage.aborted)return false;
+  T=TR+q.sv.b+GAP;reOpen(q,TR+q.sv.b);
+  if(ask){   // 스스로 확인: 같은 무게의 두 단추(원어민 대답이 끝나고 2.5초까지 · 다시 듣기를 누르면 그만큼 더)
+   asked=true;const dl=(async()=>{while(clock()<T+out+2.5){if(!await stage.at(Math.min(T+out+2.5,clock()+.2)))break}return null})();
+   const v=await Promise.race([click(told),dl]);if(stage.aborted)return false;
    told.onclick=null;root.classList.remove('told');r.told=v==='yes';r.ok=r.firstTry=r.told;r.how='self?';
    if(clock()>T-.3)T=clock()+.3}
-  return true};
+  return linger()};
 
  // ── 한 마디 ───────────────────────────────────────────────────
  async function playBar(q,n){
   const s=q.sent,type=q.type,help=HELP[q.hint]||null;root.dataset.key=q.key;root.dataset.type=q.again?'again':type;root.dataset.bar=n;root.dataset.hint=q.hint||'';   /* 시험 대본이 읽는 값 */
   const r={key:q.key,kind:'speak',ok:false,firstTry:false,how:'self?',hint:q.hint,bar:q.idx+1,spoke:null,rt:null,heard:''};
-  btns.forEach(b=>{b.className='';b.textContent=''});
+  btns.forEach(b=>{b.className='';b.textContent=''});reClose();q.my=null;
   if(type==='echo'){   // 먼저 듣기: 내 대답을 글 · 읽기 · 뜻과 함께 한 번
    if(!await seg(T))return null;stage.audio.playBuf(q.sBuf,{when:T});heard++;
    if(!await stage.at(T+out))return null;root.dataset.ph='text';say(s,{me:'text'});band('listen','듣기','내 대답 먼저');hint.textContent='곧 상대가 말을 걸어요 · 이 말로 대답해요';
@@ -152,8 +206,8 @@ L.reg('sing',{async run(stage,o){
    psEnd=T+q.pv.b+out;T+=q.pv.b+GAP}
   const T1=Math.max(T,clock()+.15),T2=T1+q.nT;let cap=null,rec=false;
   if(!await seg(T1))return null;stage.sfx('tick',T1);   // 내 차례 시작 = 짧은 신호음 하나
-  if(!await stage.at(T1+out))return null;meW.clear();root.dataset.ph='turn';say(s,{pa:q.again?null:'sound',me:help,wv:'me'});band('speak','내 차례 · 말해요','');stage.timer(q.nT);
-  if(mic){if(!await stage.at(T1+out+.05))return null;rec=asrOn();cap=A.listen({rec,clock})}   // 신호음이 끝난 뒤부터 들음(상대 말 · 신호음이 마이크로 새어 「말함」이 되지 않게)
+  if(!await stage.at(T1+out))return null;meW.clear();root.classList.toggle('soft',!asrOn());root.dataset.ph='turn';say(s,{pa:q.again?null:'sound',me:help,wv:'me'});band('speak','내 차례 · 말해요','');stage.timer(q.nT);
+  if(mic){if(!await stage.at(T1+out+.05))return null;rec=asrOn();cap=A.listen({rec,clock});if(tape)tape.start()}   // 신호음이 끝난 뒤부터 들음(상대 말 · 신호음이 마이크로 새어 「말함」이 되지 않게)
   r.how=type==='echo'?'echo':rec?'none':'self?';
   // 내 차례. 인식 켜짐이고 그 안에 말을 시작했으면 말이 끝날 때까지 기다림(끝난 뒤 결과 기다림 상한 1.2초)
   const inTurn=()=>!!(cap&&cap.onset!=null&&cap.onset<=T2+out+.05),limit=T2+out+1.5,lv=[];
@@ -166,10 +220,11 @@ L.reg('sing',{async run(stage,o){
    if(!await stage.wait(.04))return null}
   root.dataset.ph='after';   /* 내 차례 끝(연두 빛을 다시 켜지 않게) */
   if(mic){r.spoke=inTurn();if(r.spoke){r.rt=Math.round((cap.onset-psEnd)*1000);if(q.hint==null||!env)env=lv}cap.stop()}
+  {const tb=tape?tape.stop():null;if(tb&&r.spoke){q.my=tb;r.rec=true;q.myRow={key:q.key,bar:n+1,hint:q.hint,ok:false,echo:type==='echo',buf:tb};myRec.push(q.myRow)}}   /* 조용했던 마디는 안 담음 */
   const sub=kind==='ok'?'들렸어요':kind==='near'?'거의!':'';
   if(kind==='ok'){r.asr=true;if(type!=='echo')r.how='asr';stage.sfx('perfect')}
   if(type==='echo'){r.ok=r.firstTry=true;
-   if(shortEcho){root.dataset.ph='text';say(s,{pa:'sound',me:'text'});band('review','이 말이에요',sub);stage.glow(null);T=clock()+.6}   // 긴 문장: 원어민 대답을 한 번 덜 틂
+   if(shortEcho){root.dataset.ph='text';say(s,{pa:'sound',me:'text'});band('review','이 말이에요',sub);stage.glow(null);T=clock()+.6;reOpen(q,0);if(!await linger())return null}   // 긴 문장: 원어민 대답을 한 번 덜 틂
    else if(!await reveal(q,r,.3,sub))return null}
   else if(type==='mean'){r.ok=r.firstTry=kind==='ok';if(!await reveal(q,r,.3,sub,kind!=='ok'))return null}   // 못 알아들었거나 꺼짐 → 「말했어요 / 아직이에요」
   else if(kind==='ok'){r.ok=r.firstTry=true;if(!await reveal(q,r,.3,sub))return null}                        // 후보를 건너뛰고 바로 원어민 대답
@@ -181,16 +236,17 @@ L.reg('sing',{async run(stage,o){
    btns.forEach((b,i)=>{b.onpointerdown=null;b.classList.add(q.opts[i].ok?(good?'ok':'ans'):i===pick?'no':'off')});   // 틀려도 빨강 없음: 누른 칸 회색 테 · 정답 칸 밝은 흰 테 · 나머지는 접음
    stage.sfx(good?'perfect':'hit');
    if(!await reveal(q,r,good?.42:.8,good?'맞아요':''))return null}
+  if(q.myRow)q.myRow.ok=!!r.ok;
   return r}
 
  // ── 끝: 「통했다」 순간(UX_SPEC §4-4 · 1.6초 안) ────────────────
- async function finale(ok,caught,q){
+ async function finale(ok,word,spokeOk,q){
   if(!await stage.wait(.3))return;
   const s=q.sent,f=$('.sgFin');root.dataset.ph='fin';stage.state(null);
-  f.innerHTML='<div class="fWord'+(ok?' ok':'')+'">'+(ok?'통했다':caught?'다시 붙잡았다':'내일 한 번 더')+'</div>'
+  f.innerHTML='<div class="fWord'+(ok?' ok':'')+'">'+word+'</div>'
    +'<div class="fCard"><div class="sgPa" data-m="text"><div class="t">상대</div><div class="j jp" lang="ja">'+esc(s.pa.jp)+'</div><div class="k">'+esc(s.pa.ko)+'</div></div><i class="fLink"></i>'
    +'<div class="fMe"><div class="t">내 대답</div><div class="j jp" lang="ja">'+esc(s.me.jp)+'</div><div class="k">'+esc(meanOf(s.key))+'</div></div></div>'
-   +(ok?'<div class="fSub">방금, 글 없이 일본어로 대답했어요</div>':'');
+   +(ok&&spokeOk!==false?'<div class="fSub">방금, 글 없이 일본어로 대답했어요</div>':'');   /* 인식이 켜져 있었는데 한 번도 못 알아들었으면 이 글을 안 냄 */
   if(ok){stage.glow('me');const t=ac.currentTime+.2;
    [523,659,784].forEach((hz,i)=>{const x=ac.createOscillator(),g=ac.createGain(),w=t+i*.08;x.type='square';x.frequency.value=hz;g.gain.setValueAtTime(.1,w);g.gain.exponentialRampToValueAtTime(.001,w+.07);x.connect(g);g.connect(ac.destination);x.start(w);x.stop(w+.09)});
    {const x=ac.createOscillator(),g=ac.createGain();x.frequency.setValueAtTime(110,t);x.frequency.exponentialRampToValueAtTime(60,t+.12);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);x.connect(g);g.connect(ac.destination);x.start(t);x.stop(t+.16)}
@@ -209,11 +265,15 @@ L.reg('sing',{async run(stage,o){
   retry.push({key:r.key,bar:r.bar,ok:r.ok})}
  if(!await stage.at(T+out))return;
  const up=first.filter(f=>f.how!=='echo'),passN=up.filter(f=>f.ok).length,free=first.filter(f=>f.hint==null),ok=passN>=2&&first[3].ok,caught=retry.filter(x=>x.ok).length;
- await finale(ok,caught,bars[3]);if(stage.aborted)return;
+ const word=ok?'통했다':caught?'다시 붙잡았다':'내일 한 번 더',asrUsed=first.some(f=>f.how==='asr'||f.how==='none'||f.asr),spokeOk=asrUsed?first.some(f=>f.asr):null;
+ await finale(ok,word,spokeOk,bars[3]);if(stage.aborted)return;
+ // 내 목소리 하나 고르기: 도움 없는 마디 > 통과한 마디 > 따라 말하기가 아닌 마디 > 뒤 마디
+ const best=myRec.map((m,i)=>[(m.hint==null?8:0)+(m.ok?4:0)+(m.echo?0:2)+i/100,m]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])[0]||null;
  const nW=env?Math.min(64,env.length):0,meWave=nW?Array.from({length:nW},(_,i)=>{const a=Math.floor(i*env.length/nW),b=Math.max(a+1,Math.floor((i+1)*env.length/nW));return Math.round(Math.max(...env.slice(a,b))*100)/100}):null;
- return {ok,first,said:free.filter(f=>f.how==='asr'||(f.how==='self?'&&f.spoke)).length,asr:first.some(f=>f.how==='asr'||f.how==='none'||f.asr),mic,voiced:mic?up.filter(f=>f.spoke).length:null,rt:first.map(f=>f.rt),
+ return {ok,word,spokeOk,asked,myRec:myRec.map(m=>({key:m.key,bar:m.bar,hint:m.hint,ok:m.ok,buf:m.buf})),myBuf:best?best.buf:null,myKey:best?best.key:null,
+  first,said:free.filter(f=>f.how==='asr'||(f.how==='self?'&&f.spoke)).length,asr:asrUsed,mic,voiced:mic?up.filter(f=>f.spoke).length:null,rt:first.map(f=>f.rt),
   retried:retry.length,caught,retry,passN,of:3,meWave,heard,taps:0,reps:heard+first.filter(f=>f.spoke).length,secs:Math.round((clock()-tStart)*10)/10}
- }finally{dead=true;meW.destroy();if(A)A.micClose()}}});
+ }finally{dead=true;meW.destroy();if(tape)tape.close();if(A)A.micClose()}}});
 
 // ── 「다음부터 말을 알아듣게 할까요?」 — 첫 입 판 결과 뒤에 한 번(결과 카드/뼈대가 부름) ──
 L.asrOffer=function(){return new Promise(async done=>{

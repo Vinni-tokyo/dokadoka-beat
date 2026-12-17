@@ -8,10 +8,10 @@
 .rx .who,.alt .ah span{font-family:var(--ffDot);font-size:var(--fT);font-weight:700;letter-spacing:0;white-space:nowrap}   /* 도트 글꼴은 꼬리표 12px 에만 */
 
 /* 입 판: 「통했다」 */
-.thru{flex:none;font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.03em;color:var(--txt);padding:2px 2px 0}
-.thru.ok{font-size:44px;color:var(--me);transform-origin:left center}
-.thru.ok.go{animation:rxThru .23s ease-out both}
-@keyframes rxThru{0%{transform:scale(.7)}39%{transform:scale(1.15)}100%{transform:none}}
+.thru{flex:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 2px;line-height:1.3}   /* 3차: 작은 한 줄(판 끝에서 이미 크게 한 번 봄) */
+.thru b{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--txt);white-space:nowrap}
+.thru.ok b{color:var(--me)}
+.thru span{font-size:13px;font-weight:600;color:var(--sub);word-break:keep-all}
 
 /* 1. 주인공: 오늘 내 것이 된 말 */
 .hxWrap{flex:1 1 auto;min-height:0;position:relative;display:flex;flex-direction:column}
@@ -25,6 +25,7 @@
 .rxSeal.big{position:absolute;top:-10px;right:-8px;width:var(--sealW);height:var(--sealW);font-size:21px;box-shadow:inset 0 0 0 4px #ff5a4a;background:#16161fd9;z-index:2}
 .rxSeal.big.mine{background:#ff5a4a;box-shadow:0 0 0 3px #ff5a4a33,0 0 24px 2px #ff5a4a88}
 .hxWrap.wait .rxSeal.big{opacity:0}
+.hxWrap.still .rxSeal.big{animation:none}   /* 이미 진한 도장인 문장: 「탁」 없이 찍힌 채 */
 .hxWrap:not(.wait) .rxSeal.big{animation:rxTak .26s cubic-bezier(.6,0,.9,.4) both}
 @keyframes rxTak{from{transform:rotate(-14deg) scale(2.4);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}
 .hxWrap.hit .rxSeal.big{animation:rxSet .17s ease-out both}
@@ -40,7 +41,15 @@
 .hxPa .t b{font-size:var(--fJ2);line-height:1.3;font-weight:700}
 .hxPa .t i{font-style:normal;font-size:var(--fK2);font-weight:600;color:#f5f5f7db;line-height:1.3}
 .hxPa .t i svg{width:15px;height:15px;color:var(--voice);vertical-align:-2px;margin-left:6px}
-.hxPa.rxSay{background:#9d8cff38}
+.hxPa.rxSay{background:#9d8cff38;box-shadow:inset 0 0 0 2px var(--voice)}
+/* 상대 말 소리가 나는 동안: 스피커 그림 자리에 움직이는 막대 셋(소리 나는 중) */
+.hxPa .eq{display:none;height:14px;align-items:center;gap:2px;margin-left:7px;vertical-align:-2px}
+.hxPa .eq u{width:3px;height:100%;border-radius:2px;background:var(--voice);text-decoration:none;transform-origin:center;animation:rxEq .6s ease-in-out infinite}
+.hxPa .eq u:nth-child(2){animation-delay:-.2s}
+.hxPa .eq u:nth-child(3){animation-delay:-.4s}
+.hxPa.rxSay .t i svg{display:none}
+.hxPa.rxSay .eq{display:inline-flex}
+@keyframes rxEq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 .hxLink{flex:none;width:3px;height:18px;margin:-6px 0 -6px 22px;border-radius:2px;background:var(--me);transform:scaleY(0);transform-origin:top}
 .hxLink.go{transform:none;transition:transform .32s ease-out}
 /* 내 대답: 가장 크게 */
@@ -51,11 +60,21 @@
 .hxMe>b{grid-column:1;min-width:0;overflow:hidden;font-size:var(--fJ1);line-height:1.22;font-weight:800;letter-spacing:-.015em}
 .hxMe .rd{grid-column:1;font-size:var(--fG);font-weight:400;color:var(--sub);line-height:1.3}
 .hxMe strong{grid-column:1;font-size:var(--fK1);line-height:1.25;font-weight:700;letter-spacing:-.02em;word-break:keep-all;margin-top:3px}
-.hxW{flex:1 1 44px;min-height:28px;max-height:84px;display:flex;flex-direction:column;gap:3px}
+.hxW{flex:1 1 44px;min-height:auto;max-height:84px;display:flex;flex-direction:column;gap:3px}
 .hxW>canvas{display:block;width:100%;flex:1 1 0;height:0;min-height:28px}
 .hxW .mw{flex:none;display:flex;align-items:center;gap:8px}
 .hxW .mw .who{color:var(--me)}
 .hxW .mw canvas{flex:1;min-width:0;height:14px;display:block}
+/* 내 목소리 다시 듣기(녹음이 있을 때만): 「원어민 ▶」(보라) 옆에 「내 목소리 ▶」(연두) */
+.hx.cmp .hxMe .sp{display:none}
+.hx.cmp .hxW .mw canvas{height:22px}
+.hxCmp{flex:none;display:flex;gap:8px}
+.hxCmp .cb{flex:1 1 0;min-width:0;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;white-space:nowrap}
+.hxCmp .cb.nat{background:#9d8cff26;color:var(--voice)}
+.hxCmp .cb.my{background:#c8ff3e1f;color:var(--me)}
+.hxCmp .cb.nat.rxSay{background:#9d8cff66;color:var(--txt)}
+.hxCmp .cb.my.rxSay{background:#c8ff3e59;color:var(--txt)}
+.hxPriv{flex:none;font-size:12px;line-height:1.3;font-weight:600;color:var(--sub);text-align:center;word-break:keep-all;margin-top:-4px}
 /* 덩어리 풀이 */
 .hxCh{display:flex;flex-direction:column;gap:5px;padding-top:10px;border-top:1px solid var(--line)}
 .hxCh div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;line-height:1.3}
@@ -91,6 +110,13 @@
 .rec .rt strong b{font-weight:800;font-variant-numeric:tabular-nums}
 .rec .rt span{font-size:12px;font-weight:600;color:var(--sub)}
 .more{flex:none;height:44px;padding:0 12px;border-radius:22px;background:var(--sf2);color:var(--sub);font-size:13px;font-weight:700;white-space:nowrap}
+/* 「말을 알아듣게 할까요」 한 줄(입 판 카드 안) */
+.rxOff{flex:none;min-height:52px;display:flex;align-items:center;gap:6px;padding:5px 6px 5px 16px}
+.rxOff .ot{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rxOff .ot b{font-size:var(--fG);line-height:1.3;font-weight:700;word-break:keep-all}
+.rxOff .ot span{font-size:12px;line-height:1.3;font-weight:600;color:var(--sub);word-break:keep-all}
+.rxOff .more{padding:0 14px}
+.rxOff .more.on{background:#c8ff3e24;color:var(--me)}
 .rxPat{flex:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:0 4px;font-size:13px;color:var(--sub);font-weight:600}
 .rxPat i{font-style:normal;font-weight:700;color:var(--dim)}
 .rxPat b{color:var(--txt);font-weight:700}
@@ -98,6 +124,7 @@
 /* 펼친 기록 */
 .rxSheet{position:absolute;inset:0;z-index:5;background:var(--bg);display:none;flex-direction:column;gap:10px;overflow-y:auto;animation:none!important}
 .rxSheet.open{display:flex}
+#rBody.rxOpen>:not(.rxSheet){visibility:hidden}   /* 펼친 동안 모서리 도장이 「접기」 뒤로 비치지 않게 */
 .shTop{flex:none;display:flex;align-items:center;justify-content:space-between}
 .shTop b{font-size:17px;font-weight:800}
 .shBig{flex:none;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:17px;font-weight:700;color:var(--sub)}
@@ -172,13 +199,12 @@
 @media (max-height:760px){
  #result .rTop{height:38px}
  #rBody.rx{gap:8px;--fJ1:28px;--fK1:22px;--fJ2:18px;--fK2:15px;--fG:13px;--sealW:64px}
- .thru{font-size:28px}
- .thru.ok{font-size:40px}
+ .thru b{font-size:18px}
  .hx{padding:12px 14px 11px;gap:8px}
  .hx .sp{width:44px;height:44px}
  .hxPa{padding:6px 12px}
  .hxMe strong{margin-top:2px}
- .hxW{flex-basis:32px;min-height:22px}
+ .hxW{flex-basis:32px}
  .hxW>canvas{min-height:22px}
  .hxCh{padding-top:8px;gap:3px}
  .alt{padding:8px 14px 9px;gap:3px}
@@ -189,12 +215,19 @@
  #rBtns.rxAsk .btnMain,#rBtns.rxAsk .btnSub{height:56px;font-size:17px}
  .rxAskBox h2{font-size:20px}
 }
-/* 넘칠 때 차례로: 쪽지·쓰임 숨김 → 맛보기 한 줄 → 물결 낮게 → 글자 한 단 작게(26 아래 금지) → 맛보기 숨김 → 덩어리 풀이 숨김 */
+/* 넘칠 때 차례로: 쪽지·쓰임 숨김 → 맛보기 한 줄 → 물결 낮게 → 글자 한 단 작게(26 아래 금지) → 맛보기 숨김 → (내 목소리 있을 때) 보라 물결 줄 · 알아듣기 줄 작은 글 숨김 → 덩어리 풀이 숨김 → 읽기 숨김 */
 #rBody.f1 .hxCh small,#rBody.f1 .hxCh .use{display:none}
 #rBody.f2 .alt .al+.al{display:none}
-#rBody.f3 .hxW{flex-basis:18px;min-height:18px}
+#rBody.f3 .hxW{flex-basis:18px}
 #rBody.f3 .hxW>canvas{min-height:18px}
 #rBody.f3 .hx{gap:6px}
 #rBody.f4{--fJ1:26px;--fK1:20px}
 #rBody.f5 .alt{display:none}
-#rBody.f6 .hxCh{display:none}
+#rBody.f6 .hx.cmp .hxW>canvas{display:none}   /* 내 목소리가 있을 때: 보라 물결 줄을 접음(연두 「나」 물결 · 두 단추는 남김) */
+#rBody.f6 .rxOff .ot span{display:none}
+#rBody.f6 .rxOff,#rBody.f6 .rec{min-height:44px;padding-top:2px;padding-bottom:2px}
+#rBody.f6{gap:6px}
+#rBody.f6 .hx{padding-top:10px;padding-bottom:9px;gap:5px}
+#rBody.f6 .hxCh{padding-top:6px;gap:1px}
+#rBody.f7 .hxCh{display:none}
+#rBody.f8 .hxMe .rd{display:none}

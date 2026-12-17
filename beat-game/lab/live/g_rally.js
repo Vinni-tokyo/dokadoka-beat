@@ -2,15 +2,17 @@
    소리 = journey_audio/duo-<이름>_<빠르기>bpm_g2.mp3(반주 + 원어민 목소리가 한 음원 · 속도 그대로) · 박 표 = try/duo_n5_g2.dat(B 박 길이 · segments[].hits[].t).
    곡은 묶음 넷(기 · 승 · 전 · 결)이고 묶음마다 [상대 말 듣는 마디 → (상대 말 치는 마디 2) → 내 대답 듣는 마디 → 내 대답 치는 마디 2].
    연습 판은 마디를 통째로만 고른다(박은 한 번도 안 끊김): 앞머리 마디와 「상대 말 치는 마디」는 건너뛰고
-     묶음마다  상대 말(듣기만) → 내 대답(듣기) → 내 차례 → 내 차례   ×4  → 끝마디.   (그대로면 첫 내 차례가 5.7초를 넘는 느린 곡 — 박 0.66초 이상 — 은 첫 묶음의 「내 대답 듣기」도 건너뜀)
+     묶음마다  상대 말(듣기만) → 내 대답(듣기) → 내 차례 → 내 차례   ×4  → 끝마디.   (느린 곡도 첫 묶음의 「내 대답 듣기」를 건너뛰지 않는다 — 첫 내 차례가 6초를 조금 넘어도 먼저 듣고 친다)
    박 시계 = 곡의 박 길이 B 와 마디 자리. 박 점 · 다가오는 고리 · 판정이 모두 이 시계를 쓴다. 뼈대 반주(킥 · 하이햇)는 끔(quiet · 「따라 쳐 보기」 동안만 켬).
    치는 음 = 박 표의 그 마디 음(기존 게임과 같은 것). 다만 덩어리 머리를 먼저 두고 ① 앞뒤 음과 반 박보다 가까운 음 ② 음절 맞춤 오차(err_ms)가 25ms 를 넘는 안쪽 음은 뺀다. 누르기 음은 머리만 톡.
    천천히 듣기는 뺌(곡 빠르기에 맞는 천천히 판이 없음 · 앞의 「오늘 말 소개」가 박 없이 맡음). 탭 자국은 박 점과 창 둘레 연두 빛뿐(물결은 원어민 소리만).
-   처음 하는 사람에게는 곡 앞에 「따라 쳐 보기」 한 마디(곡 빠르기 · 채점 없음 · 두 박 맞히면 바로 곡 · 최대 4마디).
-   돌려주는 값: {ok, first:[], taps(받아 친 수 ±200ms), hit(±120ms 안), of(칠 음 수), reps(원어민 소리 마디 수), beats, meWave:null} */
+   처음 하는 사람에게는 곡 앞에 「따라 쳐 보기」(곡 빠르기 · 그 곡 첫 묶음과 같은 점 자리 · 채점 없음 · 두 점 맞히면 바로 곡 · 최대 4마디).
+   한 음의 창 = 앞뒤로 min(200ms, 이웃 음까지 간격의 반). 한 음에 두 번 넘게 친 음은 받아 친 수에서 뺀다(난타는 0).
+   받아 친 수가 절반 아래면 곡 끝에 「한 번 더」를 권한다(한 번만 · 넘어가도 됨).
+   돌려주는 값: {ok, first:[], taps(받아 친 수 · 한 음에 한 번만 친 것), hit(±120ms 안), of(칠 음 수), reps(원어민 소리 마디 수), beats, sayAlong(한 점이라도 받아 친 「내 차례」 마디 수 · 마이크는 안 씀), again(한 번 더 했나), meWave:null} */
 (function(){'use strict';
-const PRE=.12,esc=LIVE.esc,Q=new URLSearchParams(location.search);
-if(!document.getElementById('ryCss')){const l=document.createElement('link');l.id='ryCss';l.rel='stylesheet';l.href='g_rally.css?v=20';document.head.append(l)}
+const PRE=.12,NEAR=LIVE.JUDGE.near,LAT=LIVE.lat,esc=LIVE.esc,Q=new URLSearchParams(location.search);
+if(!document.getElementById('ryCss')){const l=document.createElement('link');l.id='ryCss';l.rel='stylesheet';l.href='g_rally.css?v=30';document.head.append(l)}
 let DATP=null;const dat=()=>DATP||(DATP=fetch('../../try/duo_n5_g2.dat').then(r=>r.json()));
 
 // 그 마디에서 칠 음(곡 초 · 마디 시작부터)
@@ -21,11 +23,11 @@ function pick(e,me,seg){const slots=me.chunk_slots,keep=[],head=h=>slots.include
 function plan(e){
  const B=e.B,BAR=4*B,S=e.segments,me=e.parts.find(p=>p.speaker==='me'),pa=e.parts.find(p=>p.speaker==='partner'),bars=[];let taps=0,reps=0;
  const vend=t=>{const b=e.bars.find(x=>Math.abs(x.t-t)<.01),c=b&&(b.chunks||b.guide_chunks);return c&&c.length?c[c.length-1].t+c[c.length-1].len_s-t:BAR*.7};
- const add=(kind,who,src,o)=>{bars.push(Object.assign({kind,who,src,p:bars.length*BAR,vend:vend(src)},o));reps++};
- for(let i=0;i+3<S.length;i+=4){const A=S[i],C=S[i+2],blk=i/4;
-  add('listen','pa',A.t_call,{blk});
-  if(!(blk===0&&.42+8*B>5.7))add('listen','me',C.t_call,{blk});
-  for(const g of [C,S[i+3]]){const notes=pick(e,me,g);taps+=notes.length;add('hit','me',g.t_resp,{blk,notes,hide:i+4>=S.length&&g===S[i+3]})}}
+ const add=(kind,who,src,o)=>{bars.push(Object.assign({kind,who,src,p:bars.length*BAR,vend:vend(src)},o));reps++};let prevN=0;
+ for(let i=0;i+3<S.length;i+=4){const A=S[i],C=S[i+2],blk=i/4,hs=[C,S[i+3]].map(g=>pick(e,me,g)),more=blk&&hs[0].length>prevN?hs[0].length-prevN:0;prevN=hs[0].length;   // more = 앞 묶음보다 늘어난 점 수
+  add('listen','pa',A.t_call,{blk,more});
+  add('listen','me',C.t_call,{blk,more});
+  [C,S[i+3]].forEach((g,j)=>{taps+=hs[j].length;add('hit','me',g.t_resp,{blk,more:j?0:more,notes:hs[j],hide:i+4>=S.length&&j===1})})}
  const endT=e.end_bar*BAR;if(e.file_len_s-endT>.3)bars.push({kind:'listen',who:'end',src:endT,p:bars.length*BAR,vend:0,len:e.file_len_s-endT});
  const total=bars.reduce((a,b)=>a+(b.len||BAR),0);
  return {B,BAR,bpm:60/B,bars,me,pa,taps,reps,sec:total,beats:Math.round(total/B),first:bars.find(b=>b.kind==='hit').p}}
@@ -58,8 +60,9 @@ LIVE.reg('rally',{async run(stage,o){
   +'<i class="ryTg me">내 대답</i><div class="ryRows">'+s.me.chunks.map((c,i)=>'<div class="ryCk"><div class="j jp" lang="ja">'+esc(c.jp+pm[i])+'</div><div class="kr"><span class="k">'+esc(c.ko)+'</span><span class="r">'+esc(c.sound||c.kana||'')+'</span></div></div>').join('')+'</div>'
   +'<div class="ryWave"></div></div>'
   +(stage.state?'<div class="ryGap"></div>':'<div class="ryBand v"><i class="ic"></i><b></b><small></small></div>')
-  +'<div class="ryHand"><div class="ryLane"></div><div class="ryGuide"></div></div><div class="ryFlash"></div>';
- const $=c=>root.querySelector(c),say=$('.rySay'),bub=$('.ryBub'),rows=[...root.querySelectorAll('.ryCk')],band=$('.ryBand'),lane=$('.ryLane'),guide=$('.ryGuide'),flash=$('.ryFlash');
+  +'<div class="ryHand"><div class="ryTop"><span class="ryBlk"><i></i><i></i><i></i><i></i><em></em></span><span class="ryCombo"></span></div>'
+  +'<div class="ryMid"><div class="ryCue"></div><div class="ryLane"></div><div class="ryAsk" hidden><p></p><button class="btnMain ryAgain">한 번 더 쳐 보기</button><button class="btnSub rySkip">넘어가기</button></div></div><div class="ryGuide"></div></div><div class="ryFlash"></div>';
+ const $=c=>root.querySelector(c),say=$('.rySay'),bub=$('.ryBub'),rows=[...root.querySelectorAll('.ryCk')],band=$('.ryBand'),lane=$('.ryLane'),guide=$('.ryGuide'),flash=$('.ryFlash'),cue=$('.ryCue'),blkEl=$('.ryBlk'),comboEl=$('.ryCombo'),ask=$('.ryAsk');
  const bubSp=i=>bub.querySelectorAll('span[data-i="'+i+'"]');
  $('.ryWave').append(stage.wave.el);stage.win.append(root);stage.dots(0,-1);stage.line('');   // 박 표시 · 뜻 글은 창 안 한 곳씩만
  // 상태는 상태 띠 하나에만(뼈대의 stage.state 가 있으면 그것 · 없으면 같은 꼴의 내 띠)
@@ -79,9 +82,14 @@ LIVE.reg('rally',{async run(stage,o){
  const segs=[],notes=[],live=[];                                         // segs = 화면 칸(절대 시각 a) · notes = 채점하는 음 · live = 따라 쳐 보기 음까지
  const R=LIVE._rally={B,BAR,PRE,plan:P,segs,notes,live,T0:0,tutBars:0};  /* 시험에서 박 시각을 읽는 곳 */
 
- // ── 탭(화면 어디든 · ✕ 만 빼고): 가장 가까운 아직 안 친 음(±200ms 안)에 붙임 ──
- let got=0,hit=0,tapsAll=0,lastT=-9,hintT=0,reminded=false,view='listen';
- const near=(t,judged)=>{let best=null,bd=9;for(const n of live){if(judged?(!n.k||n.k==='miss'):n.k)continue;const dt=t-n.T;if(Math.abs(dt)<Math.abs(bd)){bd=dt;best=n}}return Math.abs(bd)<=LIVE.JUDGE.near?[best,bd]:[null,0]};
+ // ── 탭(화면 어디든 · ✕ 만 빼고): 그 탭이 창 안에 드는 아직 안 친 음에 붙임 ──
+ let tapsAll=0,lastT=-9,hintT=0,reminded=false,view='listen',combo=0;
+ // 한 음의 창: 앞뒤로 min(200ms, 이웃 음까지 간격의 반) → 늦은 탭이 다음 음에 붙지 않는다
+ const setWin=()=>{live.sort((a,b)=>a.T-b.T);live.forEach((n,i)=>{n.wl=i?Math.min(NEAR,(n.T-live[i-1].T)/2):NEAR;n.wr=i+1<live.length?Math.min(NEAR,(live[i+1].T-n.T)/2):NEAR})};
+ const near=(t,judged)=>{let best=null,bd=9;for(const n of live){if(judged?(!n.k||n.k==='miss'):n.k)continue;const dt=t-n.T;if(dt<-n.wl||dt>n.wr)continue;if(Math.abs(dt)<Math.abs(bd)){bd=dt;best=n}}return [best,best?bd:0]};
+ const clean=n=>n.k&&n.k!=='miss'&&!n.multi;                              // 받아 친 음 = 한 번만 쳐서 맞은 음
+ const tally=()=>{const c=notes.filter(clean);return {got:c.length,hit:c.filter(n=>Math.abs(n.dt)<=LIVE.JUDGE.good).length}};
+ const setCombo=v=>{combo=v;comboEl.textContent=v>=3?'이어 '+v:''};
  const say1=(t,sec)=>{paint(t);hintT=performance.now()+sec*1000};       // 띠 오른쪽 작은 글에 잠깐
  const POP={perfect:'딱!',good:'좋아',near:'아슬'};
  function feel(n,k,slow){                                               // 손맛(UX_SPEC §4-1): 박 점 눌림 · 터지는 고리 · 판정 글은 친 박 점 바로 위
@@ -91,13 +99,15 @@ LIVE.reg('rally',{async run(stage,o){
   if(k==='perfect'){const u=document.createElement('u');el.append(u);u.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:.9},{transform:'translate(-50%,-50%) scale(2.2)',opacity:0}],{duration:180,easing:'ease-out'}).onfinish=()=>u.remove();
    say.animate([{transform:'none'},{transform:'translateY(2px)'},{transform:'none'}],{duration:90})}
   const p=document.createElement('em');p.className='ryPop '+k;p.textContent=slow?'천천히!':POP[k];el.append(p);const top=k==='perfect'?1.25:k==='good'?1.12:1;
-  p.animate([{transform:'translateX(-50%) scale(.6)',opacity:1,offset:0},{transform:'translateX(-50%) scale('+top+')',opacity:1,offset:.12},{transform:'translateX(-50%) scale(1)',opacity:1,offset:.3},{transform:'translateX(-50%) scale(1)',opacity:1,offset:.73},{transform:'translate(-50%,-8px) scale(1)',opacity:0,offset:1}],{duration:600}).onfinish=()=>p.remove()}
+  const tx=n.pos<1?'-18px':n.pos>6?'calc(18px - 100%)':'-50%',og=n.pos<1?'0 100%':n.pos>6?'100% 100%':'50% 100%';p.style.transformOrigin=og;   /* 첫 칸 · 끝 칸의 판정 글은 창 안쪽으로 붙임 */
+  p.animate([{transform:'translateX('+tx+') scale(.6)',opacity:1,offset:0},{transform:'translateX('+tx+') scale('+top+')',opacity:1,offset:.12},{transform:'translateX('+tx+') scale(1)',opacity:1,offset:.3},{transform:'translateX('+tx+') scale(1)',opacity:1,offset:.73},{transform:'translate('+tx+',-8px) scale(1)',opacity:0,offset:1}],{duration:600}).onfinish=()=>p.remove()}
  const edge=v=>flash.animate([{opacity:v},{opacity:0}],{duration:140,easing:'ease-out'});   // 누른 자국 = 창 둘레 연두 빛(물결 · 손자리 동그라미는 안 그림)
  stage.tapZone(document.getElementById('play')||stage.win,ev=>{
-  const quick=ev.t-lastT<.18;lastT=ev.t;
+  if(view==='ask')return;
+  const quick=ev.t-lastT<.1;lastT=ev.t;                                    /* 0.1초 안 겹쳐 친 것만 「천천히」(8분 두 점을 ±40ms 로 쳐도 사이는 0.15초를 넘음) */
   const [n,dt]=near(ev.t,false);
   if(!n){const [j]=near(ev.t,true);edge(.3);
-   if(j){j.multi=true;if(j.k==='perfect'){j.k='good';if(j.el)j.el.classList.replace('perfect','good')}say1('천천히!',1)}        // 한 음에 두 번 → 최대 「좋아」
+   if(j){if(!j.tut&&!j.multi)setCombo(0);j.multi=true;if(j.k==='perfect'){j.k='good';if(j.el)j.el.classList.replace('perfect','good')}say1('천천히!',1)}        // 한 음에 두 번 → 최대 「좋아」 · 받아 친 수에서 뺌
    else if(view==='listen')say1('듣고 나서 쳐요',1.2);
    else tapsAll++;
    return}
@@ -105,22 +115,21 @@ LIVE.reg('rally',{async run(stage,o){
   let k=LIVE.judge(dt);if(quick){n.multi=true;if(k==='perfect')k='good'}
   n.k=k;n.dt=dt;n.raw=ev.raw;n.bias=dt+LIVE.lat.offset();
   stage.sfx(k==='perfect'?'perfect':'hit');edge(k==='perfect'?1:.5);feel(n,k,quick);
-  if(!n.tut){got++;if(Math.abs(dt)<=LIVE.JUDGE.good)hit++}},{wave:false});   // 물결은 원어민 소리만(탭 자국을 물결에 안 그림)
+  if(!n.tut)setCombo(quick?0:combo+1)},{wave:false});   // 물결은 원어민 소리만(탭 자국을 물결에 안 그림)
 
  // ── 그림(귀에 들리는 시계를 읽기만 함) ──
  let off=null;
  const clock=()=>{const p=performance.now()/1000,a=stage.now();if(off===null||Math.abs(a-p-off)>.05)off=a-p;else off+=(a-p-off)*.1;return p+off};
- let laneSeg=null,curCk=-9,glowOff=0,ringEl=null,tkNow=-1;
+ let laneSeg=null,curCk=-9,glowOff=0,ringEl=null,tkNow=-1,tks=[],laneW=0;
  const X=pos=>((pos+.5)/8*100).toFixed(2)+'%';
  function buildLane(h){                                                  // 박 줄 = 한 마디(8분 여덟 칸): 칠 음은 큰 점 · 그 밖의 박은 작은 점 · 아래에 덩어리 읽기
-  laneSeg=h;lane.textContent='';ringEl=null;tkNow=-1;if(!h)return;
+  laneSeg=h;lane.textContent='';ringEl=null;tkNow=-1;tks=[];if(!h)return;
   const trk=document.createElement('div'),lb=document.createElement('div');trk.className='ryTrk';lb.className='ryLbls';lane.append(trk,lb);
-  for(let b=0;b<4;b++)if(!h.notes.some(n=>n.pos===b*2)){const t=document.createElement('span');t.className='ryTk';t.dataset.b=b;t.style.left=X(b*2);trk.append(t)}
+  for(let b=0;b<4;b++)if(!h.notes.some(n=>n.pos===b*2)){const t=document.createElement('span');t.className='ryTk';t.dataset.b=b;t.style.left=X(b*2);trk.append(t);tks.push(t)}
   for(const n of h.notes){const el=document.createElement('span');el.className='ryN'+(n.k&&n.k!=='miss'?' ok '+n.k:'');el.style.left=X(n.pos);el.innerHTML='<i></i><b></b>';trk.append(el);n.el=el;n.ring=el.firstChild}
   const grp=(txt,a,b,rest)=>{const g=document.createElement('div');g.className='ryLbl'+(rest?' rest':'');g.style.flexGrow=b-a;g.textContent=txt;lb.append(g)};
-  if(h.kind==='tut'){grp('쉼',0,4,true);grp('여기서 톡',4,8);return}
   const sl=meSl||[0];sl.forEach((a,i)=>{const c=s.me.chunks[i];grp(meSl?c.sound||c.ko:s.me.sound||s.me.ko,a,i+1<sl.length?sl[i+1]:8)});
-  for(const g of lb.children)if(g.scrollWidth>g.clientWidth+1)g.classList.add('sm')}
+  for(const g of lb.children)if(g.scrollWidth>g.clientWidth+1)g.classList.add('sm');laneW=trk.clientWidth}
  // 말 판에서 지금 덩어리만 밝게: 보라 막대 = 원어민이 말하는 중 · 연두 막대 = 내가 칠 덩어리
  function light(seg,ci){curCk=ci;const me=seg.who==='me',lis=seg.kind==='listen',off=seg.kind==='tut'||seg.who==='end';
   rows.forEach((r,i)=>{const on=me&&!off&&(ci===-1||ci===i);r.classList.toggle('on',on&&lis);r.classList.toggle('hit',on&&!lis)});
@@ -129,9 +138,15 @@ LIVE.reg('rally',{async run(stage,o){
  function show(seg){
   view=seg.kind==='listen'?'listen':'hit';const tut=seg.kind==='tut';
   root.dataset.view=view;root.classList.toggle('hide',!!seg.hide);
-  guide.textContent=tut?'연두 고리가 닫힐 때 화면 어디든 톡 · 점수는 안 매겨요':view==='hit'?'원어민 소리에 맞춰, 입 모양으로 같이 말하며 톡 톡':seg.who==='me'?'듣고 나서, 입 모양으로 따라 말하며 쳐요':'';
+  guide.textContent=tut?'연두 고리가 닫힐 때 화면 어디든 톡 · 점수는 안 매겨요':view==='hit'?'원어민 소리에 맞춰, 소리 내어 같이 말하며 톡 톡':seg.who==='me'?'듣고 나서, 소리 내어 같이 말하며 쳐요':'';
+  const fin=seg.who==='end',tl=fin?tally():null,low=fin&&tl.got<P.taps/2;
   if(view==='hit')setState('tap','내 차례 · 톡 톡',tut?'따라 쳐 보기':seg.hide?'글 없이':'화면 어디든');
-  else setState('listen','듣기',seg.who==='pa'?'상대 말':seg.who==='me'?'내 대답':'잘했어요');
+  else setState('listen','듣기',seg.who==='pa'?'상대 말':seg.who==='me'?'내 대답':!low?'잘했어요':tl.got?'박이 아직 낯설어요':'이번엔 듣기만 했어요');
+  // 예고 줄: 듣는 마디에서 「다음 마디 · 내 차례」 · 점이 늘어나는 묶음 앞에서 「이번엔 하나 더」
+  const more=seg.more?'이번엔 '+(seg.more===1?'하나':seg.more+'개')+' 더':'';
+  cue.textContent=tut?'곡과 같은 자리예요 · 두 번 맞히면 바로 곡':seg.kind==='listen'&&seg.who==='me'?'다음 마디 · 내 차례'+(more?' · '+more:''):more;cue.classList.remove('soon');
+  // 묶음 진행(4칸)
+  {const b=tut?-1:fin?4:seg.blk;[...blkEl.children].forEach((x,i)=>{if(i<4){x.classList.toggle('f',i<b);x.classList.toggle('now',i===b)}});blkEl.lastChild.textContent=tut?'':fin?'끝':(b+1)+' / 4'}
   hintT=0;light(seg,-1);
   if(seg.who==='pa'||seg.who==='me')stage.wave.native(vw[seg.who],seg.a-PRE);else stage.wave.clear();
   if(view==='hit'||seg.who==='end'){stage.glow(null);glowOff=0}else{stage.glow('native');glowOff=seg.a+seg.vend}}   // 창 둘레: 원어민 소리가 나는 동안 보라 · 내 차례 연두
@@ -145,21 +160,24 @@ LIVE.reg('rally',{async run(stage,o){
   const seg=segs[si];if(seg!==shown){shown=seg;show(seg)}
   if(hintT&&performance.now()>hintT){hintT=0;paint(stS)}
   if(glowOff&&now>glowOff){glowOff=0;stage.glow(null)}
-  for(const n of live){if(n.end)continue;if(now-n.T<=LIVE.JUDGE.near)continue;
-   n.end=true;if(!n.k){n.k='miss';if(n.el)n.el.classList.add('miss')}
-   else if((n.k==='perfect'||n.k==='good')&&!n.multi)LIVE.lat.add(n.bias-LIVE.lat.offset())}   // 쏠림 표본: 한 음에 한 번 친 「딱!·좋아」만
+  for(const n of live){if(n.end)continue;if(now-n.T<=n.wr)continue;
+   n.end=true;if(!n.k){n.k='miss';if(n.el)n.el.classList.add('miss');if(!n.tut)setCombo(0)}
+   else if(!n.multi&&!(n.tut&&LAT.seed)){const d=n.bias-LAT.offset();                          // 쏠림 표본: 한 음에 한 번만 친 것만 넘김(난타는 안 넘김)
+    if(n.k!=='near')LAT.add(d);else if(LAT.near)LAT.near(d)}}                                  //  「딱!·좋아」는 바로 · 「아슬」은 뼈대가 같은 쪽으로 이어질 때만 받음(따라 쳐 보기 탭은 아래 seed 로 한꺼번에)
   // 박 줄: 듣는 동안은 다음에 칠 마디를 회색으로 미리 · 앞 마디의 마지막 음이 끝난 뒤(늦어도 새 마디 0.1박 앞)에 갈아 끼움
   let want=view==='hit'?seg:null;for(let j=si+1;!want&&j<segs.length;j++)if(segs[j].kind!=='listen')want=segs[j];
   if(want!==laneSeg&&(!laneSeg||!want||laneSeg.notes.every(n=>n.end||n.k)||now>=want.a-.1*B))buildLane(want);
   lane.classList.toggle('pre',view!=='hit'||laneSeg!==seg&&now<seg.a-B);
   if(seg.kind==='hit'&&!seg.swept&&seg.notes.every(n=>n.end)){seg.swept=true;             // 한 마디를 다 받음 → 내 대답 줄의 연두 막대가 한 번 훑음
    if(seg.notes.every(n=>n.k==='perfect'||n.k==='good'))for(const r of rows)r.animate([{boxShadow:'inset 4px 0 0 #fff'},{boxShadow:'inset 4px 0 0 #c8ff3e'}],{duration:240})}
-  if(!reminded&&got===0&&notes.length>1&&notes[1].k==='miss'&&notes[0].k==='miss'){reminded=true;say1('화면을 톡',2.4);guide.textContent='연두 고리가 닫힐 때 화면 어디든 톡'}
+  if(!reminded&&tapsAll===0&&notes.length>1&&notes[1].k==='miss'&&notes[0].k==='miss'){reminded=true;say1('화면을 톡',2.4);guide.textContent='연두 고리가 닫힐 때 화면 어디든 톡'}
   // 고리는 다음에 칠 음 하나에만(1박 앞부터 96 → 36 으로 곧게). 다음 마디 첫 음이면 같은 자리 점에 그림
   let nx=null;if(view==='hit')for(const n of live)if(!n.k&&n.T-now<=B&&(!nx||n.T<nx.T))nx=n;
   let rg=nx?nx.ring&&nx.ring.isConnected?nx.ring:laneSeg&&(laneSeg.notes.find(m=>m.pos===nx.pos)||{}).ring:null;
   if(rg!==ringEl){if(ringEl)ringEl.style.opacity='0';ringEl=rg||null}
-  if(rg){const c=Math.max(0,(nx.T-now)/B);rg.style.opacity=String(1-c*.65);rg.style.width=rg.style.height=(36+c*60).toFixed(1)+'px'}
+  let rad=0;if(rg){const c=Math.max(0,(nx.T-now)/B);rg.style.opacity=String(1-c*.65);rg.style.width=rg.style.height=(36+c*60).toFixed(1)+'px';rad=18+c*30}
+  for(const t of tks)t.style.visibility=rad&&Math.abs(t.dataset.b*2-nx.pos)/8*laneW<rad+8?'hidden':'';   /* 고리와 겹치는 작은 박 점은 숨김 */
+  cue.classList.toggle('soon',seg.kind==='listen'&&seg.who==='me'&&now>=seg.a+2*B);                        /* 듣는 마디 끝 두 박: 예고가 연두로 */
   // 작은 박 점: 지금 박이 밝아짐(곡의 박 시계)
   {const bi=now>=seg.a?Math.floor((now-seg.a)/B)%4:-1;if(bi!==tkNow){tkNow=bi;for(const t of lane.querySelectorAll('.ryTk'))t.classList.toggle('now',+t.dataset.b===bi)}}
   // 말 판: 지금 소리 나는 덩어리
@@ -167,20 +185,45 @@ LIVE.reg('rally',{async run(stage,o){
   requestAnimationFrame(frame)}
  requestAnimationFrame(frame);
 
- // ── 따라 쳐 보기(처음 하는 사람 · 곡 빠르기의 박 소리만 · 쉼 쉼 톡 톡) → 박을 이어서 곡 ──
- const tq=Q.get('tut');let tutLeft=(tq!=null?tq==='1':!LIVE.order.some(LIVE.rec.learned))?4:0;
+ // ── 따라 쳐 보기(처음 하는 사람 · 곡 빠르기의 박 소리만 · 그 곡 첫 묶음과 같은 점 자리) → 박을 이어서 곡 ──
+ const tq=Q.get('tut'),tutOn=tq!=null?tq==='1':!LIVE.order.some(LIVE.rec.learned);
  let T0=ctx.currentTime+.3+PRE;
- if(tutLeft){const TT=ctx.currentTime+.35+B;stage.beat.start(P.bpm,{at:TT});
-  for(let i=0;tutLeft;i++){const a=TT+i*BAR,t={kind:'tut',who:'tut',a,notes:[{pos:4,T:a+2*B,tut:true},{pos:6,T:a+3*B,tut:true}]};
-   segs.push(t);live.push(...t.notes);R.tutBars++;tutLeft--;T0=a+BAR;
-   if(!await stage.at(T0-.32))return;
-   if(t.notes.every(n=>n.k&&n.k!=='miss'))tutLeft=0}}
+ if(tutOn){const at=ctx.currentTime+.35,fb=P.bars.find(b=>b.kind==='hit'),tb=[];stage.beat.start(P.bpm,{at});      // 박 소리 두 번 뒤 첫 마디
+  for(let i=0;i<4;i++){const a=at+2*B+i*BAR;tb.push({kind:'tut',who:'tut',a,notes:fb.notes.map(n=>({pos:n.pos,ci:n.ci,T:a+n.rel,tut:true}))})}
+  segs.push(...tb);for(const t of tb)live.push(...t.notes);setWin();
+  // 두 점 맞히면 바로 곡. 판단은 귀에 들리는 시계로(출력 지연이 커도 탭이 도착한 뒤에 봄) · 한 마디의 창이 다 닫히면 다음 마디
+  let used=0;
+  for(const t of tb){used++;const need=Math.min(2,t.notes.length),okN=()=>t.notes.filter(clean).length>=need,lastT=t.notes[t.notes.length-1].T;
+   while(!okN()&&stage.now()<lastT+NEAR+.03)if(!await stage.wait(.03))return;
+   if(okN())break}
+  R.tutBars=used;
+  for(const t of tb.slice(used)){segs.splice(segs.indexOf(t),1);for(const n of t.notes)live.splice(live.indexOf(n),1)}
+  T0=tb[used-1].a+BAR;while(T0-PRE<ctx.currentTime+.06)T0+=B;             // 곡은 다음 마디 첫 박에(예약이 늦었으면 박 단위로 미룸 — 박은 안 끊김)
+  if(!await stage.at(T0-.32))return;
+  if(LAT.seed){const c=tb.flatMap(t=>t.notes).filter(clean),o=LAT.offset();                 // 따라 쳐 보기 탭으로 첫 쏠림 잡기(뼈대 몫 · 안 받으면 「딱!·좋아」만 하나씩)
+   if(!LAT.seed(c.map(n=>n.bias-o)))for(const n of c)if(n.k!=='near')LAT.add(n.bias-LAT.offset())}}
  // ── 곡: 이어 붙인 소리를 한 번에 예약 · 반주는 곡 안에 있으므로 뼈대 박은 소리 없이 시계만 ──
- stage.beat.start(P.bpm,{at:T0,quiet:true});R.T0=T0;
- stage.audio.playBuf(mix,{when:T0-PRE,glow:false,wave:false});
- for(const b of P.bars){const g=Object.assign({},b,{a:T0+b.p,notes:(b.notes||[]).map(n=>({pos:n.pos,ci:n.ci,T:T0+b.p+n.rel}))});segs.push(g);notes.push(...g.notes);live.push(...g.notes)}
- R.first=T0+P.first;
- const ok=await stage.at(T0+P.sec+.15);done=true;if(!ok)return;
- if(tapsAll>=8&&got/P.taps<.2)LIVE.lat.reset();        // 거의 못 맞힌 판(난타 · 보정 틀어짐) → 쏠림 보정을 0 으로
- return {ok:true,first:[],taps:got,hit,of:P.taps,reps:P.reps,beats:P.beats,meWave:null}}});
+ let plays=0,sayAlong=0,res=null;
+ for(;;){plays++;
+  stage.beat.start(P.bpm,{at:T0,quiet:true});R.T0=T0;
+  stage.audio.playBuf(mix,{when:T0-PRE,glow:false,wave:false});
+  for(const b of P.bars){const g=Object.assign({},b,{a:T0+b.p,notes:(b.notes||[]).map(n=>({pos:n.pos,ci:n.ci,T:T0+b.p+n.rel}))});segs.push(g);notes.push(...g.notes);live.push(...g.notes)}
+  setWin();R.first=T0+P.first;
+  if(!await stage.at(T0+P.sec+.15+LIVE.lat.out+Math.max(0,LIVE.lat.offset())))return;   // 곡 끝 = 귀에 다 들린 뒤(출력 지연만큼 더 기다림)
+  res=tally();sayAlong+=segs.filter(g=>g.kind==='hit'&&g.notes.some(clean)).length;
+  if(tapsAll>=8&&res.got/P.taps<.2)LIVE.lat.reset();        // 거의 못 맞힌 판(난타 · 보정 틀어짐) → 쏠림 보정을 0 으로
+  if(res.got>=P.taps/2||plays>1)break;
+  // 절반 아래(하나도 안 쳤거나 난타): 「한 번 더」를 권함(한 번만 · 넘어가도 됨)
+  segs.length=0;live.length=0;buildLane(null);stage.wave.clear();stage.glow(null);setCombo(0);
+  view='ask';root.dataset.view='ask';root.classList.remove('hide');rows.forEach(r=>r.classList.remove('on','hit'));bub.classList.remove('on');
+  setState('pick','한 번 더?',res.got+' / '+P.taps);cue.textContent='';guide.textContent='';
+  ask.firstChild.textContent=!tapsAll?'이번엔 치지 않았어요 · 연두 고리가 닫힐 때 화면 어디든 톡 치면 돼요':notes.filter(n=>n.multi).length>P.taps/2?'한 점에 한 번만 쳐요 · 연두 고리가 닫힐 때 톡':'받아 친 박 '+res.got+' / '+P.taps+' · 한 번 더 하면 손에 붙어요';
+  ask.hidden=false;
+  const pickd=await Promise.race([new Promise(r=>{ask.children[1].onclick=()=>r('again');ask.children[2].onclick=()=>r('skip')}),stage.wait(1e6).then(()=>null)]);
+  if(!pickd||stage.aborted)return;ask.hidden=true;
+  if(pickd==='skip')break;
+  notes.length=0;tapsAll=0;lastT=-9;shown=null;reminded=true;setState('listen','듣기','한 번 더');
+  T0=ctx.currentTime+.4+PRE}
+ done=true;
+ return {ok:true,first:[],taps:res.got,hit:res.hit,of:P.taps,reps:P.reps*plays,beats:P.beats*plays,sayAlong,again:plays>1,meWave:null}}});
 })();

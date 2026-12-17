@@ -3,27 +3,43 @@
    한 마디 = 듣기(큰 보라 물결만 · 글 0 · 고를 칸도 안 그림) → [핵심 문제만] 「속으로 먼저 대답」 틈(내 대답 길이 + 1박 · 차오르는 막대)
              → 고르기(칸 셋이 한 번에 · 최대 4초) → 되짚기(위 = 상대 말 말풍선 + 보라 물결 · 띠 아래 = 배운 말: 일본어 32 · 소리 단추 · 읽기 · 뜻 24 · 덩어리 풀이 칸 + 원어민 소리)
    틀리면(G5): 빨강 · 흔들림 없이 고른 칸이 흐려지고 정답 칸에 연두 테 → 원어민 소리 한 번 더 → 되짚기. 본무대 오늘 핵심(마지막 마디)을 틀리면 인사 전에 한 번 더.
-   상태 글은 뼈대 상태 띠 한 곳(stage.state · stage.timer). 자기 띠는 없음. 「속으로 먼저 대답」 틈은 종류 'speak'(연두).
+   상태 글은 뼈대 상태 띠 한 곳(stage.state · stage.timer). 자기 띠는 없음. 「속으로 먼저 대답」 틈은 종류 'think'(연두 · 말풍선 그림 — 마이크가 아님).
    반주: 원칙 「센 박 = 발화 덩어리 시작」. 판을 시작할 때 이 판에서 틀 목소리마다 덩어리 시작(첫소리 + 0.2초 넘는 쉼 뒤 첫소리)을 봉투로 찾아,
          첫소리를 박에 놓았을 때 나머지 시작이 박에서 얼마나 벗어나는지 잼 → 중앙값 30ms · 최대 80ms 안이고 못 찾은 덩어리가 없을 때만 반주를 깖(그때는 목소리 첫소리마다 센 박을 다시 맞춤).
          아니면 반주 없이 목소리만(효과음은 그대로). 잰 값은 LIVE._dbg.ans.sync. 시험용: 주소에 &back=1(억지로 켬) · &back=0(끔)
+   뜻 글(12-17 3차): 문장 뜻은 뼈대 LIVE.ko(key,'me'|'pa') · 덩어리 뜻은 LIVE.koChunks — 소개 · 홈 · 결과와 글자까지 같은 글(없으면 덩어리 뜻을 이은 옛 값).
+         헷갈림 보기(extra.json nm · nc)는 정답과 물음표 · 쉼표 · 괄호 · 조사 한 글자만 다르면 버리고 다른 문장 뜻으로 채움. 정답에 쉼표가 있으면 헷갈림 보기도 같은 자리에 쉼표.
    어느 문장을 어떤 꼴로 낼지는 core 가 opts.plan 으로 줌([{q:'core'|'pmean'|'amean'|'chunk', key, part, far2}]). 여기서는 후보 셋(G2~G4) · 자리(G7) · 화면 · 시간만.
    시계: AudioContext 하나 · 박 0.533초(112.5BPM) · 원어민 소리는 길이 · 빠르기 그대로. 고르기에는 박 판정이 없음(아무 때나 누름).
    돌려주는 값: {ok, mode, first:[{key,kind:'listen',ok,firstTry,q,bar,miss?}], taps:0, reps(원어민 소리 수), score:{n,of}(첫 번에 맞힌 마디), regrab(다시 붙잡은 문장 수),
                  ear:{n,of,keys}|{skip:true}(귀 재 보기만 · 이때 first 는 []) } */
 (function(){'use strict';
 const BPM=112.5,BEAT=60/BPM,PICK=4,esc=LIVE.esc,FORCE=/[?&]back=([01])/.exec(location.search);
-if(!document.getElementById('anCss')){const l=document.createElement('link');l.id='anCss';l.rel='stylesheet';l.href='g_answer.css?v=3';document.head.append(l)}
+if(!document.getElementById('anCss')){const l=document.createElement('link');l.id='anCss';l.rel='stylesheet';l.href='g_answer.css?v=4';document.head.append(l)}
 let EXTRA=null;
 const extra=()=>EXTRA||(EXTRA=fetch('extra.json').then(r=>r.json()).catch(()=>({})));
 const SPK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
 const ASK={core:'내 대답은?',pmean:'상대가 한 말은?',amean:'무슨 뜻?',chunk:'무슨 뜻?'};
 const norm=s=>String(s||'').replace(/[\s·,.?!~()]/g,'');
-const clean=t=>String(t||'').replace(/,/g,' ').replace(/\s+/g,' ').trim();   // 쉼표는 모두 뺌(자료마다 쉼표가 달라 정답이 티 나지 않게 · 받아 부르기와 같은 규칙)
-const join=ch=>clean(ch.map(c=>c[1]).join(' '));
+const clean=t=>String(t||'').replace(/,/g,' ').replace(/\s+/g,' ').trim();
+const join=ch=>clean(ch.map(c=>c[1]).join(' '));                                     // 옛 값: 덩어리 뜻을 띄어 이은 것
+const KO=(k,who)=>(LIVE.ko&&LIVE.ko(k,who))||join(LIVE.item(k)[who==='pa'?'p':'c']);   // 문장 뜻 한 곳(소개 · 홈 · 결과와 같은 글)
+const KC=(k,who)=>{const a=LIVE.koChunks?LIVE.koChunks(k,who):[];return a.length?a:LIVE.item(k)[who==='pa'?'p':'c'].map(c=>c[1])};
+// 헷갈림 보기 다듬기: 괄호 풀이는 빼고, 정답에 쉼표가 있으면 같은 자리(같은 첫마디 뒤 · 아니면 끝에서 같은 낱말 수 앞)에 쉼표를 넣음 → 쉼표로 정답이 티 나지 않게
+const bare=t=>String(t||'').replace(/\s*\(.*?\)/g,'').replace(/\s+/g,' ').trim();
+function likeRight(w,right){w=bare(w);const i=right.indexOf(',');if(i<0||w.includes(','))return w;
+ const head=right.slice(0,i),ws=w.split(' ');if(w.startsWith(head+' '))return head+','+w.slice(head.length);
+ const nt=right.slice(i+1).trim().split(' ').length,nh=head.split(' ').length,at=ws.length>nt?ws.length-nt:nh<ws.length?nh:0;
+ return at?ws.slice(0,at).join(' ')+', '+ws.slice(at).join(' '):w}
+// 정답과 사실상 같은 글인가: 물음표 · 쉼표 · 띄어쓰기 · 괄호 풀이만 다르거나, 조사 한 글자만 다름
+const PT='은는이가을를도에',core=t=>norm(bare(t));
+function alike(a,b){a=core(a);b=core(b);if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;
+ let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;const A=a.slice(i),B=b.slice(i);
+ if(a.length===b.length)return A.slice(1)===B.slice(1)&&PT.includes(A[0])&&PT.includes(B[0]);
+ const l=A.length>B.length?A:B,sh=A.length>B.length?B:A;return l.slice(1)===sh&&PT.includes(l[0])}
 // 문장을 덩어리 span 으로(쉼표는 앞 덩어리에 붙임) → 줄이 넘어갈 때 덩어리 사이에서 넘어감. 덩어리를 못 찾으면 글 그대로
 const chunked=(jp,ch)=>{let at=0;const cut=[];for(const c of ch){const j=jp.indexOf(c[0],at);if(j<0)return esc(jp);cut.push(j);at=j+c[0].length}
- return cut.map((j,i)=>'<span class="c">'+esc(jp.slice(i?cut[i]:0,i+1<cut.length?cut[i+1]:jp.length))+'</span>').join('')};                           // G4: 뜻 = 덩어리 뜻을 띄어 이은 것
+ return cut.map((j,i)=>'<span class="c">'+esc(jp.slice(i?cut[i]:0,i+1<cut.length?cut[i+1]:jp.length))+'</span>').join('')};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 // 문제 하나 짜기. st = {pos:[지난 정답 자리…], used:Set(이미 쓴 가까운 뜻)}
@@ -32,26 +48,27 @@ function makeQ(p,X,st){
  const others=LIVE.order.filter(k=>k!==p.key),same=k=>LIVE.sceneOf(k)===sc,lr=others.filter(rec.learned);
  // 먼 것 순위: ① 이미 배운 다른 주고받기(같은 장면 먼저) ② 같은 장면에서 아직 안 배운 것 (③ 모자라면 그 밖)
  const far=shuffle(lr.filter(same)).concat(shuffle(lr.filter(k=>!same(k))),shuffle(others.filter(k=>same(k)&&!rec.learned(k))),others.filter(k=>!same(k)&&!rec.learned(k)));
- const near=list=>shuffle(list||[]).sort((a,b)=>st.used.has(a)-st.used.has(b));       // 같은 판에서 안 쓴 것 먼저
+ // 가까운 뜻: 정답(지금 글 · 옛 이은 글)과 사실상 같은 것은 버림 · 같은 판에서 안 쓴 것 먼저 · 쉼표는 정답 꼴로
+ const near=(list,right,old)=>shuffle((list||[]).filter(w=>!alike(w,right)&&!alike(w,old))).map(w=>likeRight(w,right)).sort((a,b)=>st.used.has(a)-st.used.has(b));
  const rd=o=>o.sound||o.kana||'',meRd=rd(s.me)||(x.cr||[]).join(' ');
- const who=s.role&&s.role!=='상대'?s.role:'상대',parts=it.c.map((c,i)=>({jp:c[0],rd:rd(s.me.chunks[i]||{})||(x.cr||[])[i]||'',ko:c[1]}));
- const rowPa={tag:who,jp:s.pa.jp,ko:join(it.p)},rowMe={tag:'내 대답',mine:true,jp:s.me.jp,html:chunked(s.me.jp,it.c),rd:meRd,ko:join(it.c),parts};
+ const who=s.role&&s.role!=='상대'?s.role:'상대',kcMe=KC(p.key,'me'),parts=it.c.map((c,i)=>({jp:c[0],rd:rd(s.me.chunks[i]||{})||(x.cr||[])[i]||'',ko:kcMe[i]||c[1]}));
+ const rowPa={tag:who,jp:s.pa.jp,ko:KO(p.key,'pa')},rowMe={tag:'내 대답',mine:true,jp:s.me.jp,html:chunked(s.me.jp,it.c),rd:meRd,ko:KO(p.key,'me'),parts};
  let right,wrong,listen,back;
  if(p.q==='chunk'){
   const side=p.part==='c'?'c':'p',i=it[side].length-1,ch=it[side][i],co=s[side==='c'?'me':'pa'].chunks[i]||{};
-  right=ch[1];listen=ch[2];
+  right=KC(p.key,side==='c'?'me':'pa')[i]||ch[1];listen=ch[2];
   wrong=shuffle(it.p.concat(it.c).filter(c=>c!==ch).map(c=>c[1])).concat(far.flatMap(k=>shuffle(LIVE.item(k).c.concat(LIVE.item(k).p).map(c=>c[1]))));
-  back={audio:ch[2],pa:null,me:{tag:side==='c'?'내 대답 · 덩어리':who+' 말 · 덩어리',mine:side==='c',jp:ch[0],rd:rd(co)||(side==='c'&&x.cr?x.cr[i]||'':''),ko:ch[1],note:ch[side==='c'?3:4]||'',inJp:s[side==='c'?'me':'pa'].jp,inKo:join(it[side])}}}
+  back={audio:ch[2],pa:null,me:{tag:side==='c'?'내 대답 · 덩어리':who+' 말 · 덩어리',mine:side==='c',jp:ch[0],rd:rd(co)||(side==='c'&&x.cr?x.cr[i]||'':''),ko:right,note:ch[side==='c'?3:4]||'',inJp:s[side==='c'?'me':'pa'].jp,inKo:KO(p.key,side==='c'?'me':'pa')}}}
  else if(p.q==='pmean'){
-  const nr=near(x.nc);right=join(it.p);listen=it.ps;
-  wrong=nr.slice(0,1).concat(far.map(k=>join(LIVE.item(k).p)),nr.slice(1));
+  right=KO(p.key,'pa');listen=it.ps;const nr=near(x.nc,right,join(it.p));
+  wrong=nr.slice(0,1).concat(far.map(k=>KO(k,'pa')),nr.slice(1));
   back={audio:it.s,pa:rowPa,me:rowMe}}
  else{
-  const nr=near(x.nm),fr=far.map(k=>join(LIVE.item(k).c));right=join(it.c);listen=p.q==='amean'?it.s:it.ps;
+  right=KO(p.key,'me');listen=p.q==='amean'?it.s:it.ps;const nr=near(x.nm,right,join(it.c)),fr=far.map(k=>KO(k,'me'));
   wrong=p.far2?fr.concat(nr):nr.slice(0,1).concat(fr,nr.slice(1));
   back={audio:it.s,pa:p.q==='amean'?null:rowPa,me:rowMe}}
- // G4: 글자가 같은 뜻은 버리고 다음 순위에서 채움
- right=clean(right);const pick=[right];for(let w of wrong){if(pick.length>=3)break;w=clean(w);if(w&&!pick.some(o=>norm(o)===norm(w)))pick.push(w)}
+ // G4: 글자가 같은(물음표 · 쉼표 · 조사 한 글자만 다른 것도) 뜻은 버리고 다음 순위에서 채움. 정답 글은 손대지 않음(소개에서 본 글 그대로)
+ const pick=[right];for(let w of wrong){if(pick.length>=3)break;w=String(w||'').trim();if(w&&!pick.some(o=>alike(o,w)))pick.push(w)}
  while(pick.length<3)pick.push('…');
  for(const w of pick.slice(1))st.used.add(w);
  // G7: 자리는 매번 섞되, 정답 자리가 세 번 잇달아 같지 않게
@@ -66,7 +83,8 @@ LIVE.reg('answer',{async run(stage,o){
  const plan=(o.plan&&o.plan.length?o.plan:mode==='main'?[{q:'chunk',key:o.key,part:'p'},{q:'pmean',key:o.key},{q:'chunk',key:o.key,part:'c'},{q:'core',key:o.key}]
   :(o.prev&&o.prev.length?o.prev:[o.key]).slice(0,3).map(key=>({q:'core',key}))).filter(p=>p&&LIVE.item(p.key));
  const st={pos:[],used:new Set()},A=stage.audio,dbg=LIVE._dbg.ans={mode,bar:0,ph:'',ok:-1};
- const nth=LIVE.rec&&LIVE.rec.day?LIVE.rec.day():o.day||1;                 // 몇 번째 하는 날(1부터)
+ const rec=LIVE.rec,nth=rec&&rec.day?rec.day():o.day||1;                   // 몇 번째 하는 날(1부터)
+ const newKey=rec.kept().concat(rec.learned(o.key)?[]:[o.key]);              // 오늘 새로 배우는(배운) 말 — 소리 점검 띠의 「어제 배운 말」은 이것이 아닌 문장에만
 
  // ── 화면: 말 판(듣는 동안은 큰 물결만) · 상태 띠 · 손 자리(고를 칸) · 발 줄 ──
  const root=document.createElement('div');root.className='an'+(ear?' ear':'');
@@ -121,14 +139,14 @@ LIVE.reg('answer',{async run(stage,o){
  // ── 마디 하나 ──
  async function bar(q,i,total,again){
   dbg.bar=i+1;dbg.ok=q.ok;dbg.q=q.q;dbg.key=q.key;
-  const from=q.q==='amean'?'내 대답':q.q==='chunk'?q.back.me.tag:'상대 말',B=q.back;
+  const from=mode==='check'&&!newKey.includes(q.key)&&rec.learned(q.key)?(rec.gap()===0&&nth<=2?'어제 배운 말':'전에 배운 말'):q.q==='amean'?'내 대답':q.q==='chunk'?q.back.me.tag:'상대 말',B=q.back;
   optEl.forEach((b,k)=>{b.className='anOpt';b.firstChild.textContent=q.opts[k]});
   hint.textContent=ear?'아직 안 배운 말이에요. 몇 개나 들리는지만 볼게요':nth<=3&&i===0&&!again?'듣고 나면 고를 뜻이 나와요':'';
   timer(0);phase('listen');state('listen',again?'듣기 · 한 번 더':'듣기 · 글 없이',from);
   if(!await say(q.listen,i===0&&!again?2*BEAT:.3))return null;            // 판 첫 소리 앞은 2박 숨(반주가 있으면 시작 박 4)
   if(q.q==='core'&&!ear){                                                // 속으로 먼저 대답: 내 대답 길이 + 1박 동안 고를 칸을 안 띄움
    const sb=await A.load(B.audio),sp=span(sb),d=Math.max(.8,sp.b-sp.a)+BEAT;if(stage.aborted)return null;
-   hint.textContent='';phase('think');state('speak','속으로 먼저 대답');timer(d);
+   hint.textContent='';phase('think');state('think','속으로 먼저 대답');{const bd=document.getElementById('band');if(!bd||bd.hidden)state('speak','속으로 먼저 대답')}timer(d);   /* 'think' = 말풍선 그림 띠(뼈대에 없으면 옛 마이크 띠) */
    if(!await until(A.ctx.currentTime+d))return null}
   hint.textContent='';phase('pick');state('pick',q.ask);timer(PICK);
   const got=await waitPick(A.ctx.currentTime+PICK);
@@ -140,12 +158,12 @@ LIVE.reg('answer',{async run(stage,o){
   if(ok){optEl.forEach((b,k)=>b.classList.add(k===got?'ok':'off'));state('review','이 말이에요','맞아요');stage.sfx('perfect');vib(12);
    stage.glow('me');stage.wait(.12).then(v=>{if(v)stage.glow(null)})}
   else{                                                                  // G5: 고른 칸이 흐려지고(흔들림 · 빨강 없음) 200ms 뒤 정답 칸에 연두 테
-   optEl.forEach((b,k)=>{if(k!==q.ok)b.classList.add(k===got?'no':'off')});state('review','이 말이에요','다시 붙잡은 문장');
+   optEl.forEach((b,k)=>{if(k!==q.ok)b.classList.add(k===got?'no':'off')});state('review','이 말이었어요','내일 한 번 더');
    if(!await until(A.ctx.currentTime+.36))return null;optEl[q.ok].classList.add('ok')}
   stage.wait(.16).then(v=>{if(v)optEl.forEach((b,k)=>{if(k!==q.ok)b.classList.add('gone')})});      // 안 고른 칸은 접음
   if(!ok&&q.listen!==B.audio){                                           // 원어민 소리 한 번 더(되짚기 소리가 같은 소리면 되짚기가 곧 「한 번 더」)
    phase('again');state('listen','듣기 · 한 번 더',from);
-   if(!await say(q.listen,.3))return null;state('review','이 말이에요','다시 붙잡은 문장')}
+   if(!await say(q.listen,.3))return null;state('review','이 말이었어요','내일 한 번 더')}
   // 되짚기: 위(말 판) = 상대 말 말풍선 + 보라 물결 · 띠 아래 = 배운 말(일본어 큼 + 소리 단추 · 읽기 · 뜻 · 덩어리 풀이 칸). 고른 칸은 접고, 맞았는지는 띠 오른쪽 작은 글만
   const m=B.me;
   paEl.innerHTML=B.pa?'<small>'+esc(B.pa.tag)+'</small><b class="jp" lang="ja">'+esc(B.pa.jp)+'</b><span>'+esc(B.pa.ko)+'</span>':'';

@@ -32,7 +32,15 @@
 .sgGap{flex:none;height:var(--bandH)}
 /* ④ 손 자리 */
 .sgHand{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 16px;gap:var(--gap)}
-.sgMicBox,.sgOpts,.sgTold,.sgHint{display:none}
+.sgMicBox,.sgOpts,.sgTold,.sgHint,.sgRe{display:none}
+/* 다시 듣기 줄: 내 목소리(연두) · 원어민(보라) — 그 마디에 담긴 내 목소리가 있을 때만 */
+.sg.re .sgRe{display:flex;gap:10px}
+.sgRe button{flex:1;min-width:0;height:56px;border-radius:28px;font-family:var(--ff);font-weight:700;font-size:16px;letter-spacing:-.01em;white-space:nowrap;transition:background .12s,color .12s}
+.sgRe button[data-v=me]{background:#c8ff3e1a;color:var(--me);box-shadow:inset 0 0 0 1.5px #c8ff3e80}
+.sgRe button[data-v=nat]{background:#9d8cff1f;color:var(--voice);box-shadow:inset 0 0 0 1.5px #9d8cff80}
+.sgRe button[data-v=me].on{background:var(--me);color:var(--ink)}
+.sgRe button[data-v=nat].on{background:var(--voice);color:var(--ink)}
+.sgRe button:active{transform:scale(.97)}
 .sg[data-ph=turn] .sgMicBox,.sg[data-ph=hold] .sgMicBox{display:flex}
 .sg[data-ph=opts] .sgOpts,.sg[data-ph=text][data-type=free] .sgOpts{display:flex}
 .sg.told .sgTold{display:flex}
@@ -45,6 +53,9 @@
 .sgDisc svg{width:44px;height:44px;position:relative}
 .sgDisc i{position:absolute;inset:-14px;border-radius:50%;background:#c8ff3e2e;transform:scale(var(--lv));z-index:-1}
 .sgDisc i+i{inset:-30px;background:#c8ff3e17}
+/* 말을 알아듣지 않는 길(스스로 확인 · 마이크 없음): 꽉 찬 원이 단추처럼 보이지 않게 테두리만 · 마이크가 없으면 고리도 없음 */
+.sg.soft .sgDisc,.sg.nomic .sgDisc{background:none;color:var(--me);box-shadow:inset 0 0 0 2px #c8ff3e99}
+.sg.nomic .sgDisc i{display:none}
 /* 고를 칸 셋: 한 번에 뜸 */
 .sgOpts{flex-direction:column;gap:var(--gap)}
 .sgOpts button{flex:none;width:100%;height:var(--opt);border-radius:18px;background:var(--sf2);box-shadow:inset 0 0 0 1px #3a3a4c;color:var(--txt);

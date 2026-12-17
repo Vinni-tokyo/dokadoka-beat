@@ -26,22 +26,25 @@
      <div class="sTxt"><span class="sTag">내 대답</span><span class="sJ jp" lang="ja" id="hJp"></span><span class="sR" id="hRd"></span><span class="sK" id="hKo"></span></div>
      <button class="spkBtn" id="hMePlay" type="button" aria-label="내 대답 듣기"><svg class="spk" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
     </div>
+    <div class="hEx" id="hEx"><div class="hCh" id="hCh"></div><div class="hUse" id="hUse"></div></div>
     <canvas class="wave" id="hWave"></canvas>
    </div>
    <div class="hTmr" id="hTmr" hidden><span class="lab">내일 배울 말</span><b id="hTmrKo"></b></div>
    <div class="hDone" id="hDoneBox" hidden>
-    <div class="lab">지금까지 배운 말 <b id="hDoneN"></b></div>
+    <div class="lab">지금까지 배운 말 <b id="hDoneN"></b><span class="lg" id="hLg" hidden><i class="mk"></i>배우는 중<i class="mk light"></i>들림·말함<i class="mk deep"></i>내 말</span></div>
     <div class="hStrip" id="hStrip"></div>
    </div>
    <button class="hRec" id="hRec" type="button" aria-expanded="false" aria-controls="hMore">
-    <span class="z" id="hZero"></span><span>할 수 있는 말 <b id="hCan">0</b></span><span>오늘 익힌 문장 <b id="hKept">0</b></span><span>다시 들를 말 <b id="hDue">0</b></span><span><b id="hStn"></b> 역</span><span class="wk" id="hWk" aria-label="이번 주"></span><i class="chev" aria-hidden="true"></i>
+    <span class="z" id="hZero"></span><span>할 수 있는 말 <b id="hCan">0</b></span><span>오늘 익힌 문장 <b id="hKept">0</b></span><span><span id="hDueL">다시 들를 말</span> <b id="hDue">0</b></span><span><b id="hStn"></b> 역</span><span class="wk" id="hWk" aria-label="이번 주"></span><i class="chev" aria-hidden="true"></i>
    </button>
+   <div class="hSub"><span class="br" id="hBr"></span><button type="button" class="hFeel" id="hFeel">이어폰 박 맞추기 ›</button></div>
    <div class="hMore" id="hMore" hidden>
     <div class="card hRoute"><div class="row"><span class="lab">노선 · 첫 여행선</span><span class="lab" id="hRouteN"></span></div><div class="route" id="hRoute"></div><div class="row routeNm"><b id="hNow"></b><span id="hNx"></span></div></div>
     <div class="hWeek"><span class="lab">이번 주</span><div class="week" id="hWeek"></div></div>
    </div>
   </div>
   <button class="btnMain" id="hGo" type="button"></button>
+  <div class="hEnd" id="hEnd" hidden><div class="eT"><b id="hEndT"></b><span id="hEndS"></span></div><button type="button" class="eMore" id="hEndMore">한 판 더 ›</button></div>
  </section>
 
  <!-- 넘김(UX_SPEC §1-4): 다음에 손이 할 일 아이콘 64 + 한 줄 22 · 1.6초 뒤 저절로(누르면 바로). 「배웠다」 한 줄도 이 화면 -->
@@ -54,13 +57,14 @@
 
  <!-- 판: 진행 줄(닫기 + 진행 칸) · 무대 창 · (쓰는 판에서만) 창 밖 아래 줄 · 큰 단추 자리 -->
  <section id="play" class="scr">
-  <header id="top"><button class="pill" id="xClose" type="button" aria-label="닫기">✕</button><span id="tProg" aria-hidden="true"></span><span id="tScene" hidden></span></header>
+  <header id="top"><button class="pill" id="xClose" type="button" aria-label="닫기">✕</button><span id="tProg" aria-hidden="true"></span><button type="button" id="tFeel" hidden>이어폰 박 맞추기 ›</button><span id="tScene" hidden></span></header>
   <div id="win"></div>
   <footer id="bot" hidden>
    <div class="bRow"><span id="dots"></span><span id="judge"></span></div>
    <div id="line"></div>
   </footer>
   <div id="foot" hidden></div>
+  <div id="quit" hidden><div class="qBox"><b>그만할까요?</b><span>지금 하던 판은 기록되지 않아요</span><div class="qRow"><button type="button" class="btnSub" id="qYes">그만하기</button><button type="button" class="btnMain" id="qNo">계속하기</button></div></div></div>
  </section>
 
  <!-- 결과 카드(속은 result.js 가 채움) -->
