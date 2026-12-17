@@ -1,57 +1,91 @@
-/* 대답 랠리(g_answer.js) — 무대 창 안.  색: 보라 = 원어민 소리 · 연두 = 내가 누를 곳과 정답 칸 테 · 틀림에 빨강 · 흔들림 · X 없음 */
-.an{position:absolute;inset:0;display:flex;flex-direction:column;padding:12px 12px 14px;font-family:var(--ffDot)}
-.anTop{flex:none;height:24px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;font-size:12px;letter-spacing:.02em}
-.anNat{color:var(--voice)}
-.anNo{color:var(--sub)}
-.anIntro{flex:none;padding:10px 8px 0;text-align:center;font-size:14px;line-height:1.55;color:var(--txt);word-break:keep-all}
+/* 대답 랠리(g_answer.js) — 무대 창 안.  UX_SPEC §1-1(글자 여섯 단) · §1-2(말 판 · 상태 띠 · 손 자리) · §2 · §4-2
+   색: 보라 = 원어민 소리(물결 · 소리 단추) · 연두 = 내가 누를 곳과 맞힌 칸 · 흰색 = 배울 글 · 틀림에 빨강 · 흔들림 · X 없음
+   상태 띠는 뼈대 것(#band · stage.state) 하나뿐 — 여기에는 띠가 없고 그 자리(var(--band))만 비워 둠
+   글자 단 · 영역 높이는 뼈대 변수(--fJ1 … · --say · --band). 도트 글꼴(Galmuri)은 꼬리표 12 에만 */
+.an{position:absolute;inset:0;display:flex;flex-direction:column;font-family:var(--ff);
+ --aJ1:var(--fJ1,32px);--aK1:var(--fK1,24px);--aJ2:var(--fJ2,20px);--aK2:var(--fK2,16px);--aG:var(--fG,14px);--aT:var(--fT,12px);
+ --aOptH:64px;--aOptF:18px;--aGap:12px;--aWave:170px;--aSnd:56px}
 
-/* 가운데: 듣는 동안은 큰 보라 물결만(글 0) */
-.anMid{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.anWave{flex:1 1 0;min-height:44px;max-height:230px;display:flex;align-items:center}
-.an .anWave canvas.wave{height:100%;min-height:0;max-height:none}
-.anBack{display:none}
-.an[data-ph=back] .anBack{display:flex;flex:1 1 0;min-height:0;flex-direction:column;justify-content:center;gap:12px;padding:4px 6px 0;animation:anRise .22s ease-out both}
-.an[data-ph=back] .anWave{flex:none;height:56px}
+/* ② 말 판: 듣는 동안은 큰 보라 물결만(글 0). 되짚기에서는 상대 말 말풍선 + 물결 */
+.anSay{flex:none;height:var(--say,340px);display:flex;flex-direction:column;gap:8px;padding:14px 16px 8px;overflow:hidden}
+.anHear{flex:1 1 0;min-height:0;display:flex;align-items:center;transition:opacity .16s}
+.an .anHear canvas.wave{height:var(--aWave);max-height:100%;min-height:0}
+.an[data-ph=think] .anHear,.an[data-ph=pick] .anHear,.an[data-ph=held] .anHear{opacity:.28}      /* 소리가 없을 때 물결 밝기 28% */
 @keyframes anRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.anRow{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;min-width:0}
-.anRow small{font-size:11px;color:var(--voice);letter-spacing:.04em;margin-bottom:3px}
-.anRow b{font-family:var(--ff);font-size:24px;line-height:1.28;color:var(--txt);max-width:100%}
-.anRow i{font-family:var(--ff);font-style:normal;font-size:14px;line-height:1.35;color:var(--sub);word-break:keep-all}
-.anRow span{font-family:var(--ff);font-weight:700;font-size:17px;line-height:1.35;color:var(--txt);word-break:keep-all;margin-top:2px}
-.anRow.dim b{font-size:16px;color:var(--sub)}
-.anRow.dim i{display:none}
-.anRow.dim span{font-size:14px;font-weight:600;color:var(--sub);margin-top:0}
+/* 상대 말 말풍선(작게) */
+.anPa{display:none}
+.an[data-ph=back] .anPa:not(:empty){display:flex;flex:none;flex-direction:column;gap:1px;align-self:flex-start;max-width:100%;padding:8px 12px 9px;border-radius:14px 14px 14px 4px;background:var(--sf2);animation:anRise .2s ease-out both}
+.anPa small{font-family:var(--ffDot);font-size:var(--aT);font-weight:700;color:var(--voice);line-height:1.3}
+.anPa b{font-size:var(--aJ2);font-weight:700;line-height:1.3;color:#d9d9e3}
+.anPa span{font-size:var(--aK2);font-weight:600;line-height:1.35;color:#a3a3b8;word-break:keep-all}
 
-/* 물음 한 줄 + 고르기 창(얇은 줄 · 조급하지 않게 흐린 색) */
-.anAsk{flex:none;height:36px;display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-weight:800;font-size:19px;letter-spacing:-.01em;color:var(--txt)}
-.anTime{flex:none;height:3px;margin:0 4px 10px;border-radius:2px;background:#ffffff12;overflow:hidden}
-.anTime i{display:block;height:100%;border-radius:2px;background:#a3a3b8;transform-origin:left center}
-.an[data-ph=listen] .anAsk,.an[data-ph=listen] .anTime{visibility:hidden}
-.an[data-ph=back] .anTime i,.an[data-ph=again] .anTime i,.an[data-ph=held] .anTime i{opacity:0}
-
-/* 후보 셋: 엄지 닿는 아래쪽 · 높이 58 · 두 줄까지 */
-.anOpts{flex:none;display:flex;flex-direction:column;gap:8px}
-.anOpt{min-height:58px;padding:8px 16px;border-radius:18px;background:var(--sf2);box-shadow:inset 0 0 0 1.5px #c8ff3e66;
- display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--ff);font-weight:700;font-size:17px;line-height:1.25;color:var(--txt);
- transition:opacity .15s,background .15s}
-.anOpt span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
-.an[data-ph=pick] .anOpt:active{background:#2a2a3a;transform:scale(.985)}
-.an[data-ph=listen] .anOpt{background:var(--sf);box-shadow:inset 0 0 0 1.5px var(--line)}
-.an[data-ph=listen] .anOpt span{visibility:hidden}
+/* ④ 손 자리(상태 띠 아래): 듣는 동안은 비움(첫 사흘만 안내 한 줄) · 고를 칸 셋은 한 번에 · 되짚기에서는 배운 말 */
+.anHand{flex:1 1 0;min-height:0;margin-top:var(--band,64px);position:relative;display:flex;flex-direction:column;justify-content:center;padding:8px 16px 12px}
+.anHint{font-size:var(--aG);font-weight:400;line-height:1.5;color:#a3a3b8;text-align:center;word-break:keep-all}
+.anHint:empty{display:none}
+.anOpts{display:none;flex-direction:column;gap:var(--aGap)}
+.an[data-ph=pick] .anOpts,.an[data-ph=held] .anOpts,.an[data-ph=again] .anOpts{display:flex}
+.an[data-ph=pick] .anOpt{animation:anRise .16s ease-out both}
+.anOpt{position:relative;min-height:var(--aOptH);max-height:calc(var(--aOptH) + 24px);padding:6px 18px;border-radius:18px;background:var(--sf);box-shadow:inset 0 0 0 1.5px var(--line);
+ display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--ff);font-weight:600;font-size:var(--aOptF);line-height:1.25;color:var(--txt);
+ transition:opacity .16s,background .16s,box-shadow .16s,min-height .2s,max-height .2s,margin .2s,padding .2s,transform .06s}
+.anOpt span{word-break:keep-all;overflow-wrap:anywhere}
+.an[data-ph=pick] .anOpt:active{transform:scale(.97)}
 .anOpt.ok{background:#c8ff3e1f;box-shadow:inset 0 0 0 3px var(--me)}
-.anOpt.no,.anOpt.off{box-shadow:inset 0 0 0 1.5px var(--line);opacity:.5}
+.anOpt.off{opacity:.3}
+.anOpt.no{opacity:.4}
+.anOpt.gone{min-height:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:calc(var(--aGap) * -1);opacity:0;overflow:hidden;box-shadow:none}
+.anOpt.gone:first-child{margin-top:0;margin-bottom:calc(var(--aGap) * -1)}
 .anOpt.sel{box-shadow:inset 0 0 0 3px var(--txt)}
-.an.ear[data-ph=held] .anOpt:not(.sel){opacity:.5}
-.anSkip{flex:none;height:48px;margin-top:2px;font-family:var(--ff);font-weight:600;font-size:14px;color:var(--sub);text-decoration:underline;text-underline-offset:4px}
+.an.ear[data-ph=held] .anOpt:not(.sel){opacity:.42}
+
+/* 되짚기의 주인공 = 배운 말: 일본어 큼 + 소리 단추 · 읽기 · 뜻 큼 · 덩어리 풀이 칸(일본어 · 읽기 · 뜻) */
+.anMe{display:none}
+.an[data-ph=back] .anMe{display:flex;flex:none;flex-direction:column;align-items:stretch;animation:anRise .2s ease-out both}
+.anMe small{font-family:var(--ffDot);font-size:var(--aT);font-weight:700;color:var(--voice);line-height:1.3;margin-bottom:4px}
+.anMe.mine small{color:var(--me)}
+.anJp{font-size:var(--aJ1);font-weight:800;line-height:1.22;color:var(--txt);letter-spacing:-.01em;word-break:normal;line-break:strict;text-wrap:balance}
+.anJp .c{display:inline-block;max-width:100%}   /* 줄은 덩어리 사이에서 넘어감 · 덩어리 하나가 줄보다 길 때만 그 안에서 고르게 */
+.anRow{display:flex;align-items:center;gap:12px;margin-top:4px}
+.anTx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px}
+.anSnd{flex:none;width:var(--aSnd);height:var(--aSnd);border-radius:50%;background:#9d8cff26;color:var(--voice);display:grid;place-items:center;transition:background .12s,color .12s,transform .06s}
+.anSnd svg{width:24px;height:24px}
+.anSnd.on{background:var(--voice);color:var(--ink)}
+.anSnd:active{transform:scale(.94)}
+.anTx i{font-style:normal;font-size:var(--aG);font-weight:400;line-height:1.4;color:#a3a3b8;word-break:keep-all}
+.anTx span{font-size:var(--aK1);font-weight:700;line-height:1.3;color:var(--txt);word-break:keep-all;text-wrap:balance}
+.anMe>em{font-style:normal;font-size:var(--aK2);font-weight:400;line-height:1.45;color:#a3a3b8;word-break:keep-all;margin-top:12px}
+.anParts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.anParts>div{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;padding:8px 12px 9px;border-radius:12px;background:var(--sf2)}
+.anParts b{font-size:var(--aJ2);font-weight:700;line-height:1.3;color:var(--txt)}
+.anParts i{font-style:normal;font-size:12px;font-weight:400;line-height:1.35;color:#a3a3b8}
+.anParts span{font-size:var(--aK2);font-weight:600;line-height:1.35;color:#d9d9e3;word-break:keep-all}
+.anParts .anIn b{color:#a3a3b8}
+.anParts .anIn u{text-decoration:none;color:var(--txt)}
+.anMoment{margin-top:12px;text-align:center;font-size:var(--aK2);font-weight:700;line-height:1.4;color:var(--txt);word-break:keep-all}
+.anMoment:empty{display:none}
+.anMoment:not(:empty){animation:anRise .2s ease-out both}
+/* 넘치면 한 단씩: ① 덩어리 칸 읽기 접음 ② 덩어리 칸 · 쪽지 접음 ③ 일본어 26 · 뜻 한 단 작게 ④ 일본어 24. 말줄임은 쓰지 않음 */
+.an:not([data-fit="0"]) .anParts i{display:none}
+.an:not([data-fit="0"]) .anParts{margin-top:10px}
+.an[data-fit="2"] .anParts,.an[data-fit="3"] .anParts,.an[data-fit="4"] .anParts,.an[data-fit="2"] .anMe>em,.an[data-fit="3"] .anMe>em,.an[data-fit="4"] .anMe>em{display:none}
+.an[data-fit="3"] .anJp{font-size:26px}
+.an[data-fit="4"] .anJp{font-size:24px}
+.an[data-fit="3"] .anTx span,.an[data-fit="4"] .anTx span{font-size:calc(var(--aK1) - 2px)}
+
+/* 발 줄(귀 재 보기만): 글 단추 하나(눌리는 높이 48) */
+.anFoot{flex:none;height:28px;position:relative}
+.anSkip{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:48px;padding:0 20px;font-family:var(--ff);font-weight:400;font-size:var(--aG);color:#a3a3b8;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 
 @media (max-height:700px){
- .an{padding:10px 10px 12px}
- .anOpt{min-height:56px;font-size:16px}
- .anAsk{height:32px;font-size:18px}
- .anRow b{font-size:21px}
- .anRow span{font-size:16px}
- .an[data-ph=back] .anBack{gap:8px}
- .an[data-ph=back] .anWave{height:44px}
- .anIntro{padding-top:6px;font-size:13px}
- .anSkip{height:44px}
+ .an{--aJ1:var(--fJ1,28px);--aK1:var(--fK1,22px);--aJ2:var(--fJ2,18px);--aK2:var(--fK2,15px);--aG:var(--fG,13px);
+  --aOptH:56px;--aOptF:17px;--aGap:10px;--aWave:150px;--aSnd:48px}
+ .anSay{padding:10px 16px 6px}
+ .anHand{padding:6px 16px 8px}
+ .anRow{margin-top:2px}
+ .anTx{gap:1px}
+ .anParts{margin-top:10px}
+ .anParts>div{padding:6px 10px 7px}
+ .anFoot{height:16px}
 }
+@media (prefers-reduced-motion:reduce){.an *{animation:none!important}}

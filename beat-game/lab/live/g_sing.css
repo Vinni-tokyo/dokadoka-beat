@@ -1,98 +1,95 @@
-/* 받아 부르기(입 판) — 무대 창 안 그림.  보라 = 원어민 소리 · 연두 = 나(말할 시간 막대 · 내 목소리) · 빨강 없음 */
-.sg{position:absolute;inset:0;display:flex;flex-direction:column;padding:14px 14px 14px}
-.sgTop{flex:none;height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 4px}
-.sgWho{font-size:19px;color:var(--voice);letter-spacing:.02em}
-.sgWho.me{color:var(--me)}
-.sgBars{display:flex;gap:6px;align-items:center}
-.sgBars i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 2px #4a4a5e}
-.sgBars i[data-sm]{width:6px;height:6px}
-.sgBars i.now{background:var(--txt);box-shadow:none}
-.sgBars i.ok{background:var(--me);box-shadow:none}
-.sgBars i.miss{box-shadow:inset 0 0 0 2px var(--sub)}
-/* 가운데 큰 물결: 상대(보라) · 내 차례엔 보라를 흐리게 하고 내 목소리(연두)가 주인공 */
-.sgWave{flex:1 1 0;min-height:0;display:flex;align-items:center;position:relative}
-.stage .sgWave canvas.wave{width:100%;height:82%;min-height:70px;max-height:320px;transition:opacity .2s}
-.stage .sgWave canvas.sgMe{position:absolute;left:0;top:50%;transform:translateY(-50%);display:none}
-.sg[data-ph=turn] .sgWave canvas.wave:not(.sgMe),.sg[data-ph=hold] .sgWave canvas.wave:not(.sgMe),.sg[data-ph=heard] .sgWave canvas.wave:not(.sgMe),.sg[data-ph=opts] .sgWave canvas.wave:not(.sgMe){opacity:.16}
-.sg[data-ph=turn] canvas.sgMe,.sg[data-ph=hold] canvas.sgMe,.sg[data-ph=heard] canvas.sgMe,.sg[data-ph=opts] canvas.sgMe{display:block}
-/* 아래 칸: 말할 시간 / 후보 셋 / 글 — 높이를 고정해 물결이 흔들리지 않게 */
-.sgPanel{flex:none;height:252px;position:relative}
-.sgP{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center}
-.sg[data-ph=listen] .sgTurn,.sg[data-ph=turn] .sgTurn,.sg[data-ph=hold] .sgTurn,.sg[data-ph=heard] .sgTurn{display:flex}
-.sg[data-ph=opts] .sgOpts{display:flex}
-.sg[data-ph=text] .sgText{display:flex}
-/* 내 차례: 마이크 그림 + 「지금 말해요」 + 차오르는 가로 막대(누르는 것이 아님) */
-.sgTurn{justify-content:flex-start;gap:12px;padding-top:6px;pointer-events:none}
-.sgSayRow{display:flex;align-items:center;gap:8px;height:34px;color:var(--dim)}
-.sgMic{width:26px;height:26px;flex:none}
-.sgSay{font-family:var(--ff);font-weight:800;font-size:17px;letter-spacing:-.01em}
-.sg[data-ph=turn] .sgSayRow,.sg[data-ph=hold] .sgSayRow,.sg[data-ph=heard] .sgSayRow{color:var(--me)}
-.sg[data-ph=turn] .sgSay,.sg[data-ph=hold] .sgSay,.sg[data-ph=heard] .sgSay{font-size:26px}
-.sgMeter{width:100%;height:10px;border-radius:5px;background:#2a2a38;overflow:hidden;flex:none}
-.sgMeter i{display:block;height:100%;width:0;border-radius:5px;background:var(--me)}
-.sg[data-ph=listen] .sgMeter i{width:0!important}
-.sgHelp{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:0 4px}
-.sg[data-ph=listen] .sgHelp{opacity:.55}
-.sgHelp .hLab{font-size:14px;color:var(--sub)}
-.sgHelp .hJp{font-family:var(--ff);font-size:24px;line-height:1.25;text-wrap:balance}
-.sgHelp .hRd{font-family:var(--ff);font-size:15px;color:var(--sub)}
-.sgHelp .hKo{font-family:var(--ff);font-weight:700;font-size:20px;word-break:keep-all;text-wrap:balance}
-.sgHelp .hBig{font-family:var(--ff);font-weight:800;font-size:28px;line-height:1.25;letter-spacing:-.01em;word-break:keep-all;text-wrap:balance}
-.sgHelp .hHead{font-family:var(--ff);font-size:26px;color:var(--dim)}
-/* 후보 셋: 한 번에 뜸 */
-.sgOpts{justify-content:flex-end;gap:8px}
-.sgAsk{font-size:15px;color:var(--sub);height:26px;display:flex;align-items:center}
-.sgOpts button{flex:none;width:100%;height:62px;border-radius:18px;background:var(--sf2);box-shadow:inset 0 0 0 1px #3a3a4c;color:var(--txt);
- font-family:var(--ff);font-weight:700;font-size:17px;line-height:1.2;letter-spacing:-.01em;padding:0 14px;word-break:keep-all;text-wrap:balance}
+/* 받아 부르기(입 판) — UX_SPEC §1-2 다섯 영역 가운데 ② 말 판 · ③ 상태 띠 · ④ 손 자리.
+   보라 = 원어민 소리 · 연두 = 나(말할 때 · 시간 막대) · 흰색 = 배울 글 · 빨강 없음.  도트 글꼴은 꼬리표 12 · 상태 글 24 에만 */
+.sg{position:absolute;inset:0;display:flex;flex-direction:column;font-family:var(--ff);
+ --j1:32px;--k1:24px;--j2:20px;--k2:16px;--g:14px;--sayH:var(--say,340px);--bandH:var(--band,64px);--wvH:36px;--bigH:170px;--opt:64px;--gap:12px}
+.sg[data-fit="1"]{--j1:28px;--k1:22px}.sg[data-fit="2"]{--j1:26px;--k1:20px}
+/* ② 말 판 */
+.sgSayZ{flex:none;height:var(--sayH);padding:14px 16px 8px;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
+.sgPa{align-self:flex-start;max-width:100%;background:var(--sf2);border-radius:14px;padding:8px 12px}
+.sgPa[data-m=""]{display:none}
+.sgPa .t,.sgMe .t,.fMe .t{font:700 12px/1 var(--ffDot);letter-spacing:.02em;margin-bottom:5px}
+.sgPa .t{color:var(--voice)}.sgMe .t,.fMe .t{color:var(--me)}
+.sgPa .j{font-size:var(--j2);line-height:1.25}.sgPa .j:empty{display:none}
+.sgPa .k{font-weight:600;font-size:var(--k2);line-height:1.3;opacity:.86;word-break:keep-all}
+.sgPa[data-m=sound] .k{color:var(--sub);opacity:1}
+.sgMe{margin:auto 0;display:flex;flex-direction:column;min-width:0}
+.sgMe[data-m=""]{visibility:hidden;height:0;margin:0}
+.sgMe.dim{opacity:.5}
+.sgMe .j,.fMe .j{font-weight:800;font-size:var(--j1);line-height:1.22;text-wrap:balance}.sgMe .j:empty{display:none}
+.sgMe .r{font-size:var(--g);line-height:1.4;color:var(--sub)}.sgMe .r:empty{display:none}
+.sgMe .k,.fMe .k{font-weight:700;font-size:var(--k1);line-height:1.25;margin-top:2px;word-break:keep-all;text-wrap:balance}.sgMe .k:empty{display:none}
+.sgMe[data-m=mean] .k{font-size:calc(var(--k1) + 6px);line-height:1.3}
+.sgMe[data-m=head] .j{color:var(--sub);opacity:.7}
+/* 물결: 띠(36) · 글을 숨기는 듣기에서만 크게 */
+.sgWv{flex:none;height:var(--wvH);position:relative;margin-top:auto}
+.sgMe:not([data-m=""])+.sgWv{margin-top:0}
+.sg[data-wv=big] .sgWv,.sg[data-wv=dim] .sgWv{height:var(--bigH);margin:auto 0}
+.stage .sgWv canvas.wave{width:100%;height:100%;min-height:0;max-height:none;transition:opacity .15s}
+.stage .sgWv canvas.sgMeW{position:absolute;inset:0;display:none}
+.sg[data-wv=me] .sgWv canvas.wave:not(.sgMeW){display:none}.sg[data-wv=me] canvas.sgMeW{display:block}
+.sg[data-wv=dim] .sgWv canvas.wave{opacity:.28}
+/* ③ 상태 띠: 뼈대 띠(#band · stage.state)가 이 자리에 놓임 — 여기는 빈 자리만 */
+.sgGap{flex:none;height:var(--bandH)}
+/* ④ 손 자리 */
+.sgHand{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 16px;gap:var(--gap)}
+.sgMicBox,.sgOpts,.sgTold,.sgHint{display:none}
+.sg[data-ph=turn] .sgMicBox,.sg[data-ph=hold] .sgMicBox{display:flex}
+.sg[data-ph=opts] .sgOpts,.sg[data-ph=text][data-type=free] .sgOpts{display:flex}
+.sg.told .sgTold{display:flex}
+.sg[data-ph=wait] .sgHint,.sg[data-ph=listen] .sgHint,.sg[data-ph=text][data-type=echo] .sgHint{display:block}
+.sg.told .sgHint{display:none!important}
+.sgHint,.sgNote{text-align:center;font-size:var(--g);color:var(--sub);word-break:keep-all}
+/* 마이크: 누르는 것이 아니라 「지금 듣는 중」 표시(세기에 따라 고리가 커짐) */
+.sgMicBox{flex-direction:column;align-items:center;gap:22px;pointer-events:none}
+.sgDisc{position:relative;width:96px;height:96px;border-radius:50%;background:var(--me);color:var(--ink);display:grid;place-items:center;--lv:1}
+.sgDisc svg{width:44px;height:44px;position:relative}
+.sgDisc i{position:absolute;inset:-14px;border-radius:50%;background:#c8ff3e2e;transform:scale(var(--lv));z-index:-1}
+.sgDisc i+i{inset:-30px;background:#c8ff3e17}
+/* 고를 칸 셋: 한 번에 뜸 */
+.sgOpts{flex-direction:column;gap:var(--gap)}
+.sgOpts button{flex:none;width:100%;height:var(--opt);border-radius:18px;background:var(--sf2);box-shadow:inset 0 0 0 1px #3a3a4c;color:var(--txt);
+ font-family:var(--ff);font-weight:600;font-size:18px;line-height:1.2;letter-spacing:-.01em;padding:0 14px;word-break:keep-all;text-wrap:balance}
 .sg[data-ph=opts] .sgOpts button{animation:sgUp .18s ease-out both}
-@keyframes sgUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes sgUp{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .sgOpts button:active{transform:scale(.98)}
-.sgOpts button.ok{box-shadow:inset 0 0 0 3px var(--me);background:#c8ff3e1c;pointer-events:none}
+.sgOpts button.ok{box-shadow:inset 0 0 0 3px var(--me);background:#c8ff3e1f;pointer-events:none}
 .sgOpts button.ans{box-shadow:inset 0 0 0 3px var(--txt);pointer-events:none}
 .sgOpts button.no{box-shadow:inset 0 0 0 3px #6a6a80;color:var(--sub);pointer-events:none}
-.sgOpts button.off{opacity:.38;pointer-events:none}
-/* 원어민 대답: 글 · 읽기 · 뜻(일본어와 같은 급) · 덩어리 풀이 */
-.sgText{gap:5px;text-align:center;padding:0 4px}
-.sgCap{font-size:14px;color:var(--voice);margin-bottom:4px}
-.sgCap.plain{color:var(--txt);font-family:var(--ff);font-weight:800;font-size:18px}
-.sgJp{font-family:var(--ff);font-size:25px;line-height:1.25;text-wrap:balance}
-.sgRd{font-family:var(--ff);font-size:14px;color:var(--sub)}
-.sgKo{font-family:var(--ff);font-weight:800;font-size:24px;line-height:1.25;letter-spacing:-.01em;margin-top:4px;word-break:keep-all;text-wrap:balance}
-.sgGl{font-size:13px;line-height:1.45;color:var(--sub);margin-top:4px;word-break:keep-all;text-wrap:balance}
-.sgGl span{display:block}
-.sgTold{display:none;gap:8px;width:100%;margin-top:8px}
-.sg.told .sgTold{display:flex}.sg.told .sgGl{display:none}
-.sgTold button{flex:1;min-width:0;height:56px;border-radius:18px;background:var(--sf2);box-shadow:inset 0 0 0 1px #4a4a5e;color:var(--txt);font-family:var(--ff);font-weight:700;font-size:17px}
+.sgOpts button.off,.sg[data-ph=text] .sgOpts button:not(.ok):not(.ans):not(.no){display:none}
+/* 스스로 확인: 같은 무게의 두 단추 */
+.sgTold{gap:10px}
+.sgTold button{flex:1;min-width:0;height:var(--opt);border-radius:18px;background:var(--sf2);box-shadow:inset 0 0 0 1px #4a4a5e;color:var(--txt);font-family:var(--ff);font-weight:600;font-size:18px}
 .sgTold button:active{transform:scale(.98)}
-/* 준비: 할 일 세 줄 */
-.sgHow{position:absolute;inset:40px 14px 14px;display:flex;align-items:center;justify-content:center}
-.sgHow ol{list-style:none;display:flex;flex-direction:column;gap:22px}
-.sgHow li{font-family:var(--ff);font-weight:700;font-size:21px;line-height:1.3;display:flex;gap:10px;word-break:keep-all}
-.sgHow li b{color:var(--sub);font-weight:700}
-/* 말 알아듣기 묻기 · 받기 */
-.sgBox{position:absolute;inset:0;display:flex;flex-direction:column;padding:18px 14px 14px}
-.sgBoxIn{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
-.sgIco{color:var(--me);margin-bottom:6px}.sgIco .sgMic{width:64px;height:64px}
-.sgQ{font-family:var(--ff);font-weight:800;font-size:25px;letter-spacing:-.01em;word-break:keep-all}
-.sgQs{font-family:var(--ff);font-weight:600;font-size:16px;line-height:1.6;color:var(--sub)}
-.sgBar{width:78%;height:8px;border-radius:4px;background:var(--sf2);overflow:hidden;margin-top:10px}
-.sgBar i{display:block;height:100%;width:0;border-radius:4px;background:var(--txt);transition:width .2s linear}
-.sgBarTx{font-size:14px;color:var(--sub);height:18px}
-.sgBtns{flex:none;display:flex;flex-direction:column;gap:8px}
-.sgB{height:60px;border-radius:30px;background:var(--sf2);color:var(--txt);font-family:var(--ff);font-weight:700;font-size:17px}
-.sgB.main{background:var(--me);color:var(--ink);font-weight:800;font-size:19px}
-.sgB:active{transform:scale(.98)}
+/* 끝: 「통했다」 순간 */
+.sgFin{display:none;position:absolute;inset:0;background:#000;flex-direction:column;align-items:stretch;justify-content:center;gap:18px;padding:0 16px}
+.sg[data-ph=fin] .sgFin{display:flex}
+.fWord{text-align:center;font-weight:800;font-size:32px;letter-spacing:-.02em;color:var(--txt)}
+.fWord.ok{font-size:44px;color:var(--me);animation:fPop .23s ease-out .2s both}
+@keyframes fPop{0%{transform:scale(.7);opacity:0}40%{transform:scale(1.15);opacity:1}100%{transform:none;opacity:1}}
+.fCard{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:14px 14px 16px;display:flex;flex-direction:column;align-items:flex-start}
+.fLink{display:block;width:3px;height:18px;border-radius:2px;background:var(--me);margin:5px 0 5px 20px;transform-origin:top;animation:fLine .32s ease-out both}
+@keyframes fLine{from{transform:scaleY(0)}to{transform:none}}
+.fSub{text-align:center;font-size:var(--g);color:var(--sub)}
+/* 「다음부터 말을 알아듣게 할까요?」 */
+.sgOffer{position:absolute;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:28px 16px 28px;font-family:var(--ff)}
+.oIn{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.oIco{width:72px;height:72px;color:var(--me);margin-bottom:4px}.oIco svg{width:100%;height:100%}
+.oQ{font-weight:800;font-size:26px;letter-spacing:-.01em;word-break:keep-all;text-wrap:balance}
+.oS{font-weight:600;font-size:16px;line-height:1.6;color:var(--sub);word-break:keep-all}
+.oBar{width:78%;height:8px;border-radius:4px;background:var(--sf2);overflow:hidden;margin-top:10px}
+.oBar i{display:block;height:100%;width:0;border-radius:4px;background:var(--txt);transition:width .2s linear}
+.oTx{font-size:14px;color:var(--sub);height:18px}
+.oBtns{flex:none;display:flex;flex-direction:column;gap:10px}
+.oB{height:64px;border-radius:32px;background:var(--sf2);color:var(--txt);font-family:var(--ff);font-weight:700;font-size:18px}
+.oB.main{background:var(--me);color:var(--ink);font-weight:800;font-size:19px}
+.oB:active{transform:scale(.98)}
 @media (max-height:700px){
- .sg{padding:10px 12px 12px}
- .sgPanel{height:232px}
- .sgOpts button{height:58px;font-size:16px}
- .sgOpts{gap:7px}
- .sgAsk{height:22px}
- .sgJp{font-size:22px}.sgKo{font-size:21px}.sgText{gap:3px}
- .sgHelp .hJp{font-size:21px}.sgHelp .hKo{font-size:18px}.sgHelp .hBig{font-size:25px}
- .sgTurn{gap:9px;padding-top:2px}
- .sgIco .sgMic{width:52px;height:52px}
- .sgQ{font-size:22px}
- .sgB{height:57px}
- .sgHow li{font-size:19px}.sgHow ol{gap:16px}
+ .sg{--j1:28px;--k1:22px;--j2:18px;--k2:15px;--g:13px;--sayH:var(--say,280px);--bandH:var(--band,52px);--wvH:24px;--bigH:130px;--opt:56px;--gap:10px}
+ .sg[data-fit="1"]{--j1:26px;--k1:20px}.sg[data-fit="2"]{--j1:26px;--k1:19px;--j2:16px;--k2:13px}
+ .sgSayZ{padding:10px 14px 6px;gap:8px}
+ .sgPa{padding:6px 10px}.sgPa[data-m=text] .t{display:none}
+ .sgOpts button,.sgTold button{font-size:17px}
+ .sgDisc{width:84px;height:84px}.sgMicBox{gap:16px}
+ .fWord.ok{font-size:40px}.sgFin{gap:12px}
+ .oB{height:56px}.sgOffer{padding:16px}
 }

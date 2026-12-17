@@ -4,8 +4,8 @@
    소리는 이 페이지(웹 워커) 안에서만 쓰고 저장 · 전송하지 않는다.
 
    LIVE.asr = {
-     pref() -> 'on' | 'self' | null(아직 안 물음)      // ?asr=on|self|ask 가 있으면 그것이 먼저(시험용)
-     setPref('on'|'self')                               // 'on' 은 계속 기억 · 'self' 는 그날만(「오늘은 스스로 확인」)
+     pref() -> 'on' | 'self' | null(아직 권한 적 없음 → 판은 스스로 확인으로 돎)      // ?asr=on|self 가 있으면 그것이 먼저(시험용)
+     setPref('on'|'off') · stored() -> 'on'|'off'|null   // 권하는 화면은 g_sing.js 의 LIVE.asrOffer()
      ready                                              // 모델이 열려 있나
      load(onProg?) -> Promise<boolean>                  // 모델 받기 + 열기. onProg({got,total,open})  실패 = false(조용히)
      warm()                                             // pref 가 'on' 이고 모델이 폰에 있으면 미리 열어 둠
@@ -53,9 +53,9 @@ function judge(heard,o){const h=norm(heard),out={kind:'none',heard:heard||'',top
  out.top=list[0];out.kind=list[0].role==='target'?'ok':list[0].role==='near'?'near':'none';return out}
 
 // ── 켜기/끄기 기억 ───────────────────────────────────────────────
-function pref(){const q=Q.get('asr');if(q==='on'||q==='self')return q;if(q==='ask')return null;
- try{const v=JSON.parse(localStorage.getItem(PKEY));if(v&&v.v==='on')return 'on';if(v&&v.v==='self'&&v.date===L.today())return 'self'}catch(e){}return null}
-function setPref(v){try{localStorage.setItem(PKEY,JSON.stringify({v,date:L.today()}))}catch(e){}}
+function stored(){try{const v=JSON.parse(localStorage.getItem(PKEY));if(v&&(v.v==='on'||v.v==='off'))return v.v;if(v&&v.v==='self')return 'off'}catch(e){}return null}   // null = 아직 권한 적 없음
+function pref(){const q=Q.get('asr');if(q==='on'||q==='self')return q;const v=stored();return v==='on'?'on':v==='off'?'self':null}
+function setPref(v){try{localStorage.setItem(PKEY,JSON.stringify({v:v==='on'?'on':'off',date:L.today()}))}catch(e){}}
 
 // ── 모델(한 번 받으면 폰에 보관) ─────────────────────────────────
 let model=null,loading=null;
@@ -123,7 +123,7 @@ function listen(o){
    c.rec=rec}catch(e){c.rec=null}}
  cur=c;return c}
 
-L.asr={pref,setPref,load,warm,cached,micGranted,micOpen,micClose,listen,judge,norm,near,dist,whole,chunkOK,
+L.asr={pref,setPref,stored,load,warm,cached,micGranted,micOpen,micClose,listen,judge,norm,near,dist,whole,chunkOK,
  get ready(){return !!model},get micOn(){return !!M},level:()=>M?lv:0};
 // 켜 둔 기기는 홈에 있는 동안 미리 열어 둠(판이 시작될 때 기다리지 않게)
 setTimeout(()=>{warm()},1200);

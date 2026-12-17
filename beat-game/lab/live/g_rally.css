@@ -1,95 +1,104 @@
-/* 연습 · 받아 치기(g_rally.js) — 무대 창 안
-   주인공 = 배울 말(일본어 · 읽기 · 뜻). 색: 보라 = 원어민 소리(물결 · 듣는 중인 카드 테 · 「듣기」) · 연두 = 내 말 = 내가 치는 박(박 점 · 치는 카드 테 · 「내 차례」).
-   박 표시는 창 안 아래 한 줄뿐(창 밖 박 점은 끔). 듣는 동안 그 줄은 회색 미리 보기, 내 차례가 되면 연두 + 닫히는 고리. */
-.stage .ry{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:12px 12px 12px;overflow:hidden;font-family:var(--ffDot)}
-.ryTop{flex:none;display:flex;align-items:center;justify-content:space-between;height:18px;font-size:13px;padding:0 4px;color:var(--dim)}
-.ryPh{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.ryPh i{font-style:normal;color:#4a4a5e}
-.ryPh span.done{color:var(--sub)}
-.ryPh span.now{color:var(--txt);font-weight:700;box-shadow:0 2px 0 var(--txt)}
-.ryStep{color:var(--sub)}
-
-/* 말 칸: 상대 말은 왼쪽으로, 내 말은 오른쪽으로 붙음 */
-.ryPanel{flex:none;display:flex;flex-direction:column;gap:8px;padding:10px 10px 8px;border:1px solid var(--line);border-radius:18px}
-.ry[data-who=pa] .ryPanel{margin-right:16px;background:#12121a}
-.ry[data-who=me] .ryPanel{margin-left:16px;background:#1d1d29;border-color:#3a3a4c}
-.ryWho{display:flex;align-items:center;gap:8px;min-height:28px}
-.ry[data-who=me] .ryWho{justify-content:flex-end}
-.ryTag{flex:none;height:28px;padding:0 11px;border-radius:14px;font-size:14px;font-weight:700;display:grid;place-items:center;white-space:nowrap}
-.ry[data-who=pa] .ryTag{box-shadow:inset 0 0 0 1.5px var(--sub);color:var(--txt)}
-.ry[data-who=me] .ryTag{background:var(--txt);color:var(--ink)}
-.ry[data-who=me][data-view=hit] .ryTag{background:var(--me)}
-.ryCards{display:flex;gap:6px}
-.ryCard{flex:1 1 0;min-width:0;min-height:104px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:8px 10px 9px;border-radius:14px;background:#ffffff0d;
- box-shadow:inset 0 0 0 2px transparent;opacity:.55;transition:opacity .12s,box-shadow .12s}
-.ryCard.v{opacity:1;box-shadow:inset 0 0 0 2px var(--voice)}
-.ryCard.m{opacity:1;box-shadow:inset 0 0 0 2px var(--me);background:#c8ff3e14}
-.ryCard b.jp{font-family:var(--ff);font-weight:700;line-height:1.2;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.ryCard .rd{font-size:14px;line-height:18px;color:var(--sub);margin-top:2px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.ryCard .ko{font-family:var(--ff);font-weight:700;font-size:17px;line-height:21px;word-break:keep-all}
-.ryCard .ko.big{font-size:21px;line-height:27px}
-.ryCards.n3 .ryCard{padding:8px 7px 9px}
-.ryCards.n3 .ryCard .rd{font-size:14px;letter-spacing:-.04em}
-.ryCards.n3 .ryCard .ko.big{font-size:18px;line-height:23px}
-.ryNote{font-size:14px;line-height:18px;height:36px;color:var(--sub);padding:0 4px;word-break:keep-all;
- display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.ry[data-who=me] .ryNote{text-align:right}
-
-/* 가운데 물결 */
-.ryWave{flex:1 1 0;min-height:44px;position:relative}
-.stage .ry .ryWave canvas.wave{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);width:100%;height:100%;min-height:0;max-height:190px}
-
-/* 박 점 줄 + 큰 상태 글자(창 아래쪽) */
-.ryLaneBox{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
-.ryState{font-size:24px;line-height:30px;height:30px;font-weight:700;white-space:nowrap;letter-spacing:-.01em}
-.ryState.v{color:var(--voice)}
-.ryState.me{color:var(--me)}
-.ryLane{display:flex;justify-content:center;gap:8px;width:100%;height:80px}
-.ry.nolane .ryLane{display:none}
-.ryGrp{flex:0 1 150px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 4px 6px;border-radius:16px;background:#ffffff0d}
-.ryGrp.rest{background:none;flex-basis:110px}
-.ryDots{display:flex;justify-content:center}
-.ryN{position:relative;width:52px;height:48px;display:grid;place-items:center;flex:none}
-.ryN b{display:block;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--me)}
-.ryN.head b{width:26px;height:26px;box-shadow:inset 0 0 0 5px var(--me)}
-.ryN i{position:absolute;left:50%;top:50%;width:22px;height:22px;border-radius:50%;border:2px solid var(--me);opacity:0;transform:translate(-50%,-50%);pointer-events:none}
-.ryN.head i{width:32px;height:32px;border-width:3px}
-.ryN.ok b{background:var(--me);box-shadow:0 0 14px #c8ff3ecc}
-.ryN.miss b{box-shadow:inset 0 0 0 2px var(--dim)}
-.ryN.rest b{width:6px;height:6px;background:#3a3a4a;box-shadow:none}
-.ryLbl{font-size:14px;line-height:17px;height:17px;color:var(--sub);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-/* 듣는 동안: 연두 없이 회색 테만 */
-.ryLane.pre .ryN b{box-shadow:inset 0 0 0 2px #56566a}
-.ryLane.pre .ryN.head b{box-shadow:inset 0 0 0 3px #56566a}
-.ryLane.pre .ryN.rest b{box-shadow:none}
-.ryLane.pre .ryLbl{color:var(--dim)}
-.ryLane.pre .ryGrp{background:#ffffff08}
-.ryLane.pre .ryGrp.rest{background:none}
-.ryLane.n8{gap:4px}
-.ryLane.n8 .ryN{width:36px}
-.ryLane.n8 .ryGrp{flex:1 1 0;min-width:76px;padding:4px 2px 6px}
-.ryLane.n8 .ryGrp.rest{flex:0 0 76px}
-.ryLane.n8 .ryLbl{letter-spacing:-.06em}
-
-/* 받아 친 순간: 창 안쪽 둘레 연두 빛 */
-.ryFlash{position:absolute;inset:0;border-radius:var(--winR);box-shadow:inset 0 0 0 2px var(--me),inset 0 0 34px #c8ff3e59;opacity:0;pointer-events:none}
-
+/* 연습 · 받아 치기(g_rally.js) — 무대 창 안 · UX_SPEC §1-4(연습) · §2 · §4-1 · 목업 M_listen · M_tap
+   위에서 아래로: 말 판(상대 말 말풍선 작게 + 내 대답 덩어리 줄 크게 + 물결 띠 36) → 상태 띠(뼈대 것이 없을 때만 내 띠) → 손 자리(박 줄).
+   색: 보라 = 원어민 소리(물결 · 말하는 중인 덩어리 막대) · 연두 = 내가 칠 것(박 점 · 고리 · 칠 덩어리 막대) · 흰색 = 배울 글.
+   글꼴: 도트(Galmuri)는 꼬리표 12 · 상태 글 24 · 판정 글 24 에만. 나머지는 Pretendard. 배울 글에는 말줄임 없음(줄바꿈). */
+.stage .ry{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;font-family:var(--ff);word-break:keep-all;
+ --j1:var(--fJ1,32px);--k1:var(--fK1,24px);--j2:var(--fJ2,20px);--k2:var(--fK2,16px);--g:var(--fG,14px);--lane:110px}
+.stage .ry.n3,.stage .ry.f2{--j1:28px;--k1:22px}
+.stage .ry.n3.f2{--j1:26px;--k1:20px}
+.stage .ry.f1 .ryBub .br{display:none}
+.stage .ry.f3{--j2:16px;--k2:13px}
+.stage .ry.f3 .ryBub .ryTg{display:none}
+/* 그래도 넘치면(작은 화면 · 세 덩어리): 꼬리표를 빼고 틈을 좁힌다 — 배울 글은 줄이지 않는다 */
+.stage .ry.f4 .ryTg.me{display:none}
+.stage .ry.f4 .rySay{gap:6px;padding-top:8px}
+.stage .ry.f4 .ryRows{gap:2px}
+.stage .ry.f4 .ryCk{padding:0 0 2px 10px}
+.stage .ry.f4 .ryCk .j{line-height:1.15}
+.stage .ry.f4 .ryBub{padding:5px 10px 5px 8px}
 @media (max-height:700px){
- .stage .ry{gap:6px;padding:10px 10px 8px}
- .ryPanel{gap:6px;padding:8px 8px 6px}
- .ryCard{min-height:98px}
- .ryLane{height:74px}
- .ryN{height:44px}
+ .stage .ry{--lane:96px}
+ .stage .ry.n3,.stage .ry.f2{--j1:26px;--k1:20px}
+ .stage .ry.n3.f2{--j1:26px;--k1:19px}
+ .stage .ry .ryBub .ryTg{display:none}
+ .stage .ry{--j2:16px;--k2:13px}
 }
-@media (min-height:780px){
- .stage .ry{gap:14px;padding:16px 14px 16px}
- .ryPanel{gap:10px;padding:12px 12px 10px}
- .ryCard{min-height:122px;padding:10px 12px 11px;gap:3px}
- .ryCard .rd{font-size:15px;line-height:19px}
- .ryCard .ko{font-size:18px;line-height:23px}
- .ryCard .ko.big{font-size:23px;line-height:29px}
- .ryNote{font-size:15px;line-height:19px;height:38px}
- .ryState{font-size:26px;line-height:32px;height:32px}
- .ryLane{height:92px}
- .ryLaneBox{gap:10px}
+
+/* ── 말 판 ── */
+.rySay{flex:none;height:var(--say,340px);display:flex;flex-direction:column;gap:10px;padding:14px 16px 8px;min-height:0;overflow:hidden}
+.ryGap{flex:none;height:var(--band,64px)}
+.ryTg{font:700 12px/1 var(--ffDot);font-style:normal;color:var(--sub)}
+.ryTg.me{margin-bottom:-4px}
+.ry[data-view=hit] .ryTg.me{color:var(--me)}
+.ryBub{align-self:flex-start;max-width:100%;display:flex;flex-direction:column;gap:2px;padding:8px 12px 9px 10px;border-radius:4px 14px 14px 14px;background:var(--sf);
+ border-left:4px solid transparent;opacity:.5;transition:opacity .12s}
+.ryBub.on{opacity:1;border-left-color:var(--voice)}
+.ryBub .ryTg{margin-bottom:3px}
+.ryBub .bj{font-weight:700;font-size:var(--j2);line-height:1.25}
+.ryBub .br{font-size:var(--g);line-height:1.3;color:var(--sub)}
+.ryBub .bk{font-weight:600;font-size:var(--k2);line-height:1.3;color:#f5f5f7db}
+.ryBub span{transition:opacity .12s}
+.ryBub span.dim{opacity:.42}
+.ryRows{display:flex;flex-direction:column;gap:8px}
+.ryCk{display:flex;flex-direction:column;padding:2px 0 4px 10px;box-shadow:inset 4px 0 0 transparent;opacity:.42;transition:opacity .12s}
+.ryCk.on{opacity:1;box-shadow:inset 4px 0 0 var(--voice)}
+.ryCk.hit{opacity:1;box-shadow:inset 4px 0 0 var(--me)}
+.ryCk .j{font-weight:800;font-size:var(--j1);line-height:1.22}
+.ryCk .kr{display:flex;align-items:baseline;gap:0 8px;flex-wrap:wrap}
+.ryCk .k{font-weight:700;font-size:var(--k1);line-height:1.25}
+.ryCk .r{font-size:var(--g);line-height:1.3;color:var(--sub)}
+/* 글 숨김(통째 둘째 번): 일본어 · 읽기는 자리만 두고 안 보임 */
+.ry.hide .ryCk .j,.ry.hide .ryCk .r,.ry.hide .ryBub .bj,.ry.hide .ryBub .br{display:none}
+.ry.hide .ryCk .k{font-size:var(--j1);line-height:1.3}
+.ry.hide .ryCk{padding:8px 0 10px 10px}
+.ry.hide .ryBub .bk{font-size:var(--j2)}
+.ryWave{flex:none;height:var(--wv,36px);position:relative;margin-top:auto}
+.stage .ry .ryWave canvas.wave{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none}
+
+/* ── 상태 띠(뼈대에 stage.state 가 없을 때만 그리는 같은 꼴) ── */
+.ryBand{flex:none;height:var(--band,64px);display:flex;align-items:center;gap:10px;padding:0 16px;position:relative;transition:background .12s,color .12s}
+.ryBand b{font:700 24px/1 var(--ffDot);white-space:nowrap}
+.ryBand small{margin-left:auto;font:600 var(--g)/1 var(--ff);color:var(--sub);white-space:nowrap}
+.ryBand.v{background:#9d8cff1f;color:var(--voice)}
+.ryBand.m{background:#c8ff3e1f;color:var(--me)}
+.ryBand::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffff14}
+.ryBand .ic{flex:none;width:28px;height:28px;position:relative}
+.ryBand.v .ic{background:linear-gradient(currentColor,currentColor) 3px 50%/4px 10px no-repeat,linear-gradient(currentColor,currentColor) 12px 50%/4px 24px no-repeat,linear-gradient(currentColor,currentColor) 21px 50%/4px 16px no-repeat}
+.ryBand.m .ic{border-radius:50%;box-shadow:inset 0 0 0 3px currentColor}
+.ryBand.m .ic::after{content:"";position:absolute;inset:8px;border-radius:50%;background:currentColor}
+
+/* ── 손 자리: 박 줄 = 한 마디(8분 여덟 칸). 큰 점 = 칠 음(빈 점 → 친 점) · 작은 점 = 그 밖의 박(지금 박이 밝아짐) · 고리가 닫히는 순간 = 칠 때 ── */
+.ryHand{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:0 16px;position:relative}
+.ryLane{display:flex;flex-direction:column;height:var(--lane)}
+.ryTrk{flex:1;position:relative;min-height:0}
+.ryLbls{flex:none;display:flex;height:44px}
+.ryN,.ryTk{position:absolute;top:50%;width:0;height:0}
+.ryTk::after{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#4a4a5c;transition:background .08s}
+.ryTk.now::after{background:#f5f5f7b3}
+.ryN b{position:absolute;left:-18px;top:-18px;display:block;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--me);transition:opacity .2s}
+.ryN i{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;border:4px solid var(--me);opacity:0;transform:translate(-50%,-50%);pointer-events:none}
+.ryN u{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;border:3px solid var(--me);pointer-events:none}
+.ryN.ok b{background:var(--me);box-shadow:none}
+.ryN.ok.good b{opacity:.7}
+.ryN.ok.near b{background:none;box-shadow:inset 0 0 0 5px var(--me)}
+.ryN.miss b{opacity:.4}
+.ryLbl{flex:1 1 0;min-width:0;margin:0 3px;padding-top:6px;border-top:2px solid var(--me);font-size:14px;line-height:18px;color:var(--txt);text-align:center;overflow-wrap:anywhere}
+.ryLbl.sm{font-size:12px;line-height:16px;letter-spacing:-.4px}
+.ryLbl.rest{border-top-color:transparent;color:var(--sub)}
+/* 듣는 동안: 연두 없이 회색 테만 */
+.ryLane.pre .ryN b{box-shadow:inset 0 0 0 3px #4a4a5c}
+.ryLane.pre .ryLbl{border-top-color:#4a4a5c;color:var(--sub)}
+.ryLane.pre .ryLbl.rest{border-top-color:transparent}
+.ryPop{position:absolute;left:0;bottom:24px;font:700 24px/1 var(--ffDot);font-style:normal;white-space:nowrap;pointer-events:none;transform:translateX(-50%)}
+.ryPop.perfect{color:var(--me)}
+.ryPop.good{color:var(--txt)}
+.ryPop.near{color:#f5f5f7b3}
+.ryGuide{flex:none;margin-top:10px;min-height:18px;font-size:14px;line-height:18px;color:var(--sub);text-align:center}
+
+/* 누른 순간 창 안쪽 둘레 연두 빛(딱! 은 더 밝게) */
+.ryFlash{position:absolute;inset:0;border-radius:var(--winR);box-shadow:inset 0 0 0 2px var(--me),inset 0 0 28px #c8ff3e40;opacity:0;pointer-events:none}
+@media (max-height:700px){
+ .rySay{padding:10px 14px 6px;gap:8px}
+ .ryHand{padding:0 14px}
+ .ryGuide{margin-top:4px}
 }

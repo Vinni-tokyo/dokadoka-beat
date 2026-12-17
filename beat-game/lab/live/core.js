@@ -58,6 +58,13 @@
     judge(text,kind) 창 밖 판정 글자 한 곳. kind 'perfect'|'good'|'near'|'miss'|'info'. 'perfect' 는 창 둘레가 연두로 번쩍. text '' 로 지움
     judgeTap(dt)     dt(초 · 탭 시각 − 박 시각)를 판정해 글자(딱!·좋아·아슬·놓침) · 소리 · 지연 보정 표본까지 한 번에. kind 를 돌려줌
     line(html)       창 밖 아래 뜻·읽기 한 줄(<b> = 밝게)
+    state(kind, text?, sub?)   ★ 상태 띠(12-17 밤 · 시그니처 고정). kind 'listen'|'tap'|'speak'|'pick'|'review'|null(숨김)
+                     text 없으면 기본 글: listen 「듣기」 · tap 「내 차례 · 톡 톡」 · speak 「내 차례 · 말해요」 · pick 「무슨 뜻?」(물음을 text 로) · review 「이 말이에요」
+                     sub = 띠 오른쪽 작은 글(「맞아요」「다시 붙잡은 문장」). 색 · 아이콘 · 자리는 core 가 정함: 창 위에서 var(--say) 아래, 높이 var(--band)
+                     → 게임은 말 판을 창 위쪽 height:var(--say) 안에, 손 자리(박 줄 · 고를 칸 · 마이크)를 top:calc(var(--say) + var(--band)) 아래에 짭니다. 자기 상태 글은 지우세요.
+                     띠를 쓰는 판은 judge()/judgeTap() 글이 띠 오른쪽 작은 글 자리에 뜹니다. tap · speak 는 창 둘레가 연두.
+    timer(sec)       띠 아래 4px 시간 막대가 sec 초 동안 왼쪽에서 오른쪽으로 차오름(고르기 4초 · 말하기) · timer(0) 지움
+                     창 밖 아래 줄(#bot · 박 점 · 판정 · 한 줄)은 dots(n>0) · line(글) · (띠 없이) judge(글) 를 부른 판에서만 나타납니다 → 안 부르면 그 높이가 창에 붙습니다.
     glow(kind)       창 둘레 빛 'native'(보라) | 'me'(연두) | null. audio.play 가 원어민 소리 동안 보라를 알아서 켭니다
     wave             물결 부품(캔버스 하나). wave.el 을 원하는 곳에 붙이세요: stage.win.append(stage.wave.el)
                        .native(buffer|id, when?)  그 소리의 크기 봉투를 보라로. when(ctx 시각)부터 재생에 맞춰 차오름. when 없으면 멈춘 그림
@@ -145,11 +152,17 @@
     index.html?only=rally | answer&mode=check | answer&mode=main | answer&mode=ear | sing | result&mode=quiet | result&mode=voice   (&key=<문장 열쇠> · answer&mode=main&restart=1)
       → 홈의 큰 단추가 그 판만 돌리고, 돌려준 값을 콘솔과 LIVE.last 에 남깁니다(기록은 안 함).
     ?day=N 오늘 + N일 · ?reset=1 기록 지움 · ?scene=S3 그 장면부터 시작(시험용 · 규칙표 예시가 S3)
-    index.html?only=cut[&first=1]  오늘 말 소개만(first=1 = 장면 첫날 꼴)
+    index.html?only=cut[&first=1][&gate=1]  오늘 말 소개만(first=1 = 장면 첫날 꼴 · gate=1 = 맨 처음 꼴: 보라 ▶ 하나부터)
+    ?home=1 맨 처음에도 홈부터(안 주면 기록이 하나도 없는 첫 실행은 홈을 건너뛰고 바로 오늘 말 소개로 들어감 — 시험 대본은 &home=1)
   ■ 홈 · 오늘 말 소개 · 넘김 담당이 더한 것(12-17 밤)
     하루 순서: 「장면 컷」 자리에 「오늘 말 소개」(mod 'cut')를 매일 넣음(다시 시작 판 날은 없음) · 소개 앞에는 넘김 화면이 없음
-    LIVE.seen(k) / LIVE.seen(k,true)  처음 보는 것인지(저장 칸 seen:{}) — 넘김 'p.<종류>' · 소개 'intro'
-    넘김 화면: 처음 보는 종류는 눌러야 넘어감 · 본 종류는 1.2초 뒤 저절로
+    LIVE.seen(k) / LIVE.seen(k,true)  처음 보는 것인지(저장 칸 seen:{}) — 소개 'intro'(처음엔 눌러야 넘어감 · 그다음부터 4초 뒤 저절로)
+  ■ 뼈대 2차(12-17 밤 · UX_SPEC)
+    장면 순서는 여행자용 TRAVEL(S3 S4 S5 S1 S2 S6 S7 S8) · 1일차 「귀 재 보기」는 하루 순서에서 뺌(answer 의 mode 'ear' 는 ?only= 로만)
+    넘김 화면: 아이콘 64 + 한 줄 · 1.6초 뒤 저절로(누르면 바로) · 같은 방식이 이어지는 곳(소개 → 연습 · 홈 → 소리 점검)에는 없음
+    본무대·입 판에서 새로 해낸 날은 결과 앞에 「배웠다」 한 줄 1.5초(learned)
+    stage.foot  창 밖 아래 큰 단추 자리(#foot · 읽으면 나타남 · 판이 끝나면 비워 숨김) · #bot(점·판정·한 줄)은 dots/judge/line 을 쓸 때만 나타남
+    맨 위: 닫기 + 진행 칸(#tProg · 오늘 판 수만큼) — 장면 이름·칩은 없음
  ════════════════════════════════════════════════════════════════════════ */
 (function(){'use strict';
 const LIVE=window.LIVE={};
@@ -195,7 +208,8 @@ function mark(key,kind,ok,firstTry){
 const flag=(k,f)=>{const t=LIVE.today(),r=ST.s[k]||(ST.s[k]={n:t,d:{}});(r.d[t]||(r.d[t]={}))[f]=1;dayRec().act=1};
 
 // ── 기록에서 뽑는 값 ─────────────────────────────────────────────
-let ORDER=[],SCN=[],ITEMS={},ROLE={},TXT={};
+let ORDER=[],SCN=[],ITEMS={},ROLE={},TXT={},EX={};
+const TRAVEL=['S3','S4','S5','S1','S2','S6','S7','S8'];   /* 장면 순서(12-17 밤 리드 결정 · 여행자용): 편의점 → 식당 → 역 · 길 → 환영회 → 집 → … 노선도 이 순서 */
 const R=LIVE.rec={};
 const cell=(k,date,kind)=>{const r=ST.s[k];return r&&r.d[date]&&r.d[date][kind]||null};
 const has=(k,date,f)=>!!cell(k,date,f);
@@ -341,11 +355,18 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const MODS={};
 LIVE.reg=(name,mod)=>{MODS[name]=mod};
 let CUR=null;   // 지금 도는 판
+// 상태 띠 다섯 상태(UX_SPEC §2): 듣기 보라 · 내 차례(치기 · 말하기) 연두 · 고르기 흰색 · 되짚기 연보라
+const sIcon=p=>'<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const STATE={listen:{cls:'v',text:'듣기',icon:sIcon('<path d="M9 19.5c0 3 2 4.500 4 4.500 3.500 0 3.500-4 6-6 1.600-1.300 3-3.300 3-6.500a8 8 0 0 0-16 0"/><path d="M10.500 11.500a3.500 3.500 0 0 1 7 0c0 2-2 2.500-2 4.500"/>')},
+ tap:{cls:'m',text:'내 차례 · 톡 톡',icon:sIcon('<circle cx="14" cy="14" r="4.500" fill="currentColor" stroke="none"/><circle cx="14" cy="14" r="10"/>')},
+ speak:{cls:'m',text:'내 차례 · 말해요',icon:sIcon('<rect x="10" y="3" width="8" height="14" rx="4"/><path d="M5.500 13a8.500 8.500 0 0 0 17 0M14 21.500V25"/>')},
+ pick:{cls:'q',text:'무슨 뜻?',icon:sIcon('<rect x="4" y="4" width="20" height="5" rx="2.500"/><rect x="4" y="11.500" width="20" height="5" rx="2.500"/><rect x="4" y="19" width="20" height="5" rx="2.500"/>')},
+ review:{cls:'r',text:'이 말이에요',icon:sIcon('<path d="M6 10h11a6 6 0 0 1 0 12h-7"/><path d="M10 5.500 5.500 10l4.500 4.500"/>')}};
 function makeStage(){
  const win=$('win'),el=document.createElement('div');el.className='stage';win.textContent='';win.append(el);
  const cv=document.createElement('canvas');cv.className='wave';const wave=Wave(cv);
  const S={dead:false,aborted:false,off:[],live:new Set(),timers:new Set(),glowBase:null,jt:0,mic:null},wake=[];
- const dotsEl=$('dots'),judgeEl=$('judge'),lineEl=$('line');
+ const dotsEl=$('dots'),judgeEl0=$('judge'),lineEl=$('line'),botEl=$('bot'),footEl=$('foot');botEl.hidden=true;footEl.hidden=true;footEl.textContent='';   /* 창 밖 아래 줄(#bot)은 박 점 · 판정 · 한 줄을 실제로 쓰는 판에서만 나타남 */
  const setGlow=k=>{win.classList.toggle('gNative',k==='native');win.classList.toggle('gMe',k==='me')};
  const later=(fn,ms)=>{const t=setTimeout(()=>{S.timers.delete(t);if(!S.dead)fn()},ms);S.timers.add(t)};
  function track(h,buf,o){
@@ -368,16 +389,30 @@ function makeStage(){
   on(fn){B.fns.push(fn)},stop(){clearInterval(B.timer);B.timer=0;cancelAnimationFrame(B.raf)}};
  const stage={
   win:el,wave,beat,sfx,
+  get foot(){footEl.hidden=false;return footEl},   /* 창 밖 아래 큰 단추 자리(쓰는 판에서만 나타남 · 판이 끝나면 core 가 비움) */
   get aborted(){return S.aborted},
   now:heard,
-  dots(n,on){if(S.dead)return;if(dotsEl.children.length!==n)dotsEl.innerHTML='<i class="dot"></i>'.repeat(n);
+  dots(n,on){if(S.dead)return;if(n)botEl.hidden=false;if(dotsEl.children.length!==n)dotsEl.innerHTML='<i class="dot"></i>'.repeat(n);
    for(let i=0;i<n;i++){const c=dotsEl.children[i];c.classList.toggle('f',i<on);c.classList.toggle('now',i===on)}},
-  judge(text,kind){if(S.dead)return;clearTimeout(S.jt);judgeEl.textContent=text||'';judgeEl.className=kind||'';
+  judge(text,kind){if(S.dead)return;clearTimeout(S.jt);const judgeEl=S.band&&!S.band.hidden?S.band.children[2]:judgeEl0;   /* 상태 띠를 쓰는 판은 판정 글이 띠 오른쪽 작은 글 자리에(창 밖 아래 줄을 안 씀) */
+   if(text&&judgeEl===judgeEl0)botEl.hidden=false;judgeEl.textContent=text||'';judgeEl.className=kind||'';
    if(text){void judgeEl.offsetWidth;judgeEl.classList.add('pop');if(kind!=='info')S.jt=setTimeout(()=>{judgeEl.textContent=''},1100)}
    if(kind==='perfect'){setGlow('me');later(()=>setGlow(S.glowBase),170)}},
   judgeTap(dt){const k=LIVE.judge(dt);stage.judge(LIVE.JUDGE_KO[k],k);if(k!=='miss'){if(k!=='near')LAT.add(dt);sfx(k==='perfect'?'perfect':'hit')}return k},
-  line(html){if(!S.dead)lineEl.innerHTML=html?'<span>'+html+'</span>':''},
+  line(html){if(S.dead)return;if(html)botEl.hidden=false;lineEl.innerHTML=html?'<span>'+html+'</span>':''},
   glow(k){if(S.dead)return;S.glowBase=k||null;setGlow(S.glowBase)},
+  // 상태 띠(UX_SPEC §2): 모든 판에서 같은 자리(창 위에서 var(--say) 아래 · 높이 var(--band)) · 같은 꼴(아이콘 28 + 도트 글 24 + 오른쪽 작은 글 14)
+  state(kind,text,sub){if(S.dead)return;const K=STATE[kind];
+   if(!K){if(S.band)S.band.hidden=true;win.classList.remove('gTurn','hasBand');S.state=null;return}
+   if(!S.band){S.band=document.createElement('div');S.band.id='band';S.band.innerHTML='<span class="ic"></span><b></b><small></small><i class="bar"></i>';win.append(S.band)}
+   const b=S.band,t=text||K.text;b.hidden=false;win.classList.add('hasBand');
+   const chg=S.state!==kind;if(chg){b.className=K.cls;b.children[0].innerHTML=K.icon;S.state=kind;stage.timer(0)}
+   if(b.children[1].textContent!==t)b.children[1].textContent=t;
+   if(chg||sub!=null){clearTimeout(S.jt);b.children[2].className='';b.children[2].textContent=sub||''}   /* sub 를 안 주고 같은 상태를 다시 부르면 작은 글(판정 글)은 그대로 */
+   win.classList.toggle('gTurn',kind==='tap'||kind==='speak')},
+  // 띠 아래 시간 막대(왼쪽에서 오른쪽으로 차오름): timer(초) · timer(0) 으로 지움. 상태 종류가 바뀌면 저절로 지워짐
+  timer(sec){const bar=S.band&&S.band.children[3];if(!bar)return;bar.getAnimations().forEach(a=>a.cancel());
+   if(sec>0)bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:sec*1000,fill:'forwards',easing:'linear'})},
   audio:{get ctx(){return ctx()},load,
    async play(id,o){o=o||{};const b=await load(o.slow&&typeof id==='string'?id+'_s':id);
     if(S.dead)return {when:0,dur:0,end:Promise.resolve(),stop(){}};return track(playBuf(b,o),b,o)},
@@ -403,14 +438,14 @@ function makeStage(){
  return {stage,abortP,
   abort(){if(S.dead||S.aborted)return;S.aborted=true;stage.audio.stop();beat.stop();wake.forEach(w=>w());abortR(null)},
   finish(){stage.audio.stop();beat.stop();stage.mic.close();stage.glow(null);stage.dots(0,-1);stage.judge('');stage.line('');
-   S.dead=true;clearTimeout(S.jt);judgeEl.textContent='';S.off.forEach(f=>f());S.timers.forEach(clearTimeout);wave.destroy();el.remove()},
+   S.dead=true;clearTimeout(S.jt);judgeEl0.textContent='';if(S.band)S.band.remove();win.classList.remove('gTurn','hasBand');footEl.hidden=true;footEl.textContent='';botEl.hidden=true;S.off.forEach(f=>f());S.timers.forEach(clearTimeout);wave.destroy();el.remove()},
   get aborted(){return S.aborted}}}
 
 async function runMod(name,opts,meta){
  const mod=MODS[name];if(!mod)throw new Error('등록 안 된 판: '+name);
  show('play');$('tScene').textContent=meta.scene||'';
  $('tProg').innerHTML=Array.from({length:meta.n||0},(_,i)=>'<i class="'+(i<meta.i?'done':i===meta.i?'now':'')+'"></i>').join('');
- ctx();LAT.fix();
+ if(!opts.gate){ctx();LAT.fix()}                       /* 맨 처음 소개는 아직 누른 적이 없어 소리 장치를 못 깨움 → 소개의 ▶ 를 누를 때 깨움 */
  const S=CUR=makeStage();let res=null;
  try{res=await Promise.race([Promise.resolve().then(()=>mod.run(S.stage,opts)),S.abortP])}
  catch(e){console.error('['+name+']',e);res={ok:false,first:[],error:String(e)}}
@@ -423,80 +458,88 @@ LIVE.seen=(k,set)=>{ST.seen=ST.seen||{};if(set&&!ST.seen[k]){ST.seen[k]=1;save()
 function vspan(buf){const e=env(buf);let i=0,j=e.length-1;while(i<j&&e[i]<.08)i++;while(j>i&&e[j]<.08)j--;return {lead:i*.01,len:Math.min(buf.duration,(j+1)*.01)-i*.01}}
 const SPK='<svg class="spk" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
 const bare=t=>String(t||'').replace(/[、。,.\s]/g,'');
+// 내 대답을 덩어리 span 으로(문장의 쉼표·마침표는 앞 덩어리에 붙임 · 줄은 덩어리 사이에서만 넘어감)
+function chunkHtml(p){let at=0;const out=p.chunks.map(c=>{const j=p.jp.indexOf(c.jp,at);if(j<0)return null;const pre=p.jp.slice(at,j);at=j+c.jp.length;return [pre,c.jp]});
+ if(out.includes(null))return esc(p.jp);const tail=p.jp.slice(at);
+ return out.map((x,i)=>'<span class="c" data-i="'+i+'">'+esc(x[1]+(i+1<out.length?out[i+1][0]:tail))+'</span>').join('')}
 const atPlace=n=>/에서$/.test(n)?n:n+'에서';
 const roleTag=s=>(s.role&&s.role!=='상대'?s.role:'상대')+' 말';
 
-// 오늘 말 소개(매일 · 12~20초 · 무대 창 안): 장면 한 줄 → 상대 말(원어민) → 내 대답(원어민) → 덩어리 풀이(뜻 + 쪽지) → 「이제 박에 맞춰 익혀요」
-//  글 · 읽기 · 뜻은 소리가 그 덩어리에 닿을 때 차례로 켜짐. 다 끝난 뒤에는 덩어리를 누르면 그 소리만 다시 들림.
-//  처음 보는 날은 단추를 눌러야 넘어가고, 그다음부터는 4초 뒤 저절로 넘어감(무엇이든 누르면 저절로 넘어가지 않음).
+// 오늘 말 소개(매일 · 12~20초 · UX_SPEC 목업 M_intro · LEARNING_DESIGN §3-1)
+//  상황 한 줄 → 상대 말(원어민 · 「알아듣기만」) → 내 대답(원어민 · 일본어 32 · 뜻 24 · 「오늘 내가 할 말」) → 덩어리 풀이(내 대답 먼저 2초씩 · 상대 말 1초씩) → 쓰임 한 줄 → 큰 단추(창 밖 아래)
+//  덧자료 extra.json 의 intro{sit,pa,me,p[],c[],use} 가 있으면 그 글을, 없으면 장면 이름과 덩어리 쪽지를 씀. 배울 글은 말줄임 없이 줄바꿈.
+//  맨 처음 한 번(o.gate): 말을 가린 채 보라 단추 ▶ 하나 → 누르면 3초 안에 원어민 목소리. 상대 말 글은 소리가 끝난 뒤에 뜸(먼저 듣고 → 뜻).
+//  처음 보는 날은 단추를 눌러야 넘어가고, 그다음부터는 4초 뒤 저절로(무엇이든 누르면 저절로 넘어가지 않음).
 LIVE.reg('cut',{async run(stage,o){
- const s=o.sent,need=!LIVE.seen('intro'),first=!!(o.sceneFirst||Q.get('first')),root=document.createElement('div');root.className='in';
- const card=(c,side,i)=>'<button type="button" class="inCard" data-s="'+side+'" data-i="'+i+'"><small class="kana jp" lang="ja">'+(c.kana&&bare(c.kana)!==bare(c.jp)?esc(c.kana):'&nbsp;')+'</small><b class="jp" lang="ja">'+esc(c.jp)+'</b><span class="rd">'+esc(c.sound)+'</span><span class="ko">'+esc(c.ko)+'</span></button>';
- const bub=side=>{const p=s[side];return '<div class="inBub '+side+'"><div class="inWho"><span class="inTag">'+(side==='pa'?esc(roleTag(s)):'내 대답')+'</span><span class="inKo">'+esc(p.ko)+'</span></div><div class="inCards n'+p.chunks.length+'">'+p.chunks.map((c,i)=>card(c,side,i)).join('')+'</div></div>'};
- root.innerHTML='<div class="inTop"><b>'+esc(atPlace(s.scene.name))+'</b><span>'+(first?'새 장면이에요 · 여기서 쓸 말을 하나씩 배워요':'오늘 배울 주고받기')+'</span></div>'+bub('pa')+bub('me')
-  +'<div class="inWave"></div><div class="inNote"></div>'
-  +'<div class="inBtns"><button type="button" class="inAgain">'+SPK+'다시 듣기</button><button type="button" class="inGo">이제 박에 맞춰 익혀요</button></div>';
- root.querySelector('.inWave').append(stage.wave.el);stage.win.append(root);stage.dots(0,-1);
- const all=q=>[...root.querySelectorAll(q)],note=root.querySelector('.inNote'),goB=root.querySelector('.inGo'),agB=root.querySelector('.inAgain');
- const cardEl=(side,i)=>root.querySelector('.inCard[data-s='+side+'][data-i="'+i+'"]');
- for(const el of all('.inCard b,.inCard .kana,.inCard .rd')){let f=parseFloat(getComputedStyle(el).fontSize);const lo=el.tagName==='B'?12:8;while(f>lo&&el.scrollWidth>el.clientWidth)el.style.fontSize=(--f)+'px'}   /* 칸 폭에 맞춰 글자 줄이기 */
- note.innerHTML='<span class="v">소리를 불러와요</span>';
+ const s=o.sent,X=(EX[o.key]||{}).intro||{},need=!LIVE.seen('intro'),gate=!!(o.gate||Q.get('gate')),first=!!(o.sceneFirst||Q.get('first')),root=document.createElement('div');root.className='in'+(gate?' veil':'');
+ const sayBox=(side,tag)=>{const p=s[side];return '<div class="say '+side+'" data-s="'+side+'"><div class="sTxt"><span class="sTag">'+tag+'</span><span class="sJ jp" lang="ja">'+(side==='me'?chunkHtml(p):esc(p.jp))+'</span>'
+   +(side==='me'?'<span class="sR">'+esc(p.sound)+'</span>':'')+'<span class="sK">'+esc(p.ko)+'</span></div><button type="button" class="spkBtn" data-say="'+side+'" aria-label="원어민 소리 듣기">'+SPK+'</button></div>'};
+ const cell=(c,side,i)=>'<button type="button" class="inCell" data-s="'+side+'" data-i="'+i+'"><b class="jp" lang="ja">'+esc(c.jp)+'</b><small>'+esc(c.sound)+'</small><span>'+esc(c.ko)+'</span></button>';
+ root.innerHTML='<div class="inSit">'+esc(X.scene||X.sit||(atPlace(s.scene.name)+(first?' · 새 장면이에요':' · 오늘 배울 주고받기')))+'</div>'
+  +'<div class="inCard">'+sayBox('pa',esc(roleTag(s).replace(/ 말$/,''))+' · 알아듣기만')+sayBox('me','오늘 내가 할 말')+(X.me?'<div class="inOne">'+esc(X.me)+'</div>':'')+'<div class="inWave"></div></div>'
+  +'<div class="inCells"></div><div class="inNote"></div>'
+  +(gate?'<button type="button" class="inStart" aria-label="듣기 시작"><i></i></button>':'');
+ root.querySelector('.inWave').append(stage.wave.el);stage.win.append(root);
+ const foot=stage.foot;foot.innerHTML='<button type="button" class="btnMain inGo">박에 맞춰 익히기 <small>45초</small></button>';
+ const all=q=>[...root.querySelectorAll(q)],one=q=>root.querySelector(q),note=one('.inNote'),cells=one('.inCells'),goB=foot.firstChild;
  let B;try{B=await Promise.all(['pa','me'].map(async side=>({sent:await load(s[side].audio),ch:await Promise.all(s[side].chunks.map(c=>load(c.audio)))})))}catch(e){if(stage.aborted)return;throw e}
  if(stage.aborted)return;
  const buf={pa:B[0],me:B[1]};
- let act=null,wake=null,idle=false,touched=false;                       // act = 'go'(넘어가기) | 'again'(다시 듣기)
+ let act=null,wake=null,idle=false,touched=false,shown='';              // act = 'go'(넘어가기)
  const hit=a=>{act=a;if(wake)wake()};
- goB.onclick=()=>hit('go');agB.onclick=()=>hit('again');
- // 기다리기: 시간이 다 되면 null · 단추를 누르면 'go'|'again' · 닫으면 'x'
+ goB.onclick=()=>hit('go');
+ // 기다리기: 시간이 다 되면 null · 단추를 누르면 'go' · 닫으면 'x'
  const w=async sec=>{if(!act)await Promise.race([stage.wait(sec),new Promise(r=>{wake=r})]);wake=null;return stage.aborted?'x':act};
  const until=async t=>{for(;;){const left=t-A.ctx.currentTime;if(left<=0)return null;const r=await w(Math.min(.2,left));if(r)return r}};
- const focus=(side,i,cls)=>{for(const e of all('.inCard')){const on=e.dataset.s===side&&+e.dataset.i===i;e.classList.toggle('v',on&&cls==='v');e.classList.toggle('f',on&&cls!=='v')}};
- const showNote=(side,i)=>{const c=s[side].chunks[i];note.innerHTML='<b class="jp" lang="ja">'+esc(c.jp)+'</b><em>'+esc(c.ko)+'</em><span>'+esc(c.note||'')+'</span>'};
- async function say(side){                                               // 문장 소리 한 번 · 덩어리가 소리에 맞춰 켜짐
-  const p=s[side],b=buf[side].sent,sp=vspan(b),len=buf[side].ch.map(x=>vspan(x).len),sum=len.reduce((a,x)=>a+x,0)||1;
-  root.dataset.who=side;root.querySelector('.inBub.'+side).classList.add('on');
-  stage.line('<b>'+esc(p.ko)+'</b> · '+esc(p.sound));
-  const h=stage.audio.playBuf(b,{});let acc=0;
-  for(let i=0;i<p.chunks.length;i++){const r=await until(h.when+LAT.out+sp.lead+sp.len*acc/sum);if(r)return r;cardEl(side,i).classList.add('lit');focus(side,i,'v');acc+=len[i]}
-  const r=await until(h.when+LAT.out+sp.lead+sp.len+.35);focus();return r}
+ const noteOf=(side,i)=>(X[side==='me'?'c':'p']||[])[i]||s[side].chunks[i].note||'';
+ const setCells=side=>{if(shown!==side){shown=side;cells.className='inCells n'+s[side].chunks.length+' '+side;cells.innerHTML=s[side].chunks.map((c,i)=>cell(c,side,i)).join('')}};
+ const focus=(side,i,cls)=>{if(side)setCells(side);for(const e of all('.inCell')){const on=e.dataset.s===side&&+e.dataset.i===i;e.classList.toggle('v',on&&cls==='v');e.classList.toggle('f',on&&cls!=='v')}
+  for(const e of all('.say.me .c'))e.classList.toggle('now',side==='me'&&+e.dataset.i===i)};
+ const lit=i=>{const e=one('.say.me .c[data-i="'+i+'"]');if(e)e.classList.add('lit')};
+ const showNote=(side,i)=>{note.className='inNote';note.textContent=noteOf(side,i)};
+ const showUse=()=>{note.className='inNote'+(X.use?' use':'');note.textContent=X.use||'칸을 누르면 그 덩어리 소리만 다시 들려요'};
+ async function say(side,late){                                          // 문장 소리 한 번 · 덩어리가 소리에 맞춰 켜짐(late = 글은 소리가 끝난 뒤에)
+  const p=s[side],b=buf[side].sent,sp=vspan(b),len=buf[side].ch.map(x=>vspan(x).len),sum=len.reduce((a,x)=>a+x,0)||1,box=one('.say.'+side);
+  if(!late)box.classList.add('on');if(side==='me')setCells('me');
+  const h=stage.audio.playBuf(b,{});box.classList.add('snd');let acc=0,r=null;
+  for(let i=0;i<p.chunks.length&&!r;i++){r=await until(h.when+LAT.out+sp.lead+sp.len*acc/sum);if(!r&&side==='me'){lit(i);focus('me',i,'v')}acc+=len[i]}
+  if(!r)r=await until(h.when+LAT.out+sp.lead+sp.len+.3);box.classList.remove('snd');box.classList.add('on');for(const e of all('.say.'+side+' .c'))e.classList.add('lit');focus();return r}
  async function seq(){
-  act=null;idle=false;stage.audio.stop();for(const e of all('.lit,.on,.f,.v'))e.classList.remove('lit','on','f','v');goB.classList.remove('ready','auto');
-  note.innerHTML='<span class="v">원어민 소리 그대로 · 먼저 들어 봐요</span>';
-  let r=await w(.45);if(r)return r;
-  for(const side of ['pa','me']){r=await say(side);if(r)return r}
-  stage.line('');
-  for(const side of ['pa','me'])for(let i=0;i<s[side].chunks.length;i++){root.dataset.who=side;focus(side,i);showNote(side,i);r=await w(need?2:1.5);if(r)return r}
-  focus();note.innerHTML='<span>덩어리를 누르면 그 소리만 다시 들려요</span>';goB.classList.add('ready');idle=true;
+  act=null;idle=false;note.textContent='';note.className='inNote';
+  let r=await w(.35);if(r)return r;
+  r=await say('pa',gate);if(r)return r;
+  r=await say('me');if(r)return r;
+  root.classList.add('told');
+  for(const [side,sec] of [['me',need?2.2:1.8],['pa',1.1]])for(let i=0;i<s[side].chunks.length;i++){focus(side,i);showNote(side,i);r=await w(sec);if(r)return r}
+  focus();setCells('me');showUse();goB.classList.add('ready');idle=true;
   if(!need&&!touched){goB.classList.add('auto');r=await w(4);if(r)return r;if(!touched)return 'go'}
   for(;;){r=await w(3600);if(r)return r}}
- root.addEventListener('click',e=>{const c=e.target.closest('.inCard');if(!c||!idle)return;const side=c.dataset.s,i=+c.dataset.i;
-  touched=true;goB.classList.remove('auto');stage.audio.stop();focus(side,i,'v');showNote(side,i);
+ root.addEventListener('click',e=>{if(!idle)return;const c=e.target.closest('.inCell'),sb=e.target.closest('.spkBtn');if(!c&&!sb)return;
+  touched=true;goB.classList.remove('auto');stage.audio.stop();
+  if(sb){const side=sb.dataset.say,box=one('.say.'+side),h=stage.audio.playBuf(buf[side].sent,{});box.classList.add('snd');h.end.then(()=>box.classList.remove('snd'));return}
+  const side=c.dataset.s,i=+c.dataset.i;focus(side,i,'v');showNote(side,i);
   const h=stage.audio.playBuf(buf[side].ch[i],{});h.end.then(()=>{if(c.classList.contains('v'))focus(side,i)})});
- for(;;){const r=await seq();if(r==='again'){touched=true;continue}if(r!=='go'||stage.aborted)return;break}
+ if(gate){const st=one('.inStart');await Promise.race([new Promise(r=>{st.onclick=r}),stage.wait(86400)]);if(stage.aborted)return;ctx();LAT.fix();st.remove();root.classList.remove('veil')}
+ const r=await seq();if(r!=='go'||stage.aborted)return;
  LIVE.seen('intro',true);
  return {ok:true,first:[],taps:0,reps:0}}});
 
-// ── 넘김 화면: 다음에 할 일 한 문장(무엇을 · 어떻게) + 작은 그림 + 칩 ─────
-//  처음 보는 종류(st.how)는 눌러야 넘어감 · 이미 본 종류는 1.2초 뒤 저절로(누르면 바로)
-const CHIPS=['귀','손','뜻','입'];
-const fW=(cls,lab)=>'<span class="fCol"><span class="fW '+cls+'">'+[.4,.8,1,.55,.9,.5,.75,.35].map((h,i)=>'<i style="--h:'+h+';--i:'+i+'"></i>').join('')+'</span><small class="'+cls+'">'+lab+'</small></span>';
-const fAr='<span class="fAr"></span>',fPick=lab=>'<span class="fCol"><span class="fC"><i></i><i class="on"></i><i></i></span><small class="me">'+lab+'</small></span>';
-const FIG={rally:()=>fW('dim','상대 말 · 듣기만')+fW('','내가 할 말')+fAr+'<span class="fCol"><span class="fD"><i></i><i></i></span><small class="me">톡 톡</small></span>',
- check:()=>fW('','글 없이 소리만')+fAr+fPick('뜻 고르기'),main:()=>fW('','글 없이 소리만')+fAr+fPick('뜻 고르기'),ear:()=>fW('','처음 듣는 소리')+fAr+fPick('들리는 대로'),
- sing:()=>fW('','상대 말')+fAr+fW('me','내 목소리')};
-const SAY_RALLY='상대 말은 듣기만 해요.<br><b>내가 할 말이 나오면 <i class="me">연두 점</i>에 맞춰 <i class="me">톡 톡</i></b>',SUB_RALLY='화면 아무 데나 쳐도 돼요',SAY_MAIN='이번엔 <b>글 없이</b> 들어요. 뜻이 맞는 것을 골라요';
-const SAY_SING='<span class="pList"><span><u>①</u>내 대답을 먼저 들어요</span><span><u>②</u><span>상대가 물으면 <b><i class="me">소리 내어</i> 대답해요</b></span></span><span><u>③</u>점점 도움 없이</span></span>';
-function pass(st,done){
- const on=st.chips||[],k='p.'+(st.how||st.mod),first=!LIVE.seen(k),el=$('pass');
- $('pFig').innerHTML=FIG[st.how]?FIG[st.how]():'';$('pText').innerHTML=st.say;$('pSub').textContent=st.sub||'';
- $('pChips').innerHTML=CHIPS.map(c=>'<span class="chip'+(on.includes(c)?' on':done.includes(c)?' done':'')+'">'+c+(done.includes(c)&&!on.includes(c)?' ✓':'')+'</span>').join('');
- el.classList.toggle('first',first);el.classList.remove('run');show('pass');void el.offsetWidth;el.classList.add('run');
- return new Promise(r=>{let ok=false;const end=()=>{if(ok)return;ok=true;clearTimeout(t);el.removeEventListener('pointerdown',tap);removeEventListener('keydown',key);LIVE.seen(k,true);r()};
-  const t0=performance.now(),tap=()=>{if(performance.now()-t0>(first?500:250))end()},key=e=>{if(e.key==='Enter'||e.key===' ')tap()},t=first?0:setTimeout(end,1200);
+// ── 넘김 화면(UX_SPEC §1-4): 다음에 손이 할 일 아이콘 64 + 한 줄 22 · 1.6초(3박) 뒤 저절로 · 누르면 바로 ─────
+//  같은 방식이 이어지는 곳에는 넘김이 없음(소개 → 연습 · 홈 → 소리 점검). 남는 곳: 연습 → 귀로 고르기 · 조용한 판 → 입 판 · (다시 시작 판) 소리 점검 → 연습
+const SAY_RALLY='내 말이 나오면 <i class="me">톡 톡</i>',SAY_MAIN='이번엔 <b>글 없이</b> 듣고 골라요',SAY_SING='이제 <i class="me">소리 내어</i> 대답해요';
+const PICON={rally:'tap',main:'listen',check:'listen',sing:'speak'};
+function passShow(fig,html,sub,ms,cls){
+ const el=$('pass');$('pFig').innerHTML=fig;$('pText').innerHTML=html;$('pSub').textContent=sub||'';
+ el.className='scr '+(cls||'');el.style.setProperty('--ms',ms+'ms');show('pass');void el.offsetWidth;el.classList.add('run');
+ return new Promise(r=>{let ok=false;const end=()=>{if(ok)return;ok=true;clearTimeout(t);el.removeEventListener('pointerdown',tap);removeEventListener('keydown',key);r()};
+  const t0=performance.now(),tap=()=>{if(performance.now()-t0>250)end()},key=e=>{if(e.key==='Enter'||e.key===' ')tap()},t=setTimeout(end,ms);
   el.addEventListener('pointerdown',tap);addEventListener('keydown',key)})}
+function pass(st){const k=PICON[st.how]||'listen';return passShow('<span class="pIcon '+STATE[k].cls+'">'+STATE[k].icon+'</span>',st.say,'',1600)}
+// 「배웠다」 한 줄(LEARNING_DESIGN §3-2): 본무대 끝 · 입 판 끝에서 결과로 넘어가기 직전 1.5초
+function learned(text,s){return passShow('<span class="mSent"><b class="jp" lang="ja">'+esc(s.me.jp)+'</b><span>'+esc(s.me.ko)+'</span></span>',esc(text),'',1500,'won')}
 
 // ── 하루 순서표(DAY_RULES §2~§7) ─────────────────────────────────
-//  조용한 판: (그날 첫 판) 소리 점검 → (장면 첫날) 귀 재 보기 → 오늘 말 소개(매일 · 다시 시작 판 날은 없음) → 연습 → 본무대·뜻 → 인사
+//  조용한 판: (그날 첫 판) 소리 점검 → 오늘 말 소개(매일 · 다시 시작 판 날은 없음) → 연습 → 본무대·뜻 → 인사
 //             빠진 날 2일 이상 뒤 = 다시 시작 판: 소리 점검(배운 문장 핵심) → 연습(틀린 문장) → 본무대(배운 문장 핵심만) → 인사 · 새 문장 0
 //  입 판    : 받아 부르기 → 인사
 const nextNew=()=>ORDER.find(k=>!R.learned(k))||null;
@@ -546,17 +589,17 @@ function steps(run){
  const {kind,key}=run,d=dayRec(),a=[],rs=run.restart;
  if(kind==='voice'){a.push({mod:'sing',mode:'voice',how:'sing',say:SAY_SING,chips:['귀','입'],opt:()=>Object.assign({restart:rs},singPlan(key,rs))});a.push({mod:'result'});return a}
  const sc=key&&sceneOf(key),cp=!d.chk&&checkPlan();
- if(cp)a.push({mod:'answer',mode:'check',how:'check',say:(cp.restart?'배운 말이 아직 남아 있는지 봐요.':'지난 말부터 확인해요.')+' <b>글 없이</b> 듣고, 뜻이 맞는 것을 골라요',sub:'30초 · 세 번 들어요',chips:['귀','뜻'],
+ if(cp)a.push({mod:'answer',mode:'check',how:'check',say:null,chips:['귀','뜻'],
   opt:()=>({plan:cp.plan,prev:uniq(cp.plan.map(p=>p.key)),restart:!!cp.restart,again:cp.again||null})});
  if(rs){
-  a.push({mod:'rally',mode:'practice',how:'rally',say:SAY_RALLY,sub:SUB_RALLY,chips:['귀','손'],opt:()=>({key:run.rk||(run.rk=d.rk||restartKey()),restart:true})});
+  a.push({mod:'rally',mode:'practice',how:'rally',say:SAY_RALLY,chips:['귀','손'],opt:()=>({key:run.rk||(run.rk=d.rk||restartKey()),restart:true})});
   a.push({mod:'answer',mode:'main',how:'main',say:SAY_MAIN,chips:['귀','뜻'],opt:()=>({key:run.rk,restart:true,plan:mainPlan(null,true)})})}
  else if(key){
   const first=sc.ks[0]===key&&!R.learned(key);
-  if(first&&!ST.bases[sc.id])a.push({mod:'answer',mode:'ear',how:'ear',say:'아직 안 배운 말이에요. 몇 개나 들리는지만 볼게요',sub:'몰라도 괜찮아요 · 맞고 틀림은 세지 않아요',chips:['귀'],opt:()=>({plan:sc.ks.slice(0,3).map(k=>({q:'core',key:k}))})});
-  a.push({mod:'cut',mode:'cut',say:null,chips:['귀'],opt:()=>({sceneFirst:first})});          /* 오늘 말 소개: 매일(넘김 화면 없이 바로) · 장면 첫날은 장면 소개 한 줄이 더 붙음 */
-  a.push({mod:'rally',mode:'practice',how:'rally',say:SAY_RALLY,sub:SUB_RALLY,chips:['귀','손']});
-  a.push({mod:'answer',mode:'main',how:'main',say:SAY_MAIN,sub:'방금 익힌 말이에요',chips:['귀','뜻'],opt:()=>({plan:mainPlan(key,false)})})}
+  /* 1일차 「귀 재 보기」는 뺌(12-17 밤 리드 결정 · 기준점 없이 2일차 소리 점검이 첫 견줌). answer 의 mode 'ear' 는 ?only= 로만 돎 */
+  a.push({mod:'cut',mode:'cut',say:null,chips:['귀'],opt:()=>({sceneFirst:first,gate:!!run.gate})});          /* 오늘 말 소개: 매일(넘김 화면 없이 바로) · 장면 첫날은 장면 소개 한 줄이 더 붙음 */
+  a.push({mod:'rally',mode:'practice',how:'rally',say:null,chips:['귀','손']});               /* 소개의 큰 단추가 곧 연습 시작(넘김 없음) */
+  a.push({mod:'answer',mode:'main',how:'main',say:SAY_MAIN,chips:['귀','뜻'],opt:()=>({plan:mainPlan(key,false)})})}
  a.push({mod:'result'});return a}
 
 // ── 기록 규칙(DAY_RULES §2 · §3 · §4) ────────────────────────────
@@ -653,8 +696,8 @@ function makeCard(run){
    return new Promise(r=>{box.onclick=e=>{const b=e.target.closest('button');if(b){box.onclick=null;r(b.dataset.id)}}})},
   commit(said){commitSpeak(run,said);return summary(run)}};
  return card}
-async function runRound(kind,key){
- const t=LIVE.today(),d=dayRec(),run=newRun(kind,key),list=steps(run),n=list.length-1;
+async function runRound(kind,key,gate){
+ const t=LIVE.today(),run=newRun(kind,key);run.gate=!!gate;const d=dayRec(),list=steps(run),n=list.length-1;
  if(key&&kind==='quiet'&&!run.restart&&!(d.keys||[]).includes(key)){(d.keys=d.keys||[]).push(key);save()}
  if(kind==='voice'&&run.restart)run.rk=key;
  const doneChips=[];
@@ -663,6 +706,8 @@ async function runRound(kind,key){
    if(kind==='quiet'){d.chk=1;if(run.restart)d.rq=1;else if(key)(d.q=d.q||{})[key]=1}
    d.act=1;save();
    if(kind==='voice'&&typeof run.game.said==='string')commitSpeak(run,run.game.said);          // 게임이 이미 물어봤으면 그 답으로 먼저 기록
+   {const wk=run.restart?run.rk:key,won=!wk?false:kind==='quiet'?!run.restart&&has(wk,t,'lt')&&!run.lt0.has(wk):run.pass&&run.spk.length>0;
+    if(won)await learned(kind==='quiet'?'2분 전엔 그냥 소리였던 말이에요':'방금, 글 없이 일본어로 대답했어요',sent(wk))}
    const card=makeCard(run);$('rBody').innerHTML='';$('rBtns').innerHTML='';show('result');
    let out={};try{out=await MODS.result.run(card,summary(run))||{}}catch(e){console.error('[result]',e)}
    card.commit(out.how||out.said);
@@ -709,9 +754,9 @@ async function runOnly(){
 
 // ── 홈 ───────────────────────────────────────────────────────────
 //  맨 위 주인공 = 오늘 배울 주고받기(상대 말 → 내 대답 · 누르면 원어민 소리와 보라 물결) · 그 아래 지금까지 배운 말 줄 · 기록은 작은 한 줄(눌러 펼침)
-let homeWave=null,homeBuf=null,homeKey=null,homeSent=null;
+let homeWave=null,homeKey=null,homeSent=null;
 const HS={h:[],segs:[],raf:0,tok:0};
-function homeStop(){HS.tok++;for(const h of HS.h)h.stop();HS.h=[];HS.segs=[];cancelAnimationFrame(HS.raf);for(const e of document.querySelectorAll('#home .snd'))e.classList.remove('snd')}
+function homeStop(){HS.tok++;for(const h of HS.h)h.stop();HS.h=[];HS.segs=[];cancelAnimationFrame(HS.raf);for(const e of document.querySelectorAll('#home .snd'))e.classList.remove('snd');if(homeWave){homeWave.clear();$('hWave').classList.remove('on')}}
 // 홈에서 소리 틀기: parts = [{id, el}] 를 차례로(앞 목소리가 끝나고 0.35초 뒤). 소리가 나는 동안 그 칸에 보라 테 + 물결이 차오름
 async function homePlay(parts){
  const c=ctx();LAT.fix();homeStop();const tok=HS.tok;let bufs;
@@ -720,14 +765,14 @@ async function homePlay(parts){
  parts.forEach((p,i)=>{const b=bufs[i],sp=vspan(b),h=playBuf(b,{when});HS.h.push(h);HS.segs.push({el:p.el,buf:b,t0:h.when,t1:h.when+sp.lead+sp.len+.15,on:false});when=h.when+sp.lead+sp.len+.35});
  const tick=()=>{if(tok!==HS.tok)return;const now=c.currentTime-LAT.out;let live=false;
   for(const g of HS.segs){const on=now>=g.t0&&now<g.t1;if(on&&!g.on){g.on=true;homeWave.native(g.buf,g.t0)}g.el.classList.toggle('snd',on);if(now<g.t1)live=true}
-  if(live)HS.raf=requestAnimationFrame(tick);else{HS.h=[];HS.segs=[];if(homeBuf)homeWave.native(homeBuf)}};
+  $('hWave').classList.toggle('on',live);if(live)HS.raf=requestAnimationFrame(tick);else{HS.h=[];HS.segs=[];homeWave.clear()}};   /* 물결은 소리가 나는 동안에만(36 띠) */
  tick()}
-// 주인공 카드가 넘치면 한 단계씩 줄임(1 가나 줄 숨김 → 2 글자 한 단계 작게 → 3 물결 · 길이 글 숨김)
+// 주인공 카드가 넘치면 한 단계씩 줄임(1 내 대답 28/22 → 2 26/20 · 상대 말 한 단 작게 → 3 읽기 줄 숨김). 배울 글은 말줄임 없이 줄바꿈
 function fitHero(){const h=$('hHero');if(!h.offsetHeight||h.style.height)return;let f=0;h.dataset.fit=0;
  for(const id of ['hPaJp','hJp'])$(id).style.fontSize='';
  while(f<3&&h.scrollHeight>h.clientHeight+1)h.dataset.fit=++f;
  for(const id of ['hPaJp','hJp']){const e=$(id),f0=parseFloat(getComputedStyle(e).fontSize);let z=f0;const two=()=>e.getBoundingClientRect().height>z*1.6;   /* 한두 글자만 넘어가는 줄바꿈은 글자를 줄여 한 줄로 */
-  while(two()&&z>f0*.75)e.style.fontSize=(--z)+'px';if(two())e.style.fontSize=''}
+  const lo=id==='hJp'?26:f0*.8;while(two()&&z>lo)e.style.fontSize=(--z)+'px';if(two())e.style.fontSize=''}   /* 내 대답 일본어는 26 아래로 안 줄임(UX_SPEC §1-1) → 안 되면 줄바꿈 */
  if(homeWave)homeWave.redraw()}
 function homeMore(open){const m=$('hMore'),h=$('hHero');
  if(open){h.style.height=h.offsetHeight+'px';h.style.flex='none'}else{h.style.height='';h.style.flex=''}
@@ -743,14 +788,14 @@ function home(){
  else if(tk){key=tk;mode='done'}
  else{key=L[L.length-1]||ORDER[0];mode='old'}
  const s=homeSent=sent(key),sc=sceneOf(key),si=SCN.indexOf(sc),kana=x=>x.kana&&bare(x.kana)!==bare(x.jp)?x.kana:'';
- $('hDay').textContent=(t.getMonth()+1)+'월 '+t.getDate()+'일 '+'일월화수목금토'[t.getDay()]+'요일';
+ $('hDay').textContent=R.day()+'일째';
  $('hTitle').textContent=mode==='new'?'오늘 배울 말':mode==='re'?'오늘 다시 만날 말':mode==='old'?'배운 말':p.restart?'오늘 다시 만난 말':'오늘 배운 말';
  $('hScene').textContent=atPlace(sc.name);
  const seal=mode==='new'||mode==='re'?null:R.deep(key)?'내 말':has(key,td,'sc')?'말함':has(key,td,'lt')?'들림':null;
  $('hSeal').hidden=!seal;$('hSeal').textContent=seal||'';$('hSeal').className='hSeal'+(seal==='내 말'?' deep':'');
- $('hRole').textContent=roleTag(s);
- $('hPaKana').textContent=kana(s.pa);$('hPaJp').textContent=s.pa.jp;$('hPaRd').textContent=s.pa.sound;$('hPaKo').textContent=s.pa.ko;
- $('hKana').textContent=kana(s.me);$('hJp').textContent=s.me.jp;$('hRd').textContent=s.me.sound;$('hKo').textContent=s.me.ko;$('hDur').textContent='';
+ $('hPaJp').textContent=s.pa.jp;$('hPaKo').textContent=s.pa.ko;
+ $('hJp').innerHTML=chunkHtml(s.me);   /* 줄이 넘어가면 덩어리 사이에서 */
+ $('hRd').textContent=s.me.sound;$('hKo').textContent=s.me.ko;
  // 카드 위 한 줄: 소리 점검이 있는 날 · 다시 시작 판 날
  const cp=p.state==='start'&&!d.chk?checkPlan():null,cn=cp?uniq(cp.plan.map(x=>x.key)).length:0;
  $('hPre').hidden=!cp;$('hPre').textContent=cp?'먼저 지난 말'+(cn>1?' '+cn+'개를':'을')+' 귀로 확인해요 · 30초':'';
@@ -765,8 +810,8 @@ function home(){
  $('hCan').textContent=can;$('hKept').textContent=kept;$('hDue').textContent=due;$('hStn').textContent=(si+1)+'/'+SCN.length;
  $('hRec').classList.toggle('zero',zero);$('hZero').textContent=zero?'첫날이에요 · 오늘 한 문장을 익히면 여기에 기록이 쌓여요':'';
  $('hWk').innerHTML=R.week().map(x=>'<i class="'+(x.on?'on':'')+(x.today?' today':'')+'"></i>').join('');
- homeWave=homeWave||Wave($('hWave'));homeKey=key;homeBuf=null;homeWave.clear();
- load(s.me.audio).then(b=>{if(homeKey!==key)return;homeBuf=b;if(!HS.segs.length)homeWave.native(b);$('hDur').textContent='원어민 소리 · 실제 빠르기'}).catch(()=>{$('hDur').textContent='소리를 못 받았어요'});
+ homeWave=homeWave||Wave($('hWave'));homeKey=key;homeWave.clear();
+ load(s.me.audio).catch(()=>{});
  load(s.pa.audio).catch(()=>{});
  $('hRouteN').textContent=(si+1)+' / '+SCN.length+' 역';
  $('hRoute').innerHTML='<span class="fill" style="width:calc((100% - 16px) * '+(si/(SCN.length-1))+')"></span>'+SCN.map((x,i)=>'<i class="stn'+(i===si?' now':i<si||x.ks.every(R.deep)?' done':'')+'"></i>').join('');
@@ -779,15 +824,15 @@ LIVE.home=home;
 LIVE.boot=async function(){
  $('xClose').onclick=()=>{if(CUR)CUR.abort()};
  $('hGo').onclick=()=>LIVE.go();
- $('hPa').onclick=()=>{if(homeSent)homePlay([{id:homeSent.pa.audio,el:$('hPa')}])};
+ $('hPa').onclick=()=>{if(homeSent)homePlay([{id:homeSent.pa.audio,el:$('hPa')}])};                 /* 말 칸(소리 단추 48 포함)을 누르면 그 말의 원어민 소리 */
  $('hMe').onclick=()=>{if(homeSent)homePlay([{id:homeSent.me.audio,el:$('hMe')}])};
- $('hPlay').onclick=()=>{if(homeSent)homePlay([{id:homeSent.pa.audio,el:$('hPa')},{id:homeSent.me.audio,el:$('hMe')}])};
  $('hStrip').onclick=e=>{const b=e.target.closest('.mini');if(b&&sent(b.dataset.k))homePlay([{id:sent(b.dataset.k).me.audio,el:b}])};
  $('hRec').onclick=()=>homeMore($('hMore').hidden);
  addEventListener('resize',()=>{if($('home').classList.contains('on'))fitHero();if(homeWave)homeWave.redraw()});
- try{const [C,J]=await Promise.all([fetch(CURRI).then(r=>r.json()),fetch(TEXT).then(r=>r.json())]);
-  SCN=C.scenes;{const i=SCN.findIndex(s=>s.id===Q.get('scene'));if(i>0)SCN=SCN.slice(i).concat(SCN.slice(0,i))}ITEMS=C.items;ROLE=C.roles||{};ORDER=SCN.flatMap(s=>s.ks);for(const k of ORDER)TXT[k]=J[k]}
+ try{const [C,J,X]=await Promise.all([fetch(CURRI).then(r=>r.json()),fetch(TEXT).then(r=>r.json()),fetch('extra.json').then(r=>r.json()).catch(()=>({}))]);EX=X||{};
+  SCN=C.scenes.slice().sort((a,b)=>(TRAVEL.indexOf(a.id)+99)%99-(TRAVEL.indexOf(b.id)+99)%99);{const i=SCN.findIndex(s=>s.id===Q.get('scene'));if(i>0)SCN=SCN.slice(i).concat(SCN.slice(0,i))}ITEMS=C.items;ROLE=C.roles||{};ORDER=SCN.flatMap(s=>s.ks);for(const k of ORDER)TXT[k]=J[k]}
  catch(e){console.error(e);$('hKo').textContent='자료를 못 받았어요. 다시 열어 주세요.';show('home');return}
  home();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitHero();if(homeWave)homeWave.redraw()});
- document.body.dataset.ready=1};
+ document.body.dataset.ready=1;
+ if(!ONLY&&!Q.get('home')&&!LIVE.seen('intro')&&!Object.keys(ST.days).length&&!Object.keys(ST.s).length){const k=plan().key;if(k)runRound('quiet',k,true)}};
 })();

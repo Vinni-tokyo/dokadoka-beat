@@ -1,8 +1,11 @@
 /* 결과 카드(인사) — 인터페이스는 core.js 맨 위 주석(■ 결과 카드). 꼴은 result.css.   2026-12-17
    주인공은 「오늘 내 것이 된 말」(사용자 결정 12-17 · DAY_RULES §6 의 「큰 숫자 먼저」보다 우선):
-   ① 상대 말 말풍선 → 내 대답(일본어 · 읽기 · 뜻 크게 · 🔈 · 물결) → 덩어리 풀이  ② 「이렇게도 말해요」(near.m + extra.json nm · 맛보기)
-   ③ (지난 문장이 진한 도장이 된 날) 그 문장 작은 카드  ④ 기록 한 줄(도장 「탁」 + 「처음 듣고 바로 n/3」 · 「기록 보기 ▾」로 도장 목록 · 네 스킬 칸 · 노선 펼침)
+   ① (입 판) 「통했다」 → 말 카드: 상대 말 말풍선 → 내 대답(일본어 · 읽기 · 뜻 크게 · 소리 단추 · 물결 · 「나」 물결) → 덩어리 풀이 · 쓰임 한 줄(extra.json intro.use)
+      도장은 말 카드 오른쪽 위 모서리에 72/64px 「탁」(UX_SPEC §4-3 · 한 판에 한 번)
+   ② 「이렇게도 말해요」(extra.json also[{jp,ko,swap}] 먼저 · 없으면 near.m + nm · 맛보기)  ③ (지난 문장이 진한 도장이 된 날) 그 문장 작은 카드
+   ④ 기록 한 줄(「처음 듣고 바로 n/3」 · 「기록 보기 ▾」로 도장 목록 · 네 스킬 칸 · 문형 이름(extra.json pat) · 노선 펼침)
    ⑤ 내일 배울 말의 뜻 + 연두 단추 하나. 카드가 뜨면 주고받기를 한 번 들려줌(상대 말 → 내 대답 · &auto=0 으로 끔).
+   입 판 결과 단추 뒤에는 LIVE.asrOffer()(받아 부르기 담당 · 아직 안 물었을 때만 · &offer=0 으로 끔).
    sum 은 core.js 맨 위 주석(■ 결과 카드)의 칸을 그대로 따릅니다: big · small 이 있으면 그 글 · 숫자를 그대로 찍고,
    stamps[].mark/isNew/dots/note · grid · scene.done/of · tomorrow · note · meWave/meKind · asr · micQuiet · said 를 읽습니다.
    없는 칸은 ?? 로 어림합니다(옛 sum 으로도 그려짐): check → first · tapsOf → 20 · grid → skills · scene.done → LIVE.rec.learned · tomorrow → 도장 점으로 고름.
@@ -120,8 +123,8 @@ const SPK='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><p
 function jpSpans(me){let pos=0,out=[];for(const c of me.chunks||[]){const i=me.jp.indexOf(c.jp,pos);if(i<0)return E(me.jp);if(i>pos&&out.length)out[out.length-1]+=me.jp.slice(pos,i);else if(i>pos)out.push(me.jp.slice(pos,i));out.push(c.jp);pos=i+c.jp.length}
  if(pos<me.jp.length&&out.length)out[out.length-1]+=me.jp.slice(pos);return out.length?out.map(t=>'<span>'+E(t)+'</span>').join(''):E(me.jp)}
 // 한 줄에 들어가면 한 줄로(글자를 조금만 줄임 · 85% 아래로는 안 줄이고 덩어리 경계에서 줄바꿈). 덩어리 하나가 폭을 넘으면 더 줄임
-function fitLine(el){if(!el)return;el.style.fontSize='';const base=parseFloat(getComputedStyle(el).fontSize),lines=()=>Math.round(el.offsetHeight/parseFloat(getComputedStyle(el).lineHeight));
- let f=base;while(lines()>1&&f>base*.85){f-=1;el.style.fontSize=f+'px'}
+function fitLine(el){if(!el)return;el.style.fontSize='';const base=parseFloat(getComputedStyle(el).fontSize),lo=base>=26?Math.max(26,base*.85):base*.85,lines=()=>Math.round(el.offsetHeight/parseFloat(getComputedStyle(el).lineHeight));
+ let f=base;while(lines()>1&&f>lo){f-=1;el.style.fontSize=f+'px'}
  if(lines()>1){f=base;el.style.fontSize=''}
  while(el.scrollWidth>el.clientWidth+1&&f>16){f-=1;el.style.fontSize=f+'px'}}
 
@@ -132,7 +135,7 @@ LIVE.reg('result',{async run(card,sum0){
  const later=(fn,sec)=>timers.push(setTimeout(()=>{if(!dead)fn()},sec*1000));
  const pause=sec=>new Promise(r=>later(r,sec));
  const onResize=()=>{if(redraw)redraw()};addEventListener('resize',onResize);
- const hush=()=>{tok++;if(playing){playing.stop();playing=null}for(const e of body.querySelectorAll('.say'))e.classList.remove('say')};
+ const hush=()=>{tok++;if(playing){playing.stop();playing=null}for(const e of body.querySelectorAll('.rxSay'))e.classList.remove('rxSay')};
  const end=out=>{hush();dead=true;timers.forEach(clearTimeout);removeEventListener('resize',onResize);body.onclick=null;btns.className='rBtns';return out};
  const kind=sum0.kind,getSum=ans=>demo?demoSum(Math.min(3,Math.max(1,demo)),kind,ans):null;
  let sum=getSum(kind==='voice'?'yes':null)||sum0;if(demo&&Q.get('said'))sum.said=Q.get('said');
@@ -142,19 +145,20 @@ LIVE.reg('result',{async run(card,sum0){
  async function say(id,el){
   if(dead||!id)return false;hush();const my=tok;let b;try{b=trim(await card.load(id))}catch(e){return false}
   if(dead||my!==tok)return false;const h=await card.play(b,w1?{wave:w1}:{});if(dead||my!==tok){h.stop();return false}
-  playing=h;if(el)el.classList.add('say');await h.end;if(playing!==h)return false;
-  playing=null;if(el)el.classList.remove('say');if(w1&&idle)w1.native(idle);return true}
+  playing=h;if(el)el.classList.add('rxSay');await h.end;if(playing!==h)return false;
+  playing=null;if(el)el.classList.remove('rxSay');if(w1&&idle)w1.native(idle);return true}
 
  // 주인공: 오늘 내 것이 된 말(상대 말 말풍선 → 내 대답 크게 → 물결 → 덩어리 풀이)
  function heroPart(s,V,o){o=o||{};
-  const me=s.me,pa=s.pa,rd=me.sound||me.kana||'';
-  return '<div class="card hx'+(o.ask?' ask':'')+'">'
-   +(o.ask?'':'<button type="button" class="hxPa" data-say="'+E(pa.audio)+'"><span class="who">'+E(s.role||'상대')+'</span><span class="t"><b class="jp" lang="ja">'+E(pa.jp)+'</b><i>'+E(pa.ko)+'</i></span><span class="sp">'+SPK+'</span></button>')
+  const me=s.me,pa=s.pa,rd=me.sound||me.kana||'',use=o.use||'';
+  return '<div class="hxWrap'+(o.seal?' wait':'')+'"><div class="card hx'+(o.ask?' ask':'')+'">'
+   +(o.ask?'':'<button type="button" class="hxPa" data-say="'+E(pa.audio)+'" aria-label="'+E(s.role||'상대')+'의 말 듣기"><span class="t"><b class="jp" lang="ja">'+E(pa.jp)+'</b><i>'+E(pa.ko)+SPK+'</i></span></button>')
+   +(o.link?'<i class="hxLink"></i>':'')
    +'<button type="button" class="hxMe" data-say="'+E(me.audio)+'" aria-label="원어민 소리 듣기"><span class="who">내 대답</span><span class="sp">'+SPK+'</span>'
     +'<b class="jp" lang="ja">'+jpSpans(me)+'</b>'+(rd?'<span class="rd">'+E(rd)+'</span>':'')+'<strong>'+E(me.ko)+'</strong></button>'
-   +'<div class="hxW"><canvas id="rxW1"></canvas>'+(V&&V.me?'<canvas id="rxW2"></canvas>':'')+'</div>'
-   +(o.ask?'':'<div class="hxCh">'+me.chunks.map(c=>'<div><b class="jp" lang="ja">'+E(c.jp)+'</b><i>=</i><span>'+E(c.ko)+'</span>'+(c.note?'<small>'+E(c.note)+'</small>':'')+'</div>').join('')+'</div>')
-   +'</div>'}
+   +'<div class="hxW"><canvas id="rxW1"></canvas>'+(V&&V.me?'<div class="mw"><span class="who">나</span><canvas id="rxW2"></canvas></div>':'')+'</div>'
+   +(o.ask?'':'<div class="hxCh">'+me.chunks.map(c=>'<div><b class="jp" lang="ja">'+E(c.jp)+'</b><i>=</i><span>'+E(c.ko)+'</span>'+(c.note?'<small>'+E(c.note)+'</small>':'')+'</div>').join('')+(use?'<p class="use">'+E(use)+'</p>':'')+'</div>')
+   +'</div>'+(o.seal?'<i class="ink"></i><div class="rxSeal big '+o.seal+'">'+SEAL[o.seal]+'</div>':'')+'</div>'}
  function heroWire(s,V){
   const c1=body.querySelector('#rxW1'),c2=body.querySelector('#rxW2');if(!c1)return;
   w1=card.Wave(c1);idle=null;card.load(s.me.audio).then(b=>{idle=trim(b);if(!dead&&!playing)w1.native(idle)}).catch(()=>{});
@@ -164,19 +168,23 @@ LIVE.reg('result',{async run(card,sum0){
   const V=view(sm,ans),k0=sm.key||((sm.stamps||[])[0]||{}).key,s=sm.sent||(k0?LIVE.sent(k0):null),quiet=V.quiet;
   card.where(V.scene.name?V.scene.name+'에서':'');card.count(V.day+'일째');
   // 「이렇게도 말해요」: 가까운 말 맛보기(배운 것으로 치지 않음)
-  const it=k0?LIVE.item(k0):null,nm=(it&&it.near&&it.near.m)||[],nk=(EX[k0]||{}).nm||[];
-  const alt=s?nm.map((j,i)=>nk[i]?'<div class="al"><b class="jp" lang="ja">'+diff(j,s.me.jp)+'</b><span>'+E(nk[i])+'</span></div>':'').join(''):'';
+  const ex=EX[k0]||{},it=k0?LIVE.item(k0):null,nm=(it&&it.near&&it.near.m)||[],nk=ex.nm||[];
+  const swapU=(jp,sw)=>{const i=sw?jp.indexOf(sw):-1;return i<0?(s?diff(jp,s.me.jp):E(jp)):E(jp.slice(0,i))+'<u>'+E(sw)+'</u>'+E(jp.slice(i+sw.length))};
+  const alts=s?(ex.also&&ex.also.length?ex.also.filter(a=>a&&a.jp&&a.ko).map(a=>[swapU(a.jp,a.swap),a.ko]):nm.map((j,i)=>nk[i]?[diff(j,s.me.jp),nk[i]]:null).filter(Boolean)).slice(0,2):[];
+  const alt=alts.map(a=>'<div class="al"><b class="jp" lang="ja">'+a[0]+'</b><span>'+E(a[1])+'</span></div>').join('');
+  const use=(ex.intro&&ex.intro.use)||'',pat=ex.pat&&ex.pat.name?ex.pat:null;
   // 지난 문장이 진한 도장이 된 날: 그 문장도 작은 카드로
   const deepPast=V.got.filter(x=>x.mark==='mine'&&x.key!==k0),today=V.got.find(x=>x.key===k0)||V.got.find(x=>!deepPast.includes(x))||null;
-  const dp=deepPast.map(x=>{const xs=x.key&&LIVE.sent(x.key);return '<div class="card dp wait"><div class="rxSeal mine">'+SEAL.mine+'</div><div class="tx"><b class="jp" lang="ja">'+E(x.jp)+'</b><span>'+E(x.ko)+'</span></div>'
+  const dp=deepPast.map(x=>{const xs=x.key&&LIVE.sent(x.key);return '<div class="card dp"><div class="rxSeal mine">'+SEAL.mine+'</div><div class="tx"><b class="jp" lang="ja">'+E(x.jp)+'</b><span>'+E(x.ko)+'</span></div>'
    +(xs?'<button type="button" class="sp" data-say="'+E(xs.me.audio)+'" aria-label="원어민 소리 듣기">'+SPK+'</button>':'')+'</div>'}).join('');
   // 기록 한 줄
   const num=V.big.of?'<b data-n="'+V.big.n+'">0</b>/'+V.big.of:quiet?'<b data-n="'+V.big.n+'">0</b>':'';
-  const l1=quiet?V.big.lab+' '+num:V.word+(num?' · 첫 번에 '+num:'');
+  const okV=!quiet&&V.word==='통했다';
+  const l1=quiet?V.big.lab+' '+num:(okV&&ans==='yes'?'글도 뜻도 없이, 상대 말만 듣고 대답했어요 · ':'')+(num?'첫 번에 '+num:'');
   const tn=!today&&(V.rest.find(x=>x.key===k0)||{}).note;
-  const l2=V.newDeep?'할 수 있는 말 +'+V.got.filter(x=>x.mark==='mine').length:(tn||V.grab||V.note||(today?(today.mark==='heard'?'오늘 들린 말':'오늘 말한 말'):''));
-  const rec='<div class="card rec'+(today?' wait':'')+'">'+(today?'<div class="rxSeal '+today.mark+'">'+SEAL[today.mark]+'</div>':'<div class="rxSeal none">·</div>')
-   +'<div class="rt"><strong>'+l1+'</strong>'+(l2?'<span>'+E(LAB(l2))+'</span>':'')+'</div><button type="button" class="more" data-act="open">기록 보기 ▾</button></div>';
+  const l2=V.newDeep?'할 수 있는 말 +'+V.got.filter(x=>x.mark==='mine').length:(tn||V.grab||V.note||'');
+  const rec='<div class="card rec"><div class="rt"><strong>'+l1+'</strong>'+(l2?'<span>'+E(LAB(l2))+'</span>':'')+'</div><button type="button" class="more" data-act="open">기록 보기 ▾</button></div>';
+  const thru=quiet?'':'<div class="thru'+(okV?' ok':'')+'">'+E(V.word)+'</div>';
   // 펼친 기록(작은 숫자 · 도장 목록 · 네 스킬 칸 · 노선)
   let st='';
   V.got.forEach((x,i)=>{st+='<div class="rxSt'+(i?' sub':'')+'"><div class="rxSeal '+x.mark+'">'+SEAL[x.mark]+'</div><div class="tx"><b class="jp" lang="ja">'+E(x.jp)+'</b><span>'+E(x.ko)+'</span></div></div>'});
@@ -190,19 +198,19 @@ LIVE.reg('result',{async run(card,sum0){
   const sheet='<div class="rxSheet"><div class="shTop"><b>오늘 기록</b><button type="button" class="more" data-act="close">접기 ▴</button></div>'
    +'<div class="shBig">'+(V.above?'<span>할 수 있는 말 <b>'+V.can+'</b></span>':'')+'<span>'+(quiet?V.big.lab+' <b>'+V.big.n+(V.big.of?'/'+V.big.of:'')+'</b>':V.word+(V.big.of?' · 첫 번에 <b>'+V.big.n+'/'+V.big.of+'</b>':''))+'</span></div>'
    +(V.small?'<div class="rxSmall">'+V.small+'</div>':'')+(V.grab?'<div class="rxGrab">'+V.grab+'</div>':'')+(V.note?'<div class="rxGrab">'+E(V.note)+'</div>':'')
-   +(st?'<div class="card rxStamps">'+st+'</div>':'')+'<div class="card rxGrid">'+grid+'</div><div class="card rxRoute">'+route+'</div></div>';
+   +(st?'<div class="card rxStamps">'+st+'</div>':'')+'<div class="card rxGrid">'+grid+'</div>'+(pat?'<div class="rxPat"><i>문형</i><b>'+E(pat.name)+'</b>'+(pat.ko?'<span>'+E(pat.ko)+'</span>':'')+'</div>':'')+'<div class="card rxRoute">'+route+'</div></div>';
   // 내일 예고: 내일 배울 말의 뜻으로
   const ord=LIVE.order||[],i0=ord.indexOf(k0),nk2=i0<0||sm.hasNext===false?null:ord.slice(i0+1).find(k=>!LIVE.rec.learned(k)),ns=nk2&&LIVE.sent(nk2);
   const tmr=ns?'<small>내일 배울 말</small><b>'+E(ns.me.ko)+'</b>':'<b>'+E(V.tomorrow)+'</b>';
   body.className='rx';
-  body.innerHTML=sheet+(s?heroPart(s,V):'')
-   +(alt?'<div class="card alt"><div class="ah"><b>이렇게도 말해요</b><span>맛보기 · 아직 배운 말은 아니에요</span></div>'+alt+'</div>':'')
+  body.innerHTML=sheet+thru+(s?heroPart(s,V,{seal:today?today.mark:null,use,link:okV}):'')
+   +(alt?'<div class="card alt"><div class="ah"><b>이렇게도 말해요</b><span>맛보기 · 아직 안 배운 말</span></div>'+alt+'</div>':'')
    +dp+rec+'<div class="rxTmr">'+tmr+'</div>';
   // 넘치면 차례로 줄임: 쪽지 숨김 → 글자 한 단계 작게 → 맛보기 한 줄 → 맛보기 숨김 → 덩어리 풀이 숨김
   const hx=body.querySelector('.hx');if(hx)hx.style.justifyContent='flex-start';   /* 잴 때만 위로 붙임(가운데 정렬이면 위쪽 넘침이 안 잡힘) */
   const over=()=>{const l=body.lastElementChild;return l.offsetTop+l.offsetHeight>body.clientHeight+.5||(hx&&hx.scrollHeight>hx.clientHeight+.5)};   /* offset 은 올라오는 움직임(transform)을 안 탐 */
-  const fit=()=>{fitLine(body.querySelector('.hxMe>b'))   /* 뜻은 줄이지 않고 낱말 사이에서 줄바꿈 */};fit();
-  for(const c of ['f1','f2','f3','f4','f5']){if(!over())break;body.classList.add(c);fit()}
+  const fit=()=>{fitLine(body.querySelector('.hxPa .t b'));fitLine(body.querySelector('.hxMe>b'))   /* 뜻은 줄이지 않고 낱말 사이에서 줄바꿈 */};fit();
+  for(const c of ['f1','f2','f3','f4','f5','f6']){if(!over())break;body.classList.add(c);fit()}
   if(hx)hx.style.justifyContent='';
   if(s)heroWire(s,V);
   const sh=body.querySelector('.rxSheet');
@@ -213,10 +221,12 @@ LIVE.reg('result',{async run(card,sum0){
   const t0=performance.now()+120,nums=[...body.querySelectorAll('[data-n]')];
   const step=()=>{if(dead)return;const p=Math.min(1,Math.max(0,(performance.now()-t0)/520)),e=1-Math.pow(1-p,3);for(const el of nums)el.textContent=Math.round(+el.dataset.n*e);if(p<1)requestAnimationFrame(step)};
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)nums.forEach(el=>el.textContent=el.dataset.n);else step();
-  // 도장 「탁」: 하나씩 · 새 진한 도장은 한 박 쉬고 → 그다음 주고받기를 한 번 들려줌(상대 말 → 내 대답)
-  let t=.5;const rows=[...body.querySelectorAll('.wait')];
-  rows.forEach(row=>{const deep=!!row.querySelector('.mine');if(deep)t+=BEAT;const at=t;t+=.42;
-   later(()=>{row.classList.remove('wait');row.querySelector('.rxSeal').classList.add('tak');card.sfx('stamp');try{if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate(deep?[14,40,10]:10)}catch(e){}},at)});
+  // 「통했다」(UX_SPEC §4-4) → 도장 「탁」(§4-3 · 한 판에 한 번 · 말 카드 모서리) → 주고받기를 한 번 들려줌(상대 말 → 내 대답)
+  const vibe=p=>{try{if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate(p)}catch(e){}};
+  let t=.35;const th=body.querySelector('.thru.ok'),wrap=body.querySelector('.hxWrap.wait');
+  if(th){later(()=>{th.classList.add('go');const l=body.querySelector('.hxLink');if(l)l.classList.add('go');card.sfx('through');vibe([18,60,30])},.2);t=.9}
+  if(wrap){later(()=>wrap.classList.remove('wait'),t);   /* −260ms: 2.4배에서 내려옴 */
+   later(()=>{wrap.classList.add('hit');card.sfx('stamp');vibe(28)},t+.26);t+=.26+.3}
   if(s&&Q.get('auto')!=='0')later(async()=>{if(playing)return;if(await say(s.pa.audio,body.querySelector('.hxPa'))){await pause(.25);if(!playing)say(s.me.audio,body.querySelector('.hxMe'))}},t+.15);
   return V}
 
@@ -247,5 +257,8 @@ LIVE.reg('result',{async run(card,sum0){
  const list=[{id:'home',label:'오늘은 여기까지',main:true}].concat(sum.hasNext?[{id:'more',label:'한 판 더'}]:[]);
  btns.className='rBtns rxCol'+(list.length<2?' solo':'');
  const p=ask(list);paint(sum,ans);
- return end({next:await p,said:ans==='yes',how:ans||undefined})}});
+ const next=await p;hush();
+ // 첫 입 판 결과 뒤 한 번: 「다음부터 말을 알아듣게 할까요?」(받아 부르기 담당의 화면 · 없으면 그냥 넘어감 · &offer=0 으로 끔)
+ try{const of=LIVE.asrOffer;if(of&&Q.get('offer')!=='0'&&(of.due?.()??true))await of()}catch(e){console.error('[asrOffer]',e)}
+ return end({next,said:ans==='yes',how:ans||undefined})}});
 })();
