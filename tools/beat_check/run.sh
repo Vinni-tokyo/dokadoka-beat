@@ -17,6 +17,12 @@ if ! NODE_PATH="$NODE_PATH" node -e "require('playwright')" 2>/dev/null; then
   echo "Playwright 를 못 찾았어요. NODE_PATH=<playwright 가 있는 node_modules> 로 다시 실행하세요(예: /home/kim-h/openclaw/node_modules)."; exit 2
 fi
 [ -f "$ROOT/beat-game/index.html" ] || { echo "점검할 폴더에 beat-game/index.html 이 없어요: $ROOT"; exit 2; }
+# [12-18] 음원은 음원 저장소 셋(AUDIO_DIR/journey·lab·main)에 있다 → 서버 뿌리에 dokadoka-beat-audio-<묶음> 로 이어 둠(.gitignore · sw.js·pwa.js 가 /beat-game/…mp3 를 그리로 돌림)
+AUDIO_DIR="${AUDIO_DIR:-$HOME/work/dokadoka-beat-audio}"
+for s in journey lab main; do
+  [ -d "$AUDIO_DIR/$s" ] || { echo "음원 폴더가 없어요: $AUDIO_DIR/$s (git clone https://github.com/Vinni-tokyo/dokadoka-beat-audio-$s $AUDIO_DIR/$s)"; exit 2; }
+  [ -e "$ROOT/dokadoka-beat-audio-$s" ] || ln -s "$AUDIO_DIR/$s" "$ROOT/dokadoka-beat-audio-$s"
+done
 # 빈 포트 찾기 → 서버(최대 10분 뒤 스스로 꺼짐)
 PORT=$(python3 -c "import socket;s=socket.socket();s.bind(('127.0.0.1',0));print(s.getsockname()[1]);s.close()")
 export PORT

@@ -22,7 +22,14 @@ OUT, SW, STAGE = os.path.join(G, 'precache.json'), os.path.join(G, 'sw.js'), os.
 MAXB = 1 << 20                                                   # 1MiB 넘는 파일은 빼기
 CORE_EXT = ('.html', '.js', '.json', '.webmanifest', '.css', '.png', '.svg', '.webp', '.jpg', '.gif')
 SKIP_NAME = {'sw.js', 'precache.json'}
+# [12-18] 시제품·연구 폴더는 설치 때 받지 않는다(열 때 워커가 저장 · 네트워크 먼저). 여기 파일이 늘거나 줄어도 목록 지문이 안 바뀌어 모든 폰이 다시 설치하지 않게.
+SKIP_TOP = {'lab', 'proto', 'chant'}
 FIX = "python3 tools/beat_check/make_precache.py"
+# [12-18] mp3 는 게임 저장소가 아니라 음원 저장소 셋에 있다(AUDIO_DIR/<journey|lab|main>/beat-game/<길> · sw.js 와 같은 나눔)
+AUDIO_DIR = os.environ.get('AUDIO_DIR') or os.path.expanduser('~/work/dokadoka-beat-audio')
+def apath(f):
+    if not f.endswith('.mp3'): return os.path.join(G, f)
+    return os.path.join(AUDIO_DIR, 'journey' if f.startswith('journey_audio/') else 'lab' if f.startswith('lab/') else 'main', 'beat-game', f)
 
 
 def die(msg):
@@ -35,7 +42,7 @@ def core_list():
         ds[:] = sorted(x for x in ds if not x.startswith('.') and x not in ('node_modules', '__pycache__'))
         for f in sorted(fs):
             p = os.path.join(d, f); rel = os.path.relpath(p, G).replace(os.sep, '/')
-            if f.startswith('.') or ':' in f or rel in SKIP_NAME or not f.lower().endswith(CORE_EXT): continue
+            if f.startswith('.') or ':' in f or rel in SKIP_NAME or rel.split('/')[0] in SKIP_TOP or not f.lower().endswith(CORE_EXT): continue
             if os.path.getsize(p) > MAXB: continue
             out.append(rel)
     return out
@@ -94,10 +101,10 @@ def journey_list():
         seen = []
         for f in files:
             if f not in seen: seen.append(f)
-        miss = [f for f in seen if not os.path.isfile(os.path.join(G, f))]
+        miss = [f for f in seen if not os.path.isfile(apath(f))]
         if miss: die('%s 여정 소리 파일이 없음: ' % lv + ', '.join(miss[:5]))
         info.append('%s %d장 %d곡' % (lv, len(jm['chapters']), n))
-        if lv == 'n5': out = (n, [[f, os.path.getsize(os.path.join(G, f))] for f in seen])
+        if lv == 'n5': out = (n, [[f, os.path.getsize(apath(f))] for f in seen])
     print('- 지역 검사 ok: ' + ' · '.join(info))
     return out
 

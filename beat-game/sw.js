@@ -17,8 +17,14 @@
        AUDIO 는 위 규칙(같은 이름 mp3 를 덮어쓸 때) · 올리면 받아 둔 여정 소리도 지워지므로 홈에서 다시 받아야 한다(홈은 precache.json 의 audio_cache 를 따름). */
 const CORE = 'dkbeat-core-v3', AUDIO = 'dkbeat-audio-v4', FONT = 'dkbeat-font-v1';   // audio v3(12-10): 대화 곡 30곡을 같은 이름으로 다시 섞음(목소리 +14dB) · v4(12-10): 여정·세트·보스 998곡도 같은 이름으로 다시 섞음 → 옛 소리 비우기   // audio v2(12-07): duo-hiru·duo-shashin mp3 를 같은 이름으로 다시 만듦(A 말 남자 목소리) → 옛 소리 비우기
 const KEEP = [CORE, AUDIO, FONT];
+// [12-18 음원 떼어 내기 · 사용자 「용량 문제 먼저 해결」] 게임 사이트(깃허브 페이지 1GB 한도)의 mp3 를 음원 저장소 셋으로 옮김. 길은 그대로, 저장소 이름만 바뀐다:
+//   …/dokadoka-beat/beat-game/<길>.mp3 → …/dokadoka-beat-audio-<journey|lab|main>/beat-game/<길>.mp3   (로컬 점검: /beat-game/<길>.mp3 → 같은 꼴 · run.sh 가 음원 폴더를 이어 둠)
+//   저장 열쇠는 옛 게임 주소 그대로 → 이미 받아 둔 소리·홈 「여정 소리 받아 두기」가 그대로 맞는다. pwa.js 의 dkSnd 와 같은 규칙.
+const SND_RE = /^(\/dokadoka-beat|)\/beat-game\/(.+\.mp3)$/, SND_BACK = /^\/dokadoka-beat-audio-(?:journey|lab|main)\/beat-game\/(.+\.mp3)$/;
+const sndShard = p => p.startsWith('journey_audio/') ? 'journey' : p.startsWith('lab/') ? 'lab' : 'main';
+const sndFar = u => { const m = u.pathname.match(SND_RE); return m ? u.origin + '/dokadoka-beat-audio-' + sndShard(m[2]) + '/beat-game/' + m[2] + u.search : null; };
 // 미리 받기: 목록(precache.json · r = 목록 지문 · make_precache.py 가 고침)을 못 읽으면 홈과 그 딸린 파일만(12-04 홈 1단계 목록)
-const LIST = 'precache.json?r=bd95f40d59';
+const LIST = 'precache.json?r=9a1dd89d20';
 const PRE = ['home.html', 'pwa.js', 'mem.js', 'manifest.webmanifest', 'journey_map.json'];
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil((async () => {
@@ -64,16 +70,33 @@ async function cacheFirst(req, name, okRes) {
   return res;
 }
 
+// 음원: 저장 열쇠(key = 게임 주소)로 찾고, 없으면 음원 저장소(far)에서 받아 그 열쇠로 저장
+async function sndFirst(key, far) {
+  const c = await caches.open(AUDIO);
+  const hit = await c.match(key);
+  if (hit) return hit;
+  const res = await fetch(far);
+  if (res.status === 200 && res.type === 'basic') c.put(key, res.clone()).catch(() => {});
+  return res;
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.origin === location.origin) {
+    const back = u.pathname.match(SND_BACK);   // 이미 음원 저장소 주소(워커 없을 때 pwa.js 가 바꾼 것) → 열쇠는 게임 주소로 되돌려 같은 칸에
+    if (back) {
+      if (req.headers.has('range')) return;
+      e.respondWith(sndFirst(new URL(new URL('./', self.registration.scope).pathname + back[1] + u.search, u.origin).href, req.url));
+      return;
+    }
     if (!u.pathname.startsWith(new URL('./', self.registration.scope).pathname)) return;
     if (u.pathname.endsWith('/sw.js')) return;
     if (u.pathname.endsWith('.mp3')) {
-      if (req.headers.has('range')) return;   // 부분 요청은 네트워크 그대로(저장본은 전체 200 만)
-      e.respondWith(cacheFirst(req, AUDIO, r => r.status === 200 && r.type === 'basic'));
+      const far = sndFar(u);
+      if (req.headers.has('range')) { if (far) e.respondWith(fetch(far, {headers: req.headers})); return; }   // 부분 요청은 저장하지 않음(저장본은 전체 200 만) · 음원 저장소로만 돌림
+      e.respondWith(far ? sndFirst(req.url, far) : cacheFirst(req, AUDIO, r => r.status === 200 && r.type === 'basic'));
     } else if (u.pathname.endsWith('.woff2')) {   // 자체 보관 글꼴(fonts/ · 12-11): 이름이 곧 판(Google 조각 번호) → 캐시 먼저 · 한 번 쓴 조각만
       e.respondWith(cacheFirst(req, FONT, r => r.status === 200 && r.type === 'basic'));
     } else if (isCore(u, req)) e.respondWith(netFirst(req));
