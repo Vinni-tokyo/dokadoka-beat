@@ -49,14 +49,9 @@ canvas.wave{display:block;width:100%}
 /* ── 홈 ───────────────────────────────────────── */
 [hidden]{display:none!important}
 #home{padding:0 16px 28px;gap:10px}
-.hTop{flex:none;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 4px}
 .brand{font-weight:800;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:3px}
 .brand i{width:12px;height:12px;border-radius:50%;background:var(--me);display:block}
 .hDay{font-size:13px;font-weight:600;color:var(--sub)}
-.hBody{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden}
-.hBody.open{overflow-y:auto;scrollbar-width:none}
-.hBody::-webkit-scrollbar{display:none}
-.hBody>*{flex:none}
 .spk{width:20px;height:20px;color:var(--voice);flex:none}
 /* 카드 위 한 줄(소리 점검이 있는 날) */
 .hPre{display:flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:15px;background:var(--sf);font-size:13px;font-weight:700;white-space:nowrap}
@@ -69,7 +64,6 @@ canvas.wave{display:block;width:100%}
 .hHead span::before{content:"· "}
 .hSeal{flex:none;font-style:normal;height:24px;padding:0 9px;border-radius:12px;border:2px solid var(--seal);color:var(--seal);font-size:12px;display:grid;place-items:center;transform:rotate(-5deg);opacity:.8}
 .hSeal.deep{opacity:1;border-width:3px;background:#ff5a4a1f}
-.hBody>.hHero{flex:0 1 auto;margin-bottom:auto;min-height:0;padding:16px;display:flex;flex-direction:column;gap:14px;overflow:hidden;border-radius:22px}
 .say{flex:none;display:flex;align-items:center;gap:10px;min-width:0;cursor:pointer}
 .say .sTxt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
 .sTag{font:700 var(--fT)/1 var(--ffDot);white-space:nowrap}
@@ -88,36 +82,10 @@ canvas.wave{display:block;width:100%}
 .say.snd .spkBtn{background:var(--voice)}
 .say.snd .spkBtn .spk{color:var(--ink)}
 .say:active .spkBtn{transform:scale(.94)}
-/* 물결 띠는 소리가 나는 동안에만 자리를 차지(N14 · 평소엔 카드 아래 빈 띠가 없음) */
-.hHero canvas.wave{display:none;flex:none;height:var(--wv);margin-top:-6px}
-.hHero canvas.wave.on{display:block}
-/* 넘침 사다리(3차): 1 쓰임 한 줄 숨김 → 2 덩어리 칸 숨김 → 3 글 28/22 → 4 26/20 · 상대 말 한 단 작게 → 5 읽기 줄 숨김 */
-.hHero:not([data-fit="0"]) .hUse,.hHero:not([data-fit="0"]):not([data-fit="1"]) .hEx{display:none}
-.hHero[data-fit="3"]{--fJ1:28px;--fK1:22px}
-.hHero[data-fit="4"],.hHero[data-fit="5"]{--fJ1:26px;--fK1:20px;--fJ2:17px;--fK2:14px;gap:10px;padding:12px 14px}
-.hHero[data-fit="5"] .sR{display:none}
-/* 카드 아래: 덩어리 풀이 칸 + 쓰임 한 줄(L24) */
-.hEx{flex:none;display:flex;flex-direction:column;gap:8px}
-.hCh{display:flex;flex-direction:column;gap:6px}
-.hChR{display:flex;flex-direction:column;gap:3px}
-.hChT{font:700 11px/1 var(--ffDot);color:var(--me);padding-left:2px}
-.hChR.pa .hChT{color:var(--voice)}
-.hChC{display:flex;gap:6px}
-.hChR.pa .hC{box-shadow:inset 0 0 0 1px #9d8cff66}
-.hC.snd{box-shadow:inset 0 0 0 2px var(--voice)!important}
-.hC small{font:400 11px/1.3 var(--ff);color:var(--sub);overflow-wrap:anywhere}
-.hCh:empty,.hUse:empty{display:none}
-.hC{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;padding:7px 10px 8px;border-radius:12px;background:var(--sf2)}
-.hC b{font:700 16px/1.25 var(--ff);overflow-wrap:anywhere}
-.hC i{font:600 13px/1.25 var(--ff);font-style:normal;color:var(--sub);word-break:keep-all}
-.hUse{font:400 var(--fG)/1.4 var(--ff);color:var(--sub);word-break:keep-all}
 /* 내일 배울 말 맛보기 */
 .hTmr{display:flex;align-items:center;gap:10px;padding:0 8px;height:22px}
 .hTmr b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 /* 지금까지 배운 말: 가로로 넘기는 작은 카드 */
-.hDone{display:flex;flex-direction:column;gap:5px}
-.hDone .lab{padding:0 8px}
-.hDone .lab b{color:var(--txt)}
 .hStrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
 .hStrip::-webkit-scrollbar{display:none}
 .hStrip.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent calc(100% - 18px));mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent calc(100% - 18px))}   /* 옆으로 더 있음(N10) */
@@ -127,24 +95,11 @@ canvas.wave{display:block;width:100%}
 .mini .mk.deep{border:3px solid var(--seal);background:#ff5a4a33}
 .mini b{font-size:16px;line-height:20px;white-space:nowrap}
 .mini span{font-size:14px;line-height:17px;color:var(--sub);white-space:nowrap}   /* 칸은 글 길이만큼(잘림 없음 · 줄이 가로로 넘어감) */
-.hDone .lab{display:flex;align-items:center;gap:6px}
 .hDone .lg{margin-left:auto;display:flex;align-items:center;gap:4px;font-weight:600;letter-spacing:0;font-size:11px;color:var(--dim)}
 .hDone .lg .mk{width:10px;height:10px;border-radius:50%;border:1.5px dashed #4a4a5e;margin-left:5px}
 .hDone .lg .mk.light{border:1.5px solid var(--seal);opacity:.65}
 .hDone .lg .mk.deep{border:2.5px solid var(--seal);background:#ff5a4a33}
 .mini.snd{box-shadow:0 0 0 2px var(--voice)}
-/* 기록 한 줄(눌러 펼침) */
-.hRec{display:flex;align-items:center;justify-content:space-between;gap:6px;height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden}
-.hRec b{color:var(--txt);font-weight:700}
-.hRec .z{display:none}
-.hRec.zero>span{display:none}
-.hRec.zero>.z{display:block;flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis}
-.wk{display:flex;gap:3px;align-items:center}
-.wk i{width:5px;height:5px;border-radius:50%;background:#3a3a4a}
-.wk i.on{background:var(--me)}
-.wk i.today{box-shadow:0 0 0 1.5px var(--sub)}
-.chev{flex:none;width:7px;height:7px;border-right:1.5px solid var(--sub);border-bottom:1.5px solid var(--sub);transform:rotate(45deg);margin:0 2px 3px}
-.hRec[aria-expanded=true] .chev{transform:rotate(-135deg);margin:3px 2px 0}
 .hMore{display:flex;flex-direction:column;gap:8px;padding-bottom:2px}
 .hRoute{flex:none;padding:11px 16px 10px}
 .route{position:relative;display:flex;align-items:center;justify-content:space-between;height:26px;margin-top:4px}
@@ -162,10 +117,6 @@ canvas.wave{display:block;width:100%}
 .week span.on{background:var(--me);border-color:var(--me);color:var(--ink)}
 .week span.today{border-color:var(--sub);color:var(--txt)}
 .week span.on.today{border-color:var(--me);color:var(--ink)}
-@media (max-width:379px){.hRec{font-size:11px;padding:0 10px;gap:4px}.hRec .wk{display:none}}
-/* 기록 줄 아래 작은 줄: 다리 글 + 이어폰 박 맞추기 */
-.hSub{display:flex;align-items:center;justify-content:space-between;gap:8px;height:28px;padding:0 6px 0 10px;font-size:12px}
-.hSub .br{color:var(--txt);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .hFeel,#tFeel{flex:none;margin-left:auto;height:28px;padding:0 4px;font-size:12px;font-weight:600;color:var(--sub);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 #tFeel{height:44px;padding:0 6px}
 #top:has(#tFeel:not([hidden])) #tProg{margin-right:0}
@@ -403,13 +354,8 @@ canvas.wave{display:block;width:100%}
 .skills span b{color:var(--txt);font-size:13px}
 
 @media (max-height:700px){
- #home{gap:8px;padding-bottom:16px}
- .hTop{height:40px}
- .hBody{gap:6px}
- .hBody>.hHero{padding:12px 14px;gap:10px}
+ #home{padding-bottom:16px}
  .say.pa .sTag{display:none}
- .mini{height:50px}
- .hRec{height:40px}
  #foot{padding:10px 16px 16px}
  .pIcon{width:96px;height:96px}
  .btnMain,.btnSub{height:56px}
@@ -438,7 +384,6 @@ canvas.wave{display:block;width:100%}
 .inHead small{font-size:12px;font-weight:600;color:var(--sub);margin-left:4px}
 .inCard{gap:10px}
 .inWave{height:14px}
-.hHero canvas.wave{height:14px;margin-top:-4px}
 .in[data-fit="5"] .inHead,.in[data-fit="6"] .inHead,.in[data-fit="7"] .inHead,.in[data-fit="8"] .inHead{display:none}
 .in[data-fit="7"] .inOne,.in[data-fit="8"] .inOne,.in[data-fit="7"] .inSit,.in[data-fit="8"] .inSit,.in[data-fit="7"] .inNew,.in[data-fit="8"] .inNew{display:none}
 .in[data-fit="7"] .inNote,.in[data-fit="8"] .inNote{min-height:0;font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -450,24 +395,7 @@ canvas.wave{display:block;width:100%}
 .in[data-fit="8"] .inCard{gap:6px}
 
 /* ── 스테이지 단위 · 이야기 · 내 책(12-18 · STAGE_RULES §5 · §9) — 주인공은 말 · 레벨과 점수는 작게 ── */
-.hChap{flex:1;min-width:0;font-size:13px;font-weight:700;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hLv{flex:none;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--sub)}
-.hLv b{font-weight:700}
-.hLv i{display:block;width:44px;height:4px;border-radius:2px;background:var(--sf2);overflow:hidden}
-.hLv u{display:block;height:100%;background:var(--me);border-radius:2px}
-.hTop{gap:10px}
-.hList{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden}
-.hLi{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;padding:9px 12px;border-radius:14px;background:var(--sf2)}
-.hLi .q{font:600 13px/1.3 var(--ff);color:var(--voice)}
-.hLi b{font:800 20px/1.25 var(--ff)}
-.hLi>span:last-child{font-size:14px;font-weight:600;color:var(--sub)}
-.hLi.snd{box-shadow:inset 0 0 0 2px var(--voice)}
-.hLiNone{color:var(--sub);font-size:14px;padding:8px 4px}
-.hMap{display:flex;align-items:center;gap:8px;height:30px;padding:0 6px 0 8px}
-.hMapG{flex:1;min-width:0;display:flex;align-items:center;gap:7px}
-.hMapG small{font-size:11px;font-weight:700;color:var(--sub);margin-right:2px}
 .hLink{flex:none;height:28px;padding:0 4px;font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
-.hDone .lab .hBook{margin-left:auto;color:var(--me);letter-spacing:0}
 /* 지도 칸 */
 .nd{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #4a4a5e;background:none;padding:0}
 .nd.half{border-color:var(--me);background:linear-gradient(90deg,var(--me) 50%,transparent 50%)}
@@ -607,9 +535,6 @@ canvas.wave{display:block;width:100%}
 .pgVc button.plOn{box-shadow:inset 0 0 0 2px currentColor}
 .bkPriv{font-size:12px;color:var(--sub);padding:2px 4px}
 /* 골라서 하기(12-18) */
-.hPickRow{flex:none;display:flex;align-items:center;gap:10px;height:28px;padding:0 6px 0 8px;margin-top:-6px}
-.hPickRow .hPick{color:var(--txt)}
-.hPickRow .hRand{font-size:11px;font-weight:600}
 #pick{padding:0 16px 16px}
 .pkBody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-bottom:12px}
 .volHd{font:800 15px/1.2 var(--ff);color:var(--txt);padding:16px 4px 4px;border-bottom:2px solid var(--line);letter-spacing:.04em}   /* 1권 · 2권 머리(지도 · 골라서 하기) */
@@ -648,7 +573,6 @@ canvas.wave{display:block;width:100%}
 .stVoice.plOn{background:var(--voice);color:var(--ink)}
 /* 8차 🟢: 머리 줄 장면 칸이 비면 「·」도 없음 · 홈 빈 자리는 카드 아래 가운데가 아니라 맨 아래(시작 단추 위)로 */
 #home .hHead span:empty::before{content:none}
-#home .hBody>.hHero{margin-bottom:0}
 /* 8차 🟢: 한 글자만 다음 줄로 떨어지지 않게(덩어리 칸 · 입 판 · 레벨업) */
 .jp,.inCell span,.inCell small,.sg .k,.lvW small,.lvCh p,.hC i,.rxC i{text-wrap:pretty}
 .lvTop u{transition:width .7s cubic-bezier(.3,.7,.3,1) .3s}
@@ -669,3 +593,107 @@ canvas.wave{display:block;width:100%}
 .pLogT th{color:var(--sub);font-weight:600;position:sticky;left:0;background:var(--sf)}
 .pLogT p{padding:16px;color:var(--sub)}
 .pLogB{display:flex;gap:8px}.pLogB button{flex:1;min-width:0;height:48px;border-radius:24px;background:var(--sf2);color:var(--txt);font:700 14px var(--ff)}
+
+/* ── 홈 시안 B(12-19 · home_focus 명세): 머리 한 줄 · 주인공 카드만 · 나머지는 ≡ 판 ──
+   글자(844 기준 → 700 아래): 덩어리 일본어 34 → 28 · 덩어리 뜻 22 → 19 · 읽기 14 → 13 · 상대 말 18/15 → 16/14 · 내 대답과 상대 말 사이 26 → 16 */
+#home{--hJ:34px;--hK:22px;--hR:14px;--pJ:18px;--pK:15px;--hGap:26px;gap:0}
+@media (max-height:700px){#home{--hJ:28px;--hK:19px;--hR:13px;--pJ:16px;--pK:14px;--hGap:16px}}
+.hTop{flex:none;height:52px;display:flex;align-items:center;gap:10px;padding-left:4px}
+.hChap{min-width:0;font-size:14px;font-weight:700;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hPips{flex:none;display:flex;gap:6px;margin-left:2px}
+.hPips i{width:10px;height:10px;border-radius:50%;border:2px solid #4a4a5e}
+.hPips i.half{border-color:var(--me);background:linear-gradient(90deg,var(--me) 50%,transparent 50%)}
+.hPips i.full{border-color:var(--me);background:var(--me)}
+.hPips i.now{border-color:var(--me);box-shadow:0 0 0 3px #c8ff3e40}
+.hMenu{flex:none;width:48px;height:48px;margin:0 -8px 0 auto;display:grid;place-items:center;color:var(--sub)}
+.hMenu svg{width:22px;height:22px}
+/* 본문: 카드 하나를 머리와 시작 단추 사이 가운데에서 조금 위로 */
+.hBody{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:44px;overflow:hidden}
+.hHero{flex:none;display:flex;flex-direction:column;padding:0 4px}
+/* 상대 말풍선: 꼬리표(역할) · 일본어 18 · 뜻 15 · 안쪽 오른쪽 소리 그림 20 · 누르면 듣기 */
+#home .say{cursor:pointer}
+#home .say.pa{align-self:flex-start;display:inline-flex;align-items:flex-start;gap:10px;max-width:100%;background:var(--sf2);border-radius:16px 16px 16px 4px;padding:9px 12px 10px 13px}
+#home .say.pa .sTxt{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;background:none;padding:0}
+#home .sTag{font:700 12px/1 var(--ffDot);letter-spacing:0;white-space:nowrap}
+#home .say.pa .sTag{display:block;color:var(--voice);margin:0 0 6px}
+#home .say.pa .sJ{font:700 var(--pJ)/1.3 var(--ff);letter-spacing:0;text-wrap:pretty}
+#home .say.pa .sK{font:600 var(--pK)/1.3 var(--ff);color:var(--sub);margin-top:2px;opacity:1;word-break:keep-all}
+#home .say.pa>.spk{width:20px;height:20px;margin-top:16px}
+#home .say.pa.snd{box-shadow:inset 0 0 0 2px var(--voice)}
+/* 내 대답: 꼬리표 + 같은 줄 「듣기」 · 덩어리 줄(일본어 34 · 아래 뜻 22 + 읽기 14 · 왼쪽 3px 줄 · 소리 나는 동안만 보라) */
+#home .say.me{display:flex;flex-direction:column;align-items:stretch;margin-top:var(--hGap);cursor:default}
+.meHead{display:flex;align-items:center;height:28px}
+#home .say.me .sTag{color:var(--me)}
+.hListen{position:relative;margin-left:auto;height:36px;padding:0 14px 0 10px;border-radius:18px;background:#9d8cff1f;color:var(--voice);font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.hListen::after{content:"";position:absolute;inset:-6px -2px}   /* 누르는 자리 48 */
+.hListen .spk{width:20px;height:20px}
+#home .say.me.snd .hListen{background:var(--voice);color:var(--ink)}
+#home .say.me.snd .hListen .spk{color:var(--ink)}
+.hCks{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.hCk{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:2px 0 2px 12px;border-left:3px solid #2f2f3e;max-width:100%}
+.hCk .jp{font:800 var(--hJ)/1.2 var(--ff);letter-spacing:-.01em;max-width:100%}
+.hCk .m{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;margin-top:3px}
+.hCk .m b{font:700 var(--hK)/1.25 var(--ff);word-break:keep-all}
+.hCk .m small{font:400 var(--hR)/1.3 var(--ff);color:var(--sub)}
+.hCk.snd,#home .say.me.snd .hCk{border-left-color:var(--voice)}
+/* 넘침 사다리(시안 B): 1 덩어리 사이 · 글 한 단 작게 → 2 읽기 숨김 → 3 상대 말 뜻 숨김 */
+.hHero[data-fit="1"],.hHero[data-fit="2"],.hHero[data-fit="3"]{--hJ:28px;--hK:19px;--hGap:16px}
+.hHero:not([data-fit="0"]) .hCks{gap:10px}
+.hHero[data-fit="2"] .hCk small,.hHero[data-fit="3"] .hCk small{display:none}
+.hHero[data-fit="3"] .say.pa .sK{display:none}
+/* 목록 판(섞어 묻기 · 장면 무대 · 다 깸): 줄마다 내 대답 20 + 뜻 15 · 상대 말 숨김 */
+.hList{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden}
+.hLi{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:10px 12px 10px 14px;border-left:3px solid #2f2f3e}
+.hLi b{font:800 20px/1.25 var(--ff)}
+.hLi>span{font:600 15px/1.3 var(--ff);color:var(--sub);word-break:keep-all}
+.hLi.snd{border-left-color:var(--voice)}
+.hLiNone{color:var(--sub);font-size:15px;padding:8px 4px}
+/* ≡ 판: 아래에서 올라옴(위치만 0.22초) · 배경 --sf · 위 모서리 24 · 바깥 #000000a8 · 높이 94% 넘으면 판 안 스크롤 */
+#hSheet{position:absolute;inset:0;z-index:18;background:#000000a8;display:flex;align-items:flex-end}
+.shBox{flex:1;max-height:94%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:var(--sf);border-radius:24px 24px 0 0;border-top:1px solid var(--line);padding:6px 16px 20px;display:flex;flex-direction:column;transform:translateY(100%)}
+.shBox::-webkit-scrollbar{display:none}
+#hSheet.on .shBox{transform:none;transition:transform .22s ease-out}
+.shGrab{flex:none;width:36px;height:4px;border-radius:2px;background:#3a3a4a;margin:4px auto 2px}
+.shHd{flex:none;display:flex;align-items:center;height:48px}
+.shHd b{font-size:17px;font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shX{flex:none;margin:0 -8px 0 auto;width:48px;height:48px;display:grid;place-items:center;font-size:18px;color:var(--sub)}
+.shRow{flex:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border-radius:14px;background:var(--sf2);font-weight:700;font-size:16px;text-align:left;cursor:pointer}
+.shRow+.shRow{margin-top:6px}
+.shRow>span{display:flex;flex-direction:column;min-width:0}
+.shRow small{font-size:12px;font-weight:600;color:var(--sub);margin-top:2px}
+.shRow>i{margin-left:auto;font-style:normal;color:var(--sub);font-size:18px}
+.shRow.hMap{gap:8px}
+.shRow .hMapG{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;gap:9px}
+.hMapG small{display:none}
+.hMapG .nd{width:20px;height:20px;pointer-events:none}   /* 점은 그림만(잠긴 점 button:disabled 가 누름을 먹지 않게) · 줄 어디를 눌러도 지도 */
+.hMapG .nd.show{width:24px;height:24px}
+.shRow .hLink{margin-left:auto;height:44px;font-size:14px;text-decoration:none;color:var(--sub)}
+.shSec{flex:none;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.04em;margin:14px 4px 6px;white-space:nowrap}
+.shSec b{color:var(--txt)}
+.shSec .hBook{margin-left:auto;height:32px;color:var(--me);letter-spacing:0}
+.hDone{flex:none;display:flex;flex-direction:column}
+#home .mini{background:var(--sf2);border:0;height:52px}
+.hRec{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.hRec>div{background:var(--sf2);border-radius:14px;padding:9px 10px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.hRec b{font-size:20px;font-weight:800;color:var(--txt)}
+.hRec>div>span{font-size:12px;font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hRec .z{display:none}
+.hRec.zero{display:block}
+.hRec.zero>div{display:none}
+.hRec.zero>.z{display:block;padding:10px 12px;border-radius:14px;background:var(--sf2);font-size:13px;font-weight:600;color:var(--sub);word-break:keep-all}
+.hLv{flex:none;display:flex;align-items:center;gap:10px;margin-top:8px;padding:0 2px;font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap}
+.hLv i{flex:1;height:4px;border-radius:2px;background:#2f2f3e;overflow:hidden}
+.hLv u{display:block;height:100%;background:var(--me);border-radius:2px}
+#home .hWeek{flex:none;display:flex;align-items:center;gap:10px;margin-top:8px;padding:0 2px}
+#home .hWeek .lab{width:44px;letter-spacing:0}
+#home .week{gap:5px}
+#home .week span{background:var(--sf2);border:0}
+#home .week span.on{background:var(--me);color:var(--ink)}
+#home .week span.today:not(.on){box-shadow:inset 0 0 0 1px var(--sub);color:var(--txt)}
+.hBr{flex:none;margin-top:8px;padding:0 2px;font-size:13px;font-weight:700;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hBr:empty{display:none}
+.shRow.hSet{margin-top:16px}
+@media (max-height:700px){
+ .shRow{min-height:48px}.shSec{margin:8px 4px 4px}#home .mini{height:48px}.hRec>div{padding:6px 10px}.hRec b{font-size:18px}#home .week span{height:22px}.shHd{height:44px}.shRow.hSet{margin-top:10px}
+ #home .say.pa .sTag{display:block}
+}

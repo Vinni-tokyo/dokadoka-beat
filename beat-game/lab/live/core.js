@@ -588,6 +588,9 @@ const bare=t=>String(t||'').replace(/[、。,.\s]/g,'');
 function chunkHtml(p){let at=0;const out=p.chunks.map(c=>{const j=p.jp.indexOf(c.jp,at);if(j<0)return null;const pre=p.jp.slice(at,j);at=j+c.jp.length;return [pre,c.jp]});
  if(out.includes(null))return esc(p.jp);const tail=p.jp.slice(at);
  return out.map((x,i)=>'<span class="c" data-i="'+i+'">'+esc(x[1]+(i+1<out.length?out[i+1][0]:tail))+'</span>').join('')}
+// 덩어리마다 화면 글(문장의 쉼표 · 마침표는 앞 덩어리에 붙임 · 문장에서 못 찾으면 덩어리 글 그대로)
+function chunkTexts(p){let at=0;const out=p.chunks.map(c=>{const j=p.jp.indexOf(c.jp,at);if(j<0)return null;const pre=p.jp.slice(at,j);at=j+c.jp.length;return [pre,c.jp]});
+ if(out.includes(null))return p.chunks.map(c=>c.jp);const tail=p.jp.slice(at);return out.map((x,i)=>x[1]+(i+1<out.length?out[i+1][0]:tail))}
 const atPlace=n=>/에서$/.test(n)?n:n+'에서';
 const roleTag=s=>(s.role&&s.role!=='상대'?s.role:'상대')+' 말';
 
@@ -1323,34 +1326,37 @@ function pickRand(){const cur=nextNode(),ci=cur?CH.indexOf(cur.c):CH.length-1,po
 LIVE.pick={open:pickOpen,sheet:pickSheet,go:pickGo,rand:pickRand};
 
 // ── 홈 ───────────────────────────────────────────────────────────
-//  맨 위 주인공 = 오늘 배울 주고받기(상대 말 → 내 대답 · 누르면 원어민 소리와 보라 물결) · 그 아래 지금까지 배운 말 줄 · 기록은 작은 한 줄(눌러 펼침)
-let homeWave=null,homeKey=null,homeSent=null;
+//  12-19 시안 B: 주인공 = 오늘 배울 주고받기(상대 말풍선 → 내 대답 덩어리 줄 · 누르면 원어민 소리와 보라 테 · 물결 없음) · 나머지는 ≡ 판(#hSheet)
+let homeKey=null,homeSent=null;
 const HS={h:[],segs:[],raf:0,tok:0};
-function homeStop(){HS.tok++;for(const h of HS.h)h.stop();HS.h=[];HS.segs=[];cancelAnimationFrame(HS.raf);for(const e of document.querySelectorAll('#home .snd'))e.classList.remove('snd');if(homeWave){homeWave.clear();$('hWave').classList.remove('on')}}
-// 홈에서 소리 틀기: parts = [{id, el}] 를 차례로(앞 목소리가 끝나고 0.35초 뒤). 소리가 나는 동안 그 칸에 보라 테 + 물결이 차오름
+function homeStop(){HS.tok++;for(const h of HS.h)h.stop();HS.h=[];HS.segs=[];cancelAnimationFrame(HS.raf);for(const e of document.querySelectorAll('#home .snd'))e.classList.remove('snd')}
+// 홈에서 소리 틀기: parts = [{id, el}] 를 차례로(앞 목소리가 끝나고 0.35초 뒤). 소리가 나는 동안 그 칸에 보라 테(.snd)
 async function homePlay(parts){
  const c=ctx();LAT.fix();homeStop();const tok=HS.tok;let bufs;
  try{bufs=await Promise.all(parts.map(p=>load(p.id)))}catch(e){return}
  if(tok!==HS.tok)return;let when=c.currentTime+.05;
  parts.forEach((p,i)=>{const b=bufs[i],sp=vspan(b),h=playBuf(b,{when});HS.h.push(h);HS.segs.push({el:p.el,buf:b,t0:h.when,t1:h.when+sp.lead+sp.len+.15,on:false});when=h.when+sp.lead+sp.len+.35});
  const tick=()=>{if(tok!==HS.tok)return;const now=c.currentTime-LAT.out;let live=false;
-  for(const g of HS.segs){const on=now>=g.t0&&now<g.t1;if(on&&!g.on){g.on=true;homeWave.native(g.buf,g.t0)}g.el.classList.toggle('snd',on);if(now<g.t1)live=true}
-  $('hWave').classList.toggle('on',live);if(live)HS.raf=requestAnimationFrame(tick);else{HS.h=[];HS.segs=[];homeWave.clear()}};   /* 물결은 소리가 나는 동안에만(36 띠) */
+  for(const g of HS.segs){const on=now>=g.t0&&now<g.t1;g.el.classList.toggle('snd',on);if(now<g.t1)live=true}
+  if(live)HS.raf=requestAnimationFrame(tick);else{HS.h=[];HS.segs=[]}};
  tick()}
-// 주인공 카드가 넘치면 한 단계씩 줄임(1 내 대답 28/22 → 2 26/20 · 상대 말 한 단 작게 → 3 읽기 줄 숨김). 배울 글은 말줄임 없이 줄바꿈
 const stripFade=()=>{const e=$('hStrip');e.classList.toggle('more',e.scrollLeft+e.clientWidth<e.scrollWidth-4)};   /* 옆으로 더 있으면 끝이 흐려짐(N10) */
-function fitHero(){const h=$('hHero');if(!h.offsetHeight||h.style.flex)return;let f=0;h.dataset.fit=0;const wv=$('hWave'),wOn=wv.classList.contains('on');wv.classList.add('on');   /* 물결 띠는 소리 날 때만 자리를 차지(N14) → 잴 때는 켠 높이로 */   /* 0 다 보임 → 1 쓰임 한 줄 숨김 → 2 덩어리 칸 숨김 → 3~5 글 크기(예전 1~3) */
- for(const id of ['hPaJp','hJp'])$(id).style.fontSize='';
- while(f<5&&h.scrollHeight>h.clientHeight+1)h.dataset.fit=++f;
- for(const id of ['hPaJp','hJp']){const e=$(id),f0=parseFloat(getComputedStyle(e).fontSize);let z=f0;const two=()=>e.getBoundingClientRect().height>z*1.6;   /* 한두 글자만 넘어가는 줄바꿈은 글자를 줄여 한 줄로 */
-  const lo=26;while(two()&&z>lo)e.style.fontSize=(--z)+'px';if(two())e.style.fontSize=''}   /* 내 대답 일본어는 26 아래로 안 줄임(UX_SPEC §1-1) → 안 되면 줄바꿈 */
- if(!wOn)wv.classList.remove('on');stripFade();if(homeWave)homeWave.redraw()}
-function homeMore(open){const m=$('hMore'),h=$('hHero');
- if(open){h.style.minHeight=h.offsetHeight+'px';h.style.flex='none'}else{h.style.minHeight='';h.style.flex=''}
- m.hidden=!open;$('hRec').setAttribute('aria-expanded',open?'true':'false');$('hBody').classList.toggle('open',open);
- if(open)m.scrollIntoView({block:'end',behavior:'smooth'});else $('hBody').scrollTop=0}
+/* 주인공 카드 글 맞춤(시안 B): 상대 말 일본어가 두 줄이면 15 까지 줄임 · 덩어리 하나가 두 줄이면 26 까지 줄이고 그래도 넘치면 줄바꿈(말줄임 없음).
+   그래도 카드가 본문보다 길면 한 단계씩: 1 덩어리 사이 · 글 한 단 작게 → 2 읽기 숨김 → 3 상대 말 뜻 숨김 */
+function fitHero(){const h=$('hHero'),body=$('hBody');if(!h.offsetHeight)return;
+ const shrink=(e,lo)=>{e.style.fontSize='';const z0=parseFloat(getComputedStyle(e).fontSize);let z=z0;const two=()=>e.getBoundingClientRect().height>z*1.6;
+  while(two()&&z>lo)e.style.fontSize=(--z)+'px';if(two())e.style.fontSize=''};
+ const fit=()=>{shrink($('hPaJp'),15);for(const e of h.querySelectorAll('.hCk .jp'))shrink(e,26)};
+ let f=0;h.dataset.fit=0;fit();
+ while(f<3&&body.scrollHeight>body.clientHeight+1){h.dataset.fit=++f;fit()}
+ stripFade()}
+/* ≡ 판: 열면 주소 기록 한 칸(뒤로 가기 = 닫기) · ✕ · 바깥 누름 · 판 안 단추로 다른 곳에 갈 때 닫힘 */
+function sheetOpen(){const m=$('hSheet');if(!m.hidden)return;homeStop();m.hidden=false;m.classList.remove('on');$('hShBox').scrollTop=0;void m.offsetHeight;m.classList.add('on');
+ $('hMenu').setAttribute('aria-expanded','true');try{history.pushState({hSheet:1},'')}catch(e){}stripFade()}
+function sheetClose(){const m=$('hSheet');if(m.hidden)return;m.hidden=true;m.classList.remove('on');$('hMenu').setAttribute('aria-expanded','false');
+ if(history.state&&history.state.hSheet)history.back()}
 function home(){
- RUN=null;$('set').hidden=true;$('map').hidden=true;$('pkSheet').hidden=true;homeStop();homeMore(false);
+ RUN=null;$('set').hidden=true;$('map').hidden=true;$('pkSheet').hidden=true;homeStop();sheetClose();
  /* 12-18 스테이지 단위(STAGE_RULES §5): 주인공 = 다음 칸. 새 말 = 두 문장 카드 · 섞어 묻기 · 장면 무대 · 다 깬 뒤 = 말 목록. 「오늘 끝」 화면은 없음 */
  const p=plan(),d=today0(),L=ORDER.filter(R.learned),td=LIVE.today(),nd=p.node,P=xp(),lv=lvOf(P);
  let key,mode;   // new 새 말 · re 다시 시작 판(쉰 날) · mix · show · end 30개를 다 깸
@@ -1361,20 +1367,21 @@ function home(){
  const s=homeSent=sent(key),c=nd?nd.c:chOf(key),sc=sceneOf(key),si=SCN.indexOf(sc);
  // 맨 위 띠: 장 · 레벨(작게)
  const gapN=p.restart&&lastAct()?dayDiff(lastAct(),td):0;
- $('hChap').textContent=gapN?gapN+'일 만이에요 · 배운 말부터 2분':mode==='end'?'모든 장을 다 만났어요 · 내 말 '+R.canSay().length+'/'+ORDER.length:c.n+'장 · '+c.name+' '+c.ks.filter(passed).length+'/'+c.ks.length;
+ $('hChap').textContent=gapN?gapN+'일 만이에요 · 배운 말부터 2분':mode==='end'?'모든 장을 다 만났어요 · 내 말 '+R.canSay().length+'/'+ORDER.length:c.n+'장 · '+c.name;
+ $('hPips').hidden=!!gapN||mode==='end';$('hPips').innerHTML=c.ks.map(k=>'<i class="'+markOf(k)+(k===key&&mode!=='mix'&&mode!=='show'?' now':'')+'"></i>').join('');   /* 문장 진행 점(장 문장 수만큼 · ● 말함까지 ◐ 들림 ○ 아직) */
+ $('hShT').textContent=c.n+'장 · '+c.name;
  $('hLvN').textContent='레벨 '+lv;$('hLvBar').style.width=Math.round(lvBar(P)*100)+'%';
  $('hTitle').textContent=mode==='re'?'오늘 다시 만날 말':mode==='mix'?'배운 말 섞어 묻기 · 30초':mode==='show'?'장면 무대 · '+c.name+' '+c.ks.length+'마디':mode==='end'?'다시 들를 말':p.redo?'이 말 한 번 더':'다음에 연습할 두 문장';
  $('hScene').textContent=mode==='new'||mode==='re'?atPlace(sc.name):mode==='show'?'이어서':'';
  const seal=mode==='new'||mode==='re'?null:null;$('hSeal').hidden=!seal;
  // 카드: 두 문장(새 말 · 다시 시작) 또는 말 목록(섞어 묻기 · 장면 무대 · 다 깸)
  const listKeys=mode==='mix'?uniq(mixPlan(c).map(x=>x.key)):mode==='show'?c.ks:mode==='end'?uniq(ST.again.filter(k=>reviewKeys().includes(k)).concat(reviewKeys())).slice(0,3):null;
- for(const id of ['hPa','hMe','hEx'])$(id).hidden=!!listKeys;$('hList').hidden=!listKeys;
- $('hList').innerHTML=listKeys?listKeys.map(k=>{const x=sent(k);return '<button type="button" class="hLi" data-k="'+esc(k)+'"><span class="q jp" lang="ja">'+esc(x.pa.jp)+'</span><b class="jp" lang="ja">'+esc(x.me.jp)+'</b><span>'+esc(x.me.ko)+'</span></button>'}).join('')||'<p class="hLiNone">오늘 확인할 말이 없어요</p>':'';
- $('hPaJp').innerHTML=chunkHtml(s.pa);$('hPaRd').textContent=s.pa.sound;$('hPaKo').textContent=s.pa.ko;   /* 두 문장 같은 무게(12-18) */
- $('hJp').innerHTML=chunkHtml(s.me);   /* 줄이 넘어가면 덩어리 사이에서 */
- $('hRd').textContent=s.me.sound;$('hKo').textContent=s.me.ko;
- {const X=(EX[key]||{}).intro||{},row=(side,tag)=>'<div class="hChR '+side+'"><span class="hChT">'+esc(tag)+'</span><div class="hChC">'+s[side].chunks.map(c=>'<button type="button" class="hC" data-a="'+esc(c.audio)+'"><b class="jp" lang="ja">'+esc(c.jp)+'</b><small>'+esc(c.sound)+'</small><i>'+esc(c.ko)+'</i></button>').join('')+'</div></div>';
-  $('hCh').innerHTML=row('pa','묻는 말')+row('me','내 대답');$('hUse').textContent=X.me||''}   /* 덩어리 상자 두 줄(12-18 · 소개 화면과 같은 꼴): 위 묻는 말 · 아래 내 대답 · 누르면 그 덩어리 소리 */
+ for(const id of ['hPa','hMe'])$(id).hidden=!!listKeys;$('hList').hidden=!listKeys;
+ $('hList').innerHTML=listKeys?listKeys.map(k=>{const x=sent(k);return '<button type="button" class="hLi" data-k="'+esc(k)+'"><b class="jp" lang="ja">'+esc(x.me.jp)+'</b><span>'+esc(x.me.ko)+'</span></button>'}).join('')||'<p class="hLiNone">오늘 확인할 말이 없어요</p>':'';   /* 목록 판: 줄마다 내 대답 + 뜻(상대 말은 숨김 · 누르면 둘 다 들림) */
+ $('hPaTag').textContent=s.role||'상대';$('hPaJp').textContent=s.pa.jp;$('hPaKo').textContent=s.pa.ko;
+ /* 내 대답 덩어리 줄: 덩어리 일본어(문장의 쉼표 · 마침표는 앞 덩어리에) + 덩어리 뜻(LIVE.koChunks · 한 덩어리 문장은 문장 뜻) · 읽기. 누르면 그 덩어리 소리(없으면 문장 소리) */
+ {const kc=LIVE.koChunks(key,'me'),one=s.me.chunks.length===1,tx=chunkTexts(s.me);
+  $('hCks').innerHTML=s.me.chunks.map((c,i)=>'<button type="button" class="hCk" data-a="'+esc(c.audio||s.me.audio)+'"><span class="jp" lang="ja">'+esc(tx[i])+'</span><span class="m"><b>'+esc(one?s.me.ko:kc[i])+'</b>'+(c.sound?'<small>'+esc(c.sound)+'</small>':'')+'</span></button>').join('')}
  // 카드 위 한 줄: 소리 점검이 먼저인 날 · 권하는 쉼을 고른 날
  const cp=!p.restart&&!d.chk&&mode!=='end'?checkPlan():null,cn=cp?uniq(cp.plan.map(x=>x.key)).length:0;
  $('hPre').hidden=!cp&&!d.rest;$('hPre').classList.toggle('gap',!cp&&!!d.rest);$('hPre').textContent=d.rest?'오늘 '+d.rest+'개 · 내일 30초 확인이 기다려요':cp?'먼저 지난 말'+(cn>1?' '+cn+'개를':'을')+' 귀로 확인해요 · '+barsSec(cp.plan.length):'';
@@ -1395,8 +1402,7 @@ function home(){
  {const a=ORDER.find(k=>R.spoken(k)&&!R.deep(k)),b=ORDER.find(k=>R.confirms(k)>=2&&!R.spoken(k)),n=a?2-R.confirms(a):0;
   $('hBr').textContent=a?(n===1?'한 번':'두 번')+' 더 맞히면 내 말':b?'말하기 한 번이면 내 말':''}
  $('hRec').classList.toggle('zero',zero);$('hZero').textContent=zero?'첫날이에요 · 한 스테이지를 넘으면 여기에 기록이 쌓여요':'';
- $('hWk').innerHTML=R.week().map(x=>'<i class="'+(x.on?'on':'')+(x.today?' today':'')+'"></i>').join('');
- homeWave=homeWave||Wave($('hWave'));homeKey=key;homeWave.clear();
+ homeKey=key;
  load(s.me.audio).catch(()=>{});load(s.pa.audio).catch(()=>{});
  $('hRouteN').textContent=c.n+' / '+CH.length+' 장';
  $('hRoute').innerHTML='<span class="fill" style="width:calc((100% - 16px) * '+(si/(SCN.length-1))+')"></span>'+SCN.map((x,i)=>'<i class="stn'+(i===si?' now':i<si||x.ks.every(R.deep)?' done':'')+'"></i>').join('');
@@ -1407,7 +1413,7 @@ function home(){
  if(end){$('hEndT').textContent='오늘 확인 끝';$('hEndS').textContent='내일 다시 들를 말 '+dueNext()+'개';$('hEndMore').hidden=true}
  const mins=key&&ITEMS[key]&&pilotOf(key).words&&(ITEMS[key].w||[]).length>=2?'3분':'2분';   /* 검수 12-19 #6: 3장 시범(낱말 익히기가 끼는 판)은 3분 */
  $('hGo').innerHTML=ONLY?'▶ 「'+esc(ONLY)+'」 판만 돌리기':mode==='re'?'▶ 배운 말부터 <small>2분</small>':cp?'▶ '+(lastAct()===LIVE.dateOf(-1)?'어제':'지난')+' 말 '+barsSec(cp.plan.length)+' 확인부터':mode==='mix'?'▶ 섞어 묻기 <small>30초</small>':mode==='show'?'▶ 장면 무대 <small>1분</small>':mode==='end'?'▶ 다시 들를 말 '+Math.min(3,rk)+'개 <small>30초</small>':p.redo?'▶ 이 말 한 번 더 <small>'+mins+'</small>':'▶ 시작 <small>'+mins+'</small>';
- show('home');fitHero();stripFade();homeWave.redraw()}
+ show('home');fitHero()}
 LIVE.home=home;
 
 LIVE.boot=async function(){
@@ -1418,35 +1424,39 @@ LIVE.boot=async function(){
  $('hFeel').onclick=$('tFeel').onclick=()=>LIVE.openFeel();
  /* 홈 설정(5차): 학습 방법 설명 보기 켬/끔 · 이어폰 박 맞추기 */
  {const pv=()=>{$('sHelpV').textContent=helpOn()?'켬':'끔';$('sHelp').setAttribute('aria-pressed',helpOn()?'true':'false')};
-  $('hSet').onclick=()=>{pv();$('set').hidden=false};$('sClose').onclick=()=>{$('set').hidden=true};$('set').onclick=e=>{if(e.target===$('set'))$('set').hidden=true};
+  $('hSet').onclick=()=>{sheetClose();pv();$('set').hidden=false};$('sClose').onclick=()=>{$('set').hidden=true};$('set').onclick=e=>{if(e.target===$('set'))$('set').hidden=true};
   $('sHelp').onclick=()=>{if(ST.noHelp)delete ST.noHelp;else ST.noHelp=1;save();pv()}}
  addEventListener('pagehide',()=>{LEAVING=true});
  addEventListener('pageshow',e=>{if(!e.persisted)return;LEAVING=false;LAT.reload();if(!CUR&&ORDER.length){home();backGo()}else if(!ORDER.length)location.reload()});   /* 뒤로 가기로 돌아옴: 값을 새로 읽고 홈을 다시 그림(자료를 못 받은 채 얼어 있었으면 새로 읽음) */
  $('hGo').onclick=()=>LIVE.go();
- $('hPa').onclick=()=>{if(homeSent)homePlay([{id:homeSent.pa.audio,el:$('hPa')}])};                 /* 말 칸(소리 단추 48 포함)을 누르면 그 말의 원어민 소리 */
- $('hMe').onclick=()=>{if(homeSent)homePlay([{id:homeSent.me.audio,el:$('hMe')}])};
+ $('hPa').onclick=()=>{if(homeSent)homePlay([{id:homeSent.pa.audio,el:$('hPa')}])};                 /* 상대 말풍선을 누르면 그 말의 원어민 소리 */
+ $('hPa').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('hPa').click()}};
+ $('hMePlay').onclick=()=>{if(homeSent)homePlay([{id:homeSent.me.audio,el:$('hMe')}])};             /* 「듣기」 = 내 대답 문장 소리(덩어리 줄 모두 보라) */
  $('hStrip').addEventListener('scroll',stripFade,{passive:true});
- $('hCh').onclick=e=>{const c=e.target.closest('.hC');if(c&&c.dataset.a){e.stopPropagation();homePlay([{id:c.dataset.a,el:c}])}};
+ $('hCks').onclick=e=>{const c=e.target.closest('.hCk');if(c&&c.dataset.a)homePlay([{id:c.dataset.a,el:c}])};
  $('hStrip').onclick=e=>{const b=e.target.closest('.mini');if(b&&sent(b.dataset.k))homePlay([{id:sent(b.dataset.k).me.audio,el:b}])};
- $('hRec').onclick=()=>homeMore($('hMore').hidden);
+ /* ≡ 판(12-19): 열기 · ✕ · 바깥 · 뒤로 가기. 판 안 단추는 판을 닫고 전처럼 */
+ $('hMenu').onclick=()=>sheetOpen();$('hShX').onclick=()=>sheetClose();$('hSheet').onclick=e=>{if(e.target===$('hSheet'))sheetClose()};
+ addEventListener('popstate',()=>{const m=$('hSheet');if(!m.hidden){m.hidden=true;m.classList.remove('on');$('hMenu').setAttribute('aria-expanded','false')}});
+ $('hMap').onclick=e=>{if(!e.target.closest('#hMapAll'))$('hMapAll').click()};
  /* 12-18: 내 책 · 지도 */
- $('hBook').onclick=()=>bookOpen();$('bkX').onclick=()=>{if(BK)bookView(null);else home()};
+ $('hBook').onclick=()=>{sheetClose();bookOpen()};$('bkX').onclick=()=>{if(BK)bookView(null);else home()};
  $('bkBody').onclick=e=>{const sp=e.target.closest('.bkSp');if(sp&&!sp.disabled)return bookView(sp.dataset.c);
   {const n=e.target.closest('.pgN'),my=e.target.closest('.pgMy');if(n)return plPlay([{id:n.dataset.a,el:n}]);if(my){VOICE.buf(my.dataset.v).then(b=>{if(b)plPlay([{id:b,el:my}])});return}}   /* 내 목소리 · 원어민 따로 듣기 */const pg=e.target.closest('.pgPlay');if(pg){const a=pg.closest('.bkPg'),k=a.dataset.k,x=sent(k);plPlay([{id:x.pa.audio,el:a.querySelector('.pgDl.pa')},{id:x.me.audio,el:a.querySelector('.pgDl.me')}]).then(ok=>{if(ok){ST.book.read[k]=1;save();a.classList.add('read')}});return}
   if(e.target.closest('.pgAll')){const c=CH.find(x=>x.id===BK),parts=[];for(const k of c.ks.filter(passed)){const a=$('bkBody').querySelector('.bkPg[data-k="'+k+'"]'),x=sent(k);parts.push({id:x.pa.audio,el:a&&a.querySelector('.pgDl.pa')},{id:x.me.audio,el:a&&a.querySelector('.pgDl.me'),gap:.9})}plPlay(parts)}};
- $('hPick').onclick=()=>pickOpen();$('hRand').onclick=()=>pickRand();$('pkX').onclick=()=>home();
+ $('hPick').onclick=()=>{sheetClose();pickOpen()};$('hRand').onclick=()=>{sheetClose();pickRand()};$('pkX').onclick=()=>home();
  $('pkBody').onclick=e=>{const b=e.target.closest('.pkRow');if(b)pickSheet(b.dataset.k,'')};
  $('pkSheet').onclick=e=>{if(e.target===$('pkSheet'))$('pkSheet').hidden=true;const b=e.target.closest('[data-w]');if(b)pickGo(b.dataset.w)};$('pkClose').onclick=()=>{$('pkSheet').hidden=true};
- $('hMapAll').onclick=()=>mapOpen();$('mapX').onclick=()=>{$('map').hidden=true};$('map').onclick=e=>{if(e.target===$('map'))$('map').hidden=true;const n=e.target.closest('.nd');if(n&&!n.disabled)nodeAt(+n.dataset.i)};
+ $('hMapAll').onclick=()=>{sheetClose();mapOpen()};$('mapX').onclick=()=>{$('map').hidden=true};$('map').onclick=e=>{if(e.target===$('map'))$('map').hidden=true;const n=e.target.closest('.nd');if(n&&!n.disabled)nodeAt(+n.dataset.i)};
  $('hList').onclick=e=>{const b=e.target.closest('.hLi');if(b){const x=sent(b.dataset.k);homePlay([{id:x.pa.audio,el:b},{id:x.me.audio,el:b}])}};
- addEventListener('resize',()=>{if($('home').classList.contains('on'))fitHero();if(homeWave)homeWave.redraw()});
+ addEventListener('resize',()=>{if($('home').classList.contains('on'))fitHero()});
  try{const [Cs,J,X]=await Promise.all([Promise.all(BUNDLES.map(b=>getJ(b.curri))),LIVE.dat(),LIVE.extra()]);EX=X||{};
   const scs=Cs.flatMap((C,i)=>C.scenes.map(s=>Object.assign({vol:BUNDLES[i].vol},s)));   /* 1권 장면 뒤에 2권 장면(자료 순서 그대로) */
   SCN=scs.sort((a,b)=>a.vol-b.vol||(TRAVEL.indexOf(a.id)+99)%99-(TRAVEL.indexOf(b.id)+99)%99);{const i=SCN.findIndex(s=>s.id===Q.get('scene'));if(i>0)SCN=SCN.slice(i).concat(SCN.slice(0,i))}
   ITEMS=Object.assign({},...Cs.map(C=>C.items));ROLE=Object.assign({},...Cs.map(C=>C.roles||{}));ORDER=SCN.flatMap(s=>s.ks);for(const k of ORDER)TXT[k]=J[k];
   VOICE.init();buildMap();if(ST.lvSeen==null){ST.lvSeen=R.level();ST.lvSnap=rankSnap();save()}}   /* 옛 기록: 지금 점으로 센 레벨을 조용히 넣음(레벨업 화면 안 띄움 · §6) */
- catch(e){if(LEAVING)return;console.error(e);$('hKo').textContent='자료를 못 받았어요. 다시 열어 주세요.';show('home');return}
- home();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitHero();if(homeWave)homeWave.redraw()});
+ catch(e){if(LEAVING)return;console.error(e);$('hChap').textContent='자료를 못 받았어요. 다시 열어 주세요.';show('home');return}
+ home();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitHero()});
  if(Q.get('pilotlog'))pilotTable();
  document.body.dataset.ready=1;
  if(backGo())return;
