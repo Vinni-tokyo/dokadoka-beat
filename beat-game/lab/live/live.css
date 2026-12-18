@@ -177,6 +177,37 @@ canvas.wave{display:block;width:100%}
 .qRow .btnSub{flex:1;min-width:0;height:56px}
 .qRow .btnMain{flex:1.4;min-width:0;height:56px}
 
+/* ── 간지(5차): 단계 사이에 멈춰 서는 화면 ───────── */
+#gate{padding:0 16px 28px}
+.gTop{flex:none;height:var(--topH);display:flex;align-items:center;gap:10px;margin:0 -6px}
+.gPrev{flex:1;min-width:0;font-size:var(--fG);font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gPrev:not(:empty)::before{content:"";display:inline-block;width:9px;height:5px;border-left:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(-45deg) translateY(-3px);margin-right:8px}
+.gBody{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 8px 8px}
+#gFig .pIcon{width:88px;height:88px}
+#gFig .pIcon svg{width:48px;height:48px}
+.gNext{margin-top:12px;font:700 var(--fT)/1 var(--ffDot);color:var(--sub);letter-spacing:.08em}
+.gName{font-weight:800;font-size:34px;line-height:1.2;letter-spacing:-.02em}
+.gSubT{font-weight:700;font-size:20px;color:var(--txt);opacity:.86}
+.gHow{margin-top:14px;display:flex;flex-direction:column;gap:6px;max-width:330px}
+.gHow p{font:600 17px/1.45 var(--ff);word-break:keep-all;text-wrap:balance}
+.gSent{margin-top:14px;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:12px 14px;border-radius:16px;background:var(--sf);border:1px solid var(--line)}
+.gSent .sTag{color:var(--me);margin-bottom:4px}
+.gSent b{font:700 var(--fJ2)/1.25 var(--ff)}
+.gSent span:last-child{font:600 var(--fK2)/1.3 var(--ff);color:var(--sub)}
+.gSkip{flex:none;align-self:center;height:44px;padding:0 12px;font-size:13px;font-weight:600;color:var(--sub);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#gCue{position:absolute;inset:0;z-index:5;background:var(--bg);display:grid;place-items:center}
+#gCue b{font:700 44px/1 var(--ffDot);color:var(--sub)}
+#gCue.go b{color:var(--me);font-size:56px;animation:pop .22s ease-out}
+@media (max-height:700px){#gate{padding-bottom:16px}#gFig .pIcon{width:72px;height:72px}#gFig .pIcon svg{width:40px;height:40px}.gName{font-size:30px}.gHow{margin-top:10px}.gHow p{font-size:16px}.gSent{margin-top:10px;padding:10px 12px}}
+/* 홈 설정 */
+#set{position:absolute;inset:0;z-index:20;background:#0b0b10cc;display:flex;align-items:flex-end;padding:0 16px 28px}
+.sRow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 14px;margin-top:6px;border-radius:14px;background:var(--sf2);font-size:16px;font-weight:700;text-align:left}
+.sRow span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sRow small{font-size:12px;font-weight:400;color:var(--sub);word-break:keep-all}
+.sRow i{flex:none;font-style:normal;font-weight:800;color:var(--me)}
+.sRow[aria-pressed=false] i{color:var(--sub)}
+#set .btnSub{height:52px;margin-top:10px}
+
 /* ── 넘김 ─────────────────────────────────────── */
 #pass{align-items:center;justify-content:center;padding:0 24px 40px;gap:18px;text-align:center}
 .pIcon{display:grid;place-items:center;width:112px;height:112px;border-radius:50%}
