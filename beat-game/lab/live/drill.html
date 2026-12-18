@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b10">
+<title>도카도카 비트 · 3장 연습 곡 듣기</title>
+<!-- 12-19 3장(역 · 길에서) 연습 곡 듣기 화면. 칸 순서 A A A B B B A A B B A B A B(A = 상대 말 · B = 내 대답).
+     곡 = ../bed_s5/<장르>_<쌍>_drill.mp3 (작곡 쪽 bass_bed_s5_drill/make_drill.py · 126.8박 · 한 칸 = 2마디).
+     칸 시각 = (2 + 2 × 칸 번호) × 마디(60/126.8 × 4 초) · 마무리 = 30마디째. 박 표 정본은 beatmap_<장르>_<쌍>_drill.json.
+     저장은 localStorage 'dkbeat.drill' 하나 = {"<장르>_<쌍>": {"v": "좋음"|"이상", "t": "한 줄"}} -->
+<style>
+@font-face{font-family:Pret;font-weight:400;font-display:swap;src:url(fonts/Pretendard-Regular.woff2) format("woff2")}
+@font-face{font-family:Pret;font-weight:700;font-display:swap;src:url(fonts/Pretendard-Bold.woff2) format("woff2")}
+@font-face{font-family:Pret;font-weight:800;font-display:swap;src:url(fonts/Pretendard-ExtraBold.woff2) format("woff2")}
+:root{--bg:#0b0b10;--sf:#16161f;--sf2:#1f1f2b;--line:#2a2a38;--txt:#f5f5f7;--sub:#a3a3b8;--a:#7ec8ff;--b:#c8ff3e;--ink:#0b0b10;--bad:#ff7a7a;
+ --ff:Pret,"Noto Sans CJK KR",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg)}
+body{color:var(--txt);font:400 15px/1.45 var(--ff);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+#app{max-width:480px;margin:0 auto;padding:12px 12px 40px}
+h1{font-size:19px;font-weight:800;margin:4px 0 2px}
+.sub{color:var(--sub);font-size:14px}
+#gen{display:flex;gap:6px;margin:12px 0 8px}
+#gen button{flex:1;height:44px;border-radius:12px;background:var(--sf);border:1px solid var(--line);font-weight:700;color:var(--sub)}
+#gen button.on{background:var(--sf2);color:var(--txt);border-color:var(--txt)}
+/* 지금 칸 */
+#now{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0 10px;border-bottom:1px solid var(--line)}
+#big{height:96px;border-radius:16px;background:var(--sf);display:flex;align-items:center;justify-content:center;gap:14px}
+#big .l{font-size:64px;font-weight:800;line-height:1}
+#big .w{font-size:18px;font-weight:700}
+#big .w small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+#big .ck{display:flex;gap:4px;margin-top:5px}
+#big .ck span{font-size:13px;font-weight:700;padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.08);color:var(--sub)}
+#big .ck span.on{background:currentColor}#big.A .ck span.on{background:var(--a);color:var(--ink)}#big.B .ck span.on{background:var(--b);color:var(--ink)}
+#row div sub{position:absolute;bottom:1px;font-size:9px;font-weight:700;opacity:.8}
+.ln i{font-style:normal;font-size:12px;color:var(--sub)}
+#big.A{background:#12283a}#big.A .l,#big.A .w{color:var(--a)}
+#big.B{background:#25300d}#big.B .l,#big.B .w{color:var(--b)}
+#row{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:8px}
+#row div{height:34px;border-radius:6px;background:var(--sf);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:var(--sub);position:relative}
+#row div.A{color:var(--a)}#row div.B{color:var(--b)}
+#row div.gap{margin-right:6px}
+#row div.on.A{background:var(--a);color:var(--ink)}#row div.on.B{background:var(--b);color:var(--ink)}
+#row div.done{opacity:.45}
+#grp{display:grid;grid-template-columns:3fr 3fr 4fr 4fr;gap:9px;margin-top:3px;font-size:12px;color:var(--sub);text-align:center}
+#bar{height:6px;border-radius:3px;background:var(--sf);margin-top:8px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--txt)}
+#info{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:4px}
+/* 곡 카드 */
+.song{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:12px}
+.song.playing{border-color:var(--txt)}
+.top{display:flex;align-items:center;gap:10px}
+.play{flex:none;width:56px;height:56px;border-radius:50%;background:var(--txt);color:var(--ink);font-size:22px;font-weight:800}
+.song.playing .play{background:var(--b)}
+.nm{font-weight:800;font-size:17px}
+.ln{font-size:14px;margin-top:6px}
+.ln b{display:inline-block;width:22px;font-weight:800}
+.ln .a{color:var(--a)}.ln .b{color:var(--b)}
+.vote{display:flex;gap:6px;margin-top:10px}
+.vote button{flex:1;height:44px;border-radius:10px;background:var(--sf2);border:1px solid var(--line);font-weight:700}
+.vote button.on.good{background:var(--b);color:var(--ink);border-color:var(--b)}
+.vote button.on.bad{background:var(--bad);color:var(--ink);border-color:var(--bad)}
+.note{width:100%;height:44px;margin-top:6px;border-radius:10px;background:var(--bg);border:1px solid var(--line);padding:0 10px;font-size:15px}
+#copy{width:100%;height:52px;border-radius:14px;background:var(--txt);color:var(--ink);font-weight:800;font-size:17px;margin-top:16px}
+#msg{text-align:center;color:var(--sub);font-size:14px;margin-top:6px;min-height:20px}
+.how{font-size:14px;color:var(--sub);margin-top:14px;line-height:1.6}
+</style><script src="../../pwa.js?v=2"></script></head>
+<body><div id="app">
+<h1>3장 연습 곡 듣기</h1>
+<p class="sub">같은 말을 먼저 여러 번 듣고, 점점 주고받아요.<br><b style="color:var(--a)">A</b> = 상대 말(남자 목소리) · <b style="color:var(--b)">B</b> = 내 대답(여자 목소리)</p>
+<div id="gen"><button data-g="basshouse" class="on">베이스 하우스</button><button data-g="techhouse">테크 하우스</button></div>
+
+<div id="now">
+ <div id="big"><span class="w">▶ 곡을 눌러 들어 보세요</span></div>
+ <div id="row"></div>
+ <div id="grp"><span>A 세 번</span><span>B 세 번</span><span>A A B B</span><span>A B A B</span></div>
+ <div id="bar"><i></i></div>
+ <div id="info"><span id="pos">0:00 / 1:01</span><span id="sect"></span></div>
+</div>
+
+<div id="songs"></div>
+<button id="copy">적은 것 복사하기</button>
+<div id="msg"></div>
+<p class="how">· 한 칸 = 2마디(약 3.8초). 문장은 덩어리 1 · 2 로 나뉘고, 덩어리 첫 소리가 큰 박(괄호 안 박) 위에 와요.<br>· 묶음이 바뀌는 곳(A→B, B→AABB, AABB→ABAB)에 짧은 넘김 소리가 있어요.<br>
+· 같은 칸을 되풀이할 때마다 반주가 조금씩 두꺼워져요.<br>
+· 목소리 빠르기 · 높이는 그대로예요.</p>
+</div>
+<script>
+const SEQ='AAABBBAABBABAB',BAR=60/126.8*4,OUTRO=30*BAR,DUR=61.175,KEY='dkbeat.drill';
+const SONGS=[
+ {id:'eki',nm:'역 ① 표 사는 법',a:'안녕하세요, 뭐 도와드릴까요?',b:'표 사는 법을 알려 주세요',ca:[['안녕하세요',1],['뭐 도와드릴까요?',3]],cb:[['표 사는 법을',1],['알려 주세요',4]]},
+ {id:'05-16',nm:'역 ② 역무원 있어요',a:'표 사는 법을 알려 주세요',b:'저기 역무원 있어요',ca:[['표 사는 법을 알려 주세요',1]],cb:[['저기',1],['역무원 있어요',3]]},
+ {id:'shashin',nm:'절 · 사진',a:'사진 찍어도 돼요?',b:'여기서 사진은 찍으면 안 돼요',ca:[['사진 찍어도',1],['돼요?',3]],cb:[['여기서 사진은',1],['찍으면 안 돼요',4]]},
+ {id:'kyoushitsu',nm:'교실 · 한 번 더',a:'여러분, 알겠어요?',b:'한 번 더 말해 주세요',ca:[['여러분',1],['알겠어요?',3]],cb:[['한 번 더',1],['말해 주세요',3]]}];
+// 덩어리 [뜻, 놓인 박(칸 첫 마디의 1~4박)] — 덩어리 첫 음절이 이 박 위에 옴(박 표 beatmap_*_drill.json chunk_heads)
+const FILL={2:'넘김: 채움',5:'넘김: 짧은 드롭',9:'넘김: 멈춤'};
+let genre='basshouse',cur=null,store={};
+try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const $=s=>document.querySelector(s),au=new Audio();au.preload='auto';
+const row=$('#row');
+[...SEQ].forEach((w,i)=>{const d=document.createElement('div');d.className=w+([2,5,9].includes(i)?' gap':'');d.textContent=w;row.appendChild(d)});
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function draw(){
+ const t=au.currentTime||0,big=$('#big');
+ $('#bar i').style.width=(100*t/DUR)+'%';$('#pos').textContent=fmt(t)+' / '+fmt(DUR);
+ const c=Math.floor((t/BAR-2)/2);
+ [...row.children].forEach((d,i)=>{d.classList.toggle('on',!!cur&&i===c);d.classList.toggle('done',!!cur&&i<c)});
+ if(!cur){big.className='';big.innerHTML='<span class="w">▶ 곡을 눌러 들어 보세요</span>';$('#sect').textContent='';return}
+ const s=SONGS.find(x=>x.id===cur);
+ if(t<2*BAR){big.className='';big.innerHTML='<span class="w">들어가기<small>곧 A 가 나와요</small></span>';$('#sect').textContent='들어가기 2마디'}
+ else if(t>=OUTRO){big.className='';big.innerHTML='<span class="w">마무리</span>';$('#sect').textContent='마무리'}
+ else{const w=SEQ[c],h=(t/BAR-2)%2>=1,ck=w==='A'?s.ca:s.cb,inC=t-(2+2*c)*BAR,beat=60/126.8;
+  let k=0;ck.forEach((x,j)=>{if(inC>=(x[1]-1)*beat-.03)k=j});
+  const html=`<span class="l">${w}</span><span class="w">${w==='A'?'상대 말':'내 대답'}<small>${w==='A'?s.a:s.b}</small><span class="ck">${ck.map((x,j)=>`<span data-j="${j}">${j+1} · ${x[1]}박</span>`).join('')}</span></span>`;
+  if(big.dataset.k!==c+w){big.dataset.k=c+w;big.className=w;big.innerHTML=html}
+  big.querySelectorAll('.ck span').forEach(e=>e.classList.toggle('on',+e.dataset.j===k&&inC<BAR*2));
+  $('#sect').textContent=`칸 ${c+1}/14`+(h&&FILL[c]?' · '+FILL[c]:'')}
+}
+function loop(){draw();if(!au.paused)requestAnimationFrame(loop)}
+function rowMarks(id){const s=SONGS.find(x=>x.id===id);[...row.children].forEach((d,i)=>{const n=s?(SEQ[i]==='A'?s.ca:s.cb).length:0;d.innerHTML=SEQ[i]+(n>1?'<sub>1·2</sub>':'')})}
+function play(id){
+ if(cur===id&&!au.paused){au.pause();cur=null;mark();draw();return}
+ cur=id;rowMarks(id);au.src='../bed_s5/'+genre+'_'+id+'_drill.mp3';au.currentTime=0;$('#big').dataset.k='';
+ au.play().then(()=>requestAnimationFrame(loop)).catch(e=>{$('#msg').textContent='재생이 안 돼요: '+e.message;cur=null});mark()}
+au.addEventListener('ended',()=>{cur=null;mark();draw()});
+function mark(){document.querySelectorAll('.song').forEach(el=>{const on=el.dataset.id===cur;el.classList.toggle('playing',on);el.querySelector('.play').textContent=on?'❚❚':'▶'})}
+function render(){
+ const box=$('#songs');box.innerHTML='';
+ SONGS.forEach(s=>{const k=genre+'_'+s.id,v=store[k]||{},el=document.createElement('div');el.className='song';el.dataset.id=s.id;
+  el.innerHTML=`<div class="top"><button class="play">▶</button><div><div class="nm">${s.nm}</div><div class="sub">1분 1초</div></div></div>
+  <div class="ln"><b class="a">A</b>${s.ca.map((x,j)=>(s.ca.length>1?(j+1)+' ':'')+x[0]+' <i>('+x[1]+'박)</i>').join(' / ')}</div><div class="ln"><b class="b">B</b>${s.cb.map((x,j)=>(j+1)+' '+x[0]+' <i>('+x[1]+'박)</i>').join(' / ')}</div>
+  <div class="vote"><button class="good${v.v==='좋음'?' on':''}">좋음</button><button class="bad${v.v==='이상'?' on':''}">이상</button></div>
+  <input class="note" placeholder="한 줄 (예: 두 번째 넘김이 어색해요)" value="${(v.t||'').replace(/"/g,'&quot;')}">`;
+  el.querySelector('.play').onclick=()=>play(s.id);
+  el.querySelectorAll('.vote button').forEach(b=>b.onclick=()=>{const o=store[k]||{};o.v=b.classList.contains('good')?'좋음':'이상';store[k]=o;save();render();mark()});
+  el.querySelector('.note').oninput=e=>{const o=store[k]||{};o.t=e.target.value;store[k]=o;save()};
+  box.appendChild(el)});
+}
+document.querySelectorAll('#gen button').forEach(b=>b.onclick=()=>{genre=b.dataset.g;document.querySelectorAll('#gen button').forEach(x=>x.classList.toggle('on',x===b));au.pause();cur=null;render();mark();draw()});
+$('#copy').onclick=()=>{
+ const L=['3장 연습 곡(A A A B B B A A B B A B A B) 들어 본 결과'];
+ ['basshouse','techhouse'].forEach(g=>SONGS.forEach(s=>{const v=store[g+'_'+s.id];if(v&&(v.v||v.t))L.push(`${g==='basshouse'?'베이스 하우스':'테크 하우스'} · ${s.nm}: ${v.v||'-'}${v.t?' · '+v.t:''}`)}));
+ if(L.length===1)L.push('(아직 적은 것 없음)');
+ const txt=L.join('\n'),ok=()=>$('#msg').textContent='복사했어요';
+ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(ok).catch(()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){$('#msg').textContent='복사가 안 돼요'}ta.remove()})};
+render();draw();
+</script>
+</body></html>
