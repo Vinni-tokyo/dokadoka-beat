@@ -374,12 +374,12 @@ LIVE.JUDGE_KO={perfect:'딱!',good:'좋아',near:'아슬',miss:'놓침'};
 LIVE.judge=dt=>{const a=Math.abs(dt),J=LIVE.JUDGE;return a<=J.perfect?'perfect':a<=J.good?'good':a<=J.near?'near':'miss'};
 // 손맛 실험실 값 승계(가10 · 읽기만): dkbeat.feel.cur(지금 장치) · dkbeat.feel.<장치>{A 소리 지연 ms · Vv 눈 지연 · autoFit · visAuto · visManual}
 //  stage.html 과 같은 뜻: 판정 시계 = 소리 시계 − 출력 지연 − A · 그림 늦추기 = autoFit 이면 A, 아니면 visAuto ? A−Vv : visManual
-const FEEL={on:false,A:0,vd:null};
-function feelRead(){let on=false,a=0,vd=null;
+const FEEL={on:false,A:0,vd:null,ol:null};   /* ol = 맞출 때 기기가 알려 준 출력 지연(초 · feel.html lastOL) — A 는 이 값 대비로 저장됨 */
+function feelRead(){let on=false,a=0,vd=null,ol=null;
  try{let p=JSON.parse(localStorage.getItem('dkbeat.feel.cur')||'"bt"');if(!/^(speaker|wired|bt)$/.test(p))p='bt';const v=JSON.parse(localStorage.getItem('dkbeat.feel.'+p)||'null');
   const n=v&&typeof v==='object'&&v.A!=null&&v.A!==''&&typeof v.A!=='boolean'&&typeof v.A!=='object'?Number(v.A):NaN;   /* 글자로 적힌 수("180")는 수로 읽고, 수가 아니면 맞춘 값이 없는 것으로 봄 */
-  if(v&&v.Asrc==='cal'&&isFinite(n)){on=true;   /* 사람이 맞춘 값(Asrc 'cal')만 씀 · 맞춘 적 없는 기본값(bt 200)은 안 씀 */a=clamp(n,-300,700);const af=v.autoFit==null?1:v.autoFit,va=v.visAuto==null?1:v.visAuto;vd=af?null:va?a-(v.Vv==null?20:num(+v.Vv)):num(+v.visManual)}}catch(e){on=false;a=0;vd=null}
- FEEL.on=on;FEEL.A=a;FEEL.vd=vd;const tag=on?a:null;
+  if(v&&v.Asrc==='cal'&&isFinite(n)){on=true;   /* 사람이 맞춘 값(Asrc 'cal')만 씀 · 맞춘 적 없는 기본값(bt 200)은 안 씀 */a=clamp(n,-300,700);const af=v.autoFit==null?1:v.autoFit,va=v.visAuto==null?1:v.visAuto;vd=af?null:va?a-(v.Vv==null?20:num(+v.Vv)):num(+v.visManual);ol=typeof v.lastOL==='number'&&isFinite(v.lastOL)?clamp(v.lastOL,0,1000)/1000:null}}catch(e){on=false;a=0;vd=null;ol=null}
+ FEEL.on=on;FEEL.A=a;FEEL.vd=vd;FEEL.ol=ol;const tag=on?a:null;
  if((ST.latA==null?null:ST.latA)!==tag){ST.lat=[];ST.latA=tag;save()}}   /* 기준이 바뀌면 내 표본은 버림(내 저장 칸만 고침 · 실험실 값은 절대 안 씀) */
 const med=a=>{a=a.slice().sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
 const LAT=LIVE.lat={out:0,LIM:160,TRIM:40,nr:[],ns:0,
@@ -399,9 +399,25 @@ const LAT=LIVE.lat={out:0,LIM:160,TRIM:40,nr:[],ns:0,
   if(Math.max(...a)-Math.min(...a)>120)return false;this.push(a);return true},      // 「따라 쳐 보기」 탭으로 첫 쏠림 잡기(표본이 아직 없을 때만)
  reset(){ST.lat=[];this.nr=[];save()},
  reload(){feelRead();this.nr=[]},
- /* 판 시작 때 한 번 읽어 고정. cold = 소리 장치를 막 켜서 출력 지연(outputLatency)이 아직 0 으로 읽힘(baseLatency 만 잡힘) → 값이 잡힐 때까지는 소리 직전마다 다시 읽음 */
- cold:false,
- fix(){const c=A.ctx,ol=c?num(c.outputLatency):0;this.out=c?clamp(ol+num(c.baseLatency),0,1):0;this.cold=!!c&&'outputLatency' in c&&!ol}};
+ /* 출력 지연(12-19 · 폰에서 0~52ms 로 시작해 몇 초 뒤 120~256ms 로 오름 → 한 번 읽고 고정하면 그림 · 판정이 소리보다 100ms 넘게 이름):
+    · 박 맞추기 값(A · Asrc 'cal')이 있고 그때의 출력 지연(lastOL)이 적혀 있으면 out = lastOL 고정(A 가 「그때 출력 지연 대비」라서 · 지금 읽은 값을 쓰면 오른 만큼 두 번 뺌)
+    · 없으면 기기 값을 다시 읽어 「자리 잡은 값」을 찾음: 소리 장치가 도는 동안 0.1초마다 읽고, 첫 0 아닌 값에서 3초가 지난 뒤 0.5초 동안 10ms 안으로 머물면 그 중앙값 · 5초가 지나면 마지막 1초 중앙값(첫 1초 안의 낮은 값에 머무는 것을 자리 잡음으로 보지 않게) → 그 뒤 이 소리 장치에서는 고정
+    · out 이 바뀌는 때는 둘뿐: fix()(판 · 화면 시작 — 게임들이 out 을 읽기 전) · settle()(연습 판이 듣기 칸 · 따라 쳐 보기에서 부름). 판 도중 다른 때는 안 바뀜(치는 칸 · 다른 판의 시계가 안 튐) · 판정 시계(heard · tapZone)와 그림 시계가 같은 out 을 씀
+    cold = 소리 장치를 막 켜서 outputLatency 가 아직 0 으로 읽힘(baseLatency 만 잡힘) → 값이 잡힐 때까지는 소리 직전마다 다시 읽음 */
+ cold:false,first:null,upd:null,updAt:null,cand:null,src:'',tk:null,
+ read(){const c=A.ctx;return c?clamp(num(c.outputLatency)+num(c.baseLatency),0,1):0},
+ track(){const c=A.ctx;if(!c||FEEL.on&&FEEL.ol!=null)return;const T=this.tk;if(T&&T.c===c)return;if(T)clearInterval(T.id);this.cand=null;this.first=null;this.upd=this.updAt=null;
+  const t={c,s:[],t0:null,id:0};this.tk=t;
+  t.id=setInterval(()=>{if(A.ctx!==c||c.state==='closed'){clearInterval(t.id);return}if(c.state!=='running')return;const ol=num(c.outputLatency);if(!ol)return;
+   const now=c.currentTime,v=this.read();if(t.t0==null)t.t0=now;t.s.push([now,v]);t.s=t.s.filter(x=>now-x[0]<=1.05);
+   const last=t.s.filter(x=>now-x[0]<=.5),vs=last.map(x=>x[1]),ok=now-t.t0>=3&&Math.max(...vs)-Math.min(...vs)<=.01,cap=now-t.t0>=5;
+   if(ok||cap){this.cand=med((ok?last:t.s).map(x=>x[1]));clearInterval(t.id)}},100)},
+ fix(){const c=A.ctx;
+  if(FEEL.on&&FEEL.ol!=null){this.out=FEEL.ol;this.cold=false;this.src='맞출 때 지연';if(this.first==null)this.first=this.out;return}
+  this.track();
+  if(this.cand!=null){this.settle();return}
+  const ol=c?num(c.outputLatency):0;this.out=this.read();this.cold=!!c&&'outputLatency' in c&&!ol;this.src='기기(자리 잡기 전)';if(!this.cold&&this.first==null)this.first=this.out},
+ settle(){if(this.cand==null||FEEL.on&&FEEL.ol!=null)return false;if(Math.abs(this.out-this.cand)>.0005){this.out=this.cand;this.upd=this.cand;this.updAt=A.ctx?A.ctx.currentTime:null}this.cold=false;this.src='기기(자리 잡음)';return true}};
 /* 막 켠 소리 장치: 빈 소리를 흘리며 출력 지연이 잡히기를 잠깐(길어야 0.8초) 기다림 → 판 도중에 시계가 뒤로 튀지 않게 */
 async function warm(){const c=A.ctx;if(!c||!LAT.cold)return;try{const s=c.createBufferSource();s.buffer=c.createBuffer(1,Math.round(c.sampleRate*.9),c.sampleRate);s.connect(c.destination);s.start()}catch(e){}
  const t=performance.now();while(LAT.cold&&performance.now()-t<800){await sleep(40);LAT.fix()}}
