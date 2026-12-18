@@ -98,10 +98,13 @@
 .ryN,.ryTk{position:absolute;top:50%;width:0;height:0}
 .ryTk::after{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#4a4a5c;transition:background .08s;transform:scale(var(--bp,1))}
 .ryTk.now::after{background:#f5f5f7b3}
-.ryN b{position:absolute;left:-18px;top:-18px;display:block;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--me);transition:opacity .2s;transform:scale(var(--bp,1))}
+.ryN b{position:absolute;left:-18px;top:-18px;display:block;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 3px #c8ff3e66;transition:opacity .2s;transform:scale(var(--bp,1))}
 .ry.ns16 .ryN b{left:-14px;top:-14px;width:28px;height:28px}
-/* 다가오는 고리(음마다 하나 · 크기 · 진하기는 g_rally.js 가 박 시계로 매 프레임) */
-.ryR{position:absolute;top:50%;width:0;height:0;border-radius:50%;border:4px solid var(--me);opacity:0;transform:translate(-50%,-50%);pointer-events:none;box-sizing:border-box}
+/* 다음에 칠 점 하나만 밝은 연두(나머지 칠 점은 흐린 연두 테) */
+.ryN.nx b{box-shadow:inset 0 0 0 4px var(--me),0 0 14px #c8ff3e8c;background:#c8ff3e2e}
+/* 재생 막대: 박 줄을 왼→오로 한 칸에 일정한 속도(left 는 g_rally.js 가 박 시계로 매 프레임) · 점 가운데를 지나는 순간 = 칠 때 */
+.ryPh{position:absolute;top:4px;bottom:4px;left:0;width:4px;margin-left:-2px;border-radius:2px;background:var(--me);box-shadow:0 0 10px #c8ff3e99;pointer-events:none}
+.ryLane.pre .ryPh,.ryPh.pv{background:#6a6a7c;box-shadow:none}
 .ryN u{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;border:3px solid var(--me);pointer-events:none}
 .ry.ns16 .ryN u{width:28px;height:28px}
 .ryN.ok b{background:var(--me);box-shadow:none}
@@ -136,3 +139,6 @@
  .ryAsk{gap:6px}
  .ryAsk p{font-size:14px;margin-bottom:2px}
 }
+/* ?dbg=1: 시계 보정 값 한 줄(아주 작게 · 누름 안 받음) */
+.ry.dbg .ryGuide{visibility:hidden}
+.ryDbg{position:absolute;left:8px;right:8px;bottom:6px;font:500 10px/1.25 var(--ff);color:#f5f5f78c;text-align:center;pointer-events:none}
