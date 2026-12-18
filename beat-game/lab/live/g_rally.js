@@ -19,7 +19,7 @@
    돌려주는 값: {ok, first:[], taps(받아 친 수 · 한 음에 한 번만 친 것), hit(±120ms 안), of(칠 음 수), reps(원어민 소리 마디 수), beats, sayAlong(한 점이라도 받아 친 마디 수 = 상대 말 + 내 대답 · 마이크는 안 씀), sayPa(그 가운데 상대 말 마디 수), again(한 번 더 했나), meWave:null} */
 (function(){'use strict';
 const PRE=.12,NEAR=LIVE.JUDGE.near,LAT=LIVE.lat,esc=LIVE.esc,Q=new URLSearchParams(location.search);
-if(!document.getElementById('ryCss')){const l=document.createElement('link');l.id='ryCss';l.rel='stylesheet';l.href='g_rally.css?v=50';document.head.append(l)}
+if(!document.getElementById('ryCss')){const l=document.createElement('link');l.id='ryCss';l.rel='stylesheet';l.href='g_rally.css?v=51';document.head.append(l)}
 const dat=()=>LIVE.dat();   /* 박 표: 1권 duo_n5_g2.dat + 2권 duo_n4.json 을 열쇠로 합친 것(core) */
 
 // 그 마디에서 칠 음(곡 초 · 마디 시작부터)
@@ -44,15 +44,15 @@ function plan(e){
 function close(B,BAR,bars,me,pa,taps,reps){const total=bars.reduce((a,b)=>a+(b.len||BAR),0);
  return {B,BAR,bpm:60/B,bars,me,pa,taps,reps,sec:total,beats:Math.round(total/B),first:bars.find(b=>b.kind==='hit'&&b.who==='me').p,firstPa:bars.find(b=>b.kind==='hit').p}}
 // 3장(S5) 저음 반주 곡(12-18 작곡 담당 bass_bed_s5 · ?bed=bass 기본 | tech | old = 기존 대화 곡). 곡 = 들어가기 2마디 → (질문 2마디 → 대답 2마디) × 4쌍 × 2바퀴 → 마무리.
-//  클립(앞뒤 무음만 자름 · 속도 그대로) 첫 샘플 = 마디 첫 박. 여기서 「칸」 = 문장 하나의 2마디(BAR = 8박) · 박 줄 16칸 = 8분음표 하나씩(P.ns).
-//  BEDK[열쇠] = {bar: 질문 첫 마디(0부터 · 첫 바퀴), len: [질문 · 대답 길이 ms], pa/me: 치는 격자 칸(8분음표 · .5 = 16분), hd: [질문 · 대답 둘째 덩어리 머리 칸]}
-//  칸 고르기(12-18 사용자 「음원에 맞춰 탭핑 박자도」): 덩어리 머리 + 또렷한 음절 첫소리를 가장 가까운 8분 격자로(16분은 머리 · 05-16 대답만) · 이웃 점 4분음표 이상 · 말 없는 빈 반 마디엔 점 없음.
-//  음절 시각 = 원본 클립(작곡 쪽과 같은 자리에서 자름)의 소리 상승 · 격자 − 음절 차는 128박에서 ±41ms 안(126박은 칸이 뒤로 갈수록 커짐 · 최대 62ms)
-const BED={bass:{f:'basshouse_s5',bpm:128,dur:68.125},tech:{f:'techhouse_s5',bpm:126,dur:69.1667}};
-const BEDK={'duo-eki':{bar:2,len:[2142,2206],pa:[0,2,4.5,7],me:[0,3,5.5,9],hd:[4.5,5.5]},
- 'duo-n5-05-16':{bar:6,len:[1858,1952],pa:[0,2,4],me:[0,2.5,5.5],hd:[4,2.5]},
- 'duo-shashin':{bar:10,len:[1482,2024],pa:[0,4,6],me:[0,2,4,8],hd:[4,4]},
- 'duo-kyoushitsu':{bar:14,len:[1702,1508],pa:[0,4,7],me:[0,3,6],hd:[4,3]}};
+//  12-19 판: 예전 대화 곡 방식(덩어리 첫 음절 박점을 박 위에 · 두 곡 모두 126.8박) · 박 지도 = 작곡 쪽 beatmap_s5.json(hits: 문장 첫 마디 기준 8분 칸 · 박점 − 격자 |≤27ms|).
+//  여기서 「칸」 = 문장 하나의 2마디(BAR = 8박) · 박 줄 16칸 = 8분음표 하나씩(P.ns).
+//  BEDK[열쇠] = {bar: 질문 첫 마디(0부터 · 첫 바퀴), len: [질문 · 대답 목소리 끝 ms(마디 첫 박부터)], pa/me: 치는 격자 칸(8분음표 · .5 = 16분), hd: [질문 · 대답 둘째 덩어리 머리 칸]}
+//  칸 고르기: 박 지도 hits 에서 덩어리 머리 둘은 꼭(머리 음절이 hits 에 없으면 그 뒤 첫 칸) + 8분 칸 먼저 · 오차 작은 순 · 이웃 1.5칸(8분 반) 이상 · 문장당 최대 4 · 말 없는 빈 반 마디엔 점 없음.
+const BED={bass:{f:'basshouse_s5b',bpm:126.8,dur:68.784},tech:{f:'techhouse_s5b',bpm:126.8,dur:68.784}};
+const BEDK={'duo-eki':{bar:2,len:[2023,2167],pa:[0,4,6,8],me:[0,1.5,5.5,8],hd:[4,5.5]},
+ 'duo-n5-05-16':{bar:6,len:[1848,1952],pa:[0,3,4.5,7],me:[0,2.5,4.5],hd:[4.5,2.5]},
+ 'duo-shashin':{bar:10,len:[1407,1998],pa:[0,3,4.5],me:[0,1.5,4,7.5],hd:[4.5,4]},
+ 'duo-kyoushitsu':{bar:14,len:[1712,1489],pa:[0,4,5.5],me:[0,3,4.5],hd:[4,3]}};
 const bedOf=key=>{const g={bass:'bass',tech:'tech',old:''}[Q.get('bed')||'bass'];return g&&BEDK[key]?g:''};
 // 판 짜임은 기존 연습 판과 같음(묶음 넷 · 14칸 + 끝) · 듣는 칸 = 첫 바퀴 · 치는 칸 = 둘째 바퀴(더 두꺼운 반주)
 function bedPlan(key,g){const t=BED[g],K=BEDK[key],B=60/t.bpm,M=4*B,BAR=8*B,bars=[];let taps=0,reps=0;
@@ -133,7 +133,7 @@ LIVE.reg('rally',{async run(stage,o){
  // 출력 지연을 여기서 한 번 다시 읽어 둠: 소리 장치를 막 만든 직후(홈 · 박 맞추기에서 돌아와 바로 들어온 판)에는 0 으로 읽혀서, 그대로 두면 모든 탭이 그만큼 「늦은 탭」이 되어 창 밖으로 나간다
  if(ctx.currentTime<.6&&!await atT(()=>.6))return;
  if(LAT.fix)LAT.fix();
- const P=bedOf(o.key)?bedPlan(o.key,bedOf(o.key)):plan(e),B=P.B,BAR=P.BAR,NS=P.ns||8,mix=assemble(ctx,song,P);
+ const P=bedOf(o.key)?bedPlan(o.key,bedOf(o.key)):plan(e),B=P.B,BAR=P.BAR,NS=P.ns||8,mix=assemble(ctx,song,P);root.classList.toggle('ns16',NS>8);   /* 16칸 박 줄은 큰 점을 조금 작게(이웃 1.5칸 = 약 31px) */
  const vw={};for(const w of ['pa','me']){const b=P.bars.find(x=>x.who===w&&x.kind==='listen')||P.bars.find(x=>x.who===w);vw[w]=slice(ctx,song,b.src-PRE,BAR)}   // 물결 그림용(목소리가 가장 또렷한 듣는 마디)
  const paSl=P.pa.chunk_slots.length===s.pa.chunks.length?P.pa.chunk_slots:null,meSl=P.me.chunk_slots.length===nc?P.me.chunk_slots:null;
  const segs=[],notes=[],live=[];                                         // segs = 화면 칸(절대 시각 a) · notes = 채점하는 음 · live = 따라 쳐 보기 음까지
