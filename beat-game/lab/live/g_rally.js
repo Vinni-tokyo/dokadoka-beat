@@ -1,7 +1,8 @@
 /* 연습 · 받아 치기(여정 랠리 · 탭) — 12-17 밤: 기존 리듬게임의 대화 곡 음원과 박 표 위에서 돈다(리드 결정). 인터페이스는 core.js 맨 위 주석.
    소리 = journey_audio/duo-<이름>_<빠르기>bpm_g2.mp3(반주 + 원어민 목소리가 한 음원 · 속도 그대로) · 박 표 = try/duo_n5_g2.dat(B 박 길이 · segments[].hits[].t).
    12-18 3장(S5): 기존 곡 대신 저음 반주 곡 lab/bed_s5/basshouse_s5.mp3(?bed=tech 테크 하우스 · ?bed=old 기존 곡) — 아래 BED · bedPlan.
-   12-19 3장 기본 = 연습 곡 basshouse_<쌍>_drill(?bed=tech 테크 · ?bed=s5b 앞 판) — 아래 DRILL · drillPlan.
+   12-19 3장 기본 = 연습 곡 basshouse_<쌍>_drill(?bed=tech 테크 · ?bed=s5b 앞 판) — 아래 drillPlan.
+   12-19 밤: 연습 곡을 모든 장(65문장)으로 — 박 표 lab/drill/drill_all.json(열쇠가 있으면 연습 곡 판 · 없으면 대화 곡 판 · ?bed=old 대화 곡 강제 · ?bed=s5b 3장만 앞 판).
    곡은 묶음 넷(기 · 승 · 전 · 결)이고 묶음마다 [상대 말 듣는 마디 → (상대 말 치는 마디 2) → 내 대답 듣는 마디 → 내 대답 치는 마디 2].
    연습 판은 마디를 통째로만 고른다(박은 한 번도 안 끊김 · 앞머리 마디는 건너뜀). 5차(사용자: 「묻는 말도 탭핑하면서 따라 말하면 좋겠어」 · 「너무 빨리 진행돼 정신이 없다」):
      묶음 1·2  상대 말 듣기 → 상대 말 같이 치기 → 내 대답 듣기 → 내 차례
@@ -22,7 +23,7 @@
 const PRE=.12,NEAR=LIVE.JUDGE.near,LAT=LIVE.lat,esc=LIVE.esc,Q=new URLSearchParams(location.search);
 // 박에 묶인 움직임(12-19): 박 튕김 120ms(재생 막대는 아래 step)
 const BOUNCE_S=.12;
-if(!document.getElementById('ryCss')){const l=document.createElement('link');l.id='ryCss';l.rel='stylesheet';l.href='g_rally.css?v=52';document.head.append(l)}
+if(!document.getElementById('ryCss')){const l=document.createElement('link');l.id='ryCss';l.rel='stylesheet';l.href='g_rally.css?v=53';document.head.append(l)}
 const dat=()=>LIVE.dat();   /* 박 표: 1권 duo_n5_g2.dat + 2권 duo_n4.json 을 열쇠로 합친 것(core) */
 
 // 그 마디에서 칠 음(곡 초 · 마디 시작부터)
@@ -56,33 +57,40 @@ const BEDK={'duo-eki':{bar:2,len:[2023,2167],pa:[0,4,6,8],me:[0,1.5,5.5,8],hd:[4
  'duo-n5-05-16':{bar:6,len:[1848,1952],pa:[0,3,4.5,7],me:[0,2.5,4.5],hd:[4.5,2.5]},
  'duo-shashin':{bar:10,len:[1407,1998],pa:[0,3,4.5],me:[0,1.5,4,7.5],hd:[4.5,4]},
  'duo-kyoushitsu':{bar:14,len:[1712,1489],pa:[0,4,5.5],me:[0,3,4.5],hd:[4,3]}};
-// 12-19 연습 곡(drill · 사용자: 베이스 하우스 4곡 모두 「좋음」) — 기본. ?bed=tech 테크 하우스 · ?bed=s5b(s5btech) 12-19 앞 판 · ?bed=old 기존 대화 곡.
-//  곡 = basshouse_<쌍>_drill.mp3(126.8박 · 61.175초) = 들어가기 2마디 → 칸 14개(한 칸 2마디) AAA | BBB | AABB | ABAB → 마무리(30마디~). 곡은 자르지 않고 처음부터 끝까지 한 번에.
-//  박 지도 = dokadoka-beat-docs/wip/content_plan_2026-12-17/bass_bed_s5_drill/beatmap_basshouse_<쌍>_drill.json(테크도 같은 값). 같은 쪽 칸은 모두 같은 값이라 쌍마다 A · B 하나씩:
-//  DRILL[열쇠] = {f: 쌍 이름, A/B: {c: 치는 칸(8분 · .5 = 16분), hd: 덩어리 머리 칸(nocut 문장은 첫 머리만), len: 목소리 끝 ms(칸 첫 박부터)}}
-//  치는 칸 솎기(지금 BEDK 와 같은 규칙): 덩어리 머리는 꼭 · 나머지는 격자−음절 |≤26ms| · 8분 칸 먼저 · 오차 작은 순 · 이웃 1.5칸 이상 · 문장당 최대 4.
-const DRILL={'duo-eki':{f:'eki',A:{c:[0,4,6,8],hd:[0,4],len:2022},B:{c:[0,1.5,6,8],hd:[0,6],len:2349}},
- 'duo-n5-05-16':{f:'05-16',A:{c:[0,3,4.5,7],hd:[0],len:1848},B:{c:[0,4,6],hd:[0,4],len:2312}},
- 'duo-shashin':{f:'shashin',A:{c:[0,4],hd:[0,4],len:1486},B:{c:[0,1.5,6,9.5],hd:[0,6],len:2474}},
- 'duo-kyoushitsu':{f:'kyoushitsu',A:{c:[0,4],hd:[0,4],len:1712},B:{c:[0,2,4,5.5],hd:[0,4],len:1736}}};
+// 12-19 연습 곡(drill · 사용자: 베이스 하우스 4곡 모두 「좋음」) — 기본(모든 장). ?bed=bass|tech 장르 고정 · ?bed=s5b(s5btech) 3장만 12-19 앞 판 · ?bed=old 기존 대화 곡.
+//  곡 = lab/drill/<basshouse|techhouse>_<열쇠>.mp3(126.8박 · 61.175초) = 들어가기 2마디 → 칸 14개(한 칸 2마디) AAA | BBB | AABB | ABAB → 마무리(30마디~). 곡은 자르지 않고 처음부터 끝까지 한 번에.
+//  박 표 = lab/drill/drill_all.json(작곡 담당 make_drill_all.py) keys[열쇠] = {bpm, dur, order, files, cells[{who,t0,bars,vend_ms,heads,hits}], outro_t, A/B: {c, hd, len, bars}} — 한 번 읽어 둠(drillAll).
+//   A/B.c = 작곡 쪽이 솎은 치는 칸(덩어리 머리는 꼭 · 격자−음절 |≤26ms| · 8분 칸 먼저 · 오차 작은 순 · 이웃 1.5칸 이상 · 최대 4) · 같은 쪽 칸은 모두 같은 값.
+//   채우기(fillC): c 가 3점 아래면 그 쪽 hits 에서 8분 격자 위(정수 칸) · |err| ≤ 26ms · 이웃 1.5칸 이상 먼저, 없으면 1칸(8분 이웃)도 · 오차 작은 순으로 3점까지(후보가 없으면 있는 만큼).
 const DORD='AAABBBAABBABAB',DKIND='LHHLHHHHHHLHLH',DBLK=[0,0,0,1,1,1,2,2,2,2,3,3,3,3];   // 칸 차례 · 듣기(L)/치기(H) · 묶음
-const BEDQ=Q.get('bed'),bedOf=key=>{const g={bass:'drill',tech:'drilltech',s5b:'bass',s5btech:'tech',old:''}[BEDQ||'bass'];return g&&BEDK[key]?g:''};
+let DRP=null;
+const drillAll=()=>DRP||(DRP=fetch('../drill/drill_all.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.keys||{}).catch(()=>{DRP=null;return {}}));   /* 못 읽으면 대화 곡 판(다음 판에 다시 읽어 봄) */
+const drillOk=D=>!!D&&D.order===DORD&&D.cells.length===14&&D.cells.every(c=>c.bars===2);   /* 이 판 짜임(한 칸 2마디 · 14칸)과 맞는 곡만 */
+const BEDQ=Q.get('bed');
+// 판 고르기 → 'drill' | 'drilltech' | 'bass' | 'tech'(3장 앞 판) | ''(대화 곡) · turn = 장르 번갈아(판 횟수로 · 아래 bedTurn)
+async function bedOf(key){if(BEDQ==='old')return '';
+ if((BEDQ==='s5b'||BEDQ==='s5btech')&&BEDK[key])return BEDQ==='s5b'?'bass':'tech';
+ if(!drillOk((await drillAll())[key]))return '';
+ return BEDQ==='bass'||BEDQ==='s5b'?'drill':BEDQ==='tech'||BEDQ==='s5btech'?'drilltech':'turn'}
+const fillC=(x,hits)=>{const c=x.c.slice();
+ for(const gap of [1.5,1])for(const h of hits.filter(h=>Number.isInteger(h.pos)&&Math.abs(h.err_ms)<=26).sort((a,b)=>Math.abs(a.err_ms)-Math.abs(b.err_ms)))if(c.length<3&&c.every(p=>Math.abs(p-h.pos)>=gap))c.push(h.pos);
+ return c.sort((a,b)=>a-b)};
 // 12-19 사용자 「반복 연습이 중요하니 두 곡 다 적절히 넣어 주면 덜 지루하게」: ?bed 가 없으면 연습 곡 장르를 판마다 번갈아 — 그 문장의 연습 판 횟수(「한 번 더」 포함) 짝수 = 베이스 하우스 · 홀수 = 테크 하우스(첫 판 베이스).
 //  횟수 = localStorage 'dkbeat.lab.live.rallyBed' {문장 열쇠: 횟수} · ?reset=1 로 연 페이지면 지움(core 가 주소에서 reset 을 먼저 지우므로 처음 연 주소로 봄) · 저장이 안 돼도 판은 돎(늘 베이스)
 const BEDN='dkbeat.lab.live.rallyBed';
 try{const nv=performance.getEntriesByType('navigation')[0];if(nv&&/[?&]reset=/.test(nv.name))localStorage.removeItem(BEDN)}catch(e){}
 const bedTurn=key=>{let m={};try{m=JSON.parse(localStorage.getItem(BEDN))||{}}catch(e){}const n=+m[key]||0;m[key]=n+1;try{localStorage.setItem(BEDN,JSON.stringify(m))}catch(e){}return n%2?'drilltech':'drill'};
-const bedSrc=(key,g)=>g==='drill'||g==='drilltech'?(g==='drill'?'basshouse_':'techhouse_')+DRILL[key].f+'_drill':BED[g].f;
+const bedSrc=(D,g)=>g==='drill'||g==='drilltech'?'../drill/'+D.files[g==='drill'?'basshouse':'techhouse'].replace(/\.mp3$/,''):'../bed_s5/'+BED[g].f;
 // 판 짜임: 들어가기(듣기 · 박만) → 14칸(AAA: 상대 말 듣기 · 같이 톡 둘 | BBB: 내 대답 듣기 · 내 차례 둘 | AABB: 넷 다 치기 | ABAB: A 듣기(숨 돌림) · B 내 차례 · 마지막 B 글 숨김) → 마무리. p = 곡 시각(통째)
-function drillPlan(key,g){const D=DRILL[key],B=60/126.8,M=4*B,BAR=8*B,dur=61.175,bars=[];let taps=0,reps=0;
- const side=(sp,x)=>({speaker:sp,chunk_slots:x.hd,len:x.len/1000,cells:x.c}),pa=side('partner',D.A),me=side('me',D.B);
+function drillPlan(D,g){const B=60/D.bpm,M=4*B,BAR=8*B,bars=[];let taps=0,reps=0;
+ const side=(sp,w)=>{const x=D[w];return {speaker:sp,chunk_slots:x.hd,len:x.len/1000,cells:fillC(x,D.cells.find(c=>c.who===w).hits)}},pa=side('partner','A'),me=side('me','B');
  const nt=x=>x.cells.map(c=>({pos:c,rel:c*B/2,ci:x.chunk_slots.length>1&&c>=x.chunk_slots[1]?1:0,err:0}));
- bars.push({kind:'listen',who:'in',blk:0,src:0,p:0,vend:0,len:2*M});
- for(let i=0;i<14;i++){const who=DORD[i]==='A'?'pa':'me',x=who==='pa'?pa:me,hit=DKIND[i]==='H',t=(2+2*i)*M;
-  bars.push(Object.assign({kind:hit?'hit':'listen',who,blk:DBLK[i],src:t,p:t,vend:x.len,cell:i},hit?{more:0,notes:nt(x),hide:i===13}:{}));reps++;if(hit)taps+=x.cells.length}
+ bars.push({kind:'listen',who:'in',blk:0,src:0,p:0,vend:0,len:D.cells[0].t0});
+ D.cells.forEach((c,i)=>{const who=c.who==='A'?'pa':'me',x=who==='pa'?pa:me,hit=DKIND[i]==='H';
+  bars.push(Object.assign({kind:hit?'hit':'listen',who,blk:DBLK[i],src:c.t0,p:c.t0,vend:x.len,cell:i},hit?{more:0,notes:nt(x),hide:i===13}:{}));reps++;if(hit)taps+=x.cells.length});
  // 예고 줄: 묶음이 바뀔 때와 듣기 → 치기로 바뀔 때만(한 칸 앞)
  bars.forEach((b,i)=>{const n=bars[i+1];b.cue=b.who!=='in'&&n&&(n.blk!==b.blk||b.kind==='listen'&&n.kind==='hit')?'다음 마디 · '+(n.kind==='hit'?(n.who==='pa'?'상대 말 같이':'내 차례'):(n.who==='pa'?'상대 말 듣기':'내 대답 듣기')):''});
- bars.push({kind:'listen',who:'end',src:30*M,p:30*M,vend:0,len:dur-30*M});
+ bars.push({kind:'listen',who:'end',src:D.outro_t,p:D.outro_t,vend:0,len:D.dur-D.outro_t});
  return Object.assign(close(B,BAR,bars,me,pa,taps,reps),{bed:g,ns:16,drill:true})}
 // 판 짜임은 기존 연습 판과 같음(묶음 넷 · 14칸 + 끝) · 듣는 칸 = 첫 바퀴 · 치는 칸 = 둘째 바퀴(더 두꺼운 반주)
 function bedPlan(key,g){const t=BED[g],K=BEDK[key],B=60/t.bpm,M=4*B,BAR=8*B,bars=[];let taps=0,reps=0;
@@ -107,8 +115,8 @@ const slice=(ctx,buf,t,len)=>{const sr=buf.sampleRate,a=Math.max(0,Math.round(t*
 // 원문에서 덩어리 뒤 쉼표 · 마침표를 찾아 붙임(덩어리 글에는 없음)
 function punct(full,chunks){let pos=0;return chunks.map(c=>{const i=String(full||'').indexOf(c.jp,pos);if(i<0)return '';pos=i+c.jp.length;const m=/^[、。，,！？!?]+/.exec(full.slice(pos));if(m)pos+=m[0].length;return m?m[0]:''})}
 // 시험 · 표 뽑기용: 그 문장의 마디 짜임
-const planOf=(key,g)=>g==='drill'||g==='drilltech'?drillPlan(key,g):bedPlan(key,g);
-LIVE.rallyPlan=async key=>bedOf(key)?planOf(key,bedOf(key)):plan((await dat())[key]);
+const planOf=(key,g,D)=>g==='drill'||g==='drilltech'?drillPlan(D,g):bedPlan(key,g);
+LIVE.rallyPlan=async key=>{const g=await bedOf(key);return g?planOf(key,g==='turn'?'drill':g,(await drillAll())[key]):plan((await dat())[key])};
 
 LIVE.reg('rally',{async run(stage,o){
  const rk=Q.get('rk');                                                   // 시험용: ?only=rally&rk=<문장 열쇠> · &tut=0|1
@@ -158,13 +166,13 @@ LIVE.reg('rally',{async run(stage,o){
  // 소리를 받는 동안의 탭도 바로 보이게(본 탭 받기는 곡 자료가 온 뒤에 걸림)
  const playEl=document.getElementById('play')||stage.win,early=()=>{flash.animate([{opacity:.6},{opacity:0}],{duration:160,easing:'ease-out'});paint('곧 시작해요')};
  playEl.addEventListener('pointerdown',early);
- let resync=()=>{},e,song,gNow='';try{if(ctx.state!=='running')await Promise.race([ctx.resume().catch(()=>{}),stage.wait(.5)]);if(bedOf(o.key)){if(!BEDQ&&bedOf(o.key)==='drill')gNow=bedTurn(o.key);else gNow=bedOf(o.key);song=await stage.audio.load('../bed_s5/'+bedSrc(o.key,gNow))}else{e=(await dat())[o.key];if(!e)throw new Error('곡 자료 없음: '+o.key);song=await stage.audio.load('../../'+e.src.replace(/\.mp3$/,''))}}catch(err){playEl.removeEventListener('pointerdown',early);if(stage.aborted)return;throw err}
+ let resync=()=>{},e,song,gNow='',D=null;try{if(ctx.state!=='running')await Promise.race([ctx.resume().catch(()=>{}),stage.wait(.5)]);gNow=await bedOf(o.key);if(gNow){D=(await drillAll())[o.key];if(gNow==='turn')gNow=bedTurn(o.key);song=await stage.audio.load(bedSrc(D,gNow))}else{e=(await dat())[o.key];if(!e)throw new Error('곡 자료 없음: '+o.key);song=await stage.audio.load('../../'+e.src.replace(/\.mp3$/,''))}}catch(err){playEl.removeEventListener('pointerdown',early);if(stage.aborted)return;throw err}
  playEl.removeEventListener('pointerdown',early);paint(stS);
  if(stage.aborted)return;
  // 출력 지연을 여기서 한 번 다시 읽어 둠: 소리 장치를 막 만든 직후(홈 · 박 맞추기에서 돌아와 바로 들어온 판)에는 0 으로 읽혀서, 그대로 두면 모든 탭이 그만큼 「늦은 탭」이 되어 창 밖으로 나간다
  if(ctx.currentTime<.6&&!await atT(()=>.6))return;
  if(LAT.fix)LAT.fix();
- const P=bedOf(o.key)?planOf(o.key,bedOf(o.key)):plan(e),B=P.B,BAR=P.BAR,NS=P.ns||8;let mix=assemble(ctx,song,P);root.classList.toggle('ns16',NS>8);   /* 16칸 박 줄은 큰 점을 조금 작게(이웃 1.5칸 = 약 31px) */
+ const P=gNow?planOf(o.key,gNow,D):plan(e),B=P.B,BAR=P.BAR,NS=P.ns||8;let mix=assemble(ctx,song,P);root.classList.toggle('ns16',NS>8);   /* 16칸 박 줄은 큰 점을 조금 작게(이웃 1.5칸 = 약 31px) */
  const vw={};for(const w of ['pa','me']){const b=P.bars.find(x=>x.who===w&&x.kind==='listen')||P.bars.find(x=>x.who===w);vw[w]=slice(ctx,song,b.src-PRE,BAR)}   // 물결 그림용(목소리가 가장 또렷한 듣는 마디)
  const paSl=P.pa.chunk_slots.length===s.pa.chunks.length?P.pa.chunk_slots:null,meSl=P.me.chunk_slots.length===nc?P.me.chunk_slots:null;
  const segs=[],notes=[],live=[];                                         // segs = 화면 칸(절대 시각 a) · notes = 채점하는 음 · live = 따라 쳐 보기 음까지
@@ -229,13 +237,17 @@ LIVE.reg('rally',{async run(stage,o){
  const X=pos=>((pos+.5)/NS*100).toFixed(2)+'%';
  function buildLane(h){                                                  // 박 줄 = 한 마디(8분 여덟 칸): 칠 음은 큰 점 · 그 밖의 박은 작은 점 · 아래에 덩어리 읽기
   laneSeg=h;lane.textContent='';trkEl=null;tkNow=-1;tks=[];if(!h)return;
+  lane.classList.toggle('tight',h.notes.some((n,i)=>i&&n.pos-h.notes[i-1].pos<1.5));   /* 8분 이웃 점(채운 점)이 있으면 점을 작게(안 겹치게) */
   const trk=document.createElement('div'),lb=document.createElement('div');trk.className='ryTrk';lb.className='ryLbls';lane.append(trk,lb);
   for(let b=0;b<NS/2;b++)if(!h.notes.some(n=>Math.abs(n.pos-b*2)<NS/8)){   /* 큰 점과 닿는 작은 박 점은 안 그림 */const t=document.createElement('span');t.className='ryTk';t.dataset.b=b;t.style.left=X(b*2);trk.append(t);tks.push(t)}
   for(const n of h.notes){const el=document.createElement('span');el.className='ryN'+(n.k&&n.k!=='miss'?' ok '+n.k:n.sunk?' miss':'');el.style.left=X(n.pos);el.innerHTML='<b></b>';trk.append(el);n.el=el}
   phEl=document.createElement('i');phEl.className='ryPh';trk.append(phEl);trkEl=trk;nxN=null;
   const grp=(txt,a,b,rest)=>{const g=document.createElement('div');g.className='ryLbl'+(rest?' rest':'');g.style.flexGrow=b-a;g.textContent=txt;lb.append(g)};
   const w=h.who==='pa'?'pa':'me',vc=P.ns?Math.min(NS,Math.ceil(P[w].len/(B/2))):8,sx=w==='pa'?paSl:meSl,sl=sx||[0],kcs=LIVE.koChunks?LIVE.koChunks(o.key,w):[];sl.forEach((a,i)=>{const c=s[w].chunks[i];grp(sx?c.sound||kcs[i]||c.ko:s[w].sound||(w==='pa'?koPa:koMe),a,i+1<sl.length?sl[i+1]:vc)});if(vc<NS)grp('',vc,NS,true);
-  for(const g of lb.children)if(g.scrollWidth>g.clientWidth+1)g.classList.add('sm');laneW=trk.clientWidth}
+  const over=g=>g.scrollWidth>g.clientWidth+1||g.scrollHeight>g.clientHeight+1;
+  for(const g of [...lb.children]){if(over(g))g.classList.add('sm');const r=g.nextSibling;   /* 그래도 넘치면(목소리가 일찍 끝나 좁은 덩어리 · 375px) 뒤 빈 칸(rest)을 한 칸씩 빌려 씀 */
+   while(over(g)&&r&&r.classList.contains('rest')&&+r.style.flexGrow>0){g.style.flexGrow=+g.style.flexGrow+1;r.style.flexGrow=+r.style.flexGrow-1}}
+  laneW=trk.clientWidth}
  // 말 판에서 지금 덩어리만 밝게: 보라 막대 = 원어민이 말하는 중 · 연두 막대 = 내가 칠 덩어리
  function light(seg,ci){curCk=ci;const me=seg.who==='me',lis=seg.kind==='listen',off=seg.kind==='tut'||seg.who==='end';
   rows.forEach((r,i)=>{const on=me&&!off&&(ci===-1||ci===i);r.classList.toggle('on',on&&lis);r.classList.toggle('hit',on&&!lis)});
@@ -360,7 +372,7 @@ LIVE.reg('rally',{async run(stage,o){
   const pickd=await Promise.race([new Promise(r=>{ask.children[1].onclick=()=>r('again');ask.children[2].onclick=()=>r('skip')}),stage.wait(1e6).then(()=>null)]);
   if(!pickd||stage.aborted)return;ask.hidden=true;feelTop(false);
   if(pickd==='skip')break;
-  if(!BEDQ&&P.drill){const g=bedTurn(o.key);if(g!==gNow){setState('listen','듣기','소리를 불러와요');try{song=await stage.audio.load('../bed_s5/'+bedSrc(o.key,g));mix=assemble(ctx,song,P);gNow=g}catch(err){}if(stage.aborted)return}R.beds.push(gNow)}   // 「한 번 더」도 다른 장르로(못 받으면 듣던 곡 그대로)
+  if(!BEDQ&&P.drill){const g=bedTurn(o.key);if(g!==gNow){setState('listen','듣기','소리를 불러와요');try{song=await stage.audio.load(bedSrc(D,g));mix=assemble(ctx,song,P);gNow=g}catch(err){}if(stage.aborted)return}R.beds.push(gNow)}   // 「한 번 더」도 다른 장르로(못 받으면 듣던 곡 그대로)
   notes.length=0;tapsAll=0;lastT=-9;shown=null;reminded=true;setState('listen','듣기','한 번 더');
   T0=cnow()+.4+PRE}
  done=true;phase='end';
