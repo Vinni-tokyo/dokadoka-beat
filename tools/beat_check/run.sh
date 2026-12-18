@@ -23,6 +23,11 @@ for s in journey lab main; do
   [ -d "$AUDIO_DIR/$s" ] || { echo "음원 폴더가 없어요: $AUDIO_DIR/$s (git clone https://github.com/Vinni-tokyo/dokadoka-beat-audio-$s $AUDIO_DIR/$s)"; exit 2; }
   [ -e "$ROOT/dokadoka-beat-audio-$s" ] || ln -s "$AUDIO_DIR/$s" "$ROOT/dokadoka-beat-audio-$s"
 done
+# 이 폴더에서 새로 만든 mp3 가 음원 폴더와 다르면 알림(점검·사이트는 음원 폴더 것을 씀)
+if [ -x "$ROOT/tools/audio_push.sh" ]; then
+  NEW=$(AUDIO_DIR="$AUDIO_DIR" "$ROOT/tools/audio_push.sh" --dry | grep -cE '^(journey|lab|main)  ' || true)
+  [ "${NEW:-0}" -gt 0 ] && echo "! 음원 폴더에 없는(또는 다른) mp3 ${NEW}개 — 점검·사이트에 안 들림 · 올리려면: tools/audio_push.sh"
+fi
 # 빈 포트 찾기 → 서버(최대 10분 뒤 스스로 꺼짐)
 PORT=$(python3 -c "import socket;s=socket.socket();s.bind(('127.0.0.1',0));print(s.getsockname()[1]);s.close()")
 export PORT
