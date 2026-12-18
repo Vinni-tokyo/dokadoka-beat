@@ -34,6 +34,8 @@
    <div class="hTmr" id="hTmr" hidden><span class="lab">내일 배울 말</span><b id="hTmrKo"></b></div>
    <!-- 지도 줄(12-18): 지금 장의 칸(● 통과 · ◐ 들림만 · ○ 아직 · ◇ 섞어 묻기 · ★ 장면 무대) + 지도 전체 -->
    <div class="hMap" id="hMap"><span class="hMapG" id="hMapG"></span><button type="button" class="hLink" id="hMapAll">지도 전체 ›</button></div>
+   <!-- 골라서 하기(12-18 사용자): 지도 줄 바로 아래 같은 작은 밑줄 글 · 무작위는 덤(더 작게) -->
+   <div class="hPickRow"><button type="button" class="hLink hPick" id="hPick">📖 골라서 하기 ›</button><button type="button" class="hLink hRand" id="hRand">🎲 같은 레벨 무작위</button></div>
    <div class="hDone" id="hDoneBox" hidden>
     <div class="lab">지금까지 배운 말 <b id="hDoneN"></b><button type="button" class="hLink hBook" id="hBook" hidden>내 책 ›</button><span class="lg" id="hLg" hidden><i class="mk"></i>배우는 중<i class="mk light"></i>들림·말함<i class="mk deep"></i>내 말</span></div>
     <div class="hStrip" id="hStrip"></div>
@@ -100,6 +102,12 @@
   <div class="bkBody" id="bkBody"></div>
  </section>
 
+ <!-- 골라서 하기(12-18): 장별 말 목록(● 말함까지 · ◐ 들림 · ○ 아직 · 잠금 없음) → 판 고르기 -->
+ <section id="pick" class="scr">
+  <header class="gTop"><button class="pill" id="pkX" type="button" aria-label="뒤로">‹</button><b class="bkT">골라서 하기</b><span class="gPrev bkLv" id="pkN"></span></header>
+  <div class="pkBody" id="pkBody"></div>
+ </section>
+
  <!-- 판: 진행 줄(닫기 + 진행 칸) · 무대 창 · (쓰는 판에서만) 창 밖 아래 줄 · 큰 단추 자리 -->
  <section id="play" class="scr">
   <header id="top"><button class="pill" id="xClose" type="button" aria-label="닫기">✕</button><span id="tProg" aria-hidden="true"></span><button type="button" id="tFeel" hidden>이어폰 박 맞추기 ›</button><span id="tScene" hidden></span></header>
@@ -119,6 +127,14 @@
   <div class="rBtns" id="rBtns"></div>
  </section>
 
+ <!-- 판 고르기 한 장(골라서 하기 · 지도 칸 · 무작위가 같이 씀) -->
+ <div id="pkSheet" hidden><div class="qBox pkBox">
+  <small class="pkWhy" id="pkWhy"></small><b class="jp" lang="ja" id="pkJp"></b><span id="pkKo"></span>
+  <button type="button" class="sRow pkAll" data-w="all"><span>처음부터 다<small>따라 쳐 보기 → 듣기 → 말하기</small></span><i>2분</i></button>
+  <button type="button" class="sRow" data-w="rally"><span>따라 쳐 보기만<small>박에 맞춰 따라 말하며 톡</small></span><i>45초</i></button>
+  <button type="button" class="sRow" data-w="main"><span>듣기만<small>글 없이 듣고 뜻 고르기</small></span><i>40초</i></button>
+  <button type="button" class="sRow" data-w="voice"><span>말하기만<small>소리 내어 대답하기</small></span><i>1분</i></button>
+  <button type="button" class="btnSub" id="pkClose">닫기</button></div></div>
 </div>
 <script src="story.js"></script>
 <script src="core.js"></script>

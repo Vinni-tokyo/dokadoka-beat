@@ -187,12 +187,12 @@ LIVE.reg('result',{async run(card,sum0){
   const me=s.me,pa=s.pa,rd=me.sound||me.kana||'',use=o.use||'',my=!!(V&&V.myBuf);
   return '<div class="hxWrap'+(o.seal?(o.still?' still':' wait'):'')+'"><div class="card hx'+(o.ask?' ask':'')+(my?' cmp':'')+'">'
    /* 12-18: 묻는 말도 내 대답과 같은 꼴 · 같은 크기(사용자: 「두 문장 둘 다 연습」) */
-   +(o.ask?'':'<button type="button" class="hxPa hxQ" data-say="'+E(pa.audio)+'" aria-label="묻는 말 듣기"><span class="who">묻는 말</span><span class="sp">'+SPK+'</span><b class="jp" lang="ja">'+jpSpans(pa)+'</b>'+(pa.sound?'<span class="rd">'+E(pa.sound)+'</span>':'')+'<strong>'+E(koOf(s.key,'pa',pa.ko))+'</strong></button>'+(V&&V.askBuf?'<div class="hxCmp hxAsk"><button type="button" class="cb nat" data-say="'+E(pa.audio)+'">원어민 '+PLAY+'</button><button type="button" class="cb my" data-my="ask">내 목소리 '+PLAY+'</button></div>'+(my?'':'<p class="hxPriv">녹음은 이 폰 안에만 있고 화면을 닫으면 지워져요</p>'):''))
+   +(o.ask?'':'<button type="button" class="hxPa hxQ" data-say="'+E(pa.audio)+'" aria-label="묻는 말 듣기"><span class="who">묻는 말</span><span class="sp">'+SPK+'</span><b class="jp" lang="ja">'+jpSpans(pa)+'</b>'+(pa.sound?'<span class="rd">'+E(pa.sound)+'</span>':'')+'<strong>'+E(koOf(s.key,'pa',pa.ko))+'</strong></button>'+(V&&V.askBuf?'<div class="hxCmp hxAsk"><button type="button" class="cb nat" data-say="'+E(pa.audio)+'">원어민 '+PLAY+'</button><button type="button" class="cb my" data-my="ask">내 목소리 '+PLAY+'</button></div>'+(my?'':'<p class="hxPriv">녹음은 이 폰 안에만 남아요 · 내 책에서 다시 들어요</p>'):''))
    +(o.link?'<i class="hxLink"></i>':'')
    +'<button type="button" class="hxMe" data-say="'+E(me.audio)+'" aria-label="원어민 소리 듣기"><span class="who">내 대답</span><span class="sp">'+SPK+'</span>'
     +'<b class="jp" lang="ja">'+jpSpans(me)+'</b>'+(rd?'<span class="rd">'+E(rd)+'</span>':'')+'<strong>'+E(koOf(s.key,'me',me.ko))+'</strong></button>'
    +'<div class="hxW"><canvas id="rxW1"></canvas>'+(V&&V.me?'<div class="mw"><span class="who">나</span><canvas id="rxW2"></canvas></div>':'')+'</div>'
-   +(my?'<div class="hxCmp"><button type="button" class="cb nat" data-say="'+E(me.audio)+'">원어민 '+PLAY+'</button><button type="button" class="cb my" data-my="1">내 목소리 '+PLAY+'</button></div><p class="hxPriv">녹음은 이 폰 안에만 있고 화면을 닫으면 지워져요</p>':'')
+   +(my?'<div class="hxCmp"><button type="button" class="cb nat" data-say="'+E(me.audio)+'">원어민 '+PLAY+'</button><button type="button" class="cb my" data-my="1">내 목소리 '+PLAY+'</button></div><p class="hxPriv">녹음은 이 폰 안에만 남아요 · 내 책에서 다시 들어요</p>':'')
    +(o.ask?'':'<div class="hxCh">'+me.chunks.map(c=>'<div><b class="jp" lang="ja">'+E(c.jp)+'</b><i>=</i><span>'+E(c.ko)+'</span>'+(c.note?'<small>'+E(c.note)+'</small>':'')+'</div>').join('')+(use?'<p class="use">'+E(use)+'</p>':'')+'</div>')
    +'</div>'+(o.seal?'<i class="ink"></i><div class="rxSeal big '+o.seal+'">'+SEAL[o.seal]+'</div>':'')+'</div>'}
  function heroWire(s,V){

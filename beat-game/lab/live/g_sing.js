@@ -33,7 +33,7 @@
      1일차   : 대답 따라 → 묻기 따라 → 대답 뜻 보고 → 묻기 뜻 보고 → 대답 첫마디 → 대답 도움 없이
      2일차부터: 어제 말 도움 없이 → 대답 따라 → 묻기 따라 → 대답 뜻 보고 → 묻기 뜻 보고 → 대답 도움 없이
      어림 판 길이가 60초를 넘으면 「묻기 뜻 보고」를 뺌(묻기는 따라 1번만). 띠 글로 차례를 가름: 「내가 묻기 · 말해요」 / 「내가 대답 · 말해요」.
-     묻기 마디는 통과 판정 · first[] · 도장 · myRec 에 안 들어감(내 대답 4마디 그대로). 알아듣기는 별칭 없이 덩어리 대조(상대 말 near.c 와 다른 문장 상대 말을 닫힌 목록으로) ·
+     묻기 마디는 통과 판정 · first[] · 도장 · myRec 에 안 들어감(내 대답 4마디 그대로). 알아듣기는 덩어리 대조 + 묻는 말 별칭 asr_alias_ask.json(12-18)(상대 말 near.c 와 다른 문장 상대 말을 닫힌 목록으로) ·
      못 알아들은 「묻기 뜻 보고」는 「말했어요 / 아직이에요」 · 「묻기 따라」는 마이크에 소리가 잡히면 말함(별칭이 없어 받아 적은 한자가 달라 자주 못 알아들음). 돌려주는 칸: askSaid(말한 묻기 마디 수) · askOf(묻기 마디 수) · ask:[{key,type,how,ok,spoke,heard,told?}] ·
      askRec:[{key,bar,hint,buf}](묻기 마디 내 목소리 · 메모리에만 · 결과 카드의 내 대답 녹음과 섞이지 않게 따로) · reps 에 묻기 마디에서 소리가 잡힌 수도 더함.
 
@@ -44,8 +44,8 @@ const L=window.LIVE,esc=L.esc,GAP=.35,PICK=3.2;   // 숨(목소리 끝 → 다�
 const here=((document.currentScript&&document.currentScript.src)||'').replace(/[^/]*$/,'');
 {const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_sing.css?v=5';document.head.append(k)}
 const asrReady=new Promise(r=>{if(L.asr)return r();const s=document.createElement('script');s.src=here+'asr.js';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
-let DATA=null;
-const data=()=>DATA||(DATA=Promise.all(['extra.json','asr_alias.json'].map(f=>fetch(here+f).then(r=>r.json()).catch(()=>({})))).then(([ex,al])=>({ex,al})));
+let DATA=null,AQ={};   // AQ = 묻는 말 별칭(asr_alias_ask.json · 12-18 · 대답 별칭과 같은 절차 make_alias.py … ask)
+const data=()=>DATA||(DATA=Promise.all(['extra.json','asr_alias.json','asr_alias_ask.json'].map(f=>fetch(here+f).then(r=>r.json()).catch(()=>({})))).then(([ex,al,aq])=>(AQ=aq,{ex,al})));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // 후보 글: 정답 = LIVE.ko 글 그대로(소개에서 본 글)
 const clean=t=>String(t||'').replace(/,/g,' ').replace(/\s+/g,' ').trim();
@@ -92,8 +92,8 @@ function build(o,ex,al){
  const bars=past!==key
   ?[bar(past,0,'free',null,1),bar(key,1,'echo','text',0),bar(key,2,'mean','mean',0),bar(key,3,'free',null,2)]      // 2일차부터: 어제 말을 도움 없이 먼저
   :[bar(key,0,'echo','text',0),bar(key,1,'mean','mean',0),bar(key,2,'free','head',1),bar(key,3,'free',null,2)];    // 1일차
- // 묻기 마디(역할 바꾸기): 오늘 문장의 상대 말을 내가 말함 · 별칭 없이 덩어리 대조
- const infoPa=k=>{const s=L.sent(k);return {key:k,jp:s.pa.jp,chunks:s.pa.chunks.map(c=>({t:c.jp,r:c.kana||''})),alias:[]}};
+ // 묻기 마디(역할 바꾸기): 오늘 문장의 상대 말을 내가 말함 · 덩어리 대조 + 묻는 말 별칭(AQ)
+ const infoPa=k=>{const s=L.sent(k);return {key:k,jp:s.pa.jp,chunks:s.pa.chunks.map(c=>({t:c.jp,r:c.kana||''})),alias:(AQ[k]||{}).alias||[]}};
  const ask=type=>({ask:true,key,type,hint:type==='echo'?'text':'mean',sent:L.sent(key),item:L.item(key),opts:null,asr:{target:infoPa(key),near:(L.item(key).near||{}).c||[],others:known.map(infoPa)}});
  return {bars,ask,again:q=>Object.assign(bar(q.key,q.idx,'mean','mean',0),{again:true})}}
 
