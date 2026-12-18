@@ -2,11 +2,10 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b10">
-<title>도카도카 비트 · 3장 연습 곡 듣기</title>
-<!-- 12-19 3장(역 · 길에서) 연습 곡 듣기 화면. 칸 순서 A A A B B B A A B B A B A B(A = 상대 말 · B = 내 대답).
-     곡 = ../bed_s5/<장르>_<쌍>_drill.mp3 (작곡 쪽 bass_bed_s5_drill/make_drill.py · 126.8박 · 한 칸 = 2마디).
-     칸 시각 = (2 + 2 × 칸 번호) × 마디(60/126.8 × 4 초) · 마무리 = 30마디째. 박 표 정본은 beatmap_<장르>_<쌍>_drill.json.
-     저장은 localStorage 'dkbeat.drill' 하나 = {"<장르>_<쌍>": {"v": "좋음"|"이상", "t": "한 줄"}} -->
+<title>도카도카 비트 · 연습 곡 듣기</title>
+<!-- 12-19 모든 대화 연습 곡 듣기 화면(1권 N5 30 · 2권 N4 35). 칸 순서 A A A B B B A A B B A B A B(A = 상대 말 · B = 내 대답).
+     곡 = ../drill/<장르>_<열쇠>.mp3 · 박 표 = ../drill/drill_all.json(작곡 쪽 drill_all/make_drill_all.py · 126.8박 · 칸 시각 · 마디 수는 이 표에서 읽음).
+     저장은 localStorage 'dkbeat.drill' 하나 = {"<장르>_<열쇠>": {"v": "좋음"|"이상", "t": "한 줄"}} -->
 <style>
 @font-face{font-family:Pret;font-weight:400;font-display:swap;src:url(fonts/Pretendard-Regular.woff2) format("woff2")}
 @font-face{font-family:Pret;font-weight:700;font-display:swap;src:url(fonts/Pretendard-Bold.woff2) format("woff2")}
@@ -21,9 +20,9 @@ button{border:0;background:none;cursor:pointer}
 #app{max-width:480px;margin:0 auto;padding:12px 12px 40px}
 h1{font-size:19px;font-weight:800;margin:4px 0 2px}
 .sub{color:var(--sub);font-size:14px}
-#gen{display:flex;gap:6px;margin:12px 0 8px}
-#gen button{flex:1;height:44px;border-radius:12px;background:var(--sf);border:1px solid var(--line);font-weight:700;color:var(--sub)}
-#gen button.on{background:var(--sf2);color:var(--txt);border-color:var(--txt)}
+#gen,#vol{display:flex;gap:6px;margin:12px 0 8px}
+#gen button,#vol button{flex:1;height:44px;border-radius:12px;background:var(--sf);border:1px solid var(--line);font-weight:700;color:var(--sub)}
+#gen button.on,#vol button.on{background:var(--sf2);color:var(--txt);border-color:var(--txt)}
 /* 지금 칸 */
 #now{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0 10px;border-bottom:1px solid var(--line)}
 #big{height:96px;border-radius:16px;background:var(--sf);display:flex;align-items:center;justify-content:center;gap:14px}
@@ -65,86 +64,90 @@ h1{font-size:19px;font-weight:800;margin:4px 0 2px}
 #copy{width:100%;height:52px;border-radius:14px;background:var(--txt);color:var(--ink);font-weight:800;font-size:17px;margin-top:16px}
 #msg{text-align:center;color:var(--sub);font-size:14px;margin-top:6px;min-height:20px}
 .how{font-size:14px;color:var(--sub);margin-top:14px;line-height:1.6}
+.sc{font-size:15px;font-weight:800;margin:22px 2px 0;color:var(--sub)}
+#vol{margin:0 0 8px}
 </style><script src="../../pwa.js?v=2"></script></head>
 <body><div id="app">
-<h1>3장 연습 곡 듣기</h1>
+<h1>연습 곡 듣기</h1>
 <p class="sub">같은 말을 먼저 여러 번 듣고, 점점 주고받아요.<br><b style="color:var(--a)">A</b> = 상대 말(남자 목소리) · <b style="color:var(--b)">B</b> = 내 대답(여자 목소리)</p>
 <div id="gen"><button data-g="basshouse" class="on">베이스 하우스</button><button data-g="techhouse">테크 하우스</button></div>
+<div id="vol"><button data-v="1" class="on">1권 N5</button><button data-v="2">2권 N4</button></div>
 
 <div id="now">
  <div id="big"><span class="w">▶ 곡을 눌러 들어 보세요</span></div>
  <div id="row"></div>
  <div id="grp"><span>A 세 번</span><span>B 세 번</span><span>A A B B</span><span>A B A B</span></div>
  <div id="bar"><i></i></div>
- <div id="info"><span id="pos">0:00 / 1:01</span><span id="sect"></span></div>
+ <div id="info"><span id="pos">0:00 / 0:00</span><span id="sect"></span></div>
 </div>
 
-<div id="songs"></div>
+<div id="songs"><p class="sub" style="margin-top:14px">박 표를 불러와요…</p></div>
 <button id="copy">적은 것 복사하기</button>
 <div id="msg"></div>
-<p class="how">· 한 칸 = 2마디(약 3.8초). 문장은 덩어리 1 · 2 로 나뉘고, 덩어리 첫 소리가 큰 박(괄호 안 박) 위에 와요.<br>· 묶음이 바뀌는 곳(A→B, B→AABB, AABB→ABAB)에 짧은 넘김 소리가 있어요.<br>
+<p class="how">· 한 칸 = 2마디(약 3.8초). 문장은 덩어리 1 · 2 로 나뉘고, 덩어리 첫 소리가 큰 박(괄호 안 박) 위에 와요. 덩어리를 못 나눈 문장은 통째로 첫 박에 놓였어요.<br>· 묶음이 바뀌는 곳(A→B, B→AABB, AABB→ABAB)에 짧은 넘김 소리가 있어요.<br>
 · 같은 칸을 되풀이할 때마다 반주가 조금씩 두꺼워져요.<br>
 · 목소리 빠르기 · 높이는 그대로예요.</p>
 </div>
 <script>
-const SEQ='AAABBBAABBABAB',BAR=60/126.8*4,OUTRO=30*BAR,DUR=61.175,KEY='dkbeat.drill';
-const SONGS=[
- {id:'eki',nm:'역 ① 표 사는 법',a:'안녕하세요, 뭐 도와드릴까요?',b:'표 사는 법을 알려 주세요',ca:[['안녕하세요',1],['뭐 도와드릴까요?',3]],cb:[['표 사는 법을',1],['알려 주세요',4]]},
- {id:'05-16',nm:'역 ② 역무원 있어요',a:'표 사는 법을 알려 주세요',b:'저기 역무원 있어요',ca:[['표 사는 법을 알려 주세요',1]],cb:[['저기',1],['역무원 있어요',3]]},
- {id:'shashin',nm:'절 · 사진',a:'사진 찍어도 돼요?',b:'여기서 사진은 찍으면 안 돼요',ca:[['사진 찍어도',1],['돼요?',3]],cb:[['여기서 사진은',1],['찍으면 안 돼요',4]]},
- {id:'kyoushitsu',nm:'교실 · 한 번 더',a:'여러분, 알겠어요?',b:'한 번 더 말해 주세요',ca:[['여러분',1],['알겠어요?',3]],cb:[['한 번 더',1],['말해 주세요',3]]}];
-// 덩어리 [뜻, 놓인 박(칸 첫 마디의 1~4박)] — 덩어리 첫 음절이 이 박 위에 옴(박 표 beatmap_*_drill.json chunk_heads)
+const SEQ='AAABBBAABBABAB',KEY='dkbeat.drill',BEAT=60/126.8,BAR=4*BEAT;
 const FILL={2:'넘김: 채움',5:'넘김: 짧은 드롭',9:'넘김: 멈춤'};
-let genre='basshouse',cur=null,store={};
+let genre='basshouse',vol='1',cur=null,store={},DATA={};
 try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
 const $=s=>document.querySelector(s),au=new Audio();au.preload='auto';
-const row=$('#row');
+const row=$('#row'),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 [...SEQ].forEach((w,i)=>{const d=document.createElement('div');d.className=w+([2,5,9].includes(i)?' gap':'');d.textContent=w;row.appendChild(d)});
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+// 덩어리 머리 칸(8분) → 「n박」(칸 첫 마디) · 둘째 마디면 「2마디 n박」
+const bt=sl=>sl<8?(sl/2+1)+'박':'2마디 '+((sl-8)/2+1)+'박';
+const nmOf=k=>{const s=DATA[k],ks=Object.keys(DATA).filter(x=>DATA[x].scene===s.scene);return s.scene_name+' '+'①②③④⑤'[ks.indexOf(k)]};
 function draw(){
- const t=au.currentTime||0,big=$('#big');
- $('#bar i').style.width=(100*t/DUR)+'%';$('#pos').textContent=fmt(t)+' / '+fmt(DUR);
- const c=Math.floor((t/BAR-2)/2);
- [...row.children].forEach((d,i)=>{d.classList.toggle('on',!!cur&&i===c);d.classList.toggle('done',!!cur&&i<c)});
- if(!cur){big.className='';big.innerHTML='<span class="w">▶ 곡을 눌러 들어 보세요</span>';$('#sect').textContent='';return}
- const s=SONGS.find(x=>x.id===cur);
- if(t<2*BAR){big.className='';big.innerHTML='<span class="w">들어가기<small>곧 A 가 나와요</small></span>';$('#sect').textContent='들어가기 2마디'}
- else if(t>=OUTRO){big.className='';big.innerHTML='<span class="w">마무리</span>';$('#sect').textContent='마무리'}
- else{const w=SEQ[c],h=(t/BAR-2)%2>=1,ck=w==='A'?s.ca:s.cb,inC=t-(2+2*c)*BAR,beat=60/126.8;
-  let k=0;ck.forEach((x,j)=>{if(inC>=(x[1]-1)*beat-.03)k=j});
-  const html=`<span class="l">${w}</span><span class="w">${w==='A'?'상대 말':'내 대답'}<small>${w==='A'?s.a:s.b}</small><span class="ck">${ck.map((x,j)=>`<span data-j="${j}">${j+1} · ${x[1]}박</span>`).join('')}</span></span>`;
+ const t=au.currentTime||0,big=$('#big'),s=cur&&DATA[cur],dur=s?s.dur:0;
+ $('#bar i').style.width=(dur?100*t/dur:0)+'%';$('#pos').textContent=fmt(t)+' / '+fmt(dur);
+ const c=s?s.cells.findIndex(x=>t>=x.t0&&t<x.t0+x.bars*BAR):-1,last=s?s.cells[s.cells.length-1]:null;
+ [...row.children].forEach((d,i)=>{d.classList.toggle('on',!!s&&i===c);d.classList.toggle('done',!!s&&(c<0?t>=s.outro_t:i<c))});
+ if(!s){big.className='';big.innerHTML='<span class="w">▶ 곡을 눌러 들어 보세요</span>';$('#sect').textContent='';return}
+ if(t<s.cells[0].t0){big.className='';big.innerHTML='<span class="w">들어가기<small>곧 A 가 나와요</small></span>';$('#sect').textContent='들어가기 2마디';big.dataset.k=''}
+ else if(c<0){big.className='';big.innerHTML='<span class="w">마무리</span>';$('#sect').textContent='마무리';big.dataset.k=''}
+ else{const x=s.cells[c],w=x.who,ck=s.parts[w],inC=t-x.t0;
+  let k=0;ck.forEach((p,j)=>{if(inC>=p.slot*BEAT/2-.03)k=j});
+  const html=`<span class="l">${w}</span><span class="w">${w==='A'?'상대 말':'내 대답'}<small>${esc(s.ko[w])}</small><span class="ck">${ck.map((p,j)=>`<span data-j="${j}">${j+1} · ${bt(p.slot)}</span>`).join('')}</span></span>`;
   if(big.dataset.k!==c+w){big.dataset.k=c+w;big.className=w;big.innerHTML=html}
-  big.querySelectorAll('.ck span').forEach(e=>e.classList.toggle('on',+e.dataset.j===k&&inC<BAR*2));
-  $('#sect').textContent=`칸 ${c+1}/14`+(h&&FILL[c]?' · '+FILL[c]:'')}
+  big.querySelectorAll('.ck span').forEach(e=>e.classList.toggle('on',+e.dataset.j===k&&inC<x.bars*BAR));
+  $('#sect').textContent=`칸 ${c+1}/14`+(inC>=(x.bars-.5)*BAR&&FILL[c]?' · '+FILL[c]:'')}
 }
 function loop(){draw();if(!au.paused)requestAnimationFrame(loop)}
-function rowMarks(id){const s=SONGS.find(x=>x.id===id);[...row.children].forEach((d,i)=>{const n=s?(SEQ[i]==='A'?s.ca:s.cb).length:0;d.innerHTML=SEQ[i]+(n>1?'<sub>1·2</sub>':'')})}
-function play(id){
- if(cur===id&&!au.paused){au.pause();cur=null;mark();draw();return}
- cur=id;rowMarks(id);au.src='../bed_s5/'+genre+'_'+id+'_drill.mp3';au.currentTime=0;$('#big').dataset.k='';
+function rowMarks(k){const s=DATA[k];[...row.children].forEach((d,i)=>{const n=s?s.parts[SEQ[i]].length:0;d.innerHTML=SEQ[i]+(n>1?'<sub>'+Array.from({length:n},(_,j)=>j+1).join('·')+'</sub>':'')})}
+function play(k){
+ if(cur===k&&!au.paused){au.pause();cur=null;mark();draw();return}
+ cur=k;rowMarks(k);au.src='../drill/'+DATA[k].files[genre];au.currentTime=0;$('#big').dataset.k='';
  au.play().then(()=>requestAnimationFrame(loop)).catch(e=>{$('#msg').textContent='재생이 안 돼요: '+e.message;cur=null});mark()}
 au.addEventListener('ended',()=>{cur=null;mark();draw()});
 function mark(){document.querySelectorAll('.song').forEach(el=>{const on=el.dataset.id===cur;el.classList.toggle('playing',on);el.querySelector('.play').textContent=on?'❚❚':'▶'})}
+const ln=(s,w)=>{const p=s.parts[w];return `<div class="ln"><b class="${w.toLowerCase()}">${w}</b>${p.map((x,j)=>(p.length>1?(j+1)+' ':'')+esc(x.ko)+' <i>('+bt(x.slot)+')</i>').join(' / ')}${s[w].nocut?' <i>· 통째</i>':''}</div>`};
 function render(){
- const box=$('#songs');box.innerHTML='';
- SONGS.forEach(s=>{const k=genre+'_'+s.id,v=store[k]||{},el=document.createElement('div');el.className='song';el.dataset.id=s.id;
-  el.innerHTML=`<div class="top"><button class="play">▶</button><div><div class="nm">${s.nm}</div><div class="sub">1분 1초</div></div></div>
-  <div class="ln"><b class="a">A</b>${s.ca.map((x,j)=>(s.ca.length>1?(j+1)+' ':'')+x[0]+' <i>('+x[1]+'박)</i>').join(' / ')}</div><div class="ln"><b class="b">B</b>${s.cb.map((x,j)=>(j+1)+' '+x[0]+' <i>('+x[1]+'박)</i>').join(' / ')}</div>
+ const box=$('#songs');box.innerHTML='';let sc='';
+ Object.keys(DATA).filter(k=>String(DATA[k].vol)===vol).forEach(id=>{const s=DATA[id],k=genre+'_'+id,v=store[k]||{};
+  if(s.scene!==sc){sc=s.scene;const h=document.createElement('div');h.className='sc';h.textContent=s.scene+' · '+s.scene_name;box.appendChild(h)}
+  const el=document.createElement('div');el.className='song';el.dataset.id=id;
+  el.innerHTML=`<div class="top"><button class="play">▶</button><div><div class="nm">${esc(nmOf(id))}</div><div class="sub">${fmt(s.dur)} · ${esc(id)}</div></div></div>
+  ${ln(s,'A')}${ln(s,'B')}
   <div class="vote"><button class="good${v.v==='좋음'?' on':''}">좋음</button><button class="bad${v.v==='이상'?' on':''}">이상</button></div>
-  <input class="note" placeholder="한 줄 (예: 두 번째 넘김이 어색해요)" value="${(v.t||'').replace(/"/g,'&quot;')}">`;
-  el.querySelector('.play').onclick=()=>play(s.id);
+  <input class="note" placeholder="한 줄 (예: 두 번째 넘김이 어색해요)" value="${esc(v.t||'')}">`;
+  el.querySelector('.play').onclick=()=>play(id);
   el.querySelectorAll('.vote button').forEach(b=>b.onclick=()=>{const o=store[k]||{};o.v=b.classList.contains('good')?'좋음':'이상';store[k]=o;save();render();mark()});
   el.querySelector('.note').oninput=e=>{const o=store[k]||{};o.t=e.target.value;store[k]=o;save()};
   box.appendChild(el)});
 }
-document.querySelectorAll('#gen button').forEach(b=>b.onclick=()=>{genre=b.dataset.g;document.querySelectorAll('#gen button').forEach(x=>x.classList.toggle('on',x===b));au.pause();cur=null;render();mark();draw()});
+const tabs=(sel,f)=>document.querySelectorAll(sel+' button').forEach(b=>b.onclick=()=>{f(b);document.querySelectorAll(sel+' button').forEach(x=>x.classList.toggle('on',x===b));au.pause();cur=null;render();mark();draw()});
+tabs('#gen',b=>genre=b.dataset.g);tabs('#vol',b=>vol=b.dataset.v);
 $('#copy').onclick=()=>{
- const L=['3장 연습 곡(A A A B B B A A B B A B A B) 들어 본 결과'];
- ['basshouse','techhouse'].forEach(g=>SONGS.forEach(s=>{const v=store[g+'_'+s.id];if(v&&(v.v||v.t))L.push(`${g==='basshouse'?'베이스 하우스':'테크 하우스'} · ${s.nm}: ${v.v||'-'}${v.t?' · '+v.t:''}`)}));
+ const L=['연습 곡(A A A B B B A A B B A B A B) 들어 본 결과'];
+ ['basshouse','techhouse'].forEach(g=>Object.keys(DATA).forEach(id=>{const v=store[g+'_'+id],s=DATA[id];if(v&&(v.v||v.t))L.push(`${g==='basshouse'?'베이스 하우스':'테크 하우스'} · ${s.vol}권 ${nmOf(id)} (${id}): ${v.v||'-'}${v.t?' · '+v.t:''}`)}));
  if(L.length===1)L.push('(아직 적은 것 없음)');
  const txt=L.join('\n'),ok=()=>$('#msg').textContent='복사했어요';
  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(ok).catch(()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){$('#msg').textContent='복사가 안 돼요'}ta.remove()})};
-render();draw();
+fetch('../drill/drill_all.json').then(r=>r.json()).then(j=>{DATA=j.keys;render();draw()}).catch(e=>{$('#songs').innerHTML='<p class="sub" style="margin-top:14px">박 표를 못 불러왔어요: '+esc(e.message)+'</p>'});
+draw();
 </script>
 </body></html>
