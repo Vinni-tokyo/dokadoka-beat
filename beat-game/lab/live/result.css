@@ -227,3 +227,32 @@
 #rBody.f6 .hxLink{margin-top:-5px;margin-bottom:-5px}
 #rBody.f7 .hxCh{display:none}
 #rBody.f8 .hxMe .rd{display:none}
+
+/* 덩어리 상자 두 줄(12-18 · 소개 화면 .inCell 과 같은 꼴) */
+.rxChs{padding:10px;display:flex;flex-direction:column;gap:6px}
+.rxChR{display:flex;flex-direction:column;gap:3px}
+.rxChT{font:700 11px/1 var(--ffDot);color:var(--me);padding-left:2px}
+.rxChR.pa .rxChT{color:var(--voice)}
+.rxChC{display:flex;gap:6px}
+.rxC{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;padding:7px 9px 8px;border-radius:12px;background:var(--sf2)}
+.rxChR.pa .rxC{box-shadow:inset 0 0 0 1px #9d8cff66}
+.rxC.rxSay{box-shadow:inset 0 0 0 2px var(--voice)}
+.rxC b{font:700 16px/1.2 var(--ff);overflow-wrap:anywhere}
+.rxC small{font:400 11px/1.3 var(--ff);color:var(--sub);overflow-wrap:anywhere}
+.rxC i{font:600 13px/1.2 var(--ff);font-style:normal;word-break:keep-all}
+
+/* 두 문장 같은 무게 · 얇은 물결(12-18 사용자) — 묻는 말(.hxQ)을 내 대답(.hxMe)과 같은 꼴로 · 물결 14px */
+.hxPa.hxQ{align-self:stretch;max-width:none;display:grid;grid-template-columns:1fr auto;column-gap:10px;row-gap:3px;align-items:center;padding:0;border-radius:0;background:none;text-align:left;width:100%}
+.hxPa.hxQ .who{grid-column:1/-1;color:var(--voice);margin-bottom:1px}
+.hxPa.hxQ .sp{grid-column:2;grid-row:2/span 3;align-self:center}
+.hxPa.hxQ>b span{display:inline-block;white-space:nowrap}
+.hxPa.hxQ>b{grid-column:1;min-width:0;overflow:hidden;font-size:var(--fJ1);line-height:1.22;font-weight:800;letter-spacing:-.015em}
+.hxPa.hxQ .rd{grid-column:1;font-size:var(--fG);font-weight:400;color:var(--sub);line-height:1.3}
+.hxPa.hxQ strong{grid-column:1;font-size:var(--fK1);line-height:1.25;font-weight:700;letter-spacing:-.02em;word-break:keep-all;margin-top:3px}
+.hxPa.hxQ.rxSay{background:none;box-shadow:none}
+.hxW{flex:none;max-height:none}
+.hxW>canvas,#rBody.f3 .hxW>canvas{flex:none;height:14px;min-height:0}
+
+/* 결과 한두 줄(12-18): 「내 책 n쪽」 + 뒤 한 줄 · 권하는 쉼의 내일 예고 */
+.rxBk{flex:none;display:flex;gap:8px;align-items:baseline;padding:0 6px;font-size:13px;line-height:1.45;color:var(--sub);word-break:keep-all}
+.rxBk i{flex:none;font-style:normal;font-weight:800;color:var(--me);white-space:nowrap}

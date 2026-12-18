@@ -20,6 +20,8 @@
 .sgMe .k,.fMe .k{font-weight:700;font-size:var(--k1);line-height:1.25;margin-top:2px;word-break:keep-all;text-wrap:balance}.sgMe .k:empty{display:none}
 .sgMe[data-m=mean] .k{font-size:calc(var(--k1) + 6px);line-height:1.3}
 .sgMe[data-m=head] .j{color:var(--sub);opacity:.7}
+/* 묻기 마디(역할 바꾸기): 내가 묻는 말이 위 · 원어민 대답 말풍선은 그 아래 오른쪽 */
+.sg[data-role=ask] .sgMe{order:1}.sg[data-role=ask] .sgPa{order:2;align-self:flex-end}.sg[data-role=ask] .sgWv{order:3}
 /* 물결: 띠(36) · 글을 숨기는 듣기에서만 크게 */
 .sgWv{flex:none;height:var(--wvH);position:relative;margin-top:auto}
 .sgMe:not([data-m=""])+.sgWv{margin-top:0}
@@ -98,7 +100,7 @@
  .sg{--j1:28px;--k1:22px;--j2:18px;--k2:15px;--g:13px;--sayH:var(--say,280px);--bandH:var(--band,52px);--wvH:24px;--bigH:130px;--opt:56px;--gap:10px}
  .sg[data-fit="1"]{--j1:26px;--k1:20px}.sg[data-fit="2"]{--j1:26px;--k1:19px;--j2:16px;--k2:13px}
  .sgSayZ{padding:10px 14px 6px;gap:8px}
- .sgPa{padding:6px 10px}.sgPa[data-m=text] .t{display:none}
+ .sgPa{padding:6px 10px}.sgPa[data-m=text] .t{display:none}.sg[data-role=ask] .sgPa[data-m=text] .t{display:block}
  .sgOpts button,.sgTold button{font-size:17px}
  .sgDisc{width:84px;height:84px}.sgMicBox{gap:16px}
  .fWord.ok{font-size:40px}.sgFin{gap:12px}
