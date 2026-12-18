@@ -245,7 +245,7 @@ LIVE.dateOf=off=>dstr(dateAt(off));
 //    days:{ 날짜:{ act:1, keys:[오늘 새 문장…], q:{열쇠:1 조용한 판 끝}, v:{열쇠:1 입 판 끝}, chk:1 소리 점검 함, taps, reps } },
 //    base:{date,n,of}  「처음 듣고 바로」 1일차 기준점,
 //    lat: [탭 쏠림 표본 ms …최근 12] }
-if(Q.get('reset')){try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.asr')}catch(e){}try{indexedDB.deleteDatabase(KEY+'.voice')}catch(e){}Q.delete('reset');history.replaceState(null,'',location.pathname+(Q.toString()?'?'+Q:''))}
+if(Q.get('reset')){try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.asr');localStorage.removeItem(KEY+'.pilot')}catch(e){}try{indexedDB.deleteDatabase(KEY+'.voice')}catch(e){}Q.delete('reset');history.replaceState(null,'',location.pathname+(Q.toString()?'?'+Q:''))}
 const fresh=()=>({v:1,s:{},days:{},base:null,bases:{},lat:[]});
 let ST=(()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.v===1&&v.s&&v.days){v.bases=v.bases||{};return v}}catch(e){}return fresh()})();
 /* 스테이지 단위(12-18 · STAGE_RULES §6): 옛 기록(v:1)을 그대로 읽고 칸만 더함 — nodes{'C1.mix':{d,n,of}, 'C1.show':{d,n,of,v}} · fails{열쇠:잇달아 못 넘은 수}
@@ -592,7 +592,7 @@ LIVE.reg('cut',{async run(stage,o){
   +'<div class="inCells"></div><div class="inNote"></div>'
   +(gate?'<button type="button" class="inStart" aria-label="듣기 시작"><i></i></button><span class="inStartT">눌러서 듣기 · 15초</span>':'');
  root.querySelector('.inWave').append(stage.wave.el);stage.win.append(root);
- const GO='박에 맞춰 익히기 <small>45초</small>',foot=stage.foot;foot.innerHTML='<button type="button" class="btnMain inGo lock">'+GO+'</button>';   /* 8차: 매번 두 문장 소리가 한 번 끝날 때까지 잠금(간지 「시작」 연타로 곡까지 넘어가던 것) */
+ const GO=o.words?'낱말 익히기 <small>40초</small>':'박에 맞춰 익히기 <small>45초</small>',foot=stage.foot;foot.innerHTML='<button type="button" class="btnMain inGo lock">'+GO+'</button>';   /* 8차: 매번 두 문장 소리가 한 번 끝날 때까지 잠금(간지 「시작」 연타로 곡까지 넘어가던 것) */
  const all=q=>[...root.querySelectorAll(q)],one=q=>root.querySelector(q),note=one('.inNote'),cells=one('.inCells'),goB=foot.firstChild;
  /* 덩어리 소리가 없으면(못 받으면) 그 칸은 문장 소리로 대신(12-18 · 30문장 61덩어리 모두 있음을 확인) */
  let B;try{B=await Promise.all(['pa','me'].map(async side=>{const sb=await load(s[side].audio);return {sent:sb,ch:await Promise.all(s[side].chunks.map(c=>load(c.audio).catch(()=>sb)))}}))}catch(e){if(stage.aborted)return;throw e}
@@ -682,6 +682,7 @@ const GATE={cut:{ic:'listen',name:'새 말 소개',sub:'듣고 뜻 알기',sec:'
  voice:{ic:'speak',name:'입 판',sub:'소리 내어 대답하기',sec:'1분',how:['상대가 말을 걸면 소리 내어 대답해요.','처음엔 따라, 마지막엔 도움 없이.']},
  check:{ic:'listen',name:'소리 점검',sub:'지난 말 확인',sec:'30초',how:['배운 말이 아직 들리는지 30초만 확인해요.','글 없이 듣고 뜻을 골라요.']},
  /* 12-18 스테이지 칸 */
+ words:{ic:'listen',name:'낱말 익히기',sub:'문장 속 낱말 셋',sec:'40초',how:['오늘 내 대답에서 낱말 셋을 하나씩 들어요.','듣고, 따라 말하고, 소리만 듣고 뜻을 맞혀요.']},   /* 3장 시범(CH3_SPEC §A-5) */
  mix:{ic:'listen',name:'섞어 묻기',sub:'배운 말 섞어서',sec:'30초',how:['방금 배운 말과 전에 배운 말을 섞어서 물어요.','글 없이 듣고 뜻을 골라요.']},
  show:{ic:'listen',name:'장면 무대',sub:'이 장의 말 이어서',sec:'40초',how:['이 장에서 배운 주고받기를 차례로 들어요.','뜻을 고르고, 마지막엔 내가 소리 내어 물어요.']},
  showv:{ic:'speak',name:'장면 무대 · 입',sub:'이어서 주고받기',sec:'1분',how:['상대가 이 장의 말을 차례로 걸어와요.','첫 마디만 먼저 듣고, 나머지는 도움 없이 소리 내어 대답해요.']}};
@@ -690,7 +691,7 @@ const iGa=w=>{const c=String(w||'').slice(-1).charCodeAt(0);return w+(c>=0xAC00&
 const barsSec=n=>n>=5?'1분':'30초';   /* 8차: 적힌 시간 = 마디 수(3마디 30초 · 6마디 1분) */
 function gatePage(s,run,prev,k,x){
  const gk=s.gate||s.mode,G=GATE[gk]||GATE.main,st=STATE[G.ic],el=$('gate'),y=lastAct();let how=G.how;
- const sec=(gk==='check'||gk==='mix')&&x&&x.plan?barsSec(x.plan.length):G.sec,hasSay=!!(x&&x.plan&&x.plan.some(p=>p.q==='say'));
+ const sec=(gk==='check'||gk==='mix')&&x&&x.plan?barsSec(x.plan.length):(gk==='voice'||gk==='showv')&&x&&x.pilot&&x.pilot.calm?'1분 30초':G.sec,hasSay=!!(x&&x.plan&&x.plan.some(p=>p.q==='say'));
  if(s.mode==='cut'&&run.redo)how=['놓친 말을 처음부터 다시 배워요.',G.how[1]];
  if(s.mode==='check'&&!s.gate)how=[(run.restart?'전에':y===LIVE.dateOf(-1)?'어제':'지난번에')+' 배운 말이 아직 들리는지 '+sec+'만 확인해요.',hasSay?'글 없이 듣고 뜻을 골라요. 한 마디는 소리 내어 대답해요.':G.how[1]];
  /* 8차: 입 판은 역할 바꾸기를 늘 한 줄로(역할 이름은 자료에서) */
@@ -744,6 +745,52 @@ let CH=[],NODES=[];
 function buildMap(){CH=SCN.map((s,i)=>({id:'C'+(i+1),n:i+1,sid:s.id,name:s.name,vol:s.vol||1,ks:s.ks.slice()}));NODES=[];
  for(const c of CH){const k=c.ks;NODES.push({t:'new',k:k[0],c},{t:'new',k:k[1],c},{t:'mix',id:c.id+'.mix',c});for(const x of k.slice(2))NODES.push({t:'new',k:x,c});NODES.push({t:'show',id:c.id+'.show',c})}}
 const chOf=k=>CH.find(c=>c.ks.includes(k))||null;
+/* 3장 시범(12-18 · CH3_SPEC §C · 리드 §7): 장을 장면 id 로 가리킴 — 장 배치(C 번호)가 바뀌어도 「역 · 길에서」(S5)를 가리킴. words = 낱말 익히기 · calm = 입 판 느린 호흡
+   ?pilot=off(모두 끔) · all(모두 켬) · C1,C3 또는 S5(그 장만) — 주소에만 · 저장 안 함 */
+const PILOT={S5:['words','calm']};
+function pilotOf(x){const c=!x?null:typeof x==='string'?CH.find(y=>y.id===x)||chOf(x):x;if(!c)return {};const q=Q.get('pilot');
+ const on=q==='off'?[]:q==='all'?['words','calm']:q?(q.split(',').some(v=>v===c.id||v===c.sid)?['words','calm']:[]):PILOT[c.sid]||[];
+ return {words:on.includes('words'),calm:on.includes('calm')}}
+LIVE.pilot=(x,w)=>!!pilotOf(x)[w];
+/* 시범 기록(§C-2): 폰 안 localStorage 'dkbeat.lab.live.pilot' 에만 · 최근 400줄 · ?reset=1 이 지움 · 모든 장에서 같은 칸을 적음(견줄 값) */
+const PLOG={k:KEY+'.pilot',get(){try{const v=JSON.parse(localStorage.getItem(this.k));if(v&&Array.isArray(v.rows)){v.askN=v.askN||{};return v}}catch(e){}return {rows:[],askN:{}}},
+ put(v){if(v.rows.length>400)v.rows=v.rows.slice(-400);try{localStorage.setItem(this.k,JSON.stringify(v))}catch(e){}},
+ add(row){const v=this.get();v.rows.push(row);this.put(v)}};
+const p2t=d=>p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds());
+function plog(run,step,ms,extra){const k=run.key||run.rk||null,c=(k&&chOf(k))||run.ch||null,pl=c?pilotOf(c):{};
+ PLOG.add(Object.assign({d:LIVE.today(),at:p2t(new Date()),ch:c?c.id:null,sid:c?c.sid:null,key:k,run:run.kind,rid:run.rid,step,pilot:Object.keys(pl).filter(x=>pl[x]).join(','),ms:Math.round(ms),quit:false},extra||{}))}
+/* ?pilotlog=1(§C-3): 홈 위에 덮는 표 — 장마다 중앙값 · 비율 한 줄(행 = 값 · 열 = 장) · 「표 복사」 · 「기록 지우기」 */
+function pilotTable(){const v=PLOG.get(),rows=v.rows,med=a=>{a=a.filter(x=>typeof x==='number').sort((x,y)=>x-y);return a.length?a[a.length>>1]:null},
+ pct=(a,f)=>a.length?Math.round(a.filter(f).length/a.length*100)+'%':'',sec=x=>x==null?'':Math.round(x/100)/10+'',chs=[...new Set(rows.map(r=>r.ch).filter(Boolean))].sort((x,y)=>+x.slice(1)-+y.slice(1));
+ const of=ch=>rows.filter(r=>r.ch===ch),bars=ch=>of(ch).filter(r=>r.step==='sing'&&r.sing).flatMap(r=>r.sing.bars||[]);
+ const M=[['시범',ch=>((of(ch).find(r=>r.pilot)||{}).pilot||'').split(',').filter(Boolean).map(x=>({words:'낱말',calm:'느린 호흡'}[x]||x)).join(' · ')],
+  ['새 말 스테이지(초)',ch=>{const g={};for(const r of of(ch))if(r.run==='quiet'&&r.step!=='ask')(g[r.rid]=g[r.rid]||[]).push(r);return sec(med(Object.values(g).filter(a=>a.some(r=>r.step==='result')&&!a.some(r=>r.quit)).map(a=>a.reduce((s,r)=>s+r.ms,0))))}],
+  ['낱말 익히기(초)',ch=>sec(med(of(ch).filter(r=>r.step==='words'&&!r.quit).map(r=>r.ms)))],
+  ['입 판(초)',ch=>{const m=med(of(ch).filter(r=>r.step==='sing'&&r.sing).map(r=>r.sing.secs));return m==null?'':m+''}],
+  ['입 판 말함',ch=>pct(bars(ch).filter(b=>b.type!=='echo'),b=>b.spoke||b.told===true||b.how==='asr')],
+  ['「아직이에요」',ch=>pct(bars(ch).filter(b=>b.told!=null),b=>b.told===false)],
+  ['도움 없는 마디 맞힘',ch=>pct(bars(ch).filter(b=>b.hint==null),b=>b.ok)],
+  ['말 잘림',ch=>pct(bars(ch).filter(b=>b.cut!=null),b=>b.cut)],
+  ['일찍 끝냄',ch=>pct(bars(ch),b=>b.early)],
+  ['반응(초)',ch=>sec(med(bars(ch).map(b=>b.rt)))],
+  ['쉼 카드 누름(초)',ch=>sec(med(of(ch).flatMap(r=>r.sing?r.sing.cardMs||[]:[])))],
+  ['스스로 확인 누름(초)',ch=>sec(med(of(ch).flatMap(r=>r.sing?r.sing.toldMs||[]:[])))],
+  ['입 판 고름',ch=>pct(of(ch).filter(r=>r.step==='result'&&r.run==='quiet'&&r.next),r=>r.next==='voice')],
+  ['그만하기',ch=>{const q=of(ch).filter(r=>r.quit);return q.length?q.length+' ('+[...new Set(q.map(r=>r.step))].join(' ')+')':''}],
+  ['낱말 뜻 첫 번',ch=>pct(of(ch).filter(r=>r.words).flatMap(r=>r.words.quiz.filter(q=>!q.again)),q=>q.ok)],
+  ['섞어 묻기 낱말',ch=>pct(of(ch).flatMap(r=>r.wq||[]),q=>q.ok)],
+  ['한 번 묻기',ch=>{const a=of(ch).filter(r=>r.ask).map(r=>r.ask.a),n={};for(const x of a)n[x]=(n[x]||0)+1;return Object.keys(n).map(k=>({fast:'빨라요',ok:'딱 좋아요',slow:'느려요',yes:'네',meh:'보통',no:'아니요'}[k]||k)+' '+n[k]).join(' · ')}]];
+ const T=M.map(([n,f])=>[n].concat(chs.map(f)));
+ const el=document.createElement('div');el.id='pLog';
+ el.innerHTML='<div class="pLogIn"><div class="pLogHd"><b>시범 기록</b><small>'+rows.length+'줄 · 이 폰 안에만</small></div><div class="pLogT"><table><tr><th></th>'+chs.map(c=>'<th>'+c.slice(1)+'장</th>').join('')+'</tr>'
+  +T.map(r=>'<tr>'+r.map((x,i)=>i?'<td>'+esc(x)+'</td>':'<th>'+esc(x)+'</th>').join('')+'</tr>').join('')+'</table>'+(chs.length?'':'<p>아직 기록이 없어요</p>')+'</div>'
+  +'<div class="pLogB"><button type="button" data-a="copy">표 복사</button><button type="button" data-a="clear">기록 지우기</button><button type="button" data-a="x">닫기</button></div></div>';
+ document.getElementById('app').append(el);
+ el.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='x')el.remove();
+  if(a==='copy'){const tsv=[[''].concat(chs)].concat(T).map(r=>r.join('\t')).join('\n')+'\n\n'+JSON.stringify(rows);(navigator.clipboard?navigator.clipboard.writeText(tsv):Promise.reject()).then(()=>{b.textContent='복사했어요'},()=>{b.textContent='복사 못 했어요'})}
+  if(a==='clear'&&b.dataset.ok){try{localStorage.removeItem(PLOG.k)}catch(e){}el.remove();pilotTable()}else if(a==='clear'){b.dataset.ok=1;b.textContent='한 번 더 누르면 지워요'}}}
+LIVE.pilotAsk=(q,a)=>{if(RUN)plog(RUN,'ask',0,{ask:{q,a}})};
 const pgNo=k=>{const c=chOf(k);return c?CH.filter(x=>x.vol===c.vol).flatMap(x=>x.ks).indexOf(k)+1:0};   /* 쪽 번호는 권마다 1부터 */
 const passed=k=>!!(fdays(k,'lt').length||fdays(k,'sc').length);                                  // 새 말 스테이지를 넘은 적 있음(「들림」 또는 「말함」)
 const failN=k=>num(ST.fails[k]);
@@ -814,7 +861,15 @@ const lastSeen=k=>Object.keys(ST.s[k].d).sort().pop()||ST.s[k].n;
 function mixPlan(c){const a=c.ks.slice(0,2),C=key=>({q:'core',key});
  const pre=CH.slice(0,CH.indexOf(c)).flatMap(x=>x.ks).filter(R.learned).sort((x,y)=>lastSeen(x)<lastSeen(y)?-1:lastSeen(x)>lastSeen(y)?1:0);
  const g=ST.again.find(k=>R.learned(k)&&!a.includes(k)&&!rightToday(k))||pre.find(k=>!rightToday(k))||null;
- return [g?C(g):{q:'pmean',key:a[1]},C(a[0]),C(a[1])]}
+ const p=[g?C(g):{q:'pmean',key:a[1]},C(a[0]),C(a[1])];
+ if(pilotOf(c).words&&LIVE.words){const wb=mixWord(a);if(wb)p.push(wb)}   /* 3장 시범(§A-7): 끝에 낱말 1마디 */
+ return p}
+/* 섞어 묻기 낱말 마디: 말1 · 말2 낱말 가운데 오늘 뜻 맞히기에서 처음에 틀린 것 → 없으면 말1 낱말 중 아무거나 · 보기 = 정답 + 오답2(표현 담당 자료) */
+function mixWord(a){const t=LIVE.today(),pool=a.flatMap(k=>LIVE.words(k,EX).map(w=>Object.assign({key:k},w))).filter(w=>w.audio);if(!pool.length)return null;
+ const miss=new Set(PLOG.get().rows.filter(r=>r.d===t&&r.step==='words'&&a.includes(r.key)&&r.words).flatMap(r=>r.words.quiz.filter(q=>!q.again&&!q.ok).map(q=>r.key+'|'+q.w)));
+ const m=pool.filter(w=>miss.has(w.key+'|'+w.jp)),f=pool.filter(w=>w.key===a[0]),w=(m.length?m:f.length?f:pool)[Math.floor(Math.random()*(m.length?m:f.length?f:pool).length)];
+ const no=LIVE.wordNo?LIVE.wordNo(w,pool.filter(x=>x.key===w.key&&x!==w).concat(pool.filter(x=>x.key!==w.key)).map(x=>x.ko)):(w.no&&w.no.length>=2?w.no:pool.filter(x=>x.ko!==w.ko).map(x=>x.ko)).slice(0,2);   /* 검수 12-19 #2: 낱말 익히기와 같은 보기 규칙 */
+ return {q:'word',key:w.key,w:w.i,jp:w.jp,rd:w.rd,ko:w.ko,audio:w.audio,wopts:[w.ko].concat(no)}}
 /* 장면 무대 조용한 쪽: 본무대 꼴 · 이 장의 말을 장면 순서대로 핵심 4마디(3개 장은 넷째 = 다시 들를 말 맨 앞 → 없으면 첫 말의 대답뜻) */
 function showPlan(c){const C=key=>({q:'core',key}),p=c.ks.slice(0,4).map(C);
  p.push({q:'say',part:'pa',key:c.ks[0]});return p}   /* 8차: 끝에 「내가 묻기」 한 마디(소리 내어 · 스스로 확인 · 점수에 안 셈) — 3개 장의 넷째 채움 마디 대신 */
@@ -850,20 +905,23 @@ function steps(run){
   const first=sc.ks[0]===key&&!R.learned(key);
   /* 1일차 「귀 재 보기」는 뺌(12-17 밤 리드 결정 · 기준점 없이 2일차 소리 점검이 첫 견줌). answer 의 mode 'ear' 는 ?only= 로만 돎 */
   if(!run.redo)a.push({mod:'story'});                                                       /* 이야기 한 토막(12-18 · 소개보다 먼저 · 다시 하는 판에는 없음) */
-  a.push({mod:'cut',mode:'cut',say:null,chips:['귀'],opt:()=>({sceneFirst:first,gate:!!run.gate,redo:!!run.redo,story:!!run.story})});          /* 오늘 말 소개: 매일(넘김 화면 없이 바로) · 장면 첫날은 장면 소개 한 줄이 더 붙음 */
+  const pw=!run.only&&pilotOf(key).words&&(ITEMS[key].w||[]).length>=2;   /* 3장 시범: 소개 뒤 · 연습 앞에 낱말 익히기 */
+  a.push({mod:'cut',mode:'cut',say:null,chips:['귀'],opt:()=>({sceneFirst:first,gate:!!run.gate,redo:!!run.redo,story:!!run.story,words:pw})});
+  if(pw)a.push({mod:'words',mode:'words',how:'words',say:null,chips:['귀']});          /* 오늘 말 소개: 매일(넘김 화면 없이 바로) · 장면 첫날은 장면 소개 한 줄이 더 붙음 */
   a.push({mod:'rally',mode:'practice',how:'rally',say:null,chips:['귀','손']});               /* 소개의 큰 단추가 곧 연습 시작(넘김 없음) */
   a.push({mod:'answer',mode:'main',how:'main',say:SAY_MAIN,chips:['귀','뜻'],opt:()=>({plan:mainPlan(key,false)})})}
  a.push({mod:'result'});return a}
 
 // ── 기록 규칙(DAY_RULES §2 · §3 · §4) ────────────────────────────
 const todayFlags=f=>new Set(ORDER.filter(k=>has(k,LIVE.today(),f)));
-const newRun=(kind,key,rs)=>({kind,key,restart:!!rs,rk:null,keys:[],first:[],spk:[],pending:[],taps:0,tapsOf:0,hit:0,reps:0,regrab:new Set(),
+const newRun=(kind,key,rs)=>({kind,key,restart:!!rs,rid:Date.now(),rk:null,keys:[],first:[],spk:[],pending:[],taps:0,tapsOf:0,hit:0,reps:0,regrab:new Set(),
  deep0:new Set(R.canSay()),lt0:todayFlags('lt'),sp0:new Set(ORDER.filter(k=>R.spoken(k))),snap0:snap(),again:null,game:{},sayAlong:0,pass:true,said:null,done:false,
  dayType:rs?'restart':key&&sceneOf(key).ks[0]===key&&!R.learned(key)?'first':'normal'});
 const cnt=a=>({n:a.filter(f=>f.ok&&f.firstTry!==false).length,of:a.filter(f=>f.firstTry!==false).length});
 function record(run,mode,r){
  const t=LIVE.today(),d=dayRec();
  for(const f of r.first||[]){if(!f||!ITEMS[f.key])continue;
+  if(f.kind==='word'){(run.wq=run.wq||[]).push(f);continue}   /* 3장 시범 섞어 묻기 낱말 마디: 점 · 도장 · 뜻 확인에 안 셈 */
   if(f.kind==='speak'){run.spk.push(f);if(run.kind==='voice'||run.kind==='showv')run.pending.push(f);if(!run.keys.includes(f.key))run.keys.push(f.key);continue}
   if(f.kind!=='listen'){mark(f.key,f.kind,f.ok,f.firstTry);continue}
   if(mode==='ear')continue;                                             // 귀 재 보기는 도장 · 칸에 안 들어감(값만 기준점으로)
@@ -947,7 +1005,7 @@ function summary(run){
   skills:key?R.skills(key):{listen:0,speak:0,read:0,write:0},tomorrow,note,
   /* 3차: 게임이 준 값을 그대로 실음(저장 칸에는 안 씀) */
   myBuf:g.myBuf||null,myRec:g.myRec||null,asked:!!g.asked,spokeOk:g.spokeOk,sayAlong:run.sayAlong||0,redo,
-  canVoice,hasNext:!!nextNode(),btns:stageBtns(run,canVoice),lines:stageLines(run)}}
+  canVoice,hasNext:!!nextNode(),btns:stageBtns(run,canVoice),lines:stageLines(run),pilotAsk:run.pq||null}}
 /* 결과 단추(12-18 · STAGE_RULES §1 · §2): 통과 → 큰 「이어서 말하기」 · 작은 「다음 스테이지」 / 입 판 뒤 → 큰 「다음 스테이지」
    못 넘음 → 큰 「이 말 한 번 더」 · 작은 「오늘은 여기까지」 / 두 번째 못 넘음 → 큰 「다음 스테이지」(막지 않음)
    권하는 쉼(그날 새 말 6개째 · 그 뒤 3개마다): 큰 「오늘은 여기까지」 · 작은 「더 할래요」(입 판이 남았으면 입 판은 그대로 큰 단추) */
@@ -956,7 +1014,7 @@ function stageBtns(run,canVoice){const quiet=run.kind==='quiet',k=run.key,nx=!!n
  const more=lab=>nx?{id:'more',label:lab}:{id:'home',label:'홈으로'},home={id:'home',label:'오늘은 여기까지'};
  let a;
  if(quiet&&!run.restart&&k&&!passed(k))a=failN(k)>=2?[Object.assign(more('다음 스테이지'),{main:true}),home]:[{id:'again',label:'이 말 한 번 더',sub:'2분',main:true},home];
- else if(quiet&&canVoice)a=rest?[{id:'voice',label:'이어서 말하기',sub:'1분',main:true},home,more('더 할래요')]:[{id:'voice',label:'이어서 말하기',sub:'1분',main:true},more('다음 스테이지')];   /* 8차: 입 판이 남은 쉼 날에도 작은 「더 할래요」 */
+ else if(quiet&&canVoice){const vs=pilotOf(k).calm?'1분 30초':'1분';a=rest?[{id:'voice',label:'이어서 말하기',sub:vs,main:true},home,more('더 할래요')]:[{id:'voice',label:'이어서 말하기',sub:vs,main:true},more('다음 스테이지')]}   /* 8차: 입 판이 남은 쉼 날에도 작은 「더 할래요」 */
  else a=rest?[Object.assign({},home,{main:true}),more('더 할래요')]:[Object.assign(more('다음 스테이지'),{main:true}),home];
  return a.filter((x,i)=>a.findIndex(y=>y.id===x.id)===i)}
 /* 결과 한두 줄(작게): 통과한 새 말 = 「내 책 n쪽」 + 뒤 한 줄 · 권하는 쉼 = 내일 예고 */
@@ -987,20 +1045,24 @@ async function runRound(kind,key,gate,from,ch,rs){   /* from = 박 맞추기에�
  for(let i=0;i<list.length;i++){const s=list[i];
   if(s.mod==='result')return finishRound(run);
   if(s.mod==='mixEnd')return endMix(run);
-  if(s.mod==='story'){if(from)continue;const r=await storyPages(key,run);if(r==='x')return home();continue}   /* 이야기 한 토막: 간지 앞(간지와 겹치지 않음) */
-  const x=s.opt?s.opt():{},k=x.key!==undefined?x.key:key,sc=k?sceneOf(k):null;
+  if(s.mod==='story'){if(from)continue;const t0=performance.now(),r=await storyPages(key,run);plog(run,'story',performance.now()-t0,r==='x'?{quit:true}:null);if(r==='x')return home();continue}   /* 이야기 한 토막: 간지 앞(간지와 겹치지 않음) */
+  const x=s.opt?s.opt():{},k=x.key!==undefined?x.key:key,sc=k?sceneOf(k):null,gt0=performance.now();
+  /* 3장 시범: 판마다 opts.pilot={words,calm} · 다시 시작 판(쉰 날) · 소리 점검 · 다 깬 뒤 확인은 장을 가리지 않으므로 끔 */
+  x.pilot=run.restart||kind==='review'||(s.mode==='check'&&!s.rec)?{}:pilotOf(k||run.ch);
   /* 간지(5차): 단계 사이마다 멈춤 → 「시작」 → 시작 신호. 홈의 큰 단추로 막 들어온 첫 단계는 설명을 끈 사람에겐 간지 없이 신호만(이야기 토막은 셈에 안 넣음) */
   if(from){if(s.mode!==from)continue;from=null;await passBack();await cue()}
   else if(s.mod==='cut'){if(x.gate&&!AUTO&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))x.gate=false}   /* 이미 누른 적이 있으면(이야기 단추) 보라 ▶ 가림막 없이 바로 소리 · 8차: 새 말 소개 앞에는 간지 · 시작 신호 없음(이야기 · 점검 끝 한 장 다음 바로 · 소개 단추가 곧 시작) */
-  else{if(shown>0||kind==='voice'||kind==='showv'||run.gate||helpOn()){if(await gatePage(s,run,prevLine,k,x)==='x')return home();if(x.gate&&!AUTO)x.gate=false}   /* 맨 처음: 「시작」을 눌렀으니 보라 ▶ 는 건너뜀(자동 넘김일 때만 ▶ 가 남음 — 소리 장치는 눌러야 깨어남) */
-   await cue()}
+  else{if(shown>0||kind==='voice'||kind==='showv'||run.gate||helpOn()){if(await gatePage(s,run,prevLine,k,x)==='x'){plog(run,'gate',performance.now()-gt0,{gate:s.gate||s.mode,quit:true});return home()}if(x.gate&&!AUTO)x.gate=false}   /* 맨 처음: 「시작」을 눌렀으니 보라 ▶ 는 건너뜀(자동 넘김일 때만 ▶ 가 남음 — 소리 장치는 눌러야 깨어남) */
+   await cue();plog(run,'gate',performance.now()-gt0,{gate:s.gate||s.mode})}
   shown++;
   const o=Object.assign({key:k,item:k?ITEMS[k]:null,sent:k?sent(k):null,mode:s.mode,prev:[],day:R.day()},x);
-  const r=await runMod(s.mod,o,{scene:sc?sc.name:run.ch?run.ch.name:'다시 들를 말',i:plays.indexOf(s),n:plays.length});
+  const mt0=performance.now(),r=await runMod(s.mod,o,{scene:sc?sc.name:run.ch?run.ch.name:'다시 들를 말',i:plays.indexOf(s),n:plays.length});
+  {const st=s.mod==='answer'?s.rec||s.mode:s.mod,ex=r===null?{quit:true}:{};if(r&&r.words)ex.words=r.words;if(r&&r.pace)ex.sing=r.pace;if(r&&s.rec==='mix'){const w=(r.first||[]).filter(f=>f.kind==='word');if(w.length)ex.wq=w.map(f=>({w:f.w,ok:f.ok}))}plog(run,st,performance.now()-mt0,ex)}
   if(r===null)return home();
   record(run,s.rec||s.mode,r);
-  prevLine=s.mode==='cut'?'새 말을 들어 봤어요':s.mod==='rally'?'박에 맞춰 '+(r.taps||0)+'번 쳤어요':'';
+  prevLine=s.mode==='cut'?'새 말을 들어 봤어요':s.mod==='words'?'낱말 셋을 익혔어요':s.mod==='rally'?'박에 맞춰 '+(r.taps||0)+'번 쳤어요':'';
   run.taps+=r.taps||0;run.reps+=r.reps||0;d.taps=(d.taps||0)+(r.taps||0);d.reps=(d.reps||0)+(r.reps||0);
+  if(s.mod==='words')run.didWords=true;
   if(s.mod==='rally'){run.tapsOf+=r.of||r.tapsOf||0;run.hit+=r.hit||0;run.sayAlong+=r.sayAlong||0}
   if(r.meWave&&r.meWave.length){run.meWave=r.meWave;run.meKind=r.meKind||(s.mod==='sing'?'voice':'tap')}
   if(s.mod==='sing'){VOICE.keep(r.myRec,r.askRec);run.game=r;run.pass=r.final&&r.final.of?r.final.n*4>=r.final.of*3:typeof r.firstN==='number'?(r.firstN+(r.caught||0))*4>=(r.of||4)*3:r.ok!==false}
@@ -1025,11 +1087,15 @@ async function finishRound(run){
  if((kind==='voice'||kind==='showv')&&typeof run.game.said==='string')commitSpeak(run,run.game.said);          // 게임이 이미 물어봤으면 그 답으로 먼저 기록
  {const wk=run.restart?run.rk:key,won=!wk?false:kind==='quiet'?!run.restart&&has(wk,t,'lt')&&!run.lt0.has(wk):false;
   if(won)await learned(run.redo?'아까 놓친 말, 이번엔 들렸어요':WON[ORDER.filter(passed).length%WON.length],sent(wk))}
- let out={};
+ /* 3장 시범 한 번 묻기(§C-2): 시범이 켜진 장의 결과에서만 · 종류마다 처음 3번 */
+ {const pl=pilotOf(key?chOf(key):run.ch),q=kind==='quiet'&&!run.restart&&pl.words&&run.didWords?'words':kind==='voice'&&!run.restart&&pl.calm?'pace':null;
+  if(q){const v=PLOG.get();if((v.askN[q]||0)<3){v.askN[q]=(v.askN[q]||0)+1;PLOG.put(v);run.pq=q}}}
+ const rt0=performance.now();let out={};
  if(kind==='show'||kind==='showv')out=await chapterCard(run);
  else{const card=makeCard(run);$('rBody').innerHTML='';$('rBtns').innerHTML='';show('result');
   try{out=await MODS.result.run(card,summary(run))||{}}catch(e){console.error('[result]',e)}
   card.commit(out.how||out.said)}
+ plog(run,'result',performance.now()-rt0,{next:out.next||null});
  if(kind==='voice'){if(run.restart)d.rv=1;else if(key)(d.v=d.v||{})[key]=1;save()}
  if(kind==='showv'&&ST.nodes[run.ch.id+'.show']){ST.nodes[run.ch.id+'.show'].v=1;save()}
  const vk=run.restart?run.rk:key;
@@ -1048,7 +1114,7 @@ async function endMix(run){
  if(run.kind==='review')d.chk=1;
  d.act=1;save();
  const go=run.kind==='mix'&&nextNode();
- await passShow('<span class="pIcon v">'+STATE.listen.icon+'</span>','아직 기억하는 말 <b>'+c.n+'/'+c.of+'</b>',go?'눌러서 다음 스테이지':'눌러서 홈으로',AUTO?300:0,'hold');
+ await passShow('<span class="pIcon v">'+STATE.listen.icon+'</span>','아직 기억하는 말 <b>'+c.n+'/'+c.of+'</b>'+(run.wq&&run.wq.length?' · 낱말 <b>'+run.wq.filter(f=>f.ok).length+'/'+run.wq.length+'</b>':''),go?'눌러서 다음 스테이지':'눌러서 홈으로',AUTO?300:0,'hold');
  return go?goNode(go):home()}
 // 칸 하나 시작: 새 말 = 조용한 판 · 섞어 묻기 · 장면 무대 / 다 깼으면 다시 들를 말(있을 때)
 function goNode(nd){
@@ -1072,14 +1138,14 @@ LIVE.openFeel=()=>{LEAVING=true;homeStop();
 // 혼자 돌려 보기(?only=) — 기록하지 않음.  &key=<문장 열쇠> 로 문장을 고를 수 있음
 const ONLY=Q.get('only');
 async function runOnly(){
- const qk=Q.get('key'),key=qk&&ITEMS[qk]?qk:plan().key||ORDER[0],mode=Q.get('mode')||{rally:'practice',answer:'main',sing:'voice',cut:'cut'}[ONLY]||'';let r;
+ const qk=Q.get('key'),key=qk&&ITEMS[qk]?qk:plan().key||ORDER[0],mode=Q.get('mode')||{rally:'practice',answer:'main',sing:'voice',cut:'cut',words:'words'}[ONLY]||'';let r;
  if(ONLY==='result'){const run=newRun(mode==='voice'?'voice':'quiet',key);run.keys=[key];run.first=[{key,kind:'listen',ok:true,firstTry:true,q:'core',mode:'main'}];run.taps=12;run.reps=3;
   const card=makeCard(run);card.commit=()=>summary(run);$('rBody').innerHTML='';show('result');r=await MODS.result.run(card,summary(run))}
  else{const sc=sceneOf(key),C=k=>({q:'core',key:k});
   const x=ONLY==='sing'?singPlan(key,false):ONLY!=='answer'?{}:mode==='ear'?{plan:sc.ks.slice(0,3).map(C)}
    :mode==='check'?(checkPlan()||{plan:[C(key),{q:'amean',key},{q:'chunk',key,part:'p'}]}):{plan:mainPlan(key,!!Q.get('restart')&&learnedBefore().length>0)};
   if(x.plan&&!x.prev)x.prev=uniq(x.plan.map(p=>p.key));
-  r=await runMod(ONLY,Object.assign({key,item:ITEMS[key],sent:sent(key),mode,prev:[],day:R.day()},x),{scene:(ITEMS[Q.get('rk')]?sceneOf(Q.get('rk')):sc).name,i:0,n:1})}
+  r=await runMod(ONLY,Object.assign({key,item:ITEMS[key],sent:sent(key),mode,prev:[],day:R.day(),pilot:pilotOf(key)},x),{scene:(ITEMS[Q.get('rk')]?sceneOf(Q.get('rk')):sc).name,i:0,n:1})}
  LIVE.last=r;console.log('[only='+ONLY+']',JSON.stringify(r));home()}
 
 // ── 이야기 · 장 카드 · 장 끝 축하 · 레벨업 · 내 책 · 지도(12-18 · STAGE_RULES §4-4 · §5 · §9) ─────────────
@@ -1137,7 +1203,7 @@ async function chapterCard(run){
  body.onclick=e=>{const r=e.target.closest('.chRow');if(!r)return;const x=sent(r.dataset.k);plPlay([{id:x.pa.audio,el:r.querySelector('.chPa')},{id:x.me.audio,el:r.querySelector('.chMe')}])};
  setTimeout(()=>{const e=body.querySelector('.chSeal');if(e){e.classList.add('hit');sfx('stamp')}},350);
  const more=lab=>nx?{id:'more',label:lab}:{id:'home',label:'홈으로'};
- const list=quiet?[{id:'showv',label:'이어서 주고받기',sub:'1분',main:true},more('다음 스테이지')]:[Object.assign(more('다음 스테이지'),{main:true}),{id:'home',label:'오늘은 여기까지'}];
+ const list=quiet?[{id:'showv',label:'이어서 주고받기',sub:pilotOf(c).calm?'1분 30초':'1분',main:true},more('다음 스테이지')]:[Object.assign(more('다음 스테이지'),{main:true}),{id:'home',label:'오늘은 여기까지'}];
  btns.className='rBtns rxCol';const next=await card.buttons(list.filter((x,i)=>list.findIndex(y=>y.id===x.id)===i));body.onclick=null;plStop();
  return {next}}
 // 결과 뒤 한 화면: 장 끝 축하(장면 무대를 처음 한 장) · 레벨업(§4-4 · 한 번에 여러 단계를 넘어도 한 번) — 겹치면 한 화면
@@ -1323,7 +1389,8 @@ function home(){
  /* 다 깬 뒤 볼 말이 0 이면 큰 단추 대신 한 줄(§6) */
  const rk=mode==='end'?reviewKeys().length:1,end=!ONLY&&mode==='end'&&!rk;$('hGo').hidden=end;$('hEnd').hidden=!end;
  if(end){$('hEndT').textContent='오늘 확인 끝';$('hEndS').textContent='내일 다시 들를 말 '+dueNext()+'개';$('hEndMore').hidden=true}
- $('hGo').innerHTML=ONLY?'▶ 「'+esc(ONLY)+'」 판만 돌리기':mode==='re'?'▶ 배운 말부터 <small>2분</small>':cp?'▶ '+(lastAct()===LIVE.dateOf(-1)?'어제':'지난')+' 말 '+barsSec(cp.plan.length)+' 확인부터':mode==='mix'?'▶ 섞어 묻기 <small>30초</small>':mode==='show'?'▶ 장면 무대 <small>1분</small>':mode==='end'?'▶ 다시 들를 말 '+Math.min(3,rk)+'개 <small>30초</small>':p.redo?'▶ 이 말 한 번 더 <small>2분</small>':'▶ 시작 <small>2분</small>';
+ const mins=key&&ITEMS[key]&&pilotOf(key).words&&(ITEMS[key].w||[]).length>=2?'3분':'2분';   /* 검수 12-19 #6: 3장 시범(낱말 익히기가 끼는 판)은 3분 */
+ $('hGo').innerHTML=ONLY?'▶ 「'+esc(ONLY)+'」 판만 돌리기':mode==='re'?'▶ 배운 말부터 <small>2분</small>':cp?'▶ '+(lastAct()===LIVE.dateOf(-1)?'어제':'지난')+' 말 '+barsSec(cp.plan.length)+' 확인부터':mode==='mix'?'▶ 섞어 묻기 <small>30초</small>':mode==='show'?'▶ 장면 무대 <small>1분</small>':mode==='end'?'▶ 다시 들를 말 '+Math.min(3,rk)+'개 <small>30초</small>':p.redo?'▶ 이 말 한 번 더 <small>'+mins+'</small>':'▶ 시작 <small>'+mins+'</small>';
  show('home');fitHero();stripFade();homeWave.redraw()}
 LIVE.home=home;
 
@@ -1364,6 +1431,7 @@ LIVE.boot=async function(){
   VOICE.init();buildMap();if(ST.lvSeen==null){ST.lvSeen=R.level();ST.lvSnap=rankSnap();save()}}   /* 옛 기록: 지금 점으로 센 레벨을 조용히 넣음(레벨업 화면 안 띄움 · §6) */
  catch(e){if(LEAVING)return;console.error(e);$('hKo').textContent='자료를 못 받았어요. 다시 열어 주세요.';show('home');return}
  home();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitHero();if(homeWave)homeWave.redraw()});
+ if(Q.get('pilotlog'))pilotTable();
  document.body.dataset.ready=1;
  if(backGo())return;
  if(!ONLY&&!Q.get('home')&&!LIVE.seen('intro')&&!Object.keys(ST.days).length&&!Object.keys(ST.s).length){const k=plan().key;if(k)runRound('quiet',k,true)}};

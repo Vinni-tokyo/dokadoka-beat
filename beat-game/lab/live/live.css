@@ -659,3 +659,13 @@ canvas.wave{display:block;width:100%}
 .lvBody>:first-child{margin-top:auto}
 .lvBody>:last-child{margin-bottom:auto}
 .stBody{justify-content:flex-start}.stBody>:first-child{margin-top:auto}.stBody>:last-child{margin-bottom:auto}
+/* 3장 시범 기록 표(?pilotlog=1 · 홈 위 덮개 · 표는 안에서만 옆으로 밀림) */
+#pLog{position:fixed;inset:0;z-index:60;background:#0b0b10f2;display:flex;padding:16px;font-family:var(--ff)}
+.pLogIn{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.pLogHd{display:flex;align-items:baseline;gap:8px}.pLogHd b{font-size:20px}.pLogHd small{color:var(--sub);font-size:13px}
+.pLogT{flex:1;min-height:0;overflow:auto;border-radius:12px;background:var(--sf)}
+.pLogT table{border-collapse:collapse;font-size:13px;white-space:nowrap}
+.pLogT th,.pLogT td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+.pLogT th{color:var(--sub);font-weight:600;position:sticky;left:0;background:var(--sf)}
+.pLogT p{padding:16px;color:var(--sub)}
+.pLogB{display:flex;gap:8px}.pLogB button{flex:1;min-width:0;height:48px;border-radius:24px;background:var(--sf2);color:var(--txt);font:700 14px var(--ff)}

@@ -19,7 +19,9 @@
    돌려주는 값: {ok, first:[], taps(받아 친 수 · 한 음에 한 번만 친 것), hit(±120ms 안), of(칠 음 수), reps(원어민 소리 마디 수), beats, sayAlong(한 점이라도 받아 친 마디 수 = 상대 말 + 내 대답 · 마이크는 안 씀), sayPa(그 가운데 상대 말 마디 수), again(한 번 더 했나), meWave:null} */
 (function(){'use strict';
 const PRE=.12,NEAR=LIVE.JUDGE.near,LAT=LIVE.lat,esc=LIVE.esc,Q=new URLSearchParams(location.search);
-if(!document.getElementById('ryCss')){const l=document.createElement('link');l.id='ryCss';l.rel='stylesheet';l.href='g_rally.css?v=51';document.head.append(l)}
+// 박에 묶인 움직임(12-19): 고리 계단 80ms(박 순간부터 12ms 안에 다음 크기 + 4px 더 안쪽 → 나머지 동안 바깥으로 되돌아 멈춤 = 박에 「탁」 닿음) · 계단 폭 14px · 계단별 진하기(남은 계단 0~4) · 박 튕김 120ms
+const RING_MS=.08,RING_W=14,RING_OP=[1,.9,.75,.6,.45],BOUNCE_S=.12,snap=e=>e<.15?e/.15*1.28:1+.28*(1-(e-.15)/.85)**2;
+if(!document.getElementById('ryCss')){const l=document.createElement('link');l.id='ryCss';l.rel='stylesheet';l.href='g_rally.css?v=52';document.head.append(l)}
 const dat=()=>LIVE.dat();   /* 박 표: 1권 duo_n5_g2.dat + 2권 duo_n4.json 을 열쇠로 합친 것(core) */
 
 // 그 마디에서 칠 음(곡 초 · 마디 시작부터)
@@ -158,10 +160,12 @@ LIVE.reg('rally',{async run(stage,o){
  const setCombo=v=>{combo=v;comboEl.textContent=v>=3?'이어 '+v:''};
  const say1=(t,sec)=>{paint(t);hintT=performance.now()+sec*1000};       // 띠 오른쪽 작은 글에 잠깐
  const POP={perfect:'딱!',good:'좋아',near:'아슬'};
- function feel(n,k,slow){                                               // 손맛(UX_SPEC §4-1): 박 점 눌림 · 터지는 고리 · 판정 글은 친 박 점 바로 위
-  const el=n.el;if(!el)return;el.classList.add('ok',k);
-  const sq=k==='perfect'?[1,.86,1.12,1]:k==='good'?[1,.9,1.06,1]:[1,.96,1];
-  el.querySelector('b').animate(sq.map(v=>({transform:'scale('+v+')'})),{duration:k==='perfect'?240:200,easing:'ease-out'});
+ const vib=ms=>{try{if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate(ms)}catch(e){}};
+ function feel(n,k,slow){                                               // 손맛(12-19 사용자 「탕탕 튕기는 느낌 · 손맛」): 친 점이 눌렸다 튀어 오름(.8 → 1.3 → 1 · 160ms) + 연두 번쩍 한 번 · 딱! 은 둘레 고리가 퍼지며 사라짐 · 진동 딱 18ms · 좋아 · 아슬 10ms
+  vib(k==='perfect'?18:10);
+  const el=n.el;if(!el)return;el.classList.add('ok',k);const bd=el.querySelector('b');
+  bd.animate([{transform:'scale(.8)'},{transform:'scale(1.3)',offset:.4,easing:'ease-out'},{transform:'scale(1)'}],{duration:160,easing:'ease-out'});
+  bd.animate([{boxShadow:'0 0 0 6px #c8ff3ee6,0 0 24px 10px #c8ff3e99',filter:'brightness(1.5)'},{boxShadow:'0 0 0 0 #c8ff3e00,0 0 0 0 #c8ff3e00',filter:'brightness(1)'}],{duration:200,easing:'ease-out'});
   if(k==='perfect'){const u=document.createElement('u');el.append(u);u.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:.9},{transform:'translate(-50%,-50%) scale(2.2)',opacity:0}],{duration:180,easing:'ease-out'}).onfinish=()=>u.remove();
    say.animate([{transform:'none'},{transform:'translateY(2px)'},{transform:'none'}],{duration:90})}
   const p=document.createElement('em');p.className='ryPop '+k;p.textContent=slow?'천천히!':POP[k];el.append(p);const top=k==='perfect'?1.25:k==='good'?1.12:1;
@@ -185,19 +189,21 @@ LIVE.reg('rally',{async run(stage,o){
   tapsAll++;
   let k=LIVE.judge(dt);if(quick){n.multi=true;if(k==='perfect')k='good'}
   n.k=k;n.dt=dt;n.raw=ev.raw;n.bias=dt+LIVE.lat.offset();
+  if(!(n.el&&n.el.isConnected)){const g=segs.find(x=>x.notes&&x.notes.includes(n));if(g&&g!==laneSeg)buildLane(g)}   /* 다음 마디 첫 음을 박 줄이 바뀌기 전에(일찍) 쳐도 그 점이 바로 반응하게 */
   stage.sfx(k==='perfect'?'perfect':'hit');edge(k==='perfect'?1:.7);feel(n,k,quick);
   if(!n.tut)setCombo(quick?0:combo+1)},{wave:false});   // 물결은 원어민 소리만(탭 자국을 물결에 안 그림)
 
  // ── 그림(귀에 들리는 시계를 읽기만 함) ──
  let off=null;
  const clock=()=>{const p=performance.now()/1000,a=hnow();if(off===null||Math.abs(a-p-off)>.05)off=a-p;else off+=(a-p-off)*.1;return p+off};
- let laneSeg=null,curCk=-9,glowOff=0,ringEl=null,tkNow=-1,tks=[],laneW=0;
+ let laneSeg=null,curCk=-9,glowOff=0,trkEl=null,rgOn=new Set(),bpV=1,tkNow=-1,tks=[],laneW=0;
  const X=pos=>((pos+.5)/NS*100).toFixed(2)+'%';
  function buildLane(h){                                                  // 박 줄 = 한 마디(8분 여덟 칸): 칠 음은 큰 점 · 그 밖의 박은 작은 점 · 아래에 덩어리 읽기
-  laneSeg=h;lane.textContent='';ringEl=null;tkNow=-1;tks=[];if(!h)return;
+  laneSeg=h;lane.textContent='';trkEl=null;tkNow=-1;tks=[];if(!h)return;
   const trk=document.createElement('div'),lb=document.createElement('div');trk.className='ryTrk';lb.className='ryLbls';lane.append(trk,lb);
   for(let b=0;b<NS/2;b++)if(!h.notes.some(n=>Math.abs(n.pos-b*2)<NS/8)){   /* 큰 점과 닿는 작은 박 점은 안 그림 */const t=document.createElement('span');t.className='ryTk';t.dataset.b=b;t.style.left=X(b*2);trk.append(t);tks.push(t)}
-  for(const n of h.notes){const el=document.createElement('span');el.className='ryN'+(n.k&&n.k!=='miss'?' ok '+n.k:'');el.style.left=X(n.pos);el.innerHTML='<i></i><b></b>';trk.append(el);n.el=el;n.ring=el.firstChild}
+  for(const n of h.notes){const el=document.createElement('span');el.className='ryN'+(n.k&&n.k!=='miss'?' ok '+n.k:n.sunk?' miss':'');el.style.left=X(n.pos);el.innerHTML='<b></b>';trk.append(el);n.el=el}
+  trkEl=trk;
   const grp=(txt,a,b,rest)=>{const g=document.createElement('div');g.className='ryLbl'+(rest?' rest':'');g.style.flexGrow=b-a;g.textContent=txt;lb.append(g)};
   const w=h.who==='pa'?'pa':'me',vc=P.ns?Math.min(NS,Math.ceil(P[w].len/(B/2))):8,sx=w==='pa'?paSl:meSl,sl=sx||[0],kcs=LIVE.koChunks?LIVE.koChunks(o.key,w):[];sl.forEach((a,i)=>{const c=s[w].chunks[i];grp(sx?c.sound||kcs[i]||c.ko:s[w].sound||(w==='pa'?koPa:koMe),a,i+1<sl.length?sl[i+1]:vc)});if(vc<NS)grp('',vc,NS,true);
   for(const g of lb.children)if(g.scrollWidth>g.clientWidth+1)g.classList.add('sm');laneW=trk.clientWidth}
@@ -221,9 +227,10 @@ LIVE.reg('rally',{async run(stage,o){
   if(seg.who==='pa'||seg.who==='me')stage.wave.native(vw[seg.who],seg.a-PRE-sh);else stage.wave.clear();
   if(view==='hit'||seg.who==='end'){stage.glow(null);glowOff=0}else{stage.glow('native');glowOff=seg.a+seg.vend}}   // 창 둘레: 원어민 소리가 나는 동안 보라 · 내 차례 연두
  let shown=null,done=false;
+ const r0=(a,pos)=>a+(Math.ceil(pos-1e-6)-4)*B/2;                         // 고리가 나타나는 8분 박 = 음 앞 네 번째 8분 박(16분 음이면 그 뒤 8분 박에서 셈)
  const vb=(g,i)=>g.kind==='listen'||(i&&segs[i-1].kind!=='listen')?g.a:g.a-B;   // 듣기 → 치기로 바뀌는 화면은 첫 박 1박 앞에서 켜짐
  // 다시 시작(멈췄다 이어 하기 · 따라 쳐 보기 다시): 그 칸부터 뒤를 새 시각으로 옮기고 그 칸들의 판정을 비움
- function retime(g,na){const d=na-g.a;for(const x of segs.slice(segs.indexOf(g))){x.a+=d;x.fed=x.swept=false;for(const n of x.notes||[]){n.T+=d;n.k=n.dt=null;n.end=n.multi=false;n.el=n.ring=null}}
+ function retime(g,na){const d=na-g.a;for(const x of segs.slice(segs.indexOf(g))){x.a+=d;x.fed=x.swept=false;for(const n of x.notes||[]){n.T+=d;n.R0+=d;n.k=n.dt=null;n.end=n.multi=n.sunk=false;n.el=null}}
   setWin();shown=null;buildLane(null);setCombo(0);lead=g}
  let mvT=0,errN=0,lead=null;
  function frame(){
@@ -233,15 +240,16 @@ LIVE.reg('rally',{async run(stage,o){
  function step(){
   {const pz=!!stage.paused;if(pz!==held)(pz?hold:unhold)()}      /* 뼈대의 멈춤 길(stage.paused) — onPause/onResume 가 먼저 부르지만 없는 뼈대에서도 돌게 한 번 더 살핌 */
   if(held||!segs.length)return;
-  const now=clock()+.008;
+  const now=clock()+.008;R.fnow=now;                                       /* 시험: 이 프레임이 그린 시각 */
   let si=0;while(si+1<segs.length&&now>=vb(segs[si+1],si+1))si++;
   if(lead){const li=segs.indexOf(lead);if(li>si)si=li;else lead=null}                          /* 다시 시작한 마디는 첫 박을 기다리는 동안에도 그 마디 화면 */
   const seg=segs[si];if(seg!==shown){shown=seg;show(seg)}
   if(hintT&&performance.now()>hintT){hintT=0;paint(stS)}
   if(glowOff&&now>glowOff){glowOff=0;stage.glow(null)}
   for(const n of live){if(n.end)continue;if(now-n.T<=n.wr)continue;
-   n.end=true;if(!n.k){n.k='miss';if(n.el)n.el.classList.add('miss');if(!n.tut)setCombo(0)}
+   n.end=true;if(!n.k){n.k='miss';n.sinkT=n.R0+Math.ceil((n.T+n.wr-n.R0)/(B/2)+1e-6)*B/2;if(!n.tut)setCombo(0)}   /* 놓침이 보이는 것은 창이 닫힌 뒤 첫 8분 박(박 아닌 곳에 움직임 없음) */
   }
+  for(const n of live)if(n.k==='miss'&&!n.sunk&&now>=n.sinkT){n.sunk=true;if(n.el)n.el.classList.add('miss')}
   for(const g of segs)if(g.notes&&g.notes.length&&!g.fed&&now>g.notes[g.notes.length-1].T+NEAR+.02){g.fed=true;feed(g)}   // 쏠림 표본은 마디가 끝날 때 한꺼번에
   // 박 줄: 듣는 동안은 다음에 칠 마디를 회색으로 미리 · 앞 마디의 마지막 음이 끝난 뒤(늦어도 새 마디 0.1박 앞)에 갈아 끼움
   let want=view==='hit'?seg:null;for(let j=si+1;!want&&j<segs.length;j++)if(segs[j].kind!=='listen')want=segs[j];
@@ -250,19 +258,27 @@ LIVE.reg('rally',{async run(stage,o){
   if(seg.kind==='hit'&&seg.who==='me'&&!seg.swept&&seg.notes.every(n=>n.end)){seg.swept=true;             // 한 마디를 다 받음 → 내 대답 줄의 연두 막대가 한 번 훑음
    if(seg.notes.every(n=>n.k==='perfect'||n.k==='good'))for(const r of rows)r.animate([{boxShadow:'inset 4px 0 0 #fff'},{boxShadow:'inset 4px 0 0 #c8ff3e'}],{duration:240})}
   if(!reminded&&tapsAll===0&&notes.length>1&&notes[1].k==='miss'&&notes[0].k==='miss'){reminded=true;say1('화면을 톡',2.4);guide.textContent='연두 고리가 닫힐 때 화면 어디든 톡'}
-  // 고리는 다음에 칠 음 하나에만(1박 앞부터 96 → 36 으로 곧게). 다음 마디 첫 음이면 같은 자리 점에 그림
-  let nx=null;if(view==='hit')for(const n of live)if(!n.k&&n.T-now<=B&&(!nx||n.T<nx.T))nx=n;
-  let rg=nx?nx.ring&&nx.ring.isConnected?nx.ring:laneSeg&&(laneSeg.notes.find(m=>m.pos===nx.pos)||{}).ring:null;
-  if(rg!==ringEl){if(ringEl)ringEl.style.opacity='0';ringEl=rg||null}
-  let rad=0;if(rg){const c=Math.max(0,(nx.T-now)/B);rg.style.opacity=String(1-c*.65);rg.style.width=rg.style.height=(36+c*60).toFixed(1)+'px';rad=18+c*30}
-  for(const t of tks)t.style.visibility=rad&&Math.abs(t.dataset.b*2-nx.pos)/NS*laneW<rad+8?'hidden':'';   /* 고리와 겹치는 작은 박 점은 숨김 */
+  // 고리(12-19 · 박에 묶음): 음마다 따로 · 2박 앞 8분 박에 크게 나타나 8분 박마다 한 계단씩 「탁」(80ms 안쪽으로 튕기며 줄고 멈춤) · 마지막 계단 = 음의 순간에 점 크기.
+  //  계단 = 박 격자(R0 + j·8분) 넷 + 음 시각(16분 음이면 마지막만 반 칸) — 음이 반 박 간격으로 붙어도 고리마다 같은 크기 · 같은 계단
+  const D=root.classList.contains('ns16')?28:36,on=new Set(),rgx=[];
+  if(trkEl)for(const n of live){if(n.k&&!(n.k==='miss'&&!n.sunk)||now<n.R0)continue;
+   const j=now>=n.T?4:Math.min(3,Math.floor((now-n.R0)/(B/2))),ts=j<4?n.R0+j*B/2:n.T,e=Math.min(1,(now-ts)/RING_MS),k=4-j,
+    sz=D+RING_W*(k+1-snap(e)),op=RING_OP[k]*(j?1:Math.min(1,e/.15));
+   if(!n.rg||n.rg.parentNode!==trkEl){n.rg=document.createElement('i');n.rg.className='ryR';n.rg.style.left=X(n.pos);trkEl.append(n.rg);n.rgS=''}
+   const st=sz.toFixed(1)+'|'+op.toFixed(2);if(st!==n.rgS){n.rgS=st;n.rg.style.width=n.rg.style.height=sz.toFixed(1)+'px';n.rg.style.opacity=op.toFixed(2)}
+   on.add(n);rgx.push([parseFloat(X(n.pos))/100*laneW,sz/2])}
+  for(const n of rgOn)if(!on.has(n)&&n.rg){n.rg.remove();n.rg=null}rgOn=on;
+  for(const t of tks){const x=parseFloat(X(t.dataset.b*2))/100*laneW;t.style.visibility=rgx.some(([c,r])=>Math.abs(Math.abs(x-c)-r)<7)?'hidden':''}   /* 고리 테에 걸리는 작은 박 점만 숨김 */
+  // 박마다 튕김: 4분 박 순간 박 줄의 모든 점이 1 → 1.18 → 1(120ms · 마디 첫 박은 1.28) — 같은 시계
+  {const q=Math.floor((now-seg.a)/B+1e-6),x=(now-seg.a-q*B)/BOUNCE_S,amp=((q%4)+4)%4?.18:.28,v=x<1?1+amp*(x<.2?1-(1-x/.2)**2:(1-(x-.2)/.8)**2):1;
+   if(v!==bpV){bpV=v;lane.style.setProperty('--bp',v.toFixed(3))}}
   cue.classList.toggle('soon',!!seg.cue&&now>=seg.a+BAR-2*B);                                                /* 마디 끝 두 박: 예고가 연두로 */
   // 작은 박 점: 지금 박이 밝아짐(곡의 박 시계)
   {const bi=now>=seg.a?Math.floor((now-seg.a)/B)%(NS/2):-1;if(bi!==tkNow){tkNow=bi;for(const t of lane.querySelectorAll('.ryTk'))t.classList.toggle('now',+t.dataset.b===bi)}}
   // 말 판: 지금 소리 나는 덩어리
   if(seg.who==='me'||seg.who==='pa'){const sl=seg.who==='me'?meSl:paSl;if(sl){let ci=0;sl.forEach((x,i)=>{if(now>=seg.a+x*B/2-.08)ci=i});if(now<seg.a-.08)ci=-1;if(ci!==curCk)light(seg,ci)}}
   // 따라 쳐 보기에서 고리가 3초 넘게(+ 소리가 귀에 닿는 시간) 안 움직이면 스스로 다시 시작
-  if(phase==='tut'){const pn=performance.now();if(rad||!mvT)mvT=pn;else if(pn-mvT>(3+cnow()-hnow())*1000){mvT=pn;if(ctx.state!=='running')ctx.resume().catch(()=>{});restartTut()}}}
+  if(phase==='tut'){const pn=performance.now();if(rgOn.size||!mvT)mvT=pn;else if(pn-mvT>(3+cnow()-hnow())*1000){mvT=pn;if(ctx.state!=='running')ctx.resume().catch(()=>{});restartTut()}}}
  requestAnimationFrame(frame);
 
  // ── 따라 쳐 보기(처음 하는 사람 · 곡 빠르기의 박 소리만 · 그 곡 첫 묶음과 같은 점 자리) → 박을 이어서 곡 ──
@@ -284,7 +300,7 @@ LIVE.reg('rally',{async run(stage,o){
  resync=()=>{if(held)return;if(phase==='tut'&&tutCur)kick(tutCur.a);else if(phase==='song'){stage.audio.stop();playFrom(0)}};
  if(stage.onPause&&stage.onResume){stage.onPause(hold);stage.onResume(unhold)}
  if(tutOn){const at=cnow()+.35,fb=P.bars.find(b=>b.kind==='hit'&&b.who==='me'),tb=[];kick(at);      // 박 소리 두 번 뒤 첫 마디
-  for(let i=0;i<4;i++){const a=at+2*B+i*BAR;tb.push({kind:'tut',who:'tut',a,notes:fb.notes.map(n=>({pos:n.pos,ci:n.ci,T:a+n.rel,tut:true}))})}
+  for(let i=0;i<4;i++){const a=at+2*B+i*BAR;tb.push({kind:'tut',who:'tut',a,notes:fb.notes.map(n=>({pos:n.pos,ci:n.ci,T:a+n.rel,R0:r0(a,n.pos),tut:true}))})}
   segs.push(...tb);for(const t of tb)live.push(...t.notes);setWin();phase='tut';
   // 두 점 맞히면 바로 곡. 판단은 귀에 들리는 시계로(출력 지연이 커도 탭이 도착한 뒤에 봄) · 한 마디의 창이 다 닫히면 다음 마디
   let used=0;
@@ -300,7 +316,7 @@ LIVE.reg('rally',{async run(stage,o){
  for(;;){plays++;
   while(T0-PRE<cnow()+.02)T0+=B;
   kick(T0,true);R.T0=T0;
-  for(const b of P.bars){const g=Object.assign({},b,{a:T0+b.p,notes:(b.notes||[]).map(n=>({pos:n.pos,ci:n.ci,T:T0+b.p+n.rel}))});segs.push(g);notes.push(...g.notes);live.push(...g.notes)}
+  for(const b of P.bars){const g=Object.assign({},b,{a:T0+b.p,notes:(b.notes||[]).map(n=>({pos:n.pos,ci:n.ci,T:T0+b.p+n.rel,R0:r0(T0+b.p,n.pos)}))});segs.push(g);notes.push(...g.notes);live.push(...g.notes)}
   setWin();R.first=T0+P.first;phase='song';playFrom(0);
   if(!await atT(()=>T0+P.sec+.15+LIVE.lat.out+Math.max(0,LIVE.lat.offset())))return;   // 곡 끝 = 귀에 다 들린 뒤(출력 지연만큼 더 기다림)
   phase='ask';

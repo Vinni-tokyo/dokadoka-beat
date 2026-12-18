@@ -152,7 +152,7 @@ LIVE.reg('answer',{async run(stage,o){
  const onsets=buf=>{const e=LIVE.audio.env(buf),sp=span(buf),a=Math.round(sp.a*100),b=Math.round(sp.b*100),o=[0];let g=-1;
   for(let x=a;x<b;x++){if(e[x]<.08){if(g<0)g=x}else{if(g>=0&&x-g>=20)o.push((x-a)*.01);g=-1}}return o};
  const utt=new Map();                                                   // 이 판에서 틀 목소리 → 덩어리 수
- for(const p of plan){const it=LIVE.item(p.key);
+ for(const p of plan){const it=LIVE.item(p.key);if(p.q==='word')continue;
   if(p.q==='chunk'){const c=it[p.part==='c'?'c':'p'];utt.set(c[c.length-1][2],1)}
   else{utt.set(p.q==='amean'?it.s:it.ps,p.q==='amean'?it.c.length:it.p.length);if(!ear)utt.set(it.s,it.c.length)}}
  const sync=dbg.sync={back:false,n:0,unk:0,med:null,max:null,at:[]};
@@ -239,14 +239,35 @@ LIVE.reg('answer',{async run(stage,o){
   const end=sayBuf(ab,.12);if(!await until(end+1))return null;
   return {said:true}}
 
+ /* 3장 시범(CH3_SPEC §A-7): 섞어 묻기 끝 낱말 마디(q:'word' · core 가 짬 · 보기 = wopts[0] 정답 + 오답 둘) — 낱말 소리 → 뜻 셋 → 되짚기. 점 · 도장 없음(core 가 안 셈) */
+ async function wordBar(q,i){
+  dbg.bar=i+1;dbg.q='word';dbg.key=q.key;
+  const buf=await A.load(q.audio);if(stage.aborted)return null;
+  let pos;const n=st.pos.length;do{pos=Math.floor(Math.random()*3)}while(n>=2&&st.pos[n-1]===pos&&st.pos[n-2]===pos);st.pos.push(pos);
+  const wr=q.wopts.slice(1),opts=[];let j=0;for(let k=0;k<3;k++)opts[k]=k===pos?q.wopts[0]:wr[j++]||'…';dbg.ok=pos;
+  optEl.forEach((b,k)=>{b.className='anOpt';b.firstChild.textContent=opts[k]});paEl.innerHTML='';meEl.innerHTML='';hint.textContent='';
+  timer(0);phase('listen');state('listen','듣기 · 글 없이','낱말');
+  if(!await until(sayBuf(buf,i===0?2*BEAT:.3)+.18))return null;
+  phase('pick');state('pick','무슨 뜻?');timer(PICKN);curQ={listen:q.audio};
+  const got=await waitPick(A.ctx.currentTime+PICKN);curQ=null;if(stage.aborted||skipped)return null;timer(0);
+  const ok=got===pos;phase('held');
+  if(ok){optEl.forEach((b,k)=>b.classList.add(k===got?'ok':'off'));state('review','이 낱말이에요','맞아요');stage.sfx('perfect');vib(12)}
+  else{optEl.forEach((b,k)=>{if(k!==pos)b.classList.add(k===got?'no':'off')});state('review','이 낱말이에요','다시 붙잡을 낱말');if(!await until(A.ctx.currentTime+.36))return null;optEl[pos].classList.add('ok')}
+  stage.wait(.16).then(v=>{if(v)optEl.forEach((b,k)=>{if(k!==pos)b.classList.add('gone')})});
+  meEl.className='anMe mine';meEl.innerHTML='<small>낱말</small><b class="jp anJp" lang="ja">'+esc(q.jp)+'</b><div class="anRow"><div class="anTx"><i>'+esc(q.rd)+'</i><span>'+esc(q.ko)+'</span></div></div>';
+  phase('back');fit();
+  if(!await until(sayBuf(buf,ok?.25:.15)+.8))return null;
+  return {ok,miss:got<0}}
+
  // ── 한 판 ──
  const first=[],total=plan.length;let n=0,out=null,all=false;const lost=new Set();
  // 본무대 마지막 마디(오늘 핵심)를 맞힌 직후 한 줄 — 뼈대가 판 끝에 같은 글을 따로 띄우므로(core 의 learned) 겹치지 않게 opts.moment===true 일 때만
  const moment=mode==='main'&&!o.restart&&o.moment===true;
- const mk=i=>{if(plan[i].q==='say')return {q:'say',key:plan[i].key,part:plan[i].part||'me'};const q=makeQ(plan[i],X,st);q.learned=moment&&i===total-1&&q.q==='core'&&q.key===o.key;return q};
+ const mk=i=>{if(plan[i].q==='word')return plan[i];if(plan[i].q==='say')return {q:'say',key:plan[i].key,part:plan[i].part||'me'};const q=makeQ(plan[i],X,st);q.learned=moment&&i===total-1&&q.q==='core'&&q.key===o.key;return q};
  try{
   for(let i=0;i<total;i++){
    const q=mk(i);if(q.q==='say'){if(!await sayBar(q,i))break;if(i===total-1)all=true;continue}
+   if(q.q==='word'){const r=await wordBar(q,i);if(!r)break;first.push({key:q.key,kind:'word',ok:r.ok,firstTry:true,q:'word',w:q.jp,bar:i+1});if(i===total-1)all=true;continue}
    const r=await bar(q,i,total,false);if(!r)break;if(i===total-1)all=true;
    first.push(Object.assign({key:q.key,kind:'listen',ok:r.ok,firstTry:true,q:q.q,bar:i+1},r.miss?{miss:true}:{}));if(r.ok)n++;else lost.add(q.key)}
   if(!stage.aborted&&!skipped&&all){
@@ -257,7 +278,7 @@ LIVE.reg('answer',{async run(stage,o){
      if(r){first.push(Object.assign({key:last.key,kind:'listen',ok:r.ok,firstTry:false,q:'core',bar:total},r.miss?{miss:true}:{}));ok=r.ok}}}
    if(!stage.aborted){
     out=ear?{ok:true,mode,first:[],taps:0,reps,ear:{n,of:total,keys:plan.map(p=>p.key)}}
-           :{ok,mode,first,taps:0,reps,score:{n,of:plan.filter(p=>p.q!=='say').length},regrab:lost.size}}}
+           :{ok,mode,first,taps:0,reps,score:{n,of:plan.filter(p=>p.q!=='say'&&p.q!=='word').length},regrab:lost.size}}}
   else if(skipped&&!stage.aborted)out={ok:true,mode,first:[],taps:0,reps,ear:{skip:true}}}
  finally{window.removeEventListener('keydown',onKey);picker=null;replay=null;stage.beat.stop();stage.timer(0)}
  return out||undefined}});

@@ -106,3 +106,33 @@
  .fWord.ok{font-size:40px}.sgFin{gap:12px}
  .oB{height:56px}.sgOffer{padding:16px}
 }
+/* 3장 시범(CH3_SPEC §B-3 · §B-4): 준비 고리 · 다 말했어요 · 다음 예고 줄 · 쉼 카드 — opts.pilot.calm 일 때만 쓰임 */
+.sg[data-ph=ready] .sgMicBox{display:flex}
+.sg[data-ph=ready] .sgHint{display:block}
+.sg[data-ph=ready] .sgDisc{background:none;color:#6a6a7c;box-shadow:inset 0 0 0 2px #4a4a5c}
+.sg[data-ph=ready] .sgDisc i,.sg[data-ph=ready] .sgNote{visibility:hidden}
+.sgRing{position:absolute;left:50%;top:50%;width:144px;height:144px;margin:-72px 0 0 -72px;border-radius:50%;box-shadow:inset 0 0 0 4px var(--me);opacity:0;pointer-events:none}
+.sg:not([data-ph=ready]) .sgRing{animation:none!important;opacity:0}
+@keyframes sgRing{from{width:144px;height:144px;margin:-72px 0 0 -72px;opacity:.35}to{width:96px;height:96px;margin:-48px 0 0 -48px;opacity:1}}
+.sg.calm .sgMicBox{pointer-events:auto}
+.sg.calm .sgDisc.tap{transform:scale(.92)}
+.sgPrev{display:none;position:absolute;left:16px;right:16px;bottom:24px;height:56px;border-radius:14px;box-shadow:inset 0 0 0 1.5px #3a3a4a;align-items:center;gap:10px;padding:0 14px;font:700 18px/1.2 var(--ff);color:#d8d8e0;animation:sgPv .12s ease-out}
+.sgPrev::before{content:"›";font-size:28px;color:var(--sub);line-height:1}
+.sg.pv .sgPrev{display:flex}
+@keyframes sgPv{from{opacity:0}to{opacity:1}}
+.sgCard{display:none;position:absolute;inset:0;z-index:6;background:#000;flex-direction:column;padding:16px}
+.sg.card .sgCard{display:flex}
+.sgCard .cTop{font-size:14px;color:var(--sub)}.sgCard .cTop b{color:var(--me)}
+.sgCard .cMid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.sgCard .cIc{width:88px;height:88px;border-radius:50%;background:#c8ff3e1a;color:var(--me);display:grid;place-items:center;margin-bottom:8px}
+.sgCard .cIc svg{width:44px;height:44px}
+.sgCard small{font-size:14px;color:var(--sub)}
+.sgCard .cMid>b{font-size:32px;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+.sgCard p{font-size:18px;font-weight:600;line-height:1.45;color:#d8d8e0;word-break:keep-all;max-width:20em}
+.sgCard .cGo{height:28px;font:700 22px/28px var(--ffDot);color:var(--sub)}.sgCard .cGo.go{color:var(--me)}
+@media (max-height:700px){.sgPrev{bottom:12px;height:48px;font-size:16px}.sgCard .cIc{width:72px;height:72px}.sgCard .cMid>b{font-size:28px}.sgCard p{font-size:16px}}
+/* 검수 12-19: 놓친 말 한 줄 · 쉼 카드 단추 잠긴 동안 흐리게 · 3장 긴 문장은 덩어리 경계에서만 줄바꿈 */
+.sgCard .cMiss{margin-top:4px;font-size:15px;font-weight:600;color:var(--sub);word-break:keep-all;max-width:22em}
+#foot .btnMain.sgGo{transition:opacity .16s}
+#foot .btnMain.sgGo.lock{opacity:.4}
+.sg .j .ck{display:inline-block}

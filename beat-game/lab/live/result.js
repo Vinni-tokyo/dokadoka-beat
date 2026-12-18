@@ -166,6 +166,10 @@ LIVE.reg('result',{async run(card,sum0){
  const getSum=ans=>{if(!demo)return null;const x=demoSum(Math.min(3,Math.max(1,demo)),kind,ans);if(demoBuf){x.myBuf=demoBuf;if(Q.get('rec'))x.myRec=[{key:Q.get('rec')==='mine'?x.key:'-',bar:2,hint:null,ok:true,buf:demoBuf}]}return x};   /* &rec=mine|other: myRec 본보기 */
  let sum=getSum(kind==='voice'?'yes':null)||sum0;if(demo&&Q.get('said'))sum.said=Q.get('said');
  const ask=list=>card.buttons(list);
+ /* 3장 시범 한 번 묻기(CH3_SPEC §C-2 · core 가 sum.pilotAsk 로 켬 · 처음 3번): 칩 셋 · 안 눌러도 됨 · 누르면 칩만 연두 테 · 기록은 폰 안(LIVE.pilotAsk) */
+ const pAsk=sm=>{const q=sm&&sm.pilotAsk,K={pace:['입 판 빠르기 어땠어요?',[['fast','빨라요'],['ok','딱 좋아요'],['slow','느려요']]],words:['낱말 익히기가 도움이 됐나요?',[['yes','네'],['meh','보통'],['no','아니요']]]}[q];if(!K)return;
+  const el=document.createElement('div');el.className='rxPA';el.innerHTML='<p>'+E(K[0])+'</p><div>'+K[1].map(([v,t])=>'<button type="button" data-pa="'+v+'">'+E(t)+'</button>').join('')+'</div>';
+  el.onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-pa]');if(!b||el.dataset.done)return;el.dataset.done=1;b.classList.add('on');if(LIVE.pilotAsk)LIVE.pilotAsk(q,b.dataset.pa)};btns.append(el)};   /* 검수 12-19 #3: 카드 안이 아니라 맨 아래 단추 밑에(카드 높이를 잴 때 이미 자리를 차지하도록 paint 보다 먼저 부름) */
  const mark=v=>'<i class="mk v'+v+'"></i>';
  // 원어민 소리 하나 틀기(앞 소리는 끊음) · 끝까지 들렸으면 true
  async function say(id,el){
@@ -298,7 +302,7 @@ LIVE.reg('result',{async run(card,sum0){
    :sum.canVoice?[{id:'voice',label:'이어서 말하기',sub:'1분',main:true},{id:'home',label:'저녁에 할게요'}]
    :[{id:'home',label:'오늘은 여기까지',main:true}].concat(sum.hasNext?[{id:'more',label:'한 판 더'}]:[]);
   btns.className='rBtns rxCol'+(list.length<2?' solo':'');
-  const p=ask(list);paint(sum,null);   /* 단추를 먼저 그려야 몸 높이가 정해짐 */
+  const p=ask(list);pAsk(sum);paint(sum,null);   /* 단추를 먼저 그려야 몸 높이가 정해짐 */
   return end({next:await p})}
 
  // ── 입 판 인사: (인식이 꺼져 있었으면) 한 번 묻기 → 기록 → 카드 ──
@@ -319,7 +323,7 @@ LIVE.reg('result',{async run(card,sum0){
  sum=getSum(ans)||after||sum;
  const list=Array.isArray(sum.btns)&&sum.btns.length?sum.btns:[{id:'home',label:'오늘은 여기까지',main:true}].concat(sum.hasNext&&gv(sum,'redo')!==true?[{id:'more',label:'한 판 더'}]:[]);
  btns.className='rBtns rxCol'+(list.length<2?' solo':'');
- const p=ask(list);paint(sum,ans);
+ const p=ask(list);pAsk(sum);paint(sum,ans);
  const next=await p;hush();
  return end({next,said:ans==='yes',how:ans||undefined})}});
 })();
