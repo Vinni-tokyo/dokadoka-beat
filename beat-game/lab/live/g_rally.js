@@ -1,5 +1,6 @@
 /* 연습 · 받아 치기(여정 랠리 · 탭) — 12-17 밤: 기존 리듬게임의 대화 곡 음원과 박 표 위에서 돈다(리드 결정). 인터페이스는 core.js 맨 위 주석.
    소리 = journey_audio/duo-<이름>_<빠르기>bpm_g2.mp3(반주 + 원어민 목소리가 한 음원 · 속도 그대로) · 박 표 = try/duo_n5_g2.dat(B 박 길이 · segments[].hits[].t).
+   12-18 3장(S5): 기존 곡 대신 저음 반주 곡 lab/bed_s5/basshouse_s5.mp3(?bed=tech 테크 하우스 · ?bed=old 기존 곡) — 아래 BED · bedPlan.
    곡은 묶음 넷(기 · 승 · 전 · 결)이고 묶음마다 [상대 말 듣는 마디 → (상대 말 치는 마디 2) → 내 대답 듣는 마디 → 내 대답 치는 마디 2].
    연습 판은 마디를 통째로만 고른다(박은 한 번도 안 끊김 · 앞머리 마디는 건너뜀). 5차(사용자: 「묻는 말도 탭핑하면서 따라 말하면 좋겠어」 · 「너무 빨리 진행돼 정신이 없다」):
      묶음 1·2  상대 말 듣기 → 상대 말 같이 치기 → 내 대답 듣기 → 내 차례
@@ -39,8 +40,25 @@ function plan(e){
  // 예고 줄: 다음 마디가 치는 마디이고(듣다가 치거나 · 치는 쪽이 바뀌면) 한 마디 앞에서 알림
  bars.forEach((b,i)=>{const n=bars[i+1];b.cue=n&&n.kind==='hit'&&(b.kind==='listen'||n.who!==b.who)?'다음 마디 · '+(n.who==='pa'?'상대 말 같이':'내 차례')+(n.more?' · 이번엔 '+(n.more===1?'하나':n.more+'개')+' 더':''):''});
  const endT=e.end_bar*BAR;if(e.file_len_s-endT>.3)bars.push({kind:'listen',who:'end',src:endT,p:bars.length*BAR,vend:0,len:e.file_len_s-endT});
- const total=bars.reduce((a,b)=>a+(b.len||BAR),0);
+ return close(B,BAR,bars,me,pa,taps,reps)}
+function close(B,BAR,bars,me,pa,taps,reps){const total=bars.reduce((a,b)=>a+(b.len||BAR),0);
  return {B,BAR,bpm:60/B,bars,me,pa,taps,reps,sec:total,beats:Math.round(total/B),first:bars.find(b=>b.kind==='hit'&&b.who==='me').p,firstPa:bars.find(b=>b.kind==='hit').p}}
+// 3장(S5) 저음 반주 곡(12-18 작곡 담당 bass_bed_s5 · ?bed=bass 기본 | tech | old = 기존 대화 곡). 곡 = 들어가기 2마디 → (질문 2마디 → 대답 2마디) × 4쌍 × 2바퀴 → 마무리.
+//  클립(앞뒤 무음만 자름 · 속도 그대로) 첫 샘플 = 마디 첫 박. 여기서 「칸」 = 문장 하나의 2마디(BAR = 8박) · 박 줄 8칸 = 한 박씩.
+//  BEDK[열쇠] = [질문 첫 마디(0부터 · 첫 바퀴) · 질문 길이 ms · 대답 길이 ms · 질문 둘째 덩어리 첫소리 ms · 대답 둘째 덩어리 첫소리 ms]
+//  둘째 덩어리 첫소리 = 곡(목소리만 = 곡 − 반주만)에서 쉼 뒤 첫 소리로 잰 값 · 05-16 질문 · shashin 질문은 쉼이 없어 덩어리 소리와 맞대기(DTW)로 잰 값(±50ms 어림)
+const BED={bass:{f:'basshouse_s5',bpm:128,dur:68.125},tech:{f:'techhouse_s5',bpm:126,dur:69.1667}};
+const BEDK={'duo-eki':[2,2142,2206,1050,1260],'duo-n5-05-16':[6,1858,1952,1000,590],'duo-shashin':[10,1482,2024,965,960],'duo-kyoushitsu':[14,1702,1508,910,695]};
+const bedOf=key=>{const g={bass:'bass',tech:'tech',old:''}[Q.get('bed')||'bass'];return g&&BEDK[key]?g:''};
+// 판 짜임은 기존 연습 판과 같음(묶음 넷 · 14칸 + 끝) · 듣는 칸 = 첫 바퀴 · 치는 칸 = 둘째 바퀴(더 두꺼운 반주) · 치는 음 = 덩어리 머리
+function bedPlan(key,g){const t=BED[g],[b0,lp,lm,hp,hm]=BEDK[key],B=60/t.bpm,M=4*B,BAR=8*B,bars=[];let taps=0,reps=0;
+ const pa={speaker:'partner',chunk_slots:[0,hp/1000/B],len:lp/1000},me={speaker:'me',chunk_slots:[0,hm/1000/B],len:lm/1000};
+ const add=(kind,who,blk,o)=>{const x=who==='pa'?pa:me;bars.push(Object.assign({kind,who,blk,src:(b0+(who==='me'?2:0)+(kind==='hit'?16:0))*M,p:bars.length*BAR,vend:x.len},o));reps++};
+ const nt=x=>x.chunk_slots.map((s,ci)=>({pos:s,rel:s*B,ci,err:0}));
+ for(let blk=0;blk<4;blk++){const last=blk===3;add('listen','pa',blk);taps+=2;add('hit','pa',blk,{more:0,notes:nt(pa),hide:last});if(blk<2)add('listen','me',blk);taps+=2;add('hit','me',blk,{more:0,notes:nt(me),hide:last})}
+ bars.forEach((b,i)=>{const n=bars[i+1];b.cue=n&&n.kind==='hit'&&(b.kind==='listen'||n.who!==b.who)?'다음 마디 · '+(n.who==='pa'?'상대 말 같이':'내 차례'):''});
+ bars.push({kind:'listen',who:'end',src:34*M,p:bars.length*BAR,vend:0,len:t.dur-34*M});
+ return Object.assign(close(B,BAR,bars,me,pa,taps,reps),{bed:g})}
 // 고른 마디를 이어 붙인 소리(속도 · 높이 그대로 · 마디 통째). 목소리 첫 자음이 박보다 앞에 놓인 곡이 있어 마디마다 PRE 만큼 앞에서 자르고, 이음매는 10ms 씩 줄였다 키움.
 function assemble(ctx,buf,P){
  const sr=buf.sampleRate,ix=t=>Math.round(t*sr),n=ix(PRE+P.sec),out=ctx.createBuffer(buf.numberOfChannels,n,sr),f=ix(.01);
@@ -55,7 +73,7 @@ const slice=(ctx,buf,t,len)=>{const sr=buf.sampleRate,a=Math.max(0,Math.round(t*
 // 원문에서 덩어리 뒤 쉼표 · 마침표를 찾아 붙임(덩어리 글에는 없음)
 function punct(full,chunks){let pos=0;return chunks.map(c=>{const i=String(full||'').indexOf(c.jp,pos);if(i<0)return '';pos=i+c.jp.length;const m=/^[、。，,！？!?]+/.exec(full.slice(pos));if(m)pos+=m[0].length;return m?m[0]:''})}
 // 시험 · 표 뽑기용: 그 문장의 마디 짜임
-LIVE.rallyPlan=async key=>plan((await dat())[key]);
+LIVE.rallyPlan=async key=>bedOf(key)?bedPlan(key,bedOf(key)):plan((await dat())[key]);
 
 LIVE.reg('rally',{async run(stage,o){
  const rk=Q.get('rk');                                                   // 시험용: ?only=rally&rk=<문장 열쇠> · &tut=0|1
@@ -105,17 +123,17 @@ LIVE.reg('rally',{async run(stage,o){
  // 소리를 받는 동안의 탭도 바로 보이게(본 탭 받기는 곡 자료가 온 뒤에 걸림)
  const playEl=document.getElementById('play')||stage.win,early=()=>{flash.animate([{opacity:.6},{opacity:0}],{duration:160,easing:'ease-out'});paint('곧 시작해요')};
  playEl.addEventListener('pointerdown',early);
- let resync=()=>{},e,song;try{if(ctx.state!=='running')await Promise.race([ctx.resume().catch(()=>{}),stage.wait(.5)]);e=(await dat())[o.key];if(!e)throw new Error('곡 자료 없음: '+o.key);song=await stage.audio.load('../../'+e.src.replace(/\.mp3$/,''))}catch(err){playEl.removeEventListener('pointerdown',early);if(stage.aborted)return;throw err}
+ let resync=()=>{},e,song;try{if(ctx.state!=='running')await Promise.race([ctx.resume().catch(()=>{}),stage.wait(.5)]);if(bedOf(o.key))song=await stage.audio.load('../bed_s5/'+BED[bedOf(o.key)].f);else{e=(await dat())[o.key];if(!e)throw new Error('곡 자료 없음: '+o.key);song=await stage.audio.load('../../'+e.src.replace(/\.mp3$/,''))}}catch(err){playEl.removeEventListener('pointerdown',early);if(stage.aborted)return;throw err}
  playEl.removeEventListener('pointerdown',early);paint(stS);
  if(stage.aborted)return;
  // 출력 지연을 여기서 한 번 다시 읽어 둠: 소리 장치를 막 만든 직후(홈 · 박 맞추기에서 돌아와 바로 들어온 판)에는 0 으로 읽혀서, 그대로 두면 모든 탭이 그만큼 「늦은 탭」이 되어 창 밖으로 나간다
  if(ctx.currentTime<.6&&!await atT(()=>.6))return;
  if(LAT.fix)LAT.fix();
- const P=plan(e),B=P.B,BAR=P.BAR,mix=assemble(ctx,song,P);
+ const P=bedOf(o.key)?bedPlan(o.key,bedOf(o.key)):plan(e),B=P.B,BAR=P.BAR,mix=assemble(ctx,song,P);
  const vw={};for(const w of ['pa','me']){const b=P.bars.find(x=>x.who===w&&x.kind==='listen')||P.bars.find(x=>x.who===w);vw[w]=slice(ctx,song,b.src-PRE,BAR)}   // 물결 그림용(목소리가 가장 또렷한 듣는 마디)
  const paSl=P.pa.chunk_slots.length===s.pa.chunks.length?P.pa.chunk_slots:null,meSl=P.me.chunk_slots.length===nc?P.me.chunk_slots:null;
  const segs=[],notes=[],live=[];                                         // segs = 화면 칸(절대 시각 a) · notes = 채점하는 음 · live = 따라 쳐 보기 음까지
- const R=LIVE._rally={B,BAR,PRE,plan:P,segs,notes,live,T0:0,tutBars:0,stage,cnow,hnow,get sh(){return sh},get dead(){return dead},get phase(){return phase}};  /* 시험에서 박 시각을 읽는 곳 */
+ const R=LIVE._rally={B,BAR,PRE,plan:P,mix,segs,notes,live,T0:0,tutBars:0,stage,cnow,hnow,get sh(){return sh},get dead(){return dead},get phase(){return phase}};  /* 시험에서 박 시각을 읽는 곳 */
 
  // ── 탭(화면 어디든 · ✕ 만 빼고): 그 탭이 창 안에 드는 아직 안 친 음에 붙임 ──
  let tapsAll=0,lastT=-9,hintT=0,reminded=false,view='listen',combo=0;
@@ -234,11 +252,11 @@ LIVE.reg('rally',{async run(stage,o){
   if(rg!==ringEl){if(ringEl)ringEl.style.opacity='0';ringEl=rg||null}
   let rad=0;if(rg){const c=Math.max(0,(nx.T-now)/B);rg.style.opacity=String(1-c*.65);rg.style.width=rg.style.height=(36+c*60).toFixed(1)+'px';rad=18+c*30}
   for(const t of tks)t.style.visibility=rad&&Math.abs(t.dataset.b*2-nx.pos)/8*laneW<rad+8?'hidden':'';   /* 고리와 겹치는 작은 박 점은 숨김 */
-  cue.classList.toggle('soon',!!seg.cue&&now>=seg.a+2*B);                                                 /* 마디 끝 두 박: 예고가 연두로 */
+  cue.classList.toggle('soon',!!seg.cue&&now>=seg.a+BAR-2*B);                                                /* 마디 끝 두 박: 예고가 연두로 */
   // 작은 박 점: 지금 박이 밝아짐(곡의 박 시계)
-  {const bi=now>=seg.a?Math.floor((now-seg.a)/B)%4:-1;if(bi!==tkNow){tkNow=bi;for(const t of lane.querySelectorAll('.ryTk'))t.classList.toggle('now',+t.dataset.b===bi)}}
+  {const bi=now>=seg.a?Math.floor((now-seg.a)/(BAR/4))%4:-1;if(bi!==tkNow){tkNow=bi;for(const t of lane.querySelectorAll('.ryTk'))t.classList.toggle('now',+t.dataset.b===bi)}}
   // 말 판: 지금 소리 나는 덩어리
-  if(seg.who==='me'||seg.who==='pa'){const sl=seg.who==='me'?meSl:paSl;if(sl){let ci=0;sl.forEach((x,i)=>{if(now>=seg.a+x*B/2-.08)ci=i});if(now<seg.a-.08)ci=-1;if(ci!==curCk)light(seg,ci)}}
+  if(seg.who==='me'||seg.who==='pa'){const sl=seg.who==='me'?meSl:paSl;if(sl){let ci=0;sl.forEach((x,i)=>{if(now>=seg.a+x*BAR/8-.08)ci=i});if(now<seg.a-.08)ci=-1;if(ci!==curCk)light(seg,ci)}}
   // 따라 쳐 보기에서 고리가 3초 넘게(+ 소리가 귀에 닿는 시간) 안 움직이면 스스로 다시 시작
   if(phase==='tut'){const pn=performance.now();if(rad||!mvT)mvT=pn;else if(pn-mvT>(3+cnow()-hnow())*1000){mvT=pn;if(ctx.state!=='running')ctx.resume().catch(()=>{});restartTut()}}}
  requestAnimationFrame(frame);
