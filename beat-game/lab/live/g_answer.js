@@ -23,7 +23,7 @@
 const BPM=112.5,BEAT=60/BPM,PICK=4,esc=LIVE.esc,FORCE=/[?&]back=([01])/.exec(location.search);
 if(!document.getElementById('anCss')){const l=document.createElement('link');l.id='anCss';l.rel='stylesheet';l.href='g_answer.css?v=4';document.head.append(l)}
 let EXTRA=null;
-const extra=()=>EXTRA||(EXTRA=fetch('extra.json').then(r=>r.json()).catch(()=>({})));
+const extra=()=>EXTRA||(EXTRA=LIVE.extra().catch(()=>({})));   /* 1권 · 2권 덧자료 합친 것(core) */
 const SPK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
 const ASK={core:'내 대답은?',pmean:'상대가 한 말은?',amean:'무슨 뜻?',chunk:'무슨 뜻?'};
 const norm=s=>String(s||'').replace(/[\s·,.?!~()]/g,'');

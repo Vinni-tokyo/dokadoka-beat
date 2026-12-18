@@ -612,6 +612,7 @@ canvas.wave{display:block;width:100%}
 .hPickRow .hRand{font-size:11px;font-weight:600}
 #pick{padding:0 16px 16px}
 .pkBody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-bottom:12px}
+.volHd{font:800 15px/1.2 var(--ff);color:var(--txt);padding:16px 4px 4px;border-bottom:2px solid var(--line);letter-spacing:.04em}   /* 1권 · 2권 머리(지도 · 골라서 하기) */
 .pkCh{font-size:13px;font-weight:700;color:var(--sub);padding:12px 4px 2px}
 .pkCh small{font:800 12px/1 var(--ff);color:var(--me);margin-right:6px}
 .pkRow{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:8px 12px;border-radius:14px;background:var(--sf)}

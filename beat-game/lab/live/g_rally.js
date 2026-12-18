@@ -19,7 +19,7 @@
 (function(){'use strict';
 const PRE=.12,NEAR=LIVE.JUDGE.near,LAT=LIVE.lat,esc=LIVE.esc,Q=new URLSearchParams(location.search);
 if(!document.getElementById('ryCss')){const l=document.createElement('link');l.id='ryCss';l.rel='stylesheet';l.href='g_rally.css?v=50';document.head.append(l)}
-let DATP=null;const dat=()=>DATP||(DATP=fetch('../../try/duo_n5_g2.dat').then(r=>r.json()));
+const dat=()=>LIVE.dat();   /* 박 표: 1권 duo_n5_g2.dat + 2권 duo_n4.json 을 열쇠로 합친 것(core) */
 
 // 그 마디에서 칠 음(곡 초 · 마디 시작부터)
 function pick(e,part,seg){const slots=part.chunk_slots,keep=[],head=h=>slots.includes(h.pos);

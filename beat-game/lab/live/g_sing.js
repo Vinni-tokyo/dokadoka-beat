@@ -45,7 +45,7 @@ const here=((document.currentScript&&document.currentScript.src)||'').replace(/[
 {const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_sing.css?v=5';document.head.append(k)}
 const asrReady=new Promise(r=>{if(L.asr)return r();const s=document.createElement('script');s.src=here+'asr.js';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
 let DATA=null,AQ={};   // AQ = 묻는 말 별칭(asr_alias_ask.json · 12-18 · 대답 별칭과 같은 절차 make_alias.py … ask)
-const data=()=>DATA||(DATA=Promise.all(['extra.json','asr_alias.json','asr_alias_ask.json'].map(f=>fetch(here+f).then(r=>r.json()).catch(()=>({})))).then(([ex,al,aq])=>(AQ=aq,{ex,al})));
+const data=()=>DATA||(DATA=Promise.all([L.extra().catch(()=>({}))].concat(['asr_alias.json','asr_alias_ask.json'].map(f=>fetch(here+f).then(r=>r.json()).catch(()=>({}))))).then(([ex,al,aq])=>(AQ=aq,{ex,al})));   /* 덧자료는 1권 · 2권 합친 것(core) */
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // 후보 글: 정답 = LIVE.ko 글 그대로(소개에서 본 글)
 const clean=t=>String(t||'').replace(/,/g,' ').replace(/\s+/g,' ').trim();
