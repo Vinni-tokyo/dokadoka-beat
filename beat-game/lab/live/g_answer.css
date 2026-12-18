@@ -89,3 +89,9 @@
  .anFoot{height:16px}
 }
 @media (prefers-reduced-motion:reduce){.an *{animation:none!important}}
+/* 8차: 고르는 동안 다시 듣기 */
+.anSay{position:relative}
+.anRe{display:none;position:absolute;right:14px;bottom:8px;width:48px;height:48px;border-radius:50%;background:#9d8cff26;color:var(--voice);place-items:center}
+.anRe svg{width:24px;height:24px}
+.an[data-ph=pick] .anRe{display:grid}
+.anRe:active{transform:scale(.94)}

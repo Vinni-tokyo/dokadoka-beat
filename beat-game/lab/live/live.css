@@ -633,3 +633,28 @@ canvas.wave{display:block;width:100%}
 #home .hHead,#home .sTag{font-family:var(--ff);letter-spacing:0}
 #home .hStrip.more{height:auto;padding:2px 16px;border-radius:0;background:none}   /* 12-18: result.css 의 .more(결과 작은 단추 · 높이 44)가 홈 배운 말 띠의 「옆으로 더 있음」 표시에도 걸려 카드 아래가 잘리던 것 */
 #pick .gPrev::before{display:none}
+/* 8차 레벨업: 숫자 크게 · 아래에서 올라옴 · 막대 차오름 */
+.lvBig{display:flex;align-items:baseline;gap:8px;animation:lvRise .5s cubic-bezier(.2,.8,.2,1.2) both}
+.lvBig small{font-size:14px;font-weight:700;color:var(--sub)}
+.lvBig b{font-size:72px;line-height:1;font-weight:800;color:var(--me);letter-spacing:-.03em}
+.lvBig span{font-size:18px;font-weight:800}
+.lvTop u{width:0;transition:width .9s cubic-bezier(.3,.7,.3,1) .35s}
+@keyframes lvRise{from{transform:translateY(28px) scale(.85);opacity:0}to{transform:none;opacity:1}}
+.lvBk{align-self:flex-start;height:44px;padding:0 16px;border-radius:22px;background:var(--sf2);font-size:15px;font-weight:800;margin-top:4px}
+/* 8차: 첫머리 첫 쪽 상대 목소리 */
+.stVoice{align-self:flex-start;display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:24px;background:#9d8cff26;color:var(--voice);font-size:15px;font-weight:800}
+.stVoice .spk{width:20px;height:20px}
+.stVoice.plOn{background:var(--voice);color:var(--ink)}
+/* 8차 🟢: 머리 줄 장면 칸이 비면 「·」도 없음 · 홈 빈 자리는 카드 아래 가운데가 아니라 맨 아래(시작 단추 위)로 */
+#home .hHead span:empty::before{content:none}
+#home .hBody>.hHero{margin-bottom:0}
+/* 8차 🟢: 한 글자만 다음 줄로 떨어지지 않게(덩어리 칸 · 입 판 · 레벨업) */
+.jp,.inCell span,.inCell small,.sg .k,.lvW small,.lvCh p,.hC i,.rxC i{text-wrap:pretty}
+.lvTop u{transition:width .7s cubic-bezier(.3,.7,.3,1) .3s}
+.lvBig b.pop{animation:lvPop .45s cubic-bezier(.2,.8,.2,1.4)}
+@keyframes lvPop{0%{transform:translateY(14px) scale(.6);opacity:.3}100%{transform:none;opacity:1}}
+/* 8차: 길면 위가 잘리던 것(가운데 정렬 + 넘침) → 위부터 쌓고 남는 자리만 가운데 */
+.lvBody{justify-content:flex-start}
+.lvBody>:first-child{margin-top:auto}
+.lvBody>:last-child{margin-bottom:auto}
+.stBody{justify-content:flex-start}.stBody>:first-child{margin-top:auto}.stBody>:last-child{margin-bottom:auto}

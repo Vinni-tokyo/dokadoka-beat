@@ -118,7 +118,7 @@ LIVE.reg('answer',{async run(stage,o){
 
  // ── 화면: 말 판(듣는 동안은 큰 물결만) · 상태 띠 · 손 자리(고를 칸) · 발 줄 ──
  const root=document.createElement('div');root.className='an'+(ear?' ear':'');
- root.innerHTML='<div class="anSay"><div class="anPa"></div><div class="anHear"></div></div>'
+ root.innerHTML='<div class="anSay"><div class="anPa"></div><div class="anHear"></div><button type="button" class="anRe" aria-label="한 번 더 듣기">'+SPK+'</button></div>'
   +'<div class="anHand"><div class="anHint"></div><div class="anOpts">'+[0,1,2].map(i=>'<button type="button" class="anOpt" data-i="'+i+'"><span></span></button>').join('')+'</div><div class="anMe"></div></div>'
   +(ear?'<div class="anFoot"><button type="button" class="anSkip">건너뛰기</button></div>':'');
  stage.win.append(root);
@@ -140,7 +140,11 @@ LIVE.reg('answer',{async run(stage,o){
  let replay=null;root.addEventListener('pointerdown',e=>{if(replay&&e.target.closest&&e.target.closest('.anSnd')){e.preventDefault();replay()}});
  if(ear)$('.anSkip').addEventListener('click',()=>{if(skipped)return;skipped=true;A.stop();onPick(-2);skipR(false)});
  const until=async t=>{await Promise.race([stage.at(t),skipP]);return !stage.aborted&&!skipped};
- const waitPick=dead=>new Promise(res=>{picker=res;stage.at(dead).then(()=>{if(picker===res){picker=null;res(-1)}})});
+ /* 8차: 고르는 동안 다시 듣기(보라 스피커 · 다시 들으면 고를 시간이 소리 끝부터 다시) · 1장에서는 고를 시간 6초 */
+ let dl=0,curQ=null,reEnd=0;const PICKN=(n=>n&&n.c&&n.c.n===1?6:PICK)(LIVE.map&&LIVE.map.next&&LIVE.map.next());
+ const waitPick=dead=>new Promise(res=>{picker=res;dl=dead;(async()=>{while(picker===res){await stage.at(dl);if(stage.aborted||A.ctx.currentTime>=dl-.02)break}if(picker===res){picker=null;res(-1)}})()});
+ root.querySelector('.anRe').addEventListener('pointerdown',async e=>{e.preventDefault();if(!picker||!curQ||A.ctx.currentTime<reEnd)return;const buf=await A.load(curQ.listen);if(!picker||stage.aborted)return;
+  const sp=span(buf),h=A.playBuf(buf,{});reps++;reEnd=h.when+sp.b;dl=Math.max(dl,reEnd+PICKN);timer(dl-A.ctx.currentTime);vib(8)});
 
  // ── 시계 · 반주. 기다림은 파일 길이가 아니라 목소리가 끝나는 곳까지(파일 앞뒤 빈 소리는 안 셈) ──
  const span=buf=>{const e=LIVE.audio.env(buf);let i=0,j=e.length-1;while(i<j&&e[i]<.08)i++;while(j>i&&e[j]<.08)j--;return {a:i*.01,b:Math.min(buf.duration,(j+1)*.01)}};
@@ -178,8 +182,8 @@ LIVE.reg('answer',{async run(stage,o){
    const sb=await A.load(B.audio),sp=span(sb),d=Math.max(.8,sp.b-sp.a)+BEAT;if(stage.aborted)return null;
    hint.textContent='';phase('think');state('think','속으로 먼저 대답');{const bd=document.getElementById('band');if(!bd||bd.hidden)state('speak','속으로 먼저 대답')}timer(d);   /* 'think' = 말풍선 그림 띠(뼈대에 없으면 옛 마이크 띠) */
    if(!await until(A.ctx.currentTime+d))return null}
-  hint.textContent='';phase('pick');state('pick',q.ask);timer(PICK);
-  const got=await waitPick(A.ctx.currentTime+PICK);
+  hint.textContent='';phase('pick');state('pick',q.ask);timer(PICKN);curQ=q;
+  const got=await waitPick(A.ctx.currentTime+PICKN);curQ=null;
   if(stage.aborted||skipped)return null;
   timer(0);
   const ok=got===q.ok;
@@ -188,12 +192,12 @@ LIVE.reg('answer',{async run(stage,o){
   if(ok){optEl.forEach((b,k)=>b.classList.add(k===got?'ok':'off'));state('review','이 말이에요','맞아요');stage.sfx('perfect');vib(12);
    stage.glow('me');stage.wait(.12).then(v=>{if(v)stage.glow(null)})}
   else{                                                                  // G5: 고른 칸이 흐려지고(흔들림 · 빨강 없음) 200ms 뒤 정답 칸에 연두 테
-   optEl.forEach((b,k)=>{if(k!==q.ok)b.classList.add(k===got?'no':'off')});state('review','이 말이었어요','내일 한 번 더');
+   optEl.forEach((b,k)=>{if(k!==q.ok)b.classList.add(k===got?'no':'off')});state('review','이 말이었어요','조금 뒤 한 번 더');
    if(!await until(A.ctx.currentTime+.36))return null;optEl[q.ok].classList.add('ok')}
   stage.wait(.16).then(v=>{if(v)optEl.forEach((b,k)=>{if(k!==q.ok)b.classList.add('gone')})});      // 안 고른 칸은 접음
   if(!ok&&q.listen!==B.audio){                                           // 원어민 소리 한 번 더(되짚기 소리가 같은 소리면 되짚기가 곧 「한 번 더」)
    phase('again');state('listen','듣기 · 한 번 더',from);
-   if(!await say(q.listen,.3))return null;state('review','이 말이었어요','내일 한 번 더')}
+   if(!await say(q.listen,.3))return null;state('review','이 말이었어요','조금 뒤 한 번 더')}
   // 되짚기: 위(말 판) = 상대 말 말풍선 + 보라 물결 · 띠 아래 = 배운 말(일본어 큼 + 소리 단추 · 읽기 · 뜻 · 덩어리 풀이 칸). 고른 칸은 접고, 맞았는지는 띠 오른쪽 작은 글만
   const m=B.me;
   paEl.innerHTML=B.pa?'<small>'+esc(B.pa.tag)+'</small><b class="jp" lang="ja">'+esc(B.pa.jp)+'</b><span>'+esc(B.pa.ko)+'</span>':'';
@@ -217,24 +221,43 @@ LIVE.reg('answer',{async run(stage,o){
   if(ok&&q.learned){meEl.querySelector('.anMoment').textContent='2분 전엔 그냥 소리였던 말이에요';if(!await until(A.ctx.currentTime+1.2))return null}
   return {ok,miss:got<0}}
 
+ /* 8차 「소리 내어」 마디(q:'say' · 스스로 확인 · 점수에 안 셈): part 'me' = 상대 말을 듣고 소리 내어 대답(소리 점검) · 'pa' = 뜻을 보고 소리 내어 묻기(장면 무대)
+    내 차례(목소리 길이 + 1.2초) → 원어민 소리와 글로 되짚기 「스스로 견줘 봐요」. 기록 · 도장 없음(마이크도 안 씀) */
+ async function sayBar(q,i){
+  dbg.bar=i+1;dbg.q='say';dbg.key=q.key;dbg.ok=-1;
+  const s=LIVE.sent(q.key),it=LIVE.item(q.key),ask=q.part==='pa',ab=await A.load(ask?it.ps:it.s);if(stage.aborted)return null;const asp=span(ab);
+  timer(0);paEl.innerHTML='';meEl.innerHTML='';
+  if(!ask){phase('listen');hint.textContent='';state('listen','듣기 · 글 없이','지난 말');if(!await say(it.ps,i===0?2*BEAT:.3))return null}
+  phase('think');state('speak',ask?'내가 묻기 · 소리 내어':'소리 내어 대답');
+  hint.textContent=ask?'이 뜻으로 물어봐요 · '+KO(q.key,'pa'):'방금 들은 말에 소리 내어 대답해요';
+  const d=Math.max(1.6,asp.b-asp.a+1.2);timer(d);
+  if(!await until(A.ctx.currentTime+d))return null;
+  timer(0);hint.textContent='';
+  const row=ask?{tag:'내가 묻기',jp:s.pa.jp,rd:s.pa.sound,ko:KO(q.key,'pa')}:{tag:'내 대답',jp:s.me.jp,rd:s.me.sound,ko:KO(q.key,'me')};
+  meEl.className='anMe mine';meEl.innerHTML='<small>'+esc(row.tag)+' · 이렇게 말해요</small><b class="jp anJp" lang="ja">'+esc(row.jp)+'</b><div class="anRow"><div class="anTx">'+(row.rd?'<i>'+esc(row.rd)+'</i>':'')+'<span>'+esc(row.ko)+'</span></div></div>';
+  phase('back');fit();state('review','이 말이에요','스스로 견줘 봐요');
+  const end=sayBuf(ab,.12);if(!await until(end+1))return null;
+  return {said:true}}
+
  // ── 한 판 ──
- const first=[],total=plan.length;let n=0,out=null;const lost=new Set();
+ const first=[],total=plan.length;let n=0,out=null,all=false;const lost=new Set();
  // 본무대 마지막 마디(오늘 핵심)를 맞힌 직후 한 줄 — 뼈대가 판 끝에 같은 글을 따로 띄우므로(core 의 learned) 겹치지 않게 opts.moment===true 일 때만
  const moment=mode==='main'&&!o.restart&&o.moment===true;
- const mk=i=>{const q=makeQ(plan[i],X,st);q.learned=moment&&i===total-1&&q.q==='core'&&q.key===o.key;return q};
+ const mk=i=>{if(plan[i].q==='say')return {q:'say',key:plan[i].key,part:plan[i].part||'me'};const q=makeQ(plan[i],X,st);q.learned=moment&&i===total-1&&q.q==='core'&&q.key===o.key;return q};
  try{
   for(let i=0;i<total;i++){
-   const q=mk(i),r=await bar(q,i,total,false);if(!r)break;
+   const q=mk(i);if(q.q==='say'){if(!await sayBar(q,i))break;if(i===total-1)all=true;continue}
+   const r=await bar(q,i,total,false);if(!r)break;if(i===total-1)all=true;
    first.push(Object.assign({key:q.key,kind:'listen',ok:r.ok,firstTry:true,q:q.q,bar:i+1},r.miss?{miss:true}:{}));if(r.ok)n++;else lost.add(q.key)}
-  if(!stage.aborted&&!skipped&&first.length===total){
-   const last=plan[total-1],f=first[total-1];let ok=true;
+  if(!stage.aborted&&!skipped&&all){
+   const last=plan[total-1],f=first[first.length-1];let ok=true;
    if(mode==='main'&&!o.restart&&last.q==='core'&&last.key===o.key){ok=f.ok;
     if(!f.ok){                                                           // 오늘 핵심을 틀리면 인사 전에 한 번 더(첫 번에는 안 넣음)
      const r=await bar(mk(total-1),total-1,total,true);
      if(r){first.push(Object.assign({key:last.key,kind:'listen',ok:r.ok,firstTry:false,q:'core',bar:total},r.miss?{miss:true}:{}));ok=r.ok}}}
    if(!stage.aborted){
     out=ear?{ok:true,mode,first:[],taps:0,reps,ear:{n,of:total,keys:plan.map(p=>p.key)}}
-           :{ok,mode,first,taps:0,reps,score:{n,of:total},regrab:lost.size}}}
+           :{ok,mode,first,taps:0,reps,score:{n,of:plan.filter(p=>p.q!=='say').length},regrab:lost.size}}}
   else if(skipped&&!stage.aborted)out={ok:true,mode,first:[],taps:0,reps,ear:{skip:true}}}
  finally{window.removeEventListener('keydown',onKey);picker=null;replay=null;stage.beat.stop();stage.timer(0)}
  return out||undefined}});

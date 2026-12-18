@@ -262,8 +262,9 @@ LIVE.reg('result',{async run(card,sum0){
   const A=LIVE.asr,offer=!quiet&&Q.get('offer')!=='0'&&(Q.get('offer')==='1'||!!(A&&A.stored&&A.stored()==null));
   const offRow=offer?'<div class="card rxOff"><div class="ot"><b>다음부터 말을 알아듣게 할까요?</b><span>약 50MB 한 번 받기 · 소리는 폰 안에만</span></div><button type="button" class="more on" data-off="on">켜기</button><button type="button" class="more" data-off="no">아니요</button></div>':'';
   body.className='rx';
-  body.innerHTML=sheet+thru+(s?heroPart(s,V,{seal:today?today.mark:mineOld?'mine':null,still:!today,use,link:okV}):'')
-   +dp+offRow+(sm.lines||[]).map(l=>'<div class="rxBk">'+(l.tag?'<i>'+E(l.tag)+'</i>':'')+'<span>'+E(l.text)+'</span></div>').join('')+rec+tmr;   /* 12-18: 내 책 쪽 · 내일 예고 한 줄(core sum.lines) */
+  const lnH=l=>'<div class="rxBk'+(l.top?' top':'')+'">'+(l.tag?'<i>'+E(l.tag)+'</i>':'')+'<span>'+E(l.text)+'</span></div>';
+  body.innerHTML=sheet+(sm.lines||[]).filter(l=>l.top).map(lnH).join('')+thru+(s?heroPart(s,V,{seal:today?today.mark:mineOld?'mine':null,still:!today,use,link:okV}):'')
+   +dp+offRow+(sm.lines||[]).filter(l=>!l.top).map(lnH).join('')+rec+tmr;   /* 8차: top 줄(못 넘음 까닭)은 맨 위 */   /* 12-18: 내 책 쪽 · 내일 예고 한 줄(core sum.lines) */
   // 넘치면 차례로 줄임(result.css 맨 아래 f1~f8)
   const hx=body.querySelector('.hx');if(hx)hx.style.justifyContent='flex-start';   /* 잴 때만 위로 붙임(가운데 정렬이면 위쪽 넘침이 안 잡힘) */
   const over=()=>{const l=body.lastElementChild;return l.offsetTop+l.offsetHeight>body.clientHeight+.5||(hx&&hx.scrollHeight>hx.clientHeight+.5)};   /* offset 은 올라오는 움직임(transform)을 안 탐 */
