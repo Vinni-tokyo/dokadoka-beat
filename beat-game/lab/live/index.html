@@ -67,6 +67,7 @@
   <div id="set" hidden><div class="qBox"><b>설정</b>
    <button type="button" class="sRow" id="sHelp"><span>학습 방법 설명 보기<small>단계가 바뀔 때마다 어떻게 하는지 알려 줘요</small></span><i id="sHelpV">켬</i></button>
    <button type="button" class="sRow" id="hFeel">이어폰 박 맞추기 ›</button>
+   <button type="button" class="sRow" id="sAsr"><span>내 말 알아듣기<small id="sAsrS">약 50MB 한 번 받기 · 소리는 폰 안에만</small></span><i id="sAsrV">끔</i></button>
    <button type="button" class="btnSub" id="sClose">닫기</button></div></div>
   <!-- 지도 전체(12-18): 장 8개가 세로로 · 잠긴 장은 이름만 · 지나온 칸은 눌러 다시 하기(점은 처음 한 번만) -->
   <div id="map" hidden><div class="qBox mapBox"><div class="row"><b>지도</b><button type="button" class="btnSub mapX" id="mapX">닫기</button></div><div class="mapList" id="mapList"></div></div></div>
@@ -98,7 +99,7 @@
 
  <!-- 이야기 한 토막(12-18 · STAGE_RULES §9): 장 첫머리(처음 한 번) → 스테이지 앞 토막. 눌러서 넘김 · 그다음 간지 -->
  <section id="story" class="scr">
-  <header class="gTop"><button class="pill" id="stX" type="button" aria-label="홈으로">✕</button><span class="gPrev" id="stHead"></span><span class="stDots" id="stDots"></span></header>
+  <header class="gTop"><button class="pill" id="stX" type="button" aria-label="홈으로">✕</button><span class="gPrev" id="stHead"></span><span class="stDots" id="stDots"></span><button type="button" class="stSkip" id="stSkip">바로 배우기 ›</button></header>
   <div class="stBody" id="stBody"></div>
   <button type="button" class="btnMain" id="stGo">다음 ›</button>
  </section>
@@ -143,10 +144,11 @@
  <!-- 판 고르기 한 장(골라서 하기 · 지도 칸 · 무작위가 같이 씀) -->
  <div id="pkSheet" hidden><div class="qBox pkBox">
   <small class="pkWhy" id="pkWhy"></small><b class="jp" lang="ja" id="pkJp"></b><span id="pkKo"></span>
-  <button type="button" class="sRow pkAll" data-w="all"><span>처음부터 다<small>따라 쳐 보기 → 듣기 → 말하기</small></span><i>2분</i></button>
-  <button type="button" class="sRow" data-w="rally"><span>따라 쳐 보기만<small>박에 맞춰 따라 말하며 톡</small></span><i>45초</i></button>
-  <button type="button" class="sRow" data-w="main"><span>듣기만<small>글 없이 듣고 뜻 고르기</small></span><i>40초</i></button>
-  <button type="button" class="sRow" data-w="voice"><span>말하기만<small>소리 내어 대답하기</small></span><i>1분</i></button>
+  <!-- 12-19 검수 Y5: 하루 막대 · 홈과 같은 단계 이름 · 시간(시간은 core pickSheet 가 채움) -->
+  <button type="button" class="sRow pkAll" data-w="all"><span>처음부터 다<small id="pkAllS">새 말 소개 → 낱말 익히기 → 박에 맞춰 익히기 → 본무대</small></span><i id="pkAllT">3분</i></button>
+  <button type="button" class="sRow" data-w="rally"><span>박에 맞춰 익히기만<small>노래에 맞춰 말하고 톡</small></span><i>1분</i></button>
+  <button type="button" class="sRow" data-w="main"><span>본무대만<small>글 없이 듣고 뜻 고르기</small></span><i>30초</i></button>
+  <button type="button" class="sRow" data-w="voice"><span>이어서 말하기만<small>소리 내어 대답하기</small></span><i id="pkVoT">1분 20초</i></button>
   <button type="button" class="btnSub" id="pkClose">닫기</button></div></div>
 </div>
 <script src="story.js"></script>

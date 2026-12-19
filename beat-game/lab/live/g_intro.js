@@ -6,12 +6,12 @@ const L=window.LIVE,{Q,A,LAT,ctx,load,env,vspan,clamp,esc,chunkTexts,atPlace,who
    ① 묻는 말(보라) ② 내 대답(연두): 덩어리 한 짝 = [읽기 / 일본어(64 → 폭에 맞춰 1px씩 · 26 까지 · 덩어리마다) / 막대 22개 파형 18 / 뜻 28] · 왼쪽 4px 띠.
       쪽에 들어오면 원어민 문장 소리 한 번 · 소리 나는 덩어리만 진하게(나머지 0.32 · 띠 회색) → 끝나면 「다음 ›」 이 연두로 밝아지고 살짝 커짐. 넘김은 학습자가 직접(12-19 사용자: 자동 넘김 없앰).
    ③ 덩어리로 듣기: 말풍선 엇갈림(묻는 말 왼쪽 · 내 대답 오른쪽 · 폭 92%) · 풍선 안 덩어리 [일본어(같은 크기 · 46 → 20) / 읽기 15 / 뜻 19] · 누르면 그 덩어리 소리 + 밑 진행 막대 → 끝나면 ✓ · 저절로 안 넘어감.
-      처음엔 첫 덩어리에 「눌러 들어 보세요」 + 테두리 한 번 깜빡(아무 덩어리나 한 번 누르면 사라짐) · 큰 단추는 덩어리를 다 듣기 전엔 흐리게(누를 수는 있음) → 다 들으면 밝게.
+      처음엔 첫 덩어리에 「눌러 들어 보세요」 + 테두리 한 번 깜빡(아무 덩어리나 한 번 누르면 사라짐) · 큰 단추는 덩어리를 다 듣기 전엔 흐리게 · 눌러도 안 넘어가고 안 들은 덩어리가 흔들림(12-19 R2) → 다 들으면 밝게.
    맨 위 이름표: ① ○○이 묻는 말 · ② 내가 할 대답 · ③ 덩어리로 듣기 — 지금 할 일을 1초 안에.
    지킬 것: 「다음 ›」 · ③ 큰 단추는 그 쪽(①②) 소리가 한 번 끝날 때까지 잠금 · 쪽이 바뀐 뒤 0.4초는 누름을 받지 않음 · 물결 없음.
    맨 처음 한 번(o.gate): ① 쪽 글을 가린 채 큰 소리 단추를 눌러야 소리가 나고 소리가 끝난 뒤 글이 보임(소리 장치는 누름으로 깨움) */
 L.intro3=async function intro3(stage,o){
- const s=o.sent,key=o.key,gate=!!(o.gate||Q.get('gate')),GO=o.words?'낱말 익히기 <small>1분</small>':'박에 맞춰 익히기 <small>1분</small>';
+ const s=o.sent,key=o.key,gate=!!(o.gate||Q.get('gate')),SS=w=>(LIVE.stepSec&&LIVE.stepSec(w,key))||'',GO=o.words==='say'?'소리 내어 보기 <small>'+SS('say')+'</small>':o.words?'낱말 익히기 <small>'+SS('words')+'</small>':'박에 맞춰 익히기 <small>'+SS('practice')+'</small>';   /* o.words: 'words' | 'say'(낱말 소리 없는 문장 · 12-19 R2) | false */
  const SP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
  let B;try{B=await Promise.all(['pa','me'].map(async side=>{const sb=await load(s[side].audio);return {sent:sb,ch:await Promise.all(s[side].chunks.map(c=>load(c.audio).catch(()=>sb)))}}))}catch(e){if(stage.aborted)return;throw e}
  if(stage.aborted)return;
@@ -46,7 +46,11 @@ L.intro3=async function intro3(stage,o){
   dots();fitCk()}
  const dots=()=>{const d=root.querySelector('.i3Sub .dots');if(!d)return;const n=ckHeard.pa.concat(ckHeard.me).filter(x=>x).length;
   d.innerHTML=ckHeard.pa.map(x=>'<i class="'+(x?'v':'')+'"></i>').join('')+ckHeard.me.map(x=>'<i class="'+(x?'m':'')+'"></i>').join('')+'<em>'+n+'/'+nCk+'</em>';
-  const g=foot.querySelector('.i3Go');if(g)g.classList.toggle('soft',n<nCk)};   /* 다 듣기 전엔 흐리게(누를 수는 있음) → 다 들으면 밝게 */
+  const g=foot.querySelector('.i3Go');if(g){const soft=n<nCk;if(soft!==g.classList.contains('soft')||soft){g.classList.toggle('soft',soft);g.innerHTML=soft?(nCk-n)+'개 더 들으면 시작':GO}}};   /* 12-19 N9: 잠긴 동안 회색 + 「n개 더 들으면 시작」 → 다 들으면 연두 + 단계 이름 */   /* 다 듣기 전엔 흐리게 · 눌러도 안 넘어감(12-19 R2: 안 들은 덩어리가 살짝 흔들리며 「이것도 들어 봐요」) → 다 들으면 밝게 */
+ /* 아직 안 들은 덩어리 알리기: 흔들림 한 번(0.36초) + 첫 안 들은 덩어리의 풍선 이름표 옆 「이것도 들어 봐요 ▾」(덩어리를 누르면 사라짐) */
+ function nudge(){root.querySelectorAll('.i3More').forEach(e=>e.remove());let first=null;
+  for(const c of root.querySelectorAll('.i3C')){if(ckHeard[c.dataset.s][+c.dataset.i])continue;if(!first)first=c;c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge')}
+  if(first){const lb=first.closest('.i3Bub').querySelector('.lb');root.querySelectorAll('.i3Hint').forEach(e=>e.remove());lb.insertAdjacentHTML('beforeend','<em class="i3Hint i3More">이것도 들어 봐요 ▾</em>')}}
  /* ③ 글 맞춤: 풍선 안 덩어리는 같은 크기(가장 긴 것 기준 · 최대 → 20) · 위아래가 넘치면 최대 크기를 한 단씩 */
  function fitCk(){const M=root.querySelector('.i3Mid3');let cap=parseFloat(getComputedStyle(root).getPropertyValue('--i3cMax'))||46;
   const fit=()=>{for(const bb of M.querySelectorAll('.i3Bub')){const js=[...bb.querySelectorAll('.j')];let z=cap;for(const j of js)j.style.fontSize=z+'px';
@@ -64,7 +68,7 @@ L.intro3=async function intro3(stage,o){
   {const n=foot.querySelector('[data-a="next"]');if(n){n.disabled=false;n.classList.add('ready')}const pl=foot.querySelector('.i3Play');if(pl)pl.setAttribute('aria-label','다시 듣기')}
   }   /* 「다음 ›」 이 밝아질 뿐 · 넘김은 학습자가 누름 */
  /* ③ 덩어리 소리: 그 덩어리만 진하게(나머지 0.45) · 밑 4px 진행 막대 · 끝나면 ✓ */
- function playCk(t){const side=t.dataset.s,i=+t.dataset.i,my=++tok;if(!tapped){tapped=true;root.querySelectorAll('.i3Hint').forEach(e=>e.remove());root.querySelectorAll('.i3C.hint').forEach(e=>e.classList.remove('hint'))}stage.audio.stop();cancelAnimationFrame(raf);
+ function playCk(t){const side=t.dataset.s,i=+t.dataset.i,my=++tok;if(!tapped){tapped=true;root.querySelectorAll('.i3Hint').forEach(e=>e.remove());root.querySelectorAll('.i3C.hint').forEach(e=>e.classList.remove('hint'))}root.querySelectorAll('.i3More').forEach(e=>e.remove());t.classList.remove('nudge');stage.audio.stop();cancelAnimationFrame(raf);
   const b=buf[side].ch[i],sp=vspan(b),h=stage.audio.playBuf(b,{glow:false,wave:false}),st=h.when+LAT.out+sp.lead,bar=t.querySelector('.pb b');
   for(const c of root.querySelectorAll('.i3C')){c.classList.toggle('dim',c!==t);c.classList.toggle('now',c===t)}bar.style.width='0';
   const tick=()=>{if(my!==tok)return;const f=clamp((A.ctx.currentTime-st)/sp.len,0,1);bar.style.width=(f*100)+'%';if(f<1)raf=requestAnimationFrame(tick)};tick();
@@ -74,7 +78,7 @@ L.intro3=async function intro3(stage,o){
   if(a==='play'){if(veil){ctx();LAT.fix()}play()}
   else if(a==='next'&&page<2)setPage(page+1);
   else if(a==='back'&&page>0)setPage(page-1);
-  else if(a==='go'&&page===2)done('go')};
+  else if(a==='go'&&page===2){if(ckHeard.pa.concat(ckHeard.me).every(x=>x))done('go');else nudge()}};
  root.addEventListener('click',click);foot.addEventListener('click',click);
  setPage(0);
  const r=await Promise.race([fin,stage.wait(86400).then(()=>'x')]);   /* 닫으면(✕) stage.wait 가 깨어남 */

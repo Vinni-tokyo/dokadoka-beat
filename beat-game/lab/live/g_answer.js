@@ -175,7 +175,7 @@ LIVE.reg('answer',{async run(stage,o){
  // ── 마디 하나 ──
  async function bar(q,i,total,again){
   dbg.bar=i+1;dbg.ok=q.ok;dbg.q=q.q;dbg.key=q.key;if(q.q==='core'&&!ear)CORED.add(LIVE.today()+q.key);
-  const from=mode==='check'&&!newKey.includes(q.key)&&rec.learned(q.key)?(rec.gap()===0&&nth<=2?'어제 배운 말':'전에 배운 말'):q.q==='amean'?'내 대답':q.q==='chunk'?q.back.me.tag:'상대 말',B=q.back;
+  const from=q.tag||(mode==='check'&&!newKey.includes(q.key)&&rec.learned(q.key)?(rec.gap()===0&&nth<=2?'어제 배운 말':'전에 배운 말'):q.q==='amean'?'내 대답':q.q==='chunk'?q.back.me.tag:'상대 말'),B=q.back;   /* 12-19 재검수 N6: core 가 붙인 이름표(「아까 틀린 말」)가 먼저 */
   optEl.forEach((b,k)=>{b.className='anOpt';b.firstChild.textContent=q.opts[k]});
   hint.textContent=ear?'아직 안 배운 말이에요. 몇 개나 들리는지만 볼게요':nth<=3&&i===0&&!again?'듣고 나면 고를 뜻이 나와요':'';
   timer(0);phase('listen');state('listen',again?'듣기 · 한 번 더':'듣기 · 글 없이',from);
@@ -265,7 +265,7 @@ LIVE.reg('answer',{async run(stage,o){
  const first=[],total=plan.length;let n=0,out=null,all=false;const lost=new Set();
  // 본무대 마지막 마디(오늘 핵심)를 맞힌 직후 한 줄 — 뼈대가 판 끝에 같은 글을 따로 띄우므로(core 의 learned) 겹치지 않게 opts.moment===true 일 때만
  const moment=mode==='main'&&!o.restart&&o.moment===true;
- const mk=i=>{if(plan[i].q==='word')return plan[i];if(plan[i].q==='say')return {q:'say',key:plan[i].key,part:plan[i].part||'me'};const q=makeQ(plan[i],X,st);q.learned=moment&&i===total-1&&q.q==='core'&&q.key===o.key;return q};
+ const mk=i=>{if(plan[i].q==='word')return plan[i];if(plan[i].q==='say')return {q:'say',key:plan[i].key,part:plan[i].part||'me'};const q=makeQ(plan[i],X,st);if(plan[i].tag)q.tag=plan[i].tag;q.learned=moment&&i===total-1&&q.q==='core'&&q.key===o.key;return q};
  try{
   for(let i=0;i<total;i++){
    const q=mk(i);if(q.q==='say'){if(!await sayBar(q,i))break;if(i===total-1)all=true;continue}

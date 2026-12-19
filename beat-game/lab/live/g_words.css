@@ -108,3 +108,11 @@
 .wdQRe svg{width:24px;height:24px}
 .wdQRe:active{transform:scale(.94)}
 .wd[data-ph=quiz] .wdSay{position:relative}
+/* 12-19 Y9: 읽기 줄 = 가나 + 한글 읽기 */
+.wdR{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+.wdR i{font-style:normal;color:var(--txt);font-weight:700}
+.wdR:empty{display:none}
+/* 12-19 R1 · R2 소리 내어 보기: 상대 말 이름표 = 보라(원어민) · 큰 글은 폭에 맞춰 줄임(wdFit) */
+.wdTag.pa{color:var(--voice);background:#9d8cff1f}
+.wdW.wdFit{cursor:default}
+.wdCell.ck b{font-size:16px;white-space:nowrap}   /* 덩어리 자리 칸: 한 줄(「どうされました/か」 끊김 없게) */

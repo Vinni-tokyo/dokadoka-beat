@@ -439,6 +439,10 @@ canvas.wave{display:block;width:100%}
 .stCh b{font-size:28px;font-weight:800;letter-spacing:-.02em}
 .stTx{font:500 20px/1.65 var(--ff);word-break:keep-all;text-wrap:pretty}
 .stHint{font-size:13px;color:var(--sub)}
+/* 12-19 재검수 N2: 바로 들어온 첫 판 · 이야기 첫 쪽 맨 위 약속 시간 한 줄 */
+.stDay{align-self:flex-start;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:7px 14px;border-radius:18px;background:var(--sf2);font:700 14px/1.3 var(--ff);color:var(--txt);margin-bottom:10px}
+.stDay span{white-space:nowrap}
+.stDay i{display:inline-grid;place-items:center;width:17px;height:17px;margin-right:4px;border:1.5px solid currentColor;border-radius:50%;font:800 10.5px/1 var(--ff);font-style:normal;vertical-align:1px}
 #story .btnMain{width:100%}
 /* 장 끝 축하 · 레벨업 */
 #lv{padding:20px 16px 28px;gap:14px}
@@ -543,7 +547,6 @@ canvas.wave{display:block;width:100%}
 /* 골라서 하기(12-18) */
 #pick{padding:0 16px 16px}
 .pkBody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-bottom:12px}
-.volHd{font:800 15px/1.2 var(--ff);color:var(--txt);padding:16px 4px 4px;border-bottom:2px solid var(--line);letter-spacing:.04em}   /* 1권 · 2권 머리(지도 · 골라서 하기) */
 .pkCh{font-size:13px;font-weight:700;color:var(--sub);padding:12px 4px 2px}
 .pkCh small{font:800 12px/1 var(--ff);color:var(--me);margin-right:6px}
 .pkRow{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:8px 12px;border-radius:14px;background:var(--sf)}
@@ -729,3 +732,25 @@ canvas.wave{display:block;width:100%}
 .shLg span{display:flex;align-items:center;gap:4px}
 .shLg .nd{width:10px;height:10px;border-width:1.5px;pointer-events:none}
 .shLg .nd.show{width:12px;height:12px}
+/* 12-19 권 고르기(지도 · 골라서 하기 맨 위 두 칸 · 지금 보는 권 = 연두) · 홈 머리 작은 「n권」 */
+.volTabs{flex:none;display:flex;gap:8px;margin:2px 0 8px}
+.volTabs[hidden]{display:none}
+.volTabs button{flex:1 1 0;min-width:0;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--sf);color:var(--sub);font:600 14px/1.2 var(--ff);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+.volTabs button b{font-weight:800}
+.volTabs button.on{border-color:var(--me);background:var(--me);color:var(--ink)}
+.hVol{display:inline-block;margin-right:6px;padding:1px 6px;border:1.5px solid var(--me);border-radius:6px;font:800 11px/15px var(--ff);color:var(--me);vertical-align:1px}
+/* 12-19 검수 Y3 · Y7 · Y11 · Y10 · G7 */
+button.hVol{position:relative;cursor:pointer;background:none}
+button.hVol::after{content:"";position:absolute;inset:-16px -8px}   /* 누르는 자리 48 */
+#hShBox .volTabs{margin:0 0 4px}   /* ≡ 판 맨 위 권 고르기 */
+#hGo.plan{height:auto;min-height:64px;flex-direction:column;gap:3px;padding:9px 18px 10px;white-space:normal}
+#hGo .hGoT{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+#hGo .hGoP{display:block;max-width:100%;text-align:center;font:700 12.5px/1.45 var(--ff);opacity:.8;text-wrap:balance;word-break:keep-all}
+#hGo .hGoP>span{white-space:nowrap}
+#hGo .hGoP i{display:inline-grid;place-items:center;width:15px;height:15px;margin:0 3px 0 0;border:1.5px solid currentColor;border-radius:50%;font:800 9.5px/1 var(--ff);font-style:normal;vertical-align:1px}
+.hEnd .eMore small{font-size:12px;font-weight:600;margin-left:2px}
+.stSkip{flex:none;height:44px;padding:0 4px 0 10px;margin-right:-4px;font:700 13px/1 var(--ff);color:var(--sub);white-space:nowrap}
+.stSkip[hidden]{display:none}
+.pText small.pNg{display:block;margin-top:10px;font:700 15px/1.35 var(--ff);color:var(--sub)}
+.sRow[hidden]{display:none}
+#home .hChap{align-self:stretch;line-height:52px}

@@ -170,7 +170,7 @@ LIVE.reg('result',{async run(card,sum0){
  let sum=getSum(kind==='voice'?'yes':null)||sum0;if(demo&&Q.get('said'))sum.said=Q.get('said');
  const ask=list=>card.buttons(list);
  /* 3장 시범 한 번 묻기(CH3_SPEC §C-2 · core 가 sum.pilotAsk 로 켬 · 처음 3번): 칩 셋 · 안 눌러도 됨 · 누르면 칩만 연두 테 · 기록은 폰 안(LIVE.pilotAsk) */
- const pAsk=sm=>{const q=sm&&sm.pilotAsk,K={pace:['입 판 빠르기 어땠어요?',[['fast','빨라요'],['ok','딱 좋아요'],['slow','느려요']]],words:['낱말 익히기가 도움이 됐나요?',[['yes','네'],['meh','보통'],['no','아니요']]]}[q];if(!K)return;
+ const pAsk=sm=>{const q=sm&&sm.pilotAsk,K={pace:['이어서 말하기 빠르기 어땠어요?',[['fast','빨라요'],['ok','딱 좋아요'],['slow','느려요']]],words:['낱말 익히기가 도움이 됐나요?',[['yes','네'],['meh','보통'],['no','아니요']]]}[q];if(!K)return;
   const el=document.createElement('div');el.className='rxPA';el.innerHTML='<p>'+E(K[0])+'</p><div>'+K[1].map(([v,t])=>'<button type="button" data-pa="'+v+'">'+E(t)+'</button>').join('')+'</div>';
   el.onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-pa]');if(!b||el.dataset.done)return;el.dataset.done=1;b.classList.add('on');if(LIVE.pilotAsk)LIVE.pilotAsk(q,b.dataset.pa)};btns.append(el)};   /* 검수 12-19 #3: 카드 안이 아니라 맨 아래 단추 밑에(카드 높이를 잴 때 이미 자리를 차지하도록 paint 보다 먼저 부름) */
  const mark=v=>'<i class="mk v'+v+'"></i>';
@@ -268,7 +268,7 @@ LIVE.reg('result',{async run(card,sum0){
   // 이미 진한 도장인 오늘 문장: 「탁」 없이 「내 말」 도장을 찍힌 채로
   const mineOld=!today&&V.rest.find(x=>x.key===k0&&x.mark==='mine');
   // 「말을 알아듣게 할까요」: 단추를 누른 뒤가 아니라 카드 안 한 줄(입 판 · 아직 안 물었을 때만)
-  const A=LIVE.asr,offer=!quiet&&Q.get('offer')!=='0'&&(Q.get('offer')==='1'||!!(A&&A.stored&&A.stored()==null));
+  const A=LIVE.asr,offer=!quiet&&Q.get('offer')!=='0'&&(Q.get('offer')==='1'||!!(A&&A.stored&&A.stored()==null)&&(sm.day||1)>1);   /* 12-19 검수 G7: 첫날 결과에는 안 냄(둘째 날부터 · 설정에서도 켬) */
   const offRow=offer?'<div class="card rxOff"><div class="ot"><b>다음부터 말을 알아듣게 할까요?</b><span>약 50MB 한 번 받기 · 소리는 폰 안에만</span></div><button type="button" class="more on" data-off="on">켜기</button><button type="button" class="more" data-off="no">아니요</button></div>':'';
   body.className='rx';
   const lnH=l=>'<div class="rxBk'+(l.top?' top':'')+'">'+(l.tag?'<i>'+E(l.tag)+'</i>':'')+'<span>'+E(l.text)+'</span></div>';

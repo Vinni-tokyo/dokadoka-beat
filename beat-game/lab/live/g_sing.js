@@ -333,7 +333,7 @@ L.reg('sing',{async run(stage,o){
  const CARD={mean:['say','뜻만 보고 말하기','이번엔 일본어 글 없이, 뜻만 보고 말해요.'],free:['mic','도움 없이 대답하기','상대 말만 듣고 대답해요. 글도 뜻도 없어요.'],again:['re','놓친 말 한 번 더','뜻을 보고 한 번 더 말해요.']};
  const GN={echo:'따라 말하기',mean:'뜻 보고 말하기',free:'도움 없이'};
  /* 판 첫 마디가 「지난 말 · 도움 없이」일 때 그 앞 카드(검수 12-19 #5) · 「어제」는 정말 어제일 때만(8차: 오늘 배운 말에 「어제」라 하지 않음) */
- const startCard=k=>['mic',(L.rec.kept&&L.rec.kept().includes(k)?'아까 배운 말':L.rec.gap&&L.rec.gap()>0?'지난번에 배운 말':'어제 말')+' 먼저','도움 없이 말해 봐요. 상대 말만 듣고 대답해요.'];
+ const startCard=k=>['mic',o.miss&&o.miss===k?'아까 틀린 말 한 번 더':(L.rec.kept&&L.rec.kept().includes(k)?'아까 배운 말':L.rec.gap&&L.rec.gap()>0?'지난번에 배운 말':'어제 말')+' 먼저','도움 없이 말해 봐요. 상대 말만 듣고 대답해요.'];
  /* 카드를 걷기 전에 다음 마디 첫 화면을 먼저 그림(검수 12-19 #4 · 0.3초 동안 앞 마디 화면이 비치지 않게) — 그 마디가 소리와 함께 그릴 화면과 같은 꼴 · 띠 작은 글만 「곧 시작」 */
  const pre=q=>{if(!q)return;const s=q.sent;hint.textContent='';pvShow(false);root.dataset.ph='wait';
   if(q.again){say(s,{me:'mean'});band('think','곧 내 차례','')}

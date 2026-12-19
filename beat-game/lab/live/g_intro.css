@@ -67,6 +67,9 @@
 .i3Btm{display:grid;grid-template-columns:56px 1fr;gap:10px}
 .i3Back{height:var(--i3B);border-radius:18px;background:var(--sf2);display:grid;place-items:center;color:var(--sub);font-size:22px}
 #foot .i3Go{height:var(--i3B);border-radius:18px}
-#foot .i3Go{transition:opacity .3s}
-#foot .i3Go.soft{opacity:.4}   /* 덩어리를 다 듣기 전: 흐리게(누를 수는 있음) → 다 들으면 밝게 */
+#foot .i3Go{transition:opacity .3s,background .3s,color .3s}
+#foot .i3Go.soft{background:var(--sf2);color:var(--dim);box-shadow:inset 0 0 0 1.5px var(--line);font-size:17px}   /* 덩어리를 다 듣기 전: 회색 + 「n개 더 들으면 시작」(누를 수는 있음 · 흔들림) → 다 들으면 연두(12-19 N9) */
 .i3No{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:7px;border:2px solid currentColor;border-radius:50%;font-style:normal;font-size:13px;font-weight:800;vertical-align:2px}   /* 쪽 번호 동그라미(①②③ 글자는 폰마다 작게 보여서) */
+/* 12-19 R2: 다 듣기 전 큰 단추를 누르면 안 들은 덩어리가 살짝 흔들림(한 번 · 퍼짐 없음) */
+.i3C.nudge{animation:i3Nudge .36s ease-in-out 1}
+@keyframes i3Nudge{20%{transform:translateX(-4px)}45%{transform:translateX(4px)}70%{transform:translateX(-2px)}100%{transform:none}}
