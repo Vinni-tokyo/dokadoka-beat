@@ -17,7 +17,7 @@ L.intro3=async function intro3(stage,o){
  if(stage.aborted)return;
  const buf={pa:B[0],me:B[1]},heard={pa:false,me:false},ckHeard={pa:s.pa.chunks.map(()=>false),me:s.me.chunks.map(()=>false)};
  const root=document.createElement('div');root.className='in3';stage.win.append(root);
- const foot=stage.foot,place=atPlace(s.scene.name),who=whoOf(key),nCk=s.pa.chunks.length+s.me.chunks.length;let page=0,tok=0,t0=0,veil=gate,raf=0,tapped=false,done;const fin=new Promise(r=>done=r);
+ const foot=stage.foot,place=atPlace(s.scene.name),who=L.roleName?L.roleName(key):whoOf(key),nCk=s.pa.chunks.length+s.me.chunks.length;let page=0,tok=0,t0=0,veil=gate,raf=0,tapped=false,done;const fin=new Promise(r=>done=r);
  const fresh=()=>performance.now()-t0>400;                                       /* 0.4초 막이 */
  /* 덩어리마다 문장 소리 안 자리(덩어리 클립 길이 비율로 나눔 · 소리 나는 덩어리 · 파형 진행에 씀) */
  const parts=side=>{const sp=vspan(buf[side].sent),len=buf[side].ch.map(x=>vspan(x).len),sum=len.reduce((a,x)=>a+x,0)||1;let acc=0;return len.map(l=>{const a=acc/sum,z=(acc+l)/sum;acc+=l;return {a:sp.lead+sp.len*a,z:sp.lead+sp.len*z}})};
@@ -27,7 +27,7 @@ L.intro3=async function intro3(stage,o){
  /* ── ①② 쪽 배치(B안) — 글자 자리를 바꿀 땐 이 함수 · fitOne 과 live.css 「①② 쪽 배치」 묶음만 ── */
  function onePage(side){const p=s[side],tx=chunkTexts(p),kc=L.koChunks(key,side),pa=side==='pa';
   root.className='in3 one '+(pa?'ask':'me')+(pa&&veil?' veil':'');
-  root.innerHTML='<div class="i3Hd"><b class="i3Tag">'+(pa?'<i class="i3No">1</i>'+esc(iGa(who))+' 묻는 말':'<i class="i3No">2</i>내가 할 대답')+'</b><span>'+esc(place)+' · '+(page+1)+'/3</span></div>'
+  root.innerHTML='<div class="i3Hd"><b class="i3Tag">'+(pa?'<i class="i3No">1</i>'+esc(L.tag&&L.tag(key,'pa')||iGa(who)+' 묻는 말'):'<i class="i3No">2</i>'+esc(L.tag&&L.tag(key,'meW')||'내가 할 대답'))+'</b><span>'+esc(place)+' · '+(page+1)+'/3</span></div>'
    +'<div class="i3Mid">'+p.chunks.map((c,i)=>'<div class="i3Ck" data-i="'+i+'"><div class="r">'+esc(c.sound||'')+'</div><div class="j jp" lang="ja">'+esc(tx[i])+'</div>'+bars(side,i,22)+'<div class="k">'+esc(kc[i]||'')+'</div></div>').join('')+'</div>';
   foot.className='i3Foot '+(pa?'ask':'me');
   foot.innerHTML='<div class="i3Ctl"><button type="button" class="i3Nav" data-a="back"'+(pa?' disabled':'')+'><span>‹ 뒤로</span></button><button type="button" class="i3Play" data-a="play" aria-label="'+(pa&&veil?'눌러서 듣기':'다시 듣기')+'">'+SP+'</button><button type="button" class="i3Nav i3Next'+(heard[side]?' ready':'')+'" data-a="next"'+(heard[side]?'':' disabled')+'><span>다음 ›</span></button></div>';
@@ -38,7 +38,7 @@ L.intro3=async function intro3(stage,o){
   fit();while(M.scrollHeight>M.clientHeight+1&&cap>26){cap-=2;if(g<3)M.style.gap=(parseFloat(getComputedStyle(M).rowGap)*.8)+'px',g++;fit()}}
  /* ── ③ 쪽 배치(A안) ── */
  function chunkPage(){root.className='in3 ck3';foot.className='i3Foot ck';
-  const bub=side=>{const p=s[side],tx=chunkTexts(p),kc=L.koChunks(key,side);const hint=side==='pa'&&!tapped;return '<div class="i3Bub '+(side==='pa'?'v':'m')+'"><div class="lb"><span>'+(side==='pa'?'묻는 말 · '+esc(who):'내 대답')+'</span>'+(hint?'<em class="i3Hint">눌러 들어 보세요 ▾</em>':'')+'</div>'
+  const bub=side=>{const p=s[side],tx=chunkTexts(p),kc=L.koChunks(key,side);const hint=side==='pa'&&!tapped;return '<div class="i3Bub '+(side==='pa'?'v':'m')+'"><div class="lb"><span>'+(side==='pa'?esc(L.tag&&L.tag(key,'paS')||'묻는 말')+(L.tag&&L.tag(key,'paS')&&L.tag(key,'paS')!=='묻는 말'?'':' · '+esc(who)):esc(L.tag&&L.tag(key,'me')||'내 대답'))+'</span>'+(hint?'<em class="i3Hint">눌러 들어 보세요 ▾</em>':'')+'</div>'
    +p.chunks.map((c,i)=>'<button type="button" class="i3C'+(hint&&!i?' hint':'')+'" data-s="'+side+'" data-i="'+i+'"><span class="hd'+(ckHeard[side][i]?' on':'')+'" aria-hidden="true">'+(ckHeard[side][i]?'✓':'')+'</span><b class="j jp" lang="ja">'+esc(tx[i])+'</b><span class="pb"><b></b></span><small class="r">'+esc(c.sound||'')+'</small><span class="k">'+esc(kc[i]||'')+'</span></button>').join('')+'</div>'};
   root.innerHTML='<div class="i3Hd3"><b><i class="i3No">3</i>덩어리로 듣기</b><span>'+esc(place)+' · 3/3</span></div><div class="i3Sub"><span>누르면 그 소리</span><span class="dots"></span></div>'
    +'<div class="i3Mid3">'+bub('pa')+bub('me')+'</div>';

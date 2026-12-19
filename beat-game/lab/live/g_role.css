@@ -140,3 +140,23 @@
 .rec .rt .rxRc i{font:700 13px/1 var(--ff);font-style:normal;border-radius:12px;padding:6px 9px;background:#ffffff0d;color:var(--sub)}
 .rec .rt .rxRc i b{color:var(--txt)}
 @media (max-height:700px){.rxRole .rxRw b.jp{font-size:20px}.rxRole .rxRw strong{font-size:16px}.rxRole .rxRw .hxCmp .cb{height:38px}}
+/* 12-20 첫 사용자 검수(모든 장) */
+/* 🟡3: 상대 말풍선 「🔊 다시」가 아래 글을 덮지 않게(아래 음수 여백을 줄여 꼬리표 줄을 조금 높임) */
+.rlB.pa .rlHear{margin-bottom:-4px}
+/* 🟡6: 첫 조용함 — 들어 보기 단추 한 번 밝게(밝기만 · 퍼지는 물결 없음) · 안내 글 속 스피커 */
+.rlHear.flash{animation:rlFlash 1.2s ease-in-out 1}
+@keyframes rlFlash{0%,100%{filter:none}35%{filter:brightness(1.9)}}
+.rl .wdNote span svg{width:16px;height:16px;vertical-align:-3px;margin:0 2px}
+/* 🟢: 녹음 중 고리 빛이 「● 녹음 중」 글을 덮지 않게 5px 내림 */
+.rl .wdRec.recing .wdRl{transform:translateY(5px)}
+/* 앞 곡에 기대는 문장: 「앞에서 한 말」 회색 작은 말풍선(연두 · 보라 아님 · 녹음 대상 아님) */
+.rlPv{flex:none;align-self:center;max-width:92%;border-radius:14px;padding:6px 12px 7px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff26;text-align:left}
+.rlPv .who{font:700 12px/1.2 var(--ff);color:var(--sub);margin-bottom:2px}
+.rlPv .j{font-weight:700;font-size:16px;line-height:1.25;color:#c4c4d0;word-break:keep-all}
+.rlPv .k{font-size:13px;line-height:1.3;color:var(--sub);margin-top:1px}
+.rlCard .flow .rlPv{align-self:center}
+.rlSay[data-fit="3"] .rlPv .j,.rlSay[data-fit="4"] .rlPv .j,.rlSay[data-fit="5"] .rlPv .j{font-size:14px}
+.rlSay[data-fit="4"] .rlPv .k,.rlSay[data-fit="5"] .rlPv .k{display:none}
+@media (max-height:700px){.rlPv{padding:5px 10px 6px}.rlPv .j{font-size:15px}}
+.rlSay.pvS .rlPv{padding:3px 10px 4px}.rlSay.pvS .rlPv .who,.rlSay.pvS .rlPv .k{display:none}.rlSay.pvS .rlPv .j{font-size:13px}
+.rlSay.pvN .rlPv{display:none}

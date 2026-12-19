@@ -135,11 +135,12 @@ LIVE.reg('rally',{async run(stage,o){
  const pp=punct(s.pa.jp,s.pa.chunks),pm=punct(s.me.jp,s.me.chunks);
  // 뜻 글은 뼈대 한 곳에서(소개 · 보기 · 결과와 같은 글): 문장 뜻 = LIVE.ko · 덩어리 줄의 뜻 = LIVE.koChunks(덩어리 뜻을 이어 붙여 문장 뜻을 만들지 않음)
  const koPa=LIVE.ko?LIVE.ko(o.key,'pa'):s.pa.ko,koMe=LIVE.ko?LIVE.ko(o.key,'me'):s.me.ko,kc=LIVE.koChunks?LIVE.koChunks(o.key,'me'):s.me.chunks.map(c=>c.ko);
+ const MT=(LIVE.tag&&LIVE.tag(o.key,'me'))||'내 대답';const MS=/말$/.test(MT)?MT+' 하며':MT+' 말하며';   /* 「내 말 말하며」 → 「내 말 하며」 */   /* 12-20 역할 놀이 검수 🟡2: 내 쪽 이름표 = 역할 칸(대답해요 → 내 대답 · 물어봐요 → 내가 묻는 말 · 그 밖 → 내 말) */
  const sp=(a,f)=>a.map((c,i)=>'<span data-i="'+i+'">'+esc(f(c,i))+'</span>').join(' ');
  const root=document.createElement('div');root.className='ry n'+nc;
  root.innerHTML='<div class="rySay">'
-  +'<div class="ryBub"><i class="ryTg">'+esc(s.role&&s.role!=='상대'?s.role:'상대')+'</i><div class="bj jp" lang="ja">'+s.pa.chunks.map((c,i)=>'<span data-i="'+i+'">'+esc(c.jp+pp[i])+'</span>').join('')+'</div><div class="bk">'+esc(koPa)+'</div><div class="br">'+sp(s.pa.chunks,c=>c.sound||c.kana||'')+'</div></div>'
-  +'<div class="ryMe'+(nc>1?'':' solo')+'"><i class="ryTg me">내 대답</i>'+(nc>1?'<span class="ryMk">'+esc(koMe)+'</span>':'')+'</div><div class="ryRows">'+s.me.chunks.map((c,i)=>'<div class="ryCk"><div class="j jp" lang="ja">'+esc(c.jp+pm[i])+'</div><div class="kr"><span class="k">'+esc(nc>1?kc[i]:koMe)+'</span><span class="r">'+esc(c.sound||c.kana||'')+'</span></div></div>').join('')+'</div>'
+  +'<div class="ryBub"><i class="ryTg">'+esc(LIVE.roleName?LIVE.roleName(o.key):s.role&&s.role!=='상대'?s.role:'상대')+'</i><div class="bj jp" lang="ja">'+s.pa.chunks.map((c,i)=>'<span data-i="'+i+'">'+esc(c.jp+pp[i])+'</span>').join('')+'</div><div class="bk">'+esc(koPa)+'</div><div class="br">'+sp(s.pa.chunks,c=>c.sound||c.kana||'')+'</div></div>'
+  +'<div class="ryMe'+(nc>1?'':' solo')+'"><i class="ryTg me">'+esc(MT)+'</i>'+(nc>1?'<span class="ryMk">'+esc(koMe)+'</span>':'')+'</div><div class="ryRows">'+s.me.chunks.map((c,i)=>'<div class="ryCk"><div class="j jp" lang="ja">'+esc(c.jp+pm[i])+'</div><div class="kr"><span class="k">'+esc(nc>1?kc[i]:koMe)+'</span><span class="r">'+esc(c.sound||c.kana||'')+'</span></div></div>').join('')+'</div>'
   +'<div class="ryWave"></div></div>'
   +(stage.state?'<div class="ryGap"><b class="ryEnd"></b></div>':'<div class="ryBand v"><i class="ic"></i><b></b><small></small></div>')
   +'<div class="ryHand"><div class="ryTop"><span class="ryBlk"><i></i><i></i><i></i><i></i><em></em></span><span class="ryCombo"></span></div>'
@@ -191,7 +192,7 @@ LIVE.reg('rally',{async run(stage,o){
  const P=gNow?planOf(o.key,gNow,D,{pil}):plan(e),B=P.B,BAR=P.BAR,NS=P.ns||8;let mix=assemble(ctx,song,P);root.classList.toggle('ns16',NS>8);   /* 16칸 박 줄은 큰 점을 조금 작게(이웃 1.5칸 = 약 31px) */
  // 12-19 검수 Y1: 예고 줄은 누구 말을 어떻게 하는지 한눈에 — 「다음 · 상대 말을 따라 말하며 톡」/「다음 · 내 대답 말하며 톡」 · 들어가기 마디에도 「다음 · 상대 말 듣기」 · 곡의 첫 상대 말 치는 마디 바로 앞은 크게(big)
  {const fh=P.bars.findIndex(b=>b.kind==='hit'&&b.who==='pa');P.bars.forEach((b,i)=>{const n=P.bars[i+1];if(!n||!(b.cue||b.who==='in'&&n.who!=='end'))return;
-  b.cue='다음 · '+(n.kind==='hit'?(n.who==='pa'?'상대 말을 따라 말하며 톡':'내 대답 말하며 톡'):(n.who==='pa'?'상대 말 듣기':'내 대답 듣기'))+(n.more?' · 이번엔 '+(n.more===1?'하나':n.more+'개')+' 더':'');b.big=i+1===fh})}
+  b.cue='다음 · '+(n.kind==='hit'?(n.who==='pa'?'상대 말을 따라 말하며 톡':MS+' 톡'):(n.who==='pa'?'상대 말 듣기':MT+' 듣기'))+(n.more?' · 이번엔 '+(n.more===1?'하나':n.more+'개')+' 더':'');b.big=i+1===fh})}
  const vw={};for(const w of ['pa','me']){const b=P.bars.find(x=>x.who===w&&x.kind==='listen')||P.bars.find(x=>x.who===w);vw[w]=slice(ctx,song,b.src-PRE,BAR)}   // 물결 그림용(목소리가 가장 또렷한 듣는 마디)
  const paSl=P.pa.chunk_slots.length===s.pa.chunks.length?P.pa.chunk_slots:null,meSl=P.me.chunk_slots.length===nc?P.me.chunk_slots:null;
  const segs=[],notes=[],live=[];                                         // segs = 화면 칸(절대 시각 a) · notes = 채점하는 음 · live = 따라 쳐 보기 음까지
@@ -282,19 +283,19 @@ LIVE.reg('rally',{async run(stage,o){
   const fin=seg.who==='end',tl=fin?tally():null,low=fin&&tl.got<P.taps/2;
   root.classList.toggle('fin',pil&&fin);if(pil&&fin)endEl.textContent='익히기 끝 · '+tl.got+'번 쳤어요';   /* 단계 이름(박에 맞춰 익히기)은 위 줄에 있으니 「익히기 끝」만 · 전체 이름은 375 에서 넘침(390px) */
   if(pil)return showPil(seg,tut,fin);
-  guide.textContent=tut?'연두 막대가 점에 닿을 때 화면 어디든 톡 · 점수는 안 매겨요':view==='hit'?(seg.who==='pa'?'상대 말을 소리 내어 따라 말하며 톡':'내 대답을 소리 내어 말하며 톡'):seg.who==='end'?'':'듣고 나서, 소리 내어 따라 말하며 쳐요';
-  if(view==='hit')setState('tap',tut?'톡':seg.who==='pa'?'상대 말 따라 말하며 · 톡':'내 대답 말하며 · 톡',tut?tutSub(seg):seg.hide?'글 없이':'');   /* 12-19 검수 Y1: 띠 글 하나로 누구 말인지 · 오른쪽 작은 글은 판정 한 줄 자리 */
-  else setState('listen','듣기',seg.who==='pa'?'상대 말':seg.who==='me'?'내 대답':seg.who==='in'?'곧 시작해요':!low?'잘했어요':tl.got?'박이 아직 낯설어요':'이번엔 듣기만 했어요');
+  guide.textContent=tut?'연두 막대가 점에 닿을 때 화면 어디든 톡 · 점수는 안 매겨요':view==='hit'?(seg.who==='pa'?'상대 말을 소리 내어 따라 말하며 톡':MT+'을 소리 내어 말하며 톡'):seg.who==='end'?'':'듣고 나서, 소리 내어 따라 말하며 쳐요';
+  if(view==='hit')setState('tap',tut?'톡':seg.who==='pa'?'상대 말 따라 말하며 · 톡':MS+' · 톡',tut?tutSub(seg):seg.hide?'글 없이':'');   /* 12-19 검수 Y1: 띠 글 하나로 누구 말인지 · 오른쪽 작은 글은 판정 한 줄 자리 */
+  else setState('listen','듣기',seg.who==='pa'?'상대 말':seg.who==='me'?MT:seg.who==='in'?'곧 시작해요':!low?'잘했어요':tl.got?'박이 아직 낯설어요':'이번엔 듣기만 했어요');
   showTail(seg,tut,fin)}
  // 시범 띠 글(12-19 검수 · 1~2초에 할 일): 듣는 칸 「들어요」 · 내 차례 「톡 · 말해요」 · 상대 말 같이(첫날부터) 「같이 톡 · 말해요」 · 끝 = 띠 대신 「연습 끝 · n번 쳤어요」 한 줄
  function showPil(seg,tut,fin){
   if(fin){setState(null,'','');guide.textContent=''}
-  else if(view==='hit'){setState('tap',tut?'톡':seg.who==='pa'?'상대 말 따라 말하며 · 톡':'내 대답 말하며 · 톡',tut?tutSub(seg):seg.hide?'글 없이':'');   /* 12-19 검수 Y1: 「같이 톡 · 말해요」(누구와?) → 누구 말인지 띠 글 하나로 */
-   guide.textContent=tut?'연두 막대가 점에 닿을 때 화면 어디든 톡 · 점수는 안 매겨요':seg.who==='pa'?'상대 말을 소리 내어 따라 말하며 톡':'내 대답을 소리 내어 말하며 톡'}
-  else{setState('listen','들어요',seg.who==='pa'?'상대 말':seg.who==='me'?'내 대답':'곧 시작해요');
+  else if(view==='hit'){setState('tap',tut?'톡':seg.who==='pa'?'상대 말 따라 말하며 · 톡':MS+' · 톡',tut?tutSub(seg):seg.hide?'글 없이':'');   /* 12-19 검수 Y1: 「같이 톡 · 말해요」(누구와?) → 누구 말인지 띠 글 하나로 */
+   guide.textContent=tut?'연두 막대가 점에 닿을 때 화면 어디든 톡 · 점수는 안 매겨요':seg.who==='pa'?'상대 말을 소리 내어 따라 말하며 톡':MT+'을 소리 내어 말하며 톡'}
+  else{setState('listen','들어요',seg.who==='pa'?'상대 말':seg.who==='me'?MT:'곧 시작해요');
    guide.textContent=seg.who==='pa'||seg.who==='me'?'듣고 나서, 소리 내어 말하며 톡':''}
   showTail(seg,tut,fin)}
- const tutSub=seg=>'따라 쳐 보기 · '+(seg.w==='pa'?'상대 말':'내 대답');   /* 따라 쳐 보기: 지금 점이 누구 말 모양인지 */
+ const tutSub=seg=>'따라 쳐 보기 · '+(seg.w==='pa'?'상대 말':MT);   /* 따라 쳐 보기: 지금 점이 누구 말 모양인지 */
  function showTail(seg,tut,fin){
   // 예고 줄(한 마디 앞): 「다음 · 상대 말을 따라 말하며 톡」/「다음 · 내 대답 말하며 톡」 · 곡의 첫 상대 말 치는 마디 앞은 크게(big · Y1)
   cue.textContent=tut?'곡과 같은 자리예요 · 두 번 맞히면 바로 곡':seg.cue||'';cue.classList.remove('soon');cue.classList.toggle('big',!tut&&!!seg.big);

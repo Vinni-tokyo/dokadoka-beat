@@ -74,7 +74,7 @@ L.wordNo=(w,cands,more)=>{const out=[],ok=t=>t&&!BTNLIKE.test(String(t).trim())&
  return out};
 
 L.reg('words',{async run(stage,o){
- const X=await L.extra(),key=o.key,s=o.sent,W=L.words(key,X);
+ const X=await L.extra(),key=o.key,s=o.sent,W=L.words(key,X),MT=(L.tag&&L.tag(key,'me'))||'내 대답',PT=L.tag&&L.tag(key,'paS');   /* 12-20 역할 놀이 검수 🟡2: 이름표 = 역할 칸 */
  if(stage.aborted)return;
  const res={ok:true,first:[],taps:0,reps:0,words:{quiz:[],replay:0}};
  const A=stage.audio,ac=A.ctx,out=L.lat.out||0,dbg=L._dbg.words={ph:'load',ok:-1,i:-1};
@@ -148,7 +148,7 @@ L.reg('words',{async run(stage,o){
  // ── ① 낱말 카드 ──
  async function card(i){
   const w=W[i];cur=i;dbg.ph='card';dbg.i=i;root.dataset.ph='card';
-  say.innerHTML='<span class="wdTag me">내 대답 · 문장 속 자리</span>'+cells(i)
+  say.innerHTML='<span class="wdTag me">'+esc(MT)+' · 문장 속 자리</span>'+cells(i)
    +'<div class="wdMain"><div class="wdTx"><b class="wdW jp" lang="ja">'+esc(w.jp)+'</b>'+rdHtml(w)+'<span class="wdK">'+esc(w.ko)+'</span>'
    +(w.x?'<span class="wdX">'+esc(w.x)+'</span>':'')+lHtml(w)+'</div><button type="button" class="wdSpk" aria-label="낱말 다시 듣기">'+SPK+'</button></div><div class="wdWv"></div>';
   say.querySelector('.wdWv').append(wave);fitCells();fit();
@@ -347,12 +347,12 @@ L.reg('words',{async run(stage,o){
   if(byCk)its.push(Object.assign(whole('me'),{all:true}));   /* 12-19 N10: 덩어리로 말한 뒤 마지막에 내 대답 문장 전체 한 번 */
   for(const it of its)it.sp=span(it.buf);return its}
  async function sayStep(){
-  const its=sayItems(),N=its.length,who=L._in3.whoOf(key),R=res.words.say={mic:micNo?false:mic?true:null,n:0,words:0,skip:0,my:0,nat:0,auto:RECA,quiet:0,cut:0,of:N,unit:its[0].ci<0?'sent':'chunk'};
+  const its=sayItems(),N=its.length,who=L.roleName?L.roleName(key):L._in3.whoOf(key),R=res.words.say={mic:micNo?false:mic?true:null,n:0,words:0,skip:0,my:0,nat:0,auto:RECA,quiet:0,cut:0,of:N,unit:its[0].ci<0?'sent':'chunk'};
   if(doW){const tp=document.querySelector('#tProg b');if(tp)tp.textContent='두 문장 말해 보기'}   /* 12-19 N1: 머리 이름도 지금 할 일로(하루 막대 칸은 그대로) */
   for(let n=0;n<N;n++){const it=its[n],last=n===N-1,pa=it.side==='pa';cur=-1;dbg.ph='say';dbg.i=n;root.dataset.ph='say';root.classList.add('kOn');
    const row=it.ci<0?'':'<div class="wdRow">'+s[it.side].chunks.map((c,j)=>'<div class="wdCell ck'+(j===it.ci?' on':'')+'"><b class="jp" lang="ja">'+esc(c.jp)+'</b><small>'+esc((L.koChunks(key,it.side)[j])||c.ko)+'</small></div>').join('')+'</div>';
    const bk=it.back?backSent():null;
-   say.innerHTML='<span class="wdTag '+(pa?'pa':'me')+'">'+(pa?'묻는 말 · '+esc(who):bk?'내 대답 · 낱말 '+NW+' 이 문장에':it.all?'내 대답 · 문장 전체':'내 대답')+'</span>'+row
+   say.innerHTML='<span class="wdTag '+(pa?'pa':'me')+'">'+(pa?(PT&&PT!=='묻는 말'?esc(PT):'묻는 말 · '+esc(who)):bk?esc(MT)+' · 낱말 '+NW+' 이 문장에':it.all?esc(MT)+' · 문장 전체':esc(MT))+'</span>'+row
     +'<div class="wdMain"><div class="wdTx">'+(bk?'<div class="wdSent jp" lang="ja">'+bk.h+'</div>':'<b class="wdW jp wdFit" lang="ja">'+esc(it.jp)+'</b>')+'<span class="wdR">'+(it.rd?'<i>'+esc(it.rd)+'</i>':'')+'</span><span class="wdK">'+esc(it.ko)+'</span></div>'
     +'<button type="button" class="wdSpk" aria-label="다시 듣기">'+SPK+'</button></div><div class="wdWv"></div>';
    say.querySelector('.wdWv').append(wave);fitBig();fitCells();fit();
