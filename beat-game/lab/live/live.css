@@ -13,7 +13,7 @@
  --me:#c8ff3e; --voice:#9d8cff; --seal:#ff5a4a; --ink:#0b0b10;
  --topH:48px; --botMin:64px; --winX:10px; --winR:22px; --pad:20px;
  --ff:Pret,"Noto Sans JP","Hiragino Sans","Yu Gothic","Noto Sans CJK JP","Noto Sans CJK KR",system-ui,sans-serif;
- --ffDot:Galmuri,"DotGothic16",var(--ff);
+ --ffDot:var(--ff);   /* 12-19 사용자: 라이브 무대에 도트 글꼴 안 씀 → 모두 본문 글꼴 */
  /* 글자 여섯 단 + 상태 글(UX_SPEC §1-1) · 판 화면 영역(§1-2): 말 판 --say · 상태 띠 --band · 물결 띠 --wv */
  --fJ1:32px; --fK1:24px; --fJ2:20px; --fK2:16px; --fG:14px; --fT:12px; --fS:24px;
  --say:340px; --band:64px; --wv:36px;
@@ -167,6 +167,10 @@ canvas.wave{display:block;width:100%}
 .sRow i{flex:none;font-style:normal;font-weight:800;color:var(--me)}
 .sRow[aria-pressed=false] i{color:var(--sub)}
 #set .btnSub{height:52px;margin-top:10px}
+/* 낱말 녹음 두 칸 고르기(12-19): 고른 칸 = 연두 */
+.sSeg{flex:none;display:flex;flex-direction:row!important;gap:0!important;padding:3px;border-radius:12px;background:var(--bg,#0b0b10)}
+.sSeg button{height:38px;padding:0 12px;border-radius:9px;font:700 15px/1 var(--ff);color:var(--sub)}
+.sSeg button[aria-pressed=true]{background:var(--me);color:var(--ink)}
 
 /* ── 넘김 ─────────────────────────────────────── */
 #pass{align-items:center;justify-content:center;padding:0 24px 40px;gap:18px;text-align:center}

@@ -116,3 +116,26 @@
 .wdTag.pa{color:var(--voice);background:#9d8cff1f}
 .wdW.wdFit{cursor:default}
 .wdCell.ck b{font-size:16px;white-space:nowrap}   /* 덩어리 자리 칸: 한 줄(「どうされました/か」 끊김 없게) */
+/* 12-19 자동 녹음(검수 v2): 마이크 모양 = 지금 할 일
+   기본(꽉 찬 연두) = 눌러 주세요 · wait = 흐린 테(기다림) · cue = 속 빈 테 + 좁혀 드는 고리(「말해요」 · 누르는 단추처럼 안 보이게)
+   on = 꽉 찬 연두 + 소리 크기만큼 두꺼워지는 테(--lv · 밖으로 퍼지는 물결 없음) · play = 흐림(내 소리 듣는 중) · 빨강은 「● 녹음 중」 글 앞 점 하나만(깜빡임 없음) */
+.wdMicB{position:relative}
+.wdMicB.wait,.wdMicB.play{background:none;box-shadow:inset 0 0 0 2px #c8ff3e40;color:#c8ff3e66}
+.wdMicB.cue{background:none;box-shadow:inset 0 0 0 2px #c8ff3e80;color:var(--me)}
+.wdCueR{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 4px var(--me);visibility:hidden;pointer-events:none}
+.wdMicB.cue .wdCueR{visibility:visible;animation:wdCue var(--cd,.5s) linear forwards}
+@keyframes wdCue{from{transform:scale(var(--cs,1.4));opacity:.3}to{transform:scale(1);opacity:1}}
+.wdMicB.play{transition:none}
+.wdMicB.on{background:var(--me);color:var(--ink);box-shadow:0 0 0 calc(3px + var(--lv,0) * 12px) #c8ff3e55;transition:box-shadow .06s linear}
+.wdRecDot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff4757;margin-right:7px;vertical-align:1px}
+.wdRec.recing .wdRl,.wdRec.myPlay .wdRl{color:var(--txt)}
+.wdRl svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:var(--me)}
+.wdSlot{align-self:stretch;position:relative}
+.wdMwv{position:absolute;left:50%;top:50%;width:min(100%,260px);height:32px;transform:translate(-50%,-50%);color:var(--me);visibility:hidden}
+.wdRec.recing .wdMwv,.wdRec.myPlay .wdMwv{visibility:visible}
+.wdRec.myPlay .wdPair{visibility:hidden}
+.wd.myOn .wdSay .wdWv{opacity:.3;transition:opacity .15s}
+.wdSkip.big{text-decoration:none;color:var(--txt);background:var(--sf2);box-shadow:inset 0 0 0 1.5px var(--line);padding:12px 22px;border-radius:14px;font-size:16px;font-weight:700}
+.wdRec .wdNote span:empty{display:none}
+#foot .btnMain.wdGo.lock{opacity:1;background:var(--sf2);color:#6a6a7c}   /* 잠긴 큰 단추 = 회색 */
+@media (max-height:700px){.wdMwv{height:28px}.wdCueR{--cs:1.22}}

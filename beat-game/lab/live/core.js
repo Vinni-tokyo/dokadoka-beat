@@ -702,6 +702,8 @@ function learned(text,s){return passShow('<span class="mSent"><b class="jp" lang
 //  &auto=1 이면 0.3초 뒤 저절로 넘어감(시험 대본용)
 const AUTO=!!Q.get('auto');
 const helpOn=()=>!ST.noHelp;
+/* 낱말 녹음(12-19 사용자 「매번 녹음 누르는 게 귀찮아」): 'auto'(기본 · 원어민 소리 뒤 저절로) | 'tap'(마이크를 눌러서) · 저장 칸 recTap · ?rec=auto|tap 이 먼저(주소에만) */
+LIVE.recMode=()=>{const q=Q.get('rec');return q==='auto'||q==='tap'?q:ST.recTap?'tap':'auto'};
 const GATE={cut:{ic:'listen',name:'새 말 소개',sub:'듣고 뜻 알기',sec:'15초',how:['이번 주고받기, 두 문장을 배워요.','묻는 말과 대답, 두 문장을 다 따라 말해요.']},
  practice:{ic:'tap',name:'박에 맞춰 익히기',sub:'노래에 맞춰 말하고 톡',sec:'1분',how:['노래에 맞춰 상대 말도 내 대답도 소리 내어 따라 말해요.','연두 막대가 점에 닿을 때 화면을 톡.']},
  main:{ic:'listen',name:'본무대',sub:'글 없이 듣기',sec:'30초',how:['이번엔 글 없이 들어요.','속으로 먼저 대답해 보고, 뜻을 골라요.']},
@@ -1538,7 +1540,9 @@ LIVE.boot=async function(){
    try{A.micClose()}catch(e){}A.setPref('on');av();let got=false;
    try{got=await A.load(p=>put(p.open?'여는 중… 몇 초만요':'받는 중 '+Math.round(p.got/1048576)+' / '+Math.round(p.total/1048576)+'MB'))}catch(e){}
    delete $('sAsr').dataset.busy;put(got?'준비됐어요 · 다음 판부터 들어요':'지금은 못 받았어요 · 다음에 다시')};
-  $('hSet').onclick=()=>{sheetClose();pv();av();$('set').hidden=false};$('sClose').onclick=()=>{$('set').hidden=true};$('set').onclick=e=>{if(e.target===$('set'))$('set').hidden=true};
+  const rv=()=>{const m=LIVE.recMode();for(const b of $('sRec').querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',b.dataset.v===m?'true':'false');$('sRecS').textContent=m==='auto'?'원어민 소리 뒤 저절로 녹음':'마이크를 한 번 누르면 녹음'};
+  $('sRec').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='tap')ST.recTap=1;else delete ST.recTap;save();rv()};
+  $('hSet').onclick=()=>{sheetClose();pv();av();rv();$('set').hidden=false};$('sClose').onclick=()=>{$('set').hidden=true};$('set').onclick=e=>{if(e.target===$('set'))$('set').hidden=true};
   $('sHelp').onclick=()=>{if(ST.noHelp)delete ST.noHelp;else ST.noHelp=1;save();pv()}}
  addEventListener('pagehide',()=>{LEAVING=true});
  addEventListener('pageshow',e=>{if(!e.persisted)return;LEAVING=false;LAT.reload();if(!CUR&&ORDER.length){home();backGo()}else if(!ORDER.length)location.reload()});   /* 뒤로 가기로 돌아옴: 값을 새로 읽고 홈을 다시 그림(자료를 못 받은 채 얼어 있었으면 새로 읽음) */
