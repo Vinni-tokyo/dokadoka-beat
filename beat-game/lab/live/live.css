@@ -605,10 +605,13 @@ canvas.wave{display:block;width:100%}
 .hPips i.half{border-color:var(--me);background:linear-gradient(90deg,var(--me) 50%,transparent 50%)}
 .hPips i.full{border-color:var(--me);background:var(--me)}
 .hPips i.now{border-color:var(--me);box-shadow:0 0 0 3px #c8ff3e40}
-.hMenu{flex:none;width:48px;height:48px;margin:0 -8px 0 auto;display:grid;place-items:center;color:var(--sub)}
+.hMenu{flex:none;height:48px;margin:0 -8px 0 auto;padding:0 13px 0 8px;display:flex;align-items:center;gap:7px;color:var(--sub)}
+.hMenuT{font:700 12px/1 var(--ff);white-space:nowrap}   /* ≡ 안에 지도 · 기록이 있음을 글로(13-2) */
 .hMenu svg{width:22px;height:22px}
 /* 본문: 카드 하나를 머리와 시작 단추 사이 가운데에서 조금 위로 */
-.hBody{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:44px;overflow:hidden}
+.hBody{flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.hBody::before,.hBody::after{content:"";flex:2 1 0;min-height:0}
+.hBody::after{flex-grow:5}   /* 카드 위 빈 곳 : 아래 빈 곳 = 2 : 5 → 큰 그림이 세로 가운데보다 조금 위(13-2 · 예전 가운데 + 아래 44) */
 .hHero{flex:none;display:flex;flex-direction:column;padding:0 4px}
 /* 상대 말풍선: 꼬리표(역할) · 일본어 18 · 뜻 15 · 안쪽 오른쪽 소리 그림 20 · 누르면 듣기 */
 #home .say{cursor:pointer}
@@ -711,3 +714,8 @@ canvas.wave{display:block;width:100%}
 .hHero[data-fit="3"] .hLead{margin-bottom:8px}
 @media (max-height:700px){.hLead{margin-bottom:10px}.hNote{margin-bottom:8px}}
 #home .meHead .sTag{margin:0}
+/* 13-2: 판 안 지도 기호 뜻 한 줄 */
+.shLg{flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 4px 10px;font:600 11px/16px var(--ff);color:var(--sub);white-space:nowrap}
+.shLg span{display:flex;align-items:center;gap:4px}
+.shLg .nd{width:10px;height:10px;border-width:1.5px;pointer-events:none}
+.shLg .nd.show{width:12px;height:12px}
