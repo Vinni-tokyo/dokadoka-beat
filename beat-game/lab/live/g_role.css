@@ -1,0 +1,142 @@
+/* 이어서 말하기 · 역할 놀이(S9 시범 · role_s9/SPEC.md §3 · §4 · §9) — 녹음 손 자리는 g_words.css 의 .wdRec 꼴을 그대로 씀
+   창 안: 사다리 32 → 말 판(남는 높이) → 상태 띠(뼈대 #band · top = --say) → 손 자리 240(작은 화면 200) · 보라 = 원어민 · 상대 · 연두 = 나 · 빨강은 「● 녹음 중」 점 하나 */
+#win.rlOn{--rlHand:240px;--say:calc(100% - var(--band) - var(--rlHand))}
+@media (max-height:700px){#win.rlOn{--rlHand:200px}}
+#win.rlOn #band.r{background:#ffffff10;color:var(--txt)}   /* 흰 띠(내 소리 · 확인) */
+.rl{position:absolute;inset:0;display:flex;flex-direction:column;font-family:var(--ff)}
+.rlLad{flex:none;display:flex;align-items:center;gap:6px;height:32px;margin:14px 16px 0}
+.rlLad span{flex:1 1 0;min-width:0;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--ff);color:#6a6a7c;box-shadow:inset 0 0 0 1.5px #2e2e3c;white-space:nowrap}
+.rlLad span.done{color:var(--me);box-shadow:inset 0 0 0 1.5px #c8ff3e99}
+.rlLad span.on{background:var(--me);color:var(--ink);box-shadow:none}
+.rlLad .rlPast{display:none;flex:none;font:700 14px/1 var(--ff);font-style:normal;color:#8a8aa0;white-space:nowrap}
+.rlLad.past .rlPast{display:block}
+.rl.noLad>.rlLad{visibility:hidden}
+.rlSay{flex:1 1 0;min-height:0;margin:12px 16px 4px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:hidden;cursor:default}
+.rlGap{flex:none;height:var(--band)}
+.rlHand{flex:none;height:var(--rlHand);display:flex;flex-direction:column;justify-content:flex-start;padding:16px 16px 0}   /* 검수 v2: 마이크 자리 고정(위에서 16 · 안 들림에서 아래가 바뀌어도 안 움직임) */
+.rlHand .wdRec{gap:8px}
+/* 따라: 문장 하나 */
+.rlOne{display:flex;flex-direction:column;gap:4px}
+.rlTag{display:flex;align-items:center;gap:6px;font:700 14px/1.2 var(--ff);margin-bottom:6px}
+.rlTag svg{width:16px;height:16px;flex:none}
+.rlTag.v{color:var(--voice)}
+.rlTag.m{color:var(--me)}   /* 검수 v2: 따라 꼬리표 = 「🔊 원어민 · 내가 할 말(역할)」 · 내 말이라 연두 */
+.rlJ{font-weight:800;font-size:34px;line-height:1.22;letter-spacing:-.01em;word-break:keep-all}
+.rl .ck{display:inline-block}
+.rlR{font-size:15px;color:var(--sub);line-height:1.3}
+.rlK{font-weight:700;font-size:24px;line-height:1.25;word-break:keep-all}
+.rlWv{flex:none;height:36px;position:relative;margin-top:6px}
+.stage .rlWv canvas.wave{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;transition:opacity .15s}
+.rl.dimWv .rlWv canvas.wave{opacity:.3}
+/* 말풍선(§4): pa = 왼쪽 보라 · me = 오른쪽 연두 · act = 그 차례 · idle = 꺼짐 */
+.rlB{flex:none;border-radius:18px;padding:10px 14px 12px;max-width:92%;min-width:48%;position:relative}
+.rlB.pa{align-self:flex-start;background:#9d8cff14;box-shadow:inset 0 0 0 1.5px #9d8cff40}
+.rlB.me{align-self:flex-end;background:#c8ff3e0d;box-shadow:inset 0 0 0 1.5px #c8ff3e40}
+.rlB.act.pa{background:#9d8cff26;box-shadow:inset 0 0 0 2.5px var(--voice)}
+.rlB.act.me{background:#c8ff3e1a;box-shadow:inset 0 0 0 2.5px var(--me)}
+.rlB.idle{opacity:.38}
+/* 검수 v2 🟡3: 내 차례(떠올리기 · 말해요 · 녹음 중)엔 상대 말풍선 .38 · 「🔊 다시」 단추만 또렷이 */
+.rlB.pa.dim{background:#9d8cff0a;box-shadow:inset 0 0 0 1.5px #9d8cff26}
+.rlB.dim>:not(.who),.rlB.dim .wn{opacity:.38}
+/* 검수 v2 🔴1 · 🟡8: 말풍선 안 「🔊 들어 보기」(내 줄) · 「🔊 다시」(상대 줄) — 누르면 녹음을 버리고 그 원어민 소리 → 다시 「말해요」 */
+.rlB .wn{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rlHear{flex:none;position:relative;display:inline-flex;align-items:center;gap:6px;height:40px;margin:-10px -6px -10px auto;padding:0 14px;border-radius:20px;font:700 16px/1 var(--ff);touch-action:manipulation}
+.rlHear::before{content:'';position:absolute;inset:-4px -2px}   /* 누를 자리 44 */
+.rlHear svg{width:18px;height:18px;flex:none}
+.rlHear.me{background:#c8ff3e1f;color:var(--me)}
+.rlHear.pa{background:#9d8cff2e;color:var(--voice)}
+.rlHear.me.snd{background:var(--me);color:var(--ink)}
+.rlHear.pa.snd{background:var(--voice);color:var(--ink)}
+
+.rlB .who{font:700 14px/1.2 var(--ff);margin-bottom:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rlB .who svg{width:16px;height:16px;flex:none}
+.rlB.pa .who{color:var(--voice)}
+.rlB.me .who{color:var(--me)}
+.rlB .j{font-weight:800;font-size:22px;line-height:1.25;word-break:keep-all}
+.rlB .j.big{font-size:26px}
+.rlB.pa .j{font-weight:700;font-size:20px}
+.rlB .k{font-weight:700;font-size:16px;line-height:1.3;word-break:keep-all;margin-top:2px}
+.rlB.me .k{font-size:19px}
+.rlB .k.big{font-size:24px}
+.rlB .k.s{font-size:15px;font-weight:600;color:var(--sub)}
+.rlB .r{font-size:14px;color:var(--sub);margin-top:2px;line-height:1.3}
+.rlB .q{font-weight:800;font-size:26px;line-height:1.2;color:#c8ff3e70;letter-spacing:.1em}
+.rlB .rlWv{margin-top:0}
+.rlB.wide{min-width:70%}
+.rlSlot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:30px}
+.rlSlot i{display:block;height:6px;border-radius:3px;background:#c8ff3e40}
+.rlOk{display:inline-flex;align-items:center;font:700 14px/1 var(--ff);color:var(--ink);background:var(--me);border-radius:12px;padding:5px 9px;margin-left:auto}
+.rlOops{margin-top:8px;font:700 16px/1.3 var(--ff);color:var(--txt);background:#ffffff14;border-radius:12px;padding:8px 10px}
+/* 넘치면(곁다리부터) */
+.rlSay[data-fit="1"] .rlR,.rlSay[data-fit="2"] .rlR,.rlSay[data-fit="3"] .rlR,.rlSay[data-fit="4"] .rlR,.rlSay[data-fit="1"] .rlB .r,.rlSay[data-fit="2"] .rlB .r,.rlSay[data-fit="3"] .rlB .r,.rlSay[data-fit="4"] .rlB .r{display:none}
+.rlSay[data-fit="2"] .rlB .j.big,.rlSay[data-fit="3"] .rlB .j.big,.rlSay[data-fit="4"] .rlB .j.big{font-size:22px}
+.rlSay[data-fit="2"] .rlB .j,.rlSay[data-fit="3"] .rlB .j,.rlSay[data-fit="4"] .rlB .j{font-size:18px}
+.rlSay[data-fit="3"] .rlJ{font-size:30px}
+.rlSay[data-fit="4"] .rlJ{font-size:28px}
+.rlSay[data-fit="4"] .rlB{padding:8px 12px 9px}
+.rlSay[data-fit="4"] .rlB .k.big{font-size:20px}
+.rlSay.duo[data-fit="3"],.rlSay.duo[data-fit="4"]{gap:8px}
+/* 5: 그래도 넘치면(375×667 · 긴 문장 둘) 글 한 단 더 · 사이 좁게 */
+.rlSay[data-fit="5"] .rlR,.rlSay[data-fit="5"] .rlB .r{display:none}
+.rlSay[data-fit="5"]{gap:6px}.rlSay[data-fit="5"] .rlB{padding:7px 12px 8px}
+.rlSay[data-fit="5"] .rlB .j{font-size:16px}.rlSay[data-fit="5"] .rlB .j.big{font-size:20px}.rlSay[data-fit="5"] .rlB .k{font-size:15px}.rlSay[data-fit="5"] .rlB .k.big{font-size:19px}.rlSay[data-fit="5"] .rlB .who{margin-bottom:4px}
+.rlSay[data-fit="5"] .rlJ{font-size:26px}
+/* 카드 · 판 끝(창 안을 덮음) */
+.rlCard{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 20px;text-align:center;overflow:hidden}
+.rl.card .rlCard,.rl.fin .rlCard{display:flex}
+.rl.card>.rlSay,.rl.card>.rlHand,.rl.fin>.rlSay,.rl.fin>.rlHand{visibility:hidden}
+.rlCard .ct{font:700 16px/1.3 var(--ff);color:var(--sub)}
+.rlCard h1{font:800 32px/1.2 var(--ff);letter-spacing:-.02em;word-break:keep-all}
+.rlCard h1 em{font-style:normal;color:var(--me)}
+.rlCard p{font:600 17px/1.45 var(--ff);color:#d8d8e0;word-break:keep-all}
+.rlCard p.sm{font-size:15px;color:var(--sub)}
+.rlCard .flow{align-self:stretch;display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.rlCard .flow .rlB{max-width:88%;min-width:0;text-align:left}
+.rlCard .flow .rlB .k{font-size:18px}
+.rlCard .flow .rlB .k.big{font-size:22px}
+.rlCard .flow .rlB .j{font-size:20px}
+.rlVerb{font:800 15px/1 var(--ff);border-radius:10px;padding:5px 8px;color:var(--ink)}
+.rlVerb.me{background:var(--me)}
+.rlVerb.pa{background:var(--voice)}
+.rlLad.st{align-self:stretch;margin:8px 0 0}
+.rlCard .rlFw{font:800 44px/1 var(--ff);color:var(--sub)}
+.rlCard .rlFw.ok{color:var(--me)}
+.rlFinC{align-self:stretch;text-align:left;background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.rlFinC .who{font:700 14px/1 var(--ff);margin-bottom:6px}
+.rlFinC .rlFr.pa .who{color:var(--voice)}
+.rlFinC .rlFr.me .who{color:var(--me)}
+.rlFinC .j{font-weight:800;font-size:24px;line-height:1.25;word-break:keep-all}
+.rlFinC .rlFr.pa .j{font-size:20px}
+.rlFinC .k{font-weight:700;font-size:16px;margin-top:2px}
+.rlCard .rlFs{font:600 16px/1.4 var(--ff);color:var(--sub)}
+#foot .btnMain.rlGo{white-space:nowrap}
+/* 검수 v2 🟡4: 안 들림 = 테두리만 마이크(녹음 중 꽉 찬 연두와 다름) · 비교 단추 자리는 빼고 「건너뛰기」는 단추 꼴(높이 44 이상) */
+.rl .wdMicB.redo{background:none;box-shadow:inset 0 0 0 3px var(--me);color:var(--me);transition:none}
+.rl .wdRec.quiet .wdSlot{display:none}
+.rl .wdSkip.big{min-height:44px}
+/* 녹음 중이 아니면 남은 시간 막대 자리를 비움(마이크 자리는 그대로 · 375×667 끝 글이 창 밖으로 나가지 않게) */
+.rl .wdRec:not(.recing) .wdLeft{display:none}
+@media (max-height:700px){
+ .rlHand{padding-top:12px}.rlHear{font-size:15px;padding:0 12px}
+ .rlLad{margin-top:10px}.rlSay{margin:8px 14px 2px;gap:8px}
+ .rlJ{font-size:30px}.rlSay[data-fit="3"] .rlJ{font-size:28px}.rlSay[data-fit="4"] .rlJ{font-size:26px}
+ .rlK{font-size:22px}.rlB .k.big{font-size:22px}.rlB .j.big{font-size:24px}
+ .rlCard{gap:10px}.rlCard h1{font-size:28px}.rlCard p{font-size:16px}.rlCard .flow{gap:8px}
+ .rlCard .flow .rlB .j{font-size:18px}.rlCard .flow .rlB .k{font-size:16px}.rlCard .flow .rlB .k.big{font-size:19px}
+ .rlCard .rlFw{font-size:38px}.rlFinC{padding:12px;gap:8px}.rlFinC .j{font-size:20px}.rlFinC .rlFr.pa .j{font-size:18px}
+}
+/* 결과 카드(result.js · S9 역할 놀이 판만 · SPEC §12-2 R2~R5) */
+.rxRole{justify-content:flex-start}
+.rxRole .rxRw{flex:none;display:flex;flex-direction:column;gap:2px}
+.rxRole .rxRw .who{font:700 14px/1.2 var(--ff);margin-bottom:4px}
+.rxRole .rxRw.pa .who{color:var(--voice)}
+.rxRole .rxRw.me .who{color:var(--me)}
+.rxRole .rxRw b.jp{font-weight:800;font-size:24px;line-height:1.25;word-break:keep-all}
+.rxRole .rxRw b.jp span{display:inline-block}
+.rxRole .rxRw strong{font-size:18px;font-weight:700;line-height:1.3;word-break:keep-all}
+.rxRole .rxRw .hxCmp{margin-top:8px}
+.rxRole .rxDiv{flex:none;display:block;height:1px;background:var(--line)}
+.rec .rt .rxRc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.rec .rt .rxRc i{font:700 13px/1 var(--ff);font-style:normal;border-radius:12px;padding:6px 9px;background:#ffffff0d;color:var(--sub)}
+.rec .rt .rxRc i b{color:var(--txt)}
+@media (max-height:700px){.rxRole .rxRw b.jp{font-size:20px}.rxRole .rxRw strong{font-size:16px}.rxRole .rxRw .hxCmp .cb{height:38px}}

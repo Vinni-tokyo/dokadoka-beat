@@ -97,6 +97,9 @@ function view(sum,ans){
  {const rc=gv(sum,'myRec');if(!quiet&&Array.isArray(rc)&&rc.length&&sum.key){const m=rc.filter(x=>x&&x.key===sum.key&&x.buf&&x.buf.getChannelData).map((x,i)=>[(x.hint==null?8:0)+(x.ok?4:0)+i/100,x]).sort((p,q)=>q[0]-p[0])[0];V.myBuf=m?m[1].buf:null}}
  {const ar=gv(sum,'askRec');V.askBuf=null;if(!quiet&&Array.isArray(ar)&&sum.key){const m=ar.filter(x=>x&&x.key===sum.key&&x.buf&&x.buf.getChannelData).pop();V.askBuf=m?m.buf:null}}   /* 12-18: 「내가 묻기」 녹음 → 묻는 말 카드의 「내 목소리 ▶」 */
  V.askSaid=+gv(sum,'askSaid')||0;
+ V.role=!quiet&&gv(sum,'role')&&gv(sum,'role').counts?gv(sum,'role'):null;   /* 12-19 S9 역할 놀이 판(g_role · role_s9/SPEC §12-2 R1~R7): 이 판에서만 아래 role 꼴 */
+ if(V.role){if(sum.singRes&&typeof sum.singRes.word==='string'&&sum.singRes.word)V.word=sum.singRes.word;   /* 검수 v2: 판 끝 글 그대로(알아듣기 꺼짐 = 「끝까지 말했어요」 같은 한 일) */
+  const rc=gv(sum,'myRec'),ar=gv(sum,'askRec'),k=sum.key,pick=a=>Array.isArray(a)?a.filter(x=>x&&x.key===k&&x.buf&&x.buf.getChannelData).pop()||null:null;V.meRec=pick(rc);V.paRec=pick(ar);V.myBuf=V.meRec?V.meRec.buf:null;V.askBuf=V.paRec?V.paRec.buf:null}
  V.above=sum.big?!!sum.big.above:V.newDeep;
  if(sum.small){sm.length=0;for(const x of sum.small)if(x.id!=='regrab')sm.push(E(LAB(x.text)||LAB(x.label+' '+(x.of?x.n+'/'+x.of:x.n))).replace(/\+?\d+(?:\/\d+)?/g,m=>'<b>'+m+'</b>'))}
  if(V.along)sm.push('같이 친 마디 <b>'+V.along+'</b>');
@@ -155,7 +158,7 @@ function fitLine(el){if(!el)return;el.style.fontSize='';const base=parseFloat(ge
  while(el.scrollWidth>el.clientWidth+1&&f>16){f-=1;el.style.fontSize=f+'px'}}
 
 LIVE.reg('result',{async run(card,sum0){
- await css;const EX=await EXTRA;
+ await css;const EX=await EXTRA,EXR=await (LIVE.extra?LIVE.extra().catch(()=>({})):Promise.resolve({}));   /* EXR = 1권 · 2권 덧자료(역할 이름 칸) */
  const demo=+Q.get('demo')||0,body=card.el,btns=document.getElementById('rBtns');
  let dead=false,playing=null,redraw=null,w1=null,idle=null,tok=0;const timers=[];
  const later=(fn,sec)=>timers.push(setTimeout(()=>{if(!dead)fn()},sec*1000));
@@ -170,7 +173,7 @@ LIVE.reg('result',{async run(card,sum0){
  let sum=getSum(kind==='voice'?'yes':null)||sum0;if(demo&&Q.get('said'))sum.said=Q.get('said');
  const ask=list=>card.buttons(list);
  /* 3장 시범 한 번 묻기(CH3_SPEC §C-2 · core 가 sum.pilotAsk 로 켬 · 처음 3번): 칩 셋 · 안 눌러도 됨 · 누르면 칩만 연두 테 · 기록은 폰 안(LIVE.pilotAsk) */
- const pAsk=sm=>{const q=sm&&sm.pilotAsk,K={pace:['이어서 말하기 빠르기 어땠어요?',[['fast','빨라요'],['ok','딱 좋아요'],['slow','느려요']]],words:['낱말 익히기가 도움이 됐나요?',[['yes','네'],['meh','보통'],['no','아니요']]]}[q];if(!K)return;
+ const pAsk=sm=>{const rq=sm&&sm.pilotAsk==='pace'&&gv(sm,'role')?'role':null,q=rq||(sm&&sm.pilotAsk),K={role:['무엇을 말할지 알았나요?',[['yes','네'],['some','가끔 헷갈렸어요'],['no','몰랐어요']]],pace:['이어서 말하기 빠르기 어땠어요?',[['fast','빨라요'],['ok','딱 좋아요'],['slow','느려요']]],words:['낱말 익히기가 도움이 됐나요?',[['yes','네'],['meh','보통'],['no','아니요']]]}[q];if(!K)return;
   const el=document.createElement('div');el.className='rxPA';el.innerHTML='<p>'+E(K[0])+'</p><div>'+K[1].map(([v,t])=>'<button type="button" data-pa="'+v+'">'+E(t)+'</button>').join('')+'</div>';
   el.onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-pa]');if(!b||el.dataset.done)return;el.dataset.done=1;b.classList.add('on');if(LIVE.pilotAsk)LIVE.pilotAsk(q,b.dataset.pa)};btns.append(el)};   /* 검수 12-19 #3: 카드 안이 아니라 맨 아래 단추 밑에(카드 높이를 잴 때 이미 자리를 차지하도록 paint 보다 먼저 부름) */
  const mark=v=>'<i class="mk v'+v+'"></i>';
@@ -201,6 +204,17 @@ LIVE.reg('result',{async run(card,sum0){
    +'<div class="hxW"><canvas id="rxW1"></canvas>'+(V&&V.me?'<div class="mw"><span class="who">나</span><canvas id="rxW2"></canvas></div>':'')+'</div>'
    +(my?'<div class="hxCmp"><button type="button" class="cb nat" data-say="'+E(me.audio)+'">원어민 '+PLAY+'</button><button type="button" class="cb my" data-my="1">내 목소리 '+PLAY+'</button></div><p class="hxPriv">녹음은 이 폰 안에만 남아요 · 내 책에서 다시 들어요</p>':'')
    +(o.ask?'':'<div class="hxCh">'+me.chunks.map(c=>'<div><b class="jp" lang="ja">'+E(c.jp)+'</b><i>=</i><span>'+E(c.ko)+'</span>'+(c.note?'<small>'+E(c.note)+'</small>':'')+'</div>').join('')+(use?'<p class="use">'+E(use)+'</p>':'')+'</div>')
+   +'</div>'+(o.seal?'<i class="ink"></i><div class="rxSeal big '+o.seal+'">'+SEAL[o.seal]+'</div>':'')+'</div>'}
+ /* 12-19 S9 역할 놀이 판(R2~R5): 줄마다 같은 꼴 [역할 · 한 일] 일본어 · 뜻 · [원어민 ▶][내 소리 ▶] · 물결 없음 · 녹음이 없는 줄은 「내 소리 ▶」 뺌 */
+ function roleHero(s,V,o){const x=EXR[s.key]||{},pa={name:x.youRole||'상대',act:x.youAct||'말해요'},me={name:x.meRole||'',act:x.meAct||'대답해요'};
+  const jong=w=>{const c=String(w||'').slice(-1).charCodeAt(0);return c>=0xAC00&&c<=0xD7A3?(c-0xAC00)%28:0},ro=w=>w+(jong(w)&&jong(w)!==8?'으로':'로'),past=v=>String(v==='물어요'?'물어봐요':v).replace(/봐요$/,'봤어요').replace(/해요$/,'했어요');
+  const how=(r,a,mine)=>!r?'':r.hint==='text'?'따라 말했어요':r.hint==='heard'?'들어 보고 '+past(a.act):r.hint==='mean'?(mine?'뜻 보고 '+past(a.act):'내가 '+ro(a.name)+' '+past(a.act)):(mine?'기억해서 '+past(a.act):'내가 '+ro(a.name)+' '+past(a.act));
+  const row=(w,who,buf,my)=>'<div class="rxRw '+w+'"><div class="who">'+E(who)+'</div><b class="jp" lang="ja">'+jpSpans(s[w])+'</b><strong>'+E(koOf(s.key,w,s[w].ko))+'</strong>'
+   +'<div class="hxCmp"><button type="button" class="cb nat" data-say="'+E(s[w].audio)+'">원어민 '+PLAY+'</button>'+(buf?'<button type="button" class="cb my" data-my="'+my+'">내 소리 '+PLAY+'</button>':'')+'</div></div>';
+  return '<div class="hxWrap'+(o.seal?(o.still?' still':' wait'):'')+'"><div class="card hx rxRole">'
+   +row('pa',[pa.name,how(V.paRec,pa,false)].filter(Boolean).join(' · '),V.askBuf,'ask')+'<i class="rxDiv"></i>'
+   +row('me',['나'+(me.name?' · '+me.name:''),how(V.meRec,me,true)].filter(Boolean).join(' · '),V.myBuf,'1')
+   +(V.askBuf||V.myBuf?'<p class="hxPriv">녹음은 이 폰 안에만 남아요 · 내 책에서 다시 들어요</p>':'')
    +'</div>'+(o.seal?'<i class="ink"></i><div class="rxSeal big '+o.seal+'">'+SEAL[o.seal]+'</div>':'')+'</div>'}
  function heroWire(s,V){
   const c1=body.querySelector('#rxW1'),c2=body.querySelector('#rxW2');if(!c1)return;
@@ -235,16 +249,18 @@ LIVE.reg('result',{async run(card,sum0){
    +(xs?'<button type="button" class="sp" data-say="'+E(xs.me.audio)+'" aria-label="원어민 소리 듣기">'+SPK+'</button>':'')+'</div>'}).join('');
   // 기록 한 줄
   const num=V.soft?'<b>'+V.big.n+'</b>':V.big.of?'<b data-n="'+V.big.n+'">0</b>/'+V.big.of:quiet?'<b data-n="'+V.big.n+'">0</b>':'';
-  const okV=!quiet&&V.word==='통했다';
+  const okV=!quiet&&(V.role?!!(sm.singRes&&sm.singRes.ok):V.word==='통했다');   /* S9 역할 놀이: 판이 준 ok(알아듣기 꺼짐 판은 「통했다」 글이 없음) */
   /* 실제 한 일 그대로: 인식이 맞다 함 = 듣고 소리 내어 대답 · 스스로 확인 = 말한 뒤 뜻 셋 중 고름. 인식이 한 번도 안 맞았으면(spokeOk false) 글 없음 */
-  const claim=!okV||V.spokeOk===false?'':sm.asr?'상대 말만 듣고 소리 내어 대답했어요':ans==='yes'?(V.p3?'상대 말을 듣고 소리 내어 대답했어요':'상대 말을 듣고 말한 뒤, 뜻을 셋 중에서 골랐어요'):'';   /* 3장 입 판은 고르기가 없음(재검수 12-19 #1) */
+  const claim=V.role?(V.role.line||''):!okV||V.spokeOk===false?'':sm.asr?'상대 말만 듣고 소리 내어 대답했어요':ans==='yes'?(V.p3?'상대 말을 듣고 소리 내어 대답했어요':'상대 말을 듣고 말한 뒤, 뜻을 셋 중에서 골랐어요'):'';   /* 3장 입 판은 고르기가 없음(재검수 12-19 #1) */
   /* 3장 입 판(재검수 12-19 #2): 고르기가 없어 「첫 번에 n/4」 대신 「말한 마디 n」(0 이면 뺌) */
   const said3=!quiet&&V.p3?+((sum.singRes||{}).said)||0:0;
   const l1=((quiet?(V.soft&&!V.big.n?'':V.big.lab+' '+num):V.p3?[okV?'':E(V.word),said3?'말한 마디 <b>'+said3+'</b>':''].filter(Boolean).join(' · '):(num?(okV?'':E(V.word)+' · ')+'첫 번에 '+num:E(V.word)))+(V.along?' · 같이 친 마디 <b>'+V.along+'</b>':'')+(V.askSaid?' · 소리 내어 물어본 마디 <b>'+V.askSaid+'</b>':'')).replace(/^ · /,'');
   const tn=!today&&(V.rest.find(x=>x.key===k0)||{}).note;
   const scEnd=V.scene.of&&V.scene.done>=V.scene.of&&sm.dayType!=='restart'&&!V.redo?V.scene.name+' '+V.scene.of+'문장 끝':'';
   const l2=[V.newDeep?'할 수 있는 말 +'+V.got.filter(x=>x.mark==='mine').length:(tn||V.grab||V.note||''),scEnd].filter(Boolean).join(' · ');
-  const rec='<div class="card rec"><div class="rt"><strong>'+l1+'</strong>'+(l2?'<span>'+E(LAB(l2))+'</span>':'')+'</div><button type="button" class="more" data-act="open">기록 보기 ▾</button></div>';
+  const rc=V.role&&V.role.counts,rcN=rc?rc.echo+rc.mean+rc.free+(rc.help||0):0;
+  const rec=V.role?'<div class="card rec"><div class="rt"><strong>'+(okV?'':E(V.word)+' · ')+'소리 내어 말한 문장 <b>'+rcN+'번</b></strong><span class="rxRc">'+[['따라',rc.echo],['뜻 보고',rc.mean],['기억해서',rc.free]].concat(rc.help?[['들어 보고',rc.help]]:[]).map(([t,n])=>'<i>'+t+' <b>'+n+'</b></i>').join('')+'</span>'+(l2?'<span>'+E(LAB(l2))+'</span>':'')+'</div><button type="button" class="more" data-act="open">기록 보기 ▾</button></div>'
+   :'<div class="card rec"><div class="rt"><strong>'+l1+'</strong>'+(l2?'<span>'+E(LAB(l2))+'</span>':'')+'</div><button type="button" class="more" data-act="open">기록 보기 ▾</button></div>';
   const thru=claim?'<div class="thru"><span>'+E(claim)+'</span></div>':'';   /* 설명 글만(「통했다」는 판 끝에서 이미 크게 봄) */
   // 펼친 기록(작은 숫자 · 도장 목록 · 네 스킬 칸 · 노선)
   let st='';
@@ -272,7 +288,7 @@ LIVE.reg('result',{async run(card,sum0){
   const offRow=offer?'<div class="card rxOff"><div class="ot"><b>다음부터 말을 알아듣게 할까요?</b><span>약 50MB 한 번 받기 · 소리는 폰 안에만</span></div><button type="button" class="more on" data-off="on">켜기</button><button type="button" class="more" data-off="no">아니요</button></div>':'';
   body.className='rx';
   const lnH=l=>'<div class="rxBk'+(l.top?' top':'')+'">'+(l.tag?'<i>'+E(l.tag)+'</i>':'')+'<span>'+E(l.text)+'</span></div>';
-  body.innerHTML=sheet+(sm.lines||[]).filter(l=>l.top).map(lnH).join('')+thru+(s?heroPart(s,V,{seal:today?today.mark:mineOld?'mine':null,still:!today,use,link:okV&&!V.p3}):'')
+  body.innerHTML=sheet+(sm.lines||[]).filter(l=>l.top).map(lnH).join('')+thru+(s?(V.role?roleHero:heroPart)(s,V,{seal:today?today.mark:mineOld?'mine':null,still:!today,use,link:okV&&!V.p3}):'')
    +dp+offRow+(sm.lines||[]).filter(l=>!l.top).map(lnH).join('')+rec+tmr;   /* 8차: top 줄(못 넘음 까닭)은 맨 위 */   /* 12-18: 내 책 쪽 · 내일 예고 한 줄(core sum.lines) */
   // 넘치면 차례로 줄임(result.css 맨 아래 f1~f8)
   const hx=body.querySelector('.hx');if(hx)hx.style.justifyContent='flex-start';   /* 잴 때만 위로 붙임(가운데 정렬이면 위쪽 넘침이 안 잡힘) */
