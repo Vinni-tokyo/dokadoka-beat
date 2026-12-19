@@ -1341,12 +1341,13 @@ async function homePlay(parts){
   if(live)HS.raf=requestAnimationFrame(tick);else{HS.h=[];HS.segs=[]}};
  tick()}
 const stripFade=()=>{const e=$('hStrip');e.classList.toggle('more',e.scrollLeft+e.clientWidth<e.scrollWidth-4)};   /* 옆으로 더 있으면 끝이 흐려짐(N10) */
-/* 주인공 카드 글 맞춤(시안 B): 상대 말 일본어가 두 줄이면 15 까지 줄임 · 덩어리 하나가 두 줄이면 26 까지 줄이고 그래도 넘치면 줄바꿈(말줄임 없음).
+/* 주인공 카드 글 맞춤(시안 B): 상대 말 일본어가 두 줄이면 15 까지 줄임 · 덩어리 하나가 두 줄이면 26 까지 줄이고 그래도 넘치면 26 으로 줄바꿈(말줄임 없음) · 한 문장의 덩어리는 같은 크기.
    그래도 카드가 본문보다 길면 한 단계씩: 1 덩어리 사이 · 글 한 단 작게 → 2 읽기 숨김 → 3 상대 말 뜻 숨김 */
 function fitHero(){const h=$('hHero'),body=$('hBody');if(!h.offsetHeight)return;
  const shrink=(e,lo)=>{e.style.fontSize='';const z0=parseFloat(getComputedStyle(e).fontSize);let z=z0;const two=()=>e.getBoundingClientRect().height>z*1.6;
-  while(two()&&z>lo)e.style.fontSize=(--z)+'px';if(two())e.style.fontSize=''};
- const fit=()=>{shrink($('hPaJp'),15);for(const e of h.querySelectorAll('.hCk .jp'))shrink(e,26)};
+  while(two()&&z>lo)e.style.fontSize=(--z)+'px'};   /* 가장 작은 크기에서도 두 줄이면 그 크기로 줄바꿈(말줄임 없음) */
+ const fit=()=>{shrink($('hPaJp'),15);const cs=[...h.querySelectorAll('.hCk .jp')];for(const e of cs)shrink(e,26);
+  const lo=Math.min(...cs.map(e=>parseFloat(getComputedStyle(e).fontSize)));if(cs.length&&cs.some(e=>parseFloat(getComputedStyle(e).fontSize)>lo))for(const e of cs)e.style.fontSize=lo+'px'};   /* 한 문장의 덩어리는 가장 작은 크기로 같이(검수 🟢) */
  let f=0;h.dataset.fit=0;fit();
  while(f<3&&body.scrollHeight>body.clientHeight+1){h.dataset.fit=++f;fit()}
  stripFade()}
@@ -1367,8 +1368,8 @@ function home(){
  const s=homeSent=sent(key),c=nd?nd.c:chOf(key),sc=sceneOf(key),si=SCN.indexOf(sc);
  // 맨 위 띠: 장 · 레벨(작게)
  const gapN=p.restart&&lastAct()?dayDiff(lastAct(),td):0;
- $('hChap').textContent=gapN?gapN+'일 만이에요 · 배운 말부터 2분':mode==='end'?'모든 장을 다 만났어요 · 내 말 '+R.canSay().length+'/'+ORDER.length:c.n+'장 · '+c.name;
- $('hPips').hidden=!!gapN||mode==='end';$('hPips').innerHTML=c.ks.map(k=>'<i class="'+markOf(k)+(k===key&&mode!=='mix'&&mode!=='show'?' now':'')+'"></i>').join('');   /* 문장 진행 점(장 문장 수만큼 · ● 말함까지 ◐ 들림 ○ 아직) */
+ $('hChap').textContent=mode==='end'?'모든 장을 다 만났어요 · 내 말 '+R.canSay().length+'/'+ORDER.length:c.n+'장 · '+c.name;
+ $('hPips').hidden=mode==='end';$('hPips').innerHTML=c.ks.map(k=>'<i class="'+markOf(k)+(k===key&&mode!=='mix'&&mode!=='show'?' now':'')+'"></i>').join('');   /* 문장 진행 점(장 문장 수만큼 · ● 말함까지 ◐ 들림 ○ 아직) */
  $('hShT').textContent=c.n+'장 · '+c.name;
  $('hLvN').textContent='레벨 '+lv;$('hLvBar').style.width=Math.round(lvBar(P)*100)+'%';
  $('hTitle').textContent=mode==='re'?'오늘 다시 만날 말':mode==='mix'?'배운 말 섞어 묻기 · 30초':mode==='show'?'장면 무대 · '+c.name+' '+c.ks.length+'마디':mode==='end'?'다시 들를 말':p.redo?'이 말 한 번 더':'다음에 연습할 두 문장';
@@ -1377,17 +1378,29 @@ function home(){
  // 카드: 두 문장(새 말 · 다시 시작) 또는 말 목록(섞어 묻기 · 장면 무대 · 다 깸)
  const listKeys=mode==='mix'?uniq(mixPlan(c).map(x=>x.key)):mode==='show'?c.ks:mode==='end'?uniq(ST.again.filter(k=>reviewKeys().includes(k)).concat(reviewKeys())).slice(0,3):null;
  for(const id of ['hPa','hMe'])$(id).hidden=!!listKeys;$('hList').hidden=!listKeys;
- $('hList').innerHTML=listKeys?listKeys.map(k=>{const x=sent(k);return '<button type="button" class="hLi" data-k="'+esc(k)+'"><b class="jp" lang="ja">'+esc(x.me.jp)+'</b><span>'+esc(x.me.ko)+'</span></button>'}).join('')||'<p class="hLiNone">오늘 확인할 말이 없어요</p>':'';   /* 목록 판: 줄마다 내 대답 + 뜻(상대 말은 숨김 · 누르면 둘 다 들림) */
+ $('hList').innerHTML=listKeys?listKeys.map(k=>{const x=sent(k);return '<button type="button" class="hLi" data-k="'+esc(k)+'"><span class="t"><b class="jp" lang="ja">'+esc(x.me.jp)+'</b><span>'+esc(x.me.ko)+'</span></span>'+SPK+'</button>'}).join('')||'<p class="hLiNone">오늘 확인할 말이 없어요</p>':'';   /* 목록 판: 줄마다 내 대답 + 뜻(상대 말은 숨김 · 누르면 둘 다 들림) */
  $('hPaTag').textContent=s.role||'상대';$('hPaJp').textContent=s.pa.jp;$('hPaKo').textContent=s.pa.ko;
  /* 내 대답 덩어리 줄: 덩어리 일본어(문장의 쉼표 · 마침표는 앞 덩어리에) + 덩어리 뜻(LIVE.koChunks · 한 덩어리 문장은 문장 뜻) · 읽기. 누르면 그 덩어리 소리(없으면 문장 소리) */
  {const kc=LIVE.koChunks(key,'me'),one=s.me.chunks.length===1,tx=chunkTexts(s.me);
-  $('hCks').innerHTML=s.me.chunks.map((c,i)=>'<button type="button" class="hCk" data-a="'+esc(c.audio||s.me.audio)+'"><span class="jp" lang="ja">'+esc(tx[i])+'</span><span class="m"><b>'+esc(one?s.me.ko:kc[i])+'</b>'+(c.sound?'<small>'+esc(c.sound)+'</small>':'')+'</span></button>').join('')}
+  $('hCks').innerHTML=s.me.chunks.map((c,i)=>'<button type="button" class="hCk" data-a="'+esc(c.audio||s.me.audio)+'"><span class="jp" lang="ja">'+esc(tx[i])+'</span><span class="m"><b>'+esc(one?s.me.ko:kc[i])+'</b>'+(c.sound?'<small>'+esc(c.sound)+'</small>':'')+SPK+'</span></button>').join('')}   /* 덩어리마다 오른쪽 작은 소리 그림(누를 수 있음을 보임 · 검수 12-19) */
  // 카드 위 한 줄: 소리 점검이 먼저인 날 · 권하는 쉼을 고른 날
  const cp=!p.restart&&!d.chk&&mode!=='end'?checkPlan():null,cn=cp?uniq(cp.plan.map(x=>x.key)).length:0;
+ /* 카드 위 작은 한 줄(검수 12-19): 쉰 날 > 확인이 먼저인 날(① → ②) > 목록 판 제목 > 새 말 */
+ const doneDay=mode==='new'&&!p.redo&&!cp&&L.some(k=>ST.s[k].n===td);   /* 오늘 새 말을 이미 넘긴 날: 더 하는 건 선택(재검수 12-19) */
+ {const nw=['','한','두','세','네','다섯','여섯'][c.ks.length]||c.ks.length,showT='장면 무대 · '+nw+' 문장 이어 말하기',two=mode==='mix'?'섞어 묻기':mode==='show'?showT:p.redo?'이 말 한 번 더':'오늘 새 말';
+  $('hLead').textContent=gapN?gapN+'일 만이에요 · 배운 말부터 2분':cp?'① '+(lastAct()===LIVE.dateOf(-1)?'어제':'지난')+' 말 '+barsSec(cp.plan.length)+' 확인 → ② '+two
+   :mode==='mix'?'배운 말 섞어 묻기 · 30초':mode==='show'?showT+' · 1분':mode==='end'?'다시 들를 말 · 30초':mode==='re'?'오늘 다시 만날 말 · '+atPlace(sc.name):doneDay?'한 문장 더 해 볼까요 · 선택':'오늘 배울 주고받기 · '+atPlace(sc.name);
+  $('hLead').classList.toggle('step',!gapN&&!!cp&&!listKeys)}   /* 목록 판 머리말은 늘 회색 작은 글 */
+ /* 단추 위 작은 한 줄: 못 넘은 뒤면 이유 · 오늘 새 말을 넘긴 날이면 「오늘 n문장 ✓ · 내일 30초 확인」(내일 예고는 여기 한 곳) */
+ {const y=L.filter(k=>ST.s[k].n===td).length,D=ORDER.filter(k=>ST.s[k]&&!R.deep(k)),m=D.length>=6?6:Math.min(3,D.length);
+  const t=mode==='end'&&!reviewKeys().length?'':p.redo&&mode==='new'&&!cp?'지난번 마지막 물음을 놓쳤어요 · 한 번 더 들어 봐요':y&&m?'오늘 '+y+'문장 ✓ · 내일 '+barsSec(m)+' 확인':'';
+  $('hNote').textContent=t;$('hNote').hidden=!t}
  $('hPre').hidden=!cp&&!d.rest;$('hPre').classList.toggle('gap',!cp&&!!d.rest);$('hPre').textContent=d.rest?'오늘 '+d.rest+'개 · 내일 30초 확인이 기다려요':cp?'먼저 지난 말'+(cn>1?' '+cn+'개를':'을')+' 귀로 확인해요 · '+barsSec(cp.plan.length):'';
  // 카드 아래 한 줄: 내일 예고(§3)
  {const tl=L.some(k=>ST.s[k].n===td)?tmrLine():'';$('hTmr').hidden=!tl;$('hTmrKo').textContent=tl;$('hTmr').querySelector('.lab').textContent=''}
  // 지도 줄: 지금 장의 칸
+ $('hRand').hidden=!L.length;   /* 첫날(배운 말 0)엔 무작위 숨김 */
+ $('hMapT').textContent=c.n+'장 지도';
  {const cur=nextNode();$('hMapG').innerHTML='<small>'+c.n+'장</small>'+NODES.map((n,i)=>n.c===c?nodeGlyph(i,cur):'').join('')}
  // 지금까지 배운 말(가까운 것부터 · 0개면 숨김) + 내 책(레벨 2 부터)
  const past=L.filter(k=>k!==key).reverse();$('hDoneBox').hidden=!past.length;$('hDoneN').textContent=past.length;
@@ -1412,7 +1425,7 @@ function home(){
  const rk=mode==='end'?reviewKeys().length:1,end=!ONLY&&mode==='end'&&!rk;$('hGo').hidden=end;$('hEnd').hidden=!end;
  if(end){$('hEndT').textContent='오늘 확인 끝';$('hEndS').textContent='내일 다시 들를 말 '+dueNext()+'개';$('hEndMore').hidden=true}
  const mins=key&&ITEMS[key]&&pilotOf(key).words&&(ITEMS[key].w||[]).length>=2?'3분':'2분';   /* 검수 12-19 #6: 3장 시범(낱말 익히기가 끼는 판)은 3분 */
- $('hGo').innerHTML=ONLY?'▶ 「'+esc(ONLY)+'」 판만 돌리기':mode==='re'?'▶ 배운 말부터 <small>2분</small>':cp?'▶ '+(lastAct()===LIVE.dateOf(-1)?'어제':'지난')+' 말 '+barsSec(cp.plan.length)+' 확인부터':mode==='mix'?'▶ 섞어 묻기 <small>30초</small>':mode==='show'?'▶ 장면 무대 <small>1분</small>':mode==='end'?'▶ 다시 들를 말 '+Math.min(3,rk)+'개 <small>30초</small>':p.redo?'▶ 이 말 한 번 더 <small>'+mins+'</small>':'▶ 시작 <small>'+mins+'</small>';
+ $('hGo').innerHTML=ONLY?'▶ 「'+esc(ONLY)+'」 판만 돌리기':mode==='re'?'▶ 배운 말부터 <small>2분</small>':cp?'▶ '+(lastAct()===LIVE.dateOf(-1)?'어제':'지난')+' 말 '+barsSec(cp.plan.length)+' 확인부터':mode==='mix'?'▶ 섞어 묻기 <small>30초</small>':mode==='show'?'▶ 장면 무대 <small>1분</small>':mode==='end'?'▶ 다시 들를 말 '+Math.min(3,rk)+'개 <small>30초</small>':p.redo?'▶ 이 말 한 번 더 <small>'+mins+'</small>':doneDay?'▶ 한 문장 더 <small>'+mins+'</small>':'▶ 시작 <small>'+mins+'</small>';
  show('home');fitHero()}
 LIVE.home=home;
 
@@ -1436,7 +1449,7 @@ LIVE.boot=async function(){
  $('hCks').onclick=e=>{const c=e.target.closest('.hCk');if(c&&c.dataset.a)homePlay([{id:c.dataset.a,el:c}])};
  $('hStrip').onclick=e=>{const b=e.target.closest('.mini');if(b&&sent(b.dataset.k))homePlay([{id:sent(b.dataset.k).me.audio,el:b}])};
  /* ≡ 판(12-19): 열기 · ✕ · 바깥 · 뒤로 가기. 판 안 단추는 판을 닫고 전처럼 */
- $('hMenu').onclick=()=>sheetOpen();$('hShX').onclick=()=>sheetClose();$('hSheet').onclick=e=>{if(e.target===$('hSheet'))sheetClose()};
+ $('hMenu').onclick=$('hPips').onclick=()=>sheetOpen();$('hShX').onclick=()=>sheetClose();$('hSheet').onclick=e=>{if(e.target===$('hSheet'))sheetClose()};
  addEventListener('popstate',()=>{const m=$('hSheet');if(!m.hidden){m.hidden=true;m.classList.remove('on');$('hMenu').setAttribute('aria-expanded','false')}});
  $('hMap').onclick=e=>{if(!e.target.closest('#hMapAll'))$('hMapAll').click()};
  /* 12-18: 내 책 · 지도 */
