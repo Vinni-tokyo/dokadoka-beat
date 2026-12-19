@@ -1,0 +1,72 @@
+/* ── 새 말 소개 3쪽(12-19 · live/intro3/v2 · ①② = B안 · ③ = A안 · 시범 표지 intro3 장만) ──
+   ①② 일본어 64(폭에 맞춰 · 26 까지) · 읽기 18 · 뜻 28 · 짝 사이 56 · 원 76 / ③ 일본어 46(풍선 안 같은 크기 · 20 까지) · 읽기 15 · 뜻 19 · 단추 64. 700px 아래 52/15/22/30/64 · 36/13/16/56 */
+#play:has(.in3){--i3jMax:64px;--i3rd:18px;--i3ko:28px;--i3gap:56px;--i3play:76px;--i3cMax:46px;--i3r3:15px;--i3k3:19px;--i3p3:14px;--i3g3:30px;--i3B:64px}
+@media (max-height:700px){#play:has(.in3){--i3jMax:52px;--i3rd:15px;--i3ko:22px;--i3gap:30px;--i3play:64px;--i3cMax:36px;--i3r3:13px;--i3k3:16px;--i3p3:6px;--i3g3:12px;--i3B:56px}}
+#play:has(.in3.ask){background:radial-gradient(120% 60% at 50% 45%,#9d8cff1a,#9d8cff00 70%),var(--bg)}
+#play:has(.in3.me){background:radial-gradient(120% 60% at 50% 45%,#c8ff3e12,#c8ff3e00 70%),var(--bg)}
+#win:has(.in3){background:none;box-shadow:none}
+#win:has(.in3)::after{display:none}
+.stage .in3{position:absolute;inset:0;display:flex;flex-direction:column;padding:0 10px;overflow:hidden;font-family:var(--ff)}
+.in3.ask{color:var(--voice)}.in3.me{color:var(--me)}
+/* ①② 쪽 배치(B안 · 글자 자리를 바꿀 땐 여기 묶음만: .i3Hd ~ .in3.veil) */
+.i3Hd{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px;font-size:14px;color:var(--dim);white-space:nowrap}
+.i3Hd .i3Tag{font-size:18px;font-weight:800;color:inherit}   /* 지금 할 일 이름표(① ○○이 묻는 말 · ② 내가 할 대답) · ③ 제목과 같은 18 */
+.in3.ask .i3Hd .i3Tag{color:var(--voice)}.in3.me .i3Hd .i3Tag{color:var(--me)}
+.i3Mid{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:var(--i3gap)}
+.i3Ck{position:relative;padding-left:16px;transition:opacity .15s}
+.i3Ck::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:4px;border-radius:2px;background:currentColor;transition:background .15s}
+.i3Ck.off{opacity:.32}.i3Ck.off::before{background:var(--line)}
+.i3Ck .r{font-size:var(--i3rd);color:var(--sub);line-height:1.35;margin-bottom:2px}
+.i3Ck .j{font-size:var(--i3jMax);font-weight:800;line-height:1.18;white-space:nowrap;color:var(--txt)}
+.i3Ck .k{font-size:var(--i3ko);font-weight:700;line-height:1.3;color:var(--txt);word-break:keep-all}
+.i3Ck .k:empty,.i3Ck .r:empty{display:none}
+.i3Wv{display:flex;align-items:center;gap:4px;height:18px;margin:6px 0 8px}
+.i3Wv i{flex:1;border-radius:1px;background:currentColor;opacity:.3}.i3Wv i.on{opacity:1}
+.in3.veil .i3Ck .r,.in3.veil .i3Ck .j,.in3.veil .i3Ck .k{visibility:hidden}   /* 맨 처음: 먼저 듣고 → 글 */
+#foot.i3Foot{padding:8px 20px 22px}
+.i3Ctl{display:grid;grid-template-columns:1fr var(--i3play) 1fr;align-items:center;gap:16px}
+.i3Nav{position:relative;height:48px;border-radius:24px;display:grid;place-items:center;font-size:15px;font-weight:700;color:var(--sub);background:var(--sf);transition:background .25s,color .25s,transform .25s}
+.i3Nav:disabled{opacity:.3;cursor:default}
+.i3Nav.ready{background:var(--me);color:var(--ink);font-weight:800;transform:scale(1.08)}   /* 소리가 끝나면 「다음 ›」 만 연두로 밝게 · 살짝 크게(넘김은 직접) */
+.i3Play{width:var(--i3play);height:var(--i3play);border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.i3Play svg{width:34px;height:34px}
+.i3Foot.ask .i3Play{background:var(--voice)}.i3Foot.me .i3Play{background:var(--me)}
+.i3Play:active{transform:scale(.95)}
+/* ③ 쪽 배치(A안 · 말풍선 엇갈림) */
+.i3Hd3{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px;font-size:14px;color:var(--dim);white-space:nowrap}
+.i3Hd3 b{font-size:18px;font-weight:800;color:var(--txt)}
+.i3Sub{flex:none;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--dim);margin-top:4px}
+.i3Sub .dots{display:flex;align-items:center;gap:5px;color:var(--sub)}
+.i3Sub .dots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--line)}
+.i3Sub .dots i.v{background:var(--voice);border-color:var(--voice)}.i3Sub .dots i.m{background:var(--me);border-color:var(--me)}
+.i3Sub .dots em{font-style:normal;margin-left:3px}
+.i3Mid3{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:var(--i3g3)}
+.i3Bub{flex:none;width:92%;border-radius:22px;padding:4px 16px}
+.i3Bub.v{align-self:flex-start;background:#9d8cff1c;border-bottom-left-radius:6px;color:var(--voice)}
+.i3Bub.m{align-self:flex-end;background:#c8ff3e13;border-bottom-right-radius:6px;color:var(--me)}
+.i3Bub .lb{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:800;margin:8px 0 0 2px}
+.i3Bub.m .lb{justify-content:flex-end;margin-right:2px}
+.i3Hint{font-style:normal;font-size:13px;font-weight:800;color:var(--ink);background:var(--voice);border-radius:10px;padding:2px 9px;white-space:nowrap}   /* ③ 처음만: 첫 덩어리를 눌러 보라는 표시 */
+.i3C.hint::after{content:"";position:absolute;inset:2px -8px;border:2px solid var(--voice);border-radius:12px;pointer-events:none;opacity:0;animation:i3Blink 1.2s ease-in-out .4s 1 forwards}
+@keyframes i3Blink{0%{opacity:0}30%{opacity:1}60%{opacity:.25}100%{opacity:.8}}   /* 테두리 한 번 깜빡 → 남음(누르면 사라짐) */
+.i3C{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;padding:var(--i3p3) 0;color:inherit;transition:opacity .15s;-webkit-tap-highlight-color:transparent}
+.i3C+.i3C{border-top:1px solid #ffffff14}
+.i3C.dim{opacity:.45}
+.i3C .j{font-weight:800;line-height:1.15;white-space:nowrap;color:var(--txt);font-size:var(--i3cMax)}
+.i3C .r{font-size:var(--i3r3);color:var(--sub);line-height:1.35}
+.i3C .k{font-size:var(--i3k3);font-weight:700;line-height:1.3;color:var(--txt);word-break:keep-all}
+.i3C .k:empty,.i3C .r:empty{display:none}
+.i3C .pb{display:none;align-self:stretch;height:4px;border-radius:2px;background:var(--line);margin:5px 0 3px;overflow:hidden}
+.i3C .pb b{display:block;height:100%;width:0;background:currentColor}
+.i3C.now .pb{display:block}
+.i3C .hd{position:absolute;right:0;top:var(--i3p3);width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--ink)}
+.i3C .hd.on{border:none}
+.i3Bub.v .hd.on{background:var(--voice)}.i3Bub.m .hd.on{background:var(--me)}
+.in3[data-fit="1"] .i3Bub .lb,.in3[data-fit="2"] .i3Bub .lb{margin-top:4px}
+.in3[data-fit="2"] .i3C{padding:3px 0}
+.i3Btm{display:grid;grid-template-columns:56px 1fr;gap:10px}
+.i3Back{height:var(--i3B);border-radius:18px;background:var(--sf2);display:grid;place-items:center;color:var(--sub);font-size:22px}
+#foot .i3Go{height:var(--i3B);border-radius:18px}
+#foot .i3Go{transition:opacity .3s}
+#foot .i3Go.soft{opacity:.4}   /* 덩어리를 다 듣기 전: 흐리게(누를 수는 있음) → 다 들으면 밝게 */
+.i3No{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:7px;border:2px solid currentColor;border-radius:50%;font-style:normal;font-size:13px;font-weight:800;vertical-align:2px}   /* 쪽 번호 동그라미(①②③ 글자는 폰마다 작게 보여서) */

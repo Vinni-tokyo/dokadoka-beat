@@ -8,6 +8,7 @@
      시험 꼬리: ?day=N(오늘 + N일) · ?reset=1(기록 지움) · ?only=rally|answer|sing|result[&mode=check|main|quiet|voice](그 판만 돌림)
      게임 담당은 core.js 맨 위 주석(게임 모듈 인터페이스)만 보면 됩니다. -->
 <link rel="stylesheet" href="live.css">
+<link rel="stylesheet" href="g_intro.css">
 <script src="../../pwa.js?v=2"></script></head><body>
 <div id="app">
 
@@ -92,7 +93,7 @@
   </div>
   <button type="button" class="gSkip" id="gSkip">설명 생략 · 다음부터 안 보기</button>
   <button type="button" class="btnMain" id="gGo">시작</button>
-  <div id="gCue" hidden><b></b></div>
+  <div id="gCue" hidden><span id="gCueN" hidden></span><b></b></div>
  </section>
 
  <!-- 이야기 한 토막(12-18 · STAGE_RULES §9): 장 첫머리(처음 한 번) → 스테이지 앞 토막. 눌러서 넘김 · 그다음 간지 -->
@@ -155,6 +156,7 @@
 <script src="g_answer.js"></script>
 <script src="g_sing.js"></script>
 <script src="g_words.js"></script>
+<script src="g_intro.js"></script>
 <script src="result.js"></script>
 <script>LIVE.boot()</script>
 </body></html>

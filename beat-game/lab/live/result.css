@@ -227,6 +227,12 @@
 #rBody.f6 .hxLink{margin-top:-5px;margin-bottom:-5px}
 #rBody.f7 .hxCh{display:none}
 #rBody.f8 .hxMe .rd{display:none}
+/* 3장만(재검수 12-19 #4 · result.js 가 3장에서만 붙임): f9 = 단추 줄 접기(원어민 · 내 목소리 낮게 · 녹음 안내 · 묻는 말 읽기 숨김) · f10 = 묻는 말 한 단 작게 */
+#rBody.f9 .hxCmp .cb{height:34px;font-size:13px}
+#rBody.f9 .hxPriv,#rBody.f9 .hxPa.hxQ .rd{display:none}
+#rBody.f9 .hx{gap:4px}
+#rBody.f10 .hxPa.hxQ>b{font-size:22px}
+#rBody.f10 .hxPa.hxQ strong{font-size:17px}
 
 /* 덩어리 상자 두 줄(12-18 · 소개 화면 .inCell 과 같은 꼴) */
 .rxChs{padding:10px;display:flex;flex-direction:column;gap:6px}
@@ -268,3 +274,10 @@
 #rBtns .rxPA div{flex:0 0 auto;gap:6px}
 #rBtns .rxPA button{flex:none;width:auto;height:40px;padding:0 12px;border-radius:20px;font-size:13px;background:var(--sf2);color:var(--txt);box-shadow:none}
 .rxPA button.on{box-shadow:inset 0 0 0 2px var(--me)}
+/* 검수 12-19 S5 #3: 설문은 단추처럼 안 보이게 — 맨 아래 흐린 각주 한 줄(글 12 · 칩은 채움 없는 작은 글 · 높이 32). 먼저 누를 것 = 연두 단추 하나 */
+#rBtns .rxPA{justify-content:center;gap:4px;margin-top:4px;padding-top:4px;border-top:1px solid #ffffff12;opacity:.62}
+#rBtns .rxPA p{flex:none;font-size:12px}
+#rBtns .rxPA div{gap:0}
+#rBtns .rxPA button{height:32px;padding:0 8px;border-radius:16px;font-size:12px;font-weight:600;background:none;color:var(--sub)}
+#rBtns .rxPA button.on{color:var(--me);box-shadow:none}
+#rBtns .rxPA[data-done]{opacity:.45}

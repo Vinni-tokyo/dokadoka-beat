@@ -84,6 +84,9 @@ function view(sum,ans){
  // core 가 큰 숫자 · 작은 숫자를 정해 주면 그대로 따름
  if(sum.big){const b=sum.big;if(quiet)V.big={n:b.n||0,of:b.of||0,lab:LAB(b.label)};else{V.word=b.label;V.big={n:b.n||0,of:b.of||0}}
   if(b.above)V.can=b.above.n}
+ /* 3장 시범 첫날(검수 12-19 S5 #2): 「오늘 익힌 문장 0」 대신 오늘 연하게 찍힌 도장 수 「오늘 남긴 말 n」 · 0 이면 숫자 글 없음 · 0 에서 오르지 않음 */
+ V.p3=!!(sum.key&&LIVE.pilot&&LIVE.pilot(sum.key,'calm'));   /* 3장 시범 */
+ if(quiet&&!V.big.of&&V.p3){V.big={n:stamps.filter(s=>s.mark==='heard').length,of:0,lab:'오늘 남긴 말'};V.soft=true}
  // 「통했다」 여부는 판(g_sing)이 돌려준 ok 그대로(판 끝 글과 결과가 어긋나지 않게)
  if(!quiet){const gok=sum.singRes&&typeof sum.singRes.ok==='boolean'?sum.singRes.ok:null;
   const gw=sum.singRes&&sum.singRes.word;   /* 판 끝에 실제로 나온 글(있으면 그 글 그대로) */
@@ -231,11 +234,13 @@ LIVE.reg('result',{async run(card,sum0){
   const dp=deepPast.map(x=>{const xs=x.key&&LIVE.sent(x.key);return '<div class="card dp"><div class="rxSeal mine">'+SEAL.mine+'</div><div class="tx"><b class="jp" lang="ja">'+E(x.jp)+'</b><span>'+E(x.ko)+'</span></div>'
    +(xs?'<button type="button" class="sp" data-say="'+E(xs.me.audio)+'" aria-label="원어민 소리 듣기">'+SPK+'</button>':'')+'</div>'}).join('');
   // 기록 한 줄
-  const num=V.big.of?'<b data-n="'+V.big.n+'">0</b>/'+V.big.of:quiet?'<b data-n="'+V.big.n+'">0</b>':'';
+  const num=V.soft?'<b>'+V.big.n+'</b>':V.big.of?'<b data-n="'+V.big.n+'">0</b>/'+V.big.of:quiet?'<b data-n="'+V.big.n+'">0</b>':'';
   const okV=!quiet&&V.word==='통했다';
   /* 실제 한 일 그대로: 인식이 맞다 함 = 듣고 소리 내어 대답 · 스스로 확인 = 말한 뒤 뜻 셋 중 고름. 인식이 한 번도 안 맞았으면(spokeOk false) 글 없음 */
-  const claim=!okV||V.spokeOk===false?'':sm.asr?'상대 말만 듣고 소리 내어 대답했어요':ans==='yes'?'상대 말을 듣고 말한 뒤, 뜻을 셋 중에서 골랐어요':'';
-  const l1=(quiet?V.big.lab+' '+num:(num?(okV?'':E(V.word)+' · ')+'첫 번에 '+num:E(V.word)))+(V.along?' · 같이 친 마디 <b>'+V.along+'</b>':'')+(V.askSaid?' · 소리 내어 물어본 마디 <b>'+V.askSaid+'</b>':'');
+  const claim=!okV||V.spokeOk===false?'':sm.asr?'상대 말만 듣고 소리 내어 대답했어요':ans==='yes'?(V.p3?'상대 말을 듣고 소리 내어 대답했어요':'상대 말을 듣고 말한 뒤, 뜻을 셋 중에서 골랐어요'):'';   /* 3장 입 판은 고르기가 없음(재검수 12-19 #1) */
+  /* 3장 입 판(재검수 12-19 #2): 고르기가 없어 「첫 번에 n/4」 대신 「말한 마디 n」(0 이면 뺌) */
+  const said3=!quiet&&V.p3?+((sum.singRes||{}).said)||0:0;
+  const l1=((quiet?(V.soft&&!V.big.n?'':V.big.lab+' '+num):V.p3?[okV?'':E(V.word),said3?'말한 마디 <b>'+said3+'</b>':''].filter(Boolean).join(' · '):(num?(okV?'':E(V.word)+' · ')+'첫 번에 '+num:E(V.word)))+(V.along?' · 같이 친 마디 <b>'+V.along+'</b>':'')+(V.askSaid?' · 소리 내어 물어본 마디 <b>'+V.askSaid+'</b>':'')).replace(/^ · /,'');
   const tn=!today&&(V.rest.find(x=>x.key===k0)||{}).note;
   const scEnd=V.scene.of&&V.scene.done>=V.scene.of&&sm.dayType!=='restart'&&!V.redo?V.scene.name+' '+V.scene.of+'문장 끝':'';
   const l2=[V.newDeep?'할 수 있는 말 +'+V.got.filter(x=>x.mark==='mine').length:(tn||V.grab||V.note||''),scEnd].filter(Boolean).join(' · ');
@@ -253,7 +258,7 @@ LIVE.reg('result',{async run(card,sum0){
   for(const r of V.grid)grid+='<div class="gr"><span>'+r.n+'</span>'+r.v.map((v,i)=>'<i class="c'+(off(i)?' off':'')+(r.chg.includes(KINDS[i])?' chg':'')+'">'+mark(v)+'</i>').join('')+'</div>';
   const sc=V.scene,route='<i class="stn now"></i><b>'+E(sc.name)+'</b>'+(sc.of?'<em>'+sc.done+'/'+sc.of+'</em>':'')+'<u style="--p:'+(sc.of?Math.round(sc.done/sc.of*100):0)+'%"></u><i class="stn"></i><span>'+(sc.next?E(sc.next):'마지막 역')+'</span>';
   const sheet='<div class="rxSheet"><div class="shTop"><b>오늘 기록</b><button type="button" class="more" data-act="close">접기 ▴</button></div>'
-   +'<div class="shBig">'+(V.above?'<span>할 수 있는 말 <b>'+V.can+'</b></span>':'')+'<span>'+(quiet?V.big.lab+' <b>'+V.big.n+(V.big.of?'/'+V.big.of:'')+'</b>':V.word+(V.big.of?' · 첫 번에 <b>'+V.big.n+'/'+V.big.of+'</b>':''))+'</span></div>'
+   +'<div class="shBig">'+(V.above?'<span>할 수 있는 말 <b>'+V.can+'</b></span>':'')+'<span>'+(quiet?(V.soft&&!V.big.n?'':V.big.lab+' <b>'+V.big.n+(V.big.of?'/'+V.big.of:'')+'</b>'):V.word+(V.p3?(said3?' · 말한 마디 <b>'+said3+'</b>':''):V.big.of?' · 첫 번에 <b>'+V.big.n+'/'+V.big.of+'</b>':''))+'</span></div>'
    +(s?'<div class="card rxChs">'+[['pa','묻는 말'],['me','내 대답']].map(([w,tag])=>'<div class="rxChR '+w+'"><span class="rxChT">'+E(tag)+'</span><div class="rxChC">'+s[w].chunks.map(c=>'<button type="button" class="rxC" data-say="'+E(c.audio)+'"><b class="jp" lang="ja">'+E(c.jp)+'</b><small>'+E(c.sound||'')+'</small><i>'+E(c.ko)+'</i></button>').join('')+'</div></div>').join('')+'</div>':'')   /* 덩어리 상자 두 줄(12-18 · 소개 화면과 같은 꼴 · 펼침 안) */
    +(V.small?'<div class="rxSmall">'+V.small+'</div>':'')+(V.grab?'<div class="rxGrab">'+V.grab+'</div>':'')+(V.note?'<div class="rxGrab">'+E(V.note)+'</div>':'')
    +(st?'<div class="card rxStamps">'+st+'</div>':'')+'<div class="card rxGrid">'+grid+'</div>'+(pat?'<div class="rxPat"><i>문형</i><b>'+E(pat.name)+'</b>'+(pat.ko?'<span>'+E(pat.ko)+'</span>':'')+'</div>':'')+'<div class="card rxRoute">'+route+'</div>'
@@ -267,13 +272,13 @@ LIVE.reg('result',{async run(card,sum0){
   const offRow=offer?'<div class="card rxOff"><div class="ot"><b>다음부터 말을 알아듣게 할까요?</b><span>약 50MB 한 번 받기 · 소리는 폰 안에만</span></div><button type="button" class="more on" data-off="on">켜기</button><button type="button" class="more" data-off="no">아니요</button></div>':'';
   body.className='rx';
   const lnH=l=>'<div class="rxBk'+(l.top?' top':'')+'">'+(l.tag?'<i>'+E(l.tag)+'</i>':'')+'<span>'+E(l.text)+'</span></div>';
-  body.innerHTML=sheet+(sm.lines||[]).filter(l=>l.top).map(lnH).join('')+thru+(s?heroPart(s,V,{seal:today?today.mark:mineOld?'mine':null,still:!today,use,link:okV}):'')
+  body.innerHTML=sheet+(sm.lines||[]).filter(l=>l.top).map(lnH).join('')+thru+(s?heroPart(s,V,{seal:today?today.mark:mineOld?'mine':null,still:!today,use,link:okV&&!V.p3}):'')
    +dp+offRow+(sm.lines||[]).filter(l=>!l.top).map(lnH).join('')+rec+tmr;   /* 8차: top 줄(못 넘음 까닭)은 맨 위 */   /* 12-18: 내 책 쪽 · 내일 예고 한 줄(core sum.lines) */
   // 넘치면 차례로 줄임(result.css 맨 아래 f1~f8)
   const hx=body.querySelector('.hx');if(hx)hx.style.justifyContent='flex-start';   /* 잴 때만 위로 붙임(가운데 정렬이면 위쪽 넘침이 안 잡힘) */
   const over=()=>{const l=body.lastElementChild;return l.offsetTop+l.offsetHeight>body.clientHeight+.5||(hx&&hx.scrollHeight>hx.clientHeight+.5)};   /* offset 은 올라오는 움직임(transform)을 안 탐 */
   const fit=()=>{fitLine(body.querySelector('.hxPa>b'));fitLine(body.querySelector('.hxMe>b'))   /* 뜻은 줄이지 않고 낱말 사이에서 줄바꿈 */};fit();
-  for(const c of ['f1','f3','f4','f6','f7','f8']){if(!over())break;body.classList.add(c);fit()}
+  for(const c of ['f1','f3','f4','f6','f7','f8'].concat(V.p3?['f9','f10']:[])){   /* 3장(재검수 12-19 #4): 작은 화면에서 단추 줄 접기 · 묻는 말 줄이기 */if(!over())break;body.classList.add(c);fit()}
   if(hx)hx.style.justifyContent='';
   if(s)heroWire(s,V);
   const sh=body.querySelector('.rxSheet');
@@ -321,7 +326,9 @@ LIVE.reg('result',{async run(card,sum0){
  // 답을 core 에 넘김: 「네」 = true(말하기 확인 기록) · 그 밖은 글자 그대로('echo' | 'silent')
  const after=card.commit(ans==='yes'?true:ans||undefined);   /* 인식 켜짐 = 답 없음(인식이 들은 마디만 core 가 기록) */
  sum=getSum(ans)||after||sum;
- const list=Array.isArray(sum.btns)&&sum.btns.length?sum.btns:[{id:'home',label:'오늘은 여기까지',main:true}].concat(sum.hasNext&&gv(sum,'redo')!==true?[{id:'more',label:'한 판 더'}]:[]);
+ let list=Array.isArray(sum.btns)&&sum.btns.length?sum.btns:[{id:'home',label:'오늘은 여기까지',main:true}].concat(sum.hasNext&&gv(sum,'redo')!==true?[{id:'more',label:'한 판 더'}]:[]);
+ /* 3장 첫날 입 판 뒤(재검수 12-19 #3): 큰 단추 = 「오늘은 여기까지」 · 「다음 스테이지」는 작게 */
+ if(sum.key&&LIVE.pilot&&LIVE.pilot(sum.key,'calm')&&LIVE.firstDay&&LIVE.firstDay(sum.key)&&list.some(b=>b.id==='home'))list=list.filter(b=>b.id==='home').map(b=>Object.assign({},b,{main:true})).concat(list.filter(b=>b.id!=='home').map(b=>Object.assign({},b,{main:false})));
  btns.className='rBtns rxCol'+(list.length<2?' solo':'');
  const p=ask(list);pAsk(sum);paint(sum,ans);
  const next=await p;hush();

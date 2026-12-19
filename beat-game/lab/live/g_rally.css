@@ -145,3 +145,8 @@
 /* ?dbg=1: 시계 보정 값 한 줄(아주 작게 · 누름 안 받음) */
 .ry.dbg .ryGuide{visibility:hidden}
 .ryDbg{position:absolute;left:8px;right:8px;bottom:6px;font:500 10px/1.25 var(--ff);color:#f5f5f78c;text-align:center;pointer-events:none}
+/* 3장 시범 끝(12-19 검수): 띠 자리에 「연습 끝 · n번 쳤어요」 한 줄만 · 손 자리는 비움(묶음 진행 · 예고 · 안내 숨김) */
+.ryGap{display:flex;align-items:center;justify-content:center}
+.ryEnd{display:none;font:700 24px/1 var(--ffDot);color:var(--txt);white-space:nowrap}
+.ry.fin .ryEnd{display:block}
+.ry.fin .ryTop,.ry.fin .ryCue,.ry.fin .ryGuide,.ry.fin .ryLane{visibility:hidden}

@@ -23,6 +23,7 @@
 .anHand{flex:1 1 0;min-height:0;margin-top:var(--band,64px);position:relative;display:flex;flex-direction:column;justify-content:center;padding:8px 16px 12px}
 .anHint{font-size:var(--aG);font-weight:400;line-height:1.5;color:#a3a3b8;text-align:center;word-break:keep-all}
 .anHint:empty{display:none}
+.anHint.dim{font-size:var(--aK2);font-weight:600;opacity:.55}   /* 3장 시범 첫날: 「속으로 먼저 대답」 틈의 「상대 말 · 뜻」 한 줄(답은 안 보임) */
 .anOpts{display:none;flex-direction:column;gap:var(--aGap)}
 .an[data-ph=pick] .anOpts,.an[data-ph=held] .anOpts,.an[data-ph=again] .anOpts{display:flex}
 .an[data-ph=pick] .anOpt{animation:anRise .16s ease-out both}

@@ -21,7 +21,7 @@
                  ear:{n,of,keys}|{skip:true}(귀 재 보기만 · 이때 first 는 []) } */
 (function(){'use strict';
 const BPM=112.5,BEAT=60/BPM,PICK=4,esc=LIVE.esc,FORCE=/[?&]back=([01])/.exec(location.search);
-if(!document.getElementById('anCss')){const l=document.createElement('link');l.id='anCss';l.rel='stylesheet';l.href='g_answer.css?v=4';document.head.append(l)}
+if(!document.getElementById('anCss')){const l=document.createElement('link');l.id='anCss';l.rel='stylesheet';l.href='g_answer.css?v=5';document.head.append(l)}
 let EXTRA=null;
 const extra=()=>EXTRA||(EXTRA=LIVE.extra().catch(()=>({})));   /* 1권 · 2권 덧자료 합친 것(core) */
 const SPK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
@@ -125,7 +125,9 @@ LIVE.reg('answer',{async run(stage,o){
  const $=q=>root.querySelector(q),optEl=[...root.querySelectorAll('.anOpt')],cv=stage.wave.el,hint=$('.anHint'),paEl=$('.anPa'),meEl=$('.anMe'),hand=$('.anHand');
  $('.anHear').append(cv);
  // 상태 글 · 시간 막대는 뼈대 상태 띠 하나로(막대는 왼쪽에서 오른쪽으로 차오름 · 상태 종류가 바뀌면 뼈대가 지움)
- const state=(kind,text,sub)=>stage.state(kind,text,sub||''),timer=sec=>stage.timer(sec);
+ const state=(kind,text,sub)=>stage.state(kind,text,sub||''),timer=sec=>stage.timer(isFinite(sec)?sec:0);
+ /* 3장 시범 첫날(검수 12-19 S5 #1 · #4): 본무대(새 말 첫날)는 고를 때까지 기다림(시간 막대 없음) · 「속으로 먼저 대답」 틈에 상대 말 뜻 한 줄(흐리게 · 답은 안 보임) */
+ const calm1=mode==='main'&&!o.restart&&!!(o.pilot&&o.pilot.calm);
  const phase=ph=>{root.dataset.ph=dbg.ph=ph;requestAnimationFrame(()=>stage.wave.redraw())};
  // 되짚기의 배운 말이 손 자리를 넘치면 한 단씩(덩어리 칸 읽기 접음 → 덩어리 칸 접음 → 일본어 26 → 24). 말줄임은 쓰지 않음
  const fit=()=>{root.dataset.fit=0;for(let f=1;f<=4&&meEl.offsetHeight>hand.clientHeight;f++)root.dataset.fit=f};
@@ -141,7 +143,7 @@ LIVE.reg('answer',{async run(stage,o){
  if(ear)$('.anSkip').addEventListener('click',()=>{if(skipped)return;skipped=true;A.stop();onPick(-2);skipR(false)});
  const until=async t=>{await Promise.race([stage.at(t),skipP]);return !stage.aborted&&!skipped};
  /* 8차: 고르는 동안 다시 듣기(보라 스피커 · 다시 들으면 고를 시간이 소리 끝부터 다시) · 1장에서는 고를 시간 6초 */
- let dl=0,curQ=null,reEnd=0;const PICKN=(n=>n&&n.c&&n.c.n===1?6:PICK)(LIVE.map&&LIVE.map.next&&LIVE.map.next());
+ let dl=0,curQ=null,reEnd=0;const PICKN=calm1?Infinity:(n=>n&&n.c&&n.c.n===1?6:PICK)(LIVE.map&&LIVE.map.next&&LIVE.map.next());
  const waitPick=dead=>new Promise(res=>{picker=res;dl=dead;(async()=>{while(picker===res){await stage.at(dl);if(stage.aborted||A.ctx.currentTime>=dl-.02)break}if(picker===res){picker=null;res(-1)}})()});
  root.querySelector('.anRe').addEventListener('pointerdown',async e=>{e.preventDefault();if(!picker||!curQ||A.ctx.currentTime<reEnd)return;const buf=await A.load(curQ.listen);if(!picker||stage.aborted)return;
   const sp=span(buf),h=A.playBuf(buf,{});reps++;reEnd=h.when+sp.b;dl=Math.max(dl,reEnd+PICKN);timer(dl-A.ctx.currentTime);vib(8)});
@@ -180,9 +182,9 @@ LIVE.reg('answer',{async run(stage,o){
   if(!await say(q.listen,i===0&&!again?2*BEAT:.3))return null;            // 판 첫 소리 앞은 2박 숨(반주가 있으면 시작 박 4)
   if(q.q==='core'&&!ear){                                                // 속으로 먼저 대답: 내 대답 길이 + 1박 동안 고를 칸을 안 띄움
    const sb=await A.load(B.audio),sp=span(sb),d=Math.max(.8,sp.b-sp.a)+BEAT;if(stage.aborted)return null;
-   hint.textContent='';phase('think');state('think','속으로 먼저 대답');{const bd=document.getElementById('band');if(!bd||bd.hidden)state('speak','속으로 먼저 대답')}timer(d);   /* 'think' = 말풍선 그림 띠(뼈대에 없으면 옛 마이크 띠) */
+   hint.textContent=calm1?'상대 말 · '+KO(q.key,'pa'):'';hint.classList.toggle('dim',calm1);phase('think');state('think','속으로 먼저 대답');{const bd=document.getElementById('band');if(!bd||bd.hidden)state('speak','속으로 먼저 대답')}timer(d);   /* 'think' = 말풍선 그림 띠(뼈대에 없으면 옛 마이크 띠) */
    if(!await until(A.ctx.currentTime+d))return null}
-  hint.textContent='';phase('pick');state('pick',q.ask);timer(PICKN);curQ=q;
+  hint.textContent='';hint.classList.remove('dim');phase('pick');state('pick',q.ask);timer(PICKN);curQ=q;
   const got=await waitPick(A.ctx.currentTime+PICKN);curQ=null;
   if(stage.aborted||skipped)return null;
   timer(0);

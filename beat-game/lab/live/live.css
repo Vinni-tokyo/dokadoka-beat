@@ -156,6 +156,8 @@ canvas.wave{display:block;width:100%}
 #gCue{position:absolute;inset:0;z-index:5;background:var(--bg);display:grid;place-items:center}
 #gCue b{font:700 44px/1 var(--ffDot);color:var(--sub)}
 #gCue.go b{color:var(--me);font-size:56px;animation:pop .22s ease-out}
+#gCue:has(#gCueN:not([hidden])){align-content:center;gap:22px}   /* 3장: 이름 + 준비/시작! */
+#gCueN{font-weight:800;font-size:30px;line-height:1.2;letter-spacing:-.02em;color:var(--txt);text-align:center;padding:0 16px}
 @media (max-height:700px){#gate{padding-bottom:16px}#gFig .pIcon{width:72px;height:72px}#gFig .pIcon svg{width:40px;height:40px}.gName{font-size:30px}.gHow{margin-top:10px}.gHow p{font-size:16px}.gSent{margin-top:10px;padding:10px 12px}}
 /* 홈 설정 */
 #set{position:absolute;inset:0;z-index:20;background:#0b0b10cc;display:flex;align-items:flex-end;padding:0 16px 28px}
@@ -198,6 +200,10 @@ canvas.wave{display:block;width:100%}
 #tProg i{flex:1;height:6px;border-radius:3px;background:var(--line)}
 #tProg i.done{background:var(--txt)}
 #tProg i.now{background:linear-gradient(90deg,var(--txt) 45%,var(--line) 45%)}
+/* 3장(flow): 하루 막대 — 지난 칸 흰색 · 지금 칸 연두 한 색(반쯤 찬 칸 없음) · 오른쪽에 지금 단계 이름 */
+#tProg.p3 i.now{background:var(--me)}
+#tProg.p3 b{flex:none;max-width:42%;margin-left:4px;font-size:13px;font-weight:800;color:var(--me);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top:has(#tFeel:not([hidden])) #tProg.p3 b{display:none}
 #foot{flex:none;padding:12px 16px 28px;display:flex;flex-direction:column}
 #foot .btnMain.inGo{background:none;box-shadow:inset 0 0 0 2px #c8ff3e80;color:var(--me);position:relative;overflow:hidden}
 #foot .btnMain.inGo.ready{background:var(--me);color:var(--ink);box-shadow:none}
@@ -571,6 +577,10 @@ canvas.wave{display:block;width:100%}
 .stVoice{align-self:flex-start;display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:24px;background:#9d8cff26;color:var(--voice);font-size:15px;font-weight:800}
 .stVoice .spk{width:20px;height:20px}
 .stVoice.plOn{background:var(--voice);color:var(--ink)}
+/* 3장: 목소리 단추는 테두리만(큰 「다음 ›」과 다른 꼴) · 소리 나는 동안도 소리 그림이 보이게(전엔 보라 위 보라라 빈자리처럼 보임) */
+.stVoice.v3{height:44px;background:none;box-shadow:inset 0 0 0 1.5px #9d8cff8c;color:var(--voice)}
+.stVoice.v3.plOn{background:#9d8cff2e;color:var(--voice)}
+.stVoice.v3.plOn .spk{animation:pop .5s ease-in-out infinite alternate}
 /* 8차 🟢: 머리 줄 장면 칸이 비면 「·」도 없음 · 홈 빈 자리는 카드 아래 가운데가 아니라 맨 아래(시작 단추 위)로 */
 #home .hHead span:empty::before{content:none}
 /* 8차 🟢: 한 글자만 다음 줄로 떨어지지 않게(덩어리 칸 · 입 판 · 레벨업) */
