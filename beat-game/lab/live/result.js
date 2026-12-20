@@ -289,7 +289,7 @@ LIVE.reg('result',{async run(card,sum0){
   const A=LIVE.asr,offer=!quiet&&Q.get('offer')!=='0'&&(Q.get('offer')==='1'||!!(A&&A.stored&&A.stored()==null)&&(sm.day||1)>1);   /* 12-19 검수 G7: 첫날 결과에는 안 냄(둘째 날부터 · 설정에서도 켬) */
   const offRow=offer?'<div class="card rxOff"><div class="ot"><b>다음부터 말을 알아듣게 할까요?</b><span>약 50MB 한 번 받기 · 소리는 폰 안에만</span></div><button type="button" class="more on" data-off="on">켜기</button><button type="button" class="more" data-off="no">아니요</button></div>':'';
   body.className='rx';
-  const lnH=l=>'<div class="rxBk'+(l.top?' top':'')+'">'+(l.tag?'<i>'+E(l.tag)+'</i>':'')+'<span>'+E(l.text)+'</span></div>';
+  const lnH=l=>'<div class="rxBk'+(l.top?' top':'')+(l.big?' big':'')+'">'+(l.tag?'<i>'+E(l.tag)+'</i>':'')+'<span>'+E(l.text)+'</span></div>';
   body.innerHTML=sheet+(sm.lines||[]).filter(l=>l.top).map(lnH).join('')+thru+(s?(V.role?roleHero:heroPart)(s,V,{seal:today?today.mark:mineOld?'mine':null,still:!today,use,link:okV&&!V.p3}):'')
    +dp+offRow+(sm.lines||[]).filter(l=>!l.top).map(lnH).join('')+rec+tmr;   /* 8차: top 줄(못 넘음 까닭)은 맨 위 */   /* 12-18: 내 책 쪽 · 내일 예고 한 줄(core sum.lines) */
   // 넘치면 차례로 줄임(result.css 맨 아래 f1~f8)

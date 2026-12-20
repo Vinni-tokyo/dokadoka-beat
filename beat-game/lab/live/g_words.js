@@ -18,11 +18,15 @@
      (검수 v2) 조용하면 멈춤 = 낱말 1초 · 문장 1.5초 · 녹음 창 = 첫 소리부터 max 초(말하는 도중 닿으면 「끝까지 못 들었어요」 · cut) · 녹음 시작 뒤 1.5초는 마이크 누름 안 받음
        녹음 직후 재생 = 내 소리 물결 + 「내 소리 듣는 중」 · 녹음 중 스피커 · 낱말 누름 = 녹음 버림 → 원어민 → 다시 「말해요」 · 안 들림 두 번 = 「소리가 작아요 · 마이크 가까이」 + 큰 건너뛰기
        처음 쓰는 기기(권한 없음)는 자동이라도 「마이크 허락」 안내 + 누름 한 번 → 권한 창 · 두 문장 말해 보기도 두 번 듣고 「말해요」
-     마이크 스트림은 이 판에서 한 번만 열고(낱말 카드 · 뜻 맞히기 · 두 문장 말해 보기 내내) 판이 끝나면 닫음 · 한 번도 안 들렸으면 재생 없이 「안 들렸어요 · 다시 말하기」 */
+     마이크 스트림은 이 판에서 한 번만 열고(낱말 카드 · 뜻 맞히기 · 두 문장 말해 보기 내내) 판이 끝나면 닫음 · 한 번도 안 들렸으면 재생 없이 「안 들렸어요 · 다시 말하기」
+   ■ 말 알아듣기 시범(12-20 · S9 · o.pilot.chk): 두 문장(소리 내어) 말해 보기의 녹음 뒤 → 알아듣기(asr.js check) → 문장을 덩어리마다 칠함(g_role 과 같은 글 · 같은 꼴 .ckV · .ckHd · .cH · .cM)
+     · 못 맞힌 덩어리를 누르면 그 덩어리 원어민 소리 · 「다음 ›」은 늘 열림(다 못 맞히면 테두리만) · 못 쓸 때 한 줄(켜기) · say.chk = {m,n,t} · say.ck[] = 문장마다 {of,n:[…],okAt}
+     알아듣기가 켜진 사람은 asr.js 가 연 마이크 줄기를 받아 씀(한 줄기 · g_role 과 같음) */
 (function(){'use strict';
 const L=window.LIVE,esc=L.esc,here=((document.currentScript&&document.currentScript.src)||'').replace(/[^/]*$/,'');
-{const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_words.css?v=7';document.head.append(k)}
+{const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_words.css?v=9';document.head.append(k)}
 const AUTO=/[?&]auto=1/.test(location.search);
+const asrReady=new Promise(r=>{if(L.asr)return r();const s=document.createElement('script');s.src=here+'asr.js';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
 const SPK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
 const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -75,6 +79,7 @@ L.wordNo=(w,cands,more)=>{const out=[],ok=t=>t&&!BTNLIKE.test(String(t).trim())&
 
 L.reg('words',{async run(stage,o){
  const X=await L.extra(),key=o.key,s=o.sent,W=L.words(key,X),MT=(L.tag&&L.tag(key,'me'))||'내 대답',PT=L.tag&&L.tag(key,'paS');   /* 12-20 역할 놀이 검수 🟡2: 이름표 = 역할 칸 */
+ await asrReady;const AS=L.asr||null,CHK=!!(o.pilot&&o.pilot.chk)&&!!AS&&!!AS.check;if(CHK)await AS.chkPrep();let asrWant=CHK&&AS.pref()==='on';   /* 12-20 S9 말 알아듣기 */
  if(stage.aborted)return;
  const res={ok:true,first:[],taps:0,reps:0,words:{quiz:[],replay:0}};
  const A=stage.audio,ac=A.ctx,out=L.lat.out||0,dbg=L._dbg.words={ph:'load',ok:-1,i:-1};
@@ -132,7 +137,7 @@ L.reg('words',{async run(stage,o){
  const lHtml=w=>{const l=w.l;if(!l||!l.jp||!(l.need===key||L.rec.learned(l.need)))return '';const j=l.jp.indexOf(l.w);
   return '<div class="wdL">전에 들은 말에도 있어요 · <span class="jp" lang="ja">'+(j<0?esc(l.jp):esc(l.jp.slice(0,j))+'<b>'+esc(l.w)+'</b>'+esc(l.jp.slice(j+l.w.length)))+'</span></div>'};
  /* 말 판이 넘치면 차례로: 1 상자 뜻 숨김 → 2 물결 숨김 → 3 낱말 글자 한 단 작게(뜻 · 덧말은 숨겨도 자리를 차지하므로 처음에 잼) */
- const fit=()=>{let f=0;say.dataset.fit=0;while(f<3&&say.scrollHeight>say.clientHeight+1)say.dataset.fit=++f};
+ const fit=()=>{let f=0;say.dataset.fit=0;while(f<(CHK?5:3)&&say.scrollHeight>say.clientHeight+1)say.dataset.fit=++f};   /* 12-20 S9: 4 판정 · 들린 말 · 문장 작게 → 5 읽기 숨김(말 알아듣기 줄이 낄 때만 · 다른 장은 3 까지 그대로) */
  /* 덩어리 칸 글: 한 줄(12-19 N7 · 375 「寒気がするんで/す」) — 칸 안에 들 때까지 한 줄 칸들을 같이 1px씩(→ 12) */
  const fitCells=()=>{for(const r of say.querySelectorAll('.wdRow')){const bs=[...r.querySelectorAll('.wdCell b')];if(!bs.length)continue;
   bs.forEach(b=>{b.style.fontSize='';b.style.whiteSpace='nowrap'});let z=parseFloat(getComputedStyle(bs[0]).fontSize)||20;
@@ -143,7 +148,11 @@ L.reg('words',{async run(stage,o){
  let cur=-1,quizOn=false;
  const replay=i=>{if(i<0||stage.aborted)return;A.stop();play(wb[i],now()+.03);res.words.replay++;vib(8);
   const u=say.querySelector('u.now'),b=say.querySelector('.wdSpk');for(const e of [u,b])if(e){e.classList.add('snd');setTimeout(()=>e.classList.remove('snd'),(sp[i].b+.1)*1000)}};
- say.addEventListener('click',e=>{if(quizOn)return;if(e.target.closest('.wdSpk,.wdW,.wdCell')){if(recInt&&recInt())return;replay(cur)}});
+ say.addEventListener('click',e=>{if(quizOn)return;
+  if(e.target.closest('.ckOn')){asrTurnOn();return}
+  {const mk=e.target.closest('.cM');if(mk&&ckTap&&ckTap(mk))return}   /* 12-20: 못 맞힌 덩어리 = 그 덩어리 원어민 소리 */
+  if(e.target.closest('.wdSpk,.wdW,.wdCell')){if(recInt&&recInt())return;replay(cur)}});
+ let ckTap=null,recBusy=()=>false;
 
  // ── ① 낱말 카드 ──
  async function card(i){
@@ -180,12 +189,38 @@ L.reg('words',{async run(stage,o){
  // ── ①-2 말해 보기(3장만) ──
  /* 마이크: 처음 「말해 보기」 때 한 번 열고(권한 물음도 그때 한 번) 낱말 카드가 끝나면 닫음 · 거절 · 없음은 이 판 동안 다시 묻지 않음 */
  async function micGet(){if(mic)return true;if(micNo)return false;
-  try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}});
-   if(stage.aborted){st.getTracks().forEach(t=>t.stop());return false}
+  try{let st=null;
+   if(asrWant){const md=navigator.mediaDevices,g0=md.getUserMedia,own=Object.prototype.hasOwnProperty.call(md,'getUserMedia');   /* 12-20: asr.js 가 여는 그 줄기를 받아 씀(g_role 과 같음) */
+    md.getUserMedia=function(){return g0.apply(md,arguments).then(x=>{st=x;return x})};
+    let ok=false;try{ok=await AS.micOpen()}finally{if(own)md.getUserMedia=g0;else delete md.getUserMedia}
+    if(!ok||!st){AS.setPref('off');asrWant=false;st=null}else if(!AS.ready)AS.load(offTick)}
+   if(!st)st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}});
+   if(stage.aborted){if(!asrWant)st.getTracks().forEach(t=>t.stop());return false}
    const src=ac.createMediaStreamSource(st),an=ac.createAnalyser();an.fftSize=1024;src.connect(an);   /* 소리 크기(웨이브 · 멈춤 판단) */
-   mic={st,tape:await Tape(st),src,an,fb:new Float32Array(an.fftSize)};curR.mic=true;return true}
+   mic={st,tape:await Tape(st),src,an,fb:new Float32Array(an.fftSize),own:!asrWant};curR.mic=true;return true}
   catch(e){micNo=true;curR.mic=false;return false}}
- const micEnd=()=>{if(!mic)return;mic.tape.close();try{mic.src.disconnect()}catch(e){}mic.st.getTracks().forEach(t=>t.stop());mic=null};
+ const micEnd=()=>{if(!mic)return;mic.tape.close();try{mic.src.disconnect()}catch(e){}if(mic.own)mic.st.getTracks().forEach(t=>t.stop());mic=null;if(AS&&asrWant)AS.micClose()};
+ const asrOn=()=>asrWant&&!!mic&&!!AS&&AS.ready;
+ /* 12-20 말 알아듣기 그림(g_role 과 같은 글): 위 판정 한 줄 · 아래 들린 말 · 못 쓸 때 한 줄(켜기 · 받는 중) */
+ const ckTop=cv=>AS.topHtml(cv.ck,cv);   /* 12-20 검수: g_role 과 같은 판정 줄(asr.js topHtml) */
+ const ckHd=c=>'<div class="ckHd">'+(c.heard?'들린 말: <span class="jp" lang="ja">'+esc(c.heard)+'</span>':'들린 말이 없어요')+'</div>';
+ let onBusy=false;
+ function offTick(){const e=say.querySelector('.ckOff');if(!e||!AS)return;
+  const t=AS.offState(asrWant);e.classList.toggle('rdy',!!t.ready);e.innerHTML='<span>'+esc(t.t)+'</span>'+(t.btn&&!onBusy?'<button type="button" class="ckOn">'+esc(t.btn)+'</button>':'')}
+ async function asrTurnOn(){if(!AS||onBusy||!mic)return;onBusy=true;AS.setPref('on');let ok=true;
+  if(!asrWant){ok=await AS.micOpen();if(ok)asrWant=true}
+  if(!ok){AS.setPref('off');onBusy=false;const e=say.querySelector('.ckOff span');if(e)e.textContent='마이크를 쓸 수 없어요';return}
+  offTick();AS.load(offTick).then(()=>{onBusy=false;offTick()})}
+ /* 말 판에 칠하기: cv = {ck,k,fails,sound,tip,stamp} | {off:true} | {prev:ck}(다시 말하는 중 · 작게 지난번) | null(걷기) · 덩어리 자리 = [data-ci]
+    12-20 검수 🟡8: 판정을 보일 땐 배운 낱말 칠(밑줄 · 보라 · 뜻)을 끔(.ckShow · .ckOn 은 켜기 단추 이름) · 다시 말하기 대기 · 녹음 중엔 판정 색 없음 */
+ function paint(cv){for(const e of say.querySelectorAll('.ckV,.ckHd,.ckOff,.ckPrev,.ckOkay,.ckTip'))e.remove();for(const e of say.querySelectorAll('[data-ci]'))e.classList.remove('cH','cM','snd','tipFl');say.classList.toggle('ckShow',!!(cv&&cv.ck));
+  const tg=say.querySelector('.wdTag');
+  if(cv&&cv.ck){say.querySelectorAll('[data-ci]').forEach(e=>e.classList.add(cv.ck.hits[+e.dataset.ci]?'cH':'cM'));
+   if(tg)tg.insertAdjacentHTML('afterend',ckTop(cv));const k=say.querySelector('.wdK');if(k)k.insertAdjacentHTML('afterend',ckHd(cv.ck));
+   if(cv.tip){const m=say.querySelector('.cM');if(m)m.classList.add('tipFl');cv.tip=false}cv.stamp=false}
+  else if(cv&&cv.prev){if(tg)tg.insertAdjacentHTML('afterend',AS.prevHtml(cv.prev))}
+  else if(cv&&cv.off){const k=say.querySelector('.wdK');if(k){k.insertAdjacentHTML('afterend','<div class="ckOff"></div>');offTick()}}
+  fitBig();fit()}
  /* q(소리 내어 보기 · 12-19 R1): {R:셈 칸, next:큰 단추 글, skip:마이크 없을 때 큰 단추 글, max:녹음 최대 초, nat:원어민 소리 → 밝힐 초} · 없으면 낱말 카드 */
  let curR=null,recInt=null;   /* recInt: 녹음 중 스피커 누름을 녹음기에 넘김 */
  async function recStep(i,q){q=q||{};
@@ -201,8 +236,9 @@ L.reg('words',{async run(stage,o){
    nat=box.querySelector('.wdNat'),my=box.querySelector('.wdMy'),note=box.querySelector('.wdNote span'),skip=box.querySelector('.wdSkip');
   lock(NEXT);if(!RECA)requestAnimationFrame(()=>requestAnimationFrame(()=>mb.classList.remove('pre')));   /* 원어민 소리가 끝나면 마이크가 밝아짐 = 내 차례 */
   /* st: wait(자동 · 시작 전) · ask(마이크 허락 안내) · cue(「말해요」 신호) · rec · play(녹음 직후 내 소리) · nat(녹음 중 스피커 → 원어민) · idle */
-  let buf=null,rc=null,busy=false,tok=0,t0=performance.now(),tGo=0,over=false,done,st='idle',quietRun=0;
-  const ph=v=>{st=v;dbg.rec=v};ph(RECA?'wait':'idle');
+  let buf=null,rc=null,busy=false,tok=0,t0=performance.now(),tGo=0,over=false,done,st='idle',quietRun=0,cap=null,lastCk=null,shown=false;   /* cap = 이 녹음의 알아듣기(12-20) · lastCk = 지난 판정 · shown = 이 녹음의 판정이 떴나 */
+  const openGo=()=>{if(!go.classList.contains('lock'))return;go.classList.remove('lock');tGo=performance.now()};
+  const ph=v=>{st=v;dbg.rec=v};ph(RECA?'wait':'idle');recBusy=()=>!!rc||st==='cue'||st==='rec';
   const look=c=>{mb.classList.remove('wait','pre','cue','on','done','play','off');if(c)mb.classList.add(c);mb.style.removeProperty('--lv')};   /* 마이크 모양 하나만 */
   const fresh=t=>performance.now()-t>400;                                            /* 0.4초 막이(단추가 뜬 뒤 · 큰 단추가 켜진 뒤) */
   const fin=new Promise(r=>done=v=>{if(!over){over=true;r(v)}});
@@ -230,11 +266,11 @@ L.reg('words',{async run(stage,o){
    busy=true;const ok=await micGet();busy=false;if(stage.aborted||over)return;
    if(!ok){nomic();return}
    note.textContent=quietRun>=2?note.textContent:'';cue(sec)}
-  async function cue(sec){const my0=++tok;A.stop();stage.glow(null);ph('cue');look('cue');mb.style.setProperty('--cd',sec+'s');
+  async function cue(sec){const my0=++tok;A.stop();stage.glow(null);ph('cue');look('cue');mb.style.setProperty('--cd',sec+'s');if(q.ckI)paint(lastCk?{prev:lastCk}:null);if(buf)go.classList.add('lock');   /* 12-20: 다시 말할 땐 지난 판정을 걷음(작게 지난번) · 검수 🟢: 녹음 중엔 「다음」 잠금 */
    rl.textContent='말해요';band('speak','말해요','');stage.sfx('tick');vib(15);
    if(!await stage.wait(sec)||over||tok!==my0)return;start()}
   function start(){
-   mic.tape.start();const my0=++tok;ph('rec');
+   mic.tape.start();const my0=++tok;ph('rec');if(q.ckI){paint(lastCk?{prev:lastCk}:null);if(cap)cap.stop();cap=asrOn()?AS.listen({rec:true,clock:now,want:q.want}):null}
    rc={down:performance.now()};
    look('on');mb.setAttribute('aria-label','멈추기');rl.innerHTML='<i class="wdRecDot"></i>녹음 중';box.classList.add('recing');band('speak','말해요','');
    bar(MAX);
@@ -248,24 +284,31 @@ L.reg('words',{async run(stage,o){
     requestAnimationFrame(loop)};
    draw();requestAnimationFrame(loop)}
   function stop(cut){if(!rc)return;rc=null;tok++;const b=mic?mic.tape.stop():null;
+   if(q.ckI){const c=cap;cap=null;const moved=bars.some(v=>v>0);if(c&&b){const my0=tok;c.final(1200).then(tx=>{c.stop();if(over||stage.aborted||my0!==tok)return;const ck=AS.check(tx,q.ckI),R2=q.ckR;R2.n.push(ck.n);if(ck.all&&R2.okAt==null)R2.okAt=R2.n.length;
+      const fails=R2.n.filter(v=>v<R2.of).length;paint({ck,k:R2.n.length,fails,sound:moved,tip:!ck.all&&AS.once('ckTip'),stamp:ck.all});lastCk=ck;shown=true;
+      if(ck.all){stage.sfx('perfect');stage.sfx('stamp',now()+.2);vib(20)}   /* 🟡7: 다 맞음 = 맞힘 소리 + 짧은 진동 + 도장 찍힘 */
+      go.classList.toggle('soft',!ck.all&&fails<3);openGo();if(st==='play'){look('done');rl.textContent='다시 말하기'}})}   /* 판정이 뜨면 마이크 = 다시 말하기(내 소리 중이어도) */   /* 🟡1 · 6: 판정이 뜨면 「다음」 바로 열림 · 세 번째 실패부터 밝게 */
+    else{if(c)c.stop();if(b)paint({off:true})}}   /* 12-20: 알아들은 글 → 덩어리 칠하기(내 소리가 나오는 동안 뜸) · 못 쓰면 한 줄 */
    mb.setAttribute('aria-label','다시 말하기');left.classList.remove('run');box.classList.remove('recing');R.n++;dbg.recLen=b?+b.duration.toFixed(2):0;dbg.cut=!!cut;
    if(!b){R.quiet++;quietRun++;ph('idle');look(null);rl.textContent='안 들렸어요 · 다시 말하기';band('speak','마이크를 눌러 다시','');   /* 한 번도 안 들렸으면 재생 없이 · 마이크 = 꽉 찬 「눌러 주세요」 */
-    if(quietRun>=2){note.textContent='소리가 작아요 · 마이크 가까이';skip.hidden=false;skip.classList.add('big')}else note.textContent='';return}
+    if(quietRun>=2){note.textContent='소리가 작아요 · 마이크 가까이';skip.hidden=false;skip.classList.add('big')}else note.textContent='';if(buf)openGo();return}
    quietRun=0;skip.classList.remove('big');if(cut)R.cut++;
-   const firstRec=!buf;buf=b;my.disabled=false;skip.hidden=true;
+   const firstRec=!buf;buf=b;my.disabled=false;skip.hidden=true;shown=false;
    /* 녹음 직후 내 소리: 연두 막대 자리에 내 소리 물결 + 「내 소리 듣는 중」 · 위 보라 물결은 흐리게 · 「다시 말하기」 · 안내는 다 들은 뒤 */
    ph('play');look('play');box.classList.add('myPlay');root.classList.add('myOn');rl.innerHTML=SPK+'내 소리 듣는 중';note.textContent='';band('review','내 소리 듣는 중','');
    const h=playMy();if(h)myWave(h);
+   if(firstRec)R.words++;
    const after=()=>{root.classList.remove('myOn');box.classList.remove('myPlay');if(over||st!=='play')return;ph('idle');look('done');rl.textContent='다시 말하기';
     note.textContent=cut?'끝까지 못 들었어요 · 다시 말해 봐요':'번갈아 들어 봐요';band('review','내 소리','');
-    if(firstRec){R.words++;box.classList.remove('cmpOff');go.classList.remove('lock');tGo=performance.now()}};
+    box.classList.remove('cmpOff');openGo()};
    if(h)h.end.then(after);else after()}
   /* 녹음 중 · 신호 중 스피커 · 낱말 글자 누름(검수 v2 #6): 녹음을 버리고 → 원어민 소리 → 다시 「말해요」 */
-  recInt=()=>{if(st!=='rec'&&st!=='cue')return false;if(rc){rc=null;mic.tape.stop()}const my0=++tok;
+  recInt=()=>{if(st!=='rec'&&st!=='cue')return false;if(rc){rc=null;mic.tape.stop();if(cap){cap.stop();cap=null}}const my0=++tok;
    left.classList.remove('run');box.classList.remove('recing');look('wait');ph('nat');rl.textContent='';band('listen','듣기','');
    const d=natP();stage.wait(d+.2).then(ok=>{if(ok&&!over&&tok===my0&&st==='nat')cue(.5)});return true};
   mb.onpointerdown=e=>{e.preventDefault();if(busy||!fresh(t0))return;
    if(st==='rec'){if(performance.now()-rc.down>1500)stop(false);return}           /* 녹음 시작 뒤 1.5초는 누름을 안 받음(검수 v2 #2) */
+   if(st==='play'&&shown){A.stop();root.classList.remove('myOn');box.classList.remove('myPlay');ph('idle');begin(.4);return}   /* 12-20 검수 🟡1: 판정이 떴으면 내 소리를 끊고 바로 다시 녹음 */
    if(st==='cue'||st==='play'||st==='nat')return;begin(.4)};                         /* 「다시 말하기」 · 눌러서 모드도 「말해요」 0.4초 뒤 녹음 */
   nat.onclick=()=>{if(rc||st==='cue'||!fresh(t0))return;R.nat++;band('listen','원어민','');lit(nat,natP())};
   my.onclick=()=>{if(rc||st==='cue'||!fresh(t0))return;band('review','내 소리','');playMy()};
@@ -281,9 +324,9 @@ L.reg('words',{async run(stage,o){
   if(AUTO)(async()=>{if(!await stage.wait(.3))return;if(st==='idle'||st==='ask')begin(.4);   /* 시험: (눌러서 · 허락 안내면 톡 →) 저절로 멈춤 → 내 소리 → 넘김 */
    while(!over&&(st!=='idle'||busy)){if(!await stage.wait(.1))return}
    if(!buf&&!micNo)return;if(!await stage.wait(1.6))return;done(true)})();
-  const ok=await fin;recInt=null;
+  const ok=await fin;recInt=null;if(cap){cap.stop();cap=null}
   if(rc){rc=null;tok++;if(mic)mic.tape.stop()}tok++;ph('idle');root.classList.remove('myOn');
-  go.onclick=null;A.stop();stage.glow(null);
+  go.onclick=null;go.classList.remove('soft');A.stop();stage.glow(null);
   return ok&&!stage.aborted}
 
  // ── ② 뜻 맞히기 ──
@@ -324,7 +367,7 @@ L.reg('words',{async run(stage,o){
  const backSent=()=>{const jp=s.me.jp,spots=[];let from=0;W.forEach((w,j)=>{const k=jp.indexOf(w.jp,from);if(k>=0){spots.push([k,j]);from=k+w.jp.length}});
   const part=(a,z)=>{let h='',p=a;for(const [k,j] of spots){if(k<a||k>=z)continue;h+=esc(jp.slice(p,k))+'<span class="wdIn" data-w="'+j+'"><u>'+esc(W[j].jp)+'</u><small>'+esc(W[j].ko)+'</small></span>';p=k+W[j].jp.length}return h+esc(jp.slice(p,z))};
   const cks=s.me.chunks.map(c=>c.jp);let h='';
-  if(cks.join('')===jp){let a=0;for(const c of cks){h+='<span class="wdCk">'+part(a,a+c.length)+'</span>';a+=c.length}}else h=part(0,jp.length);
+  if(cks.join('')===jp){let a=0,ci=0;for(const c of cks){h+='<span class="wdCk" data-ci="'+(ci++)+'">'+part(a,a+c.length)+'</span>';a+=c.length}}else h=part(0,jp.length);   /* data-ci = 말 알아듣기 칠하기 자리(12-20) */
   /* 켜지는 때: 그 낱말의 가나 위치 비율로 목소리 구간을 나눔(±150ms 는 괜찮음 · 박이 아님) · 켜진 길이 = 그 낱말 소리의 목소리 길이 */
   const kana=s.me.chunks.map(c=>c.kana||'').join('')||s.me.kana||'',all=kana.length||jp.length;let kf=0;
   const lit=W.map((w,j)=>{let q=kana?kana.indexOf(w.kana,kf):-1;if(q>=0)kf=q+w.kana.length;else{const sp0=spots.find(x=>x[1]===j);q=sp0?sp0[0]*all/jp.length:0}return {j,t:q/all,len:sp[j].b-sp[j].a}}).sort((m,n)=>m.t-n.t);
@@ -348,12 +391,16 @@ L.reg('words',{async run(stage,o){
   for(const it of its)it.sp=span(it.buf);return its}
  async function sayStep(){
   const its=sayItems(),N=its.length,who=L.roleName?L.roleName(key):L._in3.whoOf(key),R=res.words.say={mic:micNo?false:mic?true:null,n:0,words:0,skip:0,my:0,nat:0,auto:RECA,quiet:0,cut:0,of:N,unit:its[0].ci<0?'sent':'chunk'};
+  if(CHK)R.ck=[];
+  /* 12-20 검수 🟡4: 시범 안내 한 장(그날 한 번 · 꺼져 있고 모델이 없을 때만) — 켜기 = 받기 시작(진행은 녹음 뒤 한 줄에) · 나중에 = 녹음마다 작은 「켜기」 줄은 그대로 */
+  if(CHK&&AS.pilotNeed&&await AS.pilotNeed()){foot.hidden=true;const v=await AS.pilotCard(root);foot.hidden=false;if(stage.aborted)return false;
+   if(v==='on'){if(mic)asrTurnOn();else{AS.setPref('on');asrWant=true;AS.load(offTick)}}}
   if(doW){const tp=document.querySelector('#tProg b');if(tp)tp.textContent='두 문장 말해 보기'}   /* 12-19 N1: 머리 이름도 지금 할 일로(하루 막대 칸은 그대로) */
   for(let n=0;n<N;n++){const it=its[n],last=n===N-1,pa=it.side==='pa';cur=-1;dbg.ph='say';dbg.i=n;root.dataset.ph='say';root.classList.add('kOn');
    const row=it.ci<0?'':'<div class="wdRow">'+s[it.side].chunks.map((c,j)=>'<div class="wdCell ck'+(j===it.ci?' on':'')+'"><b class="jp" lang="ja">'+esc(c.jp)+'</b><small>'+esc((L.koChunks(key,it.side)[j])||c.ko)+'</small></div>').join('')+'</div>';
    const bk=it.back?backSent():null;
    say.innerHTML='<span class="wdTag '+(pa?'pa':'me')+'">'+(pa?(PT&&PT!=='묻는 말'?esc(PT):'묻는 말 · '+esc(who)):bk?esc(MT)+' · 낱말 '+NW+' 이 문장에':it.all?esc(MT)+' · 문장 전체':esc(MT))+'</span>'+row
-    +'<div class="wdMain"><div class="wdTx">'+(bk?'<div class="wdSent jp" lang="ja">'+bk.h+'</div>':'<b class="wdW jp wdFit" lang="ja">'+esc(it.jp)+'</b>')+'<span class="wdR">'+(it.rd?'<i>'+esc(it.rd)+'</i>':'')+'</span><span class="wdK">'+esc(it.ko)+'</span></div>'
+    +'<div class="wdMain"><div class="wdTx">'+(bk?'<div class="wdSent jp" lang="ja">'+bk.h+'</div>':'<b class="wdW jp wdFit" lang="ja">'+(!CHK?esc(it.jp):it.ci>=0?'<span data-ci="0">'+esc(it.jp)+'</span>':L._in3.chunkTexts(s[it.side]).map((c,j)=>'<span data-ci="'+j+'">'+esc(c)+'</span>').join(''))+'</b>')+'<span class="wdR">'+(it.rd?'<i>'+esc(it.rd)+'</i>':'')+'</span><span class="wdK">'+esc(it.ko)+'</span></div>'
     +'<button type="button" class="wdSpk" aria-label="다시 듣기">'+SPK+'</button></div><div class="wdWv"></div>';
    say.querySelector('.wdWv').append(wave);fitBig();fitCells();fit();
    const spk=say.querySelector('.wdSpk'),nat=()=>{A.stop();const t=now()+.03;play(it.buf,t);if(bk)lightFrom(t,bk.lit);spk.classList.add('snd');setTimeout(()=>spk.classList.remove('snd'),(it.sp.b+.1)*1000);return it.sp.b+.1};
@@ -369,8 +416,13 @@ L.reg('words',{async run(stage,o){
    if(!await at(t2+it.sp.b))return false;spk.classList.remove('snd');
    if(!await at(t2+it.sp.b+.1))return false;
    const ln=it.sp.b-it.sp.a,max=Math.max(3,Math.min(6,Math.ceil(ln*2+1)));   /* 녹음 길이: 원어민 목소리 길이 × 2 + 1초(3 ~ 6초) */
-   if(!await recStep(-1,{R,next:last?GO:'다음 ›',skip:last?'건너뛰기 · '+GO:'건너뛰기 ›',max,nat}))return false;
+   /* 12-20 말 알아듣기: 이 문장(또는 덩어리)의 판정 자료 · 못 맞힌 덩어리 소리 */
+   let ckI=null,want=null,ckR=null;
+   if(CHK){const full=AS.chkInfo(key,it.side),tx=L._in3.chunkTexts(s[it.side]);ckI=it.ci>=0?{key,w:it.side,chunks:[full.chunks[it.ci]]}:full;want={jp:it.jp,chunks:it.ci>=0?[it.jp]:tx};ckR={side:it.side,ci:it.ci,of:ckI.chunks.length,n:[],okAt:null};R.ck.push(ckR)}
+   ckTap=!CHK?null:el=>{if(recBusy())return false;const j=+el.dataset.ci,b=it.ci>=0?it.buf:ckb[it.side][j]||it.buf;A.stop();const h=A.playBuf(b,{when:now()+.03,glow:false});res.reps++;el.classList.add('snd');h.end.then(()=>el.classList.remove('snd'));return true};
+   if(!await recStep(-1,{R,next:last?GO:'다음 ›',skip:last?'건너뛰기 · '+GO:'건너뛰기 ›',max,nat,ckI,want,ckR}))return false;
    root.classList.remove('kOn')}
+  ckTap=null;if(CHK){const c=R.ck.filter(x=>x.n.length),ok=c.filter(x=>x.okAt);R.chk=c.length?{m:c.length,n:ok.length,t:ok.reduce((a,x)=>a+x.okAt,0),r:ok.filter(x=>x.okAt>1).length,a:c.reduce((a,x)=>a+x.n.length,0)}:null}   /* 12-20: 다 알아들은 문장 n/m · 평균 t/n 번 만에 */
   return true}
  /* 큰 글: 한 줄에 들어갈 때까지 1px씩(→ 24) · 그래도 넘치면 줄바꿈 */
  const fitBig=()=>{const e=say.querySelector('.wdFit');if(!e)return;let z=parseFloat(getComputedStyle(e).fontSize)||48;e.style.whiteSpace='nowrap';

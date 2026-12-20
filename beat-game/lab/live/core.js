@@ -794,7 +794,8 @@ const chOf=k=>CH.find(c=>c.ks.includes(k))||null;
 const PALL=['words','calm','intro3','flow','role'],PILOT={};   /* 12-19 role = 이어서 말하기 「따라 → 역할 놀이」(g_role.js · role_s9/SPEC) · 12-20 사용자 「전체에 다 반영」: 1권 · 2권 모든 장 기본 · ?role=0 · ?pilot=off 로 끔(저장 안 함) */   /* intro3 = 새 말 소개 3쪽(묻는 말 → 내 대답 → 덩어리 · 12-19 intro3 시안) · flow = 단계 넘김 한 번 누름 · 단계 이름 하나 · 하루 막대 하나 · 잰 시간(12-19 학습 흐름 검수) */
 function pilotOf(x){const c=!x?null:typeof x==='string'?CH.find(y=>y.id===x)||chOf(x):x;if(!c)return {};const q=Q.get('pilot');
  const on=q==='off'?[]:q==='all'?PALL:q?(q.split(',').some(v=>v===c.id||v===c.sid)?PALL:[]):PILOT[c.sid]||PALL;   /* 12-19 사용자 「이 방식을 전부 반영해줘」: 모든 장 기본 = PALL */
- const rq=Q.get('role');return {words:on.includes('words'),calm:on.includes('calm'),intro3:on.includes('intro3'),flow:on.includes('flow'),role:rq==='1'?true:rq==='0'?false:on.includes('role')}}
+ const rq=Q.get('role');return {words:on.includes('words'),calm:on.includes('calm'),intro3:on.includes('intro3'),flow:on.includes('flow'),role:rq==='1'?true:rq==='0'?false:on.includes('role'),
+  chk:c.sid==='S9'&&on.length>0}}   /* 12-20 사용자 「말하기에 음성 인식 · 될 때까지 여러 번 · 2권 1장 시범」: 녹음 뒤 덩어리마다 맞았나(g_role · g_words · asr.js check) — S9 만 · ?pilot=off 면 없음 */
 LIVE.pilot=(x,w)=>!!pilotOf(x)[w];
 /* 시범 기록(§C-2): 폰 안 localStorage 'dkbeat.lab.live.pilot' 에만 · 최근 400줄 · ?reset=1 이 지움 · 모든 장에서 같은 칸을 적음(견줄 값) */
 const PLOG={k:KEY+'.pilot',get(){try{const v=JSON.parse(localStorage.getItem(this.k));if(v&&Array.isArray(v.rows)){v.askN=v.askN||{};return v}}catch(e){}return {rows:[],askN:{}}},
@@ -1089,6 +1090,7 @@ function stageLines(run){const k=run.key,out=[],S=LIVE.STORY||{};
  if(run.kind==='quiet'&&!run.restart&&!run.only&&k&&!passed(k)&&failN(k)<2)out.push({top:true,tag:'마지막 물음을 놓쳤어요',text:'처음부터 다시 · 2분'});   /* 8차: 못 넘은 판은 맨 위에 왜 · 무엇을 */
  if(run.kind==='quiet'&&!run.restart&&k&&has(k,LIVE.today(),'lt'))out.push({tag:'내 책 '+pgNo(k)+'쪽',text:(S.after||{})[k]||'한 쪽이 생겼어요'});
  if(restNow(run))out.push({tag:'오늘 '+newToday()+'개',text:tmrLine()||'오늘은 여기까지도 좋아요'});
+ {const c=run.chk;if(c&&c.m)out.push({big:true,tag:'말 알아듣기',text:'다 알아들은 문장 '+c.n+'/'+c.m+(c.r?' ('+c.r+'개는 다시 해서)':'')+' · 한 문장에 평균 '+(Math.round(c.a/c.m*10)/10)+'번 말했어요'})}   /* 12-20 S9 시범 · 검수 🟡9: 다시 해서 붙잡은 것도 세고 · 평균은 시도 전체(말한 수 ÷ 문장 수) · 「소리 내어 말한 문장」 줄과 같은 크기 */
  return out}
 /* 내일 예고(§3): 「내일 30초 · 어제 말 n개 · 맞히면 +n점」 — 오늘 배운 말 가운데 내일 소리 점검에 나올 수 */
 function tmrLine(){const t=LIVE.today(),D=ORDER.filter(k=>ST.s[k]&&!R.deep(k)),m=D.length>=6?6:Math.min(3,D.length),y=ORDER.filter(k=>ST.s[k]&&ST.s[k].n===t).length;
@@ -1141,6 +1143,7 @@ async function runRound(kind,key,gate,from,ch,rs){   /* from = 박 맞추기에�
   record(run,s.rec||s.mode,r);
   prevLine=s.mode==='cut'?'새 말을 들어 봤어요':s.mod==='words'?(s.mode==='say'?'두 문장을 말해 봤어요':'낱말 '+Math.min(3,(ITEMS[k]&&ITEMS[k].w||[]).length)+'개를 익혔어요'):s.mod==='rally'?'박에 맞춰 '+(r.taps||0)+'번 쳤어요':'';
   run.taps+=r.taps||0;run.reps+=r.reps||0;d.taps=(d.taps||0)+(r.taps||0);d.reps=(d.reps||0)+(r.reps||0);
+  {const c=(r.role&&r.role.chk)||(r.words&&r.words.say&&r.words.say.chk);if(c&&c.m){const K=run.chk||(run.chk={m:0,n:0,t:0,r:0,a:0});K.m+=c.m;K.n+=c.n;K.t+=c.t;K.r+=c.r||0;K.a+=c.a||0}}   /* 12-20 S9 말 알아듣기: 다 알아들은 문장 수 · 몇 번 만에 */
   if(s.mod==='words'&&r.words&&r.words.quiz&&r.words.quiz.length)run.didWords=true;   /* 결과의 「낱말 익히기 도움?」은 낱말 카드가 실제로 있던 판만(mode 가 words 여도 g_words 가 소리 못 받으면 「소리 내어 보기」만 함 — 그땐 quiz 가 빔) */
   if(s.mod==='rally'){run.tapsOf+=r.of||r.tapsOf||0;run.hit+=r.hit||0;run.sayAlong+=r.sayAlong||0}
   if(r.meWave&&r.meWave.length){run.meWave=r.meWave;run.meKind=r.meKind||(s.mod==='sing'?'voice':'tap')}
