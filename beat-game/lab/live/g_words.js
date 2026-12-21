@@ -147,9 +147,20 @@ L.reg('words',{async run(stage,o){
   const end=()=>{clearTimeout(tm);go.onclick=null;r(!stage.aborted)};go.onclick=()=>{if(performance.now()-t0>(ms||300))end()};if(AUTO)tm=setTimeout(end,300);stage.wait(1e5).then(()=>{if(stage.aborted)end()})});
  const lock=label=>{go.innerHTML=label;go.classList.add('lock');go.onclick=null;foot.hidden=false};
 
- /* 문장 속 자리: 내 대답 덩어리 상자 · 낱말 i 는 밑줄 */
- const inChunk=(txt,i,cur)=>{let h=esc(txt);W.forEach((w,j)=>{const at=txt.indexOf(w.jp);if(at<0||j>i)return;h=h.replace(esc(w.jp),'<u class="'+(j===cur?'now':'past')+'" data-w="'+j+'">'+esc(w.jp)+'</u>')});return h};
- const cells=i=>'<div class="wdRow">'+s.me.chunks.map(c=>{const has=W[i]&&c.jp.includes(W[i].jp);return '<button type="button" class="wdCell'+(has?' on':'')+'"><b class="jp" lang="ja">'+inChunk(c.jp,i,i)+'</b><small>'+esc(c.ko)+'</small></button>'}).join('')+'</div>';
+ /* 12-21 검수 🟡: 낱말이 든 문장 찾기(내 대답 → 상대 말) · 글자가 안 맞으면 활용 줄기(行く→行き · 覚える→覚え · 難しい→難しく)로
+    → {k,n} 그 글에서 낱말 자리 · 없으면 null */
+ const HIRA=/[\u3041-\u3096]/;
+ const findW=(txt,w)=>{let k=txt.indexOf(w.jp);if(k>=0)return {k,n:w.jp.length};
+  const jp=w.jp;if(jp.length<2||!/[うくぐすつぬぶむるい]$/.test(jp))return null;const st=jp.slice(0,-1);if(!/[\u4e00-\u9fff]/.test(st))return null;
+  k=txt.indexOf(st);if(k<0)return null;const nx=txt[k+st.length]||'';return {k,n:st.length+(nx&&HIRA.test(nx)&&!HIRA.test(st.slice(-1))?1:0)}};   /* 줄기가 한자로 끝나면 뒤 가나 한 자까지(治り · 休み · 読め) */
+ const sideOf=w=>findW(s.me.jp,w)?'me':findW(s.pa.jp,w)?'pa':null;
+ /* 문장 속 자리: 낱말이 든 문장(side)의 덩어리 상자 · 낱말 i 는 밑줄 */
+ const inChunk=(txt,i,cur)=>{let h='',p=0;const hs=[];W.forEach((w,j)=>{if(j>i)return;const f=findW(txt,w);if(f&&!hs.some(x=>f.k<x.k+x.n&&x.k<f.k+f.n))hs.push(Object.assign(f,{j}))});
+  hs.sort((a,b)=>a.k-b.k).forEach(f=>{h+=esc(txt.slice(p,f.k))+'<u class="'+(f.j===cur?'now':'past')+'" data-w="'+f.j+'">'+esc(txt.slice(f.k,f.k+f.n))+'</u>';p=f.k+f.n});return h+esc(txt.slice(p))};
+ const cells=(i,sd)=>'<div class="wdRow">'+s[sd].chunks.map(c=>{const has=W[i]&&!!findW(c.jp,W[i]);return '<button type="button" class="wdCell'+(has?' on':'')+'"><b class="jp" lang="ja">'+inChunk(c.jp,i,i)+'</b><small>'+esc(c.ko)+'</small></button>'}).join('')+'</div>';
+ /* 이름표: 내 대답 = 연두 · 상대 말 = 보라(그 장의 역할 이름) · 두 문장 다 없으면 주인만(「문장 속 자리」라 하지 않음) */
+ const PTAG=(L.tag&&L.tag(key,'pa'))||((L.roleName?L.roleName(key):L._in3.whoOf(key))+'의 말');
+ const cardTag=sd=>sd==='pa'?'<span class="wdTag pa">'+esc(PTAG)+' · 문장 속 자리</span>':'<span class="wdTag me">'+esc(MT)+(sd?' · 문장 속 자리':'')+'</span>';
  /* 전에 들은 말: 그 말을 배운 적이 있을 때만(같은 문장이면 늘) */
  const lHtml=w=>{const l=w.l;if(!l||!l.jp||!(l.need===key||L.rec.learned(l.need)))return '';const j=l.jp.indexOf(l.w);
   return '<div class="wdL">전에 들은 말에도 있어요 · <span class="jp" lang="ja">'+(j<0?esc(l.jp):esc(l.jp.slice(0,j))+'<b>'+esc(l.w)+'</b>'+esc(l.jp.slice(j+l.w.length)))+'</span></div>'};
@@ -174,7 +185,7 @@ L.reg('words',{async run(stage,o){
  // ── ① 낱말 카드 ──
  async function card(i,av){   /* av = 저절로 넘김 한 낱말 {tok,first,buf,ok,cancel} · 멈춤이 눌리면 advTok 이 바뀌어 여기서 그만둠 */
   const w=W[i],live=()=>!av||av.tok===advTok;cur=i;dbg.ph='card';dbg.i=i;root.dataset.ph='card';if(av)root.classList.remove('kOn');   /* 🟢8: 뜻은 카드가 바뀔 때 같이 사라짐 */
-  say.innerHTML='<span class="wdTag me">'+esc(MT)+' · 문장 속 자리</span>'+cells(i)
+  const sd=sideOf(w);say.innerHTML=cardTag(sd)+cells(i,sd||'me')
    +'<div class="wdMain"><div class="wdTx"><b class="wdW jp" lang="ja">'+esc(w.jp)+'</b>'+rdHtml(w)+'<span class="wdK">'+esc(w.ko)+'</span>'
    +(w.x?'<span class="wdX">'+esc(w.x)+'</span>':'')+lHtml(w)+'</div><button type="button" class="wdSpk" aria-label="낱말 다시 듣기">'+SPK+'</button></div><div class="wdWv"></div>';
   say.querySelector('.wdWv').append(wave);fitCells();fit();
@@ -466,9 +477,9 @@ L.reg('words',{async run(stage,o){
 
  // ── ③ 문장으로 돌아가기(12-19 N1: 따로 한 화면 · 한 번 누름이던 것을 「두 문장 말해 보기」 첫 문장(내 대답)에 합침) ──
  /* 내 대답 글: 낱말 자리에 밑줄 + 뜻 · 소리가 지나가는 낱말이 보라로 켜짐 · 줄은 덩어리 경계에서만 바뀜(검수 12-19 #7 · 「教えてく/ださい」 끊김) */
- const NW=W.length===1?'하나가':(['','','둘','셋','넷'][W.length]||W.length)+'이';
- const backSent=()=>{const jp=s.me.jp,spots=[];let from=0;W.forEach((w,j)=>{const k=jp.indexOf(w.jp,from);if(k>=0){spots.push([k,j]);from=k+w.jp.length}});
-  const part=(a,z)=>{let h='',p=a;for(const [k,j] of spots){if(k<a||k>=z)continue;h+=esc(jp.slice(p,k))+'<span class="wdIn" data-w="'+j+'"><u>'+esc(W[j].jp)+'</u><small>'+esc(W[j].ko)+'</small></span>';p=k+W[j].jp.length}return h+esc(jp.slice(p,z))};
+ const nMe=W.filter(w=>sideOf(w)==='me').length,NW=nMe===1?'하나가':(['','','둘','셋','넷'][nMe]||nMe)+'이';   /* 12-21: 내 대답에 실제로 든 낱말 수(상대 말에만 있는 낱말은 안 셈) */
+ const backSent=()=>{const jp=s.me.jp,spots=[];W.forEach((w,j)=>{const f=findW(jp,w);if(f&&!spots.some(([k,,n])=>f.k<k+n&&k<f.k+f.n))spots.push([f.k,j,f.n])});spots.sort((x,y)=>x[0]-y[0]);   /* 낱말 차례가 아니라 글 속 자리 차례(読む · あまり) */
+  const part=(a,z)=>{let h='',p=a;for(const [k,j,n] of spots){if(k<a||k>=z)continue;h+=esc(jp.slice(p,k))+'<span class="wdIn" data-w="'+j+'"><u>'+esc(jp.slice(k,k+n))+'</u><small>'+esc(W[j].ko)+'</small></span>';p=k+n}return h+esc(jp.slice(p,z))};
   const cks=s.me.chunks.map(c=>c.jp);let h='';
   if(cks.join('')===jp){let a=0,ci=0;for(const c of cks){h+='<span class="wdCk" data-ci="'+(ci++)+'">'+part(a,a+c.length)+'</span>';a+=c.length}}else h=part(0,jp.length);   /* data-ci = 말 알아듣기 칠하기 자리(12-20) */
   /* 켜지는 때: 그 낱말의 가나 위치 비율로 목소리 구간을 나눔(±150ms 는 괜찮음 · 박이 아님) · 켜진 길이 = 그 낱말 소리의 목소리 길이 */
@@ -506,8 +517,8 @@ L.reg('words',{async run(stage,o){
   for(let n=0;n<N;n++){const it=its[n],last=n===N-1,pa=it.side==='pa';cur=-1;dbg.ph='say';dbg.i=n;root.dataset.ph='say';root.classList.add('kOn');
    const row=it.ci<0?'':'<div class="wdRow">'+s[it.side].chunks.map((c,j)=>'<div class="wdCell ck'+(j===it.ci?' on':'')+'"><b class="jp" lang="ja">'+esc(c.jp)+'</b><small>'+esc((L.koChunks(key,it.side)[j])||c.ko)+'</small></div>').join('')+'</div>';
    const bk=it.back?backSent():null;
-   const tagT=pa?(PT&&PT!=='묻는 말'?esc(PT):'묻는 말 · '+esc(who)):bk?esc(MT)+' · 낱말 '+NW+' 이 문장에':it.all?esc(MT)+' · 문장 전체':esc(MT);
-   const ws=bk?W.filter(w=>s.me.jp.includes(w.jp)).map(w=>esc(w.jp)):[];   /* 12-21 시안 B §7: 할 일 한 줄 「『X』가 든 문장 · 1 / 2」(점 대신 숫자) */
+   const tagT=pa?(PT&&PT!=='묻는 말'?esc(PT):'묻는 말 · '+esc(who)):bk&&nMe?esc(MT)+' · 낱말 '+NW+' 이 문장에':it.all?esc(MT)+' · 문장 전체':esc(MT);
+   const ws=bk?W.filter(w=>sideOf(w)==='me').map(w=>esc(w.jp)):[];   /* 12-21 시안 B §7: 할 일 한 줄 「『X』가 든 문장 · 1 / 2」(점 대신 숫자) */
    say.innerHTML=(CHK?'<div class="wdPt '+(pa?'pa':'me')+'"><b>'+(ws.length?'「'+ws.join('」「')+'」가 든 문장':tagT)+'</b> · '+(n+1)+' / '+N+'</div>':'<span class="wdTag '+(pa?'pa':'me')+'">'+tagT+'</span>')+row
     +'<div class="wdMain"><div class="wdTx">'+(bk?'<div class="wdSent jp" lang="ja">'+bk.h+'</div>':'<b class="wdW jp wdFit" lang="ja">'+(!CHK?esc(it.jp):it.ci>=0?'<span data-ci="0">'+esc(it.jp)+'</span>':L._in3.chunkTexts(s[it.side]).map((c,j)=>'<span data-ci="'+j+'">'+esc(c)+'</span>').join(''))+'</b>')+'<span class="wdR">'+(it.rd?'<i>'+esc(it.rd)+'</i>':'')+'</span><span class="wdK">'+esc(it.ko)+'</span></div>'
     +'<button type="button" class="wdSpk" aria-label="다시 듣기">'+SPK+'</button></div><div class="wdWv"></div>';
