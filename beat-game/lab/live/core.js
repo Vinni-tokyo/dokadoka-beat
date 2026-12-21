@@ -581,6 +581,7 @@ async function runMod(name,opts,meta){
  catch(e){if(!LEAVING&&!S.aborted)console.error('['+name+']',e);res={ok:false,first:[],error:String(e)}}   /* 다른 화면으로 떠나는 중에 끊긴 내려받기는 오류로 안 침 */
  S.finish();CUR=null;$('quit').hidden=true;$('tFeel').hidden=true;
  return S.aborted?null:(res||{ok:false,first:[]})}
+LIVE._runMod=runMod;Object.defineProperty(LIVE,'_cur',{get:()=>CUR});   /* 12-21 영어판(lab/live_en) 입구가 boot 없이 판 하나만 돌리고 ✕ 로 멈출 때 씀 · 일본어 무대는 안 씀 */
 
 /* 본 적 있나: 넘김 화면 종류('p.rally' …) · 오늘 말 소개('intro'). LIVE.seen(k) 읽기 · LIVE.seen(k,true) 적기(저장 칸 seen:{}) */
 LIVE.seen=(k,set)=>{ST.seen=ST.seen||{};if(set&&!ST.seen[k]){ST.seen[k]=1;save()}return !!ST.seen[k]};

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0b10">
+<title>Dokadoka Beat · English</title>
+<!-- 2026-12-21 라이브 무대 영어판(시제품 · 1장 「역 · 길에서」 4대화)
+     판 껍데기 · 시계 · 지연 보정 = ../live/core.js · 연습 판(14칸) = ../live/g_rally.js · 새 말 소개 3쪽 = ../live/g_intro.js 를 그대로 씀. 이 폴더는 입구 · 자료 어댑터 · 설명 언어(ko/ja)만(en.js).
+     화면: 설명 언어 고르기(처음 한 번) → 장(대화 4개 · 카드 = 듣기 · 큰 단추 = 시작) → (그 대화 처음이면 소개) → 연습 판 → 결과 → … → 오늘 끝
+     꼬리: ?ui=ko|ja(설명 언어 고정) · ?reset=1(영어판 기록 지움) · ?tut=0|1 · ?how=0|1 · ?intro=0|1 · ?day=N -->
+<link rel="stylesheet" href="../live/live.css">
+<link rel="stylesheet" href="../live/g_intro.css">
+<link rel="stylesheet" id="ryCss" href="../live/g_rally.css?v=55">
+<link rel="stylesheet" href="en.css?v=3">
+<script src="../../pwa.js?v=2"></script></head><body>
+<div id="app">
+
+ <!-- 설명 언어 고르기: 글자 두 단추 -->
+ <section id="lang" class="scr">
+  <div class="enLang"><b class="enLogo" lang="en">Dokadoka Beat · English</b>
+   <p class="enLangQ"><span lang="ko">설명 언어</span> / <span lang="ja">説明の言語</span></p>
+   <button type="button" class="enLb" data-ui="ko" lang="ko">한국어</button>
+   <button type="button" class="enLb" data-ui="ja" lang="ja">日本語</button></div>
+ </section>
+
+ <!-- 장: 오늘 반복 · 오늘 할 일 한 줄 · 대화 4개(카드를 누르면 듣기 + 고르기) · 큰 단추 하나(고른 대화 시작) -->
+ <section id="ch" class="scr">
+  <header class="enTop"><b id="chT"></b><button type="button" class="enUi" id="chUi" aria-label="Language"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 10h15M10 2.5c2.4 2.2 2.4 12.8 0 15M10 2.5c-2.4 2.2-2.4 12.8 0 15" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span lang="en">KO / JA</span></button></header>
+  <div class="enReps"><span id="chRepsL"></span><b id="chReps">0</b></div>
+  <div class="enDay" id="chDay"></div>
+  <div class="enMsg" id="chMsg" hidden></div>
+  <div class="enList" id="chList"></div>
+  <button class="btnMain" id="chGo" type="button"></button>
+ </section>
+
+ <!-- 판(../live/core.js 가 씀 · 라이브 무대와 같은 틀) -->
+ <section id="play" class="scr">
+  <header id="top"><button class="pill" id="xClose" type="button" data-ta="close">✕</button><span id="tProg" aria-hidden="true"></span><button type="button" id="tFeel" hidden></button><span id="tScene" hidden></span></header>
+  <div id="win"></div>
+  <footer id="bot" hidden>
+   <div class="bRow"><span id="dots"></span><span id="judge"></span></div>
+   <div id="line"></div>
+  </footer>
+  <div id="foot" hidden></div>
+  <div id="quit" hidden><div class="qBox"><b data-t="quitQ"></b><span data-t="quitS"></span><div class="qRow"><button type="button" class="btnSub" id="qYes" data-t="quitY"></button><button type="button" class="btnMain" id="qNo" data-t="quitN"></button></div></div></div>
+ </section>
+
+ <!-- 결과: 오늘 반복(큰 수) · 이번 판 들은 번 · 따라 말한 번 · 맞힌 톡 · 두 문장 · 문형 · 발음 한 줄 · 단추(목록 · 한 번 더 · 다음 대화 | 오늘 마무리) -->
+ <section id="res" class="scr">
+  <header class="enTop"><b id="rsT"></b></header>
+  <div class="enRes">
+   <span class="enBigL" data-t="reps"></span><b class="enBig" id="rsReps">0</b>
+   <div class="enRow"><span><span data-t="heard"></span> <b id="rsCall">0</b></span><span><span data-t="said"></span> <b id="rsResp">0</b></span><span><span data-t="hit"></span> <b id="rsBeat"></b></span></div>
+   <div class="enSent" id="rsSent"></div>
+  </div>
+  <div class="enBtns"><button class="btnSub" id="rsList" type="button" data-t="list"></button><button class="btnSub" id="rsAgain" type="button" data-t="again"></button><button class="btnMain" id="rsNext" type="button"></button></div>
+ </section>
+
+ <!-- 오늘 끝: 오늘 반복 · 오늘 익힌 문장 · 다음에 볼 날 -->
+ <section id="end" class="scr">
+  <header class="enTop"><b id="enT"></b></header>
+  <div class="enRes enEnd">
+   <b class="enEndH" data-t="endH"></b>
+   <span class="enBigL" data-t="reps"></span><b class="enBig" id="enReps">0</b>
+   <span class="enEndL" data-t="endS"></span><ul class="enSents" id="enSents"></ul>
+   <div class="enRow"><span data-t="endN"></span><b id="enNext"></b></div>
+  </div>
+  <button class="btnMain" id="enList" type="button" data-t="list"></button>
+ </section>
+
+ <!-- 소리를 못 받음: 말없이 목록으로 가지 않음 -->
+ <section id="fail" class="scr">
+  <div class="enRes"><b class="enFailH" data-t="noSnd"></b><span class="enFailS" data-t="noSndS"></span></div>
+  <div class="enBtns"><button class="btnSub" id="flList" type="button" data-t="list"></button><button class="btnMain" id="flRetry" type="button" data-t="retry"></button></div>
+ </section>
+</div>
+<script src="../live/core.js"></script>
+<script src="../live/g_rally.js"></script>
+<script src="en.js?v=3"></script>
+<script src="../live/g_intro.js"></script>
+</body></html>

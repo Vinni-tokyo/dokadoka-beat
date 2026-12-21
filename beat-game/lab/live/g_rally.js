@@ -69,7 +69,7 @@ const BEDK={'duo-eki':{bar:2,len:[2023,2167],pa:[0,4,6,8],me:[0,6,7.5],hd:[4,5.5
 //   채우기(fillC): c 가 3점 아래면 그 쪽 hits 에서 8분 격자 위(정수 칸) · |err| ≤ 26ms · 이웃 1.5칸 이상 먼저, 없으면 1칸(8분 이웃)도 · 오차 작은 순으로 3점까지(12-19b 자료에서는 더 넣을 것이 없어 그대로 — 안전망).
 const DORD='AAABBBAABBABAB',DKIND='LHHLHHHHHHLHLH',DBLK=[0,0,0,1,1,1,2,2,2,2,3,3,3,3];   // 칸 차례 · 듣기(L)/치기(H) · 묶음
 let DRP=null;
-const drillAll=()=>DRP||(DRP=fetch('../drill/drill_all.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.keys||{}).catch(()=>{DRP=null;return {}}));   /* 못 읽으면 대화 곡 판(다음 판에 다시 읽어 봄) */
+const drillAll=()=>DRP||(DRP=(LIVE.drillKeys?LIVE.drillKeys():fetch('../drill/drill_all.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.keys||{})).catch(()=>{DRP=null;return {}}));   /* 못 읽으면 대화 곡 판(다음 판에 다시 읽어 봄) · 12-21 LIVE.drillKeys = 다른 박 표(영어판 lab/live_en 이 줌 · 일본어 무대엔 없음) */
 const drillOk=D=>!!D&&D.order===DORD&&D.cells.length===14&&D.cells.every(c=>c.bars===2);   /* 이 판 짜임(한 칸 2마디 · 14칸)과 맞는 곡만 */
 const BEDQ=Q.get('bed');
 // 판 고르기 → 'drill' | 'drilltech' | 'bass' | 'tech'(3장 앞 판) | ''(대화 곡) · turn = 장르 번갈아(판 횟수로 · 아래 bedTurn)
@@ -539,7 +539,7 @@ LIVE.reg('rally',{async run(stage,o){
  requestAnimationFrame(frame);
 
  // ── 따라 쳐 보기(처음 하는 사람 · 곡 빠르기의 박 소리만 · 그 곡 첫 묶음과 같은 점 자리) → 박을 이어서 곡 ──
- const tq=Q.get('tut'),tutOn=tq!=null?tq==='1':!LIVE.order.some(LIVE.rec.learned);
+ const tq=Q.get('tut'),tutOn=tq!=null?tq==='1':LIVE.tutFirst?LIVE.tutFirst(o.key):!LIVE.order.some(LIVE.rec.learned);   /* 12-21 LIVE.tutFirst = 다른 기록으로 가름(영어판 lab/live_en 이 줌 · 일본어 무대엔 없음) */
  let T0=cnow()+.3+PRE,tutCur=null;
  // 소리를 내 시각에 맞춰 걸기: 박 소리(뼈대 반주)는 박 자리 a 에서 가장 가까운 다음 박부터 · 곡은 지금 자리(또는 그 마디)부터 이어서
  const kick=(a,quiet)=>{watch();let r=a-sh;while(r<ctx.currentTime+.05)r+=B;stage.beat.start(P.bpm,{at:r,quiet:!!quiet})};

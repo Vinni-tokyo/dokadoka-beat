@@ -1,0 +1,393 @@
+{
+  "v": "2026-12-21",
+  "lang": "en",
+  "learners": [
+    "ko",
+    "ja"
+  ],
+  "chapter": {
+    "id": "E1",
+    "title": {
+      "ko": "역 · 길에서",
+      "ja": "駅・道で"
+    },
+    "from": "duo_n5 S5 역 · 길에서(duo-eki · duo-n5-05-16 · duo-shashin · duo-kyoushitsu)"
+  },
+  "me": {
+    "ko": "나",
+    "ja": "わたし"
+  },
+  "voice": {
+    "pa": "male",
+    "me": "female"
+  },
+  "dialogs": [
+    {
+      "key": "en-01-01",
+      "from_ja": "duo-eki",
+      "cefr": "A2",
+      "scene": {
+        "ko": "역 표 파는 기계 앞에서 헤매요. 역무원이 다가와요.",
+        "ja": "駅の券売機の前で迷っていると、駅員さんが声をかけてくれます。"
+      },
+      "pa": {
+        "who": {
+          "ko": "역무원",
+          "ja": "駅員"
+        },
+        "text": "Hello, are you having trouble?",
+        "ko": "안녕하세요, 무슨 문제 있으세요?",
+        "ja": "こんにちは、何かお困りですか？",
+        "syl": 8,
+        "chunks": [
+          {
+            "t": "Hello,",
+            "stress": "hel-LO",
+            "head": "LO",
+            "pickup": 1,
+            "syl": 2,
+            "ko": "안녕하세요",
+            "ja": "こんにちは"
+          },
+          {
+            "t": "are you having trouble?",
+            "stress": "are you HAV-ing TROU-ble",
+            "head": "HAV",
+            "pickup": 2,
+            "syl": 6,
+            "ko": "곤란한 일 있으세요?",
+            "ja": "お困りですか？"
+          }
+        ],
+        "note": {
+          "ko": "Hello 는 둘째 음절 LO 에 힘. are you 는 약하게 /ɚ jə/ 로 이어 읽어요. trouble 끝 -ble 뒤에 모음을 붙이지 않아요.",
+          "ja": "Helloは2音節目のLOを強く。are youは弱く/ɚ jə/とつなげます。troubleの語尾-bleの後ろに母音を足さないこと。"
+        }
+      },
+      "me": {
+        "who": {
+          "ko": "나",
+          "ja": "わたし"
+        },
+        "text": "Could you help me buy a ticket?",
+        "ko": "표 사는 것 좀 도와주실 수 있어요?",
+        "ja": "切符を買うのを手伝ってもらえますか？",
+        "syl": 8,
+        "chunks": [
+          {
+            "t": "Could you help me",
+            "stress": "could you HELP me",
+            "head": "HELP",
+            "pickup": 2,
+            "syl": 4,
+            "ko": "좀 도와주실 수 있어요?",
+            "ja": "手伝ってもらえますか"
+          },
+          {
+            "t": "buy a ticket?",
+            "stress": "BUY a TICK-et",
+            "head": "BUY",
+            "pickup": 0,
+            "syl": 4,
+            "ko": "표 사는 것",
+            "ja": "切符を買うのを"
+          }
+        ],
+        "note": {
+          "ko": "Could you 는 /kʊ dʒu/ 처럼 d+y 가 붙어 한 소리. help 끝 p 는 입만 닫고 터뜨리지 않아요. buy a 는 끊지 않고 이어요.",
+          "ja": "Could youはd+yがくっついて/kʊ dʒu/。helpの最後のpは唇を閉じるだけで破裂させません。buy aは切らずにつなげます。"
+        },
+        "pat": {
+          "en": "Could you help me + 동사(원형)?",
+          "ko": "~하는 것 좀 도와주실래요?",
+          "ja": "〜するのを手伝ってもらえますか？"
+        }
+      },
+      "also": [
+        {
+          "text": "Could you help me with this machine?",
+          "ko": "이 기계 좀 도와주실 수 있어요?",
+          "ja": "この機械、ちょっと手伝ってもらえますか？"
+        }
+      ]
+    },
+    {
+      "key": "en-01-02",
+      "from_ja": "duo-n5-05-16",
+      "cefr": "A2",
+      "scene": {
+        "ko": "이번엔 다른 여행자가 나에게 물어요. 나도 잘 몰라요.",
+        "ja": "今度は別の旅行者がわたしに聞いてきます。わたしもよくわかりません。"
+      },
+      "pa": {
+        "who": {
+          "ko": "여행자",
+          "ja": "旅行者"
+        },
+        "text": "Excuse me, how do I buy a ticket?",
+        "ko": "저기요, 표 어떻게 사요?",
+        "ja": "すみません、切符ってどうやって買うんですか？",
+        "syl": 10,
+        "chunks": [
+          {
+            "t": "Excuse me,",
+            "stress": "ex-CUSE me",
+            "head": "CUSE",
+            "pickup": 1,
+            "syl": 3,
+            "ko": "저기요",
+            "ja": "すみません"
+          },
+          {
+            "t": "how do I buy a ticket?",
+            "stress": "HOW do I BUY a TICK-et",
+            "head": "HOW",
+            "pickup": 0,
+            "syl": 7,
+            "ko": "표 어떻게 사요?",
+            "ja": "切符ってどうやって買うんですか？"
+          }
+        ],
+        "note": {
+          "ko": "Excuse 는 둘째 음절 CUSE 에 힘, 끝소리는 s 가 아니라 z(/ɪkˈskjuːz/). do I 는 약하게 붙여 읽어요.",
+          "ja": "Excuseは2音節目のCUSEを強く、語尾はsではなくz（/ɪkˈskjuːz/）。do Iは弱くつなげて。"
+        }
+      },
+      "me": {
+        "who": {
+          "ko": "나",
+          "ja": "わたし"
+        },
+        "text": "Try asking the staff over there.",
+        "ko": "저기 있는 직원한테 물어보세요.",
+        "ja": "あそこの駅員さんに聞いてみてください。",
+        "syl": 8,
+        "chunks": [
+          {
+            "t": "Try asking",
+            "stress": "TRY ASK-ing",
+            "head": "TRY",
+            "pickup": 0,
+            "syl": 3,
+            "ko": "한번 물어보세요",
+            "ja": "ちょっと聞いてみてください"
+          },
+          {
+            "t": "the staff over there.",
+            "stress": "the STAFF o-ver THERE",
+            "head": "STAFF",
+            "pickup": 1,
+            "syl": 5,
+            "ko": "저기 있는 직원한테",
+            "ja": "あそこの駅員さんに"
+          }
+        ],
+        "note": {
+          "ko": "Try + -ing = 한번 ~해 보세요(나도 확실히는 모를 때 부드러운 권유). staff 의 f, over 의 v 는 윗니를 아랫입술에 대요. staff over 는 끊지 않고 이어요.",
+          "ja": "Try + -ing＝「〜してみたら？」（自分も確かじゃないときのやわらかい勧め）。staffのf、overのvは上の歯を下唇に当てて。staff overは切らずにつなげます。"
+        },
+        "pat": {
+          "en": "Try + 동사-ing",
+          "ko": "한번 ~해 보세요",
+          "ja": "〜してみてください"
+        }
+      },
+      "also": [
+        {
+          "text": "Sorry, I'm not from around here.",
+          "ko": "미안해요, 저도 여기 사람이 아니라서요.",
+          "ja": "すみません、わたしもこのへんの者じゃないんです。"
+        }
+      ]
+    },
+    {
+      "key": "en-01-03",
+      "from_ja": "duo-shashin",
+      "cefr": "A2",
+      "scene": {
+        "ko": "역 안 전시 공간. 관광객이 나에게 물어요. 벽에 촬영 금지 표시가 있어요.",
+        "ja": "駅の中の展示スペース。観光客に聞かれます。壁には撮影禁止のマークがあります。"
+      },
+      "pa": {
+        "who": {
+          "ko": "관광객",
+          "ja": "観光客"
+        },
+        "text": "Is it okay to take photos here?",
+        "ko": "여기서 사진 찍어도 돼요?",
+        "ja": "ここで写真を撮ってもいいですか？",
+        "syl": 9,
+        "chunks": [
+          {
+            "t": "Is it okay",
+            "stress": "is it o-KAY",
+            "head": "KAY",
+            "pickup": 3,
+            "syl": 4,
+            "ko": "~해도 돼요?",
+            "ja": "〜してもいいですか"
+          },
+          {
+            "t": "to take photos here?",
+            "stress": "to TAKE PHO-tos HERE",
+            "head": "TAKE",
+            "pickup": 1,
+            "syl": 5,
+            "ko": "여기서 사진 찍어도",
+            "ja": "ここで写真を撮っても"
+          }
+        ],
+        "note": {
+          "ko": "Is it okay to ~? = ~해도 돼요?(허락 묻기 틀). is it 은 /ɪ zɪt/ 로 이어 약하게, 힘은 o-KAY 의 KAY. photos 의 ph 는 f 소리.",
+          "ja": "Is it okay to 〜?＝「〜してもいいですか？」（許可をたずねる型）。is itは/ɪ zɪt/と弱くつなげ、強いのはo-KAYのKAY。photosのphはfの音。"
+        },
+        "pat": {
+          "en": "Is it okay to + 동사?",
+          "ko": "~해도 돼요?",
+          "ja": "〜してもいいですか？"
+        }
+      },
+      "me": {
+        "who": {
+          "ko": "나",
+          "ja": "わたし"
+        },
+        "text": "Actually, photos aren't allowed here.",
+        "ko": "실은 여기는 사진 촬영이 안 돼요.",
+        "ja": "実は、ここは撮影禁止なんです。",
+        "syl": 9,
+        "chunks": [
+          {
+            "t": "Actually,",
+            "stress": "AC-tual-ly",
+            "head": "AC",
+            "pickup": 0,
+            "syl": 3,
+            "ko": "실은",
+            "ja": "実は"
+          },
+          {
+            "t": "photos aren't allowed here.",
+            "stress": "PHO-tos AREN'T al-LOWED HERE",
+            "head": "PHO",
+            "pickup": 0,
+            "syl": 6,
+            "ko": "여기는 사진 촬영이 안 돼요",
+            "ja": "ここは撮影禁止なんです"
+          }
+        ],
+        "note": {
+          "ko": "Actually, = 상대 생각을 부드럽게 고쳐 줄 때 먼저 하는 말. aren't 처럼 부정 조동사는 약해지지 않고 힘을 받아요. allowed 는 l 소리, 강세는 둘째 음절 LOWED. 끝 -ed 는 /d/ 하나라 음절이 늘지 않아요(al-LOWED 2음절 · aloud 와 같은 소리).",
+          "ja": "Actually,＝相手の思いこみをやんわり正すときの前置き。aren'tのような否定の助動詞は弱くならず強く言います。allowedはlの音で、強いのは2音節目のLOWED。語尾の-edは/d/だけで音節は増えません（al-LOWEDの2音節・aloudと同じ音）。"
+        },
+        "pat": {
+          "en": "~ aren't allowed (here)",
+          "ko": "(여기서) ~은 안 돼요",
+          "ja": "（ここでは）〜は禁止です",
+          "ex": {
+            "text": "Smoking isn't allowed.",
+            "ko": "담배는 안 돼요.",
+            "ja": "タバコは禁止です。",
+            "why": "하나(셀 수 없는 것)면 isn't"
+          }
+        }
+      },
+      "also": [
+        {
+          "text": "I'm afraid you can't take photos in here.",
+          "ko": "죄송하지만 여기 안에서는 사진 못 찍어요.",
+          "ja": "申し訳ないんですが、中では写真は撮れないんです。"
+        }
+      ]
+    },
+    {
+      "key": "en-01-04",
+      "from_ja": "duo-kyoushitsu",
+      "cefr": "A2",
+      "scene": {
+        "ko": "길을 묻자 지나가던 사람이 빠르게 설명해 줘요. 마지막 말만 들렸어요.",
+        "ja": "道を聞いたら、通りがかりの人が早口で説明してくれました。最後しか聞き取れません。"
+      },
+      "pa": {
+        "who": {
+          "ko": "지나가던 사람",
+          "ja": "通りがかりの人"
+        },
+        "text": "Then turn left. Does that make sense?",
+        "ko": "그다음에 왼쪽으로 도세요. 아시겠어요?",
+        "ja": "それから左に曲がってください。わかりました？",
+        "syl": 7,
+        "chunks": [
+          {
+            "t": "Then turn left.",
+            "stress": "then TURN LEFT",
+            "head": "TURN",
+            "pickup": 1,
+            "syl": 3,
+            "ko": "그다음에 왼쪽으로 도세요",
+            "ja": "それから左に曲がってください"
+          },
+          {
+            "t": "Does that make sense?",
+            "stress": "does that make SENSE",
+            "head": "SENSE",
+            "pickup": 3,
+            "syl": 4,
+            "ko": "아시겠어요?",
+            "ja": "わかりました？"
+          }
+        ],
+        "note": {
+          "ko": "Does that make sense? = 내 설명 알아들었어요?(설명 끝에 늘 붙는 확인 말). then·that 의 th 는 혀끝을 이 사이에. Does that 은 z 와 th(ð)가 붙어 한 번에 넘어가요. left 는 l 소리. sense 끝 s 뒤에 모음을 붙이지 않아요.",
+          "ja": "Does that make sense?＝「わかりました？」（説明の最後によく付く確認）。then・thatのthは舌先を歯の間に。Does thatはzとth（ð）がくっついてひと続きに。leftはlの音。senseの最後のsの後ろに母音を足さないこと。"
+        }
+      },
+      "me": {
+        "who": {
+          "ko": "나",
+          "ja": "わたし"
+        },
+        "text": "Sorry, could you say that again?",
+        "ko": "죄송한데, 한 번 더 말해 주실래요?",
+        "ja": "すみません、もう一度言ってもらえますか？",
+        "syl": 8,
+        "chunks": [
+          {
+            "t": "Sorry,",
+            "stress": "SOR-ry",
+            "head": "SOR",
+            "pickup": 0,
+            "syl": 2,
+            "ko": "죄송한데",
+            "ja": "すみません"
+          },
+          {
+            "t": "could you say that again?",
+            "stress": "could you SAY that a-GAIN",
+            "head": "SAY",
+            "pickup": 2,
+            "syl": 6,
+            "ko": "한 번 더 말해 주실래요?",
+            "ja": "もう一度言ってもらえますか？"
+          }
+        ],
+        "note": {
+          "ko": "못 알아들었을 때 가장 먼저 쓸 말. 여기 Sorry 는 가볍게 앞에 붙이는 말이라 끝을 올리지 않아요(Sorry? 한 마디만 끝을 올려 말하면 그것만으로 「뭐라고요?」). could you 는 /kʊ dʒu/. that again 은 이어 읽고(미국식은 t 가 가볍게 굴러감), again 은 둘째 음절 GAIN 에 힘.",
+          "ja": "聞き取れなかったときにまず使うひと言。ここのSorryは軽く前に添える言葉なので語尾は上げません（Sorry?と一言だけ語尾を上げれば、それだけで「何ですか？」の意味に）。could youは/kʊ dʒu/。that againはつなげて（アメリカ英語ではtが軽くはじく音に）、againは2音節目のGAINを強く。"
+        },
+        "pat": {
+          "en": "Could you + 동사?",
+          "ko": "~해 주실래요?",
+          "ja": "〜してもらえますか？"
+        }
+      },
+      "also": [
+        {
+          "text": "Could you speak a little more slowly?",
+          "ko": "조금 더 천천히 말해 주실래요?",
+          "ja": "もう少しゆっくり話してもらえますか？"
+        }
+      ]
+    }
+  ]
+}

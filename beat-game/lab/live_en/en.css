@@ -1,0 +1,106 @@
+/* 라이브 무대 영어판(시제품 · 2026-12-21) — ../live/live.css 위에 이 폴더 화면(설명 언어 · 장 · 결과)과 영어 글만 */
+#tFeel{display:none!important}   /* 이어폰 박 맞추기(feel.html)는 한국어 화면 · 이번 판엔 안 씀 */
+
+/* 설명 언어 고르기: 큰 글자 단추 둘 */
+.enLang{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px}
+.enLogo{font-size:15px;color:var(--sub);text-align:center;margin-bottom:12px}
+.enLb{height:84px;border-radius:24px;background:var(--sf);border:1px solid var(--line);font-size:26px;font-weight:800}
+.enLb:active{background:var(--sf2)}
+
+/* 장 · 결과 머리 */
+.enTop{flex:none;height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px}
+.enTop b{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.enUi{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:18px;background:var(--sf2);font-size:13px;font-weight:700;color:var(--sub)}
+.enUi svg{width:18px;height:18px}
+.enReps{flex:none;display:flex;align-items:baseline;gap:10px;padding:0 18px 8px;color:var(--sub);font-weight:700;font-size:14px}
+.enReps b{font-size:28px;color:var(--txt)}
+
+/* 대화 카드 넷(눌러서 바로 그 대화) */
+.enList{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:0 12px 12px}
+.enCard{position:relative;display:flex;gap:12px;text-align:left;background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.enCard.done{border-color:#c8ff3e55}
+.enN{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sf2);display:grid;place-items:center;font-weight:800;font-size:14px}
+.enTx{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.enL{display:flex;flex-direction:column;gap:2px}
+.enL i{font-style:normal;font-size:12px;font-weight:700;color:var(--voice)}
+.enL b{font-size:17px;font-weight:700;line-height:1.25}
+.enL.me b{color:var(--me)}
+.enL small{font-size:13px;color:var(--sub)}
+.enCard em{position:absolute;right:12px;top:10px;font-style:normal;font-size:11px;font-weight:700;color:var(--me)}
+/* 12-21 검수 🟡8: 카드 = 듣기(스피커) + 고르기 · 고른 카드는 연두 테 · 소리 나는 동안 스피커가 보라로 */
+.enN{display:flex;flex-direction:column;align-items:center;width:30px;height:auto;border-radius:0;background:none;gap:8px;align-self:flex-start}
+.enN b{width:26px;height:26px;border-radius:50%;background:var(--sf2);display:grid;place-items:center}
+.enSpk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--sub);background:var(--sf2)}
+.enSpk svg{width:18px;height:18px}
+.enCard.sel{border-color:var(--me);box-shadow:inset 0 0 0 1px var(--me)}
+.enCard.snd .enSpk{color:var(--ink);background:var(--voice)}
+.enDay{flex:none;padding:0 18px 10px;font-size:14px;font-weight:700;color:var(--txt)}
+.enMsg{flex:none;margin:0 12px 8px;padding:8px 12px;border-radius:12px;background:#ff5a4a22;color:#ffb3aa;font-size:13px;font-weight:700}
+.enMsg[hidden]{display:none}
+#chGo small{margin-left:4px}
+#ch .btnMain,#res .btnMain{margin:8px 16px 16px}
+
+/* 결과: 오늘 반복이 주인공 */
+.enRes{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 20px;text-align:center}
+.enBigL{font-size:16px;font-weight:700;color:var(--sub)}
+.enBig{font-size:88px;line-height:1;font-weight:800;color:var(--me)}
+.enRow{display:flex;gap:14px;align-items:baseline;font-size:15px;color:var(--sub);flex-wrap:wrap;justify-content:center}
+.enRow b{color:var(--txt);font-size:20px}
+.enRow.sm b{font-size:16px}
+.enSent{display:flex;flex-direction:column;gap:2px;margin-top:14px;max-width:100%}
+.enSent b{font-size:17px}.enSent small{font-size:13px;color:var(--sub);margin-bottom:6px}
+.enBtns{flex:none;display:flex;gap:8px;padding:8px 16px 16px;flex-wrap:wrap}
+.enBtns .btnSub{flex:1;min-width:0;height:56px;margin:0}
+.enBtns .btnMain{flex:1 1 100%;margin:0}
+
+/* 연습 판 안 영어 글: 낱말 가운데서 끊지 않음 · 읽기 칸 없음 · 강세 음절(head) 굵게 + 밑줄 */
+[lang=en]{word-break:normal;overflow-wrap:break-word}
+.ry .br,.ry .kr .r{display:none}
+.enHd{font-weight:900;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.i3Ck .enHd{text-decoration-thickness:4px;text-underline-offset:6px}
+.i3C .enHd{text-decoration-thickness:3px;text-underline-offset:2px}   /* ③ 풍선은 뜻 글이 바로 밑 → 밑줄을 글자에 붙임 */
+
+/* 12-21 검수 🟡4: 「내 대답」 이름표를 숨기지 않음(g_rally f4 가 숨기던 것) — 대신 뜻 글을 한 단 작게 · 말풍선과 내 대답 사이를 띄움 */
+.stage .ry{--k1:19px;--k2:14px}
+.stage .ry.n3,.stage .ry.f2{--j1:28px;--k1:17px}
+.stage .ry.f3{--k2:13px}
+.stage .ry .ryMe{margin:6px 0 -4px}
+.stage .ry.f4 .ryTg.me{display:inline}
+.stage .ry.f4 .ryMe.solo{display:flex}
+.stage .ry.f4 .ryMe{margin:4px 0 -6px}
+/* 12-21 검수 🟡7: 판 안 묶음 표시는 막대 4칸 + 「묶음 n」(결과의 「n번 대화」와 안 겹침) · 맨 위 칸 막대는 안 씀(en.js meta n:0) */
+#play #tProg:empty{visibility:hidden}
+/* 12-21 검수 🟡10: 박 줄 아래 덩어리 뜻은 세 줄까지(잘림 없이) · 줄 칸을 그만큼 키움 */
+.stage .ry{--lane:144px}
+.stage .ry .ryLbls{height:62px}
+.stage .ry .ryLbl,.stage .ry .ryLbl.sm,.stage .ry .ryLbl.xs{white-space:normal;font-size:13px;line-height:16px;letter-spacing:-.2px;text-wrap:balance;overflow:hidden}
+html[lang=ja] .stage .ry,html[lang=ja] .stage .in3,html[lang=ja] .ryHow li>span,html[lang=ja] .enRes,html[lang=ja] #ch{word-break:normal;line-break:strict}
+html[lang=ja] .ryHow li>span{text-wrap:balance}
+/* 12-21 검수 🟡9: 하는 법 한 장 · 밑줄 뜻 한 줄 */
+.enHowU{margin:0;display:flex;align-items:baseline;justify-content:center;gap:12px;flex-wrap:wrap;font:700 17px/1.4 var(--ff);color:var(--txt)}
+.enHowU>b{font-size:26px;font-weight:700}
+/* 설명 언어 고르기 한 줄 */
+.enLangQ{margin:0 0 4px;text-align:center;font-size:15px;font-weight:700;color:var(--sub)}
+/* 결과: 문형 · 발음 한 줄 */
+.enPat,.enTip{margin:10px 0 0;display:flex;gap:8px;align-items:baseline;justify-content:center;flex-wrap:wrap;font-size:14px;line-height:1.4;color:var(--sub);text-align:left}
+.enPat i,.enTip i{flex:none;font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:9px;background:var(--sf2);color:var(--sub)}
+.enPat b{font-size:15px;color:var(--txt)}
+.enTip{margin-top:6px;flex-wrap:nowrap;max-width:340px}
+.enTip span{text-align:left}
+/* 오늘 끝 */
+.enEnd{gap:8px}
+.enEndH{font-size:30px;font-weight:800;color:var(--txt);margin-bottom:6px}
+.enEnd .enBig{font-size:72px}
+.enEndL{margin-top:14px;font-size:14px;font-weight:700;color:var(--sub)}
+.enSents{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-width:100%}
+.enSents li{display:flex;flex-direction:column}
+.enSents b{font-size:16px}.enSents small{font-size:13px;color:var(--sub)}
+.enEnd .enRow{margin-top:14px}
+#end .btnMain{margin:8px 16px 16px}
+/* 소리를 못 받음 */
+.enFailH{font-size:24px;font-weight:800}
+.enFailS{font-size:15px;color:var(--sub);max-width:300px}
+#fail .enBtns{padding-bottom:16px}
+/* 12-21 시안 A(g_rally .raBox): 글자마다 inline-block span → 낱말 사이 빈칸이 접혀 없어지지 않게 · 밑줄은 글자 span 마다(이어져 보임) */
+.raG{white-space:pre}
+.raG.enHd{font-weight:700;text-decoration-thickness:3px;text-underline-offset:6px}
