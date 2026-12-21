@@ -23,7 +23,7 @@
 const PRE=.12,NEAR=LIVE.JUDGE.near,LAT=LIVE.lat,esc=LIVE.esc,Q=new URLSearchParams(location.search);
 // 박에 묶인 움직임(12-19): 박 튕김 120ms(재생 막대는 아래 step)
 const BOUNCE_S=.12;
-if(!document.getElementById('ryCss')){const l=document.createElement('link');l.id='ryCss';l.rel='stylesheet';l.href='g_rally.css?v=57';document.head.append(l)}
+if(!document.getElementById('ryCss')){const l=document.createElement('link');l.id='ryCss';l.rel='stylesheet';l.href='g_rally.css?v=61';document.head.append(l)}
 const svg=p=>'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const ICO={ear:svg('<path d="M9 19.5c0 3 2 4.5 4 4.5 3.5 0 3.5-4 6-6 1.6-1.3 3-3.3 3-6.5a8 8 0 0 0-16 0"/><path d="M10.5 11.5a3.5 3.5 0 0 1 7 0c0 2-2 2.5-2 4.5"/>'),
  say:svg('<path d="M5 8h15a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-8l-5 4v-4H5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z" transform="translate(1 0)"/><path d="M27 10v8M30 12v4"/>')};
@@ -292,7 +292,84 @@ LIVE.reg('rally',{async run(stage,o){
    // 「한 번 더?」 물을 때는 이 화면을 숨기고 띠를 씀
    vis(on){box.hidden=!on;this.on=on;if(on){setState(null,'','');glw=0;bk=''}},
    on:false}}
- if(UIK){A=makeA(UIK);A.vis(true);R.ui='A'}else R.ui='old';
+ // ── 12-21 23차 견줌판 ?ui=flow(사용자 「문장을 두 줄로 하면 재미가 없어져 … 카메라를 우측으로 이동시키면서 연속성 … 문장을 흘러가게」 · 「공이 아래로 떨어지게 하는 것은 이상」):
+ //  칸마다 그 문장 한 줄을 가로 띠에 이어 붙이고(칸 사이 쉼 = 빈 칸), 띠가 박 시계로 오른쪽으로 흐름 — 지금 자리가 화면 왼쪽 1/3.
+ //  공은 늘 글자 줄 위: 박마다 앞으로 통통 건너뛰는 호 · 칠 박엔 그 글자 머리 위 고리에 착지. 고리 = 듣기 보라 빈 고리 · 치기 연두 고리(글자 밑 점 없음). 뜻 · 이름표는 고정.
+ //  자리 함수 X(t) = 「치는 칸 시각 → 그 글자 가운데」 매듭을 시각으로 이은 꺾은선(띠 좌표). 공 = 박 b → b+1 사이 X 를 부드럽게(가운데 빠름) · 띠 = X 를 ±반 박 평균(매끈) — 둘 다 그림 시계(소리 시계) 하나의 함수.
+ function makeF(U){
+  const small=innerHeight<760,box=document.createElement('div');box.className='raBox rfBox';root.classList.add('A');
+  const PN=(LIVE.roleName?LIVE.roleName(o.key):s.role&&s.role!=='상대'?s.role:'상대')+' 말',E=B/2,GAP=56;
+  const U2={pa:U.A,me:U.B},KO={pa:koPa,me:koMe};
+  const lbl=document.createElement('div'),view=document.createElement('div'),tape=document.createElement('div'),ball=document.createElement('i'),ko=document.createElement('p'),end=document.createElement('b');
+  lbl.className='raLbl';view.className='rfView';tape.className='rfTape';ball.className='raBall';ko.className='rfKo';end.className='raEnd';
+  tape.append(ball);view.append(tape);box.append(lbl,view,ko,end);root.append(box);
+  function fit(){const h=root.clientHeight,ly=Math.round(h*(small?.13:.17));box.style.setProperty('--raLy',ly+'px');box.style.setProperty('--raSy',(ly+38)+'px');box.style.setProperty('--raJ',(small?32:34)+'px');dirty=2}
+  let built=null,bN=0,dirty=2,K=[],inst=new Map(),cur=null,lit=null,ckOn=-2,lk='',hint='',glw=0,bk='',koW='';
+  const sideOf=g=>g.who==='pa'||g.who==='me'?g.who:g.kind==='tut'?g.w:g.who==='in'?'pa':null;
+  // 띠 짓기: 지금 칸들(segs)의 문장을 차례로 한 줄씩(들어가기 · 끝 칸은 글 없음)
+  function build(){for(const e of [...tape.children])if(e!==ball)e.remove();inst=new Map();let x=0;
+   for(const g of segs){const w=sideOf(g);if(!w||g.who==='in'||g.who==='end')continue;const u=U2[w],el=document.createElement('div');
+    el.className='rfS '+w+(g.notes&&g.notes.length?' H':'')+(g.hide?' hide':'');
+    el.innerHTML=u.ck.map(c=>'<span class="rfCk">'+[...c[0]].map(ch=>'<span class="rfG">'+esc(ch)+'</span>').join('')+'</span>').join('');
+    tape.append(el);el.style.left=x+'px';
+    const cks=[...el.querySelectorAll('.rfCk')],gl=cks.map(c=>[...c.querySelectorAll('.rfG')]),r0=el.getBoundingClientRect();
+    const gx=u.tap.map(([sl,c,i])=>{const r=gl[c][i].getBoundingClientRect();return r.left+r.width/2-r0.left});
+    const rings=u.tap.map((t,i)=>{const d=document.createElement('i');d.className='rfR';d.style.left=gx[i]+'px';el.append(d);return d});
+    const it={g,w,el,x,gx,cks,gl,rings,tap:u.tap,ck:u.ck,len:(w==='pa'?P.pa:P.me).len};inst.set(g,it);
+    for(const n of g.notes||[]){const i=u.tap.findIndex(t=>t[0]===n.pos);n.el=i>=0?rings[i]:null;n.gl=i>=0?gl[u.tap[i][1]][u.tap[i][2]]:null;
+     if(n.el){if(n.k&&n.k!=='miss'){n.el.classList.add('ok',n.k);if(n.k==='perfect'&&n.gl)n.gl.classList.add('pf')}else if(n.sunk)n.el.classList.add('miss')}}
+    x+=r0.width+GAP}
+   built=segs[0];bN=segs.length;dirty=1;lit=null;ckOn=-2}
+  // 매듭 = [시각, 띠 x] — 칸이 옮겨지면(다시 시작) 다시 셈
+  function knots(){K=[];for(const g of segs){const it=inst.get(g);if(it)it.tap.forEach((t,i)=>K.push([g.a+t[0]*E,it.x+it.gx[i]]))}
+   const g0=segs.find(g=>g.who==='in');if(g0&&K.length)K.unshift([g0.a,K[0][1]]);K.sort((a,b)=>a[0]-b[0]);dirty=0}
+  const X=t=>{if(!K.length)return 0;if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(t<=K[i][0]){const a=K[i-1],z=K[i];return a[1]+(z[1]-a[1])*(t-a[0])/(z[0]-a[0])}return K[K.length-1][1]};
+  const lab=g=>!g?['','',' ']:g.kind==='tut'?['t','따라 쳐 보기 · 공이 고리에 떨어질 때 톡',g.w]:g.who==='pa'?(g.kind==='listen'?['pl','<i class="ic">'+ICO.ear+'</i>'+PN+' · 들어요','pa']:['ph',PN+' 따라 · 톡','pa'])
+   :g.who==='me'?(g.kind==='listen'?['ml','<i class="ic">'+ICO.ear+'</i>'+MT+' · 들어요','me']:['mh'+(g.hide?'x':''),MT+' · 톡'+(g.hide?' · 글 없이':''),'me']):['','',' '];
+  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(root.isConnected){fit();inst=new Map();built=null}});
+  const onRs=()=>{if(!root.isConnected)return removeEventListener('resize',onRs);fit()};addEventListener('resize',onRs);
+  return {
+   frame(now){
+    if(built!==segs[0]||bN!==segs.length)build();if(dirty)knots();   /* 칸이 바뀌면(따라 쳐 보기 → 곡 · 한 번 더) 띠를 새로 지음 */
+    let di=0;for(let i=0;i<segs.length;i++)if(now>=segs[i].a-.09)di=i;
+    const g=segs[di],nx=segs[di+1],W0=view.clientWidth;
+    if(g.who==='end'){if(bk!=='x'){bk='x';ball.style.visibility='hidden'}return false}
+    const arm=g.kind==='listen'&&g.who!=='in'&&nx&&nx.kind!=='listen'&&now>=g.a+BAR-2*B;
+    const L=hint?['h'+hint,hint,'hint']:lab(g.who==='in'?nx:arm?nx:g);
+    if(L[0]!==lk){lk=L[0];lbl.className='raLbl '+L[2];lbl.innerHTML=L[0]&&L[0][0]==='h'?esc(L[1]):L[1]}
+    const w=sideOf(g),gw=g.who==='in'?null:w==='pa'?'native':'me';if(gw!==glw){glw=gw;stage.glow(gw)}
+    if(KO[w]!==koW){koW=KO[w];ko.textContent=koW}                                       /* 뜻 = 지금 칸 문장(고정 · 칸이 바뀌면 바뀜) */
+    // 소리 나는 덩어리만 밝게(지금 칸의 문장만)
+    const it=inst.get(g);if(it!==lit){if(lit)lit.cks.forEach(c=>c.classList.remove('on'));lit=it;ckOn=-2}
+    if(it){let ci=-1;it.ck.forEach((c,i)=>{if(now>=g.a+c[1]*E-.1)ci=i});if(now>g.a+(g.vend||it.len)+.12)ci=-1;if(ci!==ckOn){ckOn=ci;it.cks.forEach((c,i)=>c.classList.toggle('on',i===ci))}}
+    // 띠: 지금 자리(X 를 ±반 박 평균)가 화면 왼쪽 1/3
+    let xc=0;for(let k=-2;k<=2;k++)xc+=X(now+k*B/4);xc/=5;const cam=W0/3-xc;
+    // 공: 박 b → b+1 · 가로는 가운데 빠름(부드러운 건너뛰기) · 세로는 고리 줄 위로만(가장 낮은 자리 = 고리 = 박 시각)
+    let ti=-1;for(let i=0;i<segs.length;i++)if(now>=segs[i].a)ti=i;const c=segs[ti];
+    if(!c||c.who==='end'){if(bk!=='x'){bk='x';ball.style.visibility='hidden'}tape.style.transform='translate3d('+cam.toFixed(2)+'px,0,0)';return false}
+    const q=Math.floor((now-c.a)/B+1e-9),f=(now-c.a)/B-q,x0=X(c.a+q*B),x1=X(c.a+(q+1)*B),e=f*f*(3-2*f),ht=Math.abs(x1-x0)>4?24:10;
+    const bx=x0+(x1-x0)*e,hy=ht*4*f*(1-f),sq=f<.06||f>.94;
+    tape.style.transform='translate3d('+cam.toFixed(2)+'px,0,0)';
+    const k=bx.toFixed(1)+','+hy.toFixed(1)+(sq?'s':'');
+    if(R.blog)R.blog.push({now,hn:stage.now()+sh,pt:performance.now()/1000,a:c.a,q,f,h:hy,cam,bx,sx:bx+cam});   /* 시험: 공 · 띠 자리 기록 */
+    if(k===bk)return true;bk=k;
+    ball.style.visibility='visible';ball.style.transform='translate('+bx.toFixed(2)+'px,'+(-hy).toFixed(2)+'px)'+(sq?' scale(1.25,.75)':'');
+    return true},
+   feel(n,k,slow){vib(k==='perfect'?18:10);const el=n.el;if(!el)return;el.classList.remove('miss');el.classList.add('ok',k);
+    if(k==='perfect'){el.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:120,easing:'ease-out'});
+     if(n.gl){n.gl.classList.add('pf');n.gl.animate([{transform:'translateY(-4px) scale(1.12)'},{transform:'none'}],{duration:140,easing:'ease-out'})}}
+    else el.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:80,easing:'ease-out'});
+    if(k!=='perfect'&&!slow)return;
+    const p=document.createElement('em');p.className='raPop'+(slow?' slow':'');p.textContent=slow?'천천히!':'딱!';
+    p.style.left=(parseFloat(el.style.left)+12)+'px';p.style.top='-6px';el.parentNode.append(p);
+    p.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-6px)',opacity:0}],{duration:350,easing:'ease-out'}).onfinish=()=>p.remove()},
+   early(g){if(!inst.get(g)){build();knots()}},
+   hint(t){hint=t||''},
+   reset(){dirty=1;bk=''},
+   show(seg,fin,txt){setState(null,'','');box.classList.toggle('fin',fin);end.textContent=fin?txt:''},
+   vis(on){box.hidden=!on;this.on=on;if(on){setState(null,'','');glw=0;bk='';built=null}},
+   on:false}}
+ if(UIK){A=Q.get('ui')==='flow'?makeF(UIK):makeA(UIK);A.vis(true);R.ui=Q.get('ui')==='flow'?'flow':'A'}else R.ui='old';
 
  // ── 탭(화면 어디든 · ✕ 만 빼고): 그 탭이 창 안에 드는 아직 안 친 음에 붙임 ──
  let tapsAll=0,lastT=-9,hintT=0,reminded=false,view='listen',combo=0;
