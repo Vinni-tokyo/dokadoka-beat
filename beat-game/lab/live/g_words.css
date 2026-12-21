@@ -139,56 +139,14 @@
 .wdRec .wdNote span:empty{display:none}
 #foot .btnMain.wdGo.lock{opacity:1;background:var(--sf2);color:#6a6a7c}   /* 잠긴 큰 단추 = 회색 */
 @media (max-height:700px){.wdMwv{height:28px}.wdCueR{--cs:1.22}}
-/* 12-20 S9 말 알아듣기(g_words 두 문장 말해 보기 · g_role 녹음 마디 같은 꼴): 맞은 덩어리 = 연두 · 못 맞힌 덩어리 = 흐린 흰 글 + 점선 밑줄(빨강 없음 · 누르면 그 덩어리 원어민 소리 = 보라)
-   위 판정 한 줄 · 아래 작게 들린 말 · 다 맞으면 작은 도장(빨강 = 도장에만) · 못 쓸 때 한 줄 + 「켜기」 · 「다음 ›」 테두리만(soft = 덩어리를 다 못 맞힘 · 그래도 누를 수 있음) */
+/* 12-20 S9 말 알아듣기: 저절로 넘김 낱말 색(연두 = 맞음 · 흐린 글 = 아님) · 「다음 ›」 테두리만(soft) · 덩어리 사이 줄바꿈 · 글 줄이기 — 판정 화면 부품은 asr.css(12-21 시안 B)로 옮김 */
 .cH{color:var(--me)}
 .cM{color:#ffffff6b;text-decoration:underline dotted #ffffffa6;text-decoration-thickness:2px;text-underline-offset:6px;cursor:pointer}
-.cM.snd{color:var(--voice);text-decoration-color:var(--voice)}
-.ckV{flex:none;display:flex;align-items:center;gap:8px;font:800 19px/1.25 var(--ff);color:var(--txt);word-break:keep-all;margin-bottom:4px}
-.ckV.ok{color:var(--me)}
-.ckSeal{flex:none;margin:-4px 5px -4px auto;font:800 12px/1 var(--ff);font-style:normal;color:var(--seal);border:2.5px solid var(--seal);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;transform:rotate(-12deg);opacity:.9}
-.ckHd{flex:none;font:600 14px/1.35 var(--ff);color:var(--sub);margin-top:6px;word-break:break-all}
-.ckHd .jp{color:#d8d8e0}
-.ckOff{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font:600 14px/1.35 var(--ff);color:var(--sub)}
-.ckOn{flex:none;height:36px;padding:0 12px;border-radius:18px;font:700 14px/1 var(--ff);color:var(--me);box-shadow:inset 0 0 0 1.5px #c8ff3e80;position:relative}
-.ckOn::before{content:'';position:absolute;inset:-4px -2px}   /* 누를 자리 44 */
 #foot .btnMain.wdGo.soft:not(.lock){background:none;color:var(--me);box-shadow:inset 0 0 0 2.5px var(--me)}
-.wdSay .ckV{margin-bottom:0}
 .wdW [data-ci]{display:inline-block}   /* 줄은 덩어리 사이에서만 */
 .wdSay[data-fit="4"] .wdSent,.wdSay[data-fit="5"] .wdSent{font-size:calc(var(--fJ1) - 6px)}
 .wdSay[data-fit="4"] .wdW,.wdSay[data-fit="5"] .wdW{font-size:calc(var(--fW) - 12px)}
-.wdSay[data-fit="4"] .ckV,.wdSay[data-fit="5"] .ckV{font-size:16px}
-.wdSay[data-fit="4"] .ckSeal,.wdSay[data-fit="5"] .ckSeal{width:32px;height:32px;font-size:11px;border-width:2px}
-.wdSay[data-fit="4"] .ckHd,.wdSay[data-fit="5"] .ckHd,.wdSay[data-fit="4"] .ckOff,.wdSay[data-fit="5"] .ckOff{font-size:12px;margin-top:2px}
 .wdSay[data-fit="5"] .wdR{display:none}
-/* 12-20 첫 사용자 검수(말 알아듣기 v2): 도장 찍힘(크기 · 기울기만 · 물결 없음) · 「다시 해서 통과」 · 지난번 · 괜찮아요 · 흐린 말 안내(한 번 · 밝기만) · 켠 뒤 연두 한 줄 · 시범 안내 한 장 */
-.ckSeal.two{width:auto;min-width:44px;height:44px;padding:0 7px;border-radius:22px;font-size:11px;line-height:1.1;text-align:center}
-.ckSeal.stamp{animation:ckStamp .34s cubic-bezier(.2,1.6,.4,1) 1 both}
-@keyframes ckStamp{0%{transform:scale(1.35) rotate(-24deg);opacity:0}55%{transform:scale(.9) rotate(-10deg);opacity:1}100%{transform:scale(1) rotate(-12deg);opacity:.9}}
-.ckPrev{flex:none;align-self:flex-start;font:700 13px/1 var(--ff);color:var(--sub);background:var(--sf2);border-radius:8px;padding:5px 8px;margin-bottom:4px}
-.ckOkay{flex:none;font:700 15px/1.3 var(--ff);color:#d8d8e0;margin-top:2px}
-.ckTip{flex:none;font:600 14px/1.3 var(--ff);color:var(--sub);margin-top:2px}
-.cM.tipFl{animation:ckTipFl 1.2s ease-in-out .3s 1}
-@keyframes ckTipFl{0%,100%{filter:none}40%{filter:brightness(2.6)}}
-.ckOff.rdy{color:var(--me);font-weight:800}
-.wdSay.ckShow .wdIn{display:inline}
-.wdSay.ckShow .wdIn small{display:none}
-.wdSay.ckShow .wdIn u,.wdSay.ckShow .wdIn.v u{border-bottom:0;color:inherit}
-.ckCard{position:absolute;inset:0;z-index:30;background:var(--bg,#0b0b10);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 22px;text-align:center}
-.ckCard .ckCt{font:700 16px/1.3 var(--ff);color:var(--sub)}
-.ckCard h1{font:800 30px/1.2 var(--ff);letter-spacing:-.02em;word-break:keep-all;margin:0}
-.ckCard h1 em{font-style:normal;color:var(--me)}
-.ckCard p{font:600 17px/1.45 var(--ff);color:#d8d8e0;word-break:keep-all;margin:0}
-.ckEx{align-self:stretch;text-align:left;background:var(--sf2);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
-.ckEx .ckV{font-size:16px;margin:0}
-.ckEx .jp{font:800 26px/1.3 var(--ffj,var(--ff))}
-.ckEx .cM{cursor:default}
-.ckExK{font:600 13px/1.3 var(--ff);color:var(--sub)}
-.ckBtns{align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:4px}
-.ckYes{align-self:stretch;height:56px;border-radius:28px;background:var(--me);color:var(--ink,#0b0b10);font:800 18px/1 var(--ff)}
-.ckBtns small{font:600 13px/1.3 var(--ff);color:var(--sub)}
-.ckNo{height:44px;padding:0 20px;border-radius:22px;font:700 16px/1 var(--ff);color:var(--txt);box-shadow:inset 0 0 0 1.5px var(--line)}
-@media (max-height:700px){.ckCard{gap:10px}.ckCard h1{font-size:26px}.ckEx .jp{font-size:22px}}
 /* 12-21 낱말 따라 말하기 저절로 넘김: 위 오른쪽 진행 점(연두 = 말함 · 회색 = 안 말함 · 테 = 지금) + 「멈춤」 · 들었어요 ✓ · 모아 보기(보라 = 원어민 · 연두 = 나 · 빨강 없음) */
 .wdAv{position:absolute;top:4px;right:10px;z-index:4;display:flex;align-items:center;gap:12px;padding:4px 2px}
 .wdAv[hidden],.wdHold[hidden]{display:none}
@@ -224,3 +182,25 @@
 .wdAgain{align-self:center;height:48px;padding:0 24px;border-radius:24px;font:700 16px/1 var(--ff);color:var(--txt);box-shadow:inset 0 0 0 1.5px var(--line)}
 @media (max-height:700px){.wdSum{gap:10px;padding:14px 12px 12px}.wdSumL{gap:8px}.wdSw b{font-size:22px}.wdSr{padding:8px 8px 8px 12px}.wdPl{width:48px;height:48px}.wdSumH{font-size:20px}}
 @media (max-height:700px){.wdRec.hasHint .wdMicB{width:64px;height:64px}.wdRec.hasHint .wdMicB svg{width:28px;height:28px}.wdRec.hasHint{gap:4px}}   /* 처음 한 번 안내 줄이 낄 때 375×667 넘침 막이 */
+/* 12-21 시안 B 판정 화면(S9 두 문장 말해 보기 · asr_ui/SPEC.md §7 · 부품은 asr.css): 상태 띠 · 물결 없음 · 말 판이 띠 자리까지 · 할 일 한 줄 · 손 자리 = 도구 줄(원어민 ▶ · 마이크 · 내 소리 ▶) */
+#win.wdTl #band{display:none}
+.wd.tool .wdGap{display:none}
+.wd.tool .wdSay{height:auto;flex:1 1 auto}
+.wd.tool .wdHand{flex:none;height:auto;padding:6px 16px 12px}
+.wd.tool .wdSay .wdWv{display:none}
+.wdPt{flex:none;font:700 16px/1.3 var(--ff);color:var(--sub);word-break:keep-all}
+.wdPt b{font-weight:800}.wdPt.me b{color:var(--me)}.wdPt.pa b{color:var(--voice)}
+.wdSay.pnl>:not(.wdPn):not(.wdPt){display:none}
+.wdPn{display:flex;flex-direction:column;gap:12px}
+.wdPk{font:700 20px/1.3 var(--ff);word-break:keep-all}
+.wdSay[data-pf]:not([data-pf="0"]) .wdPn{gap:8px}
+.wdSay[data-pf]:not([data-pf="0"]) .guOn{padding:10px 12px;gap:8px}.wdSay[data-pf]:not([data-pf="0"]) .guOn p{font-size:14px}.wdSay[data-pf]:not([data-pf="0"]) .guOn .guOnB{height:42px}
+.wdSay[data-pf]:not([data-pf="0"]) .guV{min-height:0}
+.wdSay[data-pf="2"] .guJ{font-size:30px}
+.wdSay[data-pf="3"] .guJ{font-size:26px}.wdSay[data-pf="3"] .guB{min-height:54px}.wdSay[data-pf="3"] .wdPk{font-size:16px}
+.wdSay[data-pf="4"] .guJ{font-size:22px}.wdSay[data-pf="4"] .guJ rt{font-size:10px}.wdSay[data-pf="4"] .guK{font-size:13px}.wdSay[data-pf="4"] .guB{min-height:0}.wdSay[data-pf="4"] .wdPk{font-size:16px}
+.wdTool{display:flex;align-items:flex-start;justify-content:center;gap:30px}
+.wdTool .guSide{margin-top:26px;width:56px}
+.wdRec.tool .wdSlot{height:24px}
+.wdRec.tool.myPlay .wdMwv{visibility:hidden}
+@media (max-height:700px){.wdTool{gap:24px}.wdTool .guSide{width:52px;margin-top:14px}.wdRec.tool .wdMicB{width:72px;height:72px}.wdRec.tool .wdMicB svg{width:32px;height:32px}.wdPk{font-size:18px}.wdPn{gap:10px}}

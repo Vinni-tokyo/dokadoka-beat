@@ -210,7 +210,8 @@ LIVE.reg('result',{async run(card,sum0){
  const TG=(k,w,d)=>(LIVE.tag&&LIVE.tag(k,w))||d;
  function roleHero(s,V,o){const x=EXR[s.key]||{},pa={name:x.youRole||((LIVE.STORY||{}).who||{})[s.key]||(s.role&&s.role!=='상대'?s.role:'')||'상대',act:x.youAct||'말해요'},me={name:x.meRole||'',act:x.meAct||'대답해요'};
   const jong=w=>{const c=String(w||'').slice(-1).charCodeAt(0);return c>=0xAC00&&c<=0xD7A3?(c-0xAC00)%28:0},ro=w=>w+(jong(w)&&jong(w)!==8?'으로':'로'),past=v=>String(v==='물어요'?'물어봐요':v).replace(/봐요$/,'봤어요').replace(/해요$/,'했어요');
-  const how=(r,a,mine)=>!r?'':r.hint==='text'?'따라 말했어요':r.hint==='heard'?'들어 보고 '+past(a.act):r.hint==='mean'?(mine?'뜻 보고 '+past(a.act):'내가 '+ro(a.name)+' '+past(a.act)):(mine?'기억해서 '+past(a.act):'내가 '+ro(a.name)+' '+past(a.act));
+  const fail=V.word==='내일 한 번 더';   /* 12-21 검수 🟡8: 못 맞힌 날 = 사실만(「말해 봤어요」 · 성공 꼬리표 없음) */
+  const how=(r,a,mine)=>!r?'':fail?(r.hint==='text'?'따라 말해 봤어요':r.hint==='heard'?'들어 보고 말해 봤어요':r.hint==='mean'?(mine?'뜻 보고 말해 봤어요':ro(a.name)+' 말해 봤어요'):(mine?'기억해서 말해 봤어요':ro(a.name)+' 말해 봤어요')):r.hint==='text'?'따라 말했어요':r.hint==='heard'?'들어 보고 '+past(a.act):r.hint==='mean'?(mine?'뜻 보고 '+past(a.act):'내가 '+ro(a.name)+' '+past(a.act)):(mine?'기억해서 '+past(a.act):'내가 '+ro(a.name)+' '+past(a.act));
   const row=(w,who,buf,my)=>'<div class="rxRw '+w+'"><div class="who">'+E(who)+'</div><b class="jp" lang="ja">'+jpSpans(s[w])+'</b><strong>'+E(koOf(s.key,w,s[w].ko))+'</strong>'
    +'<div class="hxCmp"><button type="button" class="cb nat" data-say="'+E(s[w].audio)+'">원어민 '+PLAY+'</button>'+(buf?'<button type="button" class="cb my" data-my="'+my+'">내 소리 '+PLAY+'</button>':'')+'</div></div>';
   return '<div class="hxWrap'+(o.seal?(o.still?' still':' wait'):'')+'"><div class="card hx rxRole">'

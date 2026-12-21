@@ -1090,7 +1090,7 @@ function stageLines(run){const k=run.key,out=[],S=LIVE.STORY||{};
  if(run.kind==='quiet'&&!run.restart&&!run.only&&k&&!passed(k)&&failN(k)<2)out.push({top:true,tag:'마지막 물음을 놓쳤어요',text:'처음부터 다시 · 2분'});   /* 8차: 못 넘은 판은 맨 위에 왜 · 무엇을 */
  if(run.kind==='quiet'&&!run.restart&&k&&has(k,LIVE.today(),'lt'))out.push({tag:'내 책 '+pgNo(k)+'쪽',text:(S.after||{})[k]||'한 쪽이 생겼어요'});
  if(restNow(run))out.push({tag:'오늘 '+newToday()+'개',text:tmrLine()||'오늘은 여기까지도 좋아요'});
- {const c=run.chk;if(c&&c.m)out.push({big:true,tag:'말 알아듣기',text:'다 알아들은 문장 '+c.n+'/'+c.m+(c.r?' ('+c.r+'개는 다시 해서)':'')+' · 한 문장에 평균 '+(Math.round(c.a/c.m*10)/10)+'번 말했어요'})}   /* 12-20 S9 시범 · 검수 🟡9: 다시 해서 붙잡은 것도 세고 · 평균은 시도 전체(말한 수 ÷ 문장 수) · 「소리 내어 말한 문장」 줄과 같은 크기 */
+ {const c=run.chk;if(c&&c.m)out.push({big:true,tag:'말 알아듣기',text:'폰이 다 알아들은 문장 '+c.n+'/'+c.m+(c.r?' ('+c.r+'개는 다시 해서)':'')+' · 한 문장에 평균 '+(Math.round(c.a/c.m*10)/10)+'번 말했어요'})}   /* 12-20 S9 시범 · 검수 🟡9: 다시 해서 붙잡은 것도 세고 · 평균은 시도 전체(말한 수 ÷ 문장 수) · 「소리 내어 말한 문장」 줄과 같은 크기 */
  return out}
 /* 내일 예고(§3): 「내일 30초 · 어제 말 n개 · 맞히면 +n점」 — 오늘 배운 말 가운데 내일 소리 점검에 나올 수 */
 function tmrLine(){const t=LIVE.today(),D=ORDER.filter(k=>ST.s[k]&&!R.deep(k)),m=D.length>=6?6:Math.min(3,D.length),y=ORDER.filter(k=>ST.s[k]&&ST.s[k].n===t).length;

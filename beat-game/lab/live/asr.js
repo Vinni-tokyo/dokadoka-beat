@@ -16,11 +16,14 @@
         final(ms) -> Promise<글>(더 넣지 않고 마지막 결과를 기다림 · ms 넘으면 지금까지 것), stop() }
      judge(heard, {target, near:[글…], others:[…]}) -> {kind:'ok'|'near'|'none', heard, top}
         target · others = {key, jp, chunks:[{t,r}], alias:[…]}   닫힌 목록 1위가 target 이면 ok · 이 문장의 near 면 near · 그 밖은 none
-     norm · near · dist · whole · chunkOK                (시험용으로도 씀) }  */
+     norm · near · dist · whole · chunkOK                (시험용으로도 씀)
+     chkPrep() · guInfo · guPlain · guCheck · guVerdict · guHtml · guTop · guOffHtml · guReveal   (12-21 시안 B 구문 판정 화면 부품 · g_role · g_words) }  */
 (function(){'use strict';
 const L=window.LIVE,Q=new URLSearchParams(location.search);
 const MODEL='../asr/ja-small.tar.gz',VOSK='../asr/vosk.js',CACHE='dkbeat-asr-v1',PKEY='dkbeat.lab.live.asr',MODEL_BYTES=49705815;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* 12-21 시안 B 판정 화면 부품의 꼴(구문 칸 · 판정 한마디 · 켜기 칸 · 도구 줄) — g_role · g_words 가 같이 씀 */
+{const src=((document.currentScript&&document.currentScript.src)||'asr.js').replace(/[^/]*$/,'');if(!document.getElementById('asrCss')){const k=document.createElement('link');k.id='asrCss';k.rel='stylesheet';k.href=src+'asr.css?v=3';document.head.append(k)}}
 
 // ── 맞춤 규칙(say.html 과 같음) ──────────────────────────────────
 const KD={'0':'〇','1':'一','2':'二','3':'三','4':'四','5':'五','6':'六','7':'七','8':'八','9':'九'};
@@ -52,12 +55,12 @@ function judge(heard,o){const h=norm(heard),out={kind:'none',heard:heard||'',top
  const rank={near:0,other:1,target:2};list.sort((a,b)=>a.d-b.d||rank[a.role]-rank[b.role]);
  out.top=list[0];out.kind=list[0].role==='target'?'ok':list[0].role==='near'?'near':'none';return out}
 
-// ── 덩어리마다 맞았나(12-20 S9 시범 · 맞을 때까지 다시 말하기) ─────────
+// ── 들린 말 꼴 늘리기(12-20 S9 시범 · 맞을 때까지 다시 말하기) ─────────
 /* 가나 읽기 기준: 덩어리 글을 「한자 그대로 · 한자 자리를 읽기로 바꾼 꼴 전부 · 읽기」로 늘리고, 들린 말도 「별칭에서 배운 바꿈(金 → きむ · 換気 → 寒気) · 아는 한자의 읽기」로 늘려
    어느 쌍이든 덩어리 길이 6글자마다 1글자까지 다르면 맞음(norm: 문장부호 · 띄어쓰기 · 가타카나/히라가나 차이 무시). 문장 별칭은 덩어리 자리로 잘라 그 덩어리의 꼴로도 씀.
-   chkPrep() 한 번(1권 · 2권 모든 문장 · 별칭 두 표) → chkInfo(key,'me'|'pa') → check(heard, info) = {hits:[bool…], n, of, all, heard} */
+   chkPrep() 한 번(1권 · 2권 모든 문장 · 별칭 두 표 · 구문 자료) → 판정은 아래 guCheck(12-21 · 덩어리 판정 check 는 뺌) */
 const KJ=/[一-鿿々]/,KRUN=/([一-鿿々]+)/;
-const RD=new Map(),SUB=new Map(),ALS={me:{},pa:{}};let prepP=null;
+const RD=new Map(),SUB=new Map();let prepP=null;
 const addSet=(m,k,v)=>{if(!k||!v||k===v)return;let s=m.get(k);if(!s)m.set(k,s=new Set());s.add(v)};
 /* 한자 자리 ↔ 읽기: 「寒気がする」 + 「さむけがする」 → [['寒気','さむけ'],['がする',null]] (못 맞추면 null) */
 function segs(jp,kana){const j=norm(jp),k=norm(kana);if(!j)return null;const parts=j.split(KRUN).filter(Boolean);if(!parts.some(p=>KJ.test(p)))return parts.map(p=>[p,null]);if(!k)return null;
@@ -73,10 +76,6 @@ function learnSub(a,b){const o=ops(a,b),diff=o.map(x=>x[0]!==x[1]);
  for(let s=0;s<o.length;s++){if(!diff[s]||(s&&diff[s-1]))continue;let e=s;while(e+1<o.length&&diff[e+1])e++;let l=s,r=e;
   while(l>0&&!diff[l-1]&&KJ.test(o[l-1][0]))l--;while(r+1<o.length&&!diff[r+1]&&KJ.test(o[r+1][0]))r++;
   const A=o.slice(l,r+1).map(x=>x[0]).join(''),B=o.slice(l,r+1).map(x=>x[1]).join('');if(A&&B&&A.length<=6&&KJ.test(A))addSet(SUB,A,B)}}   /* 한자가 낀 바꿈만(を ⇒ もう 같은 가나 바꿈은 다른 말을 맞다고 함) */
-/* 별칭을 덩어리 자리로 자름(덩어리 글을 이으면 문장과 같을 때만) */
-function splitAs(al,cks){const b=cks.join(''),o=ops(al,b);let acc=0;const bd=cks.slice(0,-1).map(c=>acc+=c.length);
- let ia=0,ib=0,q=0,last=0;const out=[];for(const [x,y] of o){if(y&&q<bd.length&&ib===bd[q]){out.push([...al].slice(last,ia).join(''));last=ia;q++}if(x)ia++;if(y)ib++}
- out.push([...al].slice(last).join(''));return out.length===cks.length?out:null}
 /* 아는 한자 덩어리의 읽기로 바꾼 꼴(가장 긴 것부터 · 꼴 수 상한) */
 function kanaVars(h){let out=[''];const ch=[...h];let i=0;
  while(i<ch.length){if(!KJ.test(ch[i])){out=out.map(o=>o+ch[i]);i++;continue}
@@ -94,35 +93,96 @@ function sides(k,X){const s=L.sent(k);if(!s)return [];const x=(X||{})[k]||{};
 function chkPrep(){return prepP||(prepP=(async()=>{
  const here=((document.querySelector('script[src*="asr.js"]')||{}).src||'asr.js').replace(/[^/]*$/,'');
  const [X,al,aq]=await Promise.all([L.extra?L.extra().catch(()=>({})):{},...['asr_alias.json','asr_alias_ask.json'].map(f=>fetch(here+f).then(r=>r.json()).catch(()=>({})))]);
- ALS.me=al;ALS.pa=aq;
  for(const k of L.order||[]){for(const sd of sides(k,X)){
    for(const c of sd.cks){const g=segs(c.t,c.r);if(g)for(const [p,r] of g)if(r)addSet(RD,p,r)}
    const g=segs(sd.jp,sd.kana);if(g)for(const [p,r] of g)if(r)addSet(RD,p,r);
    for(const a of ((sd.w==='me'?al:aq)[k]||{}).alias||[])learnSub(norm(a),norm(sd.jp))}
   for(const w of (L.item&&L.item(k)||{}).w||[]){const g=segs(w[0],w[1]);if(g)for(const [p,r] of g)if(r)addSet(RD,p,r)}}
+ /* 12-21 구문 자료(표현 담당 phr_n4.json · 소리 담당 gu_time_n4.json) — 없으면 덩어리 판정 그대로 */
+ const [gu,gt]=await Promise.all(['phr_n4.json','gu_time_n4.json'].map(f=>fetch(here+f).then(r=>r.json()).catch(()=>({}))));
+ for(const k in gu)if(k[0]!=='_')GU[k]=gu[k];for(const k in gt)if(k[0]!=='_')GT[k]=gt[k];
  chkPrep.X=X;return true})())}
-function chkInfo(k,w){const sd=sides(k,chkPrep.X).find(x=>x.w===w);if(!sd)return null;const cks=sd.cks.map(c=>norm(c.t));
- const als=(((w==='me'?ALS.me:ALS.pa)[k]||{}).alias||[]).map(a=>splitAs(norm(a),cks)).filter(Boolean);
- return {key:k,w,jp:sd.jp,chunks:sd.cks.map((c,j)=>{const vs=new Set([norm(c.t),norm(c.r)]);const g=segs(c.t,c.r);if(g)for(const v of mixes(g))vs.add(v);for(const a of als)vs.add(a[j]);vs.delete('');return {t:c.t,r:c.r,vs:[...vs]}})}}
-function check(heard,info){const h=norm(heard),of=info.chunks.length,out={hits:info.chunks.map(()=>false),n:0,of,all:false,heard:String(heard||'').replace(/\s+/g,'')};if(!h)return out;
- const hv=heardVars(h);out.hits=info.chunks.map(c=>c.vs.some(v=>{const t=Math.floor(len(v)/6);return hv.some(x=>near(v,x)<=t)}));
- out.n=out.hits.filter(Boolean).length;out.all=out.n===of;return out}
 
-/* 판정 한 줄 · 못 쓸 때 한 줄(g_role · g_words 가 같은 글을 씀)
-   12-20 첫 사용자 검수: o = {k: 이 마디 몇 번째 녹음, fails: 지금까지 다 못 맞힌 녹음 수(이번 것 포함), sound: 소리 막대가 움직였나}
-   · 2번 이상 만에 다 맞음 = 「n번 만에 붙잡았어요!」 + 도장 「다시 해서 통과」 · 하나도 못 맞혔는데 소리는 들어옴 = 「소리는 들렸어요 · 문장과 달라요 · 원어민 듣고 다시」
-   · 「잘 안 들렸어요」는 소리 막대가 안 움직였을 때만 · 세 번째 실패부터 아래 「괜찮아요 · 내일 다시 나와요」 */
-function verdict(c,o){o=o||{};const k=o.k||1;
- return c.all?{cls:'ok',t:k>=2?'✓ '+k+'번 만에 붙잡았어요!':'✓ 다 알아들었어요',seal:k>=2?'다시 해서<br>통과':'통과'}
-  :c.n?{cls:'part',t:c.of+'덩어리 중 '+c.n+'개 · 다시 해 볼까요?'}
-  :o.sound===false?{cls:'none',t:'잘 안 들렸어요 · 다시 해 볼까요?'}:{cls:'none',t:'소리는 들렸어요 · 문장과 달라요 · 원어민 듣고 다시'}}
+// ── 구문마다 말했나(12-21 · asr_ui/SPEC.md §1 시안 B) ─────────────────
+/* 구문 = phr_n4.json [표기, 가나, 덩어리 번호, 한글 발음, 꼬리 가나]. 앞 구문이 끝난 자리 뒤에서 차례로 찾음(6글자마다 1글자 다름 허용 · 한자 2).
+   y 말함 · h 낱말만(꼬리 빠짐 · 낱말 가나 2글자 이상) · t 꼬리만(낱말 다름 · 꼬리 가나 3글자 이상) · n 빠뜨림. 5번째 칸이 없으면 y / n 둘만.
+   guInfo(key,'me'|'pa') → {key,w,gus:[…]} | null · guCheck(heard, info) → {marks,n,of,all,heard} · guVerdict · guHtml · guOffHtml(시안 B 판정 화면 부품) */
+const GU={},GT={};
+function nearPos(p,t){const P=[...p],T=[...t];let prev=new Array(T.length+1).fill(0),pc=0;
+ for(let i=1;i<=P.length;i++){pc+=isK(P[i-1])?2:1;const cur=[pc];
+  for(let j=1;j<=T.length;j++){const sub=P[i-1]===T[j-1]?0:(isK(P[i-1])||isK(T[j-1]))?2:1;
+   cur[j]=Math.min(prev[j-1]+sub,prev[j]+(isK(P[i-1])?2:1),cur[j-1]+(isK(T[j-1])?2:1))}
+  prev=cur}
+ let d=Infinity,e=0;for(let j=0;j<prev.length;j++)if(prev[j]<d){d=prev[j];e=j}return [d,e]}
+const hira=s=>String(s||'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const formsOf=(a,b)=>{const vs=new Set([norm(a),norm(b)]);const g=segs(a,b);if(g)for(const v of mixes(g))vs.add(v);vs.delete('');return [...vs]};
+/* 한글 발음을 낱말 · 꼬리로 나눔(꼬리 가나의 음절 수만큼 끝에서) — ん · っ 로 시작하는 꼬리(んです)는 앞 음절에 받침으로 붙어 못 나눔 → null */
+function koSplit(ko,tl){if(!tl)return [ko,''];let n=0;const c=[...tl];
+ for(let i=0;i<c.length;i++){if('ゃゅょぁぃぅぇぉャュョァィゥェォ'.includes(c[i]))continue;if('んっンッー'.includes(c[i])){if(!i)return null;continue}n++}
+ const k=[...ko];let m=0;for(let i=k.length-1;i>=0;i--){if(/[가-힣]/.test(k[i])){m++;if(m===n){const a=k.slice(0,i).join('').trimEnd(),b=k.slice(i).join('');return a?[a,b]:null}}}return null}
+/* 일본어 위 후리가나(한자 자리만) */
+function rubyH(jp,kana){const parts=String(jp||'').split(KRUN).filter(Boolean);if(!parts.some(p=>KJ.test(p)))return esc(jp);
+ const m=new RegExp('^'+parts.map(p=>KJ.test(p)?'(.+?)':hira(p).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('')+'$').exec(hira(kana));
+ if(!m)return esc(jp);let i=1;return parts.map(p=>KJ.test(p)?'<ruby>'+esc(p)+'<rt>'+esc(m[i++])+'</rt></ruby>':esc(p)).join('')}
+function guInfo(k,w){const wk=w==='pa'?'you':'me',g=(GU[k]||{})[wk];if(!g||!g.length)return null;const tm=GT[k]||{};
+ const gus=g.map((a,i)=>{const [t,r,ci,ko]=a,half=a.length>=5,tl=half?String(a[4]||''):'';
+  const t0=t.replace(/[、。，,.!?！？\s]+$/,''),pu=t.slice(t0.length),cut=tl&&hira(t0).endsWith(tl),hs=cut?t0.slice(0,t0.length-tl.length):t0,ts=(cut?t0.slice(t0.length-tl.length):'')+pu;
+  const hk=tl&&r.endsWith(tl)?r.slice(0,r.length-tl.length):r,ks=koSplit(ko||'',cut?tl:'');
+  return {i,t,r,ci,ko:ko||'',tl:cut?tl:'',half:half&&cut&&!!hk,hs,ts,hk,kh:ks?ks[0]:ko||'',kt:ks?ks[1]:'',kOk:!!ks,
+   vs:formsOf(t,r),hv:formsOf(hs,hk),ck:(tm[wk]||[])[i]||null,sn:(tm[wk+'_s']||[])[i]||null}});
+ return {key:k,w,gus}}
+function guCheck(heard,gi){const h=norm(heard),of=gi.gus.length,out={marks:gi.gus.map(()=>'n'),n:0,of,all:false,heard:String(heard||'').replace(/\s+/g,'')};if(!h)return out;
+ /* 들린 말 꼴(별칭 바꿈 · 한자 → 읽기)마다 따로 앞에서부터 차례로 찾고(자리가 꼴마다 달라 섞지 않음) 가장 많이 맞은 꼴을 씀 */
+ let best=null;
+ for(const v of heardVars(h)){const V=[...v];let s0=0;const mk=[];
+  const find=forms=>{let b=null;const rest=V.slice(s0).join('');for(const f of forms){const [d,e]=nearPos(f,rest);if(d<=Math.floor(len(f)/6)&&(!b||d<b.d))b={d,e:s0+e}}return b};
+  for(const g of gi.gus){let b=find(g.vs);if(b){mk.push('y');s0=b.e;continue}
+   if(g.half){b=len(norm(g.hk))>=2?find(g.hv):null;if(b){mk.push('h');s0=b.e;continue}
+    b=len(norm(g.tl))>=3?find([norm(g.tl)]):null;if(b){mk.push('t');s0=b.e;continue}}
+   mk.push('n')}
+  const sc=mk.reduce((a,m)=>a+(m==='y'?2:m==='n'?0:1),0);if(!best||sc>best.sc)best={sc,mk}}
+ out.marks=best.mk;out.n=out.marks.filter(m=>m==='y').length;out.all=out.n===of;return out}
+/* 구문 자료가 없을 때 칸 하나(덩어리 · 낱말): 반쪽 판정 없음(말함 / 빠뜨림 둘만) */
+function guPlain(t,r,ci,ko){t=String(t||'');r=String(r||'');return {i:ci||0,t,r,ci:ci||0,ko:ko||'',tl:'',half:false,hs:t,ts:'',hk:r,kh:ko||'',kt:'',kOk:true,vs:formsOf(t,r),hv:[],ck:null,sn:null}}
+/* 판정 한마디(§4 표): o = {k 몇 번째 녹음, fails 다 못 맞힌 녹음 수(이번 것 포함), sound 소리 막대가 움직였나, tip 그날 처음 안내, quiet 안 들림, other 상대 말 이름}
+   → {cls:'ok'|'part'|'none'|'okay', t 22px, s 15px 작은 줄, seal(2번째부터 다 맞음), flash(원어민 단추 한 번 반짝), give(세 번째 실패부터 = 다음이 꽉 찬 단추)} */
+const KN=['','한','두','세','네','다섯','여섯'],jongOf=w=>{const c=String(w||'').slice(-1).charCodeAt(0);return c>=0xAC00&&c<=0xD7A3?(c-0xAC00)%28:0};
+function guVerdict(c,o,gi){o=o||{};const k=o.k||1;
+ if(o.quiet||(c&&!c.all&&o.sound===false))return {cls:'none',t:'소리가 안 들렸어요',s:'마이크 가까이에서 다시',plain:true};
+ if(c.all)return {cls:'ok',t:'다 말했어요',s:k>=2?k+'번 만에 붙잡았어요':'',seal:k>=2};
+ if((o.fails||0)>=3)return {cls:'okay',t:'괜찮아요 · 다음에 또 나와요',s:'',give:true};
+ const miss=c.marks.filter(m=>m!=='y').length,half=c.marks.some(m=>m==='h'||m==='t');
+ if(!c.n&&!half)return {cls:'none',t:'소리는 들렸는데 문장과 달라요',s:o.other?'방금 건 '+o.other+' 말 같아요':'원어민 소리를 먼저 들어 봐요',flash:true};
+ if(!c.marks.includes('n')&&c.marks.includes('t')&&gi){const g=gi.gus[c.marks.indexOf('t')],w=g.kOk?g.kh:g.ko;return {cls:'part',t:'거의 다 왔어요',s:'『'+w+'』'+(jongOf(w)?'이':'가')+' 다르게 들렸어요'}}
+ return {cls:'part',t:miss===1?'한 곳만 더!':(KN[miss]||miss)+' 곳 더!',s:o.tip?'점선 칸을 누르면 그 부분만 들려요':''}}
+/* 구문 칸 줄: mode 'plain'(흰 글 · 판정 전 · 켜기 전 · 녹음 중) | 'mark'(칠함) · prev = 다시 말할 때 지난번 빈칸(옅은 점선만) */
+function guHtml(gi,marks,o){o=o||{};return '<div class="guRow">'+gi.gus.map((g,i)=>{const m=marks?marks[i]:'',pv=!m&&o.prev&&o.prev[i]&&o.prev[i]!=='y';
+  const tl=g.ts?'<span class="guT">'+esc(g.ts)+'</span>':'',kt=g.kt?'<span class="guT">'+esc(g.kt)+'</span>':'';
+  return '<button type="button" class="guB'+(m?' '+m:'')+(pv?' pv':'')+(g.kOk?'':' kOne')+'" data-i="'+i+'"><span class="guJ" lang="ja"><span class="guH">'+rubyH(g.hs,g.hk)+'</span>'+tl+'</span>'
+   +'<span class="guK"><span class="guH">'+esc(g.kOk?g.kh:g.ko)+'</span>'+(g.kOk?kt:'')+'</span><i class="guPl" aria-hidden="true"></i></button>'}).join('')+'</div>'}
+/* 판정 한마디 줄 HTML(도장 포함) */
+function guTop(v,o){o=o||{};return '<div class="guV '+v.cls+'"><div class="guVt"><b>'+esc(v.t)+'</b>'+(v.s?'<small>'+esc(v.s)+'</small>':'')+'</div>'
+  +(v.seal?'<i class="ckSeal two'+(o.stamp?' stamp':'')+'">다시<br>해서<br>통과</i>':'')+'</div>'}
+/* 판정 공개 손맛(§6): 구문을 왼쪽부터 90ms 간격(말함 = 사각파 도-미-솔-도 −18dB) · 빈칸 점선은 마지막 뒤 · 판정 한마디는 마지막 뒤 80ms · 다 맞음 = 한 옥타브 위 화음 + 밝기 + 18ms 진동.
+   시계는 AudioContext 하나: 소리를 T0 에 예약하고 그림 지연 = T0 + 출력 지연 − 지금. o = {ac, out, all, flash(판정 뒤 한 번 반짝일 원어민 단추), vib(ms)} */
+function guReveal(host,o){const row=host.querySelector('.guRow'),top=host.querySelector('.guV');if(!row||!top)return;
+ const ac=o.ac,now=()=>ac.currentTime,out=o.out||0,bs=[...row.children],T0=now()+.06,d=i=>Math.max(0,T0+out+i*.09-now()),last=bs.length-1,NT=[523.25,659.25,783.99,1046.5];let yi=0;
+ const tone=(hz,w,ln,g)=>{const os=ac.createOscillator(),gn=ac.createGain();os.type='square';os.frequency.value=hz;gn.gain.setValueAtTime(g,w);gn.gain.exponentialRampToValueAtTime(.001,w+ln);os.connect(gn);gn.connect(ac.destination);os.start(w);os.stop(w+ln+.02)};
+ bs.forEach((b,i)=>{const isY=b.classList.contains('y');b.style.setProperty('--d',(isY?d(i):d(last)+.09).toFixed(3)+'s');if(isY)tone(NT[Math.min(yi++,3)],T0+i*.09,.04,.126)});
+ row.classList.add('rv');const tv=d(last)+.16+.08;top.style.setProperty('--d',tv.toFixed(3)+'s');top.classList.add('rv');
+ if(o.all){const w=T0+last*.09+.24;[NT[Math.min(yi-1,3)]*2,NT[Math.min(yi-1,3)]*2*1.26].forEach(hz=>tone(hz,w,.12,.09));row.style.setProperty('--d',tv.toFixed(3)+'s');row.classList.add('joy');if(o.vib)setTimeout(()=>o.vib(18),Math.max(0,(w+out-now())*1000))}
+ if(o.flash){const f=o.flash;setTimeout(()=>{f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash')},Math.round(tv*1000)+150)}}
+/* 켜기 칸(§5): 꺼짐 = 설명 한 줄 + [켜기 · 약 50MB] + 와이파이 · 받는 중 = 막대 · 다 받음 = null(칸 없앰 · 판정 줄에 「이제 다시 말해 보세요」) */
+const WIFI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.8 12.5a9.3 9.3 0 0 1 12.4 0M9.1 16a4.6 4.6 0 0 1 5.8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19.3" r="1.5" fill="currentColor"/></svg>';
+function guOffHtml(on){if(on&&(FAKE?fakeOpen:model))return null;
+ if(!on&&!loading&&seen('later'))return '<div class="guOn one"><p>말 알아듣기 꺼짐 · 설정에서 켜기</p></div>';   /* 12-21 검수 🟡4: 「나중에」를 고른 날 */
+ const p=lastProg,mb=MODEL_BYTES/1048576;
+ if(loading){const got=p?p.got/1048576:0,tot=p?p.total/1048576:mb;
+  return '<div class="guOn dl"><p>'+(p&&p.open?'말 알아듣기 여는 중 · 몇 초만요':'받는 중 · 와이파이를 끄지 마세요')+'</p><div class="guOnR"><span class="guBar"><i style="width:'+Math.round(100*Math.min(1,got/tot))+'%"></i></span><span class="guMb">'+Math.round(got)+' / '+Math.round(tot)+'MB</span></div></div>'}
+ if(failed)return '<div class="guOn"><p>이 폰에서는 말 알아듣기가 안 돼요</p></div>';
+ return '<div class="guOn"><p>말 알아듣기를 켜면 <b>말한 곳</b>과 <u>빠뜨린 곳</u>을 문장에 칠해 줘요</p><div class="guOnR"><button type="button" class="ckOn guOnB">켜기 · 약 '+Math.round(MODEL_BYTES/1e6)+'MB</button><span class="guWifi">'+WIFI+'<span>와이파이에서<br>받기를 권해요</span></span></div></div>'}
+
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-/* 판정 줄 HTML: o 는 verdict 와 같음 + tip(그날 처음 못 맞힘 → 흐린 말 누르기 안내) */
-function topHtml(c,o){o=o||{};const v=verdict(c,o);
- return '<div class="ckV '+v.cls+'"><span>'+esc(v.t)+'</span>'+(c.all?'<i class="ckSeal'+(o.k>=2?' two':'')+(o.stamp?' stamp':'')+'">'+v.seal+'</i>':'')+'</div>'
-  +(!c.all&&(o.fails||0)>=3?'<div class="ckOkay">괜찮아요 · 내일 다시 나와요</div>':'')+(!c.all&&o.tip?'<div class="ckTip">흐린 말을 누르면 그 부분만 들려요</div>':'')}
-/* 다시 말하는 동안 지난 결과를 작게 */
-const prevHtml=c=>c?'<div class="ckPrev">지난번 '+c.n+'/'+c.of+'</div>':'';
 /* 그날 한 번만(흐린 말 안내 · 시범 안내 한 장): 처음 부르면 true 를 주고 적어 둠 · 저장이 안 되면 이 페이지 동안만 */
 const OKEY='dkbeat.lab.live.asrOnce',onceMem={};
 function once(name){const d=L.today?L.today():'';let m={};try{m=JSON.parse(localStorage.getItem(OKEY))||{}}catch(e){}
@@ -132,16 +192,12 @@ function seen(name){const d=L.today?L.today():'';try{return (JSON.parse(localSto
 async function pilotNeed(){if(pref()==='on'||model||fakeOpen||loading)return false;if(seen('pilot'))return false;if(!FAKE&&await cached())return false;return true}
 function pilotCard(host){once('pilot');return new Promise(r=>{const d=document.createElement('div');d.className='ckCard';
  d.innerHTML='<div class="ckCt">2권 1장</div><h1>이 장은 <em>말 알아듣기</em> 시범</h1>'
-  +'<div class="ckEx"><div class="ckV part"><span>2덩어리 중 1개 · 다시 해 볼까요?</span></div><div class="jp" lang="ja"><span class="cH">朝から</span><span class="cM">寒気がするんです</span></div><div class="ckExK">맞은 곳은 연두 · 못 알아들은 곳은 흐리게</div></div>'
+  +'<div class="ckEx"><div class="guV part"><div class="guVt"><b>한 곳만 더!</b></div></div><div class="guRow"><span class="guB y"><span class="guJ" lang="ja">朝から</span></span><span class="guB y"><span class="guJ" lang="ja">寒気が</span></span><span class="guB n"><span class="guJ" lang="ja">するんです</span></span></div><div class="ckExK">말한 곳은 연두 · 빠뜨린 곳은 점선 칸</div></div>'
   +'<p>말하면 맞은 곳을 보여 줘요 · 될 때까지 다시</p>'
   +'<div class="ckBtns"><button type="button" class="ckYes">켜기 · 약 '+Math.round(MODEL_BYTES/1e6)+'MB</button><small>와이파이에서 받기를 권해요 · 소리는 폰 안에만</small><button type="button" class="ckNo">나중에</button></div>';
  host.append(d);const t0=performance.now(),end=v=>{if(performance.now()-t0<400)return;d.remove();r(v)};
- d.querySelector('.ckYes').onclick=()=>end('on');d.querySelector('.ckNo').onclick=()=>end('later')})}
+ d.querySelector('.ckYes').onclick=()=>end('on');d.querySelector('.ckNo').onclick=()=>{if(performance.now()-t0>=400)once('later');end('later')}})}   /* 12-21 검수 🟡4: 「나중에」 = 그날은 켜기 칸 대신 작은 한 줄 */
 let lastProg=null;
-function offState(on){if(on&&(FAKE?fakeOpen:model))return {t:'이제 다시 말해 보세요 ↓',btn:null,ready:true};   /* on = 그 판이 알아듣기를 켜 둠 · 12-20 검수 🟢: 켠 뒤 = 연두 한 줄 */
- if(loading){const p=lastProg;return {t:!p?'말 알아듣기 준비 중':p.open?'말 알아듣기 여는 중 · 몇 초만요':'말 알아듣기 받는 중 · '+Math.round(p.got/1048576)+' / '+Math.round(p.total/1048576)+'MB',btn:null}}
- if(failed)return {t:'이 폰에서는 말 알아듣기가 안 돼요',btn:null};
- return {t:'말 알아듣기를 켜면 맞았는지 보여 줘요',btn:'켜기 · 약 '+Math.round(MODEL_BYTES/1e6)+'MB'}}
 
 /* 시험용 꼬리 &asrfake=ok,half,none,…(헤드리스는 모델이 안 열림): 모델이 열린 것처럼 · 듣기 한 번마다 다음 말을 「알아들음」(다 쓰면 마지막 것을 되풀이)
    ok = 정답 문장 · half = 끝 덩어리를 뺀 앞부분 · first = 첫 덩어리 · none = 아무것도 · other = 상대 줄 · 그 밖 = 그 글 그대로 · 맨 앞 dl = 받는 중(진행 표시)을 20초 흉내 */
@@ -225,7 +281,7 @@ function listen(o){
    c.rec=rec}catch(e){c.rec=null}}
  cur=c;return c}
 
-L.asr={pref,setPref,stored,load,warm,cached,micGranted,micOpen,micClose,listen,judge,norm,near,dist,whole,chunkOK,chkPrep,chkInfo,check,verdict,offState,topHtml,prevHtml,once,pilotNeed,pilotCard,_hv:h=>heardVars(norm(h)),MB:Math.round(MODEL_BYTES/1048576),
+L.asr={pref,setPref,stored,load,warm,cached,micGranted,micOpen,micClose,listen,judge,norm,near,dist,whole,chunkOK,chkPrep,once,guInfo,guPlain,guCheck,guReveal,guVerdict,guHtml,guTop,guOffHtml,koSplit,pilotNeed,pilotCard,_hv:h=>heardVars(norm(h)),MB:Math.round(MODEL_BYTES/1048576),
  get ready(){return FAKE?fakeOpen:!!model},get busy(){return !!loading},get failed(){return failed},get micOn(){return !!M},level:()=>M?lv:0};
 // 켜 둔 기기는 홈에 있는 동안 미리 열어 둠(판이 시작될 때 기다리지 않게)
 setTimeout(()=>{warm()},1200);

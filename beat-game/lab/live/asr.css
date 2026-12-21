@@ -1,0 +1,105 @@
+/* 말 알아듣기 판정 화면 — 시안 B 부품(asr_ui/SPEC.md §2 · §4 · §5 · §6 · 12-21)
+   연두 = 말한 구문 · 흐림 + 점선 = 빈칸(채울 곳) · 보라 = 원어민 소리 · 빨강은 도장 하나. 판 화면(g_role · 다음에 g_words)이 이 꼴을 같이 씀 */
+/* 판정 한마디 22 + 작은 줄 15 · 오른쪽 도장 */
+.guV{flex:none;display:flex;align-items:flex-start;gap:10px;min-height:48px}
+.guVt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.guV b{font:800 22px/1.25 var(--ff);color:var(--txt);word-break:keep-all}
+.guV.ok b{color:var(--me)}
+.guV small{font:600 15px/1.3 var(--ff);color:var(--sub);word-break:keep-all}
+.guV .ckSeal{margin:0 2px 0 auto;flex:none}
+/* 구문 칸(§4 시안 B): 위 일본어 34 + 후리가나 13 · 아래 한국어 발음 16 · 칸 14 둥근 · 안쪽 6/10 */
+.guRow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.guB{position:relative;flex:none;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;min-height:70px;padding:4px 10px 6px;border-radius:14px;border:2px solid #2e2e3c;background:#ffffff08;color:var(--txt);text-align:left;font:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.guJ{font:800 34px/1.2 var(--ffj,var(--ff));letter-spacing:-.01em;white-space:nowrap}
+.guJ ruby{ruby-position:over}
+.guJ rt{font:600 13px/1.2 var(--ff);color:#c9c9d6;letter-spacing:.08em}
+.guK{font:600 16px/1.2 var(--ff);color:var(--sub);white-space:nowrap}
+.guK .guT,.guJ .guT{margin-left:0}
+.guPl{display:none;position:absolute;right:-9px;top:-9px;width:22px;height:22px;border-radius:50%;background:#3a3168;box-shadow:0 0 0 2px #000}
+.guPl::after{content:'';position:absolute;left:8px;top:6px;border-left:8px solid var(--voice);border-top:5px solid transparent;border-bottom:5px solid transparent}
+/* 말함 */
+.guB.y{color:var(--me);background:#c8ff3e14;border-color:#c8ff3e99}
+.guB.y rt,.guB.y .guK{color:var(--me)}
+/* 빠뜨림 = 빈칸(점선 칸 · 흐린 글 · 발음 점선 밑줄 · ▶) */
+.guB.n,.guB.h,.guB.t{border-style:dashed;border-color:#8a8aa0;background:none;cursor:pointer}
+.guB.n,.guB.n rt,.guB.n .guK{color:#5d5d70}
+.guB.n .guK,.guB.h .guK .guT,.guB.t .guK .guH,.guB.kOne.t .guK{text-decoration:underline dashed #5d5d70 2px;text-underline-offset:4px}
+.guB.n .guPl,.guB.h .guPl,.guB.t .guPl{display:block}
+/* 반쪽: 맞은 쪽 연두 · 빠진 쪽만 흐림 + 점선 */
+.guB.h .guH,.guB.h .guH rt,.guB.t .guT{color:var(--me)}
+.guB.h .guT,.guB.t .guH,.guB.t .guH rt{color:#5d5d70}
+.guB.h.kOne .guK{color:var(--me)}.guB.t.kOne .guK{color:#5d5d70}
+.guB.h .guJ .guT,.guB.t .guJ .guH{text-decoration:underline dashed #8a8aa0 2px;text-underline-offset:5px}
+/* 다시 말하는 동안 지난번 빈칸 = 옅은 점선만 */
+.guB.pv{border-style:dashed;border-color:#4a4a5c;background:none}
+/* 원어민 소리가 나는 동안 · 빈칸 누름 = 그 구문 보라 */
+.guB.snd,.guB.snd rt,.guB.snd .guK,.guB.snd .guH,.guB.snd .guT{color:var(--voice)!important}
+.guB.snd{border-color:var(--voice);border-style:solid;background:#9d8cff14}
+.guB.prs{animation:guPrs .12s ease-out 1}
+@keyframes guPrs{0%{transform:scale(1)}50%{transform:scale(.96)}100%{transform:scale(1)}}
+/* 판정 공개(§6): 왼쪽부터 90ms 간격(지연은 style 로) · 말함 = 흰 → 연두 120ms + 1 → 1.06 → 1(160ms) · 빈칸 = 점선이 마지막 뒤에 120ms */
+.guRow.rv .guB.y{animation:guYc .12s linear both,guYs .16s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s),var(--d,0s)}
+@keyframes guYc{from{color:var(--txt);background:#ffffff08;border-color:#2e2e3c}}
+@keyframes guYs{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+.guRow.rv .guB.n,.guRow.rv .guB.h,.guRow.rv .guB.t{animation:guNc .12s linear both;animation-delay:var(--d,0s)}
+@keyframes guNc{from{color:var(--txt);border-color:transparent}}
+.guRow.rv .guB.n .guPl,.guRow.rv .guB.h .guPl,.guRow.rv .guB.t .guPl{animation:guFade .12s linear both;animation-delay:var(--d,0s)}
+@keyframes guFade{from{opacity:0}}
+.guV.rv{animation:guUp .14s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes guUp{from{opacity:0;transform:translateY(6px)}}
+.guRow.joy{animation:guJoy .22s ease-out 1 both;animation-delay:var(--d,0s)}
+@keyframes guJoy{0%,100%{filter:none}45%{filter:brightness(1.25)}}
+/* 켜기 칸(§5) */
+.guOn{flex:none;background:#16161f;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.guOn p{margin:0;font:600 16px/1.4 var(--ff);color:var(--txt);word-break:keep-all}
+.guOn p b{color:var(--me);font-weight:800}
+.guOn p u{text-decoration:underline dashed #8a8aa0 2px;text-underline-offset:4px;color:#a3a3b8}
+.guOnR{display:flex;align-items:center;gap:12px}
+.guOn .guOnB{flex:none;height:48px;padding:0 20px;border-radius:24px;background:#f2f2f6;color:var(--ink,#0b0b10);box-shadow:none;font:800 16px/1 var(--ff)}
+.guWifi{display:flex;align-items:center;gap:8px;font:700 15px/1.25 var(--ff);color:#e6e6ee}
+.guWifi svg{width:24px;height:24px;flex:none;color:#e6e6ee}
+.guBar{flex:1 1 auto;height:8px;border-radius:4px;background:#2a2a38;overflow:hidden}
+.guBar i{display:block;height:100%;background:var(--me);transition:width .3s linear}
+.guMb{flex:none;font:700 15px/1 var(--ff);color:#e6e6ee}
+/* 도구 줄 옆 원(§4 시안 B): 왼쪽 원어민(보라) · 오른쪽 내 소리(연두) 64 · 아래 이름 14 */
+.guSide{display:flex;flex-direction:column;align-items:center;gap:8px;font:700 14px/1 var(--ff);touch-action:manipulation}
+.guSide i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background .1s,color .1s}
+.guSide i svg{width:18px;height:18px}
+.guSide.nat{color:var(--voice)}.guSide.nat i{background:#2c2550;color:var(--voice)}
+.guSide.my{color:var(--me)}.guSide.my i{background:#1e2a0c;color:var(--me)}
+.guSide.nat.snd i{background:var(--voice);color:var(--ink,#0b0b10)}
+.guSide.my.snd i{background:var(--me);color:var(--ink,#0b0b10)}
+.guSide:disabled{opacity:.3}
+.guSide.flash i{animation:guFlash .6s ease-in-out 1}
+@keyframes guFlash{0%,100%{filter:none}50%{filter:brightness(1.6)}}
+/* 도장 · 시범 안내 한 장(12-20 · g_words.css 에서 옮김) */
+.ckSeal{flex:none;margin:-4px 5px -4px auto;font:800 12px/1 var(--ff);font-style:normal;color:var(--seal);border:2.5px solid var(--seal);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;transform:rotate(-12deg);opacity:.9}
+.ckSeal.two{width:auto;min-width:44px;height:44px;padding:0 7px;border-radius:22px;font-size:11px;line-height:1.1;text-align:center}
+.ckSeal.stamp{animation:ckStamp .34s cubic-bezier(.2,1.6,.4,1) 1 both}
+@keyframes ckStamp{0%{transform:scale(1.35) rotate(-24deg);opacity:0}55%{transform:scale(.9) rotate(-10deg);opacity:1}100%{transform:scale(1) rotate(-12deg);opacity:.9}}
+.ckCard{position:absolute;inset:0;z-index:30;background:var(--bg,#0b0b10);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 22px;text-align:center}
+.ckCard .ckCt{font:700 16px/1.3 var(--ff);color:var(--sub)}
+.ckCard h1{font:800 30px/1.2 var(--ff);letter-spacing:-.02em;word-break:keep-all;margin:0}
+.ckCard h1 em{font-style:normal;color:var(--me)}
+.ckCard p{font:600 17px/1.45 var(--ff);color:#d8d8e0;word-break:keep-all;margin:0}
+.ckEx{align-self:stretch;text-align:left;background:var(--sf2);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.ckExK{font:600 13px/1.3 var(--ff);color:var(--sub)}
+.ckBtns{align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:4px}
+.ckYes{align-self:stretch;height:56px;border-radius:28px;background:var(--me);color:var(--ink,#0b0b10);font:800 18px/1 var(--ff)}
+.ckBtns small{font:600 13px/1.3 var(--ff);color:var(--sub)}
+.ckNo{height:44px;padding:0 20px;border-radius:22px;font:700 16px/1 var(--ff);color:var(--txt);box-shadow:inset 0 0 0 1.5px var(--line)}
+@media (max-height:700px){.ckCard{gap:10px}.ckCard h1{font-size:26px}}
+/* 시범 안내 한 장: 와이파이 글 13 → 15 · 또렷하게(§5) */
+.ckCard .ckBtns small{font:700 15px/1.3 var(--ff);color:#e6e6ee}
+.ckEx .guJ{font-size:26px}.ckEx .guB{min-height:0;padding:4px 8px}
+@media (max-height:700px){
+ .guJ{font-size:28px}.guJ rt{font-size:11px}.guK{font-size:16px}.guB{min-height:60px;padding:3px 8px 5px}
+ .guV{min-height:40px}.guV b{font-size:19px}.guV small{font-size:14px}
+ .guOn{padding:12px 14px;gap:10px}.guOn p{font-size:15px}.guOn .guOnB{height:44px}
+}
+/* 12-21 첫 사용자 검수: 🟡4 켜기 단추 = 흰색(연두는 나 · 말한 구문만) · 「나중에」 고른 날 = 작은 한 줄 · 시범 안내 예시 칸 = 단추처럼 안 보이게 흐린 그림 · 🟡6 도구 줄 원 44 · 밝은 것 하나(.hi) · 🟡9 녹음 중 한마디 */
+.ckYes{background:#f2f2f6}
+.guOn.one{background:none;padding:0}.guOn.one p{font:600 14px/1.3 var(--ff);color:var(--sub)}
+.ckEx{pointer-events:none}.ckEx .guRow{opacity:.6;filter:saturate(.5)}.ckEx .guB{min-height:0;padding:2px 8px;border-width:1.5px;border-radius:8px}.ckEx .guJ{font-size:22px}.ckEx .guPl{display:none!important}
+.guSide.nat.hi i{background:var(--voice);color:var(--ink,#0b0b10)}
+.guV.rec small::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff4757;margin-right:7px;vertical-align:0}
