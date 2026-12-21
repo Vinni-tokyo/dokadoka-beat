@@ -189,3 +189,38 @@
 .ckBtns small{font:600 13px/1.3 var(--ff);color:var(--sub)}
 .ckNo{height:44px;padding:0 20px;border-radius:22px;font:700 16px/1 var(--ff);color:var(--txt);box-shadow:inset 0 0 0 1.5px var(--line)}
 @media (max-height:700px){.ckCard{gap:10px}.ckCard h1{font-size:26px}.ckEx .jp{font-size:22px}}
+/* 12-21 낱말 따라 말하기 저절로 넘김: 위 오른쪽 진행 점(연두 = 말함 · 회색 = 안 말함 · 테 = 지금) + 「멈춤」 · 들었어요 ✓ · 모아 보기(보라 = 원어민 · 연두 = 나 · 빨강 없음) */
+.wdAv{position:absolute;top:4px;right:10px;z-index:4;display:flex;align-items:center;gap:12px;padding:4px 2px}
+.wdAv[hidden],.wdHold[hidden]{display:none}
+.wdDots{display:flex;gap:6px}
+.wdDots i{width:8px;height:8px;border-radius:50%;background:#3a3a4a}
+.wdDots i.now{box-shadow:inset 0 0 0 2px var(--me);background:none}
+.wdDots i.ok{background:var(--me)}
+.wdDots i.no{background:#6a6a7c}
+.wdHold{position:relative;height:36px;padding:0 14px;border-radius:18px;font:700 14px/1 var(--ff);color:var(--txt);background:var(--sf2);box-shadow:inset 0 0 0 1.5px var(--line)}
+.wdHold::before{content:'';position:absolute;inset:-4px -2px}   /* 누를 자리 44 */
+.wdGoOn{width:min(100%,240px);height:56px;border-radius:28px;background:var(--me);color:var(--ink,#0b0b10);font:800 18px/1 var(--ff)}
+.wdTick{font-size:30px;font-weight:800;color:var(--me);vertical-align:-4px;margin-left:2px}   /* 검수 🟢7: ✓ 크게 */
+.wdLater{color:var(--sub);font-weight:700}
+.wdHint{color:#d8d8e0;font-weight:700}
+.wdRec .wdHint{margin-bottom:2px}
+/* 검수 🟢9: 저절로 넘김 녹음 중 마이크 = 테두리만(소리 크기만큼 안쪽 테가 두꺼워짐 · 밖으로 퍼지는 물결 없음) */
+.wdRec.adv .wdMicB.on{background:#c8ff3e14;color:var(--me);box-shadow:inset 0 0 0 calc(3px + var(--lv,0) * 7px) var(--me);transition:box-shadow .06s linear}
+.wd.sumOn>.wdSay,.wd.sumOn>.wdGap,.wd.sumOn>.wdHand{visibility:hidden}
+.wdSum{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-start;gap:14px;padding:20px 16px 16px}
+.wdSumH{font:800 22px/1.25 var(--ff);color:var(--txt);word-break:keep-all}
+.wdSumH.all{color:var(--me)}
+.wdSumL{display:flex;flex-direction:column;gap:10px}
+.wdSr{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:16px;background:var(--sf2)}
+.wdSw{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.wdSw b{font-size:26px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.wdSw small{font-size:14px;font-weight:600;color:var(--sub);line-height:1.3}
+.wdSw em{font-style:normal;font-weight:800;color:var(--me);white-space:nowrap}
+.wdSno{white-space:nowrap}
+.wdPl{flex:none;width:56px;height:56px;border-radius:50%;background:#ffffff14;color:var(--txt);display:grid;place-items:center;transition:background .1s,color .1s}
+.wdPl svg{width:22px;height:22px}
+.wdPl.sv{background:var(--voice);color:var(--ink,#0b0b10)}
+.wdPl.sm{background:var(--me);color:var(--ink,#0b0b10)}
+.wdAgain{align-self:center;height:48px;padding:0 24px;border-radius:24px;font:700 16px/1 var(--ff);color:var(--txt);box-shadow:inset 0 0 0 1.5px var(--line)}
+@media (max-height:700px){.wdSum{gap:10px;padding:14px 12px 12px}.wdSumL{gap:8px}.wdSw b{font-size:22px}.wdSr{padding:8px 8px 8px 12px}.wdPl{width:48px;height:48px}.wdSumH{font-size:20px}}
+@media (max-height:700px){.wdRec.hasHint .wdMicB{width:64px;height:64px}.wdRec.hasHint .wdMicB svg{width:28px;height:28px}.wdRec.hasHint{gap:4px}}   /* 처음 한 번 안내 줄이 낄 때 375×667 넘침 막이 */
