@@ -342,11 +342,14 @@ function ctx(){
  return A.ctx}
 // 탭하기 전(홈 물결 그림)에는 소리 장치를 깨우지 않고 풀기만 함
 const decoder=()=>A.ctx||A.off||(A.off=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,48000));
-/* 12-21 폰 메모리: 큰 소리(곡 · 4MB 넘음 = 1분 곡 ≈ 22MB)는 최근 2개만 붙잡아 둠 — 예전엔 안 풀어서 곡을 여럿 하면 폰 브라우저가 죽음 */
-const BIG=[];function bigKeep(id,b){if(b.length*b.numberOfChannels*4<4e6)return;const i=BIG.indexOf(id);if(i>=0)BIG.splice(i,1);BIG.push(id);while(BIG.length>2)A.bufs.delete(BIG.shift());DBG.bigHeld=BIG.length}
+/* 12-21 폰 메모리: 풀어 둔 소리 전체를 64MB 안으로(곡 하나 + 그 판 덩어리 소리)(가장 오래 안 쓴 것부터 놓음) — 곡(1분 ≈ 22MB)도 짧은 덩어리 소리도 · 예전엔 안 놓아 오래 하면 폰 브라우저·앱이 죽음 */
+const MEMCAP=64e6,SZ=new Map();let memUse=0;
+function bigKeep(id,b){const s=b.length*b.numberOfChannels*4;if(SZ.has(id))memUse-=SZ.get(id);SZ.delete(id);SZ.set(id,s);memUse+=s;
+ for(const [k,v] of SZ){if(memUse<=MEMCAP||k===id)break;SZ.delete(k);memUse-=v;A.bufs.delete(k)}
+ DBG.memMB=Math.round(memUse/1e6);DBG.bigHeld=SZ.size}
 function load(id){
  if(typeof id!=='string')return Promise.resolve(id);
- let p=A.bufs.get(id);if(p){const i=BIG.indexOf(id);if(i>=0){BIG.splice(i,1);BIG.push(id)}}
+ let p=A.bufs.get(id);if(p&&SZ.has(id)){const v=SZ.get(id);SZ.delete(id);SZ.set(id,v)}   /* 다시 쓰면 최근으로 */
  if(!p){p=fetch(AUDIO_DIR+id+'.mp3').then(r=>{if(!r.ok)throw new Error('소리 파일 없음: '+id);return r.arrayBuffer()}).then(a=>decoder().decodeAudioData(a)).then(b=>{DBG.decoded++;bigKeep(id,b);return b});
   A.bufs.set(id,p);p.catch(()=>A.bufs.delete(id))}
  return p}

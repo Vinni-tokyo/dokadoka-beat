@@ -26,7 +26,7 @@
 const L=window.LIVE,esc=L.esc,here=((document.currentScript&&document.currentScript.src)||'').replace(/[^/]*$/,'');
 {const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_role.css?v=11';document.head.append(k)}
 if(![...document.querySelectorAll('link')].some(l=>/g_words\.css/.test(l.href))){const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_words.css?v=9';document.head.append(k)}   /* 녹음 화면 꼴(.wdMicB …)은 낱말 익히기 것을 그대로 */
-const asrReady=new Promise(r=>{if(L.asr)return r();const s=document.createElement('script');s.src=here+'asr.js?v=22';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
+const asrReady=new Promise(r=>{if(L.asr)return r();const s=document.createElement('script');s.src=here+'asr.js?v=23';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
 const avReady=new Promise(r=>{if(window.Avatar)return r();const s=document.createElement('script');s.src=here+'avatar.js?v=1';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});   /* 12-21 역할 아바타(그림 담당 · Avatar.svg/prop/lookOf) */
 const PLAY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.8v12.4L16 10z" fill="currentColor"/></svg>';
 const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';

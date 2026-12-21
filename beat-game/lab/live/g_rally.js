@@ -23,7 +23,7 @@
 const PRE=.12,NEAR=LIVE.JUDGE.near,LAT=LIVE.lat,esc=LIVE.esc,Q=new URLSearchParams(location.search);
 // 박에 묶인 움직임(12-19): 박 튕김 120ms(재생 막대는 아래 step)
 const BOUNCE_S=.12;
-if(!document.getElementById('ryCss')){const l=document.createElement('link');l.id='ryCss';l.rel='stylesheet';l.href='g_rally.css?v=68';document.head.append(l)}
+if(!document.getElementById('ryCss')){const l=document.createElement('link');l.id='ryCss';l.rel='stylesheet';l.href='g_rally.css?v=70';document.head.append(l)}
 const svg=p=>'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const ICO={ear:svg('<path d="M9 19.5c0 3 2 4.5 4 4.5 3.5 0 3.5-4 6-6 1.6-1.3 3-3.3 3-6.5a8 8 0 0 0-16 0"/><path d="M10.5 11.5a3.5 3.5 0 0 1 7 0c0 2-2 2.5-2 4.5"/>'),
  say:svg('<path d="M5 8h15a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-8l-5 4v-4H5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z" transform="translate(1 0)"/><path d="M27 10v8M30 12v4"/>')};
@@ -327,7 +327,7 @@ LIVE.reg('rally',{async run(stage,o){
     const gl=ks.map(k=>[...k.querySelectorAll('.rdG')]);
     const gx=u.tap.map(([sl,c,i])=>{const kr=ks[c].getBoundingClientRect(),r=gl[c][i].getBoundingClientRect();return xs[c]+r.left-kr.left+r.width/2});
     const rings=gx.map(x=>{const d=document.createElement('i');d.className=RUN?'rnO':'rdR';d.style.left=x.toFixed(1)+'px';el.append(d);if(RUN){const m=document.createElement('i');m.className='rnM';m.style.left=x.toFixed(1)+'px';el.append(m);d._m=m}return d});   /* run: 발판(박 자리 · 글자 위 땅) + 장애물(자리는 아래 PT 뒤에) */
-    const kk=ks.map(k=>k.querySelector('.rdK')),it={g,w,el,ks,gl,gx,rings,tap:u.tap,ck:u.ck,len:(w==='pa'?P.pa:P.me).len,lis:0,xs,kk,kw:kk.map(k=>k?k.getBoundingClientRect().width:0),st:-1};inst.set(g,it);
+    const kk=ks.map(k=>k.querySelector('.rdK')),ex=xs.map((x,i)=>x+ks[i].getBoundingClientRect().width),it={x0:Math.min(xs[0],...gx)-80,x1:Math.max(...ex,...gx)+BAR*SPD,vis:true,g,w,el,ks,gl,gx,rings,tap:u.tap,ck:u.ck,len:(w==='pa'?P.pa:P.me).len,lis:0,xs,kk,kw:kk.map(k=>k?k.getBoundingClientRect().width:0),st:-1};inst.set(g,it);
     for(const n of g.notes||[]){const i=u.tap.findIndex(t=>t[0]===n.pos);n.el=i>=0?rings[i]:null;n.gl=i>=0?gl[u.tap[i][1]][u.tap[i][2]]:null;
      if(n.el){if(n.k&&n.k!=='miss')n.el.classList.add('ok',n.k,'gone');else if(n.sunk)n.el.classList.add('miss');if(i>=0)LP.push({t:n.T,x:gx[i],n})}}}
    LP.sort((a,b)=>a.t-b.t);
@@ -338,7 +338,7 @@ LIVE.reg('rally',{async run(stage,o){
    //  run2(사용자 「2번째 곡은 뛰어넘는 넓이가 이상할 정도로 넓어」): 발판 · 장애물 · 착지는 글자 x 가 아니라 박 시각 자리(시각 × 속도) — 뛰는 거리가 모든 곡에서 같음(밀린 곡만 글자와 조금 어긋남)
    if(RUN){PT.forEach(p=>{if(!p.tg)return;p.x=(p.t-t0)*SPD;const m=p.n.el&&p.n.el._m;if(m)m.style.left=p.x.toFixed(1)+'px'});
     PT.forEach((p,i)=>{if(!p.tg)return;const z=PT[i+1];p.at=z?p.t+(z.t-p.t)/3:p.t+E/3;p.ox=z?p.x+(z.x-p.x)/3:p.x+E*SPD/3;   /* 27차: 꼭대기 → 호의 앞 1/3(그 자리 공 높이 ≈ 32px · 8분 호 ≈ 21px > 장애물 16px) */p.n.at=p.at;if(p.n.el)p.n.el.style.left=p.ox.toFixed(1)+'px'});
-    const W=view.clientWidth||400,L=segs[segs.length-1];gnd.style.left=(-W)+'px';gnd.style.width=((L.a-t0+BAR)*SPD+PUSH+2*W).toFixed(0)+'px';tape.prepend(gnd)}
+    if(!gnd.isConnected)view.prepend(gnd)}   /* 땅 선 = 띠 창에 고정(고른 선이라 흘러도 같아 보임 · 긴 요소 안 만듦) */
    lit=null;ckOn=-2;bk=''}
   const lab=g=>!g?['','',' ']:g.kind==='tut'?['t',RUN?'이제 직접 · 발판에서 톡':'따라 쳐 보기 · 공이 원에 닿을 때 톡',g.w]:g.who==='pa'?(g.kind==='listen'?['pl','<i class="ic">'+ICO.ear+'</i>'+PN+' · 들어요','pa']:['ph',PN+' · 톡','pa'])
    :g.who==='me'?(g.kind==='listen'?['ml','<i class="ic">'+ICO.ear+'</i>'+MT+' · 들어요','me']:['mh'+(g.hide?'x':''),MT+' · 말하며 톡'+(g.hide?' · 일본어 없이':''),'me']):['','',' '];
@@ -404,7 +404,8 @@ LIVE.reg('rally',{async run(stage,o){
      else if(RUN&&n.el&&n.el._m&&!n.el._m._f&&now>=n.T){const m=n.el._m;m._f=1;m.style.opacity='';m.animate([{transform:'scaleX(1.6)',filter:'brightness(1.9)',boxShadow:'0 0 9px currentColor'},{transform:'none',filter:'none',boxShadow:'0 0 0 transparent'}],{duration:260,easing:'ease-out'})}
      else if(n.el&&(n.el.style.opacity||n.el.style.transform)){n.el.style.opacity='';n.el.style.transform='';n.el.classList.remove('near')}}
     // 띠: 고른 속도
-    const cam=W0*ANC-(now-t0)*SPD;tape.style.transform='translate3d('+cam.toFixed(2)+'px,0,0)';
+    const cam=W0*ANC-(now-t0)*SPD;tape.style.transform='translate('+cam.toFixed(2)+'px,0)';   /* 메모리(12-21): 3d · will-change 없이 — 긴 띠가 통째로 GPU 층이 되지 않게 */
+    for(const it of inst.values()){const on=it.x1+cam>-W0&&it.x0+cam<2.5*W0;if(on!==it.vis){it.vis=on;it.el.style.display=on?'':'none'}}   /* 화면 근처(왼쪽 1화면 ~ 오른쪽 1.5화면) 문장만 그림 */
     // 공(25차): 착지점(타겟 원 · 빈 박의 지금 자리) 사이 한 번씩 통통 — 바닥 = 원 가운데 높이(글자 윗선 위)
     if(!PT.length){if(bk!=='x'){bk='x';ball.style.visibility='hidden'}return false}
     let k=-1;while(k+1<PT.length&&now>=PT[k+1].t)k++;

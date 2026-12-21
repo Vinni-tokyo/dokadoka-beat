@@ -20,6 +20,7 @@
      chkPrep() · guInfo · guPlain · guCheck · guVerdict · guHtml · guTop · guOffHtml · guReveal   (12-21 시안 B 구문 판정 화면 부품 · g_role · g_words) }  */
 (function(){'use strict';
 const L=window.LIVE,Q=new URLSearchParams(location.search);
+if(L.asr)return;   /* 12-21 여러 화면이 동시에 불러도 한 번만(예전엔 3번 돌아 모델도 여럿 열 수 있었음) */
 const MODEL='../asr/ja-small.tar.gz',VOSK='../asr/vosk.js',CACHE='dkbeat-asr-v1',PKEY='dkbeat.lab.live.asr',MODEL_BYTES=49705815;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* 12-21 시안 B 판정 화면 부품의 꼴(구문 칸 · 판정 한마디 · 켜기 칸 · 도구 줄) — g_role · g_words 가 같이 씀 */
@@ -229,7 +230,7 @@ function load(onProg){
  if(FAKE){if(fakeOpen)return Promise.resolve(true);if(onProg)progFns.add(onProg);   /* 시험: 받는 중 20초 흉내 */
   if(!loading){const tell=p=>progFns.forEach(f=>{try{f(p)}catch(e){}});loading=(async()=>{for(let i=1;i<=40;i++){await new Promise(r=>setTimeout(r,500));tell({got:MODEL_BYTES*i/40,total:MODEL_BYTES,open:i>=38})}fakeOpen=true;return true})().finally(()=>{loading=null;progFns.clear();progFns.add(p=>{lastProg=p})})}
   return loading}
- if(model)return Promise.resolve(true);
+ idleOff();if(model)return Promise.resolve(true);
  if(onProg)progFns.add(onProg);
  if(!loading){const tell=p=>progFns.forEach(f=>{try{f(p)}catch(e){}});
   loading=(async()=>{
@@ -239,20 +240,23 @@ function load(onProg){
    try{model=await window.Vosk.createModel(u)}finally{URL.revokeObjectURL(u)}
    failed=false;return true})().catch(e=>{console.warn('[asr] 준비 못 함 →  스스로 확인으로',e&&e.message);failed=true;return false}).finally(()=>{loading=null;progFns.clear();progFns.add(p=>{lastProg=p})})}
  return loading}
+/* 12-21 마이크를 닫고 20초 동안 안 쓰면 모델을 닫아 메모리를 돌려줌(쓰는 판이 다시 load) */
+let idleT=0;function idleOff(){clearTimeout(idleT);idleT=0}
+function unload(){idleOff();if(!model||M||loading)return;try{model.terminate()}catch(e){}model=null}
 async function warm(){if(FAKE)return;if(pref()==='on'&&!model&&await cached())load()}
 
 // ── 마이크 ───────────────────────────────────────────────────────
 let M=null,cur=null,lv=0;   // M = {st,ac,proc}
 async function micGranted(){try{const p=await navigator.permissions.query({name:'microphone'});return p.state==='granted'}catch(e){return false}}
 async function micOpen(){
- if(M)return true;
+ idleOff();if(M)return true;
  try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
   let ac;try{ac=new AudioContext({sampleRate:16000})}catch(e){ac=new AudioContext()}
   const src=ac.createMediaStreamSource(st),proc=ac.createScriptProcessor(1024,1,1),mute=ac.createGain();mute.gain.value=0;
   src.connect(proc);proc.connect(mute);mute.connect(ac.destination);proc.onaudioprocess=onAudio;
   if(ac.state!=='running')ac.resume();
   M={st,ac,proc};lv=0;return true}catch(e){return false}}
-function micClose(){if(cur)cur.stop();if(!M)return;const m=M;M=null;lv=0;
+function micClose(){if(cur)cur.stop();idleOff();idleT=setTimeout(unload,20000);if(!M)return;const m=M;M=null;lv=0;
  try{m.proc.onaudioprocess=null;m.proc.disconnect()}catch(e){}m.st.getTracks().forEach(t=>t.stop());try{m.ac.close()}catch(e){}}
 const LOUD=.015;   // say.html 과 같은 문턱(RMS)
 function onAudio(e){
@@ -281,8 +285,10 @@ function listen(o){
    c.rec=rec}catch(e){c.rec=null}}
  cur=c;return c}
 
-L.asr={pref,setPref,stored,load,warm,cached,micGranted,micOpen,micClose,listen,judge,norm,near,dist,whole,chunkOK,chkPrep,once,guInfo,guPlain,guCheck,guReveal,guVerdict,guHtml,guTop,guOffHtml,koSplit,pilotNeed,pilotCard,_hv:h=>heardVars(norm(h)),MB:Math.round(MODEL_BYTES/1048576),
+L.asr={unload,pref,setPref,stored,load,warm,cached,micGranted,micOpen,micClose,listen,judge,norm,near,dist,whole,chunkOK,chkPrep,once,guInfo,guPlain,guCheck,guReveal,guVerdict,guHtml,guTop,guOffHtml,koSplit,pilotNeed,pilotCard,_hv:h=>heardVars(norm(h)),MB:Math.round(MODEL_BYTES/1048576),
  get ready(){return FAKE?fakeOpen:!!model},get busy(){return !!loading},get failed(){return failed},get micOn(){return !!M},level:()=>M?lv:0};
 // 켜 둔 기기는 홈에 있는 동안 미리 열어 둠(판이 시작될 때 기다리지 않게)
-setTimeout(()=>{warm()},1200);
+/* 12-21 사용자 「앱에서 음성인식 모델을 지울 수 있어?」: ?asrdel=1 → 폰에 받아 둔 모델만 지우고 말 알아듣기를 끔(기록 · 내 목소리는 그대로) */
+if(Q.get('asrdel')==='1')setTimeout(async()=>{let ok=false;try{ok=await caches.delete(CACHE)}catch(e){}setPref('off');try{alert(ok?'음성 인식 모델을 지웠어요. 말 알아듣기는 꺼졌어요.':'지울 모델이 없어요. 말 알아듣기는 꺼 두었어요.')}catch(e){}},300);
+/* 12-21 폰 메모리: 페이지 열자마자 모델을 미리 여는 것을 없앰(모델이 크고 안 닫혀 크롬에서 페이지가 죽음) · 쓰는 판이 load() 로 엶 */
 })();
