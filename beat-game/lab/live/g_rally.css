@@ -247,7 +247,8 @@
 .rnO.near{opacity:1;box-shadow:0 0 8px currentColor}
 .rdS .rnO.gone{visibility:hidden}
 .rdS .rnO.miss{background:none;border:2px dashed var(--dim);opacity:.7;box-shadow:none}
-.rnM{position:absolute;top:-9px;left:0;width:10px;height:3px;margin-left:-5px;border-radius:2px;background:var(--voice);opacity:.8}
-.rdS.me .rnM{background:var(--me)}
+.rnM{position:absolute;top:-9px;left:0;width:8px;height:3px;margin-left:-4px;border-radius:2px;background:var(--voice);color:var(--voice);opacity:.6}   /* 27차: 발판 8×3 · 다가올수록 밝게(JS) */
+.rdS.me .rnM{background:var(--me);color:var(--me)}
+.rn .rdTip{font:700 16px/1 var(--ff);color:var(--me)}.rn .rdTip.pa{color:var(--voice)}   /* 27차: 헛탭 안내 = 이름표 색 · 크기 */
 .rn .rdFr{top:-21px}
 .rn .rdSp{top:-25px}
