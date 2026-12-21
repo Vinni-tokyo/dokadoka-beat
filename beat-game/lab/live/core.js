@@ -342,10 +342,12 @@ function ctx(){
  return A.ctx}
 // 탭하기 전(홈 물결 그림)에는 소리 장치를 깨우지 않고 풀기만 함
 const decoder=()=>A.ctx||A.off||(A.off=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,48000));
+/* 12-21 폰 메모리: 큰 소리(곡 · 4MB 넘음 = 1분 곡 ≈ 22MB)는 최근 2개만 붙잡아 둠 — 예전엔 안 풀어서 곡을 여럿 하면 폰 브라우저가 죽음 */
+const BIG=[];function bigKeep(id,b){if(b.length*b.numberOfChannels*4<4e6)return;const i=BIG.indexOf(id);if(i>=0)BIG.splice(i,1);BIG.push(id);while(BIG.length>2)A.bufs.delete(BIG.shift());DBG.bigHeld=BIG.length}
 function load(id){
  if(typeof id!=='string')return Promise.resolve(id);
- let p=A.bufs.get(id);
- if(!p){p=fetch(AUDIO_DIR+id+'.mp3').then(r=>{if(!r.ok)throw new Error('소리 파일 없음: '+id);return r.arrayBuffer()}).then(a=>decoder().decodeAudioData(a)).then(b=>{DBG.decoded++;return b});
+ let p=A.bufs.get(id);if(p){const i=BIG.indexOf(id);if(i>=0){BIG.splice(i,1);BIG.push(id)}}
+ if(!p){p=fetch(AUDIO_DIR+id+'.mp3').then(r=>{if(!r.ok)throw new Error('소리 파일 없음: '+id);return r.arrayBuffer()}).then(a=>decoder().decodeAudioData(a)).then(b=>{DBG.decoded++;bigKeep(id,b);return b});
   A.bufs.set(id,p);p.catch(()=>A.bufs.delete(id))}
  return p}
 // 소리 크기 봉투: 10ms 마다 RMS → 0~1
