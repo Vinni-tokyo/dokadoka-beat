@@ -332,7 +332,7 @@ L.reg('words',{async run(stage,o){
     note.textContent=TOOL?'':cut?'끝까지 못 들었어요 · 다시 말해 봐요':'번갈아 들어 봐요';if(TOOL)hiOne();band('review','내 소리','');
     box.classList.remove('cmpOff');openGo()};
    if(h)h.end.then(after);else after()}
-  /* 12-21 저절로 넘김: 녹음 끝 → 내 소리는 안 틂 · ✓ 0.5초(알아듣기가 켜졌으면 낱말 색 0.8초 · 판정 함수 AS.guCheck · 칸 하나) → 넘김
+  /* 12-21 저절로 넘김: 녹음 끝 → ✓ → 내 소리 바로 한 번(사용자 요청으로 되살림) → 넘김 · (예전: ✓ 0.5초(알아듣기가 켜졌으면 낱말 색 0.8초 · 판정 함수 AS.guCheck · 칸 하나) → 넘김
      조용함 = 「안 말함」으로 넘김 · 단 첫 낱말(아직 한 번도 안 들림)이면 지금 있는 「안 들렸어요」 화면에서 멈춤(마이크 누름 = 다시 · 건너뛰기) */
   function advEnd(b,cut){const c=cap;cap=null;
    if(!b){if(c)c.stop();R.quiet++;
@@ -344,12 +344,18 @@ L.reg('words',{async run(stage,o){
    advTap=false;quietRun=0;skip.hidden=true;skip.classList.remove('big');note.textContent='';if(cut)R.cut++;buf=b;ADV.buf=b;ADV.ok=null;
    ph('idle');look('done');rl.innerHTML='들었어요 <b class="wdTick">✓</b>';bandIc('speak','들었어요',IC_OK);   /* 🟢7 · 10 */
    const my0=tok,t=now();
-   (async()=>{let tc=t;
-    if(c){const tx=await c.final(1200);c.stop();if(over||stage.aborted||my0!==tok)return;
+   (async()=>{
+    const ckP=c?(async()=>{const tx=await c.final(1200);c.stop();if(over||stage.aborted||my0!==tok)return;
      const w=W[i],ck=AS.guCheck(tx,{gus:[AS.guPlain(w.jp,w.kana)]});
-     ADV.ok=ck.all;dbg.advCk=ck.heard;const e=say.querySelector('.wdW');if(e)e.classList.add(ck.all?'cH':'cM');tc=now()+.3}   /* 맞음 = 연두 · 아님 = 흐린 글(빨강 없음) · 0.8초 */
-    if(!await at(Math.max(t+.5,tc+.5))||over||my0!==tok)return;done(true)})()}
-  if(ADV)ADV.cancel=()=>{if(rc){rc=null;if(mic)mic.tape.stop()}if(cap){cap.stop();cap=null}tok++;left.classList.remove('run');box.classList.remove('recing');done(false)};   /* 멈춤 = 이 녹음 버림 */
+     ADV.ok=ck.all;dbg.advCk=ck.heard;const e=say.querySelector('.wdW');if(e)e.classList.add(ck.all?'cH':'cM')})():null;   /* 맞음 = 연두 · 아님 = 흐린 글(빨강 없음) */
+    /* 12-21 사용자 요청: 녹음 직후 내 소리 바로 한 번(✓ 0.4초 뒤) → 다 들으면 넘김 */
+    if(!await at(t+.4)||over||my0!==tok)return;
+    ph('play');look('play');box.classList.add('myPlay');root.classList.add('myOn');rl.innerHTML=TOOL?'':SPK+'내 소리';band('review','내 소리 듣는 중','');dbg.advMy=(dbg.advMy||0)+1;
+    const h=playMy();if(h&&!TOOL)myWave(h);if(h)await h.end;
+    root.classList.remove('myOn');box.classList.remove('myPlay');if(over||my0!==tok)return;
+    if(ckP)await ckP;if(over||my0!==tok)return;ph('idle');
+    if(!await at(now()+.4)||over||my0!==tok)return;done(true)})()}
+  if(ADV)ADV.cancel=()=>{if(st==='play'){A.stop();root.classList.remove('myOn');box.classList.remove('myPlay')}if(rc){rc=null;if(mic)mic.tape.stop()}if(cap){cap.stop();cap=null}tok++;left.classList.remove('run');box.classList.remove('recing');done(false)};   /* 멈춤 = 이 녹음 버림 */
   /* 녹음 중 · 신호 중 스피커 · 낱말 글자 누름(검수 v2 #6): 녹음을 버리고 → 원어민 소리 → 다시 「말해요」 */
   recInt=()=>{if(st!=='rec'&&st!=='cue')return false;if(rc){rc=null;mic.tape.stop();if(cap){cap.stop();cap=null}}const my0=++tok;
    left.classList.remove('run');box.classList.remove('recing');look('wait');ph('nat');rl.textContent='';band('listen','듣기','');
