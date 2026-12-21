@@ -236,3 +236,18 @@
 .rdLt{display:flex;align-items:center;gap:7px}
 .rdTip{position:absolute;left:45%;top:calc(var(--raLy,126px) + 23px + 4px);transform:translateX(-50%);margin:0;font:600 14px/1 var(--ff);color:var(--sub);letter-spacing:-.2px;white-space:nowrap;pointer-events:none;z-index:4}   /* 26차: 헛탭 안내 = 공 위쪽(글 줄 위 빈 곳) */
 .rdK.st{z-index:2}
+/* ── 12-21 ?ui=run: 글 줄 바로 위 땅 선(흐림) · 공 = 굴러가는 흰 공(안 작은 무늬 회전) · 발판(박 자리 · 땅 위 짧은 줄) · 장애물(둥근 모서리 작은 블록 12×16 · 나 연두 · 상대 보라 · 다가올수록 밝게) · 빨강 · 퍼지는/모이는 원 없음 ── */
+.rnG{position:absolute;top:calc(var(--rdT) - 7px);height:1px;background:#3a3a48}
+.rdBox:not(.rn) .rnG{display:none}
+.rn .rdBall b{position:relative}
+.rn .rdBall b u{position:absolute;left:50%;top:2px;width:2px;height:5px;margin-left:-1px;border-radius:1px;background:#8a8aa0;transform-origin:50% 5.5px}
+.rnO{position:absolute;top:-23px;left:0;width:12px;height:16px;margin-left:-6px;border-radius:5px 5px 2px 2px;background:var(--voice);color:var(--voice);box-sizing:border-box;opacity:.85;transform-origin:50% 100%}
+.rdS.me .rnO{background:var(--me);color:var(--me)}
+.rdS.H .rnO{opacity:.45}
+.rnO.near{opacity:1;box-shadow:0 0 8px currentColor}
+.rdS .rnO.gone{visibility:hidden}
+.rdS .rnO.miss{background:none;border:2px dashed var(--dim);opacity:.7;box-shadow:none}
+.rnM{position:absolute;top:-9px;left:0;width:10px;height:3px;margin-left:-5px;border-radius:2px;background:var(--voice);opacity:.8}
+.rdS.me .rnM{background:var(--me)}
+.rn .rdFr{top:-21px}
+.rn .rdSp{top:-25px}
