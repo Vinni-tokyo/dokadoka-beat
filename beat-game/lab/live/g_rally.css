@@ -1,70 +1,42 @@
 /* 연습 · 받아 치기(g_rally.js) — 무대 창 안 · UX_SPEC §1-4(연습) · §2 · §4-1 · 목업 M_listen · M_tap
-   위에서 아래로: 말 판(상대 말 말풍선 작게 + 내 대답 덩어리 줄 크게 + 물결 띠 36) → 상태 띠(뼈대 것이 없을 때만 내 띠) → 손 자리(박 줄).
+   위에서 아래로: 말 판(지금 문장 하나 크게 + 물결 띠 36) → 상태 띠(뼈대 것이 없을 때만 내 띠) → 손 자리(박 줄).
    색: 보라 = 원어민 소리(물결 · 말하는 중인 덩어리 막대) · 연두 = 내가 칠 것(박 점 · 고리 · 칠 덩어리 막대) · 흰색 = 배울 글.
    글꼴: 도트(Galmuri)는 꼬리표 12 · 상태 글 24 · 판정 글 24 에만. 나머지는 Pretendard. 배울 글에는 말줄임 없음(줄바꿈). */
 .stage .ry{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;font-family:var(--ff);word-break:keep-all;
- --j1:var(--fJ1,32px);--k1:var(--fK1,24px);--j2:var(--fJ2,20px);--k2:var(--fK2,16px);--g:var(--fG,14px);--lane:120px}
+ --j1:var(--fJ1,32px);--k1:var(--fK1,24px);--g:var(--fG,14px);--lane:120px}
 .stage .ry.n3,.stage .ry.f2{--j1:28px;--k1:22px}
 .stage .ry.n3.f2{--j1:26px;--k1:20px}
-.stage .ry.f1 .ryBub .br{display:none}
-.stage .ry.f3{--j2:16px;--k2:13px}
-/* 12-19 검수 G2: 좁은 판에서도 「상대」 이름표는 남김 — 숨기는 대신 일본어 줄 왼쪽에 붙여 높이를 안 씀 */
-.stage .ry.f3 .ryBub{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:7px}
-.stage .ry.f3 .ryBub>*{grid-column:1/-1}
-.stage .ry.f3 .ryBub .ryTg{grid-column:1;grid-row:1;align-self:center;margin:0}
-.stage .ry.f3 .ryBub .bj{grid-column:2;grid-row:1}
-/* 그래도 넘치면(작은 화면 · 세 덩어리): 꼬리표를 빼고 틈을 좁힌다 — 배울 글은 줄이지 않는다 */
-.stage .ry.f4 .ryTg.me,.stage .ry.f4 .ryMe.solo{display:none}
+/* 그래도 넘치면(작은 화면 · 세 덩어리): 틈을 좁힌다 — 배울 글은 줄이지 않는다 */
 .stage .ry.f4 .rySay{gap:6px;padding-top:8px}
 .stage .ry.f4 .ryRows{gap:2px}
-.stage .ry.f4 .ryMe{margin:-3px 0 -8px}
 .stage .ry.f4 .ryCk{padding:0 0 2px 10px}
 .stage .ry.f4 .ryCk .j{line-height:1.15}
-.stage .ry.f4 .ryBub{padding:5px 10px 5px 8px}
 @media (max-height:700px){
  .stage .ry{--lane:96px}
  .stage .ry.n3,.stage .ry.f2{--j1:26px;--k1:20px}
  .stage .ry.n3.f2{--j1:26px;--k1:19px}
- .stage .ry .ryBub{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:7px}
- .stage .ry .ryBub>*{grid-column:1/-1}
- .stage .ry .ryBub .ryTg{grid-column:1;grid-row:1;align-self:center;margin:0}
- .stage .ry .ryBub .bj{grid-column:2;grid-row:1}
- .stage .ry{--j2:16px;--k2:13px}
 }
 
-/* ── 말 판 ── */
+/* ── 말 판: 지금 듣고 치는 문장 하나(12-21) — 이름표 한 줄(보라 = 상대 · 연두 = 나) + 덩어리 줄. 판 가운데 ── */
 .rySay{flex:none;height:var(--say,340px);display:flex;flex-direction:column;gap:10px;padding:14px 16px 8px;min-height:0;overflow:hidden}
 .ryGap{flex:none;height:var(--band,64px)}
-.ryTg{font:700 12px/1 var(--ffDot);font-style:normal;color:var(--sub)}
-/* 내 대답 머리: 꼬리표 + 문장 뜻(뼈대 LIVE.ko 그대로 · 덩어리 줄의 뜻과 따로) */
-.ryMe{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;margin:-2px 0 -6px}
-.ryMk{font-weight:600;font-size:var(--k2);line-height:1.1;color:#f5f5f7db}
-.ry[data-view=hit][data-who=me] .ryTg.me,.ry[data-view=hit][data-who=tut]:not([data-tw=pa]) .ryTg.me,.ry[data-view=hit][data-who=pa] .ryBub .ryTg,.ry[data-view=hit][data-tw=pa] .ryBub .ryTg{color:var(--me)}
-.ryBub{align-self:flex-start;max-width:100%;display:flex;flex-direction:column;gap:2px;padding:8px 12px 9px 10px;border-radius:4px 14px 14px 14px;background:var(--sf);
- border-left:4px solid transparent;opacity:.5;transition:opacity .12s}
-.ryBub.on{opacity:1;border-left-color:var(--voice)}
-/* 상대 말을 같이 치는 마디: 말풍선이 밝고 왼쪽 막대가 연두(내가 칠 것) */
-.ryBub.on.hit{border-left-color:var(--me)}
-.ryBub .ryTg{margin-bottom:3px}
-.ryBub .bj{font-weight:700;font-size:var(--j2);line-height:1.25}
-.ryBub .br{font-size:var(--g);line-height:1.3;color:var(--sub)}
-.ryBub .bk{font-weight:600;font-size:var(--k2);line-height:1.3;color:#f5f5f7db}
-.ryBub span{transition:opacity .12s}
-.ryBub span.dim{opacity:.42}
+.ryS{flex:none;display:flex;flex-direction:column;gap:6px;margin:auto 0}
+.ryS[hidden]{display:none}
+.ryTg{font:700 12px/1 var(--ffDot);font-style:normal;padding-left:14px}
+.ryTg.pa{color:var(--voice)}
+.ryTg.me{color:var(--me)}
 .ryRows{display:flex;flex-direction:column;gap:8px}
 .ryCk{display:flex;flex-direction:column;padding:2px 0 4px 10px;box-shadow:inset 4px 0 0 transparent;opacity:.42;transition:opacity .12s}
 .ryCk.on{opacity:1;box-shadow:inset 4px 0 0 var(--voice)}
 .ryCk.hit{opacity:1;box-shadow:inset 4px 0 0 var(--me)}
-.ryCk .j{font-weight:800;font-size:var(--j1);line-height:1.22}
+.ryCk .j{font-weight:800;font-size:var(--j1);line-height:1.22;word-break:auto-phrase;text-wrap:balance}   /* 한 단 작게 해도 접히는 긴 덩어리(390 에서 130 덩어리 중 3)는 끝 한 글자만 넘어가지 않게 말 마디에서 고르게(auto-phrase 를 모르는 브라우저는 그대로) */
 .ryCk .kr{display:flex;align-items:baseline;gap:0 8px;flex-wrap:wrap}
 .ryCk .k{font-weight:700;font-size:var(--k1);line-height:1.25}
-.ryCk .r{font-size:var(--g);line-height:1.3;color:var(--sub)}
-/* 글 숨김(통째 둘째 번): 일본어 · 읽기는 자리만 두고 안 보임 */
-.ry.hide .ryCk .j,.ry.hide .ryCk .r,.ry.hide .ryBub .bj,.ry.hide .ryBub .br{display:none}
+/* 글 숨김(통째 둘째 번): 일본어는 자리만 두고 안 보임 */
+.ry.hide .ryCk .j{display:none}
 .ry.hide .ryCk .k{font-size:var(--j1);line-height:1.3}
 .ry.hide .ryCk{padding:8px 0 10px 10px}
-.ry.hide .ryBub .bk{font-size:var(--j2)}
-.ryWave{flex:none;height:var(--wv,36px);position:relative;margin-top:auto}
+.ryWave{flex:none;height:var(--wv,36px);position:relative}
 .stage .ry .ryWave canvas.wave{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none}
 
 /* ── 상태 띠(뼈대에 stage.state 가 없을 때만 그리는 같은 꼴) ── */
@@ -181,3 +153,42 @@
 .ryHow li>span{font:700 20px/1.3 var(--ff);color:var(--txt);word-break:keep-all}
 .ryHow .btnMain{flex:none}
 @media (max-height:700px){.ryHow{gap:18px;padding:14px 18px}.ryHow li{min-height:56px}.ryHow li>i{width:50px;height:50px}.ryHow li.ar{margin-left:61px}}
+
+/* ── 12-21 시안 A(가장 단순 · live/rally_ui/SPEC.md): 이름표 16 + 지금 문장 하나 34(작은 폰 32) + 글자 밑 점 + 박마다 튀는 공 하나 + 뜻 한 줄 18 ──
+   옛 화면(말 판 · 띠 자리 · 묶음 진행 · 예고 · 박 줄 · 안내)은 자리만 두고 숨김(「한 번 더?」 묻는 칸의 자리는 그대로). 색: 보라 = 상대 · 연두 = 나(말하는 사람 고정) · 할 일은 점 색 */
+.ry.A .rySay,.ry.A .ryGap,.ry.A .ryTop,.ry.A .ryCue,.ry.A .ryLane,.ry.A .ryGuide{visibility:hidden}
+.raBox{position:absolute;inset:0;pointer-events:none;--raJ:34px}
+.raBox[hidden]{display:none}
+.raLbl{position:absolute;left:26px;right:26px;top:var(--raLy,126px);height:19px;display:flex;align-items:center;gap:7px;font:700 16px/1 var(--ff);letter-spacing:-.2px;color:var(--me);white-space:nowrap}
+.raLbl.pa{color:var(--voice)}
+.raLbl.hint{color:var(--sub)}
+.raLbl .ic{flex:none;width:19px;height:19px;display:block}
+.raLbl .ic svg{width:19px;height:19px;display:block}
+.raSent{position:absolute;left:26px;right:26px;top:var(--raSy,164px)}
+.raSide{position:absolute;left:0;right:0;top:0;opacity:0;transition:opacity 90ms linear}
+.raSide.on{opacity:1;transition:opacity 90ms linear 90ms}   /* 문장 바뀜: 옛 문장 90ms 에 사라지고 새 문장이 이어서 90ms(자리는 안 움직임) */
+.raLines{display:flex;flex-wrap:wrap;column-gap:12px;row-gap:10px}
+.raCk{display:flex;flex-direction:column}
+.raJ{font-family:var(--ff);font-weight:700;font-size:var(--raJ);line-height:1.12;letter-spacing:0;white-space:nowrap;color:#f5f5f761;word-break:keep-all}   /* 소리 안 나는 글 38% */
+.raCk.on .raJ{color:var(--txt)}
+.raG{display:inline-block}
+.raG.pf{color:var(--me)}
+.raBox.hide .raG{color:transparent}   /* 글 없이(마지막 칸): 글 자리 · 점 · 공 · 뜻은 그대로 */
+.raDots{height:34px}
+.raKo{margin:14px 0 0;font:600 18px/1.35 var(--ff);color:var(--sub);letter-spacing:-.2px}
+/* 점: 듣기 = 보라 빈 고리 13px(2px) · 치기 = 연두 빈 고리 16px(2.5px) · 좋아 = 연두 꽉 15px · 딱 = 18px · 아슬 = 15px 흐리게 · 놓침 = 회색 점선 고리 15px 55% */
+.raD{position:absolute;left:0;top:0;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--voice);opacity:.85;box-sizing:border-box}
+.raSide.H .raD{width:16px;height:16px;margin:-8px 0 0 -8px;box-shadow:inset 0 0 0 2.5px var(--me);opacity:1}
+.raSide .raD.ok{width:15px;height:15px;margin:-7.5px 0 0 -7.5px;background:var(--me);box-shadow:none;opacity:1}
+.raSide .raD.ok.perfect{width:18px;height:18px;margin:-9px 0 0 -9px}
+.raSide .raD.ok.near{opacity:.6}
+.raSide .raD.miss{width:15px;height:15px;margin:-7.5px 0 0 -7.5px;background:none;box-shadow:none;border:2px dashed var(--dim);opacity:.55;transition:opacity .15s ease-out}
+/* 공: 흰 13px 하나 · 자리(transform)는 g_rally.js 가 박 시계로 매 프레임 */
+.raBall{position:absolute;left:0;top:0;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#fff;box-shadow:0 3px 0 #ffffff2e;z-index:2;will-change:transform;visibility:hidden}
+.raPop{position:absolute;font:700 15px/1 var(--ff);font-style:normal;color:var(--me);white-space:nowrap;z-index:3}
+.raPop.slow{color:var(--sub)}
+.raEnd{display:none;position:absolute;left:16px;right:16px;top:40%;text-align:center;font:700 24px/1.2 var(--ffDot);color:var(--txt);white-space:nowrap}
+.raBox.fin .raEnd{display:block}
+.raBox.fin .raLbl,.raBox.fin .raSent{visibility:hidden}
+/* 카드 둘레: 내 말 칸은 연두(gMe 를 늘 켜 두므로 「딱」 번쩍보다 부드럽게 · 옛 gTurn 과 같은 값) */
+#win.gMe:has(.ry.A){box-shadow:0 0 0 1px var(--line),0 0 0 2px #c8ff3ecc,0 0 18px #c8ff3e44}
