@@ -42,7 +42,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--txt);font-family:var(
 <div id="view"><div id="tape"></div><i id="nowT" class="nw"></i><i id="nowB" class="nw"></i></div>
 <div id="info"></div><div id="sheet"></div>
 <script>
-const Q=new URLSearchParams(location.search),V=(Q.get('v')||'A').toUpperCase(),FREEZE=Q.has('t')?+Q.get('t'):null,MANUAL=Q.get('manual')==='1';
+const Q=new URLSearchParams(location.search),EVEN=Q.get('move')!=='old',V=(Q.get('v')||'A').toUpperCase(),FREEZE=Q.has('t')?+Q.get('t'):null,MANUAL=Q.get('manual')==='1';
 const BPM=126.8,B=60/BPM,E=B/2,T0=0.6,GAP=56;
 // 덩어리별 뜻(초안 · phrase-curator 확인 전) · tap = [8분 칸, 덩어리, 글자] (rally_ui.json 그대로)
 const SEN={
@@ -71,15 +71,20 @@ if(Q.get('sheet')==='1'){const sh=document.getElementById('sheet');sh.style.disp
  const rows=[];for(const k in SEN){const d=document.createElement('div');d.className='row';d.innerHTML='<h4>'+k.slice(0,2)+'-'+k.slice(2,4)+' '+k[4]+'</h4><div class="S cur '+(k[4]==='A'?'pa':'me')+'">'+sentHTML(SEN[k])+'</div>';sh.append(d);
   d.querySelectorAll('.ck').forEach(c=>c.classList.add('on'));rows.push([k,[...d.querySelectorAll('.ck')].map(c=>[c.querySelector('.jp').getBoundingClientRect().width|0,c.querySelector('.ko').getBoundingClientRect().width|0])])}
  document.fonts.ready.then(()=>{window.SHEET=[...sh.querySelectorAll('.row')].map(r=>[r.querySelector('h4').textContent,[...r.querySelectorAll('.ck')].map(c=>[c.querySelector('.jp').textContent,c.querySelector('.jp').getBoundingClientRect().width|0,c.querySelector('.ko').getBoundingClientRect().width|0])]);document.body.dataset.ready='1'})}
-let inst=[],K=[],TICKS=[],W0=0;
-function build(){tape.innerHTML='';inst=[];let x=0;W0=view.clientWidth;
- for(const c of CELLS){const u=SEN[c.s],el=document.createElement('div');el.className='S '+c.who+(c.kind==='hit'?' H':'');el.innerHTML=sentHTML(u);el.style.left=x+'px';tape.append(el);
+let inst=[],K=[],TICKS=[],W0=0,SPD=0;
+function build(){tape.innerHTML='';inst=[];W0=view.clientWidth;
+ // 12-21 고른 속도(?move=old 면 예전): 덩어리 머리를 그 박 시각 자리에 놓음(악보처럼) · 카메라 = 시간 × 속도
+ const tmp=[];for(const c of CELLS){const u=SEN[c.s],el=document.createElement('div');el.className='S '+c.who+(c.kind==='hit'?' H':'');el.innerHTML=sentHTML(u);tape.append(el);tmp.push(el)}
+ if(EVEN){SPD=200;CELLS.forEach((c,ci)=>{const u=SEN[c.s],ks=[...tmp[ci].querySelectorAll('.ck')];ks.forEach((k,i)=>{const w=k.getBoundingClientRect().width+14,t1=i<ks.length-1?u.hd[i+1]*E:(8*B-.25);const need=w/(t1-u.hd[i]*E);if(need>SPD)SPD=need})});SPD=Math.ceil(SPD)}
+ CELLS.forEach((c,ci)=>{const u=SEN[c.s],el=tmp[ci];
+  if(EVEN){el.style.left='0px';el.classList.add('ev');[...el.querySelectorAll('.ck')].forEach((k,i)=>{k.style.position='absolute';k.style.left=((c.a+u.hd[i]*E)*SPD)+'px'})}
+  else el.style.left=(ci?inst[ci-1].x+inst[ci-1].el.getBoundingClientRect().width+GAP:0)+'px'});
+ for(const [ci,c] of CELLS.entries()){const el=tmp[ci],x=EVEN?0:parseFloat(el.style.left);
   const r0=el.getBoundingClientRect(),cks=[...el.querySelectorAll('.ck')],gl=cks.map(k=>[...k.querySelectorAll('.g')]);
   c.notes.forEach(n=>{const g=gl[n.ck][n.gi],r=g.getBoundingClientRect();n.g=g;n.gx=x+r.left+r.width/2-r0.left;n.gw=r.width;
    if(V==='A'){const d=document.createElement('i');d.className='dot';g.append(d);n.m=d}
    if(V==='B'){const d=document.createElement('i');d.className='bar';g.append(d);n.m=d}});
-  inst.push({c,el,cks,x});x+=r0.width+GAP}
- // 매듭 = [치는 시각, 그 글자 가운데] · 들어가기는 오른쪽에서 밀려 들어옴
+  inst.push({c,el,cks,x})}
  K=[[T0,NOTES[0].gx-170],...NOTES.map(n=>[n.T,n.gx])];
  const n=K.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((K[i+1][1]-K[i][1])/(K[i+1][0]-K[i][0]));
  m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
@@ -93,7 +98,7 @@ function build(){tape.innerHTML='';inst=[];let x=0;W0=view.clientWidth;
    const cell=CELLS.slice().reverse().find(c=>t>=c.a-1e-6);TICKS.push({t,el:e,n:nt,who:cell?cell.who:'pa',hitCell:cell&&cell.kind==='hit'})})}
  for(const e of [nowT,nowB]){e.style.left=(W0/3)+'px';e.style.display=V==='B'?'block':'none'}nowT.style.top='17px';nowB.style.top=(30+jpH()+9)+'px'}
 const jpH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--J'))*1.12;
-function X(t){const n=K.length;if(t<=K[0][0])return K[0][1];if(t>=K[n-1][0])return K[n-1][1];let i=1;while(t>K[i][0])i++;i--;
+function X(t){if(EVEN)return t*SPD;const n=K.length;if(t<=K[0][0])return K[0][1];if(t>=K[n-1][0])return K[n-1][1];let i=1;while(t>K[i][0])i++;i--;
  const h=K[i+1][0]-K[i][0],s=(t-K[i][0])/h,s2=s*s,s3=s2*s;return (2*s3-3*s2+1)*K[i][1]+(s3-2*s2+s)*h*K.m[i]+(-2*s3+3*s2)*K[i+1][1]+(s3-s2)*h*K.m[i+1]}
 const ME='#c8ff3e',VO='#9d8cff',EMPTY='#5d5d72';
 const clamp=v=>v<0?0:v>1?1:v;
