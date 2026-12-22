@@ -32,7 +32,7 @@
      · 모아 보기 = 「N개 다 말했어요 ✓」 + 줄마다 ▶ 하나(원어민 → 내 소리) · 「못 한 것만 한 번 더」 · 「뜻 맞히기 ›」 · 처음 한 번 안내 셋(once1) · 녹음 중 마이크 테두리만 */
 (function(){'use strict';
 const L=window.LIVE,esc=L.esc,here=((document.currentScript&&document.currentScript.src)||'').replace(/[^/]*$/,'');
-{const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_words.css?v=13';document.head.append(k)}
+{const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_words.css?v=14';document.head.append(k)}
 const AUTO=/[?&]auto=1/.test(location.search);
 const asrReady=new Promise(r=>{if(L.asr)return r();const s=document.createElement('script');s.src=here+'asr.js?v=22';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
 const SPK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
@@ -99,7 +99,8 @@ L.reg('words',{async run(stage,o){
  const res={ok:true,first:[],taps:0,reps:0,words:{quiz:[],replay:0}};
  const A=stage.audio,ac=A.ctx,out=L.lat.out||0,dbg=L._dbg.words={ph:'load',ok:-1,i:-1},WIN=stage.win.parentNode;
  /* 낱말 소리가 없는 문장(2권 상당수 · core 가 mode 'say' 로 보냄)은 낱말 카드 · 뜻 맞히기 · 문장으로 돌아가기를 빼고 「소리 내어 보기」만(검수 12-19 R2) */
- let doW=o.mode!=='say'&&W.length>=2,wb=[],sb,pb;
+ const PS=/^ps-/.test(key);   /* 12-22 시편 검수 🔴1: 낱말 1개여도 · 덩어리 수와 상관없이 나눠 말하기 */
+ let doW=o.mode!=='say'&&W.length>=(PS?1:2),wb=[],sb,pb;
  const ld=u=>u?A.load(u):Promise.reject(new Error('no audio'));
  try{[sb,pb]=await Promise.all([A.load(s.me.audio),A.load(s.pa.audio)])}catch(e){if(stage.aborted)return;throw e}
  if(doW)try{wb=await Promise.all(W.map(w=>ld(w.audio)))}catch(e){doW=false}
@@ -134,7 +135,7 @@ L.reg('words',{async run(stage,o){
     return bf},
    close(){parts=null;try{if(wk){wk.port.postMessage('end');wk.port.onmessage=null;src.disconnect();wk.disconnect()}else{pr.onaudioprocess=null;src.disconnect();pr.disconnect();z.disconnect()}}catch(e){}}}}
 
- const root=document.createElement('div');root.className='wd';
+ const root=document.createElement('div');root.className='wd'+(PS?' ps':'');   /* ps = 시편: 줄은 덩어리 사이에서만 */
  root.innerHTML='<div class="wdSay"></div><div class="wdGap"></div><div class="wdHand"></div>';
  stage.win.append(root);
  const say=root.querySelector('.wdSay'),hand=root.querySelector('.wdHand'),wave=stage.wave.el;
@@ -498,13 +499,13 @@ L.reg('words',{async run(stage,o){
  const giFor=it=>{let gi=AS.guInfo(key,it.side);if(!gi)gi={key,w:it.side,gus:s[it.side].chunks.map((c,i)=>AS.guPlain(c.jp,c.kana||'',i,c.sound||kanaKo(c.kana)||''))};
   return it.ci<0?gi:{key,w:it.side,gus:gi.gus.filter(g=>g.ci===it.ci).map((g,i)=>Object.assign({},g,{i}))}};
  function sayItems(){const {chunkTexts}=L._in3,its=[],nCk=s.pa.chunks.length+s.me.chunks.length;
-  const byCk=!doW&&nCk<=4&&ckb.pa.concat(ckb.me).every(Boolean);
+  const byCk=(PS||!doW&&nCk<=4)&&ckb.pa.concat(ckb.me).every(Boolean);
   const whole=side=>({side,ci:-1,jp:s[side].jp,rd:s[side].sound||kanaKo(s[side].kana)||'',ko:L.ko(key,side),buf:side==='pa'?pb:sb});
-  if(doW)its.push(Object.assign(whole('me'),{back:true}),whole('pa'));   /* 12-19 N1: 낱말 판 = 내 대답(낱말이 켜지는 문장) → 묻는 말 */
+  if(doW&&!byCk)its.push(Object.assign(whole('me'),{back:true}),whole('pa'));   /* 12-19 N1: 낱말 판 = 내 대답(낱말이 켜지는 문장) → 묻는 말 */
   else for(const side of ['pa','me']){const p=s[side],tx=chunkTexts(p),kc=L.koChunks(key,side);
    if(byCk)p.chunks.forEach((c,i)=>its.push({side,ci:i,jp:tx[i],rd:c.sound||kanaKo(c.kana)||'',ko:kc[i]||c.ko,buf:ckb[side][i]}));
    else its.push(whole(side))}
-  if(byCk)its.push(Object.assign(whole('me'),{all:true}));   /* 12-19 N10: 덩어리로 말한 뒤 마지막에 내 대답 문장 전체 한 번 */
+  if(byCk)its.push(Object.assign(whole('me'),doW?{back:true,all:true}:{all:true}));   /* 시편 낱말 판: 마지막 뒷 줄 전체에서 낱말이 켜짐 */   /* 12-19 N10: 덩어리로 말한 뒤 마지막에 내 대답 문장 전체 한 번 */
   for(const it of its)it.sp=span(it.buf);return its}
  async function sayStep(){
   const its=sayItems(),N=its.length,who=L.roleName?L.roleName(key):L._in3.whoOf(key),R=res.words.say={mic:micNo?false:mic?true:null,n:0,words:0,skip:0,my:0,nat:0,auto:RECA,quiet:0,cut:0,of:N,unit:its[0].ci<0?'sent':'chunk'};
@@ -520,7 +521,7 @@ L.reg('words',{async run(stage,o){
    const tagT=pa?(PT&&PT!=='묻는 말'?esc(PT):'묻는 말 · '+esc(who)):bk&&nMe?esc(MT)+' · 낱말 '+NW+' 이 문장에':it.all?esc(MT)+' · 문장 전체':esc(MT);
    const ws=bk?W.filter(w=>sideOf(w)==='me').map(w=>esc(w.jp)):[];   /* 12-21 시안 B §7: 할 일 한 줄 「『X』가 든 문장 · 1 / 2」(점 대신 숫자) */
    say.innerHTML=(CHK?'<div class="wdPt '+(pa?'pa':'me')+'"><b>'+(ws.length?'「'+ws.join('」「')+'」가 든 문장':tagT)+'</b> · '+(n+1)+' / '+N+'</div>':'<span class="wdTag '+(pa?'pa':'me')+'">'+tagT+'</span>')+row
-    +'<div class="wdMain"><div class="wdTx">'+(bk?'<div class="wdSent jp" lang="ja">'+bk.h+'</div>':'<b class="wdW jp wdFit" lang="ja">'+(!CHK?esc(it.jp):it.ci>=0?'<span data-ci="0">'+esc(it.jp)+'</span>':L._in3.chunkTexts(s[it.side]).map((c,j)=>'<span data-ci="'+j+'">'+esc(c)+'</span>').join(''))+'</b>')+'<span class="wdR">'+(it.rd?'<i>'+esc(it.rd)+'</i>':'')+'</span><span class="wdK">'+esc(it.ko)+'</span></div>'
+    +'<div class="wdMain"><div class="wdTx">'+(bk?'<div class="wdSent jp" lang="ja">'+bk.h+'</div>':'<b class="wdW jp wdFit" lang="ja">'+(!CHK?(PS&&it.ci<0?L._in3.chunkTexts(s[it.side]).map(c=>'<span class="c">'+esc(c)+'</span>').join(''):esc(it.jp)):it.ci>=0?'<span data-ci="0">'+esc(it.jp)+'</span>':L._in3.chunkTexts(s[it.side]).map((c,j)=>'<span data-ci="'+j+'">'+esc(c)+'</span>').join(''))+'</b>')+'<span class="wdR">'+(it.rd?'<i>'+esc(it.rd)+'</i>':'')+'</span><span class="wdK">'+esc(it.ko)+'</span></div>'
     +'<button type="button" class="wdSpk" aria-label="다시 듣기">'+SPK+'</button></div><div class="wdWv"></div>';
    say.querySelector('.wdWv').append(wave);fitBig();fitCells();fit();
    const spk=say.querySelector('.wdSpk'),nat=()=>{A.stop();const t=now()+.03;play(it.buf,t);if(bk)lightFrom(t,bk.lit);if(PN)follow(t,it);spk.classList.add('snd');setTimeout(()=>spk.classList.remove('snd'),(it.sp.b+.1)*1000);return it.sp.b+.1};

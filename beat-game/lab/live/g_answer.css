@@ -43,6 +43,7 @@
 /* 되짚기의 주인공 = 배운 말: 일본어 큼 + 소리 단추 · 읽기 · 뜻 큼 · 덩어리 풀이 칸(일본어 · 읽기 · 뜻) */
 .anMe{display:none}
 .an[data-ph=back] .anMe{display:flex;flex:none;flex-direction:column;align-items:stretch;animation:anRise .2s ease-out both}
+.an[data-ph=think] .anMe.anPeek{display:flex;flex:none;flex-direction:column;align-items:stretch;opacity:.4}   /* 12-22 시편 🔴2: 뒷 줄 첫머리 흐린 힌트 */
 .anMe small{font-family:var(--ffDot);font-size:var(--aT);font-weight:700;color:var(--voice);line-height:1.3;margin-bottom:4px}
 .anMe.mine small{color:var(--me)}
 .anJp{font-size:var(--aJ1);font-weight:800;line-height:1.22;color:var(--txt);letter-spacing:-.01em;word-break:normal;line-break:strict;text-wrap:balance}

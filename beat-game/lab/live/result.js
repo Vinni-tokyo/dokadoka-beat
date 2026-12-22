@@ -257,7 +257,7 @@ LIVE.reg('result',{async run(card,sum0){
   const claim=V.role?(V.role.line||''):!okV||V.spokeOk===false?'':sm.asr?'상대 말만 듣고 소리 내어 대답했어요':ans==='yes'?(V.p3?'상대 말을 듣고 소리 내어 대답했어요':'상대 말을 듣고 말한 뒤, 뜻을 셋 중에서 골랐어요'):'';   /* 3장 입 판은 고르기가 없음(재검수 12-19 #1) */
   /* 3장 입 판(재검수 12-19 #2): 고르기가 없어 「첫 번에 n/4」 대신 「말한 마디 n」(0 이면 뺌) */
   const said3=!quiet&&V.p3?+((sum.singRes||{}).said)||0:0;
-  const l1=((quiet?(V.soft&&!V.big.n?'':V.big.lab+' '+num):V.p3?[okV?'':E(V.word),said3?'말한 마디 <b>'+said3+'</b>':''].filter(Boolean).join(' · '):(num?(okV?'':E(V.word)+' · ')+'첫 번에 '+num:E(V.word)))+(V.along?' · 같이 친 마디 <b>'+V.along+'</b>':'')+(V.askSaid?' · 소리 내어 물어본 마디 <b>'+V.askSaid+'</b>':'')).replace(/^ · /,'');
+  const l1=((quiet?(V.soft&&!V.big.n?'':V.big.lab+' '+num):V.p3?[okV?'':E(V.word),said3?'말한 마디 <b>'+said3+'</b>':''].filter(Boolean).join(' · '):(num?(okV?'':E(V.word)+' · ')+'첫 번에 '+num:E(V.word)))+(V.along?' · 같이 친 마디 <b>'+V.along+'</b>':'')+(quiet&&+gv(sum,'miss')>0?' · 틀린 물음 <b>'+(+gv(sum,'miss'))+'</b>':'')+(V.askSaid?' · 소리 내어 물어본 마디 <b>'+V.askSaid+'</b>':'')).replace(/^ · /,'');
   const tn=!today&&(V.rest.find(x=>x.key===k0)||{}).note;
   const scEnd=V.scene.of&&V.scene.done>=V.scene.of&&sm.dayType!=='restart'&&!V.redo?V.scene.name+' '+V.scene.of+'문장 끝':'';
   const l2=[V.newDeep?'할 수 있는 말 +'+V.got.filter(x=>x.mark==='mine').length:(tn||V.grab||V.note||''),scEnd].filter(Boolean).join(' · ');

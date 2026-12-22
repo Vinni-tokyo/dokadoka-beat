@@ -204,3 +204,7 @@
 .wdRec.tool .wdSlot{height:24px}
 .wdRec.tool.myPlay .wdMwv{visibility:hidden}
 @media (max-height:700px){.wdTool{gap:24px}.wdTool .guSide{width:52px;margin-top:14px}.wdRec.tool .wdMicB{width:72px;height:72px}.wdRec.tool .wdMicB svg{width:32px;height:32px}.wdPk{font-size:18px}.wdPn{gap:10px}}
+
+/* 12-22 시편 검수 🟢: 줄은 덩어리 · 낱말 사이에서만(「おられ/るからだ」 · 「。」 홀로 한 줄 막기) */
+.wd.ps .wdW .c,.wd.ps .wdCk{display:inline-block;max-width:100%}
+.wd.ps .wdR,.wd.ps .wdK{word-break:keep-all}

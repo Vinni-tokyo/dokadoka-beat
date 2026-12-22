@@ -409,7 +409,7 @@ L.reg('role',{async run(stage,o){
   const n=()=>{const r=document.createRange();r.selectNodeContents(e);return new Set([...r.getClientRects()].filter(x=>x.width>1).map(x=>Math.round(x.top+x.height/2))).size};while(k<3&&n()>1){fs-=1;e.style.fontSize=fs+'px';k++}}};
  /* 역할 카드 무대(role_avatar §4 시안 A): 아바타 128 · 이름표 + 칩(① 물어봐요 · ② 대답해요) · 말풍선 · 일본어 없음. s = {pa:{look,nm,ch}, me:{…}} */
  const noProp=l=>!l||l==='일상';   /* 12-21 검수 🟡3: 소품 없는 장 = 역할 이름 칩을 얼굴에 붙임(역할 바꿈 땐 칩이 자리를 옮김 · 날아가는 소품 없음) */
- const cardStg=s=>'<div class="rlCs">'+['pa','me'].map(w=>'<div class="rlCa '+w+'"><div class="rlCf">'+svgOf(w,s[w].look,'shut')+(noProp(s.pa.look)&&noProp(s.me.look)&&s[w].rn?'<span class="rlCr '+w+'">'+s[w].rn+'</span>':'')+'</div><div class="rlTg"><span class="rlNm">'+s[w].nm+'</span>'+s[w].ch+'</div></div>').join('')+'</div>';
+ const cardStg=s=>'<div class="rlCs">'+['pa','me'].map(w=>'<div class="rlCa '+w+'"><div class="rlCf">'+svgOf(w,s[w].look,'shut')+(noProp(s.pa.look)&&noProp(s.me.look)&&s[w].rn&&!/^ps-/.test(key)?'<span class="rlCr '+w+'">'+s[w].rn+'</span>':'')+'</div><div class="rlTg"><span class="rlNm">'+s[w].nm+'</span>'+s[w].ch+'</div></div>').join('')+'</div>';
  /* 역할 바꿈 움직임(§4): 0~600ms 소품(+ 역할 이름 칩)이 호를 따라 건너감(높이 70 · 맞은편은 아래로 46) · 300ms 쯤 사람 쪽은 빈 옷 · 600ms 착지(1.15 → 1 · 120ms) + 테 밝게(1 → 1.5 → 1 · 200ms)
     fr · to = {pa:꼴, me:꼴, paN, meN(날아가는 이름)} · 누르면 끝 상태로 바로 · 돌려줌 = 끝나는 시각(performance) */
  let cardFx=null;

@@ -21,7 +21,7 @@
                  ear:{n,of,keys}|{skip:true}(귀 재 보기만 · 이때 first 는 []) } */
 (function(){'use strict';
 const BPM=112.5,BEAT=60/BPM,PICK=4,esc=LIVE.esc,FORCE=/[?&]back=([01])/.exec(location.search);
-if(!document.getElementById('anCss')){const l=document.createElement('link');l.id='anCss';l.rel='stylesheet';l.href='g_answer.css?v=5';document.head.append(l)}
+if(!document.getElementById('anCss')){const l=document.createElement('link');l.id='anCss';l.rel='stylesheet';l.href='g_answer.css?v=6';document.head.append(l)}
 let EXTRA=null;
 const extra=()=>EXTRA||(EXTRA=LIVE.extra().catch(()=>({})));   /* 1권 · 2권 덧자료 합친 것(core) */
 const SPK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
@@ -173,6 +173,8 @@ LIVE.reg('answer',{async run(stage,o){
   const h=A.playBuf(buf,{when:on-sp.a});reps++;sync.at.push(Math.round((h.when+sp.a-on)*1e4)/10);return h.when+sp.b};
  const say=async(id,lead)=>{const buf=await A.load(id);if(stage.aborted||skipped)return false;return until(sayBuf(buf,lead)+.18)};
 
+ /* 12-22 시편 검수 🟡5(모든 권): 「조금 뒤 한 번 더」는 실제로 다시 묻는 물음에만 — 본무대 마지막 핵심(첫 번) · 하루 판 소리 점검(core 가 본무대 · 역할 대화에서 다시 물음 = o.reask) */
+ const reAsk=(q,i,total,again)=>!again&&(mode==='main'&&!o.restart&&i===total-1&&q.q==='core'&&q.key===o.key||mode==='check'&&o.reask===true)?'조금 뒤 한 번 더':'';
  // ── 마디 하나 ──
  async function bar(q,i,total,again){
   dbg.bar=i+1;dbg.ok=q.ok;dbg.q=q.q;dbg.key=q.key;if(q.q==='core'&&!ear)CORED.add(LIVE.today()+q.key);
@@ -195,12 +197,12 @@ LIVE.reg('answer',{async run(stage,o){
   if(ok){optEl.forEach((b,k)=>b.classList.add(k===got?'ok':'off'));state('review','이 말이에요','맞아요');stage.sfx('perfect');vib(12);
    stage.glow('me');stage.wait(.12).then(v=>{if(v)stage.glow(null)})}
   else{                                                                  // G5: 고른 칸이 흐려지고(흔들림 · 빨강 없음) 200ms 뒤 정답 칸에 연두 테
-   optEl.forEach((b,k)=>{if(k!==q.ok)b.classList.add(k===got?'no':'off')});state('review','이 말이었어요','조금 뒤 한 번 더');
+   optEl.forEach((b,k)=>{if(k!==q.ok)b.classList.add(k===got?'no':'off')});state('review','이 말이었어요',reAsk(q,i,total,again));
    if(!await until(A.ctx.currentTime+.36))return null;optEl[q.ok].classList.add('ok')}
   stage.wait(.16).then(v=>{if(v)optEl.forEach((b,k)=>{if(k!==q.ok)b.classList.add('gone')})});      // 안 고른 칸은 접음
   if(!ok&&q.listen!==B.audio){                                           // 원어민 소리 한 번 더(되짚기 소리가 같은 소리면 되짚기가 곧 「한 번 더」)
    phase('again');state('listen','듣기 · 한 번 더',from);
-   if(!await say(q.listen,.3))return null;state('review','이 말이었어요','조금 뒤 한 번 더')}
+   if(!await say(q.listen,.3))return null;state('review','이 말이었어요',reAsk(q,i,total,again))}
   // 되짚기: 위(말 판) = 상대 말 말풍선 + 보라 물결 · 띠 아래 = 배운 말(일본어 큼 + 소리 단추 · 읽기 · 뜻 · 덩어리 풀이 칸). 고른 칸은 접고, 맞았는지는 띠 오른쪽 작은 글만
   const m=B.me;
   paEl.innerHTML=B.pa?'<small>'+esc(B.pa.tag)+'</small><b class="jp" lang="ja">'+esc(B.pa.jp)+'</b><span>'+esc(B.pa.ko)+'</span>':'';
@@ -231,13 +233,15 @@ LIVE.reg('answer',{async run(stage,o){
   const s=LIVE.sent(q.key),it=LIVE.item(q.key),ask=q.part==='pa',ab=await A.load(ask?it.ps:it.s);if(stage.aborted)return null;const asp=span(ab);
   timer(0);paEl.innerHTML='';meEl.innerHTML='';
   if(!ask){phase('listen');hint.textContent='';state('listen','듣기 · 글 없이','지난 말');if(!await say(it.ps,i===0?2*BEAT:.3))return null}
-  phase('think');state('speak',ask?'내가 묻기 · 소리 내어':'소리 내어 대답');
-  hint.textContent=ask?'이 뜻으로 물어봐요 · '+KO(q.key,'pa'):'방금 들은 말에 소리 내어 대답해요';
+  const ps=!ask&&/^ps-/.test(q.key);   /* 12-22 시편 검수 🔴2: 「대답」이 아니라 뒷 줄 이어 읽기 · 무엇을 말할지 첫 덩어리 둘을 흐리게 */
+  phase('think');state('speak',ask?'내가 묻기 · 소리 내어':ps?'뒷 줄 이어 읽기':'소리 내어 대답');
+  hint.textContent=ask?'이 뜻으로 물어봐요 · '+KO(q.key,'pa'):ps?'방금 들은 줄 다음 줄을 소리 내어 읽어요':'방금 들은 말에 소리 내어 대답해요';
+  if(ps){const c=s.me.chunks.slice(0,2).map(x=>x.jp).join('');meEl.className='anMe mine anPeek';meEl.innerHTML='<small>내 뒷 줄 · 첫머리</small><b class="jp anJp" lang="ja">'+esc(c)+(s.me.chunks.length>2?' …':'')+'</b>';fit()}
   const d=Math.max(1.6,asp.b-asp.a+1.2);timer(d);
   if(!await until(A.ctx.currentTime+d))return null;
   timer(0);hint.textContent='';
-  const row=ask?{tag:'내가 묻기',jp:s.pa.jp,rd:s.pa.sound,ko:KO(q.key,'pa')}:{tag:'내 대답',jp:s.me.jp,rd:s.me.sound,ko:KO(q.key,'me')};
-  meEl.className='anMe mine';meEl.innerHTML='<small>'+esc(row.tag)+' · 이렇게 말해요</small><b class="jp anJp" lang="ja">'+esc(row.jp)+'</b><div class="anRow"><div class="anTx">'+(row.rd?'<i>'+esc(row.rd)+'</i>':'')+'<span>'+esc(row.ko)+'</span></div></div>';
+  const row=ask?{tag:'내가 묻기',jp:s.pa.jp,rd:s.pa.sound,ko:KO(q.key,'pa')}:{tag:ps?'내 뒷 줄':'내 대답',jp:s.me.jp,rd:s.me.sound,ko:KO(q.key,'me')};
+  meEl.className='anMe mine';meEl.innerHTML='<small>'+esc(row.tag)+(ps?' · 이렇게 읽어요':' · 이렇게 말해요')+'</small><b class="jp anJp" lang="ja">'+(ps?LIVE._in3.chunkTexts(ask?s.pa:s.me).map(c=>'<span class="c">'+esc(c)+'</span>').join(''):esc(row.jp))+'</b><div class="anRow"><div class="anTx">'+(row.rd?'<i>'+esc(row.rd)+'</i>':'')+'<span>'+esc(row.ko)+'</span></div></div>';
   phase('back');fit();state('review','이 말이에요','스스로 견줘 봐요');
   const end=sayBuf(ab,.12);if(!await until(end+1))return null;
   return {said:true}}
