@@ -71,7 +71,8 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 // 문제 하나 짜기. st = {pos:[지난 정답 자리…], used:Set(이미 쓴 가까운 뜻)}
 function makeQ(p,X,st){
  const it=LIVE.item(p.key),s=LIVE.sent(p.key),x=X[p.key]||{},sc=LIVE.sceneOf(p.key),rec=LIVE.rec;
- const others=LIVE.order.filter(k=>k!==p.key),same=k=>LIVE.sceneOf(k)===sc,lr=others.filter(rec.learned);
+ const others=LIVE.order.filter(k=>k!==p.key&&(!LIVE.volKind||LIVE.volKind(k)===LIVE.volKind(p.key))),   /* 12-22 틀린 보기는 같은 책에서(1권 · 2권 = 하나 · 시편 = 따로) */
+ same=k=>LIVE.sceneOf(k)===sc,lr=others.filter(rec.learned);
  // 먼 것 순위: ① 이미 배운 다른 주고받기(같은 장면 먼저) ② 같은 장면에서 아직 안 배운 것 (③ 모자라면 그 밖)
  const far=shuffle(lr.filter(same)).concat(shuffle(lr.filter(k=>!same(k))),shuffle(others.filter(k=>same(k)&&!rec.learned(k))),others.filter(k=>!same(k)&&!rec.learned(k)));
  // 가까운 뜻: 정답(지금 글 · 옛 이은 글)과 사실상 같은 것은 버림 · 같은 판에서 안 쓴 것 먼저 · 쉼표는 정답 꼴로

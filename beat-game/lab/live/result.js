@@ -28,7 +28,7 @@ const SEAL={heard:'들림',said:'말함',mine:'내 말'};
 const BEAT=.533;
 const koOf=(k,who,fb)=>{try{const t=k&&LIVE.ko&&LIVE.ko(k,who);if(typeof t==='string'&&t)return t}catch(e){}return fb};   /* 뜻 글 한 곳(뼈대 LIVE.ko · 없으면 옛 값) */
 const gv=(sum,k)=>sum[k]!==undefined?sum[k]:sum.singRes&&sum.singRes[k]!==undefined?sum.singRes[k]:undefined;
-const atOf=n=>n?(/에서$/.test(n)?n:n+'에서'):'';   /* 「식당 자리에서」+「에서」 막기 */
+const atOf=n=>n?(/에서$|^\d+편 · /.test(n)?n:n+'에서'):'';   /* 12-22 시편 장 이름(「23편 · …」)도 「에서」 없이 */   /* 「식당 자리에서」+「에서」 막기 */
 const LAB=t=>String(t==null?'':t).replace(/오늘 남은 문장/g,'오늘 익힌 문장').replace(/아직 남은 문장/g,'아직 기억하는 말');   /* 「남은」이 「아직 안 한」으로 읽혀서(사용자 검수 12-17) */
 
 // ── 본보기 값(§6 표 · 장면 S3) ───────────────────────────────────

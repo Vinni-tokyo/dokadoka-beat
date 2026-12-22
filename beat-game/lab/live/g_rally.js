@@ -91,8 +91,8 @@ const bedSrc=(D,g)=>g==='drill'||g==='drilltech'?'../drill/'+(D.files[g==='drill
 //  박 자료 = lab/drill/bc_all.json keys['<열쇠>_bc'](작곡 담당 make_bc.py) · 칸 = 듣기(L · 원어민 소리 · 보라) ↔ 말하기(S · 같은 길이 반주만 · 연두) · 칸마다 그 단계에 소리 나는 덩어리만(ck) · 탭 = L 은 hd · S 는 c
 //  곡은 자르지 않고 그대로 한 번에(마디 = 칸 · p = 곡 시각) → 이어 붙인 소리를 따로 만들지 않음(direct · 메모리)
 const BCQ=Q.get('bc');let BCP=null;
-const bcAll=()=>BCP||(BCP=fetch('../drill/bc_all.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.keys||{}).catch(()=>{BCP=null;return {}}));
-const bcOff=key=>BCQ==='0'||LIVE.drillKeys||BEDQ==='old'||(BEDQ==='s5b'||BEDQ==='s5btech')&&BEDK[key]||['a','old'].includes(Q.get('ui'));
+const bcAll=()=>BCP||(BCP=Promise.all(['../drill/bc_all.json','../drill/ps_bc.json'].map((u,i)=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.keys||{}).catch(()=>{if(!i)BCP=null;return {}}))).then(a=>Object.assign({},...a)));   /* 12-22 특별 권 · 시편 = 소리 담당 ps_bc.json(같은 꼴 · 열쇠 ps-0N-0M_bc · 반주 하나 hymn) 을 덧붙임 */
+const bcOff=key=>!/^ps-/.test(key)&&(BCQ==='0'||LIVE.drillKeys||BEDQ==='old'||(BEDQ==='s5b'||BEDQ==='s5btech')&&BEDK[key]||['a','old'].includes(Q.get('ui')));   /* 시편(ps-)은 쌓기 곡뿐(옛 대화 곡 · 연습 곡 없음) → 늘 켬 */
 const bcOk=D=>D&&D.mode==='backchain'&&Array.isArray(D.cells)&&D.cells.length&&D.files&&D.files.basshouse?D:null;
 const bcKey=async key=>bcOff(key)?null:bcOk((await bcAll())[key+'_bc']);
 // 12-22 ⑦ · ① core 가 바로 읽는 값(홈 · 지도 · 고르기 시간 · 간지 글): LIVE.boot 가 bcLoad 를 기다림
@@ -170,7 +170,8 @@ LIVE.reg('rally',{async run(stage,o){
  //  발음은 박 줄 아래 한 곳에만(덩어리 자리 · 재생 막대와 같은 줄이라 칠 때 눈이 거기 있음) · 말풍선 · 내 대답 문장 뜻 줄 · 흐린 다른 문장은 뺌
  // 뜻 글은 뼈대 한 곳에서(소개 · 보기 · 결과와 같은 글): 문장 뜻 = LIVE.ko · 덩어리 줄의 뜻 = LIVE.koChunks(덩어리 뜻을 이어 붙여 문장 뜻을 만들지 않음 · 한 덩어리 문장은 문장 뜻)
  const koPa=LIVE.ko?LIVE.ko(o.key,'pa'):s.pa.ko,koMe=LIVE.ko?LIVE.ko(o.key,'me'):s.me.ko;
- const MT=(LIVE.tag&&LIVE.tag(o.key,'me'))||'내 대답';   /* 12-20 역할 놀이 검수 🟡2: 내 쪽 이름표 = 역할 칸(대답해요 → 내 대답 · 물어봐요 → 내가 묻는 말 · 그 밖 → 내 말) */
+ const MT=(LIVE.tag&&LIVE.tag(o.key,'me'))||'내 대답';
+ const XR=(LIVE.extra?(await LIVE.extra().catch(()=>({})))[o.key]:null)||{};   /* 12-22 쌓기 곡 주고받기 칸 이름표(덧자료 bcAsk · bcAns · 없으면 「나 · 물어요」 · 「나 · 대답해요」 · 시편 = 앞 줄 · 뒷 줄) */   /* 12-20 역할 놀이 검수 🟡2: 내 쪽 이름표 = 역할 칸(대답해요 → 내 대답 · 물어봐요 → 내가 묻는 말 · 그 밖 → 내 말) */
  const blk1=w=>{const x=s[w],n=x.chunks.length,pu=punct(x.jp,x.chunks),kc=LIVE.koChunks?LIVE.koChunks(o.key,w):x.chunks.map(c=>c.ko),ks=w==='pa'?koPa:koMe;
   return '<div class="ryS" data-w="'+w+'" hidden><i class="ryTg '+w+'">'+esc(w==='me'?MT:LIVE.roleName?LIVE.roleName(o.key):s.role&&s.role!=='상대'?s.role:'상대')+'</i><div class="ryRows">'
    +x.chunks.map((c,i)=>'<div class="ryCk"><div class="j jp" lang="ja">'+esc(c.jp+pu[i])+'</div><div class="kr"><span class="k">'+esc(n>1?kc[i]:ks)+'</span></div></div>').join('')+'</div></div>'};
@@ -379,7 +380,7 @@ LIVE.reg('rally',{async run(stage,o){
     PT.forEach((p,i)=>{if(!p.tg)return;const z=PT[i+1];p.at=z?p.t+(z.t-p.t)/3:p.t+E/3;p.ox=z?p.x+(z.x-p.x)/3:p.x+E*SPD/3;   /* 27차: 꼭대기 → 호의 앞 1/3(그 자리 공 높이 ≈ 32px · 8분 호 ≈ 21px > 장애물 16px) */p.n.at=p.at;if(p.n.el)p.n.el.style.left=p.ox.toFixed(1)+'px'});
     if(!gnd.isConnected)view.prepend(gnd)}   /* 땅 선 = 띠 창에 고정(고른 선이라 흘러도 같아 보임 · 긴 요소 안 만듦) */
    lit=null;ckOn=-2;bk=''}
-  const lab=g=>!g?['','',' ']:g.rest?(g.swap?['rs','역할 바꿔요',g.nxw]:g.nxb?lab(g.nxb):['','',' ']):g.bc?(g.who==='pa'?['bl','<i class="ic">'+ICO.ear+'</i>원어민 · 듣고 톡','pa']:[g.ask?'bq':g.ans?'ba':g.mic?'bm':'bs',(g.mic?'<i class="bcMic"></i>':'')+(g.ask?'나 · 물어요':g.ans?'나 · 대답해요':'나 · 말하며 톡'),'me']):g.kind==='tut'?['t',RUN?'이제 직접 · 장애물 앞에서 톡':'따라 쳐 보기 · 공이 원에 닿을 때 톡',g.w]   /* 12-22 ⑨ 쉼 칸 = 다음 차례 색 · 주고받기 말하기 칸 = 물어요/대답해요 · ⑧ 첫 말하기 칸만 연두 마이크 점 깜빡 */:g.who==='pa'?(g.kind==='listen'?['pl','<i class="ic">'+ICO.ear+'</i>'+PN+' · 들어요','pa']:['ph',PN+' · 톡','pa'])
+  const lab=g=>!g?['','',' ']:g.rest?(g.swap?['rs','역할 바꿔요',g.nxw]:g.nxb?lab(g.nxb):['','',' ']):g.bc?(g.who==='pa'?['bl','<i class="ic">'+ICO.ear+'</i>원어민 · 듣고 톡','pa']:[g.ask?'bq':g.ans?'ba':g.mic?'bm':'bs',(g.mic?'<i class="bcMic"></i>':'')+(g.ask?XR.bcAsk||'나 · 물어요':g.ans?XR.bcAns||'나 · 대답해요':'나 · 말하며 톡'),'me']):g.kind==='tut'?['t',RUN?'이제 직접 · 장애물 앞에서 톡':'따라 쳐 보기 · 공이 원에 닿을 때 톡',g.w]   /* 12-22 ⑨ 쉼 칸 = 다음 차례 색 · 주고받기 말하기 칸 = 물어요/대답해요 · ⑧ 첫 말하기 칸만 연두 마이크 점 깜빡 */:g.who==='pa'?(g.kind==='listen'?['pl','<i class="ic">'+ICO.ear+'</i>'+PN+' · 들어요','pa']:['ph',PN+' · 톡','pa'])
    :g.who==='me'?(g.kind==='listen'?['ml','<i class="ic">'+ICO.ear+'</i>'+MT+' · 들어요','me']:['mh'+(g.hide?'x':''),MT+' · 말하며 톡'+(g.hide?' · 일본어 없이':''),'me']):['','',' '];
   // 불티(딱만): 고리 위로 작은 연두 점 4개가 위쪽 부채꼴(−135° ~ −45°)로 튀었다 사라짐(280ms · 퍼지는 원 아님)
   // 타겟 원 깨짐(25차): 조각(원 색 · 5×2.5px)이 위 · 옆으로 튀었다 떨어지며 사라짐(320ms) — 퍼지는 원 · 모이는 원 아님

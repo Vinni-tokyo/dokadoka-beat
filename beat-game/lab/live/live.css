@@ -578,6 +578,12 @@ canvas.wave{display:block;width:100%}
 .pkGo.pkAll .pkIc{background:#c8ff3e2e;color:var(--me)}
 .pkGo.pkAll>em>b{background:var(--me);color:var(--ink)}
 .pkGo.pkAll>em>i{color:var(--me)}
+.pkGo:disabled{opacity:.35;cursor:default}
+.pkGo:disabled:active{transform:none}
+.pkGo:disabled>em{visibility:hidden}
+.pkLock{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--sub);margin:12px 2px 0;word-break:keep-all}
+.pkLock[hidden]{display:none}
+.pkLock svg{flex:none;width:15px;height:15px}
 .pkPath{display:flex;flex-wrap:wrap;gap:4px}
 .pkPath span{font-size:11px;font-weight:600;color:#e3f2c4;background:#c8ff3e24;border-radius:8px;padding:2px 6px}
 .pkWhy{font:700 12px/1.2 var(--ff);color:var(--me)}
@@ -758,6 +764,9 @@ canvas.wave{display:block;width:100%}
 .volTabs button{flex:1 1 0;min-width:0;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--sf);color:var(--sub);font:600 14px/1.2 var(--ff);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
 .volTabs button b{font-weight:800}
 .volTabs button.on{border-color:var(--me);background:var(--me);color:var(--ink)}
+.volTabs.v3 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0 4px;line-height:1.15}   /* 12-22 권 셋(특별 권 · 시편): 이름을 둘째 줄로 */
+.volTabs.v3 button small{font:600 12px/1.15 var(--ff);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.volSrc{margin:6px 4px 2px;font:500 12px/1.4 var(--ff);color:var(--sub)}   /* 출처 한 줄(지도 · 골라서 하기 · 권 첫머리) */
 .hVol{display:inline-block;margin-right:6px;padding:1px 6px;border:1.5px solid var(--me);border-radius:6px;font:800 11px/15px var(--ff);color:var(--me);vertical-align:1px}
 /* 12-19 검수 Y3 · Y7 · Y11 · Y10 · G7 */
 button.hVol{position:relative;cursor:pointer;background:none}
