@@ -525,7 +525,7 @@ L.reg('words',{async run(stage,o){
  // ── ④ 소리 내어 보기(검수 12-19 R1 · R2): 묻는 말 · 내 대답을 덩어리 소리로 듣고 → 말해 보기 → 원어민 / 내 소리 번갈아 → 「다음」 ──
  /* 낱말 카드가 있는 판 = 문장 둘(묻는 말 전체 · 내 대답 전체 · 1분 안팎에 맞춤) · 낱말 소리가 없는 판 = 덩어리 넷까지는 덩어리마다 · 더 많거나 덩어리 소리가 없으면 문장 둘
     화면 문법은 낱말 카드와 같음(말 판: 이름표 · 문장 속 자리 · 큰 글 · 읽기 · 뜻 · 스피커 / 손 자리: 큰 마이크 · 원어민 ▶ / 내 소리 ▶ · 건너뛰기) · 보라 이름표 = 상대 말 · 연두 = 내 대답 */
- const SAYGO='두 문장 말해 보기 ›',GO='리듬 따라 말하기 <small>'+((LIVE.stepSec&&LIVE.stepSec('practice',key))||'')+'</small>';
+ const SAYGO='두 문장 말해 보기 ›',AF=o.after||'practice',GO=({main:'듣고 뜻 맞히기',voice:'역할 대화'}[AF]||'리듬 따라 말하기')+' <small>'+((LIVE.stepSec&&LIVE.stepSec(AF,key))||'')+'</small>';   /* o.after = 골라서 하기로 온 새 말의 다음 판 */
  /* 12-21 구문 자료(표현 담당 phr_n4) · 없으면 덩어리를 칸으로 · 덩어리 하나만 말할 땐 그 덩어리의 구문만 */
  const giFor=it=>{let gi=AS.guInfo(key,it.side);if(!gi)gi={key,w:it.side,gus:s[it.side].chunks.map((c,i)=>AS.guPlain(c.jp,c.kana||'',i,c.sound||kanaKo(c.kana)||''))};
   return it.ci<0?gi:{key,w:it.side,gus:gi.gus.filter(g=>g.ci===it.ci).map((g,i)=>Object.assign({},g,{i}))}};
