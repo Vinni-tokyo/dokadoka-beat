@@ -20,7 +20,7 @@
    돌려주는 값: {ok, mode, first:[{key,kind:'listen',ok,firstTry,q,bar,miss?}], taps:0, reps(원어민 소리 수), score:{n,of}(첫 번에 맞힌 마디), regrab(다시 붙잡은 문장 수),
                  ear:{n,of,keys}|{skip:true}(귀 재 보기만 · 이때 first 는 []) } */
 (function(){'use strict';
-const BPM=112.5,BEAT=60/BPM,PICK=4,esc=LIVE.esc,FORCE=/[?&]back=([01])/.exec(location.search);
+const AUTO=/[?&]auto=1/.test(location.search),BPM=112.5,BEAT=60/BPM,PICK=4,esc=LIVE.esc,FORCE=/[?&]back=([01])/.exec(location.search);
 if(!document.getElementById('anCss')){const l=document.createElement('link');l.id='anCss';l.rel='stylesheet';l.href='g_answer.css?v=6';document.head.append(l)}
 let EXTRA=null;
 const extra=()=>EXTRA||(EXTRA=LIVE.extra().catch(()=>({})));   /* 1권 · 2권 덧자료 합친 것(core) */
@@ -222,6 +222,10 @@ LIVE.reg('answer',{async run(stage,o){
   const hear=lead=>{end=sayBuf(bb,lead);snd.classList.add('on');const e=end;stage.at(e).then(()=>{if(e===end)snd.classList.remove('on')})};
   hear(.12);replay=()=>{if(A.ctx.currentTime<end)return;vib(8);hear(.03)};
   while(A.ctx.currentTime<end+.8)if(!await until(end+.8)){replay=null;return null}
+  if(mode==='main'&&!AUTO){   /* 12-22 사용자 「여기서는 멈추고 다음 버튼 누르면 넘기자」: 듣고 뜻 맞히기 되짚기는 「다음 ›」을 눌러야 넘어감(쉬며 확인 · 소리 단추는 그대로) */
+   const ft=stage.foot;ft.innerHTML='<button type="button" class="btnMain wdGo">다음 ›</button>';const nb=ft.firstChild,t0=performance.now();
+   const go=await new Promise(r=>{nb.onclick=()=>{if(performance.now()-t0>400)r(true)};stage.wait(1e5).then(v=>{if(!v)r(false)})});
+   ft.innerHTML='';ft.hidden=true;if(!go||stage.aborted){replay=null;return null}}
   replay=null;
   if(ok&&q.learned){meEl.querySelector('.anMoment').textContent='2분 전엔 그냥 소리였던 말이에요';if(!await until(A.ctx.currentTime+1.2))return null}
   return {ok,miss:got<0}}
