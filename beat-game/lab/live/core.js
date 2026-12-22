@@ -220,7 +220,8 @@ const AUDIO_DIR='../flow_audio/';
 /* 묶음(12-18 2권): 1권 N5 · 2권 N4. 문장 열쇠는 묶음끼리 안 겹침(duo-n4-…) → 자료는 열쇠로 합쳐 읽고, 박 표도 열쇠로 찾음 */
 const BUNDLES=[{vol:1,curri:'../flow_curri.json',text:'../../try/duo_n5_g2.dat',extra:'extra.json'},
  {vol:2,curri:'../flow_curri_n4.json',text:'../../try/duo_n4.json',extra:'extra_n4.json'},
- {vol:3,curri:'../flow_curri_ps.json',text:'../../try/duo_ps.json',extra:'extra_ps.json'}];   /* 12-22 특별 권 · 시편(열쇠 ps-0N-0M · 쌓기 곡만 · 천천히 녹음본 없음) */
+ {vol:3,curri:'../flow_curri_ps.json',text:'../../try/duo_ps.json',extra:'extra_ps.json'},
+ {vol:4,curri:'../flow_curri_ad.json',text:'../duo_ad.json',extra:'extra_ad.json'}];   /* 광고 권(특별 권) */   /* 12-22 특별 권 · 시편(열쇠 ps-0N-0M · 쌓기 곡만 · 천천히 녹음본 없음) */
 const getJ=u=>fetch(u).then(r=>r.json()).catch(()=>new Promise(r=>setTimeout(r,500)).then(()=>fetch(u)).then(r=>r.json()));   /* 돌아온 직후 한 번 끊길 수 있어 한 번 더 받아 봄 */
 const allOf=f=>Promise.all(BUNDLES.map(b=>getJ(b[f]))).then(a=>Object.assign({},...a));
 let DATP=null,EXP=null;
@@ -270,7 +271,7 @@ function mark(key,kind,ok,firstTry){
 const flag=(k,f)=>{const t=LIVE.today(),r=ST.s[k]||(ST.s[k]={n:t,d:{}});(r.d[t]||(r.d[t]={}))[f]=1;dayRec().act=1};
 
 // ── 기록에서 뽑는 값 ─────────────────────────────────────────────
-let ORDER=[],SCN=[],ITEMS={},ROLE={},TXT={},EX={};
+let ORDER=[],SCN=[],ITEMS={},ROLE={},TXT={},EX={},ADS=[];
 const TRAVEL=['S3','S4','S5','S1','S2','S6','S7','S8'];   /* 장면 순서(12-17 밤 리드 결정 · 여행자용): 편의점 → 식당 → 역 · 길 → 환영회 → 집 → … 노선도 이 순서 */
 const R=LIVE.rec={};
 const cell=(k,date,kind)=>{const r=ST.s[k];return r&&r.d[date]&&r.d[date][kind]||null};
@@ -313,7 +314,7 @@ function snap(){const s={},p={},w={};
  return {s,p,w}}
 // ── 자료 ─────────────────────────────────────────────────────────
 const ko0=t=>String(t||'').replace(/\s*\(.*\)\s*$/,'');
-const sceneOf=k=>SCN.find(s=>s.ks.includes(k));
+const sceneOf=k=>SCN.find(s=>s.ks.includes(k))||ADS.find(s=>s.ks.includes(k));   /* 광고 권 장은 지도 · 하루 순서에 안 들어감 */
 const SENT={};
 function sent(k){
  if(SENT[k])return SENT[k];const it=ITEMS[k],e=TXT[k];if(!it||!e)return null;
@@ -540,7 +541,7 @@ function makeStage(){
   timer(sec){const bar=S.band&&S.band.children[3];if(!bar)return;bar.getAnimations().forEach(a=>a.cancel());
    if(sec>0)bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:sec*1000,fill:'forwards',easing:'linear'})},
   audio:{get ctx(){return ctx()},load,
-   async play(id,o){o=o||{};const b=await load(o.slow&&typeof id==='string'&&!id.startsWith('n4-')&&!id.startsWith('ps-')?id+'_s':id);   /* 2권(n4-)은 천천히 녹음본이 없음 → 보통 소리 그대로(속도는 안 바꿈) */
+   async play(id,o){o=o||{};const b=await load(o.slow&&typeof id==='string'&&!id.startsWith('n4-')&&!id.startsWith('ps-')&&!id.startsWith('ad-')?id+'_s':id);   /* 2권(n4-)은 천천히 녹음본이 없음 → 보통 소리 그대로(속도는 안 바꿈) */
     if(S.dead)return {when:0,dur:0,end:Promise.resolve(),stop(){}};return track(playBuf(b,o),b,o)},
    playBuf(b,o){o=o||{};return track(playBuf(b,o),b,o)},
    stop(){for(const h of S.live)h.stop()}},
@@ -827,7 +828,7 @@ const chOf=k=>CH.find(c=>c.ks.includes(k))||null;
 /* 3장 시범(12-18 · CH3_SPEC §C · 리드 §7): 장을 장면 id 로 가리킴 — 장 배치(C 번호)가 바뀌어도 「역 · 길에서」(S5)를 가리킴. words = 낱말 익히기 · calm = 입 판 느린 호흡
    ?pilot=off(모두 끔) · all(모두 켬) · C1,C3 또는 S5(그 장만) — 주소에만 · 저장 안 함 */
 const PALL=['words','calm','intro3','flow','role'],PILOT={};   /* 12-19 role = 이어서 말하기 「따라 → 역할 놀이」(g_role.js · role_s9/SPEC) · 12-20 사용자 「전체에 다 반영」: 1권 · 2권 모든 장 기본 · ?role=0 · ?pilot=off 로 끔(저장 안 함) */   /* intro3 = 새 말 소개 3쪽(묻는 말 → 내 대답 → 덩어리 · 12-19 intro3 시안) · flow = 단계 넘김 한 번 누름 · 단계 이름 하나 · 하루 막대 하나 · 잰 시간(12-19 학습 흐름 검수) */
-function pilotOf(x){const c=!x?null:typeof x==='string'?CH.find(y=>y.id===x)||chOf(x):x;if(!c)return {};const q=Q.get('pilot');
+function pilotOf(x){const c=!x?null:typeof x==='string'?CH.find(y=>y.id===x)||chOf(x):x;if(!c)return /^ad-/.test(x||'')?{words:true,calm:true,intro3:true,flow:true}:{};const q=Q.get('pilot');
  const on=q==='off'?[]:q==='all'?PALL:q?(q.split(',').some(v=>v===c.id||v===c.sid)?PALL:[]):PILOT[c.sid]||PALL;   /* 12-19 사용자 「이 방식을 전부 반영해줘」: 모든 장 기본 = PALL */
  const rq=Q.get('role');return {words:on.includes('words'),calm:on.includes('calm'),intro3:on.includes('intro3'),flow:on.includes('flow'),role:rq==='1'?true:rq==='0'?false:on.includes('role'),
   chk:c.sid==='S9'&&on.length>0}}   /* 12-20 사용자 「말하기에 음성 인식 · 될 때까지 여러 번 · 2권 1장 시범」: 녹음 뒤 덩어리마다 맞았나(g_role · g_words · asr.js check) — S9 만 · ?pilot=off 면 없음 */
@@ -1437,10 +1438,10 @@ function nodeGlyph(i,cur){const n=NODES[i],dn=nodeDone(i);
  return '<button type="button" class="nd '+cls+(n===cur?' now':'')+'" data-i="'+i+'" aria-label="'+esc(lab)+'"'+(dn||n===cur||n.t==='new'?'':' disabled')+'></button>'}   /* 새 말 칸은 잠금 없음(12-18 · 판 고르기로) */
 /* 1권 · 2권 머리(2권은 1권을 다 안 깨도 열려 있음 · 지도 다음 칸은 1권 끝 → 2권) */
 /* 12-19 사용자 「1권 2권 이동할수 있는 메뉴는 못봤는데?」: 지도 · 골라서 하기 맨 위에 권 고르기 두 칸(지금 보는 권 = 연두) · 누르면 그 권의 장만. 처음엔 지금 배우는 권(홈 문장의 권) */
-const VNAME={1:'기초',2:'한 걸음 더',3:'시편'};
+const VNAME={1:'기초',2:'한 걸음 더',3:'시편',4:'광고'};
 const vols=()=>[...new Set(CH.map(c=>c.vol))];
 /* 12-22 특별 권: 번호 대신 이름(탭 「특별 권」 · 장 이름표 · 홈 표 「시편」) · 출처 한 줄(지도 · 골라서 하기 · 권 첫머리 끝) */
-const VB0={3:'특별 권'},VS0={3:'시편'},VSRC={3:'본문: Japanese Freedom Bible(eBible.org · 공개 영역)'};
+const VB0={3:'특별 권',4:'특별 권'},VS0={3:'시편'},VSRC={3:'본문: Japanese Freedom Bible(eBible.org · 공개 영역)'};
 function vB(v){return VB0[v]||v+'권'}
 function vS(v){return VS0[v]||v+'권'}
 LIVE.volKind=k=>{const c=chOf(k);return c&&VSRC[c.vol]?c.vol:0};   /* 따로 노는 권(시편)이면 그 권 번호 · 1권 · 2권은 0(서로 섞어 써 왔음) — 틀린 보기 고르기(g_answer) */
@@ -1451,7 +1452,7 @@ const hanjaOn=()=>(Q.get('hanja')==='1'||LIVE.HANJA_ON===true)&&Q.get('nohanja')
 function volTabs(id,before,v,draw){let el=$(id);
  if(!el){el=document.createElement('div');el.id=id;el.className='volTabs'+(vols().length>2?' v3':'');el.setAttribute('role','tablist');before.parentNode.insertBefore(el,before);
   el.onclick=e=>{if(e.target.closest('[data-hanja]')){location.href='../../hanja/live/index.html?from=live';return}const b=e.target.closest('[data-vol]');if(b)draw(+b.dataset.vol)}}
- const vs=vols(),hj=hanjaOn();el.hidden=vs.length<2&&!hj;el.classList.toggle('hj',hj);
+ const vs=id==='pkVol'?vols().concat(4):vols(),hj=hanjaOn();el.hidden=vs.length<2&&!hj;el.classList.toggle('hj',hj);
  el.innerHTML=vs.map(x=>'<button type="button" role="tab" data-vol="'+x+'" aria-selected="'+(x===v)+'" class="'+(x===v?'on':'')+'"><b>'+vB(x)+'</b>'+(vols().length>2?'<small>':' · ')+esc(VNAME[x]||'')+(vols().length>2?'</small>':'')+'</button>').join('')+(hj?'<button type="button" class="vtHj" data-hanja="1" aria-label="특별 권 · 천자문 · 한자 1·2권 2,478자 · 천자문 화면으로 가요"><span><b>특별 권 · 천자문</b><small>한자 1·2권 · 2,478자</small></span><i aria-hidden="true">›</i></button>':'')}
 function mapOpen(v){const cur=nextNode(),ci=cur?CH.indexOf(cur.c):CH.length;v=typeof v==="number"?v:curVol();
  volTabs('mapVol',$('mapList'),v,mapOpen);
@@ -1467,6 +1468,7 @@ let PICK1=null,PLEAD=false,PKEY=null,RLAST=null;
 const needLearn=k=>!passed(k)&&!R.learned(k)&&!(ST.met||{})[k];
 const markOf=k=>passed(k)?(R.spoken(k)?'full':'half'):'todo';   // ● 말함까지 · ◐ 들림 · ○ 아직(지도 칸과 같은 그림)
 function pickOpen(v){homeStop();$('map').hidden=true;v=typeof v==='number'?v:curVol();
+ if(v===4){volTabs('pkVol',$('pkBody'),4,pickOpen);$('pkRand').hidden=true;LIVE.ad.list($('pkBody'),$('pkN'));show('pick');return}
  {const ks=ORDER.filter(k=>{const c=chOf(k),sv=c&&VSRC[c.vol]?c.vol:0;return VSRC[v]?sv===v:!sv});$('pkN').textContent='익힌 말 '+ks.filter(passed).length+'/'+ks.length}   /* 12-22 시편 검수 🟢: 특별 권은 그 권만 셈 · 1·2권 탭은 전처럼 1·2권 합 */
  volTabs('pkVol',$('pkBody'),v,pickOpen);
  $('pkRand').hidden=!ORDER.some(R.learned)||onb();
@@ -1496,7 +1498,7 @@ function pickGo(w){const k=PKEY;if(!k)return;PLEAD=w!=='all'&&needLearn(k);{cons
 /* 같은 레벨 무작위(덤): 지금 장까지(지도의 다음 칸이 있는 장 · 다 깼으면 전부)의 말 중 무작위 · 바로 앞에 고른 말은 빼고 */
 function pickRand(){const cur=nextNode(),ci=cur?CH.indexOf(cur.c):CH.length-1,pool=CH.slice(0,ci+1).flatMap(c=>c.ks),a=pool.length>1?pool.filter(k=>k!==RLAST):pool;
  const k=a[Math.floor(Math.random()*a.length)];RLAST=k;pickSheet(k,'무작위로 골랐어요 · 1~'+(ci+1)+'장 말 중에서')}
-LIVE.pick={open:pickOpen,sheet:pickSheet,go:pickGo,rand:pickRand};
+LIVE._ad={show,cue,sleep};LIVE.pick={open:pickOpen,sheet:pickSheet,go:pickGo,rand:pickRand};
 
 // ── 홈 ───────────────────────────────────────────────────────────
 //  12-19 시안 B: 주인공 = 오늘 배울 주고받기(상대 말풍선 → 내 대답 덩어리 줄 · 누르면 원어민 소리와 보라 테 · 물결 없음) · 나머지는 ≡ 판(#hSheet)
@@ -1787,8 +1789,8 @@ LIVE.boot=async function(){
  addEventListener('resize',()=>{if($('home').classList.contains('on'))fitHero()});
  try{const [Cs,J,X]=await Promise.all([Promise.all(BUNDLES.map(b=>getJ(b.curri))),LIVE.dat(),LIVE.extra(),LIVE.bcLoad&&LIVE.bcLoad()]);   /* 12-22 bcLoad = 쌓기 곡 박 자료(시간 · 앞 글 · 못 받아도 그대로) */EX=X||{};
   const scs=Cs.flatMap((C,i)=>C.scenes.map(s=>Object.assign({vol:BUNDLES[i].vol},s)));   /* 1권 장면 뒤에 2권 장면(자료 순서 그대로) */
-  SCN=scs.sort((a,b)=>a.vol-b.vol||(TRAVEL.indexOf(a.id)+99)%99-(TRAVEL.indexOf(b.id)+99)%99);{const i=SCN.findIndex(s=>s.id===Q.get('scene'));if(i>0)SCN=SCN.slice(i).concat(SCN.slice(0,i))}
-  ITEMS=Object.assign({},...Cs.map(C=>C.items));ROLE=Object.assign({},...Cs.map(C=>C.roles||{}));ORDER=SCN.flatMap(s=>s.ks);for(const k of ORDER)TXT[k]=J[k];
+  ADS=scs.filter(s=>s.vol===4);SCN=scs.filter(s=>s.vol!==4).sort((a,b)=>a.vol-b.vol||(TRAVEL.indexOf(a.id)+99)%99-(TRAVEL.indexOf(b.id)+99)%99);{const i=SCN.findIndex(s=>s.id===Q.get('scene'));if(i>0)SCN=SCN.slice(i).concat(SCN.slice(0,i))}
+  ITEMS=Object.assign({},...Cs.map(C=>C.items));ROLE=Object.assign({},...Cs.map(C=>C.roles||{}));ORDER=SCN.flatMap(s=>s.ks);for(const k of ORDER.concat(ADS.flatMap(s=>s.ks)))TXT[k]=J[k];LIVE.adCh=Cs[3].ad;
   VOICE.init();buildMap();if(ST.lvSeen==null){ST.lvSeen=R.level();ST.lvSnap=rankSnap();save()}}   /* 옛 기록: 지금 점으로 센 레벨을 조용히 넣음(레벨업 화면 안 띄움 · §6) */
  catch(e){if(LEAVING)return;console.error(e);$('hChap').textContent='자료를 못 받았어요. 다시 열어 주세요.';show('home');
   if(onb()){$('hHero').hidden=true;$('hFirst').hidden=true;$('hFLinks').hidden=true;$('hNote').hidden=true;$('hEnd').hidden=true;$('hGo').hidden=false;$('hGo').classList.add('plan');$('hGo').innerHTML='<span class="hGoT">인터넷이 끊겼어요</span><small class="hGoS">다시 받기</small>';$('hGo').onclick=()=>location.reload()}   /* 12-22 R11 */

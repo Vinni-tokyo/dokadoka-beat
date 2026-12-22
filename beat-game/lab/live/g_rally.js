@@ -91,8 +91,8 @@ const bedSrc=(D,g)=>g==='drill'||g==='drilltech'?'../drill/'+(D.files[g==='drill
 //  박 자료 = lab/drill/bc_all.json keys['<열쇠>_bc'](작곡 담당 make_bc.py) · 칸 = 듣기(L · 원어민 소리 · 보라) ↔ 말하기(S · 같은 길이 반주만 · 연두) · 칸마다 그 단계에 소리 나는 덩어리만(ck) · 탭 = L 은 hd · S 는 c
 //  곡은 자르지 않고 그대로 한 번에(마디 = 칸 · p = 곡 시각) → 이어 붙인 소리를 따로 만들지 않음(direct · 메모리)
 const BCQ=Q.get('bc');let BCP=null;
-const bcAll=()=>BCP||(BCP=Promise.all(['../drill/bc_all.json','../drill/ps_bc.json'].map((u,i)=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.keys||{}).catch(()=>{if(!i)BCP=null;return {}}))).then(a=>Object.assign({},...a)));   /* 12-22 특별 권 · 시편 = 소리 담당 ps_bc.json(같은 꼴 · 열쇠 ps-0N-0M_bc · 반주 하나 hymn) 을 덧붙임 */
-const bcOff=key=>!/^ps-/.test(key)&&(BCQ==='0'||LIVE.drillKeys||BEDQ==='old'||(BEDQ==='s5b'||BEDQ==='s5btech')&&BEDK[key]||['a','old'].includes(Q.get('ui')));   /* 시편(ps-)은 쌓기 곡뿐(옛 대화 곡 · 연습 곡 없음) → 늘 켬 */
+const bcAll=()=>BCP||(BCP=Promise.all(['../drill/bc_all.json','../drill/ps_bc.json','../drill/ad_bc.json'].map((u,i)=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.keys||{}).catch(()=>{if(!i)BCP=null;return {}}))).then(a=>Object.assign({},...a)));   /* 12-22 특별 권 · 시편 = 소리 담당 ps_bc.json(같은 꼴 · 열쇠 ps-0N-0M_bc · 반주 하나 hymn) 을 덧붙임 */
+const bcOff=key=>!/^(ps|ad)-/.test(key)&&(BCQ==='0'||LIVE.drillKeys||BEDQ==='old'||(BEDQ==='s5b'||BEDQ==='s5btech')&&BEDK[key]||['a','old'].includes(Q.get('ui')));   /* 시편(ps-)은 쌓기 곡뿐(옛 대화 곡 · 연습 곡 없음) → 늘 켬 */
 const bcOk=D=>D&&D.mode==='backchain'&&Array.isArray(D.cells)&&D.cells.length&&D.files&&D.files.basshouse?D:null;
 const bcKey=async key=>bcOff(key)?null:bcOk((await bcAll())[key+'_bc']);
 // 12-22 ⑦ · ① core 가 바로 읽는 값(홈 · 지도 · 고르기 시간 · 간지 글): LIVE.boot 가 bcLoad 를 기다림
@@ -106,7 +106,7 @@ const bcCut=D=>{if(!/^ps-/.test(D.pair||'')||!(D.dur>=150)||Q.get('bcfull')==='1
 LIVE.rallySec=k=>{const D=bcSync(k);if(!D)return 0;const K=bcCut(D);return Math.round(((K?K.end-K.off:D.dur)+10)/10)*10};   /* 곡 길이 + 따라 쳐 보기 · 넘김 약 10초 */
 LIVE.rallyRun=k=>!!bcSync(k)&&!['d','flow'].includes(Q.get('ui'));
 function bcPlan(D,g){const B=D.beat_s,BAR=8*B,bars=[];let taps=0,reps=0,mic=0;const ns=Math.max(...D.cells.map(c=>c.stage)),K=bcCut(D),O=K?K.off:0;
- const full=w=>{const c=D.cells.filter(x=>x.who===w).sort((a,b)=>b.stage-a.stage)[0];return {speaker:w==='A'?'partner':'me',chunk_slots:c.hd,len:c.vend_ms/1000,cells:c.hd}};
+ const full=w=>{const c=D.cells.filter(x=>x.who===(D.text.A?w:'B')).sort((a,b)=>b.stage-a.stage)[0];return {speaker:w==='A'?'partner':'me',chunk_slots:c.hd,len:c.vend_ms/1000,cells:c.hd}};
  bars.push({kind:'listen',who:'in',blk:0,src:O,p:0,vend:0,len:(K?D.cells[K.i0].t0:D.cells[0].t0)-O});
  D.cells.forEach((c,i)=>{if(K&&(i<K.i0||i>K.i1))return;const L=c.kind==='L',hs=c.ck.map(k=>k[1]);
   if(c.kind==='R'){bars.push({kind:'listen',who:'rest',rest:true,swap:c.rest!=='breath',blk:0,src:c.t0,p:c.t0-O,len:c.bars*D.bar_s,vend:0,cell:i});return}   /* swap = 역할 바꿈 1마디 · breath = 긴 말하기 칸 뒤 반 마디(띠는 다음 칸 글) */   /* 12-22 ⑨ 쉼 칸(음악만 · 역할 바꿈) */

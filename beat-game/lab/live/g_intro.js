@@ -15,12 +15,12 @@ L.intro3=async function intro3(stage,o){
  const SP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
  let B;try{B=await Promise.all(['pa','me'].map(async side=>{const sb=await load(s[side].audio);return {sent:sb,ch:await Promise.all(s[side].chunks.map(c=>load(c.audio).catch(()=>sb)))}}))}catch(e){if(stage.aborted)return;throw e}
  if(stage.aborted)return;
- const buf={pa:B[0],me:B[1]},heard={pa:false,me:false},ckHeard={pa:s.pa.chunks.map(()=>false),me:s.me.chunks.map(()=>false)};
+ const buf={pa:B[0],me:B[1]},heard={pa:false,me:false},ckHeard={pa:o.single?[]:s.pa.chunks.map(()=>false),me:s.me.chunks.map(()=>false)};
  const root=document.createElement('div');root.className='in3';stage.win.append(root);
- const foot=stage.foot,who=L.roleName?L.roleName(key):whoOf(key),nCk=s.pa.chunks.length+s.me.chunks.length;let page=0,tok=0,t0=0,veil=gate,raf=0,tapped=false,done;const fin=new Promise(r=>done=r);
+ const foot=stage.foot,who=L.roleName?L.roleName(key):whoOf(key),nCk=(o.single?0:s.pa.chunks.length)+s.me.chunks.length;let page=o.single?1:0,tok=0,t0=0,veil=gate,raf=0,tapped=false,done;const fin=new Promise(r=>done=r);
  const fresh=()=>performance.now()-t0>400;                                       /* 0.4초 막이 */
  /* 12-22 onboard R4: 진행 표시는 위 막대 + 쪽 점 셋(「장소 · n/3」 글 뺌) · 첫 소리 화면에만 「소리가 안 들려요?」(소리 시작 1.5초 뒤) */
- const pDots=()=>'<span class="i3Dots" aria-label="'+(page+1)+'/3쪽">'+[0,1,2].map(j=>'<i class="'+(j===page?'on':j<page?'done':'')+'"></i>').join('')+'</span>';
+ const pDots=()=>o.single&&nCk<2?'':'<span class="i3Dots" aria-label="'+(o.single?page+'/2':(page+1)+'/3')+'쪽">'+(o.single?[1,2]:[0,1,2]).map(j=>'<i class="'+(j===page?'on':j<page?'done':'')+'"></i>').join('')+'</span>';
  const IC=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
  const sndHelp=()=>{if(!L.sheet)return;L.sheet({title:'소리가 안 들리면',rows:[{ic:IC('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/>'),b:'무음 · 진동 모드 끄기',s:'아이폰은 옆 스위치'},{ic:IC('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/>'),b:'소리 크게',s:'폰 옆 소리 단추'}],go:{id:'again',label:'다시 들어 보기'}}).then(v=>{if(v==='again'&&!stage.aborted&&page===0){ctx();play()}})};
  /* 덩어리마다 문장 소리 안 자리(덩어리 클립 길이 비율로 나눔 · 소리 나는 덩어리 · 파형 진행에 씀) */
@@ -31,10 +31,10 @@ L.intro3=async function intro3(stage,o){
  /* ── ①② 쪽 배치(B안) — 글자 자리를 바꿀 땐 이 함수 · fitOne 과 live.css 「①② 쪽 배치」 묶음만 ── */
  function onePage(side){const p=s[side],tx=chunkTexts(p),kc=L.koChunks(key,side),pa=side==='pa';
   root.className='in3 one '+(pa?'ask':'me')+(pa&&veil?' veil':'');
-  root.innerHTML='<div class="i3Hd"><b class="i3Tag">'+(pa?'<i class="i3No">1</i>'+esc(L.tag&&L.tag(key,'pa')||iGa(who)+' 묻는 말'):'<i class="i3No">2</i>'+esc(L.tag&&L.tag(key,'meW')||'내가 할 대답'))+'</b>'+pDots()+'</div>'
+  root.innerHTML='<div class="i3Hd"><b class="i3Tag">'+(pa?'<i class="i3No">1</i>'+esc(L.tag&&L.tag(key,'pa')||iGa(who)+' 묻는 말'):'<i class="i3No">'+(o.single?1:2)+'</i>'+esc(L.tag&&L.tag(key,'meW')||'내가 할 대답'))+'</b>'+pDots()+'</div>'
    +'<div class="i3Mid">'+p.chunks.map((c,i)=>'<div class="i3Ck" data-i="'+i+'"><div class="r">'+esc(c.sound||'')+'</div><div class="j jp" lang="ja">'+esc(tx[i])+'</div>'+bars(side,i,22)+'<div class="k">'+esc(kc[i]||'')+'</div></div>').join('')+'</div>';
   foot.className='i3Foot '+(pa?'ask':'me');
-  foot.innerHTML=(pa&&L.seen&&!L.seen('sndHelp')?'<button type="button" class="i3Help" data-a="help" hidden><u>소리가 안 들려요?</u></button>':'')+'<div class="i3Ctl"><button type="button" class="i3Nav" data-a="back"'+(pa?' disabled':'')+'><span>‹ 뒤로</span></button><button type="button" class="i3Play" data-a="play" aria-label="'+(pa&&veil?'눌러서 듣기':'다시 듣기')+'">'+SP+'</button><button type="button" class="i3Nav i3Next'+(heard[side]?' ready':'')+'" data-a="next"'+(heard[side]?'':' disabled')+'><span>다음 ›</span></button></div>';
+  foot.innerHTML=(pa&&L.seen&&!L.seen('sndHelp')?'<button type="button" class="i3Help" data-a="help" hidden><u>소리가 안 들려요?</u></button>':'')+'<div class="i3Ctl"><button type="button" class="i3Nav" data-a="back"'+(pa||o.single?' disabled style="visibility:hidden"':'')+'><span>‹ 뒤로</span></button><button type="button" class="i3Play" data-a="play" aria-label="'+(pa&&veil?'눌러서 듣기':'다시 듣기')+'">'+SP+'</button><button type="button" class="i3Nav i3Next'+(heard[side]?' ready':'')+'" data-a="next"'+(heard[side]?'':' disabled')+'><span>다음 ›</span></button></div>';
   fitOne()}
  /* ①② 글 맞춤: 덩어리마다 폭에 맞춰 줄임(최대 → 26) · 그래도 위아래가 넘치면 최대 크기 · 짝 사이를 한 단씩 줄임 */
  function fitOne(){const M=root.querySelector('.i3Mid'),js=[...M.querySelectorAll('.j')];let cap=parseFloat(getComputedStyle(root).getPropertyValue('--i3jMax'))||64,g=0;
@@ -42,10 +42,10 @@ L.intro3=async function intro3(stage,o){
   fit();while(M.scrollHeight>M.clientHeight+1&&cap>26){cap-=2;if(g<3)M.style.gap=(parseFloat(getComputedStyle(M).rowGap)*.8)+'px',g++;fit()}}
  /* ── ③ 쪽 배치(A안) ── */
  function chunkPage(){root.className='in3 ck3';foot.className='i3Foot ck';
-  const bub=side=>{const p=s[side],tx=chunkTexts(p),kc=L.koChunks(key,side);const hint=side==='pa'&&!tapped;return '<div class="i3Bub '+(side==='pa'?'v':'m')+'"><div class="lb"><span>'+(side==='pa'?esc(L.tag&&L.tag(key,'paS')||'묻는 말')+(L.tag&&L.tag(key,'paS')&&L.tag(key,'paS')!=='묻는 말'?'':' · '+esc(who)):esc(L.tag&&L.tag(key,'me')||'내 대답'))+'</span>'+(hint?'<em class="i3Hint">눌러 들어 보세요 ▾</em>':'')+'</div>'
+  const bub=side=>{const p=s[side],tx=chunkTexts(p),kc=L.koChunks(key,side);const hint=side===(o.single?'me':'pa')&&!tapped;return '<div class="i3Bub '+(side==='pa'?'v':'m')+'"><div class="lb"><span>'+(side==='pa'?esc(L.tag&&L.tag(key,'paS')||'묻는 말')+(L.tag&&L.tag(key,'paS')&&L.tag(key,'paS')!=='묻는 말'?'':' · '+esc(who)):esc(L.tag&&L.tag(key,'me')||'내 대답'))+'</span>'+(hint?'<em class="i3Hint">눌러 들어 보세요 ▾</em>':'')+'</div>'
    +p.chunks.map((c,i)=>'<button type="button" class="i3C'+(hint&&!i?' hint':'')+'" data-s="'+side+'" data-i="'+i+'"><span class="hd'+(ckHeard[side][i]?' on':'')+'" aria-hidden="true">'+(ckHeard[side][i]?'✓':'')+'</span><b class="j jp" lang="ja">'+esc(tx[i])+'</b><span class="pb"><b></b></span><small class="r">'+esc(c.sound||'')+'</small><span class="k">'+esc(kc[i]||'')+'</span></button>').join('')+'</div>'};
-  root.innerHTML='<div class="i3Hd3"><b><i class="i3No">3</i>덩어리로 듣기</b>'+pDots()+'</div><div class="i3Sub"><span>누르면 그 소리</span><span class="dots"></span></div>'
-   +'<div class="i3Mid3">'+bub('pa')+bub('me')+'</div>';
+  root.innerHTML='<div class="i3Hd3"><b><i class="i3No">'+(o.single?2:3)+'</i>덩어리로 듣기</b>'+pDots()+'</div><div class="i3Sub"><span>누르면 그 소리</span><span class="dots"></span></div>'
+   +'<div class="i3Mid3">'+(o.single?'':bub('pa'))+bub('me')+'</div>';
   foot.innerHTML='<div class="i3Btm"><button type="button" class="i3Back" data-a="back" aria-label="뒤로">‹</button><button type="button" class="btnMain i3Go" data-a="go">'+GO+'</button></div>';
   dots();fitCk()}
  const dots=()=>{const d=root.querySelector('.i3Sub .dots');if(!d)return;const n=ckHeard.pa.concat(ckHeard.me).filter(x=>x).length;
@@ -82,11 +82,11 @@ L.intro3=async function intro3(stage,o){
   if(t.classList.contains('i3C'))return playCk(t);
   if(a==='play'){if(veil){ctx();LAT.fix()}play()}
   else if(a==='help')sndHelp();
-  else if(a==='next'&&page<2){if(page===0&&L.seen)L.seen('sndHelp',true);setPage(page+1)}
-  else if(a==='back'&&page>0)setPage(page-1);
+  else if(a==='next'&&page<2){if(page===0&&L.seen)L.seen('sndHelp',true);if(o.single&&nCk<2)return done('go');setPage(page+1)}
+  else if(a==='back'&&page>(o.single?1:0))setPage(page-1);
   else if(a==='go'&&page===2){if(ckHeard.pa.concat(ckHeard.me).every(x=>x))done('go');else nudge()}};
  root.addEventListener('click',click);foot.addEventListener('click',click);
- setPage(0);
+ setPage(page);
  const r=await Promise.race([fin,stage.wait(86400).then(()=>'x')]);   /* 닫으면(✕) stage.wait 가 깨어남 */
  tok++;cancelAnimationFrame(raf);foot.removeEventListener('click',click);foot.className='';
  if(r!=='go'||stage.aborted)return;L.seen('intro',true);return {ok:true,first:[],taps:0,reps:0}}

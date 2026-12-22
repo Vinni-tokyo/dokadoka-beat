@@ -1,0 +1,31 @@
+/* 광고 권 · 색: 연두 = 나(누를 곳 · 다음 할 일) · 보라 = 영상 속 말 */
+.adHero{flex:none;text-align:left;border-radius:20px;background:var(--sf);border:2px solid var(--me);padding:16px 18px;display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
+.adHero small{font-size:14px;color:var(--sub);font-weight:600}.adHero b{font-size:24px;font-weight:800;line-height:1.25;word-break:keep-all}
+.adHero em{font-style:normal;align-self:stretch;margin-top:8px;height:52px;border-radius:26px;background:var(--me);color:var(--ink);font-weight:800;font-size:18px;display:grid;place-items:center}
+.adRow{flex:none;min-height:60px;display:flex;align-items:center;gap:12px;text-align:left;border-radius:14px;background:var(--sf);padding:8px 14px}
+.adRow>i{font-style:normal;flex:none;width:24px;text-align:center;font-weight:800;color:var(--sub);font-size:16px}
+.adRow span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.adRow b{font-size:17px;font-weight:700;word-break:keep-all}.adRow small{font-size:13px;color:var(--sub)}
+.adRow u{text-decoration:none;display:flex;gap:5px;color:var(--me);font-weight:800;font-size:18px}.adRow s{width:9px;height:9px;border-radius:50%;border:2px solid var(--sub);text-decoration:none}.adRow s.on{background:var(--me);border-color:var(--me)}
+#adc,#adv{padding-left:18px;padding-right:18px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#adc .bkT,.avT{font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#acBody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0 10px}
+.acHd{font-size:20px;font-weight:800;line-height:1.3;word-break:keep-all;text-align:center;padding:4px 0 6px}
+.acR{flex:none;display:flex;gap:12px;align-items:flex-start;text-align:left;border-radius:16px;background:var(--sf);border:2px solid transparent;padding:12px 14px}
+.acR.now{border-color:var(--me)}
+.acR>i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;background:var(--sf2);color:var(--sub)}.acR.ok>i{background:var(--me);color:var(--ink)}
+.acR span{display:flex;flex-direction:column;gap:5px;min-width:0}.acR b{font-size:18px;font-weight:700;line-height:26px}.acR small{font-size:15px;line-height:1.35;color:var(--sub);word-break:keep-all}.acR small.on{color:var(--me)}
+.acRep{text-align:center;font-size:16px;font-weight:600;padding-top:6px}.acRep b{color:var(--me);font-size:20px}.acRep small{display:block;font-size:14px;color:var(--sub);margin-top:2px}
+small[data-k]{padding:5px 0}.acR small .jp{font-size:16px;line-height:1.35;color:var(--txt);margin-right:4px}.avF{display:grid;gap:8px;justify-items:center}
+#acRest{margin-top:2px}
+#avBox{flex:none;width:calc(100% + 36px);margin:0 -18px;aspect-ratio:16/9;min-height:200px;background:#000;display:grid;place-items:center}
+#avBox iframe{width:100%;height:100%;display:block;border:0}#avBox p{font-size:18px;font-weight:700;color:var(--sub)}
+#avLow{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding-top:12px}#avLow>button{margin-top:auto}#avLow .btnSub{height:52px}
+.avQ{font-size:20px;font-weight:700;text-align:center;line-height:1.4;padding:20px 0;word-break:keep-all}.avE{text-align:center;font-size:15px;color:var(--sub)}
+.avL{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:7px}
+.avS{flex:none;position:relative;border-radius:14px;border:2px solid var(--line);background:var(--sf);padding:7px 12px;display:grid;gap:1px;opacity:.62}
+.avS b{font-size:17px;font-weight:700;line-height:1.3}.avS span{font-size:13px;color:var(--sub)}.avS em{font-style:normal;font-size:15px;font-weight:600}.avS i{font-style:normal;font-size:13px;font-weight:700;color:var(--sub);position:absolute;right:12px;bottom:8px}
+.avS.was{opacity:.85}.avS.on{opacity:1;border-color:var(--voice);background:#9d8cff33}.avS.on i{color:var(--voice)}
+.rl.solo .rlAv.pa,.rl.solo .rlLink{visibility:hidden}
+@media (max-height:700px){#avLow{gap:6px;padding-top:8px}.avL{gap:5px}.avS{padding:4px 12px}.avS b{font-size:16px}#avLow .btnMain{height:52px}.acR{padding:9px 14px}.adHero{padding:12px 16px}}
+/* 작은 폰: 말해요 화면에서 「건너뛰기」 가 창 아래로 잘리던 것 */
+@media (max-height:700px){.wd .wdRec{gap:4px}.wd .wdRec .wdMicB{width:62px;height:62px}.wd .wdRec .wdPair button{height:38px}.wd .wdRec .wdSlot{height:38px;min-height:0}}

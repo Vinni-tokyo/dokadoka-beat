@@ -27,7 +27,7 @@ const L=window.LIVE,esc=L.esc,here=((document.currentScript&&document.currentScr
 {const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_role.css?v=11';document.head.append(k)}
 if(![...document.querySelectorAll('link')].some(l=>/g_words\.css/.test(l.href))){const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_words.css?v=9';document.head.append(k)}   /* 녹음 화면 꼴(.wdMicB …)은 낱말 익히기 것을 그대로 */
 const asrReady=new Promise(r=>{if(L.asr)return r();const s=document.createElement('script');s.src=here+'asr.js?v=23';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
-const avReady=new Promise(r=>{if(window.Avatar)return r();const s=document.createElement('script');s.src=here+'avatar.js?v=1';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});   /* 12-21 역할 아바타(그림 담당 · Avatar.svg/prop/lookOf) */
+const avReady=new Promise(r=>{if(window.Avatar)return r();const s=document.createElement('script');s.src=here+'avatar.js?v=2';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});   /* 12-21 역할 아바타(그림 담당 · Avatar.svg/prop/lookOf) */
 const PLAY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.8v12.4L16 10z" fill="currentColor"/></svg>';
 const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const SPK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
@@ -84,8 +84,9 @@ L.reg('role',{async run(stage,o){
 
  // ── 무대(시안 A · role_avatar §3): 왼쪽 상대(원어민) · 오른쪽 나. 말하는 쪽 1.0 · 듣는 쪽 .75 + 흐림 · 입 = 소리 봉투(10ms 칸 > .25 → 열림 · 바뀜은 80ms 유지) ──
  const avE={};for(const w of ['pa','me']){const el=root.querySelector('.rlAv.'+w);avE[w]={el,sv:el.querySelector('.rlSv'),bd:el.querySelector('.rlBd'),nm:el.querySelector('.rlNm'),ch:el.querySelector('.rlCh'),sb:[...el.querySelectorAll('.rlSb i')],k:''}}
- const svgOf=(w,look,m,prop)=>AVL?AVL.svg(w==='pa'?'you':'me',look||'일상',m,{prop:prop!==false&&!!look}):'';
- const avLook=(w,look)=>{const a=avE[w],k=look||'-';if(a.k===k)return;a.k=k;a.sv.innerHTML=['shut','open','smile'].map(m=>'<b data-m="'+m+'">'+svgOf(w,look,m)+'</b>').join('')};
+ let adA=o.ad?o.ad[0]:null;const faceOf=w=>{const x=adA&&X[adA.r]||{},v=(w==='pa')!==(!!adA&&adA.line==='pa')?x.youFace:x.meFace,b=w==='pa'?'you':'me';return v?b+'_'+v:b};
+ const svgOf=(w,look,m,prop)=>AVL?AVL.svg(faceOf(w),look||'일상',m,{prop:prop!==false&&!!look}):'';
+ const avLook=(w,look)=>{const a=avE[w],k=faceOf(w)+(look||'-');if(a.k===k)return;a.k=k;a.sv.innerHTML=['shut','open','smile'].map(m=>'<b data-m="'+m+'">'+svgOf(w,look,m)+'</b>').join('')};
  const chipH=(c,t,ic)=>t?'<span class="rlChip '+c+'">'+(ic||'')+'<span>'+t+'</span></span>':'';
  /* 한 쪽 꼴: o = {look, cls:'talk'|'turn'|'rec'|'idle'|'', col:'v'|'m', nm:html, ch:html, bd:'mic'|'spk'|''} */
  function avSet(w,o){const a=avE[w];if('look' in o)avLook(w,o.look);
@@ -335,7 +336,7 @@ L.reg('role',{async run(stage,o){
   const row={n,step,line,key:x.key,spoke:false,tries:0,asr:null,ms:0,quiet:0,cut:false,help:false,skip:false};const t0=performance.now();
   const ckI=CHK?giOf(mine):null;if(ckI)row.ck={of:ckI.gus.length,n:[],okAt:null};let cv=null,lastMk=null;   /* 12-21: 녹음마다 말한 구문 수 · 처음 다 맞은 녹음 번호 */
   /* 말 판: base 'pre'(상대가 말함) | 'turn'(내 차례 · 상대 .38) | 'answer'(맞대 보기) · otOn = 상대 소리가 나는 중 */
-  let base='pre',otOn=false,replied=false,ans=null;
+  let base='pre',otOn=false,replied=!!opt.solo,ans=null;
   const HEAR_ME='<button type="button" class="rlHear me" data-h="me">'+SPK+'들어 보기</button>';   /* 「🔊 다시」(상대 줄)는 상대 아바타 · 상대 말풍선 누름으로 */
   const slotH=x=>'<div class="rlSlot">'+x.ck.map(c=>'<i style="width:'+Math.max(18,[...c].length*12)+'px"></i>').join('')+'</div>';
   const meIdle=()=>bub('me','idle','<div class="q">· · ·</div>');
@@ -478,6 +479,9 @@ L.reg('role',{async run(stage,o){
  try{
   stage.line&&stage.line('');
   let n=0;
+  if(o.ad){stp.style.display='none';await micGet();if(stage.aborted)return;root.classList.toggle('nomic',!mic);let t=0;
+   for(const a of o.ad){adA=a;const x=t?await lineData(a.r):D;root.classList.toggle('solo',!!a.solo);if(!await bar(n++,x,'mean',a.line,{solo:a.solo,next:t===o.ad.length-1?'다 했어요 ›':'다음 ›'}))return;t++;o.onBar(a,rows[rows.length-1])}
+   return {ok:true,first:[],reps:heard+rows.filter(r=>r.spoke).length,heard,said:rows.filter(r=>r.spoke).length,rows}}   /* 광고 권: 우리 목소리 상대 → 내 차례(뜻 보고) · solo = 받아 주는 말이 자료에 없음 */
   const both=!!o.pk;   /* 지난 말이 밀린 말 · 틀린 말(core singPlan pk)이면 뜻 보고 한 번 → 기억해서 */
   if(P){const c2=role2(P,o.pk==='miss'?'지난 말 먼저 · 아까 틀린 말':'지난 말 먼저',both?'both':'free',true);if(!await card(c2.html+await micQ(),c2.anim))return;await micGet();if(stage.aborted)return;await pilot();if(stage.aborted)return;
    if(both&&!await bar(n++,P,'mean','me',{past:true,next:'다음 · 기억해서 ›'}))return;

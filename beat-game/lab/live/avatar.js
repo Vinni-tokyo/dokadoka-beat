@@ -12,7 +12,8 @@
 const SK='#f1c8a2',SK2='#d9a982',EYE='#1d1b22',MO='#5a2e2a';
 const PERSON={
  me:{hair:'fringe',hc:'#6a4529',shirt:'#4f6488'},   /* 밤색 앞머리 · 남청 옷 */
- you:{hair:'bob',hc:'#3a3431',shirt:'#7a6656'}       /* 검은 단발(바탕과 구분되게 살짝 밝힘) · 갈색 옷 */
+ you:{hair:'bob',hc:'#3a3431',shirt:'#7a6656'},
+ me_m:{hair:'fringe',hc:'#6a4529',shirt:'#4f6488'},me_f:{hair:'bob',hc:'#6a4529',shirt:'#4f6488'},you_m:{hair:'fringe',hc:'#3a3431',shirt:'#7a6656'},you_f:{hair:'bob',hc:'#3a3431',shirt:'#7a6656'}       /* 검은 단발(바탕과 구분되게 살짝 밝힘) · 갈색 옷 */
 };
 const HAIR={
  fringe:c=>`<path d="M28 45 C25 25 40 17 52 18 C67 19 76 29 72 46 C70 38 66 33 60 31 C52 37 40 38 31 37 C29 39 28 42 28 45Z" fill="${c}"/>`,

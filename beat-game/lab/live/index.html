@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="live.css?v=5">
 <link rel="stylesheet" href="g_intro.css?v=2">
 <link rel="stylesheet" href="onb.css?v=6">
+<link rel="stylesheet" href="ad.css?v=1">
 <script src="../../pwa.js"></script></head><body>
 <div id="app">
 
@@ -169,6 +170,10 @@
   <button type="button" class="btnMain" id="fkGo"></button><button type="button" class="lnkB" id="fkHome">오늘은 여기까지</button>
  </section>
 
+ <!-- 광고 권: 영상 보기 · 장 화면 -->
+ <section id="adv" class="scr"><header class="gTop"><button class="pill" id="avX" type="button" aria-label="닫기">✕</button><b class="avT" id="avT"></b></header><div id="avBox"></div><div id="avLow"></div></section>
+ <section id="adc" class="scr"><header class="gTop"><button class="pill" id="acX" type="button" aria-label="광고 목록">‹</button><b class="bkT" id="acT"></b></header><div id="acBody"></div><button type="button" class="btnMain" id="acGo"></button><button type="button" class="lnkB" id="acRest">쉬기</button></section>
+
  <!-- 판: 진행 줄(닫기 + 진행 칸) · 무대 창 · (쓰는 판에서만) 창 밖 아래 줄 · 큰 단추 자리 -->
  <section id="play" class="scr">
   <header id="top"><button class="pill" id="xClose" type="button" aria-label="닫기">✕</button><span id="tProg" aria-hidden="true"></span><button type="button" id="tFeel" hidden>이어폰 박 맞추기 ›</button><span id="tScene" hidden></span></header>
@@ -208,13 +213,14 @@
 <script src="story.js?v=2"></script>
 <script src="story_n4.js"></script>
 <script src="story_ps.js?v=2"></script>
-<script src="core.js?v=36"></script>
-<script src="g_rally.js?v=83"></script>
+<script src="core.js?v=37"></script>
+<script src="g_rally.js?v=84"></script>
 <script src="g_answer.js?v=5"></script>
 <script src="g_sing.js?v=23"></script>
-<script src="g_role.js?v=27"></script>
-<script src="g_words.js?v=31"></script>
-<script src="g_intro.js?v=2"></script>
+<script src="g_role.js?v=28"></script>
+<script src="g_words.js?v=32"></script>
+<script src="g_intro.js?v=3"></script>
 <script src="result.js?v=27"></script>
+<script src="ad.js?v=1"></script>
 <script>LIVE.boot()</script>
 </body></html>
