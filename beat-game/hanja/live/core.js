@@ -180,6 +180,7 @@ HJ.boot=()=>{
  if(fl){const LIVE='lab/live/index.html',toLive=()=>{location.href=LIVE};
   for(const b of document.querySelectorAll('.toLive')){b.hidden=false;b.onclick=toLive}
   const back=()=>{const so=$('sheetOv');if(so&&!so.hidden){HJ.sheet(null);return 'done'}
+   if(HJ.auto&&HJ.auto.state){HJ.auto.close();return 'done'}   /* 자동 듣기 화면이 떠 있으면 그것만 닫음 */
    if(!$('ext').hidden){HJ.pick.close();return 'done'}
    if(HJ.cur==='home'||HJ.cur==='first'){toLive();return 'done'}
    if(HJ.cur==='play'||HJ.cur==='gate'){HJ.play.quit();return 'done'}

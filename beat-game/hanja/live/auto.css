@@ -1,0 +1,30 @@
+/* 한자 라이브 · 자동 듣기(auto.js 가 읽어 넣음) — 12-22 천자문 세션 개발 D
+   글꼴: 큰 한자 Hanja Kyo(--hjB) · 구 한자 Hanja Myeongjo(--hjS) · 글 Pretendard(--ff) · 도트 글꼴 없음 */
+#auto{position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--txt);font-family:var(--ff);display:flex;flex-direction:column;
+ padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);user-select:none;-webkit-user-select:none}
+#auto .aTop{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 8px;flex:none}
+#auto .aX{width:48px;height:48px;border-radius:50%;font-size:22px;color:var(--sub);display:grid;place-items:center}
+#auto .aJa{height:48px;padding:0 16px;border-radius:24px;background:var(--sf2);font-size:15px;font-weight:700;color:var(--sub);display:flex;align-items:center;gap:8px}
+#auto .aJa i{width:10px;height:10px;border-radius:50%;background:#5a5a70}
+#auto .aJa.on{color:var(--voice)}
+#auto .aJa.on i{background:var(--voice)}
+#auto .aMid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 16px}
+#auto .aK{font-family:var(--hjB);font-weight:600;font-size:min(55vw,34vh);line-height:1.08;transition:opacity .18s}
+#auto .aK.in{opacity:.25}
+#auto .aLine{display:flex;align-items:baseline;gap:12px;font-size:30px;font-weight:800;white-space:nowrap;min-height:44px}
+#auto .aLine .h.play{color:var(--me)}
+#auto .aLine .d{color:var(--dim);font-weight:400}
+#auto .aLine .j{color:var(--voice);display:inline-flex;flex-direction:column;align-items:center}
+#auto .aLine .j small{font-size:14px;font-weight:600;color:var(--sub);margin-top:-2px}
+#auto .aLine .j.play{color:#fff}
+#auto .aMeta{font-size:14px;font-weight:600;color:var(--dim);margin-top:4px}
+#auto .aGu{min-height:48px;text-align:center;font-size:16px;font-weight:600;color:var(--sub);opacity:0;transition:opacity .25s;padding:0 8px}
+#auto .aGu.on{opacity:1}
+#auto .aGu b{display:block;font-family:var(--hjS);font-size:20px;color:var(--txt);letter-spacing:.08em}
+#auto .aCtl{flex:none;display:flex;align-items:center;justify-content:center;gap:28px;padding:12px 0 28px}
+#auto .aCtl button{display:grid;place-items:center;border-radius:50%}
+#auto .aPrev,#auto .aNext{width:56px;height:56px;background:var(--sf2);color:var(--txt)}
+#auto .aPlay{width:84px;height:84px;background:var(--me);color:var(--ink)}
+#auto .aCtl svg{width:26px;height:26px}
+#auto .aPlay svg{width:34px;height:34px}
+@media (max-height:700px){#auto .aTop{height:52px}#auto .aLine{font-size:26px}#auto .aCtl{padding:6px 0 16px}#auto .aPlay{width:76px;height:76px}}
