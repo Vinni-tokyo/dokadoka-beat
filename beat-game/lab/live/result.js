@@ -86,7 +86,7 @@ function view(sum,ans){
   if(b.above)V.can=b.above.n}
  /* 3장 시범 첫날(검수 12-19 S5 #2): 「오늘 익힌 문장 0」 대신 오늘 연하게 찍힌 도장 수 「오늘 남긴 말 n」 · 0 이면 숫자 글 없음 · 0 에서 오르지 않음 */
  V.p3=!!(sum.key&&LIVE.pilot&&LIVE.pilot(sum.key,'calm'));   /* 3장 시범 */
- if(quiet&&!V.big.of&&V.p3){V.big={n:stamps.filter(s=>s.mark==='heard').length,of:0,lab:'오늘 남긴 말'};V.soft=true}
+ if(quiet&&!V.big.of&&V.p3){V.big={n:stamps.filter(s=>s.mark==='heard').length,of:0,lab:'오늘 익힌 말'};V.soft=true}
  // 「통했다」 여부는 판(g_sing)이 돌려준 ok 그대로(판 끝 글과 결과가 어긋나지 않게)
  if(!quiet){const gok=sum.singRes&&typeof sum.singRes.ok==='boolean'?sum.singRes.ok:null;
   const gw=sum.singRes&&sum.singRes.word;   /* 판 끝에 실제로 나온 글(있으면 그 글 그대로) */
