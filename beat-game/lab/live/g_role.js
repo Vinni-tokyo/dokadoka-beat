@@ -438,7 +438,7 @@ L.reg('role',{async run(stage,o){
   const ok=await press('시작 ›',()=>Math.max(t0+400,endAt+400));cardEl.removeEventListener('pointerdown',skip);cardFx=null;if(!ok||stage.aborted)return false;cardMs.push(Math.round(performance.now()-t0));
   root.classList.remove('card');cardEl.innerHTML='';lock('다음 ›');return true}
  const R0=D.pa.role,M0=D.me.role,scn=(L.sent(key).scene||{}).name||'';
- const startCard=()=>'<div class="ct">이어서 말하기'+(scn?' · '+esc(scn):'')+'</div><h1>오늘 대화, <em>둘 다</em> 말해 봐요</h1><div class="flow">'+pvH(key)
+ const startCard=()=>'<div class="ct">역할 대화'+(scn?' · '+esc(scn):'')+'</div><h1>오늘 대화, <em>둘 다</em> 말해 봐요</h1><div class="flow">'+pvH(key)
   +cbub('pa',esc(otName(R0))+chipV('pa',R0.ot),'<div class="j jp" lang="ja">'+ckH(D.pa)+'</div><div class="k">'+esc(D.pa.ko)+'</div>')
   +cbub('me',esc(meName(M0))+chipV('me',M0.me),'<div class="j jp" lang="ja">'+ckH(D.me)+'</div><div class="k">'+esc(D.me.ko)+'</div>')+'</div><p class="sm">듣고 따라 → 뜻 보고 → 기억해서</p>';
  const ch2=(c,t)=>'<span class="rlChip '+c+'">'+esc(t)+'</span>';
@@ -479,7 +479,7 @@ L.reg('role',{async run(stage,o){
    if(both&&!await bar(n++,P,'mean','me',{past:true,next:'다음 · 기억해서 ›'}))return;
    if(!await bar(n++,P,'free','me',{past:true,next:'다음 · 오늘 말 ›'}))return;
    if(!await card(startCard()))return}
-  else{if(!await card(startCard()))return;await micGet();if(stage.aborted)return;await pilot();if(stage.aborted)return}
+  else{const pk=LIVE._pickNow;LIVE._pickNow=false;if(!pk&&!await card(startCard()))return;await micGet();   /* 12-22 고르기 판 ▶(역할 대화) = 누르면 바로 시작: 시작 카드 없이 */if(stage.aborted)return;await pilot();if(stage.aborted)return}
   root.classList.toggle('nomic',!mic);
   /* 검수 v2 🔴1: 따라 = 내 줄 → 상대 줄. 역할 놀이 첫 마디(나 = pa 쪽)에서 내가 할 말이 가장 최근에 입에 넣은 말이 되게 */
   if(!await bar(n++,D,'echo','me',{sub:'따라 말하기 1/2',next:'다음 ›'}))return;

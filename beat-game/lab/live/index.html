@@ -9,7 +9,7 @@
      게임 담당은 core.js 맨 위 주석(게임 모듈 인터페이스)만 보면 됩니다. -->
 <link rel="stylesheet" href="live.css">
 <link rel="stylesheet" href="g_intro.css">
-<script src="../../pwa.js?v=2"></script></head><body>
+<script src="../../pwa.js"></script></head><body>
 <div id="app">
 
  <!-- 홈(12-19 시안 B · home_focus): 머리 한 줄(장 · 문장 점 · ≡) · 본문 = 주인공 카드 하나(상대 말풍선 → 내 대답 덩어리 줄) · 큰 단추 하나. 지도 · 골라서 하기 · 배운 말 · 기록 · 설정은 ≡ 판(#hSheet) -->
@@ -144,22 +144,23 @@
 
  <!-- 판 고르기 한 장(골라서 하기 · 지도 칸 · 무작위가 같이 씀) -->
  <div id="pkSheet" hidden><div class="qBox pkBox">
+  <div class="pkGrab" aria-hidden="true"></div><button type="button" class="pkX" id="pkClose" aria-label="닫기">✕</button>
   <small class="pkWhy" id="pkWhy"></small><b class="jp" lang="ja" id="pkJp"></b><span id="pkKo"></span>
-  <!-- 12-19 검수 Y5: 하루 막대 · 홈과 같은 단계 이름 · 시간(시간은 core pickSheet 가 채움) -->
-  <button type="button" class="sRow pkAll" data-w="all"><span>처음부터 다<small id="pkAllS">새 말 소개 → 낱말 익히기 → 박에 맞춰 익히기 → 본무대</small></span><i id="pkAllT">3분</i></button>
-  <button type="button" class="sRow" data-w="rally"><span>박에 맞춰 익히기만<small>노래에 맞춰 말하고 톡</small></span><i>1분</i></button>
-  <button type="button" class="sRow" data-w="main"><span>본무대만<small>글 없이 듣고 뜻 고르기</small></span><i>30초</i></button>
-  <button type="button" class="sRow" data-w="voice"><span>이어서 말하기만<small>소리 내어 대답하기</small></span><i id="pkVoT">1분 20초</i></button>
-  <button type="button" class="btnSub" id="pkClose">닫기</button></div></div>
+  <!-- 12-22 사용자 「이름이 직관적이지 않다 · 닫기를 누르면 시작될 것 같다」: 하는 일 이름 + 그림 + 줄마다 ▶(누르면 바로 시작) · 닫기 = 위 ✕ · 바깥 누름 -->
+  <small class="pkAsk">무엇을 할까요? 누르면 바로 시작해요</small>
+  <button type="button" class="pkGo pkAll" data-w="all"><u class="pkIc" data-ic="all"></u><span>전부 차례대로<small class="pkPath" id="pkAllS"></small></span><em><b>▶</b><i id="pkAllT">3분</i></em></button>
+  <button type="button" class="pkGo" data-w="rally"><u class="pkIc" data-ic="rally"></u><span>리듬 따라 말하기<small>노래 위에서 끝말부터 하나씩 붙여 말해요</small></span><em><b>▶</b><i>1분</i></em></button>
+  <button type="button" class="pkGo" data-w="main"><u class="pkIc" data-ic="main"></u><span>듣고 뜻 맞히기<small>글 없이 듣고 무슨 뜻인지 골라요</small></span><em><b>▶</b><i>30초</i></em></button>
+  <button type="button" class="pkGo" data-w="voice"><u class="pkIc" data-ic="voice"></u><span>역할 대화<small>상대와 주고받으며 소리 내어 말해요</small></span><em><b>▶</b><i id="pkVoT">1분 20초</i></em></button></div></div>
 </div>
 <script src="story.js"></script>
 <script src="story_n4.js"></script>
-<script src="core.js?v=24"></script>
-<script src="g_rally.js?v=76"></script>
+<script src="core.js?v=26"></script>
+<script src="g_rally.js?v=80"></script>
 <script src="g_answer.js"></script>
 <script src="g_sing.js?v=23"></script>
-<script src="g_role.js?v=23"></script>
-<script src="g_words.js?v=24"></script>
+<script src="g_role.js?v=24"></script>
+<script src="g_words.js?v=25"></script>
 <script src="g_intro.js"></script>
 <script src="result.js?v=22"></script>
 <script>LIVE.boot()</script>

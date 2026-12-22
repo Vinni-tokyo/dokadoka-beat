@@ -252,3 +252,19 @@
 .rn .rdTip{font:700 16px/1 var(--ff);color:var(--me)}.rn .rdTip.pa{color:var(--voice)}   /* 27차: 헛탭 안내 = 이름표 색 · 크기 */
 .rn .rdFr{top:-21px}
 .rn .rdSp{top:-25px}
+/* ── 12-22 bc 판(모든 장 · 처음 하는 사람 검수): 소리 나는 덩어리 = 흰색 대신 그 칸 차례 색 · 지난 칸은 바로 흐리게 · 공 · 장애물 · 발판 · 뜀 1.5배(띠 창 100px) */
+.rdBox.bc{--rdT:100px}
+.bc .rdS.cur.pa .rdCk.on .rdJ{color:var(--voice)}
+.bc .rdS.cur.me .rdCk.on .rdJ{color:var(--me)}
+.bc .rdS.past .rdJ,.bc .rdS.past .rdK{opacity:.35}
+.bc .rdBall{top:calc(var(--rdT) - 18.25px);width:22.5px;height:22.5px;margin:-11.25px 0 0 -11.25px}
+.bc.rn .rdBall b u{top:3px;width:3px;height:7.5px;margin-left:-1.5px;transform-origin:50% 8.25px}
+.bc .rnO{top:-31px;width:18px;height:24px;margin-left:-9px;border-radius:7px 7px 3px 3px}
+.bc .rnM{top:-10px;width:12px;height:4.5px;margin-left:-6px}
+.bc.rn .rdFr{top:-29px}
+.bc.rn .rdSp{top:-35px}
+.bc .rdCk.nwU::after{content:"";position:absolute;left:0;top:calc(var(--raJ,34px)*1.12 + 1px);width:28px;height:3px;border-radius:2px;background:var(--voice)}   /* 단계가 늘어 붙은 새 덩어리(첫 원어민 칸만) */
+.bcMic{flex:none;width:9px;height:9px;border-radius:50%;background:var(--me);animation:bcMic .9s ease-in-out infinite alternate}   /* 첫 말하기 칸만 · 녹음 아님 = 연두(빨강 녹음 점과 구별) */
+@keyframes bcMic{from{opacity:1}to{opacity:.15}}
+.bcSkip{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:5}
+.ryHow1{margin:0;text-align:center;font:700 22px/1.35 var(--ff);color:var(--txt);word-break:keep-all}

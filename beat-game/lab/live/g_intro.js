@@ -11,7 +11,7 @@ const L=window.LIVE,{Q,A,LAT,ctx,load,env,vspan,clamp,esc,chunkTexts,atPlace,who
    지킬 것: 「다음 ›」 · ③ 큰 단추는 그 쪽(①②) 소리가 한 번 끝날 때까지 잠금 · 쪽이 바뀐 뒤 0.4초는 누름을 받지 않음 · 물결 없음.
    맨 처음 한 번(o.gate): ① 쪽 글을 가린 채 큰 소리 단추를 눌러야 소리가 나고 소리가 끝난 뒤 글이 보임(소리 장치는 누름으로 깨움) */
 L.intro3=async function intro3(stage,o){
- const s=o.sent,key=o.key,gate=!!(o.gate||Q.get('gate')),SS=w=>(LIVE.stepSec&&LIVE.stepSec(w,key))||'',GO=o.words==='say'?'소리 내어 보기 <small>'+SS('say')+'</small>':o.words?'낱말 익히기 <small>'+SS('words')+'</small>':'박에 맞춰 익히기 <small>'+SS('practice')+'</small>';   /* o.words: 'words' | 'say'(낱말 소리 없는 문장 · 12-19 R2) | false */
+ const s=o.sent,key=o.key,gate=!!(o.gate||Q.get('gate')),SS=w=>(LIVE.stepSec&&LIVE.stepSec(w,key))||'',GO=o.words==='say'?'소리 내어 보기 <small>'+SS('say')+'</small>':o.words?'낱말 익히기 <small>'+SS('words')+'</small>':'리듬 따라 말하기 <small>'+SS('practice')+'</small>';   /* o.words: 'words' | 'say'(낱말 소리 없는 문장 · 12-19 R2) | false */
  const SP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
  let B;try{B=await Promise.all(['pa','me'].map(async side=>{const sb=await load(s[side].audio);return {sent:sb,ch:await Promise.all(s[side].chunks.map(c=>load(c.audio).catch(()=>sb)))}}))}catch(e){if(stage.aborted)return;throw e}
  if(stage.aborted)return;

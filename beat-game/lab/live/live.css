@@ -558,16 +558,32 @@ canvas.wave{display:block;width:100%}
 .pkRow span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .pkRow b{font-size:17px;font-weight:800;line-height:1.3}
 .pkRow small{font-size:13px;color:var(--sub);word-break:keep-all}
-#pkSheet{position:absolute;inset:0;z-index:30;background:#0b0b10d9;display:flex;align-items:flex-end;padding:0 16px 20px}
-.pkBox{flex:1;max-height:100%;overflow-y:auto;gap:4px}
+#pkSheet{position:absolute;inset:0;z-index:30;background:#0b0b10d9;display:flex;align-items:flex-end;padding:0}
+.pkBox{flex:1;max-height:100%;overflow-y:auto;gap:4px;position:relative;border-radius:22px 22px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom))}
+/* 12-22 새 고르기 판: 줄 = 그림 + 하는 일 + ▶(누르면 바로 시작) · 닫기 = 위 ✕ · 바깥 누름 */
+.pkGrab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 6px}
+.pkX{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:var(--sf2);color:var(--sub);font-size:17px;display:flex;align-items:center;justify-content:center}
+.pkBox>b.jp{margin-right:44px}
+.pkAsk{font-size:12px;color:var(--dim);margin:6px 0 2px}
+.pkGo{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 12px;margin-top:8px;border-radius:16px;background:var(--sf2);text-align:left}
+.pkGo:active{transform:scale(.98)}
+.pkIc{flex:none;width:42px;height:42px;border-radius:12px;background:#2c2c3a;display:flex;align-items:center;justify-content:center;color:var(--txt);text-decoration:none}
+.pkIc svg{width:24px;height:24px}
+.pkGo>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:17px;font-weight:800}
+.pkGo>span>small{font-size:12.5px;font-weight:400;color:var(--sub);word-break:keep-all;line-height:1.35}
+.pkGo>em{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-style:normal}
+.pkGo>em>b{width:38px;height:38px;border-radius:50%;background:#3a3a4a;color:var(--txt);display:flex;align-items:center;justify-content:center;font-size:14px;padding-left:2px}
+.pkGo>em>i{font-style:normal;font-size:11.5px;font-weight:600;color:var(--sub)}
+.pkGo.pkAll{background:#c8ff3e1c;border:1px solid #c8ff3e66}
+.pkGo.pkAll .pkIc{background:#c8ff3e2e;color:var(--me)}
+.pkGo.pkAll>em>b{background:var(--me);color:var(--ink)}
+.pkGo.pkAll>em>i{color:var(--me)}
+.pkPath{display:flex;flex-wrap:wrap;gap:4px}
+.pkPath span{font-size:11px;font-weight:600;color:#e3f2c4;background:#c8ff3e24;border-radius:8px;padding:2px 6px}
 .pkWhy{font:700 12px/1.2 var(--ff);color:var(--me)}
 .pkBox>b{font-size:20px;line-height:1.3}
 .pkBox>span{font-size:14px;color:var(--sub);margin-bottom:4px}
-.pkBox .sRow i{font-size:13px;color:var(--sub)}
-.pkBox .pkAll{background:#c8ff3e1f}
-.pkBox .pkAll i{color:var(--me)}
-.pkBox .btnSub{height:52px;margin-top:8px}
-@media (max-height:700px){.pkBox .sRow{min-height:50px;padding:6px 14px;margin-top:4px}}
+@media (max-height:700px){.pkGo{min-height:54px;padding:7px 12px;margin-top:5px}.pkIc{width:36px;height:36px}}
 /* 홈 글꼴(12-18 · 폰 캡처): 도트 글꼴 Galmuri11 은 11px 격자라 12px 로 늘리면 깨져 보임 → 무대 창 밖 홈의 머리 줄 · 말 딱지는 본문 글꼴로 */
 #home .hHead,#home .sTag{font-family:var(--ff);letter-spacing:0}
 #home .hStrip.more{height:auto;padding:2px 16px;border-radius:0;background:none}   /* 12-18: result.css 의 .more(결과 작은 단추 · 높이 44)가 홈 배운 말 띠의 「옆으로 더 있음」 표시에도 걸려 카드 아래가 잘리던 것 */
