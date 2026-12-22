@@ -123,6 +123,7 @@ LIVE.reg('answer',{async run(stage,o){
   +'<div class="anHand"><div class="anHint"></div><div class="anOpts">'+[0,1,2].map(i=>'<button type="button" class="anOpt" data-i="'+i+'"><span></span></button>').join('')+'</div><div class="anMe"></div></div>'
   +(ear?'<div class="anFoot"><button type="button" class="anSkip">건너뛰기</button></div>':'');
  stage.win.append(root);
+ const $W=document.getElementById('win');   /* 띠(#band)와 말 판이 함께 읽는 --say 를 잠깐 바꾸는 곳 */
  const $=q=>root.querySelector(q),optEl=[...root.querySelectorAll('.anOpt')],cv=stage.wave.el,hint=$('.anHint'),paEl=$('.anPa'),meEl=$('.anMe'),hand=$('.anHand');
  $('.anHear').append(cv);
  // 상태 글 · 시간 막대는 뼈대 상태 띠 하나로(막대는 왼쪽에서 오른쪽으로 차오름 · 상태 종류가 바뀌면 뼈대가 지움)
@@ -131,7 +132,7 @@ LIVE.reg('answer',{async run(stage,o){
  const calm1=mode==='main'&&!o.restart&&!!(o.pilot&&o.pilot.calm);
  const phase=ph=>{root.dataset.ph=dbg.ph=ph;requestAnimationFrame(()=>stage.wave.redraw())};
  // 되짚기의 배운 말이 손 자리를 넘치면 한 단씩(덩어리 칸 읽기 접음 → 덩어리 칸 접음 → 일본어 26 → 24). 말줄임은 쓰지 않음
- const fit=()=>{root.dataset.fit=0;for(let f=1;f<=4&&meEl.offsetHeight>hand.clientHeight;f++)root.dataset.fit=f};
+ const fit=(pad=0)=>{root.dataset.fit=0;for(let f=1;f<=4&&meEl.offsetHeight>hand.clientHeight-pad;f++)root.dataset.fit=f};
  const vib=ms=>{try{if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate(ms)}catch(e){}};
 
  // ── 입력: 고를 칸(누르는 즉시) · 키보드 1·2·3 · 건너뛰기 ──
@@ -216,16 +217,20 @@ LIVE.reg('answer',{async run(stage,o){
    +'<div class="anMoment"></div>';
   const bb=await A.load(B.audio);
   if(!await until(A.ctx.currentTime+(ok?.25:.1)))return null;
-  phase('back');fit();
+  const HOLD=mode==='main'&&!AUTO,ft=HOLD?stage.foot:null;if(HOLD)ft.innerHTML='<button type="button" class="btnMain wdGo lock">다음 ›</button>';   /* 단추 자리를 먼저 잡고 글을 맞춤(나중에 뜨면 아래 글이 잘렸음) */
+  phase('back');
+  if(HOLD){root.dataset.fit=0;const sayEl=$('.anSay'),need=meEl.offsetHeight+30-hand.clientHeight;   /* 글이 길면 위 물결 칸을 줄여 덩어리 풀이까지 보이게(그래도 모자라면 fit) */
+   if(need>0)$W.style.setProperty('--say',Math.max(paEl.offsetHeight+72,sayEl.offsetHeight-need)+'px')}
+  fit(HOLD?6:0);
   // 원어민 소리 한 번 → 0.8초(글 읽을 틈) 뒤 다음 마디. 소리 단추를 누르면 한 번 더 듣고 그만큼 기다림(소리가 나는 동안 누른 것은 안 받음)
   const snd=meEl.querySelector('.anSnd');let end=0;
   const hear=lead=>{end=sayBuf(bb,lead);snd.classList.add('on');const e=end;stage.at(e).then(()=>{if(e===end)snd.classList.remove('on')})};
   hear(.12);replay=()=>{if(A.ctx.currentTime<end)return;vib(8);hear(.03)};
   while(A.ctx.currentTime<end+.8)if(!await until(end+.8)){replay=null;return null}
-  if(mode==='main'&&!AUTO){   /* 12-22 사용자 「여기서는 멈추고 다음 버튼 누르면 넘기자」: 듣고 뜻 맞히기 되짚기는 「다음 ›」을 눌러야 넘어감(쉬며 확인 · 소리 단추는 그대로) */
-   const ft=stage.foot;ft.innerHTML='<button type="button" class="btnMain wdGo">다음 ›</button>';const nb=ft.firstChild,t0=performance.now();
+  if(HOLD){   /* 12-22 사용자 「여기서는 멈추고 다음 버튼 누르면 넘기자」: 듣고 뜻 맞히기 되짚기는 「다음 ›」을 눌러야 넘어감(쉬며 확인 · 소리 단추는 그대로) */
+   const nb=ft.firstChild,t0=performance.now();nb.classList.remove('lock');
    const go=await new Promise(r=>{nb.onclick=()=>{if(performance.now()-t0>400)r(true)};stage.wait(1e5).then(v=>{if(!v)r(false)})});
-   ft.innerHTML='';ft.hidden=true;if(!go||stage.aborted){replay=null;return null}}
+   ft.innerHTML='';ft.hidden=true;$W.style.removeProperty('--say');if(!go||stage.aborted){replay=null;return null}}
   replay=null;
   if(ok&&q.learned){meEl.querySelector('.anMoment').textContent='2분 전엔 그냥 소리였던 말이에요';if(!await until(A.ctx.currentTime+1.2))return null}
   return {ok,miss:got<0}}
@@ -291,6 +296,6 @@ LIVE.reg('answer',{async run(stage,o){
     out=ear?{ok:true,mode,first:[],taps:0,reps,ear:{n,of:total,keys:plan.map(p=>p.key)}}
            :{ok,mode,first,taps:0,reps,score:{n,of:plan.filter(p=>p.q!=='say'&&p.q!=='word').length},regrab:lost.size}}}
   else if(skipped&&!stage.aborted)out={ok:true,mode,first:[],taps:0,reps,ear:{skip:true}}}
- finally{window.removeEventListener('keydown',onKey);picker=null;replay=null;stage.beat.stop();stage.timer(0)}
+ finally{window.removeEventListener('keydown',onKey);picker=null;replay=null;stage.beat.stop();stage.timer(0);$W.style.removeProperty('--say')}
  return out||undefined}});
 })();

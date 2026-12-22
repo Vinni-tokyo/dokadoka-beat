@@ -220,6 +220,7 @@ canvas.wave{display:block;width:100%}
 #win::after{content:"";position:absolute;inset:0;border-radius:var(--winR);box-shadow:inset 0 0 0 1px #ffffff14,inset 0 0 40px #0006;pointer-events:none}
 #win.gNative{box-shadow:0 0 0 1px var(--line),0 0 0 2px #9d8cffb0,0 0 26px 3px #9d8cff55}
 #win.gMe{box-shadow:0 0 0 1px var(--line),0 0 0 2px var(--me),0 0 30px 5px #c8ff3e66;transition:none}
+#play:has(#foot[hidden]):has(#bot[hidden]) #win{margin-bottom:12px}   /* 12-22 사용자 「아래가 약간 잘려」: 아래 단추 줄이 없는 판은 테두리가 화면 끝에 붙어 둥근 모서리 · 빛이 잘렸음 */
 #win>.stage{position:absolute;inset:0;display:flex;flex-direction:column}
 /* 상태 띠(stage.state): 어느 판이든 같은 자리 · 같은 꼴 — 아이콘 28 + 도트 글 24 + 오른쪽 작은 글 14 · 아래 끝 4px 은 시간 막대 */
 #band{position:absolute;left:0;right:0;top:var(--say);height:var(--band);z-index:3;display:flex;align-items:center;gap:10px;padding:0 16px;
