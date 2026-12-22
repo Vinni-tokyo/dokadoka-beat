@@ -1586,7 +1586,8 @@ function home(keep){psOn(false);const F=onb();   /* keep = ≡ 판의 권 고르
  {const y=L.filter(k=>ST.s[k].n===td).length,D=ORDER.filter(k=>ST.s[k]&&!R.deep(k)),m=D.length>=6?6:Math.min(3,D.length);
   const t=mode==='end'&&!reviewKeys().length?'':p.redo&&mode==='new'&&!cp?'지난번 마지막 물음을 놓쳤어요 · 한 번 더 들어 봐요':'';   /* 「오늘 n문장 ✓ · 내일 확인」은 끝난 날 아래 칸(hEnd)으로 */
   if(doneDay){const nx=nodeNext(nd);const D2=D.filter(k=>isPs(k)===!!VSRC[curVol()]).length,m2=D2>=6?6:Math.min(3,D2);   /* 내일 확인은 같은 갈래(1·2권 / 시편) 안에서만 · 많아야 6개(checkPlan) → 적힌 수도 그만큼 */
-   $('hEndT').textContent='내일'+(ST.remind&&HRS[ST.remind.h]?' '+HRS[ST.remind.h]:'')+' · '+(m2?'어제 말 확인 약 '+barsSec(m2):'이어서 해요');$('hEndS').textContent=m2?'배운 말 '+m2+'개를 귀로 한 번 더':'오늘은 여기까지 했어요';
+   const hr=ST.remind&&HRS[ST.remind.h]?' '+HRS[ST.remind.h]:'';   /* 12-22 사용자 「내일 어제 말 확인이 무슨 말이야?」: 내일과 어제를 한 줄에 안 씀 */
+   $('hEndT').textContent=m2?(hr?'내일'+hr+', 기억날까요?':'내일도 기억날까요?'):'내일'+hr+' 이어서 해요';$('hEndS').textContent=m2?m2+'개 물어볼게요 · '+barsSec(m2):'오늘은 여기까지 했어요';
    $('hEndMore').innerHTML=nx?esc(nd.t==='new'?'한 문장 더':nx[0])+' <small>'+fmtS(nx[1])+'</small> ›':'';$('hEndMore').hidden=!nx}
   const LP=L.filter(isPs),t2=!t&&mode==='new'&&isPs(key)&&c&&c.pn&&!LP.length&&L.length?'처음이에요 · 오늘은 '+c.pn+' 첫째 짝을 읽어요':!t&&mode==='new'&&isPs(key)&&c&&c.pn&&LP.some(k=>ST.s[k].n<td)&&!LP.some(k=>ST.s[k].n===td)?'다시 왔네요 · 오늘은 '+c.pn+' '+(['첫째','둘째','셋째','넷째','다섯째'][c.ks.indexOf(key)]||'다음')+' 짝을 읽어요':'';   /* 12-22 시편 검수 🟢: 다음 날 홈 한 줄 인사 */
   const t3=!t&&!t2&&mode==='re'&&!doneDay?(x=>x?'끝나면 바로 '+(x.t==='new'&&x.c.ks[0]===x.k&&!chOpen(x.c)?x.c.lab+'이':'새 말이')+' 열려요':'')(nextNode()):'';   /* 12-22 R7 */
