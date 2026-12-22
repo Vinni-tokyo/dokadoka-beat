@@ -929,9 +929,10 @@ function mainPlan(key,restart){
   for(const k of a)if(c.length<4)c.push(C(k));
   return a.length===1?[c[0],{q:'pmean',key:a[0]},{q:'chunk',key:a[0],part:'p'},c[1]]:c}
  const sc=sceneOf(key),fr=L.filter(k=>!rightToday(k)),others=ORDER.filter(k=>k!==key&&ST.s[k]&&!rightToday(k)&&isPs(k)===isPs(key));   /* 8차: 고르기는 「오늘 이미 맞힌 말」을 뺌(점수 규칙은 그대로) */
- const past=miss[0]||fr.find(k=>R.confirms(k)<2)||fr[fr.length-1]||others[others.length-1]||null;
+ const lastQ=k=>fdays(k,'cq').pop()||'',pool=fr.filter(k=>R.confirms(k)<2).sort((x,y)=>lastQ(x)<lastQ(y)?-1:lastQ(x)>lastQ(y)?1:0);   /* 12-22 사용자 「어떤 에피소드에도 역무원 말이 나와」: 뜻 확인 덜 된 말 중 맨 앞(늘 같은 말) → 듣고 뜻 맞히기에서 가장 오래 안 물은 말부터 돌림 */
+ const past=miss[0]||pool[0]||fr[fr.length-1]||others[others.length-1]||null,pc=past&&past!==miss[0]&&sceneOf(past)!==sc?chOf(past):null;
  const far2=sc.ks[sc.ks.length-1]===key&&sc.ks.filter(k=>k!==key&&ST.s[k]).length>=2;           // 장면 마지막 날: 장면 전체 가르기
- return [{q:'chunk',key,part:'p'},{q:'pmean',key},past?Object.assign(C(past),past===miss[0]?{tag:'아까 틀린 말'}:{}):{q:'chunk',key,part:'c'},{q:'core',key,far2}]}   /* 12-19 재검수 N6: 점검에서 틀린 말 마디는 띠에 「아까 틀린 말」 */
+ return [{q:'chunk',key,part:'p'},{q:'pmean',key},past?Object.assign(C(past),past===miss[0]?{tag:'아까 틀린 말'}:pc?{tag:'지난 말 · '+pc.name}:{}):{q:'chunk',key,part:'c'},{q:'core',key,far2}]}   /* 12-19 재검수 N6: 점검에서 틀린 말 마디는 띠에 「아까 틀린 말」 */
 // 입 판 4마디(§4): 마디3 = 말하기 확인이 아직 없는 문장 → 어제 문장 → 오늘 문장
 function singPlan(key,restart){
  const L=learnedBefore(),owe=L.filter(k=>!R.spoken(k)&&k!==key);
@@ -1439,7 +1440,7 @@ function vS(v){return VS0[v]||v+'권'}
 LIVE.volKind=k=>{const c=chOf(k);return c&&VSRC[c.vol]?c.vol:0};   /* 따로 노는 권(시편)이면 그 권 번호 · 1권 · 2권은 0(서로 섞어 써 왔음) — 틀린 보기 고르기(g_answer) */
 const curVol=()=>{if(ST.vol&&vols().includes(ST.vol))return ST.vol;const c=(homeKey&&chOf(homeKey))||(nextNode()||{}).c||CH[0];return c?c.vol:1};   /* 12-19 재검수 N3: 고른 권(저장 칸 vol)이 먼저 — 끝난 날 홈 카드가 다른 권 말이어도 지도 · 골라서 하기는 고른 권 */
 /* 12-22 사용자 요청: 특별 권 · 천자문 = 링크만(라이브 무대 권 · 진도 · 레벨 · 지도에 안 들어감) · 공개 전이라 기본 숨김 → 공개 때 메인이 아래 한 줄만 true · 시험 ?hanja=1 · 끄기 ?nohanja=1 */
-LIVE.HANJA_ON=false;
+LIVE.HANJA_ON=true;
 const hanjaOn=()=>(Q.get('hanja')==='1'||LIVE.HANJA_ON===true)&&Q.get('nohanja')!=='1';
 function volTabs(id,before,v,draw){let el=$(id);
  if(!el){el=document.createElement('div');el.id=id;el.className='volTabs'+(vols().length>2?' v3':'');el.setAttribute('role','tablist');before.parentNode.insertBefore(el,before);
