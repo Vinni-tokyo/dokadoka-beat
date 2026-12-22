@@ -24,7 +24,7 @@ const SND_RE = /^(\/dokadoka-beat|)\/beat-game\/(.+\.mp3)$/, SND_BACK = /^\/doka
 const sndShard = p => p.startsWith('journey_audio/') ? 'journey' : p.startsWith('lab/') ? 'lab' : 'main';
 const sndFar = u => { const m = u.pathname.match(SND_RE); return m ? u.origin + '/dokadoka-beat-audio-' + sndShard(m[2]) + '/beat-game/' + m[2] + u.search : null; };
 // 미리 받기: 목록(precache.json · r = 목록 지문 · make_precache.py 가 고침)을 못 읽으면 홈과 그 딸린 파일만(12-04 홈 1단계 목록)
-const LIST = 'precache.json?r=20c9ecff9e';
+const LIST = 'precache.json?r=c1d87aca09';
 const PRE = ['home.html', 'pwa.js', 'mem.js', 'manifest.webmanifest', 'journey_map.json'];
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil((async () => {
