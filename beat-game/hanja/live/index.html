@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache"><meta http-equiv="Pragma" content="no-cache">
+<base href="../../">
+<title>도카도카 비트 · 한자</title>
+<!-- 한자 라이브 홈 한 장(SPEC hanja_live v1 · 12-22 천자문 세션) — 1권 천자문 · 2권 교육·상용 · 쌍(8자) 한 판 = 만나기 → 소리 → 뜻 → 읽기
+     <base> 로 beat-game/ 기준 주소(자료 hanja/… · 글꼴 fonts/… · pwa.js) · 화면별 파일은 hanja/live/*.js -->
+<link href="fonts/hanja.css" rel="stylesheet"><link href="hanja/live/live.css?v=1" rel="stylesheet">
+<script src="pwa.js?v=2"></script>
+</head><body>
+<div id="app">
+
+ <!-- 첫 실행(띠 없음 · 큰 단추 하나 · 누르면 바로 소리) -->
+ <section class="scr" id="first" hidden>
+  <div class="top"><button class="toLive" hidden>‹ 라이브 무대</button><span class="vol">1권</span><b class="t">천자문</b></div>
+  <div class="fB">
+   <div class="brand">도카도카 비트 · 한자</div>
+   <div class="hook">천자문 첫 여덟 글자.<small>「하늘 천 · テン」<br>한국 소리와 일본 소리를 같이 들어요.</small></div>
+   <div class="fRow" id="fRow"></div>
+   <div class="steps">듣고<span class="ar">→</span>고르고<span class="ar">→</span>읽어요</div>
+  </div>
+  <div class="foot">
+   <button class="btnMain" id="fGo">▶ 들어 보기<small>약 1분</small></button>
+   <button class="lnk" id="fOther"><u>다른 권부터</u> ›</button>
+  </div>
+ </section>
+
+ <!-- 홈(오늘) -->
+ <section class="scr" id="home" hidden>
+  <div class="top"><button class="toLive" hidden>‹ 라이브 무대</button><span class="vol" id="hVol"></span><b class="t" id="hName"></b><span id="hStep"></span><span class="r" id="hLearn"></span></div>
+  <div class="hB">
+   <div class="todayOk" id="hOk" hidden></div>
+   <div class="lead">다음에 익힐 글자<span id="hLead"></span></div>
+   <div class="card hero">
+    <div class="pr"><div class="ph" id="hTag"></div><div id="hGu"></div></div>
+    <div class="pr idle" id="hIdle"><div class="ph" id="hIdleT"></div><div class="row hj" id="hIdleR"></div></div>
+    <button class="sndL" id="hSnd"></button>
+   </div>
+   <div class="stg" id="hStg"></div>
+  </div>
+  <div class="foot">
+   <div class="order" id="hOrder"></div>
+   <button class="btnMain" id="hGo"></button>
+   <button class="lnk" id="hMore" hidden></button>
+  </div>
+  <nav class="tabs" id="hTabs"></nav>
+ </section>
+
+ <!-- 간지 -->
+ <section class="scr" id="gate" hidden>
+  <div class="pbar"><button class="x" id="gX" aria-label="그만">✕</button><div class="seg" id="gSeg"></div><span class="nm" id="gNm"></span></div>
+  <div class="gB">
+   <div class="gDone" id="gDone"></div>
+   <div class="gNext">다음</div>
+   <div class="gName" id="gName"></div>
+   <div class="gCnt" id="gCnt"></div>
+   <div class="gHow" id="gHow"></div>
+  </div>
+  <div class="foot">
+   <button class="btnMain" id="gGo">시작</button>
+   <button class="lnk" id="gEnd"></button>
+  </div>
+ </section>
+
+ <!-- 판 껍데기 -->
+ <section class="scr" id="play" hidden>
+  <div class="pbar"><button class="x" id="pX" aria-label="그만">✕</button><div class="seg" id="pSeg"></div><span class="nm" id="pNm"></span></div>
+  <div class="win" id="pWin"></div>
+ </section>
+
+ <!-- 결과 카드 -->
+ <section class="scr" id="result" hidden>
+  <div class="rTop"><span id="rHd"></span><span id="rMin"></span></div>
+  <div class="rB">
+   <div class="rDone" id="rDone" hidden></div>
+   <div class="rHero"><b id="rN"></b><span>오늘 들은 글자 소리</span></div>
+   <div class="r8" id="r8"></div>
+   <div class="leg" id="rLeg"></div>
+   <div class="rStar" id="rStar"></div>
+   <div class="rLine" id="rLine"></div>
+  </div>
+  <div class="foot">
+   <button class="btnMain" id="rGo"></button>
+   <button class="lnk" id="rEnd"><u>여기서 끝내기</u></button>
+  </div>
+ </section>
+
+ <!-- 골라서 -->
+ <section class="scr" id="pick" hidden>
+  <div class="pkHd">골라서 하기<button id="pkAny"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor"/><circle cx="12.5" cy="12.5" r="1.4" fill="currentColor"/></svg>아무 단계</button></div>
+  <div class="pkB" id="pkB">
+   <div class="seg2" id="pkVol"></div>
+   <div class="legend"><span><i class="full"></i>다 익힘</span><span><i class="half"></i>하는 중</span><span><i class="no"></i>아직</span></div>
+   <div id="pkAside"><div class="secH">따로 익히기</div>
+    <div class="aside"><button id="pkBu"><b>부수</b><small id="pkBuN"></small></button><button id="pkOn"><b>음독 규칙</b><small id="pkOnN"></small></button></div></div>
+   <div class="secH">단계 · 16자씩</div>
+   <div id="pkList"></div>
+  </div>
+  <nav class="tabs" id="pkTabs"></nav>
+ </section>
+
+ <!-- 내 기록 · 설정 -->
+ <section class="scr" id="rec" hidden>
+  <div class="pkHd">내 기록 · 설정</div>
+  <div class="rcB">
+   <div class="card nums"><div><b id="rcH"></b><small>오늘 들은 글자 소리</small></div><div><b id="rcW"></b><small>이번 주 한 날</small></div><div><b id="rcL"></b><small>익힌 글자</small></div></div>
+   <div class="card book"><div class="seg2" id="rcVol"></div><div class="hd"><span id="rcBk" style="font-size:15px;font-weight:800;color:var(--txt)"></span><span id="rcBkN"></span></div><div class="cells" id="rcCells"></div><div class="metL" id="rcMet"></div>
+    <div class="lg"><span><i style="background:var(--gold)"></i>금(쓰기까지)</span><span><i style="background:var(--silver)"></i>은(소리·뜻·읽기)</span><span><i style="background:#5a5a70"></i>하는 중</span></div></div>
+   <div class="setH">설정</div>
+   <button class="sRow" id="setHow">학습 방법 설명<i></i></button>
+   <button class="sRow" id="setWrite">쓰기를 순서에 넣기<i></i></button>
+   <button class="sRow" id="setCal">이어폰 박 맞추기<i></i></button>
+  </div>
+  <nav class="tabs" id="rcTabs"></nav>
+ </section>
+
+ <!-- 권 끝 -->
+ <section class="scr" id="volEnd" hidden>
+  <div class="vB">
+   <div class="bigSeal" id="veSeal"></div>
+   <h1 id="veH"></h1>
+   <div class="cells" id="veCells"></div>
+   <p id="veP"></p>
+  </div>
+  <div class="foot">
+   <button class="btnMain" id="veGo"></button>
+   <button class="lnk" id="veBook"></button>
+  </div>
+ </section>
+
+ <!-- 아래에서 올라오는 판(첫 실행 권 고르기 · 골라서 단계 · 글자 하나) -->
+ <div class="ov" id="sheetOv" hidden><div class="dimBg" id="sheetBg"></div><div class="sheet" id="sheet"></div></div>
+ <!-- 다른 판(부수 · 음독 규칙 · 박에 맞춰 치기) -->
+ <div class="ext" id="ext" hidden><iframe id="extF" title="다른 판"></iframe><button class="xx" id="extX" aria-label="닫기">✕</button></div>
+</div>
+<script src="hanja/live/ledger.js?v=1"></script>
+<script src="hanja/live/core.js?v=1"></script>
+<script src="hanja/live/shell.js?v=1"></script>
+<script src="hanja/live/home.js?v=1"></script>
+<script src="hanja/live/pick.js?v=1"></script>
+<script src="hanja/live/rec.js?v=1"></script>
+<script src="hanja/live/g_meet.js?v=1"></script>
+<script src="hanja/live/g_snd.js?v=1"></script>
+<script src="hanja/live/g_tap.js?v=1"></script>
+<script src="hanja/live/g_mean.js?v=1"></script>
+<script src="hanja/live/g_read.js?v=1"></script>
+<script src="hanja/live/g_write.js?v=1" onerror="this.remove()"></script>
+<script src="hanja/live/shot.js?v=1" onerror="this.remove()"></script>
+<script>HJ.boot()</script>
+</body></html>

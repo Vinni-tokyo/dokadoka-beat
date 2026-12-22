@@ -1,0 +1,1051 @@
+{
+ "set": "hanja-ext",
+ "day": 70,
+ "ver": 1,
+ "pairs": [
+  [
+   "e1105",
+   "e1106",
+   "e1107",
+   "e1108",
+   "e1109",
+   "e1110",
+   "e1111",
+   "e1112"
+  ],
+  [
+   "e1113",
+   "e1114",
+   "e1115",
+   "e1116",
+   "e1117",
+   "e1118",
+   "e1119",
+   "e1120"
+  ]
+ ],
+ "chars": [
+  {
+   "id": "e1105",
+   "k": "邸",
+   "hun": "집",
+   "eum": "저",
+   "hun_std": "집",
+   "strokes": 8,
+   "radical": "邑",
+   "radical_shape": "⻏",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "관저",
+     "han": "官邸"
+    },
+    {
+     "w": "저택",
+     "han": "邸宅"
+    },
+    {
+     "w": "사저",
+     "han": "私邸"
+    }
+   ],
+   "ja": {
+    "on": [
+     "テイ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "官邸",
+     "kana": "かんてい",
+     "ko": "관저"
+    },
+    "word_on": {
+     "jp": "官邸",
+     "kana": "かんてい",
+     "ko": "관저"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "틀",
+    "화할",
+    "살"
+   ],
+   "distract_eum": [
+    "처",
+    "서",
+    "자"
+   ],
+   "audio": "hanja/audio/e1105.mp3",
+   "src": {
+    "hun": "wikt 邸(훈=집)",
+    "eum": "unihan kHangul · wikt",
+    "strokes_radical": "부수 ⻏ 한국 셈 3 + 나머지 5 = 8 (unihan 7 · wikt 8) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "jmdict(흔한 낱말) · 뜻 ko = 같은 한자어 官邸 의 한국 낱말 kaikki_ko(영어 풀이 겹침)",
+    "ko_words": "官邸 kaikki_ko · jmdict 흔한 같은 한자어, 邸宅 kaikki_ko · jmdict 흔한 같은 한자어, 私邸 kowikt · jmdict 흔한 같은 표기(뜻 대조 못 함)",
+    "ja_word_on": "jmdict(흔한 낱말 · 가나에 음독) · 뜻 ko 근거는 ja_word 와 같은 규칙(뜻 대조 못 한 것 뺌)",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e1106",
+   "k": "枠",
+   "hun": "틀",
+   "eum": "화",
+   "hun_std": "틀",
+   "strokes": 8,
+   "radical": "木",
+   "edu": false,
+   "ko_words": [],
+   "ja": {
+    "on": [],
+    "kun": [
+     "わく"
+    ],
+    "joyo": true,
+    "word_cand": {
+     "jp": "枠",
+     "kana": "わく",
+     "en": "frame; framework; border"
+    },
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "살",
+    "나란할",
+    "그을릴"
+   ],
+   "distract_eum": [
+    "와",
+    "회",
+    "휘"
+   ],
+   "needs_check": true,
+   "check": [
+    "훈 직접 씀(근거 문헌 없음)",
+    "한자어 0개뿐(근거 있는 낱말 부족)",
+    "일본 낱말 없음(같은 한자어 한국 낱말을 못 찾음) — 후보 枠 わく 「frame; framework; border」"
+   ],
+   "audio": "hanja/audio/e1106.mp3",
+   "src": {
+    "hun": "직접(hand_hun.txt · 12-22 · 사람 확인 필요)",
+    "eum": "직접",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e1107",
+   "k": "沖",
+   "hun": "화할",
+   "eum": "충",
+   "hun_std": "화할",
+   "strokes": 7,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "충정",
+     "han": "沖靜"
+    },
+    {
+     "w": "충충",
+     "han": "沖沖"
+    }
+   ],
+   "ja": {
+    "on": [
+     "チュウ"
+    ],
+    "kun": [
+     "おき"
+    ],
+    "joyo": true,
+    "word_cand": {
+     "jp": "沖",
+     "kana": "おき",
+     "en": "open sea; Okinawa"
+    },
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (충→チュウ)",
+   "distract_hun": [
+    "살",
+    "나란할",
+    "그을릴"
+   ],
+   "distract_eum": [
+    "중",
+    "숭",
+    "총"
+   ],
+   "needs_check": true,
+   "check": [
+    "한자어가 모두 흔함 근거 없음(사전에만 있음): 沖靜 沖沖",
+    "일본 낱말 없음(같은 한자어 한국 낱말을 못 찾음) — 후보 沖 おき 「open sea; Okinawa」"
+   ],
+   "audio": "hanja/audio/e1107.mp3",
+   "src": {
+    "hun": "wikt 沖(훈=화하다, 비다, 찌르다) · 끝꼴은 edu1800·kaikki_ko 활용",
+    "eum": "unihan kHangul · wikt",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "沖靜 kowikt · 흔함 근거 없음, 沖沖 kowikt · 흔함 근거 없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e1108",
+   "k": "購",
+   "hun": "살",
+   "eum": "구",
+   "hun_std": "살",
+   "strokes": 17,
+   "radical": "貝",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "구입",
+     "han": "購入"
+    },
+    {
+     "w": "구매",
+     "han": "購買"
+    },
+    {
+     "w": "구독",
+     "han": "購讀"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "購入",
+     "kana": "こうにゅう",
+     "ko": "구입"
+    },
+    "word_on": {
+     "jp": "購入",
+     "kana": "こうにゅう",
+     "ko": "구입"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "나란할",
+    "그을릴",
+    "당길"
+   ],
+   "distract_eum": [
+    "고",
+    "교",
+    "규"
+   ],
+   "audio": "hanja/audio/e1108.mp3",
+   "src": {
+    "hun": "wikt 購(훈=사다, 구매하다) · 끝꼴은 edu1800·kaikki_ko 활용",
+    "eum": "unihan kHangul · wikt",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "jmdict(흔한 낱말) · 뜻 ko = 같은 한자어 購入 의 한국 낱말 kaikki_ko(영어 풀이 겹침) · nikl 3급",
+    "ko_words": "購入 kaikki_ko · nikl 3급 · jmdict 흔한 같은 한자어, 購買 kaikki_ko · nikl 4급 · jmdict 흔한 같은 한자어, 購讀 kaikki_ko · nikl 5급 · jmdict 흔한 같은 한자어",
+    "ja_word_on": "jmdict(흔한 낱말 · 가나에 음독) · 뜻 ko 근거는 ja_word 와 같은 규칙(뜻 대조 못 한 것 뺌)",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e1109",
+   "k": "倂",
+   "hun": "나란할",
+   "eum": "병",
+   "hun_std": "나란할",
+   "strokes": 10,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": false,
+   "ja_form": "併",
+   "ko_words": [
+    {
+     "w": "병합",
+     "han": "倂合"
+    },
+    {
+     "w": "합병",
+     "han": "合倂"
+    },
+    {
+     "w": "병살",
+     "han": "倂殺"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヘイ"
+    ],
+    "kun": [
+     "あわせる"
+    ],
+    "joyo": true,
+    "form": "併",
+    "word": {
+     "jp": "併合",
+     "kana": "へいごう",
+     "ko": "병합"
+    },
+    "word_on": {
+     "jp": "併合",
+     "kana": "へいごう",
+     "ko": "병합"
+    }
+   },
+   "ja_rule": "ㅇ받침 → イ (병→ヘイ)",
+   "distract_hun": [
+    "그을릴",
+    "당길",
+    "쥘"
+   ],
+   "distract_eum": [
+    "평",
+    "명",
+    "방"
+   ],
+   "audio": "hanja/audio/e1109.mp3",
+   "src": {
+    "hun": "wikt 倂(훈=나란하다) · 끝꼴은 auto 규칙 활용",
+    "eum": "unihan kHangul · wikt",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈 · 併 ← 倂) · unihan kJoyoKanji",
+    "ja_word": "jmdict(흔한 낱말) · 뜻 ko = 같은 한자어 倂合 의 한국 낱말 kaikki_ko(영어 풀이 겹침)",
+    "ko_words": "倂合 kaikki_ko · jmdict 흔한 같은 한자어, 合倂 kaikki_ko · jmdict 흔한 같은 한자어, 倂殺 kaikki_ko · jmdict 흔한 같은 한자어",
+    "ja_word_on": "jmdict(흔한 낱말 · 가나에 음독) · 뜻 ko 근거는 ja_word 와 같은 규칙(뜻 대조 못 한 것 뺌)",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)",
+    "ja_form": "plan · A joyo_wp 旧字体"
+   }
+  },
+  {
+   "id": "e1110",
+   "k": "焦",
+   "hun": "그을릴",
+   "eum": "초",
+   "hun_std": "그을릴",
+   "strokes": 12,
+   "radical": "火",
+   "radical_shape": "灬",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "초점",
+     "han": "焦點"
+    },
+    {
+     "w": "초조",
+     "han": "焦燥"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ショウ"
+    ],
+    "kun": [
+     "こげる",
+     "こがす",
+     "こがれる",
+     "あせる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "焦点",
+     "kana": "しょうてん",
+     "ko": "초점"
+    },
+    "word_on": {
+     "jp": "焦点",
+     "kana": "しょうてん",
+     "ko": "초점"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "당길",
+    "쥘",
+    "떫을"
+   ],
+   "distract_eum": [
+    "조",
+    "소",
+    "추"
+   ],
+   "audio": "hanja/audio/e1110.mp3",
+   "src": {
+    "hun": "wikt 焦(훈=그을리다, 타다) · 끝꼴은 auto 규칙 활용",
+    "eum": "unihan kHangul · wikt",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "jmdict(흔한 낱말) · 뜻 ko = 같은 한자어 焦點 의 한국 낱말 kaikki_ko(영어 풀이 겹침) · nikl 4급",
+    "ko_words": "焦點 kaikki_ko · nikl 4급 · jmdict 흔한 같은 한자어, 焦燥 kowikt · nikl 4급 · jmdict 흔한 같은 표기(뜻 대조 못 함)",
+    "ja_word_on": "jmdict(흔한 낱말 · 가나에 음독) · 뜻 ko 근거는 ja_word 와 같은 규칙(뜻 대조 못 한 것 뺌)",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e1111",
+   "k": "控",
+   "hun": "당길",
+   "eum": "공",
+   "hun_std": "당길",
+   "strokes": 11,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "공고",
+     "han": "控告"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [
+     "ひかえる"
+    ],
+    "joyo": true,
+    "word_cand": {
+     "jp": "控え",
+     "kana": "ひかえ",
+     "en": "reserve; spare; backup"
+    },
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (공→コウ)",
+   "distract_hun": [
+    "쥘",
+    "떫을",
+    "볼"
+   ],
+   "distract_eum": [
+    "궁",
+    "곤",
+    "군"
+   ],
+   "needs_check": true,
+   "check": [
+    "한자어 1개뿐(근거 있는 낱말 부족)",
+    "한자어가 모두 흔함 근거 없음(사전에만 있음): 控告",
+    "일본 낱말 없음(같은 한자어 한국 낱말을 못 찾음) — 후보 控え ひかえ 「reserve; spare; backup」"
+   ],
+   "audio": "hanja/audio/e1111.mp3",
+   "src": {
+    "hun": "wikt 控(훈=1. 당기다, 고하다, 2. 치다, 때리다) · 끝꼴은 edu1800·kaikki_ko 활용",
+    "eum": "unihan kHangul · wikt",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "控告 kaikki_ko · 흔함 근거 없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e1112",
+   "k": "握",
+   "hun": "쥘",
+   "eum": "악",
+   "hun_std": "쥘",
+   "strokes": 12,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "악수",
+     "han": "握手"
+    },
+    {
+     "w": "장악",
+     "han": "掌握"
+    },
+    {
+     "w": "악력",
+     "han": "握力"
+    }
+   ],
+   "ja": {
+    "on": [
+     "アク"
+    ],
+    "kun": [
+     "にぎる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "握手",
+     "kana": "あくしゅ",
+     "ko": "악수"
+    },
+    "word_on": {
+     "jp": "握手",
+     "kana": "あくしゅ",
+     "ko": "악수"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (악→アク)",
+   "distract_hun": [
+    "떫을",
+    "볼",
+    "부탁할"
+   ],
+   "distract_eum": [
+    "학",
+    "약",
+    "억"
+   ],
+   "audio": "hanja/audio/e1112.mp3",
+   "src": {
+    "hun": "wikt 握(훈=쥐다) · 끝꼴은 auto 규칙 활용",
+    "eum": "unihan kHangul · wikt",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "jmdict(흔한 낱말) · 뜻 ko = 같은 한자어 握手 의 한국 낱말 kaikki_ko(영어 풀이 겹침) · nikl 3급",
+    "ko_words": "握手 kaikki_ko · nikl 3급 · jmdict 흔한 같은 한자어, 掌握 kaikki_ko · nikl 6급 · jmdict 흔한 같은 한자어, 握力 kaikki_ko · jmdict 흔한 같은 한자어",
+    "ja_word_on": "jmdict(흔한 낱말 · 가나에 음독) · 뜻 ko 근거는 ja_word 와 같은 규칙(뜻 대조 못 한 것 뺌)",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e1113",
+   "k": "澁",
+   "hun": "떫을",
+   "eum": "삽",
+   "hun_std": "떫을",
+   "strokes": 15,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": false,
+   "ja_form": "渋",
+   "ko_words": [
+    {
+     "w": "난삽",
+     "han": "難澁"
+    },
+    {
+     "w": "수삽",
+     "han": "羞澁"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ジュウ"
+    ],
+    "kun": [
+     "しぶ",
+     "しぶい",
+     "しぶる"
+    ],
+    "joyo": true,
+    "form": "渋",
+    "word_cand": {
+     "jp": "苦渋",
+     "kana": "くじゅう",
+     "en": "bitterness; distress; pain"
+    },
+    "word": null
+   },
+   "ja_rule": "ㅂ받침 → ウ (삽→ジュウ)",
+   "distract_hun": [
+    "볼",
+    "부탁할",
+    "모을"
+   ],
+   "distract_eum": [
+    "잡",
+    "섭",
+    "삭"
+   ],
+   "needs_check": true,
+   "check": [
+    "훈 직접 씀(근거 문헌 없음)",
+    "한자어가 모두 흔함 근거 없음(사전에만 있음): 難澁 羞澁",
+    "일본 낱말 없음(같은 한자어 한국 낱말을 못 찾음) — 후보 苦渋 くじゅう 「bitterness; distress; pain」"
+   ],
+   "audio": "hanja/audio/e1113.mp3",
+   "src": {
+    "hun": "직접(hand_hun.txt · 12-22 · 사람 확인 필요)",
+    "eum": "unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획 · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈 · 渋 ← 澁) · unihan kJoyoKanji",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "難澁 kowikt · 흔함 근거 없음, 羞澁 kowikt · 흔함 근거 없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)",
+    "ja_form": "plan · A joyo_wp 旧字体"
+   }
+  },
+  {
+   "id": "e1114",
+   "k": "診",
+   "hun": "볼",
+   "eum": "진",
+   "hun_std": "볼",
+   "strokes": 12,
+   "radical": "言",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "진찰",
+     "han": "診察"
+    },
+    {
+     "w": "진단",
+     "han": "診斷"
+    },
+    {
+     "w": "검진",
+     "han": "檢診"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シン"
+    ],
+    "kun": [
+     "みる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "診察",
+     "kana": "しんさつ",
+     "ko": "진찰"
+    },
+    "word_on": {
+     "jp": "診察",
+     "kana": "しんさつ",
+     "ko": "진찰"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン (진→シン)",
+   "distract_hun": [
+    "부탁할",
+    "모을",
+    "묶을"
+   ],
+   "distract_eum": [
+    "친",
+    "신",
+    "징"
+   ],
+   "audio": "hanja/audio/e1114.mp3",
+   "src": {
+    "hun": "wikt 診(훈=보다) · 끝꼴은 edu1800·kaikki_ko 활용",
+    "eum": "unihan kHangul · wikt",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "jmdict(흔한 낱말) · 뜻 ko = 같은 한자어 診察 의 한국 낱말 kaikki_ko(영어 풀이 겹침) · nikl 3급",
+    "ko_words": "診察 kaikki_ko · nikl 3급 · jmdict 흔한 같은 한자어, 診斷 kaikki_ko · nikl 4급 · jmdict 흔한 같은 한자어, 檢診 kaikki_ko · nikl 5급 · jmdict 흔한 같은 한자어",
+    "ja_word_on": "jmdict(흔한 낱말 · 가나에 음독) · 뜻 ko 근거는 ja_word 와 같은 규칙(뜻 대조 못 한 것 뺌)",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e1115",
+   "k": "託",
+   "hun": "부탁할",
+   "eum": "탁",
+   "hun_std": "부탁할",
+   "strokes": 10,
+   "radical": "言",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "부탁",
+     "han": "付託"
+    },
+    {
+     "w": "위탁",
+     "han": "委託"
+    },
+    {
+     "w": "청탁",
+     "han": "請託"
+    }
+   ],
+   "ja": {
+    "on": [
+     "タク"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "委託",
+     "kana": "いたく",
+     "ko": "위탁"
+    },
+    "word_on": {
+     "jp": "委託",
+     "kana": "いたく",
+     "ko": "위탁"
+    }
+   },
+   "ja_rule": "ㄱ받침 → ク (탁→タク)",
+   "distract_hun": [
+    "모을",
+    "묶을",
+    "나루"
+   ],
+   "distract_eum": [
+    "타",
+    "탈",
+    "탑"
+   ],
+   "audio": "hanja/audio/e1115.mp3",
+   "src": {
+    "hun": "wikt 託(훈=부탁하다) · 끝꼴은 auto 규칙 활용",
+    "eum": "unihan kHangul · wikt",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "jmdict(흔한 낱말) · 뜻 ko = 같은 한자어 委託 의 한국 낱말 kaikki_ko(영어 풀이 겹침)",
+    "ko_words": "付託 kaikki_ko · nikl 1급, 委託 kaikki_ko · jmdict 흔한 같은 한자어, 請託 kaikki_ko · jmdict 흔한 같은 한자어",
+    "ja_word_on": "jmdict(흔한 낱말 · 가나에 음독) · 뜻 ko 근거는 ja_word 와 같은 규칙(뜻 대조 못 한 것 뺌)",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e1116",
+   "k": "撮",
+   "hun": "모을",
+   "eum": "촬",
+   "hun_std": "모을",
+   "strokes": 15,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "촬영",
+     "han": "撮影"
+    },
+    {
+     "w": "촬영실",
+     "han": "撮影室"
+    }
+   ],
+   "ja": {
+    "on": [
+     "サツ"
+    ],
+    "kun": [
+     "とる"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "撮影",
+     "kana": "さつえい",
+     "ko": "촬영"
+    },
+    "word_on": {
+     "jp": "撮影",
+     "kana": "さつえい",
+     "ko": "촬영"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (촬→サツ)",
+   "distract_hun": [
+    "묶을",
+    "나루",
+    "지초"
+   ],
+   "distract_eum": [
+    "괄",
+    "진",
+    "지"
+   ],
+   "audio": "hanja/audio/e1116.mp3",
+   "src": {
+    "hun": "kaikki_ko eumhun(모을 촬) · wikt 撮(훈=모을)",
+    "eum": "unihan kHangul · kaikki_ko",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "jmdict(흔한 낱말) · 뜻 ko = 같은 한자어 撮影 의 한국 낱말 kaikki_ko(영어 풀이 겹침) · nikl 3급",
+    "ko_words": "撮影 kaikki_ko · nikl 3급 · jmdict 흔한 같은 한자어, 撮影室 kaikki_ko · 흔함 근거 없음",
+    "ja_word_on": "jmdict(흔한 낱말 · 가나에 음독) · 뜻 ko 근거는 ja_word 와 같은 규칙(뜻 대조 못 한 것 뺌)",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e1117",
+   "k": "括",
+   "hun": "묶을",
+   "eum": "괄",
+   "hun_std": "묶을",
+   "strokes": 9,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "괄호",
+     "han": "括弧"
+    },
+    {
+     "w": "포괄",
+     "han": "包括"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カツ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "括弧",
+     "kana": "かっこ",
+     "ko": "괄호"
+    },
+    "word_on": {
+     "jp": "括弧",
+     "kana": "かっこ",
+     "ko": "괄호"
+    }
+   },
+   "ja_rule": "ㄹ받침 → ツ (괄→カツ)",
+   "distract_hun": [
+    "나루",
+    "지초",
+    "미칠"
+   ],
+   "distract_eum": [
+    "궐",
+    "곽",
+    "괵"
+   ],
+   "audio": "hanja/audio/e1117.mp3",
+   "src": {
+    "hun": "kaikki_ko eumhun(묶을 괄) · wikt 括(훈=묶다)",
+    "eum": "unihan kHangul · kaikki_ko",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "jmdict(흔한 낱말) · 뜻 ko = 같은 한자어 括弧 의 한국 낱말 kaikki_ko(영어 풀이 겹침)",
+    "ko_words": "括弧 kaikki_ko · jmdict 흔한 같은 한자어, 包括 kowikt · jmdict 흔한 같은 표기(뜻 대조 못 함)",
+    "ja_word_on": "jmdict(흔한 낱말 · 가나에 음독) · 뜻 ko 근거는 ja_word 와 같은 규칙(뜻 대조 못 한 것 뺌)",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e1118",
+   "k": "津",
+   "hun": "나루",
+   "eum": "진",
+   "hun_std": "나루",
+   "strokes": 9,
+   "radical": "水",
+   "radical_shape": "氵",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "진부",
+     "han": "津夫"
+    },
+    {
+     "w": "방어진",
+     "han": "方魚津"
+    }
+   ],
+   "ja": {
+    "on": [
+     "シン"
+    ],
+    "kun": [
+     "つ"
+    ],
+    "joyo": true,
+    "word_cand": {
+     "jp": "津波",
+     "kana": "つなみ",
+     "en": "tsunami; tidal wave"
+    },
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (진→シン)",
+   "distract_hun": [
+    "지초",
+    "미칠",
+    "집"
+   ],
+   "distract_eum": [
+    "친",
+    "신",
+    "징"
+   ],
+   "needs_check": true,
+   "check": [
+    "한자어가 모두 흔함 근거 없음(사전에만 있음): 津夫 方魚津",
+    "일본 낱말 없음(같은 한자어 한국 낱말을 못 찾음) — 후보 津波 つなみ 「tsunami; tidal wave」"
+   ],
+   "audio": "hanja/audio/e1118.mp3",
+   "src": {
+    "hun": "kaikki_ko eumhun(나루 진) · wikt 津(훈=나루)",
+    "eum": "unihan kHangul · kaikki_ko",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "津夫 kaikki_ko · 흔함 근거 없음, 方魚津 kowikt · 흔함 근거 없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e1119",
+   "k": "芝",
+   "hun": "지초",
+   "eum": "지",
+   "hun_std": "지초",
+   "strokes": 8,
+   "radical": "艸",
+   "radical_shape": "艹",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "영지",
+     "han": "靈芝"
+    },
+    {
+     "w": "자지",
+     "han": "紫芝"
+    }
+   ],
+   "ja": {
+    "on": [],
+    "kun": [
+     "しば"
+    ],
+    "joyo": true,
+    "word_cand": {
+     "jp": "芝",
+     "kana": "しば",
+     "en": "lawn; sod; turf"
+    },
+    "word": null
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "미칠",
+    "집",
+    "틀"
+   ],
+   "distract_eum": [
+    "치",
+    "시",
+    "직"
+   ],
+   "needs_check": true,
+   "check": [
+    "한자어가 모두 흔함 근거 없음(사전에만 있음): 靈芝 紫芝",
+    "일본 낱말 없음(같은 한자어 한국 낱말을 못 찾음) — 후보 芝 しば 「lawn; sod; turf」"
+   ],
+   "audio": "hanja/audio/e1119.mp3",
+   "src": {
+    "hun": "wikt 芝(훈=(식물) 지초) · 첫 갈래",
+    "eum": "unihan kHangul · wikt",
+    "strokes_radical": "부수 艹 한국 셈 4 + 나머지 4 = 8 (unihan 6 · wikt 8) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "靈芝 kaikki_ko · 흔함 근거 없음, 紫芝 kaikki_ko · 흔함 근거 없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e1120",
+   "k": "扱",
+   "hun": "미칠",
+   "eum": "급",
+   "hun_std": "미칠",
+   "strokes": 7,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": false,
+   "ko_words": [
+    {
+     "w": "취급",
+     "han": "取扱"
+    }
+   ],
+   "ja": {
+    "on": [],
+    "kun": [
+     "あつかう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "取扱",
+     "kana": "とりあつかい",
+     "ko": "취급"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "집",
+    "틀",
+    "화할"
+   ],
+   "distract_eum": [
+    "극",
+    "글",
+    "저"
+   ],
+   "needs_check": true,
+   "check": [
+    "한자어 1개뿐(근거 있는 낱말 부족)"
+   ],
+   "audio": "hanja/audio/e1120.mp3",
+   "src": {
+    "hun": "kaikki_ko eumhun(미칠 급) · wikt 扱(훈=미치다, 다루다)",
+    "eum": "unihan kHangul · kaikki_ko",
+    "strokes_radical": "wikt 「획=7」 · 부수+나머지 획 (unihan 6 = 중국식) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "jmdict(흔한 낱말) · 뜻 ko = 같은 한자어 取扱 의 한국 낱말 kaikki_ko(영어 풀이 겹침) · nikl 5급",
+    "ko_words": "取扱 kaikki_ko · nikl 5급 · jmdict 흔한 같은 한자어",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja · kZVariant · kSemanticVariant · kTraditionalVariant · kSpecializedSemanticVariant · kIRG_KSource",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 · 중학교용 900/고등학교용 900 칸)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·음·획 — 교육용 밖 글자의 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈) — 旧字体 칸은 신자체 → 한국 정자 접기의 근거",
+  "kaikki_ko": "https://kaikki.org/dictionary/Korean/ (영어 위키낱말사전 한국어 낱말 추출 · CC BY-SA · 낱말의 한자 표기 hanja 칸) — 한자어 ko_words 와 일본 낱말 뜻(같은 한자어 한국 낱말)",
+  "kowikt": "한국어 위키낱말사전 덤프 kowiktionary-latest-pages-articles(2026-12 · CC BY-SA) 한국어 칸 「어원: 한자 [[…]]」 — 한자어 ko_words 의 둘째 근거",
+  "nikl": "국립국어원 국제 통용 한국어 표준 교육과정 어휘 등급 목록(2017 · 공공누리 1유형 · ~/.cache/dokadoka-koword/nikl-levels.xlsx) — 한자어가 흔한지(1~6급)",
+  "jmdict": "JMdict(EDRDG · CC BY-SA 4.0) jmdict-simplified 3.6.2 흔한 낱말(common) — 일본 낱말·가나",
+  "plan": "cjm_tools/ext/sets.py · HANJA_EXT_DATA_2026-12-22.md (신자체 → 한국 정자 접기 표 · 담당 판단 칸 포함)",
+  "auto": "make_cjm_auto.py · ext/make_ext.py 자동(오답 고르기 · 받침 규칙 문구 · 훈 끝꼴 바꿈)"
+ }
+}

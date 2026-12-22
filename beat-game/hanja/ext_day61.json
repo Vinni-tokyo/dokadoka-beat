@@ -1,0 +1,965 @@
+{
+ "set": "hanja-ext",
+ "day": 61,
+ "ver": 1,
+ "pairs": [
+  [
+   "e0961",
+   "e0962",
+   "e0963",
+   "e0964",
+   "e0965",
+   "e0966",
+   "e0967",
+   "e0968"
+  ],
+  [
+   "e0969",
+   "e0970",
+   "e0971",
+   "e0972",
+   "e0973",
+   "e0974",
+   "e0975",
+   "e0976"
+  ]
+ ],
+ "chars": [
+  {
+   "id": "e0961",
+   "k": "附",
+   "hun": "붙을",
+   "eum": "부",
+   "hun_std": "붙을",
+   "strokes": 8,
+   "radical": "阜",
+   "radical_shape": "⻖",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "부근",
+     "han": "附近"
+    },
+    {
+     "w": "기부",
+     "han": "寄附"
+    },
+    {
+     "w": "첨부",
+     "han": "添附"
+    }
+   ],
+   "ja": {
+    "on": [
+     "フ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word_cand": {
+     "jp": "附属",
+     "kana": "ふぞく",
+     "en": "being attached (to); being affiliated (to); belonging (to)"
+    },
+    "word": null
+   },
+   "ja_rule": "받침 없음 → 거의 그대로 (부→フ)",
+   "distract_hun": [
+    "거리",
+    "본뜰",
+    "푸를"
+   ],
+   "distract_eum": [
+    "복",
+    "무",
+    "보"
+   ],
+   "needs_check": true,
+   "check": [
+    "일본 낱말 없음 — 후보 附属 ふぞく 는 한국 사전에 같은 한자어 附屬 부속 가 있으나 한국 쪽 영어 풀이가 없어 뜻 대조 못 함(12-22 2차 · 리드 결정으로 word 비움)"
+   ],
+   "audio": "hanja/audio/e0961.mp3",
+   "src": {
+    "hun": "edu1800",
+    "eum": "edu1800 · unihan kHangul",
+    "strokes_radical": "부수 ⻖ 한국 셈 3 + 나머지 5 = 8 (unihan 7 · wikt 8) · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "附近 kaikki_ko · nikl 4급, 寄附 kaikki_ko · nikl 4급, 添附 kaikki_ko · nikl 4급",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e0962",
+   "k": "巷",
+   "hun": "거리",
+   "eum": "항",
+   "hun_std": "거리",
+   "strokes": 9,
+   "radical": "己",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "항간",
+     "han": "巷間"
+    },
+    {
+     "w": "위항인",
+     "han": "委巷人"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コウ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": {
+     "jp": "巷",
+     "kana": "ちまた",
+     "ko": "거리"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ · ㅎ → カ행 (항→コウ)",
+   "distract_hun": [
+    "본뜰",
+    "푸를",
+    "빌"
+   ],
+   "distract_eum": [
+    "한",
+    "앙",
+    "향"
+   ],
+   "needs_check": true,
+   "check": [
+    "한자어가 모두 흔함 근거 없음(사전에만 있음): 巷間 委巷人"
+   ],
+   "audio": "hanja/audio/e0962.mp3",
+   "src": {
+    "hun": "edu1800",
+    "eum": "edu1800 · unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ja_word": "jmdict(흔한 낱말) · 뜻 ko = 이 글자 훈의 사전꼴 「거리」(edu1800) · kaikki_ko 영어 풀이 겹침",
+    "ko_words": "巷間 kowikt · 흔함 근거 없음, 委巷人 kowikt · 흔함 근거 없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e0963",
+   "k": "倣",
+   "hun": "본뜰",
+   "eum": "방",
+   "hun_std": "본뜰",
+   "strokes": 10,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "모방",
+     "han": "模倣"
+    },
+    {
+     "w": "방사",
+     "han": "倣似"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ホウ"
+    ],
+    "kun": [
+     "ならう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "模倣",
+     "kana": "もほう",
+     "ko": "모방"
+    },
+    "word_on": {
+     "jp": "模倣",
+     "kana": "もほう",
+     "ko": "모방"
+    }
+   },
+   "ja_rule": "ㅇ받침 → ウ (방→ホウ)",
+   "distract_hun": [
+    "푸를",
+    "빌",
+    "검소할"
+   ],
+   "distract_eum": [
+    "망",
+    "병",
+    "반"
+   ],
+   "audio": "hanja/audio/e0963.mp3",
+   "src": {
+    "hun": "edu1800",
+    "eum": "edu1800 · unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "jmdict(흔한 낱말) · 뜻 ko = 같은 한자어 模倣 의 한국 낱말 kaikki_ko(영어 풀이 겹침) · nikl 5급",
+    "ko_words": "模倣 kaikki_ko · nikl 5급 · jmdict 흔한 같은 한자어, 倣似 kowikt · 흔함 근거 없음",
+    "ja_word_on": "jmdict(흔한 낱말 · 가나에 음독) · 뜻 ko 근거는 ja_word 와 같은 규칙(뜻 대조 못 한 것 뺌)",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e0964",
+   "k": "碧",
+   "hun": "푸를",
+   "eum": "벽",
+   "hun_std": "푸를",
+   "strokes": 14,
+   "radical": "石",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "벽공",
+     "han": "碧空"
+    },
+    {
+     "w": "벽안",
+     "han": "碧眼"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ヘキ",
+     "ヒャク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → キ (벽→ヘキ)",
+   "distract_hun": [
+    "빌",
+    "검소할",
+    "점"
+   ],
+   "distract_eum": [
+    "멱",
+    "박",
+    "별"
+   ],
+   "needs_check": true,
+   "check": [
+    "한자어가 모두 흔함 근거 없음(사전에만 있음): 碧空 碧眼",
+    "일본 낱말 없음(같은 한자어 한국 낱말을 못 찾음) — JMdict 흔한 낱말에도 없음"
+   ],
+   "audio": "hanja/audio/e0964.mp3",
+   "src": {
+    "hun": "edu1800",
+    "eum": "edu1800 · unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "碧空 kaikki_ko · 흔함 근거 없음, 碧眼 kaikki_ko · 흔함 근거 없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e0965",
+   "k": "乞",
+   "hun": "빌",
+   "eum": "걸",
+   "hun_std": "빌",
+   "strokes": 3,
+   "radical": "乙",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "구걸",
+     "han": "求乞"
+    },
+    {
+     "w": "걸식",
+     "han": "乞食"
+    }
+   ],
+   "ja": {
+    "on": [],
+    "kun": [
+     "こう"
+    ],
+    "joyo": true,
+    "word": {
+     "jp": "乞う",
+     "kana": "こう",
+     "ko": "빌다"
+    }
+   },
+   "ja_rule": null,
+   "distract_hun": [
+    "검소할",
+    "점",
+    "어조사"
+   ],
+   "distract_eum": [
+    "갈",
+    "결",
+    "각"
+   ],
+   "audio": "hanja/audio/e0965.mp3",
+   "src": {
+    "hun": "edu1800",
+    "eum": "edu1800 · unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "jmdict(흔한 낱말) · 뜻 ko = 이 글자 훈의 사전꼴 「빌다」(edu1800) · kaikki_ko 영어 풀이 겹침",
+    "ko_words": "求乞 kaikki_ko · nikl 6급, 乞食 kowikt · jmdict 흔한 같은 표기(뜻 대조 못 함)",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e0966",
+   "k": "儉",
+   "hun": "검소할",
+   "eum": "검",
+   "hun_std": "검소할",
+   "strokes": 15,
+   "radical": "人",
+   "radical_shape": "亻",
+   "edu": true,
+   "ja_form": "倹",
+   "ko_words": [
+    {
+     "w": "검소",
+     "han": "儉素"
+    },
+    {
+     "w": "검박",
+     "han": "儉薄"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ケン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "form": "倹",
+    "word_cand": {
+     "jp": "倹約",
+     "kana": "けんやく",
+     "en": "thrift; economy; frugality"
+    },
+    "word": null
+   },
+   "ja_rule": "ㅁ받침 → ン (검→ケン)",
+   "distract_hun": [
+    "점",
+    "어조사",
+    "도끼"
+   ],
+   "distract_eum": [
+    "감",
+    "겸",
+    "건"
+   ],
+   "needs_check": true,
+   "check": [
+    "일본 낱말 없음(같은 한자어 한국 낱말을 못 찾음) — 후보 倹約 けんやく 「thrift; economy; frugality」"
+   ],
+   "audio": "hanja/audio/e0966.mp3",
+   "src": {
+    "hun": "edu1800",
+    "eum": "edu1800 · unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "joyo_wp(음훈 · 倹 ← 儉) · unihan kJoyoKanji",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "儉素 kowikt · nikl 6급, 儉薄 kowikt · 흔함 근거 없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)",
+    "ja_form": "plan · 접은 신자체 倹 → 儉"
+   }
+  },
+  {
+   "id": "e0967",
+   "k": "卜",
+   "hun": "점",
+   "eum": "복",
+   "hun_std": "점",
+   "strokes": 2,
+   "radical": "卜",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "가복",
+     "han": "加卜"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ボク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (복→ボク)",
+   "distract_hun": [
+    "어조사",
+    "도끼",
+    "벼"
+   ],
+   "distract_eum": [
+    "부",
+    "폭",
+    "목"
+   ],
+   "needs_check": true,
+   "check": [
+    "한자어 1개뿐(근거 있는 낱말 부족)",
+    "한자어가 모두 흔함 근거 없음(사전에만 있음): 加卜",
+    "일본 낱말 없음(같은 한자어 한국 낱말을 못 찾음) — JMdict 흔한 낱말에도 없음"
+   ],
+   "audio": "hanja/audio/e0967.mp3",
+   "src": {
+    "hun": "edu1800",
+    "eum": "edu1800 · unihan kHangul",
+    "strokes_radical": "unihan · 부수+나머지 획",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "加卜 kowikt · 흔함 근거 없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e0968",
+   "k": "兮",
+   "hun": "어조사",
+   "eum": "혜",
+   "hun_std": "어조사",
+   "strokes": 4,
+   "radical": "八",
+   "edu": true,
+   "ko_words": [],
+   "ja": {
+    "on": [
+     "ケイ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "받침 없음 · ㅔ → エイ · ㅎ → カ행 (혜→ケイ)",
+   "distract_hun": [
+    "도끼",
+    "벼",
+    "벼슬아치"
+   ],
+   "distract_eum": [
+    "예",
+    "해",
+    "애"
+   ],
+   "needs_check": true,
+   "check": [
+    "한자어 0개뿐(근거 있는 낱말 부족)",
+    "일본 낱말 없음(같은 한자어 한국 낱말을 못 찾음) — JMdict 흔한 낱말에도 없음"
+   ],
+   "audio": "hanja/audio/e0968.mp3",
+   "src": {
+    "hun": "edu1800",
+    "eum": "edu1800 · unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e0969",
+   "k": "斤",
+   "hun": "도끼",
+   "eum": "근",
+   "hun_std": "도끼",
+   "strokes": 4,
+   "radical": "斤",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "근중",
+     "han": "斤重"
+    },
+    {
+     "w": "만근",
+     "han": "萬斤"
+    }
+   ],
+   "ja": {
+    "on": [
+     "キン"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン (근→キン)",
+   "distract_hun": [
+    "벼",
+    "벼슬아치",
+    "맡길"
+   ],
+   "distract_eum": [
+    "긴",
+    "긍",
+    "금"
+   ],
+   "needs_check": true,
+   "check": [
+    "한자어가 모두 흔함 근거 없음(사전에만 있음): 斤重 萬斤",
+    "일본 낱말 없음(같은 한자어 한국 낱말을 못 찾음) — JMdict 흔한 낱말에도 없음"
+   ],
+   "audio": "hanja/audio/e0969.mp3",
+   "src": {
+    "hun": "edu1800",
+    "eum": "edu1800 · unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "斤重 kowikt · 흔함 근거 없음, 萬斤 kowikt · 흔함 근거 없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e0970",
+   "k": "禾",
+   "hun": "벼",
+   "eum": "화",
+   "hun_std": "벼",
+   "strokes": 5,
+   "radical": "禾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "가화",
+     "han": "嘉禾"
+    },
+    {
+     "w": "화척",
+     "han": "禾尺"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "받침 없음 · ㅎ → カ행 (화→カ)",
+   "distract_hun": [
+    "벼슬아치",
+    "맡길",
+    "희롱할"
+   ],
+   "distract_eum": [
+    "와",
+    "회",
+    "휘"
+   ],
+   "needs_check": true,
+   "check": [
+    "한자어가 모두 흔함 근거 없음(사전에만 있음): 嘉禾 禾尺",
+    "일본 낱말 없음(같은 한자어 한국 낱말을 못 찾음) — JMdict 흔한 낱말에도 없음"
+   ],
+   "audio": "hanja/audio/e0970.mp3",
+   "src": {
+    "hun": "edu1800",
+    "eum": "edu1800 · unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "嘉禾 kowikt · 흔함 근거 없음, 禾尺 kowikt · 흔함 근거 없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e0971",
+   "k": "吏",
+   "hun": "벼슬아치",
+   "eum": "리",
+   "hun_std": "벼슬아치",
+   "strokes": 6,
+   "radical": "口",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "이두",
+     "han": "吏讀"
+    },
+    {
+     "w": "이조",
+     "han": "吏曹"
+    }
+   ],
+   "ja": {
+    "on": [
+     "リ"
+    ],
+    "kun": [],
+    "joyo": true,
+    "word": {
+     "jp": "官吏",
+     "kana": "かんり",
+     "ko": "관리"
+    },
+    "word_on": {
+     "jp": "官吏",
+     "kana": "かんり",
+     "ko": "관리"
+    }
+   },
+   "ja_rule": "받침 없음 → 그대로 (리→リ)",
+   "distract_hun": [
+    "맡길",
+    "희롱할",
+    "가물"
+   ],
+   "distract_eum": [
+    "니",
+    "닉",
+    "륵"
+   ],
+   "needs_check": true,
+   "check": [
+    "한자어가 모두 흔함 근거 없음(사전에만 있음): 吏讀 吏曹"
+   ],
+   "audio": "hanja/audio/e0971.mp3",
+   "src": {
+    "hun": "edu1800",
+    "eum": "edu1800 · unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "jmdict(흔한 낱말) · 뜻 ko = 같은 한자어 官吏 의 한국 낱말 2차(영어 풀이 겹침) · 12-22 2차 사전 읽기 · nikl 3급",
+    "ko_words": "吏讀 kaikki_ko · 흔함 근거 없음, 吏曹 kaikki_ko · 흔함 근거 없음",
+    "ja_word_on": "jmdict(흔한 낱말 · 가나에 음독) · 뜻 ko 근거는 ja_word 와 같은 규칙(뜻 대조 못 한 것 뺌)",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e0972",
+   "k": "托",
+   "hun": "맡길",
+   "eum": "탁",
+   "hun_std": "맡길",
+   "strokes": 6,
+   "radical": "手",
+   "radical_shape": "扌",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "차탁",
+     "han": "茶托"
+    },
+    {
+     "w": "탁발승",
+     "han": "托鉢僧"
+    }
+   ],
+   "ja": {
+    "on": [
+     "タク"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄱ받침 → ク (탁→タク)",
+   "distract_hun": [
+    "희롱할",
+    "가물",
+    "갑자기"
+   ],
+   "distract_eum": [
+    "타",
+    "탈",
+    "탑"
+   ],
+   "needs_check": true,
+   "check": [
+    "한자어가 모두 흔함 근거 없음(사전에만 있음): 茶托 托鉢僧",
+    "일본 낱말 없음(같은 한자어 한국 낱말을 못 찾음) — JMdict 흔한 낱말에도 없음"
+   ],
+   "audio": "hanja/audio/e0972.mp3",
+   "src": {
+    "hun": "edu1800",
+    "eum": "edu1800 · unihan kHangul",
+    "strokes_radical": "wikt · unihan · kanjivg(부수 모양)",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "茶托 kaikki_ko 2차(표기 여럿 나눔 · 한자 표기 문서) · 흔함 근거 없음, 托鉢僧 kowikt · 흔함 근거 없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e0973",
+   "k": "弄",
+   "hun": "희롱할",
+   "eum": "롱",
+   "hun_std": "희롱할",
+   "strokes": 7,
+   "radical": "廾",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "농담",
+     "han": "弄談"
+    },
+    {
+     "w": "완롱",
+     "han": "玩弄"
+    }
+   ],
+   "ja": {
+    "on": [
+     "ロウ"
+    ],
+    "kun": [
+     "もてあそぶ"
+    ],
+    "joyo": true,
+    "word_cand": {
+     "jp": "翻弄",
+     "kana": "ほんろう",
+     "en": "having at one's mercy; trifling with; toying with"
+    },
+    "word": null
+   },
+   "ja_rule": "ㅇ받침 → ウ (롱→ロウ)",
+   "distract_hun": [
+    "가물",
+    "갑자기",
+    "어두울"
+   ],
+   "distract_eum": [
+    "룡",
+    "륭",
+    "론"
+   ],
+   "needs_check": true,
+   "check": [
+    "한자어가 모두 흔함 근거 없음(사전에만 있음): 弄談 玩弄",
+    "일본 낱말 없음(같은 한자어 한국 낱말을 못 찾음) — 후보 翻弄 ほんろう 「having at one's mercy; trifling with; toying with」"
+   ],
+   "audio": "hanja/audio/e0973.mp3",
+   "src": {
+    "hun": "edu1800",
+    "eum": "edu1800 · unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "joyo_wp(음훈) · unihan kJoyoKanji",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "弄談 kaikki_ko · 흔함 근거 없음, 玩弄 kaikki_ko · 흔함 근거 없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e0974",
+   "k": "旱",
+   "hun": "가물",
+   "eum": "한",
+   "hun_std": "가물",
+   "strokes": 7,
+   "radical": "日",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "한발",
+     "han": "旱魃"
+    },
+    {
+     "w": "대한",
+     "han": "大旱"
+    }
+   ],
+   "ja": {
+    "on": [
+     "カン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "word": null
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ행 (한→カン)",
+   "distract_hun": [
+    "갑자기",
+    "어두울",
+    "붙을"
+   ],
+   "distract_eum": [
+    "항",
+    "안",
+    "헌"
+   ],
+   "needs_check": true,
+   "check": [
+    "일본 낱말 없음(같은 한자어 한국 낱말을 못 찾음) — JMdict 흔한 낱말에도 없음"
+   ],
+   "audio": "hanja/audio/e0974.mp3",
+   "src": {
+    "hun": "edu1800",
+    "eum": "edu1800 · unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "旱魃 kowikt · nikl 5급, 大旱 kaikki_ko · 흔함 근거 없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e0975",
+   "k": "忽",
+   "hun": "갑자기",
+   "eum": "홀",
+   "hun_std": "갑자기",
+   "strokes": 8,
+   "radical": "心",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "소홀",
+     "han": "疏忽"
+    },
+    {
+     "w": "경홀",
+     "han": "輕忽"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コツ"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": null
+   },
+   "ja_rule": "ㄹ받침 → ツ · ㅎ → カ행 (홀→コツ)",
+   "distract_hun": [
+    "어두울",
+    "붙을",
+    "거리"
+   ],
+   "distract_eum": [
+    "올",
+    "훌",
+    "휼"
+   ],
+   "needs_check": true,
+   "check": [
+    "일본 낱말 없음(같은 한자어 한국 낱말을 못 찾음) — JMdict 흔한 낱말에도 없음"
+   ],
+   "audio": "hanja/audio/e0975.mp3",
+   "src": {
+    "hun": "edu1800(그 밖 훈 문득)",
+    "eum": "edu1800 · unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ja_word": "없음 — word_cand 는 jmdict 흔한 낱말 후보(한국어 뜻 근거 없음 · 화면은 안 씀)",
+    "ko_words": "疏忽 kowikt · nikl 4급, 輕忽 kowikt · 흔함 근거 없음",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  },
+  {
+   "id": "e0976",
+   "k": "昏",
+   "hun": "어두울",
+   "eum": "혼",
+   "hun_std": "어두울",
+   "strokes": 8,
+   "radical": "日",
+   "edu": true,
+   "ko_words": [
+    {
+     "w": "황혼",
+     "han": "黃昏"
+    },
+    {
+     "w": "혼수",
+     "han": "昏睡"
+    }
+   ],
+   "ja": {
+    "on": [
+     "コン"
+    ],
+    "kun": [],
+    "joyo": false,
+    "jinmei": true,
+    "word": {
+     "jp": "黄昏",
+     "kana": "たそがれ",
+     "ko": "황혼"
+    },
+    "word_on": {
+     "jp": "昏睡",
+     "kana": "こんすい",
+     "ko": "혼수"
+    }
+   },
+   "ja_rule": "ㄴ받침 → ン · ㅎ → カ행 (혼→コン)",
+   "distract_hun": [
+    "붙을",
+    "거리",
+    "본뜰"
+   ],
+   "distract_eum": [
+    "온",
+    "훈",
+    "홍"
+   ],
+   "audio": "hanja/audio/e0976.mp3",
+   "src": {
+    "hun": "edu1800",
+    "eum": "edu1800 · unihan kHangul",
+    "strokes_radical": "wikt · unihan",
+    "ja": "unihan kJapanese (상용 아님)",
+    "ja_word": "jmdict(흔한 낱말) · 뜻 ko = 같은 한자어 黃昏 의 한국 낱말 kaikki_ko(영어 풀이 겹침) · nikl 6급",
+    "ko_words": "黃昏 kaikki_ko · nikl 6급 · jmdict 흔한 같은 한자어, 昏睡 kaikki_ko · jmdict 흔한 같은 한자어",
+    "ja_word_on": "jmdict(흔한 낱말 · 가나에 음독) · 뜻 ko 근거는 ja_word 와 같은 규칙(뜻 대조 못 한 것 뺌)",
+    "distract": "auto",
+    "ja_rule": "auto (1일째 꼴 규칙)"
+   }
+  }
+ ],
+ "sources": {
+  "unihan": "Unicode Unihan (~/.cache/dokadoka-kanji/Unihan.zip) — kHangul · kTotalStrokes · kRSUnicode · kJapanese · kJapaneseOn · kJapaneseKun · kJoyoKanji · kJinmeiyoKanji · kKoreanEducationHanja · kZVariant · kSemanticVariant · kTraditionalVariant · kSpecializedSemanticVariant · kIRG_KSource",
+  "edu1800": "https://ko.wiktionary.org/wiki/부록:한문_교육용_기초_한자_1800 (action=raw · 교육용 대표 훈음 · 중학교용 900/고등학교용 900 칸)",
+  "wikt": "https://ko.wiktionary.org/wiki/<글자> (action=raw 「한자풀이」 틀의 훈·음·획 — 교육용 밖 글자의 훈 · 한국 획수)",
+  "kanjivg": "KanjiVG (~/.cache/dokadoka-kanji/kanjivg.xml.gz · CC BY-SA 3.0) — 부수 모양(亻·氵 등)만",
+  "joyo_wp": "https://ja.wikipedia.org/wiki/常用漢字一覧 (action=raw · 2010 상용한자표의 글자·구자체·음훈) — 旧字体 칸은 신자체 → 한국 정자 접기의 근거",
+  "kaikki_ko": "https://kaikki.org/dictionary/Korean/ (영어 위키낱말사전 한국어 낱말 추출 · CC BY-SA · 낱말의 한자 표기 hanja 칸) — 한자어 ko_words 와 일본 낱말 뜻(같은 한자어 한국 낱말)",
+  "kowikt": "한국어 위키낱말사전 덤프 kowiktionary-latest-pages-articles(2026-12 · CC BY-SA) 한국어 칸 「어원: 한자 [[…]]」 — 한자어 ko_words 의 둘째 근거",
+  "nikl": "국립국어원 국제 통용 한국어 표준 교육과정 어휘 등급 목록(2017 · 공공누리 1유형 · ~/.cache/dokadoka-koword/nikl-levels.xlsx) — 한자어가 흔한지(1~6급)",
+  "jmdict": "JMdict(EDRDG · CC BY-SA 4.0) jmdict-simplified 3.6.2 흔한 낱말(common) — 일본 낱말·가나",
+  "plan": "cjm_tools/ext/sets.py · HANJA_EXT_DATA_2026-12-22.md (신자체 → 한국 정자 접기 표 · 담당 판단 칸 포함)",
+  "auto": "make_cjm_auto.py · ext/make_ext.py 자동(오답 고르기 · 받침 규칙 문구 · 훈 끝꼴 바꿈)"
+ }
+}
