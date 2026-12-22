@@ -1,0 +1,163 @@
+/* 12-22 첫 시작 흐름(onboard impl.md R1~R19) · 연두 = 나 · 보라 = 상대 · 빨강 = 도장 · 녹음 점만 */
+
+/* ── 첫날 꼴(R2 · png A1) ── */
+.hFirst{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:6px 4px 0;min-height:0}
+.hFBrand{font-size:12px;color:var(--dim);margin:0}
+.hFHook{margin:0;font:800 28px/1.3 var(--ff);letter-spacing:-.02em;word-break:keep-all}
+.hFHook>span:first-child{display:block}
+.hFSub{display:block;margin-top:8px;font-size:21px;font-weight:700;color:var(--sub)}
+.hFPa{align-self:stretch;margin-right:56px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:12px 14px 14px;border-radius:18px 18px 18px 4px;background:#9d8cff1f;text-align:left}
+.hFTag{font-size:14px;font-weight:800;color:var(--voice)}
+.hFBars{display:flex;align-items:center;gap:3px;height:36px}
+.hFBars i{flex:none;width:6px;border-radius:3px;background:var(--voice);opacity:.45}
+.hFPa:active{background:#9d8cff33}
+.hFMe{align-self:stretch;margin-left:56px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px;border-radius:18px 18px 4px 18px;border:2px dashed #c8ff3e80}
+.hFMe .hFTag{color:var(--me)}
+.hFQ{align-self:center;font:800 30px/1 var(--ff);color:var(--me)}
+.hFSteps{margin:0;font-size:16px;color:var(--sub);text-align:center}
+.hFSteps i{font-style:normal;color:var(--dim)}
+.hFLinks{display:flex;flex:none;margin-top:6px}
+.hFLinks button{flex:1;min-height:48px;font-size:15px;font-weight:600;color:var(--sub);background:none}
+@media (max-height:700px){.hFHook{font-size:24px}.hFSub{font-size:18px}.hFSteps{display:none}.hFirst{gap:10px}}
+
+/* ── 홈(B · C · 끝난 날) ── */
+.hOrd{flex:none;margin:6px 0 8px;font-size:14px;color:var(--sub);text-align:center;line-height:1.5}
+.hOrd span{white-space:nowrap}
+.hOrd i{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:4px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--sub);font:700 11px/1 var(--ff);font-style:normal;vertical-align:1px}
+#hGo{flex-direction:column;gap:2px}
+#hGo .hGoT{font-size:19px;font-weight:800}
+#hGo .hGoS{font-size:14px;font-weight:700;opacity:.72}
+.hYd{margin:10px 4px 0;font-size:15px;color:var(--sub);display:flex;align-items:center;flex-wrap:wrap;gap:6px;word-break:keep-all}
+.hYd span{color:var(--txt)}
+.hYd .nd{width:14px;height:14px}
+.hNext{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:var(--sf);font-size:15px;color:var(--sub);line-height:1.5}
+.hNext small{display:block;font-size:13px;color:var(--dim)}
+.hNext .jp.pa{color:var(--voice)}.hNext .jp.me{color:var(--me)}
+.hNext i{font-style:normal;color:var(--dim)}
+.hStory{flex:none;display:flex;align-items:center;gap:10px;width:100%;min-height:64px;margin-top:10px;padding:8px 16px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);text-align:left}
+.hStory>span{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.hStory b{font-size:17px;font-weight:700}
+.hStory small{font-size:14px;color:var(--sub)}
+.hStory>i{font-style:normal;font-size:20px;color:var(--sub)}
+.hLead b{color:var(--txt);font-weight:800}
+.hList.big .hLi{border-left:0;border-radius:16px;background:var(--sf);padding:14px 16px}
+.hList.big .hLi b{font-size:24px}
+.hList.big .hLi .t>span{font-size:16px}
+.hList.big .hLi>.spk{width:22px;height:22px}
+
+/* ── 아래 띠(R8) ── */
+.tabs{position:absolute;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid var(--line)}
+.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:700;color:var(--dim);background:none}
+.tabs svg{width:24px;height:24px}
+.tabs button.on{color:#fff}
+.tabs button.on::before{content:'';position:absolute;top:-1px;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:#fff}
+#app.tb #home,#app.tb #pick,#app.tb #rec{padding-bottom:76px}
+
+/* ── 골라서 ── */
+.pkRand{flex:none;margin-left:auto;min-height:48px;padding:0 14px;border-radius:24px;background:var(--sf2);font-size:15px;font-weight:700}
+.pkLg,.mapLg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 2px 10px;font-size:14px;color:var(--sub)}
+.pkLg span,.mapLg span{display:inline-flex;align-items:center;gap:5px}
+.pkLg .nd,.mapLg .nd{width:14px;height:14px}
+.pkGo.pkAll{background:var(--sf2);border:0}
+.pkGo.pkAll .pkIc{background:var(--sf);color:var(--me)}
+
+/* ── 내 기록 · 설정(R9 · png E1) ── */
+#rec{padding:0 16px}
+.rcTop{flex:none;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 4px}
+.rcTop b{font-size:20px;font-weight:800}
+.rcTop span{font-size:14px;color:var(--sub)}
+.rcBody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-bottom:12px}
+.rcCard{background:var(--sf);border-radius:18px;padding:14px}
+.rcNums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.rcNums b{display:block;font-size:26px;font-weight:800}
+.rcNums span{font-size:13px;color:var(--sub)}
+.rcWeek{display:flex;justify-content:space-between;margin-top:12px}
+.rcWeek span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:13px;color:var(--dim);box-shadow:inset 0 0 0 1px var(--line)}
+.rcWeek span.on{background:#c8ff3e26;color:var(--me);box-shadow:none}
+.rcWeek span.today{box-shadow:inset 0 0 0 2px #fff;color:#fff}
+.rcHd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rcHd b{font-size:17px;font-weight:700}
+.rcHd button{min-height:48px;padding:0 4px;font-size:15px;color:var(--sub);background:none}
+.rcMapG{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 4px}
+.rcMapG .nd{width:22px;height:22px}.rcMapG .nd.show{width:26px;height:26px}
+.rcSec{margin:6px 6px -4px;font-size:14px;font-weight:700;color:var(--dim)}
+.rcSet{padding:4px 14px}
+.rcRow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:6px 0;background:none;text-align:left;border-top:1px solid var(--line)}
+.rcSet .rcRow:first-child,.rcCard>.rcRow{border-top:0}
+.rcCard>.rcRow{border-top:1px solid var(--line);margin-top:6px}
+.rcRow b{font-size:17px;font-weight:700;display:flex;flex-direction:column}
+.rcRow b small{font-size:13px;font-weight:500;color:var(--sub)}
+.rcRow>span{font-size:15px;color:var(--sub);white-space:nowrap}
+.rcRow i{font-style:normal}
+
+/* ── 내일 약속(R6 · png A4) ── */
+#remind,#fork{padding:20px 16px 20px;gap:10px}
+.rmBody,.fkBody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.rmGot,.fkGot{position:relative;padding:14px 88px 14px 16px;border-radius:18px;background:var(--sf);display:flex;flex-direction:column;gap:4px}
+.rmGot small,.fkGot small,.fkNx small{font-size:13px;color:var(--sub)}
+.rmGot b,.fkGot b{font:700 26px/1.3 var(--ff);color:var(--me)}
+.rmGot span,.fkGot span,.fkNx span{font-size:15px;color:var(--sub)}
+.rmSeal{position:absolute;right:14px;top:50%;width:62px;height:62px;margin-top:-31px;border-radius:50%;border:3px solid var(--seal);color:var(--seal);display:grid;place-items:center;text-align:center;font:800 13px/1.1 var(--ff);font-style:normal;transform:rotate(-12deg);opacity:0}
+.rmSeal.hit{opacity:1;animation:rmHit .22s ease-out}
+@keyframes rmHit{from{transform:rotate(-12deg) scale(1.25);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+#remind h2,#fork h2{margin:8px 0 0;font:800 24px/1.35 var(--ff);word-break:keep-all}
+.rmSub,.fkSub{margin:0;font-size:16px;color:var(--sub);word-break:keep-all}
+.rmQ{margin:8px 0 0;font-size:15px;font-weight:700;color:var(--sub)}
+.rmChips{display:flex;gap:8px}
+.rmChips button{flex:1;min-height:52px;border-radius:26px;background:var(--sf2);font-size:16px;font-weight:700;color:var(--sub)}
+.rmChips button.on{box-shadow:inset 0 0 0 2px #fff;color:#fff}
+#rmGo,#fkGo{flex-direction:column;gap:2px;height:68px}
+.lnkB{flex:none;min-height:48px;font-size:15px;font-weight:600;color:var(--sub);background:none;text-decoration:underline}
+
+/* ── 어제 말 뒤 갈림(R15-2 · png B2) ── */
+.fkNg{margin:0;font-size:15px;color:var(--sub)}
+.fkNx{padding:12px 14px;border-radius:16px;background:#9d8cff1f;display:flex;flex-direction:column;gap:4px}
+.fkNx b{font:700 20px/1.35 var(--ff);color:var(--voice)}
+
+/* ── 아래 시트 한 부품 ── */
+.bSh{position:absolute;inset:0;z-index:40;background:#000a;display:flex;align-items:flex-end}
+.bShBox{width:100%;max-height:88%;overflow-y:auto;padding:8px 16px calc(16px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--sf);display:flex;flex-direction:column;gap:8px}
+.bShGrab{align-self:center;width:40px;height:4px;border-radius:2px;background:var(--line);margin-bottom:6px}
+.bShBox h2{margin:4px 2px 0;font-size:20px;font-weight:800}
+.bShSub{margin:0 2px 4px;font-size:15px;color:var(--sub)}
+.bShRow{display:flex;align-items:center;gap:12px;width:100%;min-height:76px;padding:10px 12px;border-radius:16px;background:var(--sf2);text-align:left}
+.bShRow .ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sf)}
+.bShRow .ic svg{width:24px;height:24px}
+.bShRow .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.bShRow b{font-size:19px;font-weight:700}
+.bShRow small{font-size:15px;color:var(--sub);word-break:keep-all}
+.bShRow .go{font-style:normal;font-size:20px;color:var(--sub)}
+.bShBox .btnMain{margin-top:6px}
+.bShLnk{min-height:48px;font-size:15px;color:var(--sub);background:none}
+
+/* ── 이야기 한 쪽 · 이어 읽기(R1 · R18) ── */
+.stTx.stOne{font-size:22px;font-weight:600}
+.stTx.stUp{margin-top:14px;color:var(--me)}
+.stKept{margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--sf);display:flex;flex-direction:column;gap:4px}
+.stKept b{font-size:22px;color:var(--me)}
+.stKept span{font-size:15px;color:var(--sub)}
+
+/* ── 결과 도장 「알아들음」 두 줄 ── */
+#result .rxSeal.heard{font-size:13px;line-height:1.1}
+
+/* ── 12-22 검수2 ── */
+.hVolB{display:inline-flex;align-items:center;justify-content:flex-start;min-width:48px;min-height:48px;margin:-14px -12px -14px 0;padding:0;background:none;vertical-align:middle;cursor:pointer}
+.hVolB .hVol{margin-right:0}
+.hToast{position:absolute;left:16px;right:16px;top:56px;z-index:30;padding:12px 14px;border-radius:14px;background:var(--sf2);color:var(--txt);font-size:15px;font-weight:700;text-align:center;box-shadow:0 6px 20px #0008}
+.hLead.big{font-size:18px;font-weight:700;color:var(--sub);margin-bottom:16px}
+.hLead.big b{color:var(--txt)}
+.hNext .ko{display:block;margin-top:2px;font-size:14px;color:var(--sub);word-break:keep-all}
+.fkNx .fkTx{font-size:18px;font-weight:700;color:var(--txt);word-break:keep-all}
+.rcTg i{display:inline-block;min-width:64px;padding:6px 12px;border-radius:16px;background:var(--sf2);color:var(--txt);font-size:15px;font-weight:700;text-align:center}
+.rcTg i.on{box-shadow:inset 0 0 0 2px #fff}
+#result .rxSeal.big{top:10px;right:10px}
+.rlMicQ{margin-top:14px;text-align:center;font-size:14px;color:var(--sub);word-break:keep-all}
+.rlMicQ p{margin:0}
+.rlNoMic{min-height:48px;padding:0 14px;font-size:15px;color:var(--sub);background:none}
+.volTabs.hj{flex-wrap:wrap}
+.volTabs .vtHj{flex:1 0 100%;display:flex;align-items:center;justify-content:space-between;gap:8px;height:48px;padding:0 14px;text-align:left}
+.vtHj>span{display:flex;align-items:baseline;gap:8px;min-width:0;overflow:hidden}
+.vtHj small{font:600 12px/1.15 var(--ff);color:var(--dim);overflow:hidden;text-overflow:ellipsis}
+.vtHj>i{font-style:normal;font-size:18px;color:var(--sub)}
+@media (max-height:700px){.hFBrand{display:none}}
+.volTabs.v3 button.vtHj{flex-direction:row;justify-content:space-between;padding:0 14px}

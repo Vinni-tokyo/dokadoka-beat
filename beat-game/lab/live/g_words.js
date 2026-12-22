@@ -32,7 +32,7 @@
      · 모아 보기 = 「N개 다 말했어요 ✓」 + 줄마다 ▶ 하나(원어민 → 내 소리) · 「못 한 것만 한 번 더」 · 「뜻 맞히기 ›」 · 처음 한 번 안내 셋(once1) · 녹음 중 마이크 테두리만 */
 (function(){'use strict';
 const L=window.LIVE,esc=L.esc,here=((document.currentScript&&document.currentScript.src)||'').replace(/[^/]*$/,'');
-{const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_words.css?v=14';document.head.append(k)}
+{const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_words.css?v=17';document.head.append(k)}
 const AUTO=/[?&]auto=1/.test(location.search);
 const asrReady=new Promise(r=>{if(L.asr)return r();const s=document.createElement('script');s.src=here+'asr.js?v=22';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
 const SPK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
@@ -79,6 +79,21 @@ const kanaKo=(()=>{const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋ�
    res.push(one(r));pv=r[r.length-1]}}catch(e){return ''}
   return res.join('').replace(/ +/g,' ').trim()}})();
 L.kanaKo=kanaKo;
+/* 12-22 한자 훈음 칩(사용자 승인): 낱말 · 덩어리 글 밑에 한자마다 「箸 젓가락 저」 · 정자가 다르면 「駅 역 역 (驛)」 · 국자 「働 일본 글자 · 일하다」
+   칩 줄 끝 = 자료의 문구 줄 그대로(다리 · 숙자훈 · 일본어 뜻 메모). 한자 3자 넘으면 3자 + 「…」. 자료 hanja_ko.json(표현 담당 hunum · word_hanja 에서 필요한 칸만) · 못 받으면 칩 없음
+   한국인 · 일본어 학습일 때만(?lang= 이 ja 아닌 판은 자료를 안 받음) */
+const HJON=!/[?&]lang=(?!ja(&|$))/.test(location.search),HJMAX=3;
+const hjReady=HJON?fetch(here+'hanja_ko.json?v=2').then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
+let HJ=null;
+const hjHtml=t=>{if(!HJ||!t)return '';const x=HJ.w[t]||HJ.w[t.replace(/[、。，,.？?！!\s]+$/,'')]||[],ov=x[3]||{},cs=[];for(const ch of t)if(/[\u3400-\u9fff]/.test(ch)&&HJ.c[ch]&&!cs.includes(ch))cs.push(ch);if(!cs.length)return '';
+ const J=s=>'<b class="jp" lang="ja">'+esc(s)+'</b>';
+ const chip=ch=>{const v=Object.assign([],HJ.c[ch],ov[ch]||[]);return '<span class="hjC">'+J(ch)+' '+(v[3]?'일본 글자 · '+esc(v[0]):esc(v[0]+' '+v[1])+(v[2]?' ('+esc(v[2])+')':''))+'</span>'};   /* 넷째 칸 = 이 글에서만 바뀌는 훈(本 → 책 본) */
+ /* 3자 넘으면 3자만: 다리 · 숙자훈 · 문구에 이어지는 글자(긴 한자어 먼저 · 金曜日 의 曜) → 글 순서 · 보이는 차례는 글 순서 */
+ let sh=cs;if(cs.length>HJMAX){const ws=[].concat((x[0]||[]).map(a=>a[0]),(x[1]||[]).map(a=>a[0]),(x[2]||[]).map(a=>a[0]).filter(Boolean)).sort((a,b)=>b.length-a.length),pk=[];
+  for(const w of ws)for(const ch of w)if(cs.includes(ch)&&!pk.includes(ch))pk.push(ch);for(const ch of cs)if(!pk.includes(ch))pk.push(ch);const keep=pk.slice(0,HJMAX);sh=cs.filter(ch=>keep.includes(ch))}
+ /* 셋째 칸 = 화면에 그대로 찍을 문구 줄 [앞 한자어|null, 글] · 줄마다 한 덩이(덩이 안에서는 안 끊김 · 넘치면 「…」) */
+ const tail=(x[2]||[]).map(([w,s])=>'<i>'+(w?J(w)+': ':'')+esc(s)+'</i>');
+ return '<span class="wdHj">'+sh.map(chip).join('')+(sh.length<cs.length?'<span class="hjM">…</span>':'')+(tail.length?'<span class="wdHb">'+tail.join('')+'</span>':'')+'</span>'};
 L.words=(key,X)=>{const it=L.item(key),wd=((X||{})[key]||{}).wd||[],sj=((L.sent(key)||{}).me||{}).jp||'';
  return (it&&it.w||[]).slice(0,3).map((w,i)=>{const d=wd[i]&&wd[i]['글']===w[0]?wd[i]:{};
   return {i,jp:w[0],kana:w[1],ko:d['뜻']||w[2],rd:d['한글소리']||kanaKo(w[1])||w[1],x:xOf(d['덧말']||'',w[0],sj),l:d['전에들은말']||null,no:Array.isArray(d['오답2'])?d['오답2']:null,audio:w[3]}})};
@@ -93,7 +108,7 @@ L.wordNo=(w,cands,more)=>{const out=[],ok=t=>t&&!BTNLIKE.test(String(t).trim())&
  return out};
 
 L.reg('words',{async run(stage,o){
- const X=await L.extra(),key=o.key,s=o.sent,W=L.words(key,X),MT=(L.tag&&L.tag(key,'me'))||'내 대답',PT=L.tag&&L.tag(key,'paS');   /* 12-20 역할 놀이 검수 🟡2: 이름표 = 역할 칸 */
+ HJ=await hjReady;const X=await L.extra(),key=o.key,s=o.sent,W=L.words(key,X),MT=(L.tag&&L.tag(key,'me'))||'내 대답',PT=L.tag&&L.tag(key,'paS');   /* 12-20 역할 놀이 검수 🟡2: 이름표 = 역할 칸 */
  await asrReady;const AS=L.asr||null,CHK=!!(o.pilot&&o.pilot.chk)&&!!AS&&!!AS.guCheck;if(CHK)await AS.chkPrep();let asrWant=CHK&&AS.pref()==='on';   /* 12-20 S9 말 알아듣기 */
  if(stage.aborted)return;
  const res={ok:true,first:[],taps:0,reps:0,words:{quiz:[],replay:0}};
@@ -147,6 +162,7 @@ L.reg('words',{async run(stage,o){
  const press=(label,ms)=>new Promise(r=>{go.innerHTML=label;go.classList.remove('lock');const t0=performance.now();let tm=0;
   const end=()=>{clearTimeout(tm);go.onclick=null;r(!stage.aborted)};go.onclick=()=>{if(performance.now()-t0>(ms||300))end()};if(AUTO)tm=setTimeout(end,300);stage.wait(1e5).then(()=>{if(stage.aborted)end()})});
  const lock=label=>{go.innerHTML=label;go.classList.add('lock');go.onclick=null;foot.hidden=false};
+ let lockT=null;const lockTip=on=>{if(on&&!lockT){lockT=document.createElement('p');lockT.className='wdLockT';lockT.textContent='말하면 열려요';foot.insertBefore(lockT,go)}if(lockT)lockT.hidden=!on};   /* 12-22 R5-1 */
 
  /* 12-21 검수 🟡: 낱말이 든 문장 찾기(내 대답 → 상대 말) · 글자가 안 맞으면 활용 줄기(行く→行き · 覚える→覚え · 難しい→難しく)로
     → {k,n} 그 글에서 낱말 자리 · 없으면 null */
@@ -161,12 +177,14 @@ L.reg('words',{async run(stage,o){
  const cells=(i,sd)=>'<div class="wdRow">'+s[sd].chunks.map(c=>{const has=W[i]&&!!findW(c.jp,W[i]);return '<button type="button" class="wdCell'+(has?' on':'')+'"><b class="jp" lang="ja">'+inChunk(c.jp,i,i)+'</b><small>'+esc(c.ko)+'</small></button>'}).join('')+'</div>';
  /* 이름표: 내 대답 = 연두 · 상대 말 = 보라(그 장의 역할 이름) · 두 문장 다 없으면 주인만(「문장 속 자리」라 하지 않음) */
  const PTAG=(L.tag&&L.tag(key,'pa'))||((L.roleName?L.roleName(key):L._in3.whoOf(key))+'의 말');
- const cardTag=sd=>sd==='pa'?'<span class="wdTag pa">'+esc(PTAG)+' · 문장 속 자리</span>':'<span class="wdTag me">'+esc(MT)+(sd?' · 문장 속 자리':'')+'</span>';
+ const cardTag=(sd,i)=>{const n=W.slice(0,i+1).filter(w=>sideOf(w)===sd).length,o=(['첫','둘째','셋째','넷째'][n-1]||n+'번째')+' 낱말';   /* 12-22 onboard R5: 「문장 속 자리」 → 「내 대답의 첫 낱말」 */
+  return sd==='pa'?'<span class="wdTag pa">'+esc(PTAG)+'의 '+o+'</span>':'<span class="wdTag me">'+esc(MT)+(sd?'의 '+o:'')+'</span>'};
  /* 전에 들은 말: 그 말을 배운 적이 있을 때만(같은 문장이면 늘) */
  const lHtml=w=>{const l=w.l;if(!l||!l.jp||!(l.need===key||L.rec.learned(l.need)))return '';const j=l.jp.indexOf(l.w);
   return '<div class="wdL">전에 들은 말에도 있어요 · <span class="jp" lang="ja">'+(j<0?esc(l.jp):esc(l.jp.slice(0,j))+'<b>'+esc(l.w)+'</b>'+esc(l.jp.slice(j+l.w.length)))+'</span></div>'};
  /* 말 판이 넘치면 차례로: 1 상자 뜻 숨김 → 2 물결 숨김 → 3 낱말 글자 한 단 작게(뜻 · 덧말은 숨겨도 자리를 차지하므로 처음에 잼) */
- const fit=()=>{let f=0;say.dataset.fit=0;while(f<(CHK?5:3)&&say.scrollHeight>say.clientHeight+1)say.dataset.fit=++f};   /* 12-20 S9: 4 판정 · 들린 말 · 문장 작게 → 5 읽기 숨김(말 알아듣기 줄이 낄 때만 · 다른 장은 3 까지 그대로) */
+ const fit=()=>{let f=0;   /* 12-22 검수: 긴 문장(시편 ps-01-03 · 2권 duo-n4-07-12)은 3 단계로 모자라 뜻이 잘림 → 모든 장 4 문장 작게 · 5 읽기 숨김 · 6 뜻 작게 */
+ say.dataset.fit=0;while(f<6&&say.scrollHeight>say.clientHeight+1)say.dataset.fit=++f};   /* 12-20 S9: 4 판정 · 들린 말 · 문장 작게 → 5 읽기 숨김(말 알아듣기 줄이 낄 때만 · 다른 장은 3 까지 그대로) */
  /* 덩어리 칸 글: 한 줄(12-19 N7 · 375 「寒気がするんで/す」) — 칸 안에 들 때까지 한 줄 칸들을 같이 1px씩(→ 12) */
  const fitCells=()=>{for(const r of say.querySelectorAll('.wdRow')){const bs=[...r.querySelectorAll('.wdCell b')];if(!bs.length)continue;
   bs.forEach(b=>{b.style.fontSize='';b.style.whiteSpace='nowrap'});let z=parseFloat(getComputedStyle(bs[0]).fontSize)||20;
@@ -186,8 +204,8 @@ L.reg('words',{async run(stage,o){
  // ── ① 낱말 카드 ──
  async function card(i,av){   /* av = 저절로 넘김 한 낱말 {tok,first,buf,ok,cancel} · 멈춤이 눌리면 advTok 이 바뀌어 여기서 그만둠 */
   const w=W[i],live=()=>!av||av.tok===advTok;cur=i;dbg.ph='card';dbg.i=i;root.dataset.ph='card';if(av)root.classList.remove('kOn');   /* 🟢8: 뜻은 카드가 바뀔 때 같이 사라짐 */
-  const sd=sideOf(w);say.innerHTML=cardTag(sd)+cells(i,sd||'me')
-   +'<div class="wdMain"><div class="wdTx"><b class="wdW jp" lang="ja">'+esc(w.jp)+'</b>'+rdHtml(w)+'<span class="wdK">'+esc(w.ko)+'</span>'
+  const sd=sideOf(w);say.innerHTML=cardTag(sd,i)+cells(i,sd||'me')
+   +'<div class="wdMain"><div class="wdTx"><b class="wdW jp" lang="ja">'+esc(w.jp)+'</b>'+hjHtml(w.jp)+rdHtml(w)+'<span class="wdK">'+esc(w.ko)+'</span>'
    +(w.x?'<span class="wdX">'+esc(w.x)+'</span>':'')+lHtml(w)+'</div><button type="button" class="wdSpk" aria-label="낱말 다시 듣기">'+SPK+'</button></div><div class="wdWv"></div>';
   say.querySelector('.wdWv').append(wave);fitCells();fit();
   hand.innerHTML='<div class="wdNote">소리를 들은 뒤 뜻이 떠요</div>';
@@ -271,11 +289,11 @@ L.reg('words',{async run(stage,o){
   const box=hand.firstChild,mb=box.querySelector('.wdMicB'),rl=box.querySelector('.wdRl'),left=box.querySelector('.wdLeft'),cv=box.querySelector('.wdMwv'),
    nat=box.querySelector(TOOL?'.guSide.nat':'.wdNat'),my=box.querySelector(TOOL?'.guSide.my':'.wdMy'),note=box.querySelector('.wdNote span'),skip=box.querySelector('.wdSkip');
   lock(NEXT);if(!RECA)requestAnimationFrame(()=>requestAnimationFrame(()=>mb.classList.remove('pre')));   /* 원어민 소리가 끝나면 마이크가 밝아짐 = 내 차례 */
-  const ADV=q.adv||null;let advTap=false;if(ADV){foot.hidden=true;skip.hidden=true;box.classList.add('adv')}
+  const ADV=q.adv||null;let advTap=false;   /* 12-22 사용자 결정: 첫 허락 낱말도 저절로 넘김(멈춰 보여 주는 화면 없음) */if(ADV){foot.hidden=true;skip.hidden=true;box.classList.add('adv')}
   if(q.hint){box.insertAdjacentHTML('afterbegin','<div class="wdNote wdHint">'+esc(q.hint)+'</div>');box.classList.add('hasHint')}   /* 검수 🟡4: 두 문장 말해 보기 첫 문장 · 처음 한 번 */   /* 12-21 저절로 넘김: 「다음」 · 건너뛰기 숨김(첫 낱말이 조용할 때만 건너뛰기) */
   /* st: wait(자동 · 시작 전) · ask(마이크 허락 안내) · cue(「말해요」 신호) · rec · play(녹음 직후 내 소리) · nat(녹음 중 스피커 → 원어민) · idle */
   let buf=null,rc=null,busy=false,tok=0,t0=performance.now(),tGo=0,over=false,done,st='idle',quietRun=0,cap=null,lastCk=null,shown=false;   /* cap = 이 녹음의 알아듣기(12-20) · lastCk = 지난 판정 · shown = 이 녹음의 판정이 떴나 */
-  const openGo=()=>{if(!go.classList.contains('lock'))return;go.classList.remove('lock');tGo=performance.now()};
+  const openGo=()=>{lockTip(false);if(!go.classList.contains('lock'))return;go.classList.remove('lock');tGo=performance.now()};
   const ph=v=>{st=v;dbg.rec=v};ph(RECA?'wait':'idle');recBusy=()=>!!rc||st==='cue'||st==='rec';
   const look=c=>{mb.classList.remove('wait','pre','cue','on','done','play','off');if(c)mb.classList.add(c);mb.style.removeProperty('--lv')};   /* 마이크 모양 하나만 */
   /* 12-21 검수 🟡6: 판정마다 밝은 것 하나 — 두 곳 더 · 꺼짐 = 마이크(꽉 참) · 문장과 달라요 = 원어민 · 다 말했어요 · 세 번째 = 다음 */
@@ -285,8 +303,19 @@ L.reg('words',{async run(stage,o){
   const lit=(b,sec)=>{b.classList.add('snd');setTimeout(()=>b.classList.remove('snd'),sec*1000)};
   const playMy=()=>{if(!buf||stage.aborted)return;A.stop();const h=A.playBuf(buf,{when:now()+.05,wave:false,glow:false});R.my++;
    stage.glow('me');my.classList.add('snd');h.end.then(()=>{my.classList.remove('snd');if(!rc)stage.glow(null)});return h};
-  const nomic=()=>{ph('idle');look('off');mb.disabled=true;box.classList.remove('cmpOff');my.hidden=true;rl.textContent='마이크를 쓸 수 없어요';note.textContent='듣기만 해도 괜찮아요';skip.hidden=true;
-   band('review','듣기만 해도 돼요','');go.innerHTML=q.skip||(last?'건너뛰기 · 뜻 맞히기 ›':'건너뛰기 ›');go.classList.remove('lock');foot.hidden=false;tGo=performance.now()};   /* 12-21: 저절로 넘김 중 마이크 거절이면 숨겼던 큰 단추를 다시 */
+  const nomic=()=>{ph('idle');look('off');mb.disabled=true;mb.classList.remove('ask');box.classList.remove('cmpOff','ask');box.classList.add('nm');my.hidden=true;rl.textContent='소리 내어 따라 해요';note.textContent='이번 판은 녹음 없이 · 다음 판에 다시 물어요';skip.hidden=true;   /* 12-22 R5-3: 이번 판만(저장 안 함) */
+   band('review','소리 내어 따라 해요','');go.innerHTML=NEXT;go.classList.remove('lock');foot.hidden=false;tGo=performance.now();lockTip(false);
+   if(!box.querySelector('.wdNoMic')&&navigator.mediaDevices&&L.micDenied)box.insertAdjacentHTML('beforeend','<button type="button" class="wdNoMic"></button>');   /* 다음 판: 폰이 「허용 안함」을 기억 → 마이크 단추 대신 「마이크 켜는 법」 */
+   const nb=box.querySelector('.wdNoMic');if(nb&&!L.micDenied)nb.remove();else if(nb){nb.innerHTML='<u>마이크 켜는 법</u>';nb.onclick=()=>{if(L.sheet)L.sheet({title:'마이크 켜는 법',rows:[{b:'안드로이드 크롬',s:'주소창 왼쪽 자물쇠 → 권한 → 마이크 허용'},{b:'아이폰 사파리',s:'주소창 「가가」 → 웹 사이트 설정 → 마이크 허용'},{b:'그다음',s:'이 화면을 새로 고치면 다시 물어요'}],go:{id:'ok',label:'알겠어요'}})}}};
+  /* 마이크 첫 허락(12-22 R5 · png A3): 연두는 마이크 하나 · 자물쇠 한 줄 · 「이번엔 마이크 없이」 · 「다음 낱말」 잠금 + 「말하면 열려요」 · 폰 허락 창은 마이크를 누를 때만 */
+  const LOCK='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  const askUI=()=>{ph('ask');look(null);mb.classList.add('ask');box.classList.add('ask');rl.textContent='눌러서 말해 보기';note.innerHTML=LOCK+'내 소리는 이 폰 밖으로 나가지 않아요';skip.hidden=true;band('speak','이제 따라 말해요','');
+   if(!ADV){lock(NEXT);lockTip(true)}   /* 저절로 넘김이면 큰 단추는 숨긴 채(다른 낱말과 같음) */
+   if(!box.querySelector('.wdNoMic')){box.insertAdjacentHTML('beforeend','<button type="button" class="wdNoMic"><u>이번엔 마이크 없이</u></button>');box.querySelector('.wdNoMic').onclick=()=>{if(busy||st!=='ask')return;micNo=true;L.micOff=true;R.mic=false;nomic()}}};
+  /* 허락 직후: 원어민 소리 한 번 더(보라 · 마이크 회색 테) → 소리 끝 0.6초 뒤 저절로 녹음(png A3ok → A3rec) */
+  const onceMore=()=>{mb.classList.remove('ask');box.classList.remove('ask');const nb=box.querySelector('.wdNoMic');if(nb)nb.remove();
+   const my0=++tok;ph('nat');look('wait');rl.textContent='';note.textContent='듣고 나면 바로 녹음해요';band('listen','한 번 더 들어요','');dbg.once=(dbg.once||0)+1;
+   const d=natP();dbg.onceAt=now();stage.wait(d).then(ok=>{if(ok&&!over&&tok===my0&&st==='nat'){note.textContent='';cue(.5)}})};   /* 12-21: 저절로 넘김 중 마이크 거절이면 숨겼던 큰 단추를 다시 */
   /* 소리 막대(연두 · 50ms 한 칸 · 오른쪽에서 들어와 왼쪽으로) · 소리 크기 = 마이크 RMS(AnalyserNode) */
   const VTH=.018,bars=[];let lastPush=0,peak=0;
   const level=()=>{const a=mic.fb;mic.an.getFloatTimeDomainData(a);let e=0;for(let k=0;k<a.length;k++)e+=a[k]*a[k];return Math.sqrt(e/a.length)};
@@ -303,8 +332,9 @@ L.reg('words',{async run(stage,o){
   /* 시작: 마이크 준비 → 「말해요」 신호(속 빈 고리가 좁혀 듦 · 누르는 단추처럼 안 보이게) → 녹음 */
   async function begin(sec){
    if(busy||st==='rec'||st==='cue'||st==='play')return;
-   busy=true;const ok=await micGet();busy=false;if(stage.aborted||over)return;
-   if(!ok){nomic();return}
+   const wasAsk=st==='ask';busy=true;const ok=await micGet();busy=false;if(stage.aborted||over)return;
+   if(!ok){L.micDenied=wasAsk;nomic();return}
+   if(wasAsk){onceMore();return}
    note.textContent=quietRun>=2?note.textContent:'';cue(sec)}
   async function cue(sec){const my0=++tok;A.stop();stage.glow(null);ph('cue');look('cue');mb.style.setProperty('--cd',sec+'s');if(TOOL){paint({rec:lastCk?lastCk.marks:[]});nat.classList.remove('hi')}if(buf)go.classList.add('lock');   /* 12-21: 녹음 = 판정 화면 「듣고 있어요」(지난번 빈칸은 옅은 점선) · 검수 🟢: 녹음 중엔 「다음」 잠금 */
    rl.textContent='말해요';band('speak','말해요','');stage.sfx('tick');vib(15);
@@ -381,16 +411,17 @@ L.reg('words',{async run(stage,o){
   skip.onclick=()=>{if(rc||!fresh(t0))return;R.skip++;done(true)};
   go.onclick=()=>{if(go.classList.contains('lock')||rc||!fresh(tGo))return;if(!buf)R.skip++;done(true)};
   if(micNo)nomic();
-  else if(RECA)(async()=>{                                                           /* 자동: (처음이면 허락 안내) → 「말해요」 0.5초 → 녹음 */
-   let ok=!!mic;if(!ok)try{ok=(await navigator.permissions.query({name:'microphone'})).state==='granted'}catch(e){}
-   if(over||stage.aborted||st!=='wait')return;
-   if(!ok){ph('ask');look(null);rl.textContent='마이크 허락';note.textContent='말해 보면 녹음해서 들려줘요';band('speak','말해 보기','');return}   /* 권한 창이 갑자기 뜨지 않게(검수 v2 #8) */
-   begin(.5)})();
+  else (async()=>{                                                                   /* 자동: (처음이면 허락 안내) → 「말해요」 0.5초 → 녹음 · 눌러서: 처음이면 허락 안내만 */
+   let ps=mic?'granted':'prompt';if(!mic)try{ps=(await navigator.permissions.query({name:'microphone'})).state}catch(e){}
+   if(over||stage.aborted||st!==(RECA?'wait':'idle'))return;
+   if(ps==='denied'){micNo=true;L.micDenied=true;R.mic=false;nomic();return}   /* 12-22 R5-3: 폰에서 「허용 안함」을 고른 뒤 → 마이크 켜는 법 */
+   if(ps!=='granted'){askUI();return}   /* 권한 창이 갑자기 뜨지 않게(검수 v2 #8 · 12-22 R5) */
+   if(RECA)begin(.5)})();
   stage.wait(1e5).then(()=>{if(stage.aborted)done(false)});
   if(AUTO)(async()=>{if(!await stage.wait(.3))return;if(st==='idle'||st==='ask')begin(.4);   /* 시험: (눌러서 · 허락 안내면 톡 →) 저절로 멈춤 → 내 소리 → 넘김 */
    while(!over&&(st!=='idle'||busy)){if(!await stage.wait(.1))return}
    if(!buf&&!micNo)return;if(!await stage.wait(1.6))return;done(true)})();
-  const ok=await fin;recInt=null;if(cap){cap.stop();cap=null}
+  const ok=await fin;recInt=null;if(cap){cap.stop();cap=null}lockTip(false);
   if(rc){rc=null;tok++;if(mic)mic.tape.stop()}tok++;ph('idle');root.classList.remove('myOn');
   go.onclick=null;go.classList.remove('soft');A.stop();stage.glow(null);
   return ok&&!stage.aborted}
@@ -465,7 +496,7 @@ L.reg('words',{async run(stage,o){
   const got=await new Promise(r=>{hand.onpointerdown=e=>{const b=e.target.closest('[data-j]');if(b){e.preventDefault();hand.onpointerdown=null;r(+b.dataset.j)}};stage.wait(1e5).then(()=>r(-1))});
   if(stage.aborted)return null;dbg.ph='back';
   const ok=got===p,B=[...hand.querySelectorAll('[data-j]')];res.words.quiz.push({w:w.jp,ok,again:!!again,ms:Math.round(performance.now()-t0)});
-  say.innerHTML='<span class="wdTag">낱말 · 글 없이</span><div class="wdMain"><div class="wdTx"><b class="wdW jp" lang="ja">'+esc(w.jp)+'</b>'+rdHtml(w)+'<span class="wdK">'+esc(w.ko)+'</span></div></div><div class="wdWv"></div>';
+  say.innerHTML='<span class="wdTag">낱말 · 글 없이</span><div class="wdMain"><div class="wdTx"><b class="wdW jp" lang="ja">'+esc(w.jp)+'</b>'+hjHtml(w.jp)+rdHtml(w)+'<span class="wdK">'+esc(w.ko)+'</span></div></div><div class="wdWv"></div>';
   say.querySelector('.wdWv').append(wave);root.classList.add('kOn');
   let t;
   if(ok){B.forEach((b,j)=>b.classList.add(j===got?'ok':'off'));band('review','이 낱말이에요','맞아요');stage.sfx('perfect');vib(12);t=now()+.25}
@@ -520,8 +551,9 @@ L.reg('words',{async run(stage,o){
    const bk=it.back?backSent():null;
    const tagT=pa?(PT&&PT!=='묻는 말'?esc(PT):'묻는 말 · '+esc(who)):bk&&nMe?esc(MT)+' · 낱말 '+NW+' 이 문장에':it.all?esc(MT)+' · 문장 전체':esc(MT);
    const ws=bk?W.filter(w=>sideOf(w)==='me').map(w=>esc(w.jp)):[];   /* 12-21 시안 B §7: 할 일 한 줄 「『X』가 든 문장 · 1 / 2」(점 대신 숫자) */
+   say.classList.remove('pnl');   /* 12-22 검수: 앞 칸 판정 화면 표시가 남아 새 칸 듣기 화면이 비던 것 */
    say.innerHTML=(CHK?'<div class="wdPt '+(pa?'pa':'me')+'"><b>'+(ws.length?'「'+ws.join('」「')+'」가 든 문장':tagT)+'</b> · '+(n+1)+' / '+N+'</div>':'<span class="wdTag '+(pa?'pa':'me')+'">'+tagT+'</span>')+row
-    +'<div class="wdMain"><div class="wdTx">'+(bk?'<div class="wdSent jp" lang="ja">'+bk.h+'</div>':'<b class="wdW jp wdFit" lang="ja">'+(!CHK?(PS&&it.ci<0?L._in3.chunkTexts(s[it.side]).map(c=>'<span class="c">'+esc(c)+'</span>').join(''):esc(it.jp)):it.ci>=0?'<span data-ci="0">'+esc(it.jp)+'</span>':L._in3.chunkTexts(s[it.side]).map((c,j)=>'<span data-ci="'+j+'">'+esc(c)+'</span>').join(''))+'</b>')+'<span class="wdR">'+(it.rd?'<i>'+esc(it.rd)+'</i>':'')+'</span><span class="wdK">'+esc(it.ko)+'</span></div>'
+    +'<div class="wdMain"><div class="wdTx">'+(bk?'<div class="wdSent jp" lang="ja">'+bk.h+'</div>':'<b class="wdW jp wdFit" lang="ja">'+(!CHK?(PS&&it.ci<0?L._in3.chunkTexts(s[it.side]).map(c=>'<span class="c">'+esc(c)+'</span>').join(''):esc(it.jp)):it.ci>=0?'<span data-ci="0">'+esc(it.jp)+'</span>':L._in3.chunkTexts(s[it.side]).map((c,j)=>'<span data-ci="'+j+'">'+esc(c)+'</span>').join(''))+'</b>')+(it.ci>=0?hjHtml(it.jp):'')+'<span class="wdR">'+(it.rd?'<i>'+esc(it.rd)+'</i>':'')+'</span><span class="wdK">'+esc(it.ko)+'</span></div>'
     +'<button type="button" class="wdSpk" aria-label="다시 듣기">'+SPK+'</button></div><div class="wdWv"></div>';
    say.querySelector('.wdWv').append(wave);fitBig();fitCells();fit();
    const spk=say.querySelector('.wdSpk'),nat=()=>{A.stop();const t=now()+.03;play(it.buf,t);if(bk)lightFrom(t,bk.lit);if(PN)follow(t,it);spk.classList.add('snd');setTimeout(()=>spk.classList.remove('snd'),(it.sp.b+.1)*1000);return it.sp.b+.1};

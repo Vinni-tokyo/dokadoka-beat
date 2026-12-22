@@ -1,7 +1,7 @@
 /* 새 말 소개 3쪽(intro3) — 12-19 core.js 에서 떼어 냄(다른 담당이 core.js 를 기다리지 않게). 스타일은 g_intro.css.
    core.js 의 'cut' 이 시범 표지 intro3 가 켜진 장에서 LIVE.intro3(stage,o) 를 부른다. core 안쪽 도구는 LIVE._in3 로 받는다. */
 (function(){'use strict';
-const L=window.LIVE,{Q,A,LAT,ctx,load,env,vspan,clamp,esc,chunkTexts,atPlace,whoOf,iGa}=L._in3;
+const L=window.LIVE,{Q,A,LAT,ctx,load,env,vspan,clamp,esc,chunkTexts,whoOf,iGa}=L._in3;
 /* 새 말 소개 3쪽(12-19 · live/intro3/v2 · 사용자 고름: ①② = B안 · ③ = A안 · 시범 표지 intro3 가 켜진 장만)
    ① 묻는 말(보라) ② 내 대답(연두): 덩어리 한 짝 = [읽기 / 일본어(64 → 폭에 맞춰 1px씩 · 26 까지 · 덩어리마다) / 막대 22개 파형 18 / 뜻 28] · 왼쪽 4px 띠.
       쪽에 들어오면 원어민 문장 소리 한 번 · 소리 나는 덩어리만 진하게(나머지 0.32 · 띠 회색) → 끝나면 「다음 ›」 이 연두로 밝아지고 살짝 커짐. 넘김은 학습자가 직접(12-19 사용자: 자동 넘김 없앰).
@@ -17,8 +17,12 @@ L.intro3=async function intro3(stage,o){
  if(stage.aborted)return;
  const buf={pa:B[0],me:B[1]},heard={pa:false,me:false},ckHeard={pa:s.pa.chunks.map(()=>false),me:s.me.chunks.map(()=>false)};
  const root=document.createElement('div');root.className='in3';stage.win.append(root);
- const foot=stage.foot,place=atPlace(s.scene.name),who=L.roleName?L.roleName(key):whoOf(key),nCk=s.pa.chunks.length+s.me.chunks.length;let page=0,tok=0,t0=0,veil=gate,raf=0,tapped=false,done;const fin=new Promise(r=>done=r);
+ const foot=stage.foot,who=L.roleName?L.roleName(key):whoOf(key),nCk=s.pa.chunks.length+s.me.chunks.length;let page=0,tok=0,t0=0,veil=gate,raf=0,tapped=false,done;const fin=new Promise(r=>done=r);
  const fresh=()=>performance.now()-t0>400;                                       /* 0.4초 막이 */
+ /* 12-22 onboard R4: 진행 표시는 위 막대 + 쪽 점 셋(「장소 · n/3」 글 뺌) · 첫 소리 화면에만 「소리가 안 들려요?」(소리 시작 1.5초 뒤) */
+ const pDots=()=>'<span class="i3Dots" aria-label="'+(page+1)+'/3쪽">'+[0,1,2].map(j=>'<i class="'+(j===page?'on':j<page?'done':'')+'"></i>').join('')+'</span>';
+ const IC=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+ const sndHelp=()=>{if(!L.sheet)return;L.sheet({title:'소리가 안 들리면',rows:[{ic:IC('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/>'),b:'무음 · 진동 모드 끄기',s:'아이폰은 옆 스위치'},{ic:IC('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/>'),b:'소리 크게',s:'폰 옆 소리 단추'}],go:{id:'again',label:'다시 들어 보기'}}).then(v=>{if(v==='again'&&!stage.aborted&&page===0){ctx();play()}})};
  /* 덩어리마다 문장 소리 안 자리(덩어리 클립 길이 비율로 나눔 · 소리 나는 덩어리 · 파형 진행에 씀) */
  const parts=side=>{const sp=vspan(buf[side].sent),len=buf[side].ch.map(x=>vspan(x).len),sum=len.reduce((a,x)=>a+x,0)||1;let acc=0;return len.map(l=>{const a=acc/sum,z=(acc+l)/sum;acc+=l;return {a:sp.lead+sp.len*a,z:sp.lead+sp.len*z}})};
  const bars=(side,i,n)=>{const b=buf[side].sent,e=env(b),pt=parts(side)[i],a=Math.floor(pt.a*100),z=Math.max(a+1,Math.ceil(pt.z*100)),v=[];let mx=1e-6;
@@ -27,10 +31,10 @@ L.intro3=async function intro3(stage,o){
  /* ── ①② 쪽 배치(B안) — 글자 자리를 바꿀 땐 이 함수 · fitOne 과 live.css 「①② 쪽 배치」 묶음만 ── */
  function onePage(side){const p=s[side],tx=chunkTexts(p),kc=L.koChunks(key,side),pa=side==='pa';
   root.className='in3 one '+(pa?'ask':'me')+(pa&&veil?' veil':'');
-  root.innerHTML='<div class="i3Hd"><b class="i3Tag">'+(pa?'<i class="i3No">1</i>'+esc(L.tag&&L.tag(key,'pa')||iGa(who)+' 묻는 말'):'<i class="i3No">2</i>'+esc(L.tag&&L.tag(key,'meW')||'내가 할 대답'))+'</b><span>'+esc(place)+' · '+(page+1)+'/3</span></div>'
+  root.innerHTML='<div class="i3Hd"><b class="i3Tag">'+(pa?'<i class="i3No">1</i>'+esc(L.tag&&L.tag(key,'pa')||iGa(who)+' 묻는 말'):'<i class="i3No">2</i>'+esc(L.tag&&L.tag(key,'meW')||'내가 할 대답'))+'</b>'+pDots()+'</div>'
    +'<div class="i3Mid">'+p.chunks.map((c,i)=>'<div class="i3Ck" data-i="'+i+'"><div class="r">'+esc(c.sound||'')+'</div><div class="j jp" lang="ja">'+esc(tx[i])+'</div>'+bars(side,i,22)+'<div class="k">'+esc(kc[i]||'')+'</div></div>').join('')+'</div>';
   foot.className='i3Foot '+(pa?'ask':'me');
-  foot.innerHTML='<div class="i3Ctl"><button type="button" class="i3Nav" data-a="back"'+(pa?' disabled':'')+'><span>‹ 뒤로</span></button><button type="button" class="i3Play" data-a="play" aria-label="'+(pa&&veil?'눌러서 듣기':'다시 듣기')+'">'+SP+'</button><button type="button" class="i3Nav i3Next'+(heard[side]?' ready':'')+'" data-a="next"'+(heard[side]?'':' disabled')+'><span>다음 ›</span></button></div>';
+  foot.innerHTML=(pa&&L.seen&&!L.seen('sndHelp')?'<button type="button" class="i3Help" data-a="help" hidden><u>소리가 안 들려요?</u></button>':'')+'<div class="i3Ctl"><button type="button" class="i3Nav" data-a="back"'+(pa?' disabled':'')+'><span>‹ 뒤로</span></button><button type="button" class="i3Play" data-a="play" aria-label="'+(pa&&veil?'눌러서 듣기':'다시 듣기')+'">'+SP+'</button><button type="button" class="i3Nav i3Next'+(heard[side]?' ready':'')+'" data-a="next"'+(heard[side]?'':' disabled')+'><span>다음 ›</span></button></div>';
   fitOne()}
  /* ①② 글 맞춤: 덩어리마다 폭에 맞춰 줄임(최대 → 26) · 그래도 위아래가 넘치면 최대 크기 · 짝 사이를 한 단씩 줄임 */
  function fitOne(){const M=root.querySelector('.i3Mid'),js=[...M.querySelectorAll('.j')];let cap=parseFloat(getComputedStyle(root).getPropertyValue('--i3jMax'))||64,g=0;
@@ -40,7 +44,7 @@ L.intro3=async function intro3(stage,o){
  function chunkPage(){root.className='in3 ck3';foot.className='i3Foot ck';
   const bub=side=>{const p=s[side],tx=chunkTexts(p),kc=L.koChunks(key,side);const hint=side==='pa'&&!tapped;return '<div class="i3Bub '+(side==='pa'?'v':'m')+'"><div class="lb"><span>'+(side==='pa'?esc(L.tag&&L.tag(key,'paS')||'묻는 말')+(L.tag&&L.tag(key,'paS')&&L.tag(key,'paS')!=='묻는 말'?'':' · '+esc(who)):esc(L.tag&&L.tag(key,'me')||'내 대답'))+'</span>'+(hint?'<em class="i3Hint">눌러 들어 보세요 ▾</em>':'')+'</div>'
    +p.chunks.map((c,i)=>'<button type="button" class="i3C'+(hint&&!i?' hint':'')+'" data-s="'+side+'" data-i="'+i+'"><span class="hd'+(ckHeard[side][i]?' on':'')+'" aria-hidden="true">'+(ckHeard[side][i]?'✓':'')+'</span><b class="j jp" lang="ja">'+esc(tx[i])+'</b><span class="pb"><b></b></span><small class="r">'+esc(c.sound||'')+'</small><span class="k">'+esc(kc[i]||'')+'</span></button>').join('')+'</div>'};
-  root.innerHTML='<div class="i3Hd3"><b><i class="i3No">3</i>덩어리로 듣기</b><span>'+esc(place)+' · 3/3</span></div><div class="i3Sub"><span>누르면 그 소리</span><span class="dots"></span></div>'
+  root.innerHTML='<div class="i3Hd3"><b><i class="i3No">3</i>덩어리로 듣기</b>'+pDots()+'</div><div class="i3Sub"><span>누르면 그 소리</span><span class="dots"></span></div>'
    +'<div class="i3Mid3">'+bub('pa')+bub('me')+'</div>';
   foot.innerHTML='<div class="i3Btm"><button type="button" class="i3Back" data-a="back" aria-label="뒤로">‹</button><button type="button" class="btnMain i3Go" data-a="go">'+GO+'</button></div>';
   dots();fitCk()}
@@ -60,6 +64,7 @@ L.intro3=async function intro3(stage,o){
  async function play(){const side=page?'me':'pa',my=++tok;stage.audio.stop();cancelAnimationFrame(raf);
   const b=buf[side].sent,sp=vspan(b),h=stage.audio.playBuf(b,{glow:false,wave:false}),st=h.when+LAT.out,pt=parts(side),cks=[...root.querySelectorAll('.i3Ck')];
   root.classList.add('snd');for(const c of cks)for(const e of c.querySelectorAll('.i3Wv i'))e.classList.remove('on');
+  {const hb=foot.querySelector('.i3Help');if(hb&&hb.hidden)stage.at(st+1.5).then(ok=>{if(ok&&page===0&&hb.isConnected){hb.hidden=false;requestAnimationFrame(()=>hb.classList.add('on'))}})}
   const tick=()=>{if(my!==tok)return;const t=A.ctx.currentTime-st;let cur=-1;
    cks.forEach((c,i)=>{const f=clamp((t-pt[i].a)/(pt[i].z-pt[i].a),0,1),bs=c.querySelectorAll('.i3Wv i'),n=Math.round(f*bs.length);bs.forEach((e,k)=>e.classList.toggle('on',k<n));if(t>=pt[i].a&&t<pt[i].z)cur=i});
    cks.forEach((c,i)=>c.classList.toggle('off',cur>=0&&i!==cur));if(t<sp.lead+sp.len)raf=requestAnimationFrame(tick)};tick();
@@ -76,7 +81,8 @@ L.intro3=async function intro3(stage,o){
  const click=e=>{const t=e.target.closest('[data-a],.i3C');if(!t||stage.aborted||!fresh()||t.disabled)return;const a=t.dataset.a;
   if(t.classList.contains('i3C'))return playCk(t);
   if(a==='play'){if(veil){ctx();LAT.fix()}play()}
-  else if(a==='next'&&page<2)setPage(page+1);
+  else if(a==='help')sndHelp();
+  else if(a==='next'&&page<2){if(page===0&&L.seen)L.seen('sndHelp',true);setPage(page+1)}
   else if(a==='back'&&page>0)setPage(page-1);
   else if(a==='go'&&page===2){if(ckHeard.pa.concat(ckHeard.me).every(x=>x))done('go');else nudge()}};
  root.addEventListener('click',click);foot.addEventListener('click',click);

@@ -73,3 +73,11 @@
 /* 12-19 R2: 다 듣기 전 큰 단추를 누르면 안 들은 덩어리가 살짝 흔들림(한 번 · 퍼짐 없음) */
 .i3C.nudge{animation:i3Nudge .36s ease-in-out 1}
 @keyframes i3Nudge{20%{transform:translateX(-4px)}45%{transform:translateX(4px)}70%{transform:translateX(-2px)}100%{transform:none}}
+
+/* 12-22 첫 사용: 쪽 점(지금 = 흰 테 · 지난 = 회색) · 「소리가 안 들려요?」(소리 1.5초 뒤 나타남) */
+.i3Dots{display:inline-flex;gap:6px;vertical-align:middle;margin-left:8px}
+.i3Dots i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #5a5a6c}
+.i3Dots i.on{box-shadow:inset 0 0 0 2px #fff}
+.i3Dots i.done{background:#6a6a7c;box-shadow:none}
+.i3Help{display:block;margin:4px auto 0;min-height:48px;padding:0 14px;font-size:15px;color:var(--sub);background:none;opacity:0;transition:opacity .2s;pointer-events:none}
+.i3Help.on{opacity:1;pointer-events:auto}

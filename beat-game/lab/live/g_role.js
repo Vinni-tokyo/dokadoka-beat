@@ -105,7 +105,7 @@ L.reg('role',{async run(stage,o){
  const fold=on=>{const was=root.classList.contains('fold');root.classList.toggle('fold',!!on);if(was&&!on){root.classList.add('unf');clearTimeout(fold.t);fold.t=setTimeout(()=>root.classList.remove('unf'),260)}};   /* 맞대 보기: 무대 206 → 84 띠(240ms) · 검수 🟢10: 펼칠 땐 이름표를 펼침이 끝난 뒤에 */
 
  // ── 마이크(판에서 한 번) ──
- let mic=null,micNo=!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),asrWant=!!A&&A.pref()==='on';
+ let mic=null,micNo=!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||!!L.micOff,asrWant=!!A&&A.pref()==='on';
  const WK='registerProcessor("sg-tape",class extends AudioWorkletProcessor{constructor(){super();this.on=false;this.end=false;this.port.onmessage=e=>{if(e.data==="end")this.end=true;else this.on=!!e.data}}process(i){const c=i[0]&&i[0][0];if(this.on&&c)this.port.postMessage(c.slice(0));return !this.end}})';
  async function Tape(st){const src=ac.createMediaStreamSource(st),MAX=8*ac.sampleRate;let parts=null,got=0,wk=null,pr=null,z=null;   /* g_sing · g_words 와 같은 테이프(같은 AudioWorklet 'sg-tape') */
   const push=a=>{if(parts&&got<MAX){parts.push(a);got+=a.length}};
@@ -470,16 +470,20 @@ L.reg('role',{async run(stage,o){
  async function pilot(){if(!CHK||!mic||!A.pilotNeed||!await A.pilotNeed())return;foot.hidden=true;const v=await A.pilotCard(root);foot.hidden=false;if(v==='on')asrTurnOn()}
  /* 12-20 말 알아듣기 기록 묶음: m = 알아듣기가 한 번이라도 들은 마디 · n = 다 맞은 마디 · t = 다 맞기까지 녹음 수 합(평균 = t/n) */
  const ckSum=rs=>{const c=rs.filter(r=>r.ck&&r.ck.n.length),ok=c.filter(r=>r.ck.okAt);return c.length?{m:c.length,n:ok.length,t:ok.reduce((a,r)=>a+r.ck.okAt,0),r:ok.filter(r=>r.ck.okAt>1).length,a:c.reduce((a,r)=>a+r.ck.n.length,0)}:null};   /* r = 다시 해서 다 맞은 마디 · a = 알아듣기가 들은 녹음 수 합(평균 = a/m) */
+ /* 검수2 🟡5: 마이크 허락 전이면 「시작」 카드에 한 줄 예고(누르면 폰이 물음) + 「이번엔 마이크 없이」 — 예고 없이 허락 창이 뜨지 않게 */
+ const micQ=async()=>{if(mic||micNo)return '';let s='prompt';try{s=(await navigator.permissions.query({name:'microphone'})).state}catch(e){}if(s==='granted')return '';if(s==='denied'){micNo=true;return ''}
+  return '<div class="rlMicQ"><p>「시작」을 누르면 폰이 마이크를 물어요 · 내 소리는 이 폰 밖으로 나가지 않아요</p><button type="button" class="rlNoMic"><u>이번엔 마이크 없이</u></button></div>'};
+ root.addEventListener('click',e=>{if(!e.target.closest('.rlNoMic'))return;micNo=true;L.micOff=true;const q=root.querySelector('.rlMicQ');if(q)q.innerHTML='<p>이번엔 마이크 없이 해요</p>'});
  // ── 판 ──────────────────────────────────────────────────────
  try{
   stage.line&&stage.line('');
   let n=0;
   const both=!!o.pk;   /* 지난 말이 밀린 말 · 틀린 말(core singPlan pk)이면 뜻 보고 한 번 → 기억해서 */
-  if(P){const c2=role2(P,o.pk==='miss'?'지난 말 먼저 · 아까 틀린 말':'지난 말 먼저',both?'both':'free',true);if(!await card(c2.html,c2.anim))return;await micGet();if(stage.aborted)return;await pilot();if(stage.aborted)return;
+  if(P){const c2=role2(P,o.pk==='miss'?'지난 말 먼저 · 아까 틀린 말':'지난 말 먼저',both?'both':'free',true);if(!await card(c2.html+await micQ(),c2.anim))return;await micGet();if(stage.aborted)return;await pilot();if(stage.aborted)return;
    if(both&&!await bar(n++,P,'mean','me',{past:true,next:'다음 · 기억해서 ›'}))return;
    if(!await bar(n++,P,'free','me',{past:true,next:'다음 · 오늘 말 ›'}))return;
    if(!await card(startCard()))return}
-  else{const pk=LIVE._pickNow;LIVE._pickNow=false;if(!pk&&!await card(startCard()))return;await micGet();   /* 12-22 고르기 판 ▶(역할 대화) = 누르면 바로 시작: 시작 카드 없이 */if(stage.aborted)return;await pilot();if(stage.aborted)return}
+  else{const pk=LIVE._pickNow;LIVE._pickNow=false;if(!pk&&!await card(startCard()+await micQ()))return;await micGet();   /* 12-22 고르기 판 ▶(역할 대화) = 누르면 바로 시작: 시작 카드 없이 */if(stage.aborted)return;await pilot();if(stage.aborted)return}
   root.classList.toggle('nomic',!mic);
   /* 검수 v2 🔴1: 따라 = 내 줄 → 상대 줄. 역할 놀이 첫 마디(나 = pa 쪽)에서 내가 할 말이 가장 최근에 입에 넣은 말이 되게 */
   if(!await bar(n++,D,'echo','me',{sub:'따라 말하기 1/2',next:'다음 ›'}))return;

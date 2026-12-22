@@ -208,3 +208,31 @@
 /* 12-22 시편 검수 🟢: 줄은 덩어리 · 낱말 사이에서만(「おられ/るからだ」 · 「。」 홀로 한 줄 막기) */
 .wd.ps .wdW .c,.wd.ps .wdCk{display:inline-block;max-width:100%}
 .wd.ps .wdR,.wd.ps .wdK{word-break:keep-all}
+
+/* 12-22 첫 사용 R5: 마이크 첫 허락(연두는 마이크 하나 · 자물쇠 한 줄 · 「이번엔 마이크 없이」) · 「말하면 열려요」 */
+.wdMicB.ask{width:88px;height:88px}
+.wdRec.ask .wdRl{font-size:17px;font-weight:800;color:var(--me)}
+.wdRec.ask .wdNote span{font-size:14px;color:var(--sub);display:inline-flex;align-items:center;gap:6px}
+.wdRec.ask .wdNote svg{width:14px;height:14px;flex:none}
+.wdNoMic{min-height:48px;padding:0 14px;font-size:15px;color:var(--sub);background:none}
+.wdLockT{margin:0 0 6px;font-size:14px;color:var(--sub);text-align:center}
+.wdMicB.off~.wdNote span{color:var(--sub)}
+.wdRec.ask .wdHint,.wdRec.nm .wdHint{display:none}
+
+/* 12-22 한자 훈음 칩: 낱말 바로 밑 · 중립 회색 · 작게(낱말과 소리가 주인공 · 연두/보라/빨강 안 씀) · Pretendard(--ff)
+   카드에선 뜻처럼 소리를 들은 뒤 뜸(자리는 처음부터 잡아 둠 · 밀림 없음) · 칩은 넘치면 줄바꿈 · 문구 줄 = 칩과 같은 회색 · 같은 크기 · 한 줄(넘치면 「…」) */
+.wdHj{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:3px 0 1px;min-width:0}
+.hjC,.hjM,.wdHb{font:600 13px/1.3 var(--ff);color:#a3a3b6}
+.hjC{background:#ffffff0f;border-radius:7px;padding:2px 7px;white-space:nowrap}
+.hjC b,.wdHb b{font-weight:700;color:#cfcfdc}
+.wdHb{display:flex;flex-wrap:wrap;gap:0 10px;max-width:100%;min-width:0}   /* 문구 줄이 둘이면 줄과 줄 사이에서만 바뀜 */
+.wdHb i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.wd:not(.kOn) .wdHj{visibility:hidden}
+@media (max-height:700px){.hjC,.hjM,.wdHb{font-size:12px}.hjC{padding:1px 6px}.wdHj{margin:1px 0 0;row-gap:2px}.wdHb{line-height:1.2}}   /* 360×640 에서 칩 + 문구 두 줄이 덩어리 칸 뜻을 밀어내지 않게(4px 모자랐음) */
+/* 12-22 검수: 넘침 단계 4~6 을 모든 장에(긴 문장 뜻 잘림) — 1~3 의 숨김은 그대로 이어 감 · 6 = 뜻 작게 */
+.wdSay[data-fit="4"] .wdCell small,.wdSay[data-fit="5"] .wdCell small,.wdSay[data-fit="6"] .wdCell small{display:none}
+.wdSay[data-fit="4"] .wdWv,.wdSay[data-fit="5"] .wdWv,.wdSay[data-fit="6"] .wdWv{display:none}
+.wdSay[data-fit="6"] .wdSent{font-size:calc(var(--fJ1) - 6px)}
+.wdSay[data-fit="6"] .wdW{font-size:calc(var(--fW) - 12px)}
+.wdSay[data-fit="6"] .wdR{display:none}
+.wdSay[data-fit="6"] .wdK{font-size:18px}

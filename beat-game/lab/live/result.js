@@ -24,7 +24,7 @@
 const E=LIVE.esc,Q=new URLSearchParams(location.search);
 const css=new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href='result.css';l.onload=l.onerror=r;document.head.append(l);setTimeout(r,1500)});
 const KINDS=['listen','speak','read','write'],KO=['듣기','말하기','읽기','쓰기'],MK=['○','◐','●'];
-const SEAL={heard:'들림',said:'말함',mine:'내 말'};
+const SEAL={heard:'알아<br>들음',said:'말함',mine:'내 말'};   /* 12-22 R17: 「들림」 → 「알아들음」(저장 칸 이름은 그대로) */
 const BEAT=.533;
 const koOf=(k,who,fb)=>{try{const t=k&&LIVE.ko&&LIVE.ko(k,who);if(typeof t==='string'&&t)return t}catch(e){}return fb};   /* 뜻 글 한 곳(뼈대 LIVE.ko · 없으면 옛 값) */
 const gv=(sum,k)=>sum[k]!==undefined?sum[k]:sum.singRes&&sum.singRes[k]!==undefined?sum.singRes[k]:undefined;
@@ -287,7 +287,7 @@ LIVE.reg('result',{async run(card,sum0){
   // 이미 진한 도장인 오늘 문장: 「탁」 없이 「내 말」 도장을 찍힌 채로
   const mineOld=!today&&V.rest.find(x=>x.key===k0&&x.mark==='mine');
   // 「말을 알아듣게 할까요」: 단추를 누른 뒤가 아니라 카드 안 한 줄(입 판 · 아직 안 물었을 때만)
-  const A=LIVE.asr,offer=!quiet&&Q.get('offer')!=='0'&&(Q.get('offer')==='1'||!!(A&&A.stored&&A.stored()==null)&&(sm.day||1)>1);   /* 12-19 검수 G7: 첫날 결과에는 안 냄(둘째 날부터 · 설정에서도 켬) */
+  const A=LIVE.asr,offer=!quiet&&Q.get('offer')==='1';   /* 검수2 🟡8: 결과에서는 묻지 않음(설정 「말 알아듣기」에서 켬 · ?offer=1 시험만) */   /* 12-19 검수 G7: 첫날 결과에는 안 냄(둘째 날부터 · 설정에서도 켬) */
   const offRow=offer?'<div class="card rxOff"><div class="ot"><b>다음부터 말을 알아듣게 할까요?</b><span>약 50MB 한 번 받기 · 소리는 폰 안에만</span></div><button type="button" class="more on" data-off="on">켜기</button><button type="button" class="more" data-off="no">아니요</button></div>':'';
   body.className='rx';
   const lnH=l=>'<div class="rxBk'+(l.top?' top':'')+(l.big?' big':'')+'">'+(l.tag?'<i>'+E(l.tag)+'</i>':'')+'<span>'+E(l.text)+'</span></div>';
