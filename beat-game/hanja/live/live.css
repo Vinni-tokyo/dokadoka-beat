@@ -41,6 +41,7 @@ button:disabled{cursor:default}
 .btnMain:active{transform:scale(.98)}
 .lnk{height:48px;font-size:15px;color:var(--sub);font-weight:600;flex:none}
 .lnk u{text-decoration:none;border-bottom:1px solid var(--dim)}
+.lnk.auto{display:flex;align-items:center;justify-content:center;gap:6px}.lnk.auto svg{width:18px;height:18px;flex:none}
 .order{font-size:14px;color:var(--dim);text-align:center;font-weight:600;height:22px;display:flex;justify-content:center;align-items:center;gap:6px;white-space:nowrap}
 .order b{color:var(--txt);font-weight:800}.order .ok{color:var(--sub)}
 .order .dot{width:8px;height:8px;border-radius:50%;background:var(--me);display:inline-block}
@@ -75,13 +76,15 @@ button:disabled{cursor:default}
 .sndL .k{font-family:var(--hjS);font-size:24px;color:var(--txt);margin-right:4px}
 .sndL .sep{color:var(--dim);font-weight:400}
 .sndL svg{width:20px;height:20px;margin-left:auto;flex:none}
-.stg{display:flex;align-items:center;gap:7px;height:32px;font-size:13px;color:var(--dim);font-weight:700}
+.stg{display:flex;align-items:center;gap:7px;height:48px;width:100%;font-size:13px;color:var(--dim);font-weight:700;border-radius:14px;margin:-8px 0}
+.stg:active{background:var(--sf2)}
+.volB{display:flex;align-items:center;gap:8px;height:48px;padding:0 4px;margin-left:-4px;border-radius:12px;flex:none}.volB:active{background:var(--sf2)}
 .stg i{width:13px;height:13px;border-radius:50%;border:2px solid var(--dim);display:block;flex:none}
 .stg i.full{background:var(--txt);border-color:var(--txt)}
 .stg i.half{background:linear-gradient(90deg,var(--txt) 50%,transparent 50%);border-color:var(--txt)}
 .stg i.gold{border-color:var(--gold)}
 .stg i.now{border-color:var(--me);box-shadow:0 0 0 3px #c8ff3e33}
-.stg .r{margin-left:auto;font-weight:600}
+.stg .r{margin-left:auto;font-size:14px;font-weight:800;color:var(--me);padding:0 2px}
 @media (max-height:740px){.hB{gap:8px}.pr.idle{display:none}.sndL{height:48px;margin-top:8px}.foot{padding-bottom:14px}}
 
 /* 첫 실행 */
@@ -282,7 +285,26 @@ button:disabled{cursor:default}
 @media (max-height:740px){.rB{gap:8px}.rHero b{font-size:44px}.r8 .hjB{font-size:32px}.r8 div{padding:5px 2px}}
 
 /* 골라서 */
-.pkB{flex:1;min-height:0;overflow-y:auto;padding:4px 20px 16px;scrollbar-width:none}
+.pkB{flex:1;min-height:0;overflow-y:auto;padding:4px 20px 16px;scrollbar-width:none;position:relative}
+/* 단계 지도(12-22 리드): 바로 가기 칩(위에 붙음) · 마당 머리 · 칸 격자 5칸 */
+.pkChips{position:sticky;top:-4px;z-index:2;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 4px;padding:8px 20px;background:var(--bg)}
+.pkChips::-webkit-scrollbar{display:none}
+.pkChips button{flex:none;height:48px;padding:0 14px;border-radius:24px;background:var(--sf2);font-size:15px;font-weight:700;color:var(--sub);white-space:nowrap}
+.pkChips button.on{background:var(--txt);color:var(--ink)}
+.mapH{display:flex;align-items:baseline;gap:8px;margin:14px 2px 8px;font-size:15px;white-space:nowrap}
+.mapH b{font-weight:800}.mapH .rg{font-size:13px;color:var(--dim);font-weight:600}
+.mapH .n{margin-left:auto;font-size:13px;color:var(--sub);font-weight:600}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cl{position:relative;height:64px;border-radius:14px;background:var(--sf);border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+.cl small{position:absolute;left:6px;top:3px;font-size:11px;font-weight:700;color:var(--dim)}
+.cl .hjB{font-size:30px;line-height:1;color:#ffffffb3}
+.cl i{position:absolute;right:6px;top:6px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--dim)}
+.cl.half .hjB,.cl.full .hjB{color:var(--txt)}
+.cl.half i{background:linear-gradient(90deg,var(--txt) 50%,transparent 50%);border-color:var(--txt)}
+.cl.full{background:var(--sf2)}.cl.full i{background:var(--txt);border-color:var(--txt)}
+.cl.gold i{background:var(--gold);border-color:var(--gold)}
+.cl.now{border:2px solid var(--me);box-shadow:0 0 0 3px #c8ff3e33}.cl.now small{color:var(--me)}
+@media (max-height:740px){.cl{height:58px}.cl .hjB{font-size:27px}}
 .pkB::-webkit-scrollbar{display:none}
 .pkHd{flex:none;height:56px;display:flex;align-items:center;padding:0 12px 0 20px;font-size:20px;font-weight:800}
 .pkHd button{margin-left:auto;height:48px;padding:0 14px;border-radius:24px;background:var(--sf2);font-size:15px;font-weight:700;color:var(--sub);display:flex;align-items:center;gap:6px}

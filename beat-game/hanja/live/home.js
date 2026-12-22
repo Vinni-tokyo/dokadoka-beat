@@ -30,7 +30,9 @@ async function open(){
  $('hOk').hidden=!ok&&!dn;$('hOk').classList.toggle('big',dn);$('hOk').textContent=dn?'오늘 끝 ✓ · 더 하기는 아래':ok?`오늘 ${pd}단계 ${HJ.idsOf(vol,pd).length}자 ✓`:'';
  /* 단계 점(그 열 10개) */
  const g0=Math.floor((day-1)/10)*10+1,g1=Math.min(V.n,g0+9);let dots='';for(let d=g0;d<=g1;d++){const s=HJ.dayState(vol,d);dots+=`<i class="${s.st} ${s.gold?'gold':''} ${d===day?'now':''}"></i>`}
- $('hStg').innerHTML=`<span>${vol}권</span>${dots}<span class="r">${g0}~${g1}단계</span>`;
+ $('hStg').innerHTML=`<span>${vol}권</span>${dots}<span class="r">단계 고르기 ›</span>`;$('hStg').setAttribute('aria-label',`${g0}~${g1}단계 · 단계 고르기`);
+ $('hStg').onclick=()=>HJ.pick.open(vol);
+ const au=$('hAuto');au.hidden=!(HJ.auto&&HJ.auto.open);au.onclick=()=>{if(!(HJ.auto&&HJ.auto.open))return;HJ.snd.ctx();HJ.auto.open(vol,day)};   /* 12-22 리드: 지금 차례 단계 자동 듣기(개발 D auto.js · 없으면 숨김) */$('hVolB').onclick=()=>volSheet(vol);   /* 12-22 리드: 점 줄 → 그 권 단계 지도(지금 단계로) · 권 표 → 권 바꾸기 */
  /* 순서 줄 */
  const p=L().pair(vol,day,nx.pair),cur=nx.steps[0];
  $('hOrder').innerHTML=HJ.order().map(k=>p[k]?`<span class="ok">✓ ${HJ.STEPS[k].n}</span>`:k===cur?`<b><span class="dot"></span> ${HJ.STEPS[k].n}</b>`:`<span>${HJ.STEPS[k].n}</span>`).join('→');
@@ -53,6 +55,11 @@ async function open(){
  $('hIdle').hidden=!D2;if(D2&&D2.pairs[np]){const Q=D2.pairs[np];$('hIdleT').textContent=`${nd===day?'':nd+'단계 '}${HJ.pairName(vol,np)} ${Q.chars.length}자 · 그다음`;
   $('hIdleR').textContent=Q.gus.length?Q.gus.map(g=>g.han).join(' '):Q.chars.map(c=>c.k).join('').replace(/^(.{4})/,'$1 ')}
  for(const c of P.chars)HJ.snd.prefetch(HJ.snd.kAu(c))}
+/* 권 바꾸기 시트(첫 실행 「다른 권부터」 · 홈 권 표) — 고른 권의 마지막 자리(lastBy)에서 이어 감 */
+function volSheet(cur){HJ.sheet(`<div class="grab"></div><h2>어느 권을 할까요?</h2><div class="sub">나중에 「골라서」에서 언제든 바꿔요</div>
+  <button class="opt big" data-v="1"><div><b>1권 · 천자문${cur===1?' ✓':''}</b><small>옛 글 네 자씩 · 1000자 · 63단계</small></div><span class="go">›</span></button>
+  <button class="opt big" data-v="2"><div><b>2권 · 교육·상용 한자${cur===2?' ✓':''}</b><small>일본 생활에서 많이 쓰는 글자 · ${HJ.VOL[2].total}자 · ${HJ.VOL[2].n}단계</small></div><span class="go">›</span></button>`,
+  e=>{const b=e.target.closest('[data-v]');if(!b)return;HJ.sheet(null);const v=+b.dataset.v;if(v===cur)return;const l=(L().S.hj.lastBy||{})[v];L().setLast(v,l?l.day:1,l?l.pair:0);open()})}
 /* 첫 실행: 띠 없음 · 天地玄黃 · 「▶ 들어 보기」 = 간지 없이 바로 만나기 */
 async function first(){
  HJ.show('first');window.HL&&(HL.at='first');
@@ -64,7 +71,7 @@ async function first(){
  $('fOther').onclick=()=>HJ.sheet(`<div class="grab"></div><h2>어디서 시작할까요?</h2><div class="sub">나중에 「골라서」에서 언제든 바꿔요</div>
   <button class="opt big" data-v="1"><div><b>1권 · 천자문</b><small>옛 글 네 자씩 · 1000자 · 63단계</small></div><span class="go">›</span></button>
   <button class="opt big" data-v="2"><div><b>2권 · 교육·상용 한자</b><small>일본 생활에서 많이 쓰는 글자 · ${HJ.VOL[2].total}자 · ${HJ.VOL[2].n}단계</small></div><span class="go">›</span></button>`,
-  e=>{const b=e.target.closest('[data-v]');if(!b)return;HJ.sheet(null);if(b.dataset.v==='2'){L().setLast(2,1,0);open()}})}
+  e=>{const b=e.target.closest('[data-v]');if(!b)return;HJ.sheet(null);if(b.dataset.v==='2'){L().setLast(2,1,0);open()}})}   /* 첫 화면 문구 그대로(volSheet 와 같은 일) */
 /* 권 끝 */
 function volEnd(vol){
  HJ.show('volEnd');const V=HJ.VOL[vol],c=L().counts(vol);window.HL&&(HL.at='volEnd');
@@ -77,5 +84,6 @@ function volEnd(vol){
 /* 아래에서 올라오는 판(공용) */
 HJ.sheet=(html,onclick)=>{const o=$('sheetOv');if(html==null){o.hidden=true;$('sheet').onclick=null;return}
  $('sheet').innerHTML=html;$('sheet').onclick=onclick||null;o.hidden=false;$('sheetBg').onclick=()=>HJ.sheet(null);$('sheet').scrollTop=0};
+addEventListener('load',()=>{const au=$('hAuto');if(au&&HJ.cur==='home')au.hidden=!(HJ.auto&&HJ.auto.open)});   /* auto.js 가 HJ.boot 뒤에 읽혀도 단추가 보이게 */
 HJ.home={open,first,volEnd,btnLabel,act};
 })();

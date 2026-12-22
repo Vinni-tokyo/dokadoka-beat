@@ -62,7 +62,7 @@ const L=HJ.L={
  pk:(vol,day,pair)=>`${vol}-${day}-${pair}`,
  pair(vol,day,pair){return S.hj.p[L.pk(vol,day,pair)]||{}},
  stepDone(vol,day,pair,step){const p=S.hj.p[L.pk(vol,day,pair)]||(S.hj.p[L.pk(vol,day,pair)]={});if(!p[step])p[step]=today();L.touch();L.save()},
- setLast(vol,day,pair){S.hj.last={vol,day,pair};L.save()},
+ setLast(vol,day,pair){S.hj.last={vol,day,pair};(S.hj.lastBy||(S.hj.lastBy={}))[vol]={vol,day,pair};L.save()},   /* lastBy = 권마다 마지막 자리(권 바꾸기 시트가 씀) */
  heard(n){const d=today(),x=S.hj.days[d]||(S.hj.days[d]={h:0});x.h=(x.h|0)+(n||1);L.touch();L.save()},
  heardToday(){const x=S.hj.days[today()];return x?x.h|0:0},
  weekDays(){let n=0;const t=new Date();for(let i=0;i<7;i++){const d=new Date(t);d.setDate(t.getDate()-i);const x=S.hj.days[d.toLocaleDateString('sv')];if(x&&x.h>0)n++}return n},

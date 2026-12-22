@@ -38,6 +38,9 @@ const esc=HJ.esc;
 /* ── 권 */
 HJ.VOL={1:{n:63,total:1000,name:'천자문',file:'cjm',pw:'쌍',pre:'c',long:'1권 · 천자문'},
         2:{n:93,total:1478,name:'교육·상용',file:'ext',pw:'묶음',pre:'e',long:'2권 · 교육·상용 한자'}};
+/* 마당(골라서 지도 머리 · 바로 가기 칩) — 12-22 리드: 1권 = 10단계씩 · 2권 = 자료 경계(ext_day 1~24 중학 교육용 기초 · 25~64 고교 교육용(64 는 교육용 14자+2) · 65~93 교육용 아닌 일본 상용) */
+HJ.VOL[2].secs=[{a:1,b:24,n:'중학 교육용',c:'중학'},{a:25,b:64,n:'고교 교육용',c:'고교'},{a:65,b:93,n:'일본 상용한자',c:'일본 상용'}];
+HJ.secsOf=vol=>{const V=HJ.VOL[vol];if(V.secs)return V.secs;const o=[];for(let a=1;a<=V.n;a+=10){const b=Math.min(V.n,a+9);o.push({a,b,n:`${a}~${b}단계`,c:`${a}~${b}`})}return o};
 HJ.pairsOf=(vol,day)=>day>=HJ.VOL[vol].n?1:2;
 HJ.pairName=(vol,pi)=>(pi?'뒤 ':'앞 ')+HJ.VOL[vol].pw;
 /* 단계 d 의 글자 id(자료를 안 읽고도 진도 점을 셈) */

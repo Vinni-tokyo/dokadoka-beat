@@ -1,6 +1,6 @@
 /* 한자 라이브 · 장면 고정(?shot=이름 · 시험 사진용) — 메모리 장부 · 소리·저장 없음 · 12-22 천자문 세션
    first · firstSheet · home · home2 · gate · meetGu · meet · snd · mean · read · result · pick · pickLock · pickOpen · rec · volEnd
-   12-22 검수 1차: rvHome(복습 단추) · rvGate · rvResult · doneHome(오늘 끝) · doneResult · gateOn(읽기 ② 간지) */
+   12-22 검수 1차: rvHome(복습 단추) · rvGate · rvResult · doneHome(오늘 끝) · doneResult · gateOn(읽기 ② 간지) · pick2(2권 단계 지도) */
 (function(){
 'use strict';
 const HJ=window.HJ;
@@ -31,6 +31,7 @@ HJ.shot=async s=>{
   if(s==='doneHome')return HJ.home.open();const D=await HJ.day(1,3),P=D.pairs[1];return HJ.play._result({o:{steps:HJ.order(),from:'home'},vol:1,day:3,pair:1,D,P,chars:P.chars,t0:Date.now()-5*60000,nw:{},nSeal:24,q:{n:32,firstOk:30,ok:32,all1:false,score:9100}})}
  if(s==='gateOn'){const D=await HJ.day(1,3);const g=HJ.play._gate;HJ.play.run({vol:1,day:3,pair:0,steps:['read'],from:'home',gateFirst:true});return}
  if(s==='pick')return HJ.pick.open(1);
+ if(s==='pick2'){for(let d=1;d<=29;d++)for(const id of HJ.idsOf(2,d))HJ.L.S.c[id]={met:y,snd:y,mean:y,hun:y,on:y};for(const id of HJ.idsOf(2,30,0))HJ.L.S.c[id]={met:t};HJ.L.setLast(2,30,0);return HJ.pick.open(2)}   /* 2권 단계 지도(지금 30단계) */
  if(s==='pickLock'){HJ.pick.open(1);return HJ.pick.sheet(1,4,0)}
  if(s==='pickOpen'){HJ.pick.open(1);return HJ.pick.sheet(1,3,0)}
  if(s==='rec')return HJ.rec.open(1);

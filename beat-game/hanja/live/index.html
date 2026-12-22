@@ -6,7 +6,7 @@
 <title>도카도카 비트 · 한자</title>
 <!-- 한자 라이브 홈 한 장(SPEC hanja_live v1 · 12-22 천자문 세션) — 1권 천자문 · 2권 교육·상용 · 쌍(8자) 한 판 = 만나기 → 소리 → 뜻 → 읽기
      <base> 로 beat-game/ 기준 주소(자료 hanja/… · 글꼴 fonts/… · pwa.js) · 화면별 파일은 hanja/live/*.js -->
-<link href="fonts/hanja.css" rel="stylesheet"><link href="hanja/live/live.css?v=1" rel="stylesheet">
+<link href="fonts/hanja.css" rel="stylesheet"><link href="hanja/live/live.css?v=2" rel="stylesheet">
 <script src="pwa.js?v=2"></script>
 </head><body>
 <div id="app">
@@ -28,7 +28,7 @@
 
  <!-- 홈(오늘) -->
  <section class="scr" id="home" hidden>
-  <div class="top"><button class="toLive" hidden>‹ 라이브 무대</button><span class="vol" id="hVol"></span><b class="t" id="hName"></b><span id="hStep"></span><span class="r" id="hLearn"></span></div>
+  <div class="top"><button class="toLive" hidden>‹ 라이브 무대</button><button class="volB" id="hVolB" aria-label="권 바꾸기"><span class="vol" id="hVol"></span><b class="t" id="hName"></b></button><span id="hStep"></span><span class="r" id="hLearn"></span></div>
   <div class="hB">
    <div class="todayOk" id="hOk" hidden></div>
    <div class="lead">다음에 익힐 글자<span id="hLead"></span></div>
@@ -37,12 +37,13 @@
     <div class="pr idle" id="hIdle"><div class="ph" id="hIdleT"></div><div class="row hj" id="hIdleR"></div></div>
     <button class="sndL" id="hSnd"></button>
    </div>
-   <div class="stg" id="hStg"></div>
+   <button class="stg" id="hStg"></button>
   </div>
   <div class="foot">
    <div class="order" id="hOrder"></div>
    <button class="btnMain" id="hGo"></button>
    <button class="lnk" id="hMore" hidden></button>
+   <button class="lnk auto" id="hAuto" hidden><svg viewBox="0 0 20 20"><path d="M4 12V10a6 6 0 0 1 12 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="11.5" width="3.5" height="5.5" rx="1.2" fill="currentColor"/><rect x="13.5" y="11.5" width="3.5" height="5.5" rx="1.2" fill="currentColor"/></svg><u>자동 듣기</u></button>
   </div>
   <nav class="tabs" id="hTabs"></nav>
  </section>
@@ -94,7 +95,7 @@
    <div class="legend"><span><i class="full"></i>다 익힘</span><span><i class="half"></i>하는 중</span><span><i class="no"></i>아직</span></div>
    <div id="pkAside"><div class="secH">따로 익히기</div>
     <div class="aside"><button id="pkBu"><b>부수</b><small id="pkBuN"></small></button><button id="pkOn"><b>음독 규칙</b><small id="pkOnN"></small></button></div></div>
-   <div class="secH">단계 · 16자씩</div>
+   <div class="pkChips" id="pkChips"></div>
    <div id="pkList"></div>
   </div>
   <nav class="tabs" id="pkTabs"></nav>
@@ -134,11 +135,11 @@
  <!-- 다른 판(부수 · 음독 규칙 · 박에 맞춰 치기) -->
  <div class="ext" id="ext" hidden><iframe id="extF" title="다른 판"></iframe><button class="xx" id="extX" aria-label="닫기">✕</button></div>
 </div>
-<script src="hanja/live/ledger.js?v=1"></script>
-<script src="hanja/live/core.js?v=1"></script>
+<script src="hanja/live/ledger.js?v=2"></script>
+<script src="hanja/live/core.js?v=2"></script>
 <script src="hanja/live/shell.js?v=1"></script>
-<script src="hanja/live/home.js?v=1"></script>
-<script src="hanja/live/pick.js?v=1"></script>
+<script src="hanja/live/home.js?v=2"></script>
+<script src="hanja/live/pick.js?v=2"></script>
 <script src="hanja/live/rec.js?v=1"></script>
 <script src="hanja/live/g_meet.js?v=1"></script>
 <script src="hanja/live/g_snd.js?v=1"></script>
@@ -146,6 +147,6 @@
 <script src="hanja/live/g_mean.js?v=1"></script>
 <script src="hanja/live/g_read.js?v=1"></script>
 <script src="hanja/live/g_write.js?v=1" onerror="this.remove()"></script>
-<script src="hanja/live/shot.js?v=1" onerror="this.remove()"></script>
+<script src="hanja/live/shot.js?v=2" onerror="this.remove()"></script>
 <script>HJ.boot()</script>
 </body></html>
