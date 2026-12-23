@@ -5,7 +5,7 @@
    공: 톡 = 언제든 뜀(공중에서는 다시 안 뜀). 칸 머리(뒤 칸은 낮은 턱)가 닿는 순간 넘을 높이면 삶 · 아니면 머리에 눌려 있다가 그 음 판정 창이 끝나면 깨짐(그 사이 톡이 「맞음」이면 뛰어올라 삶 → 「맞음인데 깨짐」 없음).
      첫소리 사이가 NEAR2 초보다 가까운 덩어리는 턱 없이 이어짐. 곡 하나에 공 5개 · 한 문장에서 많아야 하나 · 다 쓰면 「공을 다 썼어요」(멈춤과 다시 걸기는 g_rally.js). */
 (function(){'use strict';
-const Q=new URLSearchParams(location.search).get('train'),R=11.25,GAP=6,LAG=.15,NEAR2=.45,PAD=19,LIP=14,LIPW=14,LIVES=5,HOP=16;
+const Q=new URLSearchParams(location.search).get('train'),R=11.25,GAP=6,LAG=.15,NEAR2=.45,PAD=19,LIP=14,LIPW=14,LIVES=5,BACK=5,HOP=16;
 const on=k=>Q==='0'?false:Q==='1'||/^duo-n4-0[25]-0[1-4]$/.test(k);
 const css=()=>{if(document.getElementById('tnCss'))return;const l=document.createElement('link');l.id='tnCss';l.rel='stylesheet';l.href='g_train.css?v=3';document.head.append(l)};
 // 칸마다 첫소리(칸 시작부터 초) · 듣는 칸은 같은 단계 말하기 칸의 값
@@ -26,7 +26,8 @@ function make(v){
  const reset=()=>{S=null;taps=[];last=''};reset();
  const lf=document.createElement('div');lf.className='tnL';box.append(lf);
  const cb=document.createElement('b');cb.className='tnC';box.append(cb);
- const combo=n=>{cb.textContent=n>=3?n+'번 연속':'';if(n>=3)cb.animate([{transform:'scale(1.18)'},{transform:'none'}],{duration:140,easing:'ease-out'})};
+ const combo=n=>{cb.textContent=n>=3?n+'번 연속':'';if(n>=3)cb.animate([{transform:'scale(1.18)'},{transform:'none'}],{duration:140,easing:'ease-out'})
+  if(n&&n%BACK===0&&life>0&&life<LIVES&&!free){life++;paint();lf.children[life-1].animate([{transform:'scale(0)'},{transform:'scale(1.9)',boxShadow:'0 0 16px #fff',offset:.5},{transform:'none'}],{duration:480,easing:'ease-out'})}};   /* 12-23 칠 곳이 1.6배로 늘어서: 5번 연속이면 터진 공 하나가 돌아옴 */
  const paint=()=>{lf.hidden=free;lf.innerHTML=Array.from({length:LIVES},(_,i)=>'<i'+(i<life?'':' class="x"')+'></i>').join('')};paint();
  const lives=fr=>{life=LIVES;free=!!fr;lost=new Set();gaveOut=false;paint()};
  const clean=n=>n.k&&n.k!=='miss'&&!n.multi;
@@ -70,7 +71,7 @@ function make(v){
   const f=floor(S.x);
   if(S.y){let h=yAt(t);const vy=S.y.v-S.y.g*(t-S.y.t);if(h<=f){if(vy<=0)land(t,S.x,f);else S.h=f}
     else{S.h=h;if(S.y.g===G2&&vy<0&&h<v.H()-2)air(t,h,vy,G1)}}
-  else if(S.h-f>4)air(t,S.h,0,G1);else S.h=f;
+  else if(S.h-f>4){air(t,S.h,0,G1);S.y.off=1}else S.h=f;
   if(S.pr){const k=S.pr,n=k.n,top=v.H()+(k.lip?LIP:0);
    if(S.h+R>=top){S.pr=null;S.o=S.x-path(t);S.ot=t}
    else if(n.k==='miss'||n.multi&&!S.y)burst(k,t);
@@ -79,7 +80,7 @@ function make(v){
   if(!S){S={t:now,o:0,ot:now,h:0,x:path(now),l:now,d:0,dj:0,y:null,pr:null,gone:null,buf:false,bt:-9};S.h=floor(S.x);const C=cells.find(c=>now>c.A&&now<c.te+.3);if(C)S.safe=C.g}
   const ev=K.filter(k=>k.t>S.t&&k.t<=now).map(k=>({t:k.t,k})).concat(taps.filter(t=>t<=now).map(t=>({t:Math.max(t,S.t),tap:1}))).sort((a,b)=>a.t-b.t);taps=taps.filter(t=>t>now);
   for(const e of ev){go(e.t);
-   if(e.tap){if(S.gone==null&&!S.y)jump(e.t);else{S.air=true;if(!mash)S.bt=e.t}continue}   /* 내려앉기 0.15초 앞까지의 톡은 내려앉자마자 뜀 */
+   if(e.tap){if(S.gone==null&&(!S.y||S.y.off))jump(e.t);else{S.air=true;if(!mash)S.bt=e.t}continue}   /* 내려앉기 0.15초 앞까지의 톡은 내려앉자마자 뜀 · 기차 끝에서 떨어지는 중(off)이면 그 자리에서 바로 뜀 */
    const k=e.k,ok=S.gone!=null||S.safe===k.C.g||S.h+R>=v.H()+(k.lip?LIP:0);
    if(LIVE._rally.blog)(LIVE._rally.clog=LIVE._rally.clog||[]).push({A:k.t,snd:k.C.g.a+k.C.it.snd[k.i],T:k.n.T,i:k.i,who:k.C.g.who,ok,h:S.h,gone:S.gone!=null||S.safe===k.C.g,touch:k.F-(k.t-t0)*SPD-R-(S.x-(k.t-t0)*SPD)});
    if(!ok)S.pr=k}
@@ -89,7 +90,7 @@ function make(v){
   if(S.l>a){a=S.l;if(b-a<E/2){if(!W[i+2])return 0;b=W[i+2].t}}else if(S.l>a-E/2&&i&&S.l>W[i-1].t)a=S.l;
   if(b-a>1.7*B||cells.some(c=>c.te>a&&c.te<b+.01)||K.some(k=>k.t>a-.02&&k.t<b+.02))return 0;const q=(t-a)/(b-a);return q<0||q>1?0:4*HOP*Math.min(1,((b-a)/B)**2)*q*(1-q)}
  return {build,reset,lives,combo,get life(){return life},get free(){return free},
-  tap(t){mash=t-lastTap<.25;lastTap=t;taps.push(t);if(S)S.air=!!S.y||S.gone!=null},
+  tap(t){mash=t-lastTap<.25;lastTap=t;taps.push(t);if(S)S.air=!!S.y&&!S.y.off||S.gone!=null},
   // 음이 아닌 박에 맞춰 친 톡(±0.1초): 그 박 점이 반짝 · 소리는 g_rally.js
   free1(t){const w=W.find(w=>!w.n&&Math.abs(w.t-t)<=.1);if(!w)return false;if(w.el)w.el.animate([{transform:'scale(2.4)',background:'#fff'},{transform:'none'}],{duration:240,easing:'ease-out'});return true},
   hit(n,g){const it=v.inst.get(g);if(g.demo&&n.el){const d=document.createElement('b');d.className='tnT';d.textContent='톡!';d.style.left=n.el.style.left;it.el.append(d);d.animate([{opacity:0,transform:'translate(-50%,8px)'},{opacity:1,transform:'translate(-50%,0)',offset:.15},{opacity:1,transform:'translate(-50%,0)',offset:.8},{opacity:0,transform:'translate(-50%,0)'}],{duration:800}).onfinish=()=>d.remove()}
