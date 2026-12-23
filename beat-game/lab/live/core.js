@@ -365,7 +365,7 @@ function env(buf){
  A.envs.set(buf,e);return e}
 function playBuf(buf,o){o=o||{};const c=ctx(),when=Math.max(o.when||0,c.currentTime+.02),src=c.createBufferSource(),g=c.createGain();
  src.buffer=buf;g.gain.value=o.gain==null?1:o.gain;src.connect(g);g.connect(A.voice);if(LAT.cold)LAT.fix();if(o.len!=null){src.start(when,o.off||0,o.len);if(o.fade){const e=when+o.len;g.gain.setValueAtTime(g.gain.value,Math.max(when,e-o.fade));g.gain.linearRampToValueAtTime(0,e)}}else src.start(when);   /* 12-22 off · len = 곡 안 한 토막(복사본 없이 · 속도 그대로) · fade = 끝 줄임 */   /* 소리를 막 켠 직후엔 출력 지연이 0 으로 읽힘 → 아직 0 이면 소리 직전에 다시 읽음(한번 잡힌 값은 판 도중 안 바꿈) */DBG.played++;   // 재생 속도는 건드리지 않음
- const h={when,dur:o.len!=null?o.len:buf.duration,buffer:buf,stop(){try{src.stop()}catch(e){}}};h.end=new Promise(r=>{src.onended=()=>r()});return h}
+ const h={when,gain:g.gain,dur:o.len!=null?o.len:buf.duration,buffer:buf,stop(){try{src.stop()}catch(e){}}};h.end=new Promise(r=>{src.onended=()=>r()});return h}
 function tone(type,f0,f1,dur,vol,when){const c=ctx(),t=Math.max(when||0,c.currentTime),o=c.createOscillator(),g=c.createGain();
  o.type=type;o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);return {o,g,t,dur}}
@@ -377,6 +377,11 @@ function sfx(name,when){ctx();
  else if(name==='hit')fire(tone('triangle',260,130,.09,.8,when),A.fx);
  else if(name==='perfect'){const t=Math.max(when||0,A.ctx.currentTime);fire(tone('square',880,880,.05,.3,t),A.fx);fire(tone('square',1320,1320,.08,.3,t+.05),A.fx)}
  else if(name==='clap'||name==='clap2'){hiss(.08,.5,when,A.fx,1400);fire(tone('triangle',name==='clap2'?330:220,name==='clap2'?165:110,.07,.6,when),A.fx)}   /* 12-23 박 판: 박마다 치는 손뼉 소리(clap2 = 말 첫소리 박) */
+ /* 12-24 박 판(리듬 천국 영상에서 잰 것): 땡 = 치기 꼭 한 박 앞 신호 · pop = 딱 맞은 톡(음악보다 훨씬 크게) · pops = 조금 벗어난 톡(둔한 소리) · whiff = 헛손질 */
+ else if(name==='bell'){fire(tone('sine',1568,1568,.2,.34,when),A.voice);fire(tone('sine',2637,2637,.11,.16,when),A.voice)}
+ else if(name==='pop'){hiss(.05,.3,when,A.voice,900);hiss(.2,.12,when,A.voice,5000);fire(tone('triangle',620,150,.11,.62,when),A.voice)}
+ else if(name==='pops'){hiss(.03,.2,when,A.voice,900);fire(tone('triangle',300,140,.07,.45,when),A.voice)}
+ else if(name==='whiff')hiss(.07,.12,when,A.voice,2500);
  else if(name==='stamp'){fire(tone('sine',110,42,.2,1,when),A.fx);hiss(.07,.5,when,A.fx,1200)}}
 LIVE.audio={get ctx(){return ctx()},load,env,playBuf};LIVE.sfx=sfx;
 
