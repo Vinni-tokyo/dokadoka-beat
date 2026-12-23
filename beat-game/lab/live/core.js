@@ -376,6 +376,7 @@ function sfx(name,when){ctx();
  if(name==='tick')fire(tone('square',1760,1760,.03,.25,when),A.fx);
  else if(name==='hit')fire(tone('triangle',260,130,.09,.8,when),A.fx);
  else if(name==='perfect'){const t=Math.max(when||0,A.ctx.currentTime);fire(tone('square',880,880,.05,.3,t),A.fx);fire(tone('square',1320,1320,.08,.3,t+.05),A.fx)}
+ else if(name==='clap'||name==='clap2'){hiss(.08,.5,when,A.fx,1400);fire(tone('triangle',name==='clap2'?330:220,name==='clap2'?165:110,.07,.6,when),A.fx)}   /* 12-23 박 판: 박마다 치는 손뼉 소리(clap2 = 말 첫소리 박) */
  else if(name==='stamp'){fire(tone('sine',110,42,.2,1,when),A.fx);hiss(.07,.5,when,A.fx,1200)}}
 LIVE.audio={get ctx(){return ctx()},load,env,playBuf};LIVE.sfx=sfx;
 
@@ -765,7 +766,7 @@ function gatePage(s,run,prev,k,x){
  const gk=s.gate||s.mode,f3=x&&x.pilot&&x.pilot.flow&&FLOW3[gk],G=f3?Object.assign({},GATE[gk],{name:f3,sub:SUB3[gk]||GATE[gk].sub}):GATE[gk]||GATE.main,st=STATE[G.ic],el=$('gate');let how=G.how;
  const sec=gk==='practice'&&k&&LIVE.rallySec&&LIVE.rallySec(k)?fmtS(prS(k)):(gk==='check'||gk==='mix')&&x&&x.plan?barsSec(x.plan.length):f3&&gk==='words'&&k&&ITEMS[k]?fmtS(wordsS(k)):f3&&SEC3[gk]?SEC3[gk]:(gk==='voice'||gk==='showv')&&x&&x.pilot&&x.pilot.calm?'1분 30초':G.sec,hasSay=!!(x&&x.plan&&x.plan.some(p=>p.q==='say'));
  if(s.mode==='cut'&&run.redo)how=['놓친 말을 처음부터 다시 배워요.',G.how[1]];
- if(gk==='practice'&&LIVE.rallyRun&&LIVE.rallyRun(k))how=[how[0],LIVE.train&&LIVE.train.on(k)?LIVE.train.HOW+'.':'공이 장애물 앞에 오면 화면을 톡.'];   /* 12-22 ① bc 판(장애물 넘기) 앞 글 */
+ if(gk==='practice'&&LIVE.rallyRun&&LIVE.rallyRun(k))how=[how[0],LIVE.train&&LIVE.train.on(k)?LIVE.train.tx(k).HOW+'.':'공이 장애물 앞에 오면 화면을 톡.'];   /* 12-22 ① bc 판(장애물 넘기) 앞 글 */
  /* 12-19 검수 G6: 섞어 묻기 앞 글은 그때에 맞게(이 장 말을 오늘 배웠으면 「방금」 · 아니면 「지난번」) */
  if(gk==='mix'&&run.ch){const fresh0=run.ch.ks.slice(0,2).some(q=>ST.s[q]&&ST.s[q].n===LIVE.today());how=[fresh0?G.how[0]:'지난번에 배운 말을 섞어서 물어요.',G.how[1]]}
  if(s.mode==='check'&&!s.gate)how=['전에 배운 말이 아직 들리는지 '+sec+'만 확인해요.',hasSay?'글 없이 듣고 뜻을 골라요. 한 마디는 소리 내어 대답해요.':G.how[1]];

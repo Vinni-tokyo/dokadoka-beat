@@ -26,6 +26,12 @@
 .tnP.near{box-shadow:0 0 12px currentColor}
 .tn .tnP.miss{background:var(--dim);box-shadow:none}
 .tnB.up{top:-9px!important}
+/* 박 판의 판정 글 */
+.tnJ{position:absolute;left:28%;top:calc(var(--raLy) + 19px + 23px + 100px + var(--raJ,34px)*1.12 + 62px);font:800 30px/1 var(--ff);white-space:nowrap;color:#fff;transform:translateX(-50%);pointer-events:none}
+.tnJ.perfect{color:var(--me)}
+.tnJ.off,.tnJ.no{color:#fff;font-size:26px}
+.bt .raLbl{font-size:19px}
+.bt~.tnOut{background:#000}
 .tnT{position:absolute;top:calc(var(--raJ,34px)*1.12 + 26px);font:800 24px/1 var(--ff);color:#fff;white-space:nowrap}
 .tnB{position:absolute;top:calc(var(--raJ,34px)*1.12 + 12px);width:6px;height:4px;margin-left:-3px;border-radius:2px;background:#8a8aa0}
 .tn .rdSp{top:-16px}
