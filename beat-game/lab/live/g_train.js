@@ -1,4 +1,4 @@
-/* 라이브 무대 · 「글자 기차」(12-23 사용자 「공과 문자가 같은 땅 높이 · 글자가 기차처럼 달려오고 공이 뛰어넘거나 밟고 간다」 · 「정통으로 받치면 공이 터진다 · 생명 5개」 · 「점프 자리는 정하지 않고 기차가 음악에 맞춰 제때 나오게」) — 2권 5장 시범
+/* 라이브 무대 · 「글자 기차」(12-23 사용자 「공과 문자가 같은 땅 높이 · 글자가 기차처럼 달려오고 공이 뛰어넘거나 밟고 간다」 · 「정통으로 받치면 공이 터진다 · 생명 5개」 · 「점프 자리는 정하지 않고 기차가 음악에 맞춰 제때 나오게」) — 2권 5장 시범 · 12-23 2장에도(말 배치가 더 촘촘함)
    g_rally.js 의 makeD 가 부름. 여기는 그림(칸 자리 · 공 움직임 · 남은 공)만 — 곡 · 치는 자리 · 판정 · 횟수는 g_rally.js 그대로. ?train=1 아무 문장이나 켬 · ?train=0 끔.
    기차: 덩어리 = 칸, 한 문장 = 이어진 칸들. 모든 칸 머리는 「그 덩어리 첫소리(박 격자 + heads.err_ms) + LAG」에 공에 닿음. 공은 화면의 한 자리에 서 있고 기차가 한 속도로 달려옴(톡은 높이만 바꿈).
      글이 소리보다 길면 그 곡의 글자를 조금 줄이거나 곡 전체 속도를 올림(size).
@@ -6,14 +6,14 @@
      첫소리 사이가 NEAR2 초보다 가까운 덩어리는 턱 없이 이어짐. 곡 하나에 공 5개 · 한 문장에서 많아야 하나 · 다 쓰면 「공을 다 썼어요」(멈춤과 다시 걸기는 g_rally.js). */
 (function(){'use strict';
 const Q=new URLSearchParams(location.search).get('train'),R=11.25,GAP=6,LAG=.15,NEAR2=.45,PAD=19,LIP=14,LIPW=14,LIVES=5,HOP=16;
-const on=k=>Q==='0'?false:Q==='1'||/^duo-n4-05-0[1-4]$/.test(k);
+const on=k=>Q==='0'?false:Q==='1'||/^duo-n4-0[25]-0[1-4]$/.test(k);
 const css=()=>{if(document.getElementById('tnCss'))return;const l=document.createElement('link');l.id='tnCss';l.rel='stylesheet';l.href='g_train.css?v=3';document.head.append(l)};
 // 칸마다 첫소리(칸 시작부터 초) · 듣는 칸은 같은 단계 말하기 칸의 값
 const sound=(D,cell,E)=>{const c=D.cells[cell],s=c.kind==='L'&&D.cells.find(x=>x.kind==='S'&&x.who===c.who&&x.stage===c.stage)||c;return c.ck.map((k,i)=>k[1]*E+((s.heads&&s.heads[i]||{}).err_ms||0)/1000)};
 const joined=(snd,i)=>i>0&&snd[i]-snd[i-1]<NEAR2;                // 앞 덩어리에 턱 없이 붙는 칸
 // 한 곡에 속도 하나 · 글자 크기 하나(따라 쳐 보기부터 끝까지 같음): 턱 있는 칸이 모두 제 첫소리에 닿을 수 있는 가장 느린 속도와 가장 큰 글자. 240 · 300 = 1초 60장 화면에서 한 장에 4 · 5px
 //  sets = [[덩어리 글], [첫소리]] · 칸 폭 = 글자 수 × 크기 + PAD(g_train.css 의 안쪽 여백 + 둘레)
-const size=(sets,J0)=>{const fit=(J,spd)=>sets.every(([ck,snd])=>{let x=0;return ck.every((c,i)=>{const ok=!i||joined(snd,i)||x<=(snd[i]-snd[0])*spd;x+=c.length*J+PAD+GAP;return ok})});
+const size=(sets,J0)=>{const fit=(J,spd)=>sets.every(([ck,snd])=>{let x=0;return ck.every((c,i)=>{const j=!i||joined(snd,i),at=(snd[i]-snd[0])*spd,ok=j||x<=at;if(!j)x=at;x+=c.length*J+PAD+GAP;return ok})});
  for(const [spd,min] of [[240,28],[300,24]])for(let J=J0;J>=min;J--)if(fit(J,spd))return {J,spd};return {J:24,spd:300}};
 // 칸 자리(base = 칸 시작 자리): 첫 칸과 턱 있는 칸의 머리 = 제 첫소리 + LAG 에 공 오른쪽 끝에 닿음 · 앞 칸은 그 머리까지 늘여 이어 붙임 · 턱 없는 칸은 바로 뒤에
 const lay=(base,snd,ks,spd)=>{const xs=[];ks.forEach(k=>{k.firstChild.style.minWidth=''});
