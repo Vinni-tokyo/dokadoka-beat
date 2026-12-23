@@ -20,8 +20,10 @@
 #kana .kLn .a{color:var(--voice)}#kana .kLn .a small{font-size:18px;color:var(--sub);margin-left:6px;font-weight:700}
 #kana .kLn .off{visibility:hidden}
 #kana .kNote{font-size:15px;font-weight:600;color:var(--sub);min-height:22px;text-align:center}
-#kana .kRow{flex:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:0 16px 14px}
-#kana .kRow button{height:88px;border-radius:14px;background:var(--sf2);border:2px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:28px;font-weight:800;line-height:1.1;color:var(--dim)}
+#kana .kNote b{font-size:20px;font-weight:800;color:var(--me)}
+#kana .kEnd em{font-style:normal;font-size:18px;font-weight:700;color:var(--sub)}
+#kana .kRow{flex:none;display:flex;justify-content:center;gap:8px;padding:0 16px 14px}
+#kana .kRow button{flex:0 1 calc((100% - 32px)/5);min-width:0;height:88px;border-radius:14px;background:var(--sf2);border:2px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:28px;font-weight:800;line-height:1.1;color:var(--dim)}
 #kana .kRow button svg{width:28px;height:28px}
 #kana .kRow button.on{border-color:var(--voice);color:var(--txt);background:#9d8cff1f}
 #kana .kRow button.past{color:var(--txt)}

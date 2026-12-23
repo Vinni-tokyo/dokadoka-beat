@@ -17,6 +17,7 @@ function open(v){
  const bu=rd('dkbeat.bushu'),on=rd('dkbeat.onrule');
  $('pkBuN').textContent=`글자 속 조각 · ${bu&&bu.r?Object.values(bu.r).filter(r=>r&&r.s>=1).length:0}/20`;
  $('pkOnN').textContent=`받침 → 일본 소리 · ${on&&on.best?Object.keys(on.best).length:0}/6`;
+ {const ka=rd('dkhj.kana')||{};$('pkKa').querySelector('small').textContent=`한자에서 나온 글자 · 히라가나 ${(ka.h||[]).length}/10행 · 가타카나 ${(ka.k||[]).length}/10행`}
  $('pkKa').onclick=()=>HJ.kana&&HJ.kana.open();$('pkBu').onclick=()=>ext('bushu.html');$('pkOn').onclick=()=>ext('onyomi.html');
  const V=HJ.VOL[vol],nx=HJ.next(),now=nx.vol===vol?nx.day:0,secs=HJ.secsOf(vol);
  /* 단계 지도: 마당 머리(이름 · n/글자수 익힘) + 칸 격자(한 줄 5칸 · 단계 번호 · 첫 글자 · 상태 · 지금 차례 테) */

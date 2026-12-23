@@ -202,7 +202,7 @@ async function say(c,delay,onStart){const buf=await loadBuf(c);if(delay)await sl
  try{if(curSrc){curSrc.onended=null;curSrc.stop()}}catch(e){}
  const s=ac.createBufferSource();s.buffer=buf;s.connect(ac.destination);curSrc=s;HEARD[c.id]=(HEARD[c.id]|0)+1;heardN++;
  return new Promise(res=>{let d=false;const f=()=>{if(d)return;d=true;res({played:true,dur:buf.duration})};s.onended=f;const t0=ac.currentTime+.03;s.start(t0);if(onStart)onStart(t0);setTimeout(f,buf.duration*1000+430)})}
-const jc=c=>({id:'j'+c.id,audio:`hanja/audio/j${c.id}.mp3?v=2`});   // h10 일본 음독 소리(edge-tts Nanami · hanja_ja_tts.py)
+const jc=c=>({id:'j'+c.id,audio:`hanja/audio/j${c.id}.mp3?v=3`});   // h10 일본 음독 소리(edge-tts Nanami · hanja_ja_tts.py)
 async function sayKJ(c,onJa){const r=await say(c);if(!jaOn(c))return r;await sleep(r.played?220:0);if(onJa)onJa(true);const r2=await say(jc(c));if(onJa)onJa(false);return {played:r.played||r2.played,dur:r.dur+r2.dur}}   // h10 사용자 「구름 운, 일본어 ウン」 — 한국 훈음 → 일본 음독 이어 듣기
 function afterFirst(c,fn){const t0=performance.now();sleep(300).then(()=>say(c)).then(r=>{if(r.played)fn();else setTimeout(fn,Math.max(0,1200-(performance.now()-t0)))})}
 function tone(seq,vol){if(SHOT||!ac)return;const t0=ac.currentTime+.01;for(const [f,st,du] of seq){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(vol,t0+st);g.gain.exponentialRampToValueAtTime(.0005,t0+st+du);o.connect(g).connect(ac.destination);o.start(t0+st);o.stop(t0+st+du+.02)}}
