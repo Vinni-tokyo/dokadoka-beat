@@ -92,7 +92,7 @@ const bedSrc=(D,g)=>g==='drill'||g==='drilltech'?'../drill/'+(D.files[g==='drill
 //  곡은 자르지 않고 그대로 한 번에(마디 = 칸 · p = 곡 시각) → 이어 붙인 소리를 따로 만들지 않음(direct · 메모리)
 const BCQ=Q.get('bc');let BCP=null;
 const bcAll=()=>BCP||(BCP=Promise.all(['../drill/bc_all.json','../drill/ps_bc.json','../drill/ad_bc.json'].map((u,i)=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.keys||{}).catch(()=>{if(!i)BCP=null;return {}}))).then(a=>Object.assign({},...a)));   /* 12-22 특별 권 · 시편 = 소리 담당 ps_bc.json(같은 꼴 · 열쇠 ps-0N-0M_bc · 반주 하나 hymn) 을 덧붙임 */
-const bcOff=key=>!/^(ps|ad)-/.test(key)&&(BCQ==='0'||LIVE.drillKeys||BEDQ==='old'||(BEDQ==='s5b'||BEDQ==='s5btech')&&BEDK[key]||['a','old'].includes(Q.get('ui')));   /* 시편(ps-)은 쌓기 곡뿐(옛 대화 곡 · 연습 곡 없음) → 늘 켬 */
+const bcOff=key=>!/^(ps|adu?)-/.test(key)&&(BCQ==='0'||LIVE.drillKeys||BEDQ==='old'||(BEDQ==='s5b'||BEDQ==='s5btech')&&BEDK[key]||['a','old'].includes(Q.get('ui')));   /* 시편(ps-)은 쌓기 곡뿐(옛 대화 곡 · 연습 곡 없음) → 늘 켬 */
 const bcOk=D=>D&&D.mode==='backchain'&&Array.isArray(D.cells)&&D.cells.length&&D.files&&D.files.basshouse?D:null;
 const bcKey=async key=>bcOff(key)?null:bcOk((await bcAll())[key+'_bc']);
 // 12-22 ⑦ · ① core 가 바로 읽는 값(홈 · 지도 · 고르기 시간 · 간지 글): LIVE.boot 가 bcLoad 를 기다림

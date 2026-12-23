@@ -83,7 +83,7 @@ L.kanaKo=kanaKo;
    칩 줄 끝 = 자료의 문구 줄 그대로(다리 · 숙자훈 · 일본어 뜻 메모). 한자 3자 넘으면 3자 + 「…」. 자료 hanja_ko.json(표현 담당 hunum · word_hanja 에서 필요한 칸만) · 못 받으면 칩 없음
    한국인 · 일본어 학습일 때만(?lang= 이 ja 아닌 판은 자료를 안 받음) */
 const HJON=!/[?&]lang=(?!ja(&|$))/.test(location.search),HJMAX=3;
-const hjReady=HJON?fetch(here+'hanja_ko.json?v=2').then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
+const hjReady=HJON?fetch(here+'hanja_ko.json?v=3').then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
 let HJ=null;
 const hjHtml=t=>{if(!HJ||!t)return '';const x=HJ.w[t]||HJ.w[t.replace(/[、。，,.？?！!\s]+$/,'')]||[],ov=x[3]||{},cs=[];for(const ch of t)if(/[\u3400-\u9fff]/.test(ch)&&HJ.c[ch]&&!cs.includes(ch))cs.push(ch);if(!cs.length)return '';
  const J=s=>'<b class="jp" lang="ja">'+esc(s)+'</b>';
@@ -108,7 +108,7 @@ L.wordNo=(w,cands,more)=>{const out=[],ok=t=>t&&!BTNLIKE.test(String(t).trim())&
  return out};
 
 L.reg('words',{async run(stage,o){
- HJ=await hjReady;const X=await L.extra(),key=o.key,s=o.sent,W=L.words(key,X),MT=(L.tag&&L.tag(key,'me'))||'내 대답',PT=L.tag&&L.tag(key,'paS');   /* 12-20 역할 놀이 검수 🟡2: 이름표 = 역할 칸 */
+ HJ=await hjReady;const X=await L.extra(),key=o.key,s=o.sent,W=o.words||L.words(key,X),MT=(L.tag&&L.tag(key,'me'))||'내 대답',PT=L.tag&&L.tag(key,'paS');   /* 12-20 역할 놀이 검수 🟡2: 이름표 = 역할 칸 */
  await asrReady;const AS=L.asr||null,CHK=!!(o.pilot&&o.pilot.chk)&&!!AS&&!!AS.guCheck;if(CHK)await AS.chkPrep();let asrWant=CHK&&AS.pref()==='on';   /* 12-20 S9 말 알아듣기 */
  if(stage.aborted)return;
  const res={ok:true,first:[],taps:0,reps:0,words:{quiz:[],replay:0}};
@@ -204,7 +204,7 @@ L.reg('words',{async run(stage,o){
  // ── ① 낱말 카드 ──
  async function card(i,av){   /* av = 저절로 넘김 한 낱말 {tok,first,buf,ok,cancel} · 멈춤이 눌리면 advTok 이 바뀌어 여기서 그만둠 */
   const w=W[i],live=()=>!av||av.tok===advTok;cur=i;dbg.ph='card';dbg.i=i;root.dataset.ph='card';if(av)root.classList.remove('kOn');   /* 🟢8: 뜻은 카드가 바뀔 때 같이 사라짐 */
-  const sd=sideOf(w);say.innerHTML=cardTag(sd,i)+cells(i,sd||'me')
+  const sd=sideOf(w);say.innerHTML=(o.tag?'<span class="wdTag me ad">'+esc(o.tag)+' '+(i+1)+'/'+W.length+'</span>':cardTag(sd,i)+cells(i,sd||'me'))   /* 12-23 광고 권: o.tag = 위 문장 칸 · 「내 말」 꼬리표 대신 「이 광고의 낱말 3/7」 */
    +'<div class="wdMain"><div class="wdTx"><b class="wdW jp" lang="ja">'+esc(w.jp)+'</b>'+hjHtml(w.jp)+rdHtml(w)+'<span class="wdK">'+esc(w.ko)+'</span>'
    +(w.x?'<span class="wdX">'+esc(w.x)+'</span>':'')+lHtml(w)+'</div><button type="button" class="wdSpk" aria-label="낱말 다시 듣기">'+SPK+'</button></div><div class="wdWv"></div>';
   say.querySelector('.wdWv').append(wave);fitCells();fit();
@@ -525,7 +525,7 @@ L.reg('words',{async run(stage,o){
  // ── ④ 소리 내어 보기(검수 12-19 R1 · R2): 묻는 말 · 내 대답을 덩어리 소리로 듣고 → 말해 보기 → 원어민 / 내 소리 번갈아 → 「다음」 ──
  /* 낱말 카드가 있는 판 = 문장 둘(묻는 말 전체 · 내 대답 전체 · 1분 안팎에 맞춤) · 낱말 소리가 없는 판 = 덩어리 넷까지는 덩어리마다 · 더 많거나 덩어리 소리가 없으면 문장 둘
     화면 문법은 낱말 카드와 같음(말 판: 이름표 · 문장 속 자리 · 큰 글 · 읽기 · 뜻 · 스피커 / 손 자리: 큰 마이크 · 원어민 ▶ / 내 소리 ▶ · 건너뛰기) · 보라 이름표 = 상대 말 · 연두 = 내 대답 */
- const SAYGO=P1?'문장 말해 보기 ›':'두 문장 말해 보기 ›',AF=o.after||'practice',GO=({main:'듣고 뜻 맞히기',voice:'역할 대화'}[AF]||'리듬 따라 말하기')+' <small>'+((LIVE.stepSec&&LIVE.stepSec(AF,key))||'')+'</small>';   /* o.after = 골라서 하기로 온 새 말의 다음 판 */
+ const SAYGO=o.noSay?'다 했어요 ›':P1?'문장 말해 보기 ›':'두 문장 말해 보기 ›',AF=o.after||'practice',GO=({main:'듣고 뜻 맞히기',voice:'역할 대화'}[AF]||'리듬 따라 말하기')+' <small>'+((LIVE.stepSec&&LIVE.stepSec(AF,key))||'')+'</small>';   /* o.after = 골라서 하기로 온 새 말의 다음 판 */
  /* 12-21 구문 자료(표현 담당 phr_n4) · 없으면 덩어리를 칸으로 · 덩어리 하나만 말할 땐 그 덩어리의 구문만 */
  const giFor=it=>{let gi=AS.guInfo(key,it.side);if(!gi)gi={key,w:it.side,gus:s[it.side].chunks.map((c,i)=>AS.guPlain(c.jp,c.kana||'',i,c.sound||kanaKo(c.kana)||''))};
   return it.ci<0?gi:{key,w:it.side,gus:gi.gus.filter(g=>g.ci===it.ci).map((g,i)=>Object.assign({},g,{i}))}};
@@ -592,6 +592,6 @@ L.reg('words',{async run(stage,o){
   let order=W.map((w,i)=>i);for(let n=0;n<10;n++){order=shuffle(order);if(order[0]!==W.length-1)break}
   const miss=[];for(let n=0;n<order.length;n++){const ok=await quiz(order[n],false,k=>n===order.length-1&&k&&!miss.length);if(ok===null)return;if(!ok)miss.push(order[n])}
   const ag=miss.slice(0,2);for(let n=0;n<ag.length;n++){if(await quiz(ag[n],true,()=>n===ag.length-1)===null)return}}
- if(!await sayStep())return;
+ if(!o.noSay&&!await sayStep())return;   /* 12-23 광고 권 단원: o.words(낱말 목록) · o.noSay(낱말 카드 · 뜻 맞히기만 · 문장 말해 보기는 다른 단계에서) */
  dbg.ph='done';return res}finally{micEnd();WIN.classList.remove('wdTl')}}});
 })();

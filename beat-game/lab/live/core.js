@@ -542,7 +542,7 @@ function makeStage(){
   timer(sec){const bar=S.band&&S.band.children[3];if(!bar)return;bar.getAnimations().forEach(a=>a.cancel());
    if(sec>0)bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:sec*1000,fill:'forwards',easing:'linear'})},
   audio:{get ctx(){return ctx()},load,
-   async play(id,o){o=o||{};const b=await load(o.slow&&typeof id==='string'&&!id.startsWith('n4-')&&!id.startsWith('ps-')&&!id.startsWith('ad-')?id+'_s':id);   /* 2권(n4-)은 천천히 녹음본이 없음 → 보통 소리 그대로(속도는 안 바꿈) */
+   async play(id,o){o=o||{};const b=await load(o.slow&&typeof id==='string'&&!id.startsWith('n4-')&&!id.startsWith('ps-')&&!/^adu?-/.test(id)?id+'_s':id);   /* 2권(n4-)은 천천히 녹음본이 없음 → 보통 소리 그대로(속도는 안 바꿈) */
     if(S.dead)return {when:0,dur:0,end:Promise.resolve(),stop(){}};return track(playBuf(b,o),b,o)},
    playBuf(b,o){o=o||{};return track(playBuf(b,o),b,o)},
    stop(){for(const h of S.live)h.stop()}},
@@ -829,7 +829,7 @@ const chOf=k=>CH.find(c=>c.ks.includes(k))||null;
 /* 3장 시범(12-18 · CH3_SPEC §C · 리드 §7): 장을 장면 id 로 가리킴 — 장 배치(C 번호)가 바뀌어도 「역 · 길에서」(S5)를 가리킴. words = 낱말 익히기 · calm = 입 판 느린 호흡
    ?pilot=off(모두 끔) · all(모두 켬) · C1,C3 또는 S5(그 장만) — 주소에만 · 저장 안 함 */
 const PALL=['words','calm','intro3','flow','role'],PILOT={};   /* 12-19 role = 이어서 말하기 「따라 → 역할 놀이」(g_role.js · role_s9/SPEC) · 12-20 사용자 「전체에 다 반영」: 1권 · 2권 모든 장 기본 · ?role=0 · ?pilot=off 로 끔(저장 안 함) */   /* intro3 = 새 말 소개 3쪽(묻는 말 → 내 대답 → 덩어리 · 12-19 intro3 시안) · flow = 단계 넘김 한 번 누름 · 단계 이름 하나 · 하루 막대 하나 · 잰 시간(12-19 학습 흐름 검수) */
-function pilotOf(x){const c=!x?null:typeof x==='string'?CH.find(y=>y.id===x)||chOf(x):x;if(!c)return /^ad-/.test(x||'')?{words:true,calm:true,intro3:true,flow:true}:{};const q=Q.get('pilot');
+function pilotOf(x){const c=!x?null:typeof x==='string'?CH.find(y=>y.id===x)||chOf(x):x;if(!c)return /^adu?-/.test(x||'')?{words:true,calm:true,intro3:true,flow:true}:{};const q=Q.get('pilot');
  const on=q==='off'?[]:q==='all'?PALL:q?(q.split(',').some(v=>v===c.id||v===c.sid)?PALL:[]):PILOT[c.sid]||PALL;   /* 12-19 사용자 「이 방식을 전부 반영해줘」: 모든 장 기본 = PALL */
  const rq=Q.get('role');return {words:on.includes('words'),calm:on.includes('calm'),intro3:on.includes('intro3'),flow:on.includes('flow'),role:rq==='1'?true:rq==='0'?false:on.includes('role'),
   chk:c.sid==='S9'&&on.length>0}}   /* 12-20 사용자 「말하기에 음성 인식 · 될 때까지 여러 번 · 2권 1장 시범」: 녹음 뒤 덩어리마다 맞았나(g_role · g_words · asr.js check) — S9 만 · ?pilot=off 면 없음 */
@@ -1466,12 +1466,13 @@ function nodeAt(i){const n=NODES[i];if(n.t!=='new'){ST.vol=n.c.vol;save()}if(n.t
 let PICK1=null,PKEY=null,RLAST=null;
 /* 12-23 사용자 결정: 잠금도 앞 단계도 없음 — 처음 배우는 말이어도 고른 판이 바로 시작됨(「전부 차례대로」만 말 배우기부터) */
 const markOf=k=>passed(k)?(R.spoken(k)?'full':'half'):'todo';   // ● 말함까지 · ◐ 들림 · ○ 아직(지도 칸과 같은 그림)
-function pickOpen(v){homeStop();$('map').hidden=true;v=typeof v==='number'?v:curVol();
+function pickOpen(v){homeStop();$('map').hidden=true;v=typeof v==='number'?v:ST.pkV===4||vols().includes(ST.pkV)?ST.pkV:curVol();if(ST.pkV!==v){ST.pkV=v;save()}   /* 12-23 첫 사용자 검수 🟡: 마지막 본 탭(저장 칸 pkV)을 기억 */
+ if(!(history.state&&(history.state.tab||history.state.ad)))try{history.pushState({tab:1},'')}catch(e){}   /* 12-23 🟡: 목록에서 폰 뒤로 = 홈(앱 밖으로 안 나감) */
  if(v===4){volTabs('pkVol',$('pkBody'),4,pickOpen);$('pkRand').hidden=true;LIVE.ad.list($('pkBody'),$('pkN'));show('pick');return}
  {const ks=ORDER.filter(k=>{const c=chOf(k),sv=c&&VSRC[c.vol]?c.vol:0;return VSRC[v]?sv===v:!sv});$('pkN').textContent='익힌 말 '+ks.filter(passed).length+'/'+ks.length}   /* 12-22 시편 검수 🟢: 특별 권은 그 권만 셈 · 1·2권 탭은 전처럼 1·2권 합 */
  volTabs('pkVol',$('pkBody'),v,pickOpen);
  $('pkRand').hidden=!ORDER.some(R.learned)||onb();
- $('pkBody').innerHTML='<p class="pkLg" aria-hidden="true"><span><i class="nd full"></i>소리 냄까지</span><span><i class="nd half"></i>알아들음</span><span><i class="nd"></i>아직</span></p>'+(VSRC[v]?'<p class="volSrc">'+esc(VSRC[v])+'</p>':'')+CH.filter(c=>c.vol===v).map(c=>'<div class="pkCh"><small>'+(c.pn||c.vn+'장')+'</small>'+esc(c.name)+'</div>'+c.ks.map(k=>{const x=sent(k);
+ $('pkBody').innerHTML=(LIVE.ad&&LIVE.ad.ent?LIVE.ad.ent():'')+'<p class="pkLg" aria-hidden="true"><span><i class="nd full"></i>소리 냄까지</span><span><i class="nd half"></i>알아들음</span><span><i class="nd"></i>아직</span></p>'+(VSRC[v]?'<p class="volSrc">'+esc(VSRC[v])+'</p>':'')+CH.filter(c=>c.vol===v).map(c=>'<div class="pkCh"><small>'+(c.pn||c.vn+'장')+'</small>'+esc(c.name)+'</div>'+c.ks.map(k=>{const x=sent(k);
   return '<button type="button" class="pkRow" data-k="'+esc(k)+'"><i class="nd '+markOf(k)+'" aria-hidden="true"></i><span><b class="jp" lang="ja">'+esc(x.me.jp)+'</b><small>'+esc(x.me.ko)+'</small></span></button>'}).join('')).join('');
  show('pick');$('pkBody').scrollTop=0}
 function pickSheet(k,why){const x=sent(k);PKEY=k;$('pkWhy').textContent=why||'';$('pkJp').textContent=x.me.jp;$('pkKo').textContent=x.me.ko;
@@ -1496,7 +1497,9 @@ function pickGo(w){const k=PKEY;if(!k)return;{const c=chOf(k);if(c){ST.vol=c.vol
 /* 같은 레벨 무작위(덤): 지금 장까지(지도의 다음 칸이 있는 장 · 다 깼으면 전부)의 말 중 무작위 · 바로 앞에 고른 말은 빼고 */
 function pickRand(){const cur=nextNode(),ci=cur?CH.indexOf(cur.c):CH.length-1,pool=CH.slice(0,ci+1).flatMap(c=>c.ks),a=pool.length>1?pool.filter(k=>k!==RLAST):pool;
  const k=a[Math.floor(Math.random()*a.length)];RLAST=k;pickSheet(k,'무작위로 골랐어요 · 1~'+(ci+1)+'장 말 중에서')}
-LIVE._ad={show,cue,sleep};LIVE.pick={open:pickOpen,sheet:pickSheet,go:pickGo,rand:pickRand};
+LIVE._ad={show,cue,sleep};
+/* 12-23 광고 권 단원: 옛 자료에 없는 줄(새 핵심 문장 adu-u8-08 …)을 문장 하나로 넣음 — 리듬 판(g_rally)이 LIVE.sent 로 읽음 · sc = 광고 장면 id(AD10) */
+LIVE.adSent=(k,item,txt,sc)=>{if(ITEMS[k])return;ITEMS[k]=item;TXT[k]=txt;delete SENT[k];const s=ADS.find(x=>x.id===sc)||ADS[0];if(s&&!s.ks.includes(k))s.ks.push(k)};LIVE.pick={open:pickOpen,sheet:pickSheet,go:pickGo,rand:pickRand};
 
 // ── 홈 ───────────────────────────────────────────────────────────
 //  12-19 시안 B: 주인공 = 오늘 배울 주고받기(상대 말풍선 → 내 대답 덩어리 줄 · 누르면 원어민 소리와 보라 테 · 물결 없음) · 나머지는 ≡ 판(#hSheet)
@@ -1649,6 +1652,7 @@ function home(keep){psOn(false);const F=onb();   /* keep = ≡ 판의 권 고르
   for(const sd of ['pa','me'])for(const ch of s[sd].chunks)if(ch.audio)load(ch.audio).catch(()=>{});if(LIVE.firstLoad)LIVE.firstLoad(key);   /* 첫 소리 0.5초 안(R3): 소개가 기다리는 덩어리 소리도 미리 · 12-23 첫 박자 곡도 */
   $('hFBase').hidden=vols().filter(v=>!VSRC[v]).length<2}
  if(key&&ITEMS[key]&&pilotOf(key).words&&WREADY[key]===undefined){const k0=key;wordsReady(key).then(()=>{if(homeKey===k0&&$('home').classList.contains('on'))$('hGo').innerHTML=goHtml()})}   /* 낱말 소리가 없으면 새 말 시간이 바뀜 */
+ if(LIVE.ad&&LIVE.ad.homeEnt)LIVE.ad.homeEnt(F);   /* 12-23 사용자 「홈에도 입구 둬」: 큰 단추 밑 광고 권 한 줄(ad_unit.js 가 그림 · 첫날 꼴은 숨김) */
  show('home');fitHero()}
 LIVE.home=home;
 
