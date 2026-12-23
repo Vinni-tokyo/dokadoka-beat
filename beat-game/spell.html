@@ -153,7 +153,7 @@ let ac=null,curSrc=null;const BUF={};
 function AC(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C()}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac}
 function loadBuf(u){if(SHOT)return Promise.resolve(null);if(BUF[u])return BUF[u];BUF[u]=fetch(u).then(r=>r.ok?r.arrayBuffer():null).then(a=>a&&AC()?new Promise(res=>AC().decodeAudioData(a,res,()=>res(null))):null).catch(()=>null);return BUF[u]}
 async function play(u){const b=await loadBuf(u);if(!b||!ac)return 0;try{if(curSrc)curSrc.stop()}catch(e){}const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);curSrc=s;s.start();return b.duration}
-const kAu=c=>c.audio||`hanja/audio/${c.id}.mp3`,jAu=c=>`hanja/audio/j${c.id}.mp3?v=3`;
+const kAu=c=>c.audio||`hanja/audio/${c.id}.mp3`,jAu=c=>`hanja/audio/j${c.id}.mp3?v=4`;
 async function sayKJ(c){const d=await play(kAu(c));await sleep(d*1000+200);const d2=await play(jAu(c));await sleep(d2*1000+150)}
 function tone(seq,vol){if(SHOT||!ac)return;const t0=ac.currentTime+.01;for(const [f,st,du] of seq){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(vol,t0+st);g.gain.exponentialRampToValueAtTime(.0005,t0+st+du);o.connect(g).connect(ac.destination);o.start(t0+st);o.stop(t0+st+du+.02)}}
 const SFX={ok:()=>tone([[988,0,.07],[1319,.07,.08],[1760,.15,.12]],.05),ng:()=>tone([[147,0,.25]],.06),tick:()=>tone([[1760,0,.03]],.02)};

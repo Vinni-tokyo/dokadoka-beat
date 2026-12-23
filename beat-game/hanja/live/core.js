@@ -113,7 +113,7 @@ const S=HJ.snd={
  get ac(){return ac},
  running(){return !!ac&&ac.state==='running'},
  kAu:c=>c.audio||`hanja/audio/${c.id}.mp3`,
- jAu:c=>`hanja/audio/j${c.id}.mp3?v=3`,
+ jAu:c=>`hanja/audio/j${c.id}.mp3?v=4`,
  gAu:g=>g.audio||`hanja/audio/${g.id}.mp3`,
  /* 받아 두기: 바이트는 손짓 전에도 받아 두고, 풀기는 소리 장치가 생긴 뒤 */
  ent(u){let o=BUF[u];if(o&&!(o.fail&&Date.now()-o.t>15000))return o;   /* 없던 파일은 15초 뒤 다시 물어봄(뒤에서 만드는 중인 2권 소리) */
