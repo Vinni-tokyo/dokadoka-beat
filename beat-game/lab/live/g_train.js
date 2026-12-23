@@ -1,0 +1,91 @@
+/* 라이브 무대 · 「글자 기차」(12-23 사용자 「공과 문자가 같은 땅 높이 · 글자가 기차처럼 달려오고 공이 뛰어넘거나 밟고 간다」 · 「정통으로 받치면 공이 터진다 · 생명 5개」 · 「점프 자리는 정하지 않고 기차가 음악에 맞춰 제때 나오게」) — 2권 5장 시범
+   g_rally.js 의 makeD 가 부름. 여기는 그림(칸 자리 · 공 움직임 · 남은 공)만 — 곡 · 치는 자리 · 판정 · 횟수는 g_rally.js 그대로. ?train=1 아무 문장이나 켬 · ?train=0 끔.
+   기차: 덩어리 = 칸, 한 문장 = 이어진 칸들. 모든 칸 머리는 「그 덩어리 첫소리(박 격자 + heads.err_ms) + LAG」에 공에 닿음. 같은 속도 · 같은 글자 크기인데 글이 소리보다 길면
+     칸을 당기지 않고 공이 지붕 위에서 더 빨리 달려 그 시각에 그 머리에 가 있음(가로 자리 = 시각만의 함수 path · 톡은 높이만 바꿈).
+   공: 톡 = 언제든 뜀(공중에서는 다시 안 뜀). 칸 머리(뒤 칸은 낮은 턱)가 닿는 순간 넘을 높이면 삶 · 아니면 머리에 눌려 있다가 그 음 판정 창이 끝나면 깨짐(그 사이 톡이 「맞음」이면 뛰어올라 삶 → 「맞음인데 깨짐」 없음).
+     첫소리 사이가 NEAR2 초보다 가까운 덩어리는 턱 없이 이어짐. 곡 하나에 공 5개 · 한 문장에서 많아야 하나 · 다 쓰면 「공을 다 썼어요」(멈춤과 다시 걸기는 g_rally.js). */
+(function(){'use strict';
+const Q=new URLSearchParams(location.search).get('train'),R=11.25,GAP=6,LAG=.15,NEAR2=.45,LIP=14,LIPW=14,LIVES=5,HOP=16;
+const on=k=>Q==='0'?false:Q==='1'||/^duo-n4-05-0[1-4]$/.test(k);
+const css=()=>{if(document.getElementById('tnCss'))return;const l=document.createElement('link');l.id='tnCss';l.rel='stylesheet';l.href='g_train.css?v=1';document.head.append(l)};
+const ease=q=>q<=0?0:q>=1?1:q*q*(3-2*q);
+// 칸마다 첫소리(칸 시작부터 초) · 듣는 칸은 같은 단계 말하기 칸의 값
+const sound=(D,cell,E)=>{const c=D.cells[cell],s=c.kind==='L'&&D.cells.find(x=>x.kind==='S'&&x.who===c.who&&x.stage===c.stage)||c;return c.ck.map((k,i)=>k[1]*E+((s.heads&&s.heads[i]||{}).err_ms||0)/1000)};
+const joined=(snd,i)=>i>0&&snd[i]-snd[i-1]<NEAR2;                // 앞 덩어리에 턱 없이 붙는 칸
+// 칸 자리: 첫 칸 머리 = 첫소리 + LAG 에 공 오른쪽 끝에 닿음 · 뒤 칸은 바로 이어 붙음
+const lay=(x0,ws,spd)=>{let x=x0+LAG*spd+R;return ws.map(w=>{const v=x;x+=w+GAP;return v})};
+// 공: v = {segs, inst, B(4분), ball, bb, bu, box, view, anc, H(), sparks, vib, out()} · tap(t) 톡 · hit(n) 그 톡이 맞은 음 · frame(now)
+function make(v){
+ const {B,ball,bb,bu,box,view}=v,E=B/2,UP=90,LOW=28,G1=2*UP/E/E,G2=2*LOW/E/E;   /* 땅에서 뜀 = 높이 90 · 지붕에서 = 28 · 둘 다 한 박(4분) 동안 떠 있음 */
+ let S,cells=[],K=[],taps=[],last='',t0=0,SPD=200,life=LIVES,free=false,lost=new Set(),gaveOut=false,lastTap=-9,mash=false;
+ const reset=()=>{S=null;taps=[];last=''};reset();
+ const lf=document.createElement('div');lf.className='tnL';box.append(lf);
+ const paint=()=>{lf.hidden=free;lf.innerHTML=Array.from({length:LIVES},(_,i)=>'<i'+(i<life?'':' class="x"')+'></i>').join('')};paint();
+ const lives=fr=>{life=LIVES;free=!!fr;lost=new Set();gaveOut=false;paint()};
+ const clean=n=>n.k&&n.k!=='miss'&&!n.multi;
+ function build(t0_,spd,cap){t0=t0_;SPD=spd;cells=[];K=[];
+  for(const g of v.segs){const it=v.inst.get(g);if(!it||!g.notes||!g.notes.length)continue;
+   const F=it.xs,end=F[F.length-1]+it.ws[F.length-1],C={g,it,F:F[0],end,lips:[],way:[]};
+   F.forEach((f,i)=>{const A=g.a+it.snd[i]+LAG,j=joined(it.snd,i),n=g.notes.find(n=>n.ci===i);C.way.push([A,f-R]);if(i&&!j)C.lips.push(f);if(!j&&n)K.push({t:A,F:f,lip:!!i,n,C,i})});
+   const te=Math.max(g.a+(g.vend||it.len)+.08,t0+(end-cap)/SPD);C.te=g.a+Math.ceil((te-g.a)/E-1e-6)*E;cells.push(C)}
+  cells.forEach((C,i)=>{const nx=cells[i+1],nA=nx?nx.way[0][0]:1e9;C.te=Math.max(C.way[C.way.length-1][0]+.2,Math.min(C.te,nA-3*E));C.way.push([C.te,C.end]);C.uE=C.end-(C.te-t0)*SPD;C.back=Math.min(nA-.08-C.te,Math.max(.4,Math.abs(C.uE)/110))})}
+ // 가로 자리(띠): 칸 머리들을 제 시각에 지나고 끝 칸 뒤에서 지금 자리로 돌아옴
+ function path(t){let C=null;for(const c of cells)if(t>=c.way[0][0])C=c;const cam=(t-t0)*SPD;if(!C)return cam;
+  if(t>=C.te)return cam+C.uE*(1-ease((t-C.te)/C.back));
+  let i=0;while(t>=C.way[i+1][0])i++;const [a,x]=C.way[i],[b,z]=C.way[i+1];return x+(z-x)*(t-a)/(b-a)}
+ // 공 밑의 높이(둥근 공이 네모 모서리를 타고 넘는 꼴까지)
+ function floor(x){const H=v.H();let f=0;const r=(l,z,top)=>{const d=x<l?l-x:x>z?x-z:0;if(d<R)f=Math.max(f,top-R+Math.sqrt(R*R-d*d))};
+  for(const C of cells)if(x>C.F-R&&x<C.end+R){r(C.F,C.end,H);for(const l of C.lips)r(l,l+LIPW,H+LIP)}return f}
+ const at=t=>path(t)+S.o*Math.exp(-(t-S.ot)/.09);              // 눌렸다 풀린 만큼은 0.09초로 따라잡음
+ const air=(t,h,vy,g)=>{S.y={t,h,v:vy,g}};
+ const yAt=t=>{const y=S.y,d=t-y.t;return y.h+y.v*d-y.g*d*d/2};
+ const carAt=x=>{for(const C of cells)if(x>=C.F-R&&x<=C.end+R){let i=0;C.it.xs.forEach((f,j)=>{if(x>=f-R)i=j});return C.it.ks[i].firstChild}return null};
+ function jump(t){const H=v.H(),up=S.h>=H-R&&!(S.pr&&!S.pr.lip);S.buf=false;S.dj=S.d||0;up?air(t,S.h,2*LOW/E,G2):air(t,S.h,2*UP/E,G1);S.s=t;
+  bb.animate([{transform:'scale(1.2,.78)'},{transform:'scale(.88,1.14)',offset:.35},{transform:'none'}],{duration:190,easing:'ease-out'})}
+ function land(t,x,f){S.y=null;S.h=f;S.l=t;bb.animate([{transform:'scale(1.22,.76)'},{transform:'none'}],{duration:110,easing:'ease-out'});const c=f>R&&carAt(x);
+  if(c){c.animate([{transform:'none'},{transform:'translateY(2px) scaleY(.95)',offset:.3},{transform:'none'}],{duration:170,easing:'ease-out'});
+   if(S.pop){const p=S.pop;S.pop=null;const it=v.inst.get(p.g);if(it&&p.n.k==='perfect'&&!p.n.multi)v.sparks({parentNode:it.el,style:{left:x.toFixed(1)}})}}
+  if(S.buf)jump(t)}
+ function burst(k,t){const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,X0=view.clientWidth*v.anc+S.x-(t-t0)*SPD,Y0=ball.offsetTop+R-S.h;
+  for(let i=0;i<9;i++){const d=document.createElement('i'),a=(-205+115*i/8)*Math.PI/180,r=44+(i*13)%30,cx=Math.cos(a),sy=Math.sin(a);d.className='tnFr'+(i%2?' b':'');d.style.left=X0+'px';d.style.top=Y0+'px';view.append(d);
+   d.animate([{transform:'none',opacity:1},{transform:'translate('+cx*r+'px,'+sy*r+'px) rotate('+i*70+'deg)',opacity:1,offset:.5},{transform:'translate('+cx*r*1.25+'px,'+(sy*r+26)+'px) rotate('+i*130+'deg)',opacity:0}],{duration:500,easing:'ease-out'}).onfinish=()=>d.remove()}
+  if(!calm)box.animate([{transform:'translateX(-5px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:170});v.vib(40);
+  const g=k.C.g,cnt=g.kind!=='tut'&&!free&&!lost.has(g);
+  if(LIVE._rally.blog)(LIVE._rally.clog=LIVE._rally.clog||[]).push({burst:1,t,T:k.n.T,k:k.n.k||null,multi:!!k.n.multi,cnt});
+  Object.assign(S,{gone:t,pr:null,y:null,o:0,safe:g,buf:false,h:0});
+  if(!cnt)return;lost.add(g);life--;paint();if(life<=0&&!gaveOut){gaveOut=true;setTimeout(()=>v.out(),650)}}
+ // 한 시각까지 공을 옮김
+ function go(t){if(S.gone!=null){if(t<S.gone+.6&&!LIVE._rally.tutWait)return;S.gone=null;const x=path(t),f=floor(x);S.x=x;S.h=f;if(!LIVE._rally.tutWait){S.h=f+100;air(t,S.h,-60,G1)}}
+  if(S.pr){S.x=Math.min(S.x+1e3,S.pr.F-R,path(t))}else S.x=at(t);
+  const f=floor(S.x);
+  if(S.y){let h=yAt(t);const vy=S.y.v-S.y.g*(t-S.y.t);if(h<=f){if(vy<=0)land(t,S.x,f);else S.h=f}
+    else{S.h=h;if(S.y.g===G2&&vy<0&&h<v.H()-2)air(t,h,vy,G1)}}
+  else if(S.h-f>4)air(t,S.h,0,G1);else S.h=f;
+  if(S.pr){const k=S.pr,n=k.n,top=v.H()+(k.lip?LIP:0);
+   if(S.h+R>=top){S.pr=null;S.o=S.x-path(t);S.ot=t}
+   else if(n.k==='miss'||n.multi&&!S.y)burst(k,t);
+   else if(clean(n)&&!S.y)jump(t)}}
+ function step(now){
+  if(!S){S={t:now,o:0,ot:now,h:0,x:path(now),l:now,d:0,dj:0,y:null,pr:null,gone:null,buf:false};S.h=floor(S.x);const C=cells.find(c=>now>c.way[0][0]&&now<c.te+.3);if(C)S.safe=C.g}
+  const ev=K.filter(k=>k.t>S.t&&k.t<=now).map(k=>({t:k.t,k})).concat(taps.filter(t=>t<=now).map(t=>({t:Math.max(t,S.t),tap:1}))).sort((a,b)=>a.t-b.t);taps=taps.filter(t=>t>now);
+  for(const e of ev){go(e.t);
+   if(e.tap){if(S.gone==null&&!S.y)jump(e.t);else S.air=true;continue}
+   const k=e.k,ok=S.gone!=null||S.safe===k.C.g||S.h+R>=v.H()+(k.lip?LIP:0);
+   if(LIVE._rally.blog)(LIVE._rally.clog=LIVE._rally.clog||[]).push({A:k.t,snd:k.C.g.a+k.C.it.snd[k.i],T:k.n.T,i:k.i,who:k.C.g.who,ok,h:S.h,gone:S.gone!=null||S.safe===k.C.g,touch:k.F-(k.t-t0)*SPD-R-(S.x-(k.t-t0)*SPD)});
+   if(!ok)S.pr=k}
+  go(now);S.t=now}
+ // 지붕 위 통통(그림에만 더함 · S.h 와 살고 깨짐은 그대로): 내려앉은 때부터 다음 8분 박까지 한 번 · 그 뒤 8분 박마다 닿음 · 높이 HOP. 턱 · 기차 끝이 걸린 박은 처음부터 안 뜀 → 중간에 끊기지 않음
+ function hop(t){const C=cells.find(c=>S.x>=c.F-R&&S.x<=c.end+R);if(!C)return 0;let a=C.g.a+Math.floor((t-C.g.a)/E+1e-6)*E,b=a+E;
+  if(S.l>a){a=S.l;if(b-a<E/2)b+=E}else if(S.l>a-E/2&&S.l<=a)a=S.l;
+  if(b>C.te+.01||K.some(k=>k.lip&&k.C===C&&k.t>a-.02&&k.t<b+.02))return 0;const q=(t-a)/(b-a);return 4*HOP*Math.min(1,((b-a)/E)**2)*q*(1-q)}
+ return {build,reset,lives,get life(){return life},get free(){return free},
+  tap(t){mash=t-lastTap<.25;lastTap=t;taps.push(t);if(S)S.air=!!S.y||S.gone!=null},
+  hit(n,g){const it=v.inst.get(g);if(it)it.ks[n.ci].firstChild.animate([{filter:'brightness(1.7)'},{filter:'none'}],{duration:220,easing:'ease-out'});
+   if(S){S.pop={n,g};if(S.air&&!mash)S.buf=true}},           // 떠 있을 때 친 「맞음」은 내려앉는 순간 뜀(0.25초 안에 잇달아 친 것은 빼고 — 마구 치기로는 못 삶)
+  frame(now){step(now);const gone=S.gone!=null;let h=S.h;
+   S.d=!gone&&!S.y&&!S.pr&&h>=v.H()-.5&&h<v.H()+.5?hop(now):0;h+=S.d+(S.dj?S.dj*Math.exp(-(now-S.s)/.05):0);
+   if(LIVE._rally.blog)LIVE._rally.blog.push({now,pt:performance.now()/1000,m:gone?'b':S.pr?'p':S.y?'a':'r',u:S.x-(now-t0)*SPD,h,life,s:S.y&&S.s||null,safe:!!S.safe});
+   const k=gone?'b':S.x.toFixed(1)+','+h.toFixed(1);if(k===last)return;last=k;ball.style.visibility=gone?'hidden':'visible';if(gone)return;
+   ball.style.transform='translate('+S.x.toFixed(2)+'px,'+(-h).toFixed(2)+'px)';bu.style.transform='rotate('+(S.x/R*57.3%360).toFixed(1)+'deg)'}}}
+LIVE.train={on,css,lay,sound,joined,make,WHEN:'글자 기차가 오면',HOW:'글자 기차를 톡! 뛰어넘어요',HOP:'톡! 뛰어넘어요'};
+})();

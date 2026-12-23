@@ -1,0 +1,38 @@
+/* 라이브 무대 · 「글자 기차」(g_train.js · 2권 5장 시범) — .rdBox.tn 안에서만. 본보기 = w3/mock/train.html
+   땅 선 = 칸 바퀴 밑 = 공 바닥(글 줄 밑 13px) · 지붕 = 땅 위 59px(글 34px) · 칸 바탕 = 말하는 사람 색 옅게(속이 안 비침 → 뒤로 지나가는 공이 글자를 안 가림) · 뜻 = 땅 바로 밑 */
+.rdBox.tn{--tnG:calc(var(--rdT) + var(--raJ,34px)*1.12 + 13px)}
+.tn .rnG{top:var(--tnG);height:2px;background:#4a4a5c}
+.tn .rdBall{top:calc(var(--tnG) - 11.25px)}
+.tn .rdCk{z-index:1}
+.tn .rdJ{position:relative;margin-top:-8px;padding:6.5px 12px;border:1.5px solid;border-radius:12px 12px 7px 7px;text-align:center;transform-origin:50% 100%}
+.tn .rdS.pa .rdJ{background:#211e34;border-color:#9d8cff66;color:#c3b8ff}
+.tn .rdS.me .rdJ{background:#202615;border-color:#c8ff3e5c;color:#d6f48b}
+.tn .rdS.cur.pa .rdCk.on .rdJ{background:#302b4c;border-color:var(--voice);color:#fff}
+.tn .rdS.cur.me .rdCk.on .rdJ{background:#313c19;border-color:var(--me);color:#fff}
+.tn .rdS.hide .rdG{color:transparent}
+.tn .rdS.past .rdJ,.tn .rdS.past .rdK{opacity:1}
+/* 바퀴 둘 · 칸 사이 이음쇠 */
+.tn .rdJ::after{content:"";position:absolute;left:14px;right:14px;bottom:-6.5px;height:10px;background:radial-gradient(circle at 5px 5px,#77778c 4.4px,#0000 5px) 0 0/10px 10px no-repeat,radial-gradient(circle at 5px 5px,#77778c 4.4px,#0000 5px) 100% 0/10px 10px no-repeat}
+.tn .rdCk+.rdCk::before{content:"";position:absolute;left:-7px;top:calc(var(--raJ,34px)*1.12 - 3px);width:8px;height:4px;background:#77778c}
+.bc.tn .rdCk.nwU::after{display:none}
+.tn .rdK{margin-top:13px}
+/* 뒤 칸 앞머리의 낮은 턱 14×14(안 뛰면 부딪힘 · 첫소리가 0.45초보다 가까운 칸에는 없음) */
+.tn .lip .rdJ{border-top-left-radius:0}
+.tn .lip .rdJ::before{content:"";position:absolute;left:-1.5px;top:-15.5px;width:14px;height:15.5px;box-sizing:border-box;border:1.5px solid;border-color:inherit;border-bottom:0;border-radius:6px 6px 0 0;background:inherit}
+/* 앞머리 등: 다가올수록 밝아짐(밝기는 g_rally.js) */
+.tnF{position:absolute;left:3px;top:10px;bottom:10px;width:4px;border-radius:2px;background:var(--voice);color:var(--voice);opacity:.45}
+.tn .me .tnF{background:var(--me);color:var(--me)}
+.tnF.near{box-shadow:0 0 8px currentColor}
+.tn .tnF.miss{background:var(--dim)}
+.tn .rdSp{top:-16px}
+.tn .rdTip{left:50%}
+/* 남은 공(오른쪽 위) · 깨진 조각 · 다 쓴 화면 */
+.tnL{position:absolute;right:20px;top:18px;display:flex;gap:7px}
+.tnL[hidden],.raBox.fin .tnL{display:none}
+.tnL i{width:16px;height:16px;border-radius:50%;background:#fff;box-sizing:border-box}
+.tnL i.x{background:none;border:2px solid #55556a}
+.tnFr{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;background:#fff;clip-path:polygon(20% 0,100% 70%,0 100%);z-index:4;pointer-events:none}
+.tnFr.b{clip-path:polygon(0 0,100% 30%,40% 100%)}
+.tnOut{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#000000d9}
+.tnOut b{margin-bottom:12px;font:700 24px/1.2 var(--ff);color:var(--txt)}
+.tnOut button{width:240px}
