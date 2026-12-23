@@ -379,7 +379,7 @@ function sfx(name,when){ctx();
  else if(name==='clap'||name==='clap2'){hiss(.08,.5,when,A.fx,1400);fire(tone('triangle',name==='clap2'?330:220,name==='clap2'?165:110,.07,.6,when),A.fx)}   /* 12-23 박 판: 박마다 치는 손뼉 소리(clap2 = 말 첫소리 박) */
  /* 12-24 박 판(리듬 천국 영상에서 잰 것): 땡 = 치기 꼭 한 박 앞 신호 · pop = 딱 맞은 톡(음악보다 훨씬 크게) · pops = 조금 벗어난 톡(둔한 소리) · whiff = 헛손질 */
  else if(name==='bell'){fire(tone('sine',1568,1568,.2,.34,when),A.voice);fire(tone('sine',2637,2637,.11,.16,when),A.voice)}
- else if(name==='pop'){hiss(.05,.3,when,A.voice,900);hiss(.2,.12,when,A.voice,5000);fire(tone('triangle',620,150,.11,.62,when),A.voice)}
+ else if(name==='pop'){hiss(.04,.16,when,A.voice,900);fire(tone('triangle',620,150,.09,.34,when),A.voice)}
  else if(name==='pops'){hiss(.03,.2,when,A.voice,900);fire(tone('triangle',300,140,.07,.45,when),A.voice)}
  else if(name==='whiff')hiss(.07,.12,when,A.voice,2500);
  else if(name==='stamp'){fire(tone('sine',110,42,.2,1,when),A.fx);hiss(.07,.5,when,A.fx,1200)}}
@@ -400,21 +400,25 @@ function feelRead(){let on=false,a=0,vd=null,ol=null;
  if((ST.latA==null?null:ST.latA)!==tag){ST.lat=[];ST.latA=tag;save()}}   /* 기준이 바뀌면 내 표본은 버림(내 저장 칸만 고침 · 실험실 값은 절대 안 씀) */
 const med=a=>{a=a.slice().sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
 const LAT=LIVE.lat={out:0,LIM:160,TRIM:40,nr:[],ns:0,
+ /* 12-24 박 판(사용자 「탭핑박과 기차의 등장 위치의 발란스가 맞지 않아」): 기기에 남은 옛 버릇 · 실험실 값이 그림을 최대 0.2초 밀고 있었음 → game(true) 동안은 기기 출력 지연만 믿고, 그 자리에서 친 톡이 0.07초 넘게 고르게 늦을 때만(블루투스가 지연을 안 알려 줄 때) 맞춤 · 저장 안 함 */
+ g:false,gs:[],game(on){if(this.g===!!on)return;this.g=!!on;this.gs=[];this.nr=[];this.fix();clearInterval(this.fo);if(this.g)this.follow()},
+ /* 소리 지연은 판 도중에도 변함(재 보니 20초에 188 → 292ms) → 최근 1초 가운데 값을 0.1초에 최대 4ms 씩 따라감(눈에 안 띄게 · 10ms 안쪽은 그대로) */
+ fo:0,follow(){const c=A.ctx,s=[];this.fo=setInterval(()=>{if(A.ctx!==c||!this.g){clearInterval(this.fo);return}if(!c||c.state!=='running'||!num(c.outputLatency))return;s.push(this.read());if(s.length>10)s.shift();if(s.length<5)return;const d=med(s)-this.out;if(Math.abs(d)>.01)this.out+=clamp(d,-.004,.004)},100)},
  // 쏠림 보정(3차 가8 · 가10): 실험실 값이 있으면 그것이 기준(A) · 판 중 표본은 그 위에서 ±40ms 만 움직임 / 없으면 표본 중앙값(4개부터 · 상한 ±160ms)
  //  표본은 한 음에 한 번 친 「딱!·좋아」(add) + 같은 쪽 「아슬」이 6개 이어질 때 그 6개(near) · 난타(한 음에 여러 번)는 게임이 안 넘김
  get feel(){return FEEL.on?{A:FEEL.A,vis:Math.round(this.vis()*1000)}:null},
  base(){return FEEL.on?num(FEEL.A):0},
  samples(){const b=this.base();return (Array.isArray(ST.lat)?ST.lat:[]).filter(x=>typeof x==='number'&&isFinite(x)&&Math.abs(x-b)<=this.LIM)},
  /* 아래 셋은 어떤 저장 값이 와도 늘 유한한 수(초)를 돌려줌 — NaN 이 시계에 들어가면 고리 · 판정이 통째로 섬 */
- offset(){const s=this.samples(),b=this.base();if(s.length<4)return b/1000;const m=med(s);return num((FEEL.on?clamp(m,b-this.TRIM,b+this.TRIM):m)/1000)},
- vis(){return num(FEEL.on&&FEEL.vd!=null?this.offset()-(FEEL.A-FEEL.vd)/1000:this.offset())},     // 그림 늦추기(초)
- push(raws){const b=this.base();ST.lat=this.samples().concat(raws.filter(x=>isFinite(x)).map(x=>Math.round(clamp(x,b-this.LIM,b+this.LIM)))).slice(-12);save()},
+ offset(){if(this.g){if(this.gs.length<3)return 0;const m=med(this.gs)/1000;return m>.07?Math.min(m,.2):0}const s=this.samples(),b=this.base();if(s.length<4)return b/1000;const m=med(s);return num((FEEL.on?clamp(m,b-this.TRIM,b+this.TRIM):m)/1000)},
+ vis(){if(this.g)return this.offset();return num(FEEL.on&&FEEL.vd!=null?this.offset()-(FEEL.A-FEEL.vd)/1000:this.offset())},     // 그림 늦추기(초)
+ push(raws){if(this.g){this.gs=this.gs.concat(raws.filter(x=>isFinite(x))).slice(-6);return}const b=this.base();ST.lat=this.samples().concat(raws.filter(x=>isFinite(x)).map(x=>Math.round(clamp(x,b-this.LIM,b+this.LIM)))).slice(-12);save()},
  add(dt){if(!isFinite(dt))return;this.nr=[];this.push([(dt+this.offset())*1000])},
  near(dt){if(!isFinite(dt))return false;const sg=dt>0?1:-1;if(sg!==this.ns){this.nr=[];this.ns=sg}this.nr.push((dt+this.offset())*1000);if(this.nr.length<6)return false;
   if(Math.max(...this.nr)-Math.min(...this.nr)>110){this.nr.shift();return false}const a=this.nr;this.nr=[];this.push(a);return true},
- seed(dts){if(FEEL.on||this.samples().length>=4||!dts||dts.length<3)return false;const o=this.offset(),a=dts.map(d=>(d+o)*1000);
+ seed(dts){if(this.g||FEEL.on||this.samples().length>=4||!dts||dts.length<3)return false;const o=this.offset(),a=dts.map(d=>(d+o)*1000);
   if(Math.max(...a)-Math.min(...a)>120)return false;this.push(a);return true},      // 「따라 쳐 보기」 탭으로 첫 쏠림 잡기(표본이 아직 없을 때만)
- reset(){ST.lat=[];this.nr=[];save()},
+ reset(){if(this.g){this.gs=[];this.nr=[];return}ST.lat=[];this.nr=[];save()},
  reload(){feelRead();this.nr=[]},
  /* 출력 지연(12-19 · 폰에서 0~52ms 로 시작해 몇 초 뒤 120~256ms 로 오름 → 한 번 읽고 고정하면 그림 · 판정이 소리보다 100ms 넘게 이름):
     · 박 맞추기 값(A · Asrc 'cal')이 있고 그때의 출력 지연(lastOL)이 적혀 있으면 out = lastOL 고정(A 가 「그때 출력 지연 대비」라서 · 지금 읽은 값을 쓰면 오른 만큼 두 번 뺌)
@@ -423,18 +427,18 @@ const LAT=LIVE.lat={out:0,LIM:160,TRIM:40,nr:[],ns:0,
     cold = 소리 장치를 막 켜서 outputLatency 가 아직 0 으로 읽힘(baseLatency 만 잡힘) → 값이 잡힐 때까지는 소리 직전마다 다시 읽음 */
  cold:false,first:null,upd:null,updAt:null,cand:null,src:'',tk:null,
  read(){const c=A.ctx;return c?clamp(num(c.outputLatency)+num(c.baseLatency),0,1):0},
- track(){const c=A.ctx;if(!c||FEEL.on&&FEEL.ol!=null)return;const T=this.tk;if(T&&T.c===c)return;if(T)clearInterval(T.id);this.cand=null;this.first=null;this.upd=this.updAt=null;
+ track(){const c=A.ctx;if(!c||!this.g&&FEEL.on&&FEEL.ol!=null)return;const T=this.tk;if(T&&T.c===c)return;if(T)clearInterval(T.id);this.cand=null;this.first=null;this.upd=this.updAt=null;
   const t={c,s:[],t0:null,id:0};this.tk=t;
   t.id=setInterval(()=>{if(A.ctx!==c||c.state==='closed'){clearInterval(t.id);return}if(c.state!=='running')return;const ol=num(c.outputLatency);if(!ol)return;
    const now=c.currentTime,v=this.read();if(t.t0==null)t.t0=now;t.s.push([now,v]);t.s=t.s.filter(x=>now-x[0]<=1.05);
    const last=t.s.filter(x=>now-x[0]<=.5),vs=last.map(x=>x[1]),ok=now-t.t0>=3&&Math.max(...vs)-Math.min(...vs)<=.01,cap=now-t.t0>=5;
    if(ok||cap){this.cand=med((ok?last:t.s).map(x=>x[1]));clearInterval(t.id)}},100)},
  fix(){const c=A.ctx;
-  if(FEEL.on&&FEEL.ol!=null){this.out=FEEL.ol;this.cold=false;this.src='맞출 때 지연';if(this.first==null)this.first=this.out;return}
+  if(!this.g&&FEEL.on&&FEEL.ol!=null){this.out=FEEL.ol;this.cold=false;this.src='맞출 때 지연';if(this.first==null)this.first=this.out;return}
   this.track();
   if(this.cand!=null){this.settle();return}
   const ol=c?num(c.outputLatency):0;this.out=this.read();this.cold=!!c&&'outputLatency' in c&&!ol;this.src='기기(자리 잡기 전)';if(!this.cold&&this.first==null)this.first=this.out},
- settle(){if(this.cand==null||FEEL.on&&FEEL.ol!=null)return false;if(Math.abs(this.out-this.cand)>.0005){this.out=this.cand;this.upd=this.cand;this.updAt=A.ctx?A.ctx.currentTime:null}this.cold=false;this.src='기기(자리 잡음)';return true}};
+ settle(){if(this.g&&this.src==='기기(자리 잡음)')return false;if(this.cand==null||!this.g&&FEEL.on&&FEEL.ol!=null)return false;if(Math.abs(this.out-this.cand)>.0005){this.out=this.cand;this.upd=this.cand;this.updAt=A.ctx?A.ctx.currentTime:null}this.cold=false;this.src='기기(자리 잡음)';return true}};
 /* 막 켠 소리 장치: 빈 소리를 흘리며 출력 지연이 잡히기를 잠깐(길어야 0.8초) 기다림 → 판 도중에 시계가 뒤로 튀지 않게 */
 async function warm(){const c=A.ctx;if(!c||!LAT.cold)return;try{const s=c.createBufferSource();s.buffer=c.createBuffer(1,Math.round(c.sampleRate*.9),c.sampleRate);s.connect(c.destination);s.start()}catch(e){}
  const t=performance.now();while(LAT.cold&&performance.now()-t<800){await sleep(40);LAT.fix()}}
@@ -580,7 +584,7 @@ function makeStage(){
    for(const a of S.pa)try{a.play()}catch(e){}S.pa=[];
    for(const f of S.onR)try{f(sec)}catch(e){console.error(e)}},
   abort(){if(S.dead||S.aborted)return;if(S.paused)unhold();S.aborted=true;stage.audio.stop();beat.stop();wake.forEach(w=>w());abortR(null)},
-  finish(){stage.audio.stop();beat.stop();stage.mic.close();stage.glow(null);stage.dots(0,-1);stage.judge('');stage.line('');
+  finish(){LAT.game(false);stage.audio.stop();beat.stop();stage.mic.close();stage.glow(null);stage.dots(0,-1);stage.judge('');stage.line('');
    S.dead=true;clearTimeout(S.jt);judgeEl0.textContent='';if(S.band)S.band.remove();win.classList.remove('gTurn','hasBand');footEl.hidden=true;footEl.textContent='';botEl.hidden=true;S.off.forEach(f=>f());S.timers.forEach(o=>clearTimeout(o.id));if(S.paused)unhold();wave.destroy();el.remove()},
   get aborted(){return S.aborted}}}
 

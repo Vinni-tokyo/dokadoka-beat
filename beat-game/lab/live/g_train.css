@@ -50,13 +50,24 @@
 .tnOut button{width:240px}
 /* 박 판(12-24): 원어민 기차 = 위 선로(듣기만) · 내 기차 = 아래 선로(공이 있는 땅) */
 .rdBox.bt{--rdT:216px}
-.bt .rdS.pa{top:66px}
+.bt .rdS{top:66px}
 .bt .rdView::before{content:"";position:absolute;left:0;right:0;top:calc(66px + var(--raJ,34px)*1.12 + 13px);height:2px;background:#9d8cff40}
 .bt .rdBall b{transition:transform .07s ease-out}
 .bt .rdBall.rdy b{transform:scale(1.28,.68)}
 .bt .tnJ{top:calc(var(--raLy) + 19px + 23px + var(--rdT) + var(--raJ,34px)*1.12 + 62px)}
 .bt .raLbl.me{top:calc(var(--raLy) + 23px + var(--rdT) + var(--raJ,34px)*1.12 + 48px)}   /* 내 차례 글은 내 선로 밑 · 원어민 글은 위 선로 위 */
-.bt .tnJ{top:calc(var(--raLy) + 23px + var(--rdT) + var(--raJ,34px)*1.12 + 84px)}
+.bt .tnJ{top:calc(var(--raLy) + 23px + var(--rdT) + var(--raJ,34px)*1.12 + 40px)}
 .bt .tnJ.bell{top:calc(var(--raLy) + 23px + var(--rdT) - 36px);left:calc(28% - 38px);font-size:20px;color:var(--me)}
 .tnHi{position:absolute;width:13px;height:4px;margin-top:-2px;border-radius:2px;background:var(--me);transform-origin:0 50%;z-index:4;pointer-events:none}
 .tnHi.w{background:#fff}
+.bt .rdBall b{scale:1.35}   /* 공 30px(부딪히는 셈은 그대로) */
+.tnP[hidden]{display:none}
+/* 신호등 = 공에서 한 박 거리 */
+.tnS{position:absolute;top:calc(var(--rdT) - 26px);width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#33402a}
+.tnS::after{content:"";position:absolute;left:6px;top:14px;width:2px;height:calc(var(--raJ,34px)*1.12 + 25px);background:#33402a}
+
+/* 12-24 밤: 위 선로 = 말(원어민 보라 · 나 연두) · 아래 선로 = 치는 박마다 한 칸(글 없음) */
+.tnBt{position:absolute;left:0;top:calc(var(--rdT) - 66px)}
+.tn .rdS .tnBt .rdJ{display:block;box-sizing:border-box;background:#313c19;border-color:var(--me)}
+.bt .raLbl.me.up{top:var(--raLy)}
+.bt .rdTip{top:calc(var(--raLy) + 23px + var(--rdT) + var(--raJ,34px)*1.12 + 84px);font:700 18px/1.2 var(--ff);color:var(--txt)}
