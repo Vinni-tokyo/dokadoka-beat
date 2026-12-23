@@ -6,7 +6,7 @@
 <title>도카도카 비트 · 한자</title>
 <!-- 한자 라이브 홈 한 장(SPEC hanja_live v1 · 12-22 천자문 세션) — 1권 천자문 · 2권 교육·상용 · 쌍(8자) 한 판 = 만나기 → 소리 → 뜻 → 읽기
      <base> 로 beat-game/ 기준 주소(자료 hanja/… · 글꼴 fonts/… · pwa.js) · 화면별 파일은 hanja/live/*.js -->
-<link href="fonts/hanja.css?v=2" rel="stylesheet"><link href="hanja/live/live.css?v=4" rel="stylesheet">
+<link href="fonts/hanja.css?v=2" rel="stylesheet"><link href="hanja/live/live.css?v=5" rel="stylesheet">
 <script src="pwa.js?v=2"></script>
 </head><body>
 <div id="app">
@@ -94,7 +94,7 @@
    <div class="seg2" id="pkVol"></div>
    <div class="legend"><span><i class="full"></i>다 익힘</span><span><i class="half"></i>하는 중</span><span><i class="no"></i>아직</span></div>
    <div id="pkAside"><div class="secH">따로 익히기</div>
-    <div class="aside"><button id="pkBu"><b>부수</b><small id="pkBuN"></small></button><button id="pkOn"><b>음독 규칙</b><small id="pkOnN"></small></button></div></div>
+    <div class="aside"><button id="pkKa" class="w2"><b>가나의 뿌리</b><small>한자에서 나온 히라가나 · 가타카나</small></button><button id="pkBu"><b>부수</b><small id="pkBuN"></small></button><button id="pkOn"><b>음독 규칙</b><small id="pkOnN"></small></button></div></div>
    <div class="pkChips" id="pkChips"></div>
    <div id="pkList"></div>
   </div>
@@ -136,10 +136,10 @@
  <div class="ext" id="ext" hidden><iframe id="extF" title="다른 판"></iframe><button class="xx" id="extX" aria-label="닫기">✕</button></div>
 </div>
 <script src="hanja/live/ledger.js?v=2"></script>
-<script src="hanja/live/core.js?v=4"></script>
+<script src="hanja/live/core.js?v=5"></script>
 <script src="hanja/live/shell.js?v=1"></script>
 <script src="hanja/live/home.js?v=2"></script>
-<script src="hanja/live/pick.js?v=2"></script>
+<script src="hanja/live/pick.js?v=3"></script>
 <script src="hanja/live/rec.js?v=1"></script>
 <script src="hanja/live/g_meet.js?v=1"></script>
 <script src="hanja/live/g_snd.js?v=1"></script>
@@ -150,4 +150,5 @@
 <script src="hanja/live/shot.js?v=2" onerror="this.remove()"></script>
 <script>HJ.boot()</script>
 <script src="hanja/live/auto.js?v=1"></script>
+<script src="hanja/live/kana.js?v=1"></script>
 </body></html>

@@ -17,7 +17,7 @@ function open(v){
  const bu=rd('dkbeat.bushu'),on=rd('dkbeat.onrule');
  $('pkBuN').textContent=`글자 속 조각 · ${bu&&bu.r?Object.values(bu.r).filter(r=>r&&r.s>=1).length:0}/20`;
  $('pkOnN').textContent=`받침 → 일본 소리 · ${on&&on.best?Object.keys(on.best).length:0}/6`;
- $('pkBu').onclick=()=>ext('bushu.html');$('pkOn').onclick=()=>ext('onyomi.html');
+ $('pkKa').onclick=()=>HJ.kana&&HJ.kana.open();$('pkBu').onclick=()=>ext('bushu.html');$('pkOn').onclick=()=>ext('onyomi.html');
  const V=HJ.VOL[vol],nx=HJ.next(),now=nx.vol===vol?nx.day:0,secs=HJ.secsOf(vol);
  /* 단계 지도: 마당 머리(이름 · n/글자수 익힘) + 칸 격자(한 줄 5칸 · 단계 번호 · 첫 글자 · 상태 · 지금 차례 테) */
  let h='';
@@ -34,7 +34,7 @@ function open(v){
  for(const el of document.querySelectorAll('#pkList [data-l]'))io.observe(el);
  /* 열 때 지금 차례 칸이 보이게(가운데쯤) */
  const nc=now&&$('pkList').querySelector(`.cl[data-d="${now}"]`),B=$('pkB');B.scrollTop=0;
- if(nc){const top=nc.offsetTop-B.clientHeight/2+nc.offsetHeight/2;if(top>0)B.scrollTop=top}
+ if(nc){const top=nc.offsetTop-B.clientHeight/2+nc.offsetHeight/2;if(top>0&&nc.offsetTop+nc.offsetHeight>B.clientHeight)B.scrollTop=top}
  HJ.tabs($('pkTabs'),'pick');window.HL&&(HL.at='pick')}
 const OPTS=[['meet','만나기만','글자 카드 8장'],['snd','소리만','듣고 글자 고르기'],['mean','뜻만','같은 소리 낱말 가려내기'],['read','읽기만','한국 훈음 · 일본 소리'],['write','쓰기 3자','손가락으로 따라 쓰기 · 금 도장']];
 async function sheet(v,d,pi){

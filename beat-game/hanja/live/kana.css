@@ -1,0 +1,43 @@
+/* 한자 라이브 · 가나의 뿌리(kana.js 가 읽어 넣음) — 12-23 천자문 세션 */
+#kana{position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--txt);font-family:var(--ff);display:flex;flex-direction:column;max-width:520px;margin:0 auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);user-select:none;-webkit-user-select:none}
+#kana .kTop{flex:none;height:56px;display:flex;align-items:center;gap:12px;padding:0 16px 0 8px;font-size:17px;font-weight:800}
+#kana .kTop .r{margin-left:auto;font-size:14px;font-weight:700;color:var(--sub)}
+#kana .kTop .x{margin-left:0}
+#kana svg.gl{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+#kana .kSeg{flex:none;margin:0 16px 8px}
+#kana .kMap{flex:1;min-height:0;overflow-y:auto;padding:0 16px;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:minmax(54px,1fr);gap:5px}
+#kana .kMap button{border-radius:12px;background:var(--sf);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;gap:5px;font-size:27px;font-weight:800;min-width:0}
+#kana .kMap button svg{width:25px;height:25px;color:var(--sub);flex:none}
+#kana .kMap button.now{border-color:var(--me)}
+#kana .kMap button.done{background:var(--sf2);color:var(--me)}
+#kana .kCred{font-size:12px;color:var(--dim);text-align:center}#kana .kCred a{color:inherit;display:inline-block;padding:6px 4px}
+#kana .kSay{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 16px}
+#kana .kBig{width:min(66vw,38vh,300px);aspect-ratio:1;flex:none}
+#kana .kBig svg{width:100%;height:100%}
+#kana .kLn{display:flex;align-items:center;justify-content:center;gap:12px;font-size:28px;font-weight:800;min-height:44px;white-space:nowrap}
+#kana .kLn svg{width:36px;height:36px}
+#kana .kLn .ar{color:var(--dim);font-weight:400}
+#kana .kLn .a{color:var(--voice)}#kana .kLn .a small{font-size:18px;color:var(--sub);margin-left:6px;font-weight:700}
+#kana .kLn .off{visibility:hidden}
+#kana .kNote{font-size:15px;font-weight:600;color:var(--sub);min-height:22px;text-align:center}
+#kana .kRow{flex:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:0 16px 14px}
+#kana .kRow button{height:88px;border-radius:14px;background:var(--sf2);border:2px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:28px;font-weight:800;line-height:1.1;color:var(--dim)}
+#kana .kRow button svg{width:28px;height:28px}
+#kana .kRow button.on{border-color:var(--voice);color:var(--txt);background:#9d8cff1f}
+#kana .kRow button.past{color:var(--txt)}
+#kana .kCtl{flex:none;display:grid;grid-template-columns:64px 1fr;gap:12px;padding:0 16px 20px}
+#kana .kCtl svg{width:28px;height:28px}
+#kana .kAsk{flex:none;text-align:center;font-size:20px;font-weight:800;color:var(--me);padding:0 16px 14px}
+#kana .kOpt{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px 28px}
+#kana .kOpt button{height:128px;border-radius:18px;background:var(--sf2);border:2.5px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:60px;font-weight:800;line-height:1.1;min-width:0}
+#kana .kOpt button svg{width:64px;height:64px}
+#kana .kOpt button small{font-size:15px;font-weight:700;color:var(--sub);line-height:1.2;word-break:keep-all}
+#kana .kOpt button:active{transform:scale(.97)}
+#kana .kOpt button.ok{border-color:var(--me);background:#c8ff3e1f}
+#kana .kOpt button.no{opacity:.28}
+#kana .kEnd{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 16px}
+#kana .kEnd h2{font-size:30px;font-weight:800;color:var(--me);text-align:center;margin-bottom:10px}
+#kana .kEnd div{display:flex;align-items:center;gap:14px;height:62px;border-radius:14px;background:var(--sf2);padding:0 18px;font-size:32px;font-weight:800}
+#kana .kEnd svg{width:38px;height:38px}#kana .kEnd .ar{color:var(--dim);font-size:20px}
+#kana .kEnd small{margin-left:auto;font-size:15px;font-weight:600;color:var(--sub)}
+@media (max-height:700px){#kana .kRow button{height:74px}#kana .kOpt button{height:104px}#kana .kLn{font-size:24px}#kana .kEnd div{height:52px}}
