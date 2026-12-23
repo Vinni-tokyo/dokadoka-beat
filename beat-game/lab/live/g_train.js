@@ -1,19 +1,24 @@
 /* 라이브 무대 · 「글자 기차」(12-23 사용자 「공과 문자가 같은 땅 높이 · 글자가 기차처럼 달려오고 공이 뛰어넘거나 밟고 간다」 · 「정통으로 받치면 공이 터진다 · 생명 5개」 · 「점프 자리는 정하지 않고 기차가 음악에 맞춰 제때 나오게」) — 2권 5장 시범
    g_rally.js 의 makeD 가 부름. 여기는 그림(칸 자리 · 공 움직임 · 남은 공)만 — 곡 · 치는 자리 · 판정 · 횟수는 g_rally.js 그대로. ?train=1 아무 문장이나 켬 · ?train=0 끔.
-   기차: 덩어리 = 칸, 한 문장 = 이어진 칸들. 모든 칸 머리는 「그 덩어리 첫소리(박 격자 + heads.err_ms) + LAG」에 공에 닿음. 같은 속도 · 같은 글자 크기인데 글이 소리보다 길면
-     칸을 당기지 않고 공이 지붕 위에서 더 빨리 달려 그 시각에 그 머리에 가 있음(가로 자리 = 시각만의 함수 path · 톡은 높이만 바꿈).
+   기차: 덩어리 = 칸, 한 문장 = 이어진 칸들. 모든 칸 머리는 「그 덩어리 첫소리(박 격자 + heads.err_ms) + LAG」에 공에 닿음. 공은 화면의 한 자리에 서 있고 기차가 한 속도로 달려옴(톡은 높이만 바꿈).
+     글이 소리보다 길면 그 곡의 글자를 조금 줄이거나 곡 전체 속도를 올림(size).
    공: 톡 = 언제든 뜀(공중에서는 다시 안 뜀). 칸 머리(뒤 칸은 낮은 턱)가 닿는 순간 넘을 높이면 삶 · 아니면 머리에 눌려 있다가 그 음 판정 창이 끝나면 깨짐(그 사이 톡이 「맞음」이면 뛰어올라 삶 → 「맞음인데 깨짐」 없음).
      첫소리 사이가 NEAR2 초보다 가까운 덩어리는 턱 없이 이어짐. 곡 하나에 공 5개 · 한 문장에서 많아야 하나 · 다 쓰면 「공을 다 썼어요」(멈춤과 다시 걸기는 g_rally.js). */
 (function(){'use strict';
-const Q=new URLSearchParams(location.search).get('train'),R=11.25,GAP=6,LAG=.15,NEAR2=.45,LIP=14,LIPW=14,LIVES=5,HOP=16;
+const Q=new URLSearchParams(location.search).get('train'),R=11.25,GAP=6,LAG=.15,NEAR2=.45,PAD=19,LIP=14,LIPW=14,LIVES=5,HOP=16;
 const on=k=>Q==='0'?false:Q==='1'||/^duo-n4-05-0[1-4]$/.test(k);
-const css=()=>{if(document.getElementById('tnCss'))return;const l=document.createElement('link');l.id='tnCss';l.rel='stylesheet';l.href='g_train.css?v=1';document.head.append(l)};
-const ease=q=>q<=0?0:q>=1?1:q*q*(3-2*q);
+const css=()=>{if(document.getElementById('tnCss'))return;const l=document.createElement('link');l.id='tnCss';l.rel='stylesheet';l.href='g_train.css?v=2';document.head.append(l)};
 // 칸마다 첫소리(칸 시작부터 초) · 듣는 칸은 같은 단계 말하기 칸의 값
 const sound=(D,cell,E)=>{const c=D.cells[cell],s=c.kind==='L'&&D.cells.find(x=>x.kind==='S'&&x.who===c.who&&x.stage===c.stage)||c;return c.ck.map((k,i)=>k[1]*E+((s.heads&&s.heads[i]||{}).err_ms||0)/1000)};
 const joined=(snd,i)=>i>0&&snd[i]-snd[i-1]<NEAR2;                // 앞 덩어리에 턱 없이 붙는 칸
-// 칸 자리: 첫 칸 머리 = 첫소리 + LAG 에 공 오른쪽 끝에 닿음 · 뒤 칸은 바로 이어 붙음
-const lay=(x0,ws,spd)=>{let x=x0+LAG*spd+R;return ws.map(w=>{const v=x;x+=w+GAP;return v})};
+// 한 곡에 속도 하나 · 글자 크기 하나(따라 쳐 보기부터 끝까지 같음): 턱 있는 칸이 모두 제 첫소리에 닿을 수 있는 가장 느린 속도와 가장 큰 글자. 240 · 300 = 1초 60장 화면에서 한 장에 4 · 5px
+//  sets = [[덩어리 글], [첫소리]] · 칸 폭 = 글자 수 × 크기 + PAD(g_train.css 의 안쪽 여백 + 둘레)
+const size=(sets,J0)=>{const fit=(J,spd)=>sets.every(([ck,snd])=>{let x=0;return ck.every((c,i)=>{const ok=!i||joined(snd,i)||x<=(snd[i]-snd[0])*spd;x+=c.length*J+PAD+GAP;return ok})});
+ for(const [spd,min] of [[240,28],[300,24]])for(let J=J0;J>=min;J--)if(fit(J,spd))return {J,spd};return {J:24,spd:300}};
+// 칸 자리(base = 칸 시작 자리): 첫 칸과 턱 있는 칸의 머리 = 제 첫소리 + LAG 에 공 오른쪽 끝에 닿음 · 앞 칸은 그 머리까지 늘여 이어 붙임 · 턱 없는 칸은 바로 뒤에
+const lay=(base,snd,ks,spd)=>{const xs=[];ks.forEach(k=>{k.firstChild.style.minWidth=''});
+ ks.forEach((k,i)=>{const e=i?xs[i-1]+ks[i-1].getBoundingClientRect().width+GAP:-1e9,x=i&&joined(snd,i)?e:Math.max(e,base+(snd[i]+LAG)*spd+R);
+  if(i&&x>e+.5)ks[i-1].firstChild.style.minWidth=(x-GAP-xs[i-1]).toFixed(1)+'px';xs.push(x)});return xs};
 // 공: v = {segs, inst, B(4분), ball, bb, bu, box, view, anc, H(), sparks, vib, out()} · tap(t) 톡 · hit(n) 그 톡이 맞은 음 · frame(now)
 function make(v){
  const {B,ball,bb,bu,box,view}=v,E=B/2,UP=90,LOW=28,G1=2*UP/E/E,G2=2*LOW/E/E;   /* 땅에서 뜀 = 높이 90 · 지붕에서 = 28 · 둘 다 한 박(4분) 동안 떠 있음 */
@@ -23,16 +28,13 @@ function make(v){
  const paint=()=>{lf.hidden=free;lf.innerHTML=Array.from({length:LIVES},(_,i)=>'<i'+(i<life?'':' class="x"')+'></i>').join('')};paint();
  const lives=fr=>{life=LIVES;free=!!fr;lost=new Set();gaveOut=false;paint()};
  const clean=n=>n.k&&n.k!=='miss'&&!n.multi;
- function build(t0_,spd,cap){t0=t0_;SPD=spd;cells=[];K=[];
+ function build(t0_,spd){t0=t0_;SPD=spd;cells=[];K=[];
   for(const g of v.segs){const it=v.inst.get(g);if(!it||!g.notes||!g.notes.length)continue;
-   const F=it.xs,end=F[F.length-1]+it.ws[F.length-1],C={g,it,F:F[0],end,lips:[],way:[]};
-   F.forEach((f,i)=>{const A=g.a+it.snd[i]+LAG,j=joined(it.snd,i),n=g.notes.find(n=>n.ci===i);C.way.push([A,f-R]);if(i&&!j)C.lips.push(f);if(!j&&n)K.push({t:A,F:f,lip:!!i,n,C,i})});
-   const te=Math.max(g.a+(g.vend||it.len)+.08,t0+(end-cap)/SPD);C.te=g.a+Math.ceil((te-g.a)/E-1e-6)*E;cells.push(C)}
-  cells.forEach((C,i)=>{const nx=cells[i+1],nA=nx?nx.way[0][0]:1e9;C.te=Math.max(C.way[C.way.length-1][0]+.2,Math.min(C.te,nA-3*E));C.way.push([C.te,C.end]);C.uE=C.end-(C.te-t0)*SPD;C.back=Math.min(nA-.08-C.te,Math.max(.4,Math.abs(C.uE)/110))})}
- // 가로 자리(띠): 칸 머리들을 제 시각에 지나고 끝 칸 뒤에서 지금 자리로 돌아옴
- function path(t){let C=null;for(const c of cells)if(t>=c.way[0][0])C=c;const cam=(t-t0)*SPD;if(!C)return cam;
-  if(t>=C.te)return cam+C.uE*(1-ease((t-C.te)/C.back));
-  let i=0;while(t>=C.way[i+1][0])i++;const [a,x]=C.way[i],[b,z]=C.way[i+1];return x+(z-x)*(t-a)/(b-a)}
+   const F=it.xs,end=F[F.length-1]+it.ws[F.length-1],C={g,it,F:F[0],end,A:g.a+it.snd[0]+LAG,te:t0+(end+R)/SPD,lips:[]};
+   F.forEach((f,i)=>{const A=g.a+it.snd[i]+LAG,j=joined(it.snd,i),n=g.notes.find(n=>n.ci===i);if(i&&!j)C.lips.push(f);if(!j&&n)K.push({t:A,F:f,lip:!!i,n,C,i})});
+   cells.push(C)}}
+ // 가로 자리(띠): 화면에서 늘 같은 곳 → 기차는 언제나 한 속도로 달려옴(12-23 사용자 「열차 속도는 일정해야 해」)
+ const path=t=>(t-t0)*SPD;
  // 공 밑의 높이(둥근 공이 네모 모서리를 타고 넘는 꼴까지)
  function floor(x){const H=v.H();let f=0;const r=(l,z,top)=>{const d=x<l?l-x:x>z?x-z:0;if(d<R)f=Math.max(f,top-R+Math.sqrt(R*R-d*d))};
   for(const C of cells)if(x>C.F-R&&x<C.end+R){r(C.F,C.end,H);for(const l of C.lips)r(l,l+LIPW,H+LIP)}return f}
@@ -66,7 +68,7 @@ function make(v){
    else if(n.k==='miss'||n.multi&&!S.y)burst(k,t);
    else if(clean(n)&&!S.y)jump(t)}}
  function step(now){
-  if(!S){S={t:now,o:0,ot:now,h:0,x:path(now),l:now,d:0,dj:0,y:null,pr:null,gone:null,buf:false};S.h=floor(S.x);const C=cells.find(c=>now>c.way[0][0]&&now<c.te+.3);if(C)S.safe=C.g}
+  if(!S){S={t:now,o:0,ot:now,h:0,x:path(now),l:now,d:0,dj:0,y:null,pr:null,gone:null,buf:false};S.h=floor(S.x);const C=cells.find(c=>now>c.A&&now<c.te+.3);if(C)S.safe=C.g}
   const ev=K.filter(k=>k.t>S.t&&k.t<=now).map(k=>({t:k.t,k})).concat(taps.filter(t=>t<=now).map(t=>({t:Math.max(t,S.t),tap:1}))).sort((a,b)=>a.t-b.t);taps=taps.filter(t=>t>now);
   for(const e of ev){go(e.t);
    if(e.tap){if(S.gone==null&&!S.y)jump(e.t);else S.air=true;continue}
@@ -87,5 +89,5 @@ function make(v){
    if(LIVE._rally.blog)LIVE._rally.blog.push({now,pt:performance.now()/1000,m:gone?'b':S.pr?'p':S.y?'a':'r',u:S.x-(now-t0)*SPD,h,life,s:S.y&&S.s||null,safe:!!S.safe});
    const k=gone?'b':S.x.toFixed(1)+','+h.toFixed(1);if(k===last)return;last=k;ball.style.visibility=gone?'hidden':'visible';if(gone)return;
    ball.style.transform='translate('+S.x.toFixed(2)+'px,'+(-h).toFixed(2)+'px)';bu.style.transform='rotate('+(S.x/R*57.3%360).toFixed(1)+'deg)'}}}
-LIVE.train={on,css,lay,sound,joined,make,WHEN:'글자 기차가 오면',HOW:'글자 기차를 톡! 뛰어넘어요',HOP:'톡! 뛰어넘어요'};
+LIVE.train={on,css,size,lay,sound,joined,make,WHEN:'글자 기차가 오면',HOW:'글자 기차를 톡! 뛰어넘어요',HOP:'톡! 뛰어넘어요'};
 })();
