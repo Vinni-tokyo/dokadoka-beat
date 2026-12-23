@@ -21,7 +21,7 @@ const lay=(base,snd,ks,spd)=>{const xs=[];ks.forEach(k=>{k.firstChild.style.minW
   if(i&&x>e+.5)ks[i-1].firstChild.style.minWidth=(x-GAP-xs[i-1]).toFixed(1)+'px';xs.push(x)});return xs};
 // 공: v = {segs, inst, B(4분), ball, bb, bu, box, view, anc, H(), sparks, vib, out()} · tap(t) 톡 · hit(n) 그 톡이 맞은 음 · frame(now)
 function make(v){
- const {B,ball,bb,bu,box,view}=v,E=B/2,UP=90,LOW=56,G1=2*UP/E/E,G2=2*LOW/E/E;   /* 땅에서 뜀 = 높이 90 · 지붕에서 = 56(저절로 통통 16 과 뚜렷이 다르게 · 12-23 사용자 「기차 위에서도 점프」) · 둘 다 한 박(4분) 동안 떠 있음 */
+ const {B,ball,bb,bu,box,view}=v,E=B/2,UP=66,LOW=40,D1=.2,D2=.16,G1=2*UP/D1/D1,G2=2*LOW/D2/D2;   /* 땅에서 뜀 = 높이 66 · 0.4초(지붕 48 을 겨우 넘음) · 지붕에서 = 40 · 0.32초 — 발판보다 0.15초 넘게 일찍 뛰면 기차가 닿기 전에 내려와 부딪힘(12-23 사용자 「너무 높이 뛰어 멀리서 탭해도 되니 박자에 맞출 필요가 없다」) */
  let S,cells=[],K=[],W=[],taps=[],last='',t0=0,SPD=200,life=LIVES,free=false,lost=new Set(),gaveOut=false,lastTap=-9,mash=false;
  const reset=()=>{S=null;taps=[];last=''};reset();
  const lf=document.createElement('div');lf.className='tnL';box.append(lf);
@@ -50,7 +50,7 @@ function make(v){
  const air=(t,h,vy,g)=>{S.y={t,h,v:vy,g}};
  const yAt=t=>{const y=S.y,d=t-y.t;return y.h+y.v*d-y.g*d*d/2};
  const carAt=x=>{for(const C of cells)if(x>=C.F-R&&x<=C.end+R){let i=0;C.it.xs.forEach((f,j)=>{if(x>=f-R)i=j});return C.it.ks[i].firstChild}return null};
- function jump(t){const H=v.H(),up=S.h>=H-R&&!(S.pr&&!S.pr.lip);S.buf=false;S.bt=-9;S.dj=S.d||0;up?air(t,S.h,2*LOW/E,G2):air(t,S.h,2*UP/E,G1);S.s=t;
+ function jump(t){const H=v.H(),up=S.h>=H-R&&!(S.pr&&!S.pr.lip);S.buf=false;S.bt=-9;S.dj=S.d||0;up?air(t,S.h,2*LOW/D2,G2):air(t,S.h,2*UP/D1,G1);S.s=t;
   bb.animate([{transform:'scale(1.2,.78)'},{transform:'scale(.88,1.14)',offset:.35},{transform:'none'}],{duration:190,easing:'ease-out'})}
  function land(t,x,f){S.y=null;S.h=f;S.l=t;bb.animate([{transform:'scale(1.22,.76)'},{transform:'none'}],{duration:110,easing:'ease-out'});const c=f>R&&carAt(x);
   if(c){c.animate([{transform:'none'},{transform:'translateY(2px) scaleY(.95)',offset:.3},{transform:'none'}],{duration:170,easing:'ease-out'});

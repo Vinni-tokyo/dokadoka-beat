@@ -428,7 +428,7 @@ LIVE.reg('rally',{async run(stage,o){
    const c=progEl.parentNode.classList.contains('p3')?'var(--me)':'var(--txt)';progEl.style.background='linear-gradient(90deg,'+c+' '+p+'%,var(--line) '+p+'%)'}
   R.dv={get anc(){return ANC},get trn(){return trn},get push(){return PUSH},get spd(){return SPD},get t0(){return t0},get lp(){return LP},get pts(){return PT},get tight(){return TIGHT},get inst(){return inst},tape,ball,view};   /* 시험: 속도 · 착지점 · 띠 */
   return {
-   D:true,run:!!RUN,say:TR?TR.WHEN:'',how:TR?TR.HOW:'',get trn(){return trn},
+   D:true,run:!!RUN,tn:!!TR,say:TR?TR.WHEN:'',how:TR?TR.HOW:'',get trn(){return trn},
    frame(now){
     if(sigOf()!==sig)build();if(!segs.length)return false;   /* 칸이 바뀌면(따라 쳐 보기 → 곡 · 멈춤 뒤 다시 · 한 번 더 · 글꼴) 띠를 새로 지음 */
     let di=0;for(let i=0;i<segs.length;i++)if(now>=segs[i].a-.09)di=i;
@@ -524,7 +524,8 @@ LIVE.reg('rally',{async run(stage,o){
  let tapsAll=0,lastT=-9,hintT=0,reminded=false,view='listen',combo=0;
  // 한 음의 창: 앞뒤로 min(200ms, 이웃 음까지 간격의 반) → 늦은 탭이 다음 음에 붙지 않는다
  const setWin=()=>{live.sort((a,b)=>a.T-b.T);const RW=A&&A.run,lw=x=>Math.min(.3,.62*x);live.forEach((n,i)=>{const pg=i?n.T-live[i-1].T:9,ng=i+1<live.length?live[i+1].T-n.T:9;   /* 27차 run: 늦은 쪽 창 = min(0.3초, 간격 62%) · 0.2초 넘게 늦으면 「아슬」(공은 늦게 뜀) · 다음 음의 이른 쪽은 남은 만큼 */
-  if(RW){n.wl=i?Math.min(NEAR,pg-lw(pg)):NEAR;n.wr=lw(ng)}else{n.wl=i?Math.min(NEAR,pg/2):NEAR;n.wr=i+1<live.length?Math.min(NEAR,ng/2):NEAR}})};
+  if(RW&&A.tn){n.wl=i?Math.min(.14,pg-lw(pg)):.14;n.wr=Math.min(.2,lw(ng))}   /* 글자 기차: 발판 앞 0.14초 ~ 뒤 0.2초만 맞음(공이 실제로 넘을 수 있는 만큼) */
+  else if(RW){n.wl=i?Math.min(NEAR,pg-lw(pg)):NEAR;n.wr=lw(ng)}else{n.wl=i?Math.min(NEAR,pg/2):NEAR;n.wr=i+1<live.length?Math.min(NEAR,ng/2):NEAR}})};
  const near=(t,judged)=>{let best=null,bd=9;for(const n of live){if(judged?(!n.k||n.k==='miss'):n.k)continue;const dt=t-n.T;if(dt<-n.wl||dt>n.wr)continue;if(Math.abs(dt)<Math.abs(bd)){bd=dt;best=n}}return [best,best?bd:0]};
  const clean=n=>n.k&&n.k!=='miss'&&!n.multi;                              // 받아 친 음 = 한 번만 쳐서 맞은 음
  const tally=()=>{const c=notes.filter(clean);return {got:c.length,hit:c.filter(n=>Math.abs(n.dt)<=LIVE.JUDGE.good).length}};
