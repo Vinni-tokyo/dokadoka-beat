@@ -7,9 +7,9 @@
 @font-face{font-family:Pret;font-weight:800;font-display:swap;src:url(../../fonts/pretendard/Pretendard-ExtraBold.woff2) format("woff2")}
 :root{--bg:#0b0b10;--sf:#16161f;--sf2:#1f1f2b;--line:#2a2a38;--txt:#f5f5f7;--sub:#a3a3b8;--dim:#8a8aa0;
  --me:#c8ff3e;--voice:#9d8cff;--seal:#ff5a4a;--ink:#0b0b10;--silver:#d9dbe6;--gold:#f2c94c;
- --ff:Pret,"Noto Sans JP","Noto Sans CJK JP","Noto Sans CJK KR",system-ui,sans-serif;
+ --ff:"Hanja Kana",Pret,"Noto Sans JP","Noto Sans CJK JP","Noto Sans CJK KR",system-ui,sans-serif;
  --hjB:"Hanja Kyo","Hanja Myeongjo","Noto Serif CJK KR","Noto Serif KR",serif;
- --hjS:"Hanja Myeongjo","Noto Serif CJK KR","Noto Serif KR","Source Han Serif K",serif;
+ --hjS:"Hanja Kana","Hanja Myeongjo","Noto Serif CJK KR","Noto Serif KR","Source Han Serif K",serif;
  --sayH:300px;--bigK:150px;--heroK:60px;--heroW:72px;--heroH:76px}
 @media (max-height:740px){:root{--sayH:224px;--bigK:120px;--heroK:52px;--heroW:64px;--heroH:66px}}
 *{box-sizing:border-box;margin:0;padding:0}
