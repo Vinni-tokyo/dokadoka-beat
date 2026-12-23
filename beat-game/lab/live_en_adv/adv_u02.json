@@ -1,0 +1,617 @@
+{
+ "v": "2026-12-23",
+ "lang": "en",
+ "level": "adv",
+ "learners": [
+  "ko",
+  "ja"
+ ],
+ "key": "adv_u02",
+ "target": "R",
+ "title": {
+  "ko": "회의 전후, 동료와 짧게",
+  "ja": "会議の前後、同僚とひとこと"
+ },
+ "scene": {
+  "ko": "주간 회의 10분 전, 옆 팀 동료 프리야가 말을 걸어요. 고객사 답장은 아직이고, 회의는 길어졌고, 출시 일정이 빠듯해요. 회의 전과 끝난 뒤 복도에서 짧게 주고받는 말이에요.",
+  "ja": "週例会議の10分前、隣のチームの同僚プリヤが声をかけてきます。クライアントからの返事はまだ、会議は長引き、ローンチの日程はぎりぎり。会議の前と後に廊下で交わす短いやりとりです。"
+ },
+ "who": {
+  "pa": {
+   "ko": "프리야(동료)",
+   "ja": "プリヤ（同僚）"
+  },
+  "me": {
+   "ko": "나",
+   "ja": "わたし"
+  }
+ },
+ "day_spots": {
+  "1": 7,
+  "2": 7
+ },
+ "day_order": {
+  "1": [
+   "adv-02-01-s2",
+   "adv-02-02-s1",
+   "adv-02-02-s3",
+   "adv-02-01-s1",
+   "adv-02-01-s3",
+   "adv-02-02-s2",
+   "adv-02-02-s4"
+  ],
+  "2": [
+   "adv-02-03-s1",
+   "adv-02-03-s3",
+   "adv-02-04-s1",
+   "adv-02-03-s2",
+   "adv-02-03-s4",
+   "adv-02-04-s2",
+   "adv-02-04-s3"
+  ]
+ },
+ "rules": {
+  "order": "같은 문장(same_line) 자리는 연달아 내지 않음 · day_order 는 간격 ≥ 2 로 짠 추천 순서",
+  "screen": "빈칸 문제에서 같은 문장의 다른 자리는 글로 보이지 않게(…) · F 맥락(상대 말)은 소리로만 · 글은 답한 뒤에"
+ },
+ "pairs": [
+  {
+   "key": "adv-02-01",
+   "day": 1,
+   "pa": {
+    "text": "Do you want to grab a coffee before the meeting?",
+    "ko": "회의 전에 커피 한잔할래요?",
+    "ja": "会議の前にコーヒーでもどう？",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "Do you want to grab a coffee",
+      "stress": "do you WANT to GRAB a COF-fee",
+      "head": "WANT",
+      "pickup": 2,
+      "syl": 8,
+      "ko": "커피 한잔할래요?",
+      "ja": "コーヒーでもどう？"
+     },
+     {
+      "t": "before the meeting?",
+      "stress": "be-FORE the MEET-ing",
+      "head": "FORE",
+      "pickup": 1,
+      "syl": 5,
+      "ko": "회의 전에",
+      "ja": "会議の前に"
+     }
+    ],
+    "who": {
+     "ko": "프리야(동료)",
+     "ja": "プリヤ（同僚）"
+    }
+   },
+   "me": {
+    "text": "Sure, but I've got to send out the agenda first.",
+    "ko": "좋아요, 근데 안건부터 먼저 돌려야 해요.",
+    "ja": "いいよ、でも先にアジェンダを送らないと。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Sure,",
+      "stress": "SURE",
+      "head": "SURE",
+      "pickup": 0,
+      "syl": 1,
+      "ko": "좋아요",
+      "ja": "いいよ"
+     },
+     {
+      "t": "but I've got to send out",
+      "stress": "but I've GOT to SEND OUT",
+      "head": "GOT",
+      "pickup": 2,
+      "syl": 6,
+      "ko": "근데 돌려야 해요",
+      "ja": "でも送らないと"
+     },
+     {
+      "t": "the agenda first.",
+      "stress": "the a-GEN-da FIRST",
+      "head": "GEN",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "안건부터 먼저",
+      "ja": "先にアジェンダを"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-02-01-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "want to",
+     "opts": [
+      "want to",
+      "want me to",
+      "have to"
+     ],
+     "note": {
+      "ko": "want to → /wɑnə/: want 의 t 가 뒤 t 와 합쳐 사라지고 to 는 /ə/ 만 남아요. Do you 도 /dʒə/ 로 붙어요.\n한국어 화자는 want 와 to 를 따로 기다려 me 가 끼었는지 못 들어요 — /wɑnə/ 바로 뒤가 grab 이면 want to, /mi/ 가 있으면 want me to.",
+      "ja": "want to → /wɑnə/：wantのtが後ろのtと一つになって消え、toは/ə/だけが残ります。Do youも/dʒə/とくっつきます。\n日本語話者はwantとtoの間に母音を足して2拍で待ちがち — /wɑnə/のすぐ後がgrabならwant to、/mi/が入ればwant me to。"
+     },
+     "same_line": []
+    },
+    {
+     "id": "adv-02-01-s2",
+     "side": "me",
+     "kind": "R",
+     "at": "I've got to",
+     "opts": [
+      "I've got to",
+      "I get to",
+      "I have to"
+     ],
+     "note": {
+      "ko": "I've got to → /aɪv ɡɑɾə/: got 의 t 가 굴러 to 와 붙고, I've 의 v 는 거의 안 들려요.\n한국어 화자는 v 를 못 들어 I got · I get 과 헷갈려요 — 모음이 /ɑ/(got) 인지 /ɛ/(get) 인지로 가려요.",
+      "ja": "I've got to → /aɪv ɡɑɾə/：gotのtがはじいてtoとくっつき、I'veのvはほとんど聞こえません。\n日本語話者はgotの後に促音と母音を入れて拍を増やしがち — 母音が/ɑ/(got)か/ɛ/(get)かで聞き分けます。"
+     },
+     "same_line": [
+      "adv-02-01-s3"
+     ]
+    },
+    {
+     "id": "adv-02-01-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "send out the",
+     "opts": [
+      "send out the",
+      "send round the",
+      "sort out the"
+     ],
+     "note": {
+      "ko": "send out the → /sɛndaʊðə/: send 의 d 가 out 에 붙고, out 의 t 는 the 앞에서 막혀 /aʊʔðə/.\n한국어 화자는 send 의 d 를 따로 터뜨려 out 과 떼어 들어요 — d 가 넘어와 /daʊ/ 로 붙으면 send out, /sɔrɾaʊ/ 처럼 r 이 굴러 붙으면 sort out 이에요.",
+      "ja": "send out the → /sɛndaʊðə/：sendのdがoutにつき、outのtはtheの前で止まって/aʊʔðə/。\n日本語話者はsendのdの後に母音を足してoutと切り離しがち — dが渡って/daʊ/となればsend out、rがはじいて/sɔrɾaʊ/ならsort outです。"
+     },
+     "same_line": [
+      "adv-02-01-s2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-02-02",
+   "day": 1,
+   "pa": {
+    "text": "No worries. Did the client ever get back to you?",
+    "ko": "괜찮아요. 고객사에서 답은 왔어요?",
+    "ja": "大丈夫。クライアントから返事は来た？",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "No worries.",
+      "stress": "no WOR-ries",
+      "head": "WOR",
+      "pickup": 1,
+      "syl": 3,
+      "ko": "괜찮아요",
+      "ja": "大丈夫"
+     },
+     {
+      "t": "Did the client ever",
+      "stress": "did the CLI-ent EV-er",
+      "head": "CLI",
+      "pickup": 2,
+      "syl": 6,
+      "ko": "고객사에서 결국",
+      "ja": "クライアントから結局"
+     },
+     {
+      "t": "get back to you?",
+      "stress": "get BACK to you",
+      "head": "BACK",
+      "pickup": 1,
+      "syl": 4,
+      "ko": "답이 왔어요?",
+      "ja": "返事は来た？"
+     }
+    ],
+    "who": {
+     "ko": "프리야(동료)",
+     "ja": "プリヤ（同僚）"
+    }
+   },
+   "me": {
+    "text": "Not yet. I don't know if they've even read it.",
+    "ko": "아직요. 읽어 보기라도 했는지 모르겠어요.",
+    "ja": "まだ。読んでくれたかどうかも分からない。",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "Not yet.",
+      "stress": "NOT YET",
+      "head": "NOT",
+      "pickup": 0,
+      "syl": 2,
+      "ko": "아직요",
+      "ja": "まだ"
+     },
+     {
+      "t": "I don't know if",
+      "stress": "I don't KNOW if",
+      "head": "KNOW",
+      "pickup": 2,
+      "syl": 4,
+      "ko": "~인지 모르겠어요",
+      "ja": "〜かどうか分からない"
+     },
+     {
+      "t": "they've even read it.",
+      "stress": "they've E-ven READ it",
+      "head": "E",
+      "pickup": 1,
+      "syl": 5,
+      "ko": "읽어 보기라도 했는지",
+      "ja": "読んでくれたかどうかも"
+     }
+    ],
+    "tts_text": "Not yet. I dunno if they've even read it.",
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-02-02-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "Did the",
+     "opts": [
+      "Did the",
+      "Does the",
+      "Did a"
+     ],
+     "note": {
+      "ko": "Did the client → /dɪðə klaɪənt/: did 의 d 가 the 의 ð 와 붙어 /dɪðə/ 로 짧게 지나가요.\n한국어 화자는 첫머리 조동사를 놓쳐 시제를 못 잡아요 — 모음이 /ɪ/(did) 인지 /ʌ/(does) 인지만 들으세요.",
+      "ja": "Did the client → /dɪðə klaɪənt/：didのdがtheのðとくっつき、/dɪðə/と短く通り過ぎます。\n日本語話者はdidの後に母音を足して待ちがち — 母音が/ɪ/(did)か/ʌ/(does)かだけ聞きます。"
+     },
+     "same_line": [
+      "adv-02-02-s2"
+     ]
+    },
+    {
+     "id": "adv-02-02-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "ever",
+     "opts": [
+      "ever",
+      "never",
+      "still"
+     ],
+     "note": {
+      "ko": "client ever → /klaɪənɛvɚ/: client 의 t 가 사라지고 n 이 ever 에 붙어 「n-ever」처럼 들려요.\n한국어 화자는 이 이어짐을 never 로 잘못 들어요 — 앞 낱말 끝 n 이 넘어온 것이니 뜻은 ever(결국 · 한 번이라도)예요.",
+      "ja": "client ever → /klaɪənɛvɚ/：clientのtが落ちてnがeverにつき、「n-ever」のように聞こえます。\n日本語話者はこのつながりをneverと聞き違えがち — 前の語の最後のnが渡ってきただけで、意味はever（結局・一度でも）です。"
+     },
+     "same_line": [
+      "adv-02-02-s1"
+     ]
+    },
+    {
+     "id": "adv-02-02-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "I don't know if",
+     "opts": [
+      "I don't know if",
+      "I didn't know if",
+      "I don't think"
+     ],
+     "note": {
+      "ko": "I don't know → /aɪ doʊnoʊ/ 또는 /aɪ dənoʊ/: don't 의 t 가 사라지고 n 끼리 붙어 두 음절쯤으로 줄어요.\n한국어 화자는 don't 의 t 를 찾다 부정을 놓쳐요 — t 는 원래 안 들려요. /noʊ/(know) 인지 /θɪŋk/(think) 인지로 가려요.",
+      "ja": "I don't know → /aɪ doʊnoʊ/ または /aɪ dənoʊ/：don'tのtが落ちてn同士がくっつき、2音節ほどに縮みます。\n日本語話者はdon'tのtに母音を足して待ちがち — tはもともと聞こえません。/noʊ/(know)か/θɪŋk/(think)かで聞き分けます。"
+     },
+     "same_line": [
+      "adv-02-02-s4"
+     ]
+    },
+    {
+     "id": "adv-02-02-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "read it",
+     "opts": [
+      "read it",
+      "read them",
+      "read one"
+     ],
+     "note": {
+      "ko": "read it → /rɛdɪt/: read 의 d 가 굴러 it 에 붙고(/rɛɾɪt/), 문장 끝 t 는 막히기만 해요. 과거분사라 모음은 /ɛ/.\n한국어 화자는 끝의 약한 대명사를 흘려들어 it · them 을 못 가려요 — /ɪt/ 인지 /əm/(them 의 약한 꼴)인지 끝소리만 들으세요.",
+      "ja": "read it → /rɛdɪt/：readのdがはじいてitにつき（/rɛɾɪt/）、文末のtは止めるだけ。過去分詞なので母音は/ɛ/。\n日本語話者は文末の弱い代名詞を聞き流しがち — /ɪt/か/əm/（themの弱い形）か、最後の音だけを聞きます。"
+     },
+     "same_line": [
+      "adv-02-02-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-02-03",
+   "day": 2,
+   "pa": {
+    "text": "That ran way over. Could've been an email, honestly.",
+    "ko": "너무 길어졌네요. 솔직히 메일로 끝날 일이었어요.",
+    "ja": "ずいぶん延びたね。正直、メールで済んだよ。",
+    "syl": 14,
+    "chunks": [
+     {
+      "t": "That ran way over.",
+      "stress": "that RAN WAY O-ver",
+      "head": "RAN",
+      "pickup": 1,
+      "syl": 5,
+      "ko": "너무 길어졌네요",
+      "ja": "ずいぶん延びたね"
+     },
+     {
+      "t": "Could've been an email,",
+      "stress": "could've BEEN an E-mail",
+      "head": "BEEN",
+      "pickup": 2,
+      "syl": 6,
+      "ko": "메일로 끝날 일이었어요",
+      "ja": "メールで済んだ"
+     },
+     {
+      "t": "honestly.",
+      "stress": "HON-est-ly",
+      "head": "HON",
+      "pickup": 0,
+      "syl": 3,
+      "ko": "솔직히",
+      "ja": "正直"
+     }
+    ],
+    "who": {
+     "ko": "프리야(동료)",
+     "ja": "プリヤ（同僚）"
+    }
+   },
+   "me": {
+    "text": "Tell me about it. We're running out of time on the launch.",
+    "ko": "그러니까요. 출시 일정은 시간이 모자라는데.",
+    "ja": "ほんとそれ。ローンチの時間が足りなくなってるのに。",
+    "syl": 14,
+    "chunks": [
+     {
+      "t": "Tell me about it.",
+      "stress": "TELL me a-BOUT it",
+      "head": "TELL",
+      "pickup": 0,
+      "syl": 5,
+      "ko": "그러니까요",
+      "ja": "ほんとそれ"
+     },
+     {
+      "t": "We're running out of time",
+      "stress": "we're RUN-ning OUT of TIME",
+      "head": "RUN",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "시간이 모자라는데",
+      "ja": "時間が足りなくなってる"
+     },
+     {
+      "t": "on the launch.",
+      "stress": "on the LAUNCH",
+      "head": "LAUNCH",
+      "pickup": 2,
+      "syl": 3,
+      "ko": "출시 일정은",
+      "ja": "ローンチの"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-02-03-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "way over",
+     "opts": [
+      "way over",
+      "well over",
+      "right over"
+     ],
+     "note": {
+      "ko": "ran way over → /rænweɪoʊvɚ/: way 와 over 가 끊김 없이 이어져 /weɪoʊ/ 한 번에 미끄러져요.\n한국어 화자는 way 와 well 을 끝소리로 못 가려요 — /eɪ/ 로 미끄러지면 way, /ɛl/ 로 혀가 닿으면 well 이에요.",
+      "ja": "ran way over → /rænweɪoʊvɚ/：wayとoverが切れ目なくつながり、/weɪoʊ/とひと息にすべります。\n日本語話者はwayとwellを語尾で聞き分けにくい — /eɪ/とすべればway、/ɛl/と舌がつけばwellです。"
+     },
+     "same_line": [
+      "adv-02-03-s2"
+     ]
+    },
+    {
+     "id": "adv-02-03-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "been an email",
+     "opts": [
+      "been an email",
+      "been in an email",
+      "been one email"
+     ],
+     "note": {
+      "ko": "been an email → /bɪnənimeɪl/: been 의 n 과 an 의 n 이 겹쳐 /bɪnən/ 한 덩어리가 돼요.\n한국어 화자는 /ə/ 하나 차이(been an · been in an)를 못 들어요 — n 사이 약한 모음이 하나면 an, 둘이면 in an 이에요.",
+      "ja": "been an email → /bɪnənimeɪl/：beenのnとanのnが重なり、/bɪnən/ひとかたまりに。\n日本語話者は/ə/一つの差（been an・been in an）を聞き取りにくい — nの間の弱い母音が一つならan、二つならin anです。"
+     },
+     "same_line": [
+      "adv-02-03-s1"
+     ]
+    },
+    {
+     "id": "adv-02-03-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "We're running",
+     "opts": [
+      "We're running",
+      "We were running",
+      "We kept running"
+     ],
+     "note": {
+      "ko": "We're running → /wɚ rʌnɪŋ/: we're 는 /wɚ/ 한 음절로 줄어 running 앞에 붙어요.\n한국어 화자는 we're 와 we were 를 음절 수로 못 가려요 — /wɚ/ 하나면 지금(we're), /wi wɚ/ 둘이면 과거(we were)예요.",
+      "ja": "We're running → /wɚ rʌnɪŋ/：we'reは/wɚ/一音節に縮んでrunningの前につきます。\n日本語話者はwe'reとwe wereを音節数で聞き分けにくい — /wɚ/一つなら今（we're）、/wi wɚ/二つなら過去（we were）です。"
+     },
+     "same_line": [
+      "adv-02-03-s4"
+     ]
+    },
+    {
+     "id": "adv-02-03-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "out of",
+     "opts": [
+      "out of",
+      "short of",
+      "low on"
+     ],
+     "note": {
+      "ko": "running out of time → /rʌnɪŋaʊɾə taɪm/: out 의 t 가 굴러 of 와 붙고, of 의 v 는 time 앞에서 빠져 /aʊɾə/ 만 남아요.\n한국어 화자는 of 를 찾다 놓쳐요 — of 는 /ə/ 하나예요. 앞 모음 /aʊ/(out) · /ɔr/(short) · /oʊ/(low)로 가려요.",
+      "ja": "running out of time → /rʌnɪŋaʊɾə taɪm/：outのtがはじいてofにつき、ofのvはtimeの前で落ちて/aʊɾə/だけが残ります。\n日本語話者はofを1拍として待ちがち — ofは/ə/一つ。前の母音/aʊ/(out)・/ɔr/(short)・/oʊ/(low)で聞き分けます。"
+     },
+     "same_line": [
+      "adv-02-03-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-02-04",
+   "day": 2,
+   "pa": {
+    "text": "Do you think we should push it back a week?",
+    "ko": "일주일 미루는 게 나을까요?",
+    "ja": "一週間、後ろにずらしたほうがいいかな？",
+    "syl": 10,
+    "chunks": [
+     {
+      "t": "Do you think",
+      "stress": "do you THINK",
+      "head": "THINK",
+      "pickup": 2,
+      "syl": 3,
+      "ko": "~할까요?",
+      "ja": "〜かな？"
+     },
+     {
+      "t": "we should push it back a week?",
+      "stress": "we should PUSH it BACK a WEEK",
+      "head": "PUSH",
+      "pickup": 2,
+      "syl": 7,
+      "ko": "일주일 미루는 게 나을까요",
+      "ja": "一週間後ろにずらしたほうがいい"
+     }
+    ],
+    "who": {
+     "ko": "프리야(동료)",
+     "ja": "プリヤ（同僚）"
+    }
+   },
+   "me": {
+    "text": "I'd rather not, but we might not have a choice.",
+    "ko": "그러고 싶진 않은데, 어쩔 수 없을지도 몰라요.",
+    "ja": "できれば避けたいけど、選択の余地はないかも。",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "I'd rather not,",
+      "stress": "I'd RATH-er NOT",
+      "head": "RATH",
+      "pickup": 1,
+      "syl": 4,
+      "ko": "그러고 싶진 않은데",
+      "ja": "できれば避けたいけど"
+     },
+     {
+      "t": "but we might not have a choice.",
+      "stress": "but we MIGHT NOT have a CHOICE",
+      "head": "MIGHT",
+      "pickup": 2,
+      "syl": 7,
+      "ko": "어쩔 수 없을지도 몰라요",
+      "ja": "選択の余地はないかも"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-02-04-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "Do you think",
+     "opts": [
+      "Do you think",
+      "Do they think",
+      "Would they think"
+     ],
+     "note": {
+      "ko": "Do you think → /dʒə θɪŋk/: do 와 you 가 /dʒə/ 한 소리로 줄어 THINK 앞에 붙어요.\n한국어 화자는 첫머리를 크게 기다려 they 의 /ðeɪ/ 나 would 의 /wʊd/ 를 못 가려요 — /dʒə/ 하나뿐이면 Do you.",
+      "ja": "Do you think → /dʒə θɪŋk/：doとyouが/dʒə/一つに縮んでTHINKの前につきます。\n日本語話者は2拍で待ちがち — /dʒə/一つだけならDo you、/ðeɪ/ならDo they、/wʊd/ならWould they。"
+     },
+     "same_line": [
+      "adv-02-04-s2"
+     ]
+    },
+    {
+     "id": "adv-02-04-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "should push it",
+     "opts": [
+      "should push it",
+      "should've pushed it",
+      "shouldn't push it"
+     ],
+     "note": {
+      "ko": "should push it back → /ʃəd pʊʃɪt bæk/: should 은 /ʃəd/ 로 작고, push 의 sh 가 it 에 붙어 /pʊʃɪt/.\n한국어 화자는 ’ve(/ə/)와 n't(/n/) 같은 작은 소리를 놓쳐요 — should 와 push 사이에 /ə/ 나 /n/ 이 끼었는지 들으세요.",
+      "ja": "should push it back → /ʃəd pʊʃɪt bæk/：shouldは/ʃəd/と小さく、pushのshがitにつき/pʊʃɪt/。\n日本語話者は’ve(/ə/)やn't(/n/)のような小さな音を聞き落としがち — shouldとpushの間に/ə/や/n/が入ったかを聞きます。"
+     },
+     "same_line": [
+      "adv-02-04-s1"
+     ]
+    },
+    {
+     "id": "adv-02-04-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "might not have",
+     "opts": [
+      "might not have",
+      "might not get",
+      "won't have"
+     ],
+     "note": {
+      "ko": "might not have a → /maɪʔ nɑʔ hævə/: might 와 not 의 t 는 둘 다 목에서 막히기만 하고, have a 는 /hævə/ 로 붙어요.\n한국어 화자는 막힌 t 두 개를 못 들어 might · won't 를 첫 모음으로만 가려요 — /maɪ/ 로 열리면 might, /woʊ/ 면 won't, not 뒤가 /hæv/ 인지 /ɡɛt/ 인지 들으세요.",
+      "ja": "might not have a → /maɪʔ nɑʔ hævə/：mightとnotのtはどちらも喉で止まるだけ、have aは/hævə/とくっつきます。\n日本語話者は止まったtを促音にして拍を増やしがち — 頭が/maɪ/ならmight、/woʊ/ならwon't、notの後が/hæv/か/ɡɛt/かを聞きます。"
+     },
+     "same_line": []
+    }
+   ]
+  }
+ ]
+}

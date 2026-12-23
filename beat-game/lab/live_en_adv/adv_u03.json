@@ -1,0 +1,719 @@
+{
+ "v": "2026-12-23",
+ "lang": "en",
+ "level": "adv",
+ "learners": [
+  "ko",
+  "ja"
+ ],
+ "key": "adv_u03",
+ "target": "C",
+ "title": {
+  "ko": "거래처 통화 — 조건 조율",
+  "ja": "取引先との電話 — 条件の調整"
+ },
+ "scene": {
+  "ko": "거래처 구매 담당 모건에게서 전화가 왔어요. 값을 깎아 달라, 배송비를 나누자, 납기를 당겨 달라… 나는 들어줄 것은 들어주고, 못 하는 것은 정중하게 거절해요.",
+  "ja": "取引先の購買担当モーガンから電話です。値下げ、送料の折半、納期の前倒し… わたしは受けられるものは受け、できないことは丁寧に断ります。"
+ },
+ "who": {
+  "pa": {
+   "ko": "모건(거래처)",
+   "ja": "モーガン（取引先）"
+  },
+  "me": {
+   "ko": "나",
+   "ja": "わたし"
+  }
+ },
+ "day_spots": {
+  "1": 8,
+  "2": 7
+ },
+ "day_order": {
+  "1": [
+   "adv-03-01-s1",
+   "adv-03-01-s3",
+   "adv-03-02-s1",
+   "adv-03-02-s3",
+   "adv-03-01-s2",
+   "adv-03-01-s4",
+   "adv-03-02-s2",
+   "adv-03-02-s4"
+  ],
+  "2": [
+   "adv-03-03-s1",
+   "adv-03-04-s1",
+   "adv-03-04-s3",
+   "adv-03-03-s2",
+   "adv-03-03-s3",
+   "adv-03-04-s2",
+   "adv-03-04-s4"
+  ]
+ },
+ "rules": {
+  "order": "같은 문장(same_line) 자리는 연달아 내지 않음 · day_order 는 간격 ≥ 2 로 짠 추천 순서",
+  "screen": "빈칸 문제에서 같은 문장의 다른 자리는 글로 보이지 않게(…) · F 맥락(상대 말)은 소리로만 · 글은 답한 뒤에"
+ },
+ "pairs": [
+  {
+   "key": "adv-03-01",
+   "day": 1,
+   "pa": {
+    "text": "We're on a tight budget, so is there any room to move?",
+    "ko": "저희 예산이 빠듯해서요. 조정할 여지가 좀 있을까요?",
+    "ja": "うちも予算が厳しくて。少し動かせる余地はありますか？",
+    "syl": 14,
+    "chunks": [
+     {
+      "t": "We're on a tight budget,",
+      "stress": "we're on a TIGHT BUD-get",
+      "head": "TIGHT",
+      "pickup": 3,
+      "syl": 6,
+      "ko": "저희 예산이 빠듯해서요",
+      "ja": "予算が厳しくて"
+     },
+     {
+      "t": "so is there any room to move?",
+      "stress": "so is there AN-y ROOM to MOVE",
+      "head": "AN",
+      "pickup": 3,
+      "syl": 8,
+      "ko": "조정할 여지가 있을까요?",
+      "ja": "動かせる余地はありますか？"
+     }
+    ],
+    "who": {
+     "ko": "모건(거래처)",
+     "ja": "モーガン（取引先）"
+    }
+   },
+   "me": {
+    "text": "Let me run it by my manager and get back to you.",
+    "ko": "팀장님께 한번 여쭤보고 다시 연락드릴게요.",
+    "ja": "上司に確認して、折り返しご連絡します。",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "Let me run it by my manager",
+      "stress": "let me RUN it by my MAN-a-ger",
+      "head": "RUN",
+      "pickup": 2,
+      "syl": 8,
+      "ko": "팀장님께 한번 여쭤보고",
+      "ja": "上司に確認して"
+     },
+     {
+      "t": "and get back to you.",
+      "stress": "and get BACK to you",
+      "head": "BACK",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "다시 연락드릴게요",
+      "ja": "折り返しご連絡します"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-03-01-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "tight",
+     "opts": [
+      "tight",
+      "short",
+      "severe"
+     ],
+     "opts_ko": [
+      "tight",
+      "short",
+      "narrow"
+     ],
+     "opts_ja": [
+      "tight",
+      "severe",
+      "narrow"
+     ],
+     "note": {
+      "ko": "on a tight budget → /ɑnə taɪt bʌdʒɪt/: on a 는 /ɑnə/ 한 덩어리, tight 의 t 는 b 앞에서 막히기만 하고 터지지 않아요.\n한국어 「예산이 모자라다」에서 short 를 넣기 쉬워요 — short 는 be short on (money) 꼴이고, 「빠듯한 예산」은 a tight budget 이에요.",
+      "ja": "on a tight budget → /ɑnə taɪt bʌdʒɪt/：on aは/ɑnə/で一続き、tightのtはbの前で止めるだけで破裂しません。\n日本語の「厳しい予算」から辞書の訳語severeを選びがち — 予算と組むのはtight（きつい）です（strict budgetも言いますが「規律が厳格な予算」寄り）。"
+     },
+     "same_line": [
+      "adv-03-01-s2"
+     ]
+    },
+    {
+     "id": "adv-03-01-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "room",
+     "opts": [
+      "room",
+      "margin",
+      "allowance"
+     ],
+     "note": {
+      "ko": "any room to move → /ɛni ruːm tə muːv/: to 는 /tə/ 로 약해 room‿to 가 붙어요.\n한국어 화자는 「마진」을 「여지」로 써서 margin 을 넣기 쉬워요 — 협상의 「움직일 여지」는 room (to move) 이에요(margin 은 이익 폭).",
+      "ja": "any room to move → /ɛni ruːm tə muːv/：toは/tə/と弱く、room‿toがくっつきます。\n日本語の「余裕・余地」からallowanceを選びがち — 交渉で「動かせる余地」はroom (to move)です（allowanceは手当・許容量）。"
+     },
+     "same_line": [
+      "adv-03-01-s1"
+     ]
+    },
+    {
+     "id": "adv-03-01-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "run",
+     "opts": [
+      "run",
+      "confirm",
+      "consult"
+     ],
+     "opts_ko": [
+      "run",
+      "confirm",
+      "put"
+     ],
+     "opts_ja": [
+      "run",
+      "consult",
+      "put"
+     ],
+     "note": {
+      "ko": "run it by → /rʌnɪt baɪ/: run 의 n 이 it 에 붙고 it 의 t 는 b 앞에서 막혀요. 「~에게 한번 보여 의견을 듣다」.\n한국어 「확인받다」를 옮기면 confirm it by 가 나와요 — confirm 은 by 사람과 짝이 안 돼요. 사람에게 물어볼 땐 run it by.",
+      "ja": "run it by → /rʌnɪt baɪ/：runのnがitにつき、itのtはbの前で止まります。「〜に見せて意見をもらう」。\n日本語の「上司に相談する」からconsultを選びがち — consultは人を目的語に取る(consult my manager)ので、consult it byとは言いません。見せて意見をもらうのはrun it by。"
+     },
+     "same_line": [
+      "adv-03-01-s4"
+     ]
+    },
+    {
+     "id": "adv-03-01-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "get",
+     "opts": [
+      "get",
+      "reach",
+      "call"
+     ],
+     "opts_ko": [
+      "get",
+      "reach",
+      "take"
+     ],
+     "opts_ja": [
+      "get",
+      "call",
+      "take"
+     ],
+     "note": {
+      "ko": "get back to you → /ɡɛʔ bæk tə jə/: get 의 t 는 b 앞에서 목에서 막히듯 끊기고, to you 는 /təjə/ 로 작아요.\n「연락하다 = reach out」을 외워 둔 한국어 화자는 reach back to you 를 넣기 쉬워요 — 쓰는 꼴은 reach out (to you) 이고, 「답을 갖고 다시 연락」은 get back to.",
+      "ja": "get back to you → /ɡɛʔ bæk tə jə/：getのtはbの前で喉で止まるように切れ、to youは/təjə/と小さく。\n日本語の「折り返し電話します」からcall back to youになりがち — callはcall you backの形。「答えを持って改めて連絡」はget back to。"
+     },
+     "same_line": [
+      "adv-03-01-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-03-02",
+   "day": 1,
+   "pa": {
+    "text": "Could you meet us halfway on shipping, then?",
+    "ko": "그럼 배송비는 반씩 부담하는 걸로 해 주실 수 있어요?",
+    "ja": "じゃあ、送料は折半ということでお願いできますか？",
+    "syl": 10,
+    "chunks": [
+     {
+      "t": "Could you meet us halfway",
+      "stress": "could you MEET us HALF-way",
+      "head": "MEET",
+      "pickup": 2,
+      "syl": 6,
+      "ko": "반씩 양보해 주실 수 있어요?",
+      "ja": "歩み寄ってもらえますか"
+     },
+     {
+      "t": "on shipping, then?",
+      "stress": "on SHIP-ping THEN",
+      "head": "SHIP",
+      "pickup": 1,
+      "syl": 4,
+      "ko": "그럼 배송비는",
+      "ja": "じゃあ送料は"
+     }
+    ],
+    "who": {
+     "ko": "모건(거래처)",
+     "ja": "モーガン（取引先）"
+    }
+   },
+   "me": {
+    "text": "That works, as long as we can lock in the order by Friday.",
+    "ko": "좋아요. 금요일까지 주문을 확정할 수만 있다면요.",
+    "ja": "それで大丈夫です。金曜までに注文を確定できれば。",
+    "syl": 15,
+    "chunks": [
+     {
+      "t": "That works,",
+      "stress": "that WORKS",
+      "head": "WORKS",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "좋아요",
+      "ja": "それで大丈夫です"
+     },
+     {
+      "t": "as long as we can",
+      "stress": "as LONG as we CAN",
+      "head": "LONG",
+      "pickup": 1,
+      "syl": 5,
+      "ko": "~할 수만 있다면요",
+      "ja": "〜できれば"
+     },
+     {
+      "t": "lock in the order by Friday.",
+      "stress": "LOCK IN the OR-der by FRI-day",
+      "head": "LOCK",
+      "pickup": 0,
+      "syl": 8,
+      "ko": "금요일까지 주문을 확정",
+      "ja": "金曜までに注文を確定"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-03-02-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "meet",
+     "opts": [
+      "meet",
+      "concede",
+      "approach"
+     ],
+     "opts_ko": [
+      "meet",
+      "concede",
+      "find"
+     ],
+     "opts_ja": [
+      "meet",
+      "approach",
+      "find"
+     ],
+     "note": {
+      "ko": "meet us halfway → /miːɾəs hæfweɪ/: meet 의 t 가 us 앞에서 굴러 meet‿us 가 붙고, halfway 의 l 은 소리가 안 나요.\n한국어 「반씩 양보하다」를 옮기면 concede 가 나와요 — concede 는 사람을 바로 받지 않아요. 「서로 반씩」은 meet (someone) halfway 한 짝으로.",
+      "ja": "meet us halfway → /miːɾəs hæfweɪ/：meetのtがusの前ではじいてmeet‿usがくっつき、halfwayのlは発音しません。\n日本語の「歩み寄る」からapproachを選びがち — approach us halfwayとは言いません。「お互い半分ずつ」はmeet (someone) halfwayで一組。"
+     },
+     "same_line": [
+      "adv-03-02-s2"
+     ]
+    },
+    {
+     "id": "adv-03-02-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "halfway",
+     "opts": [
+      "halfway",
+      "half",
+      "middle"
+     ],
+     "opts_ko": [
+      "halfway",
+      "half",
+      "equal"
+     ],
+     "opts_ja": [
+      "halfway",
+      "middle",
+      "equal"
+     ],
+     "note": {
+      "ko": "halfway → /hæfweɪ/: l 은 묵음, f 와 w 가 바로 붙어요. on shipping 앞에서 힘은 HALF 에.\n한국어 「반반」에서 half 만 넣기 쉬워요 — meet 뒤에는 halfway 한 낱말이 짝이에요(meet us half 는 안 써요).",
+      "ja": "halfway → /hæfweɪ/：lは発音せず、fとwが直接つながります。強いのはHALF。\n日本語の「真ん中で」からmiddleを入れがち — meetの後ろはhalfway一語（middleならmeet us in the middle）。"
+     },
+     "same_line": [
+      "adv-03-02-s1"
+     ]
+    },
+    {
+     "id": "adv-03-02-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "lock",
+     "opts": [
+      "lock",
+      "fix",
+      "decide"
+     ],
+     "opts_ko": [
+      "lock",
+      "fix",
+      "close"
+     ],
+     "opts_ja": [
+      "lock",
+      "decide",
+      "close"
+     ],
+     "note": {
+      "ko": "lock in the order → /lɑkɪnði ɔrdɚ/: lock 의 k 가 in 에 붙어 lock‿in 이 한 낱말처럼 나요.\n한국어 「주문을 확정(고정)하다」에서 fix 를 넣기 쉬워요 — fix 는 in 과 짝이 안 돼요. 「확정해 붙들어 두다」는 lock in.",
+      "ja": "lock in the order → /lɑkɪnði ɔrdɚ/：lockのkがinにつき、lock‿inが一語のように聞こえます。\n日本語の「注文を決める」からdecideを入れがち — decide inとは言いません。「確定して押さえる」はlock in。"
+     },
+     "same_line": [
+      "adv-03-02-s4"
+     ]
+    },
+    {
+     "id": "adv-03-02-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "as long as",
+     "opts": [
+      "as long as",
+      "as far as",
+      "as soon as"
+     ],
+     "note": {
+      "ko": "as long as → /əz lɔŋ əz/: 앞뒤 as 는 /əz/ 로 작고 LONG 만 세요. 「~하기만 하면(조건)」.\n한국어 「~하는 한」을 옮기면 as far as 가 나와요 — as far as 는 「내가 아는 한」처럼 범위에만 쓰고, 조건은 as long as.",
+      "ja": "as long as → /əz lɔŋ əz/：前後のasは/əz/と小さく、LONGだけが強い。「〜さえすれば（条件）」。\n日本語の「〜する限り」をそのまま訳すとas far asになりがち — as far asは「知る限り」のような範囲だけで、条件はas long as。"
+     },
+     "same_line": [
+      "adv-03-02-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-03-03",
+   "day": 2,
+   "pa": {
+    "text": "Is there any chance you could bring the delivery forward?",
+    "ko": "혹시 납기를 좀 앞당겨 주실 수 있을까요?",
+    "ja": "納期を前倒ししていただくことはできませんか？",
+    "syl": 15,
+    "chunks": [
+     {
+      "t": "Is there any chance you could",
+      "stress": "is there AN-y CHANCE you could",
+      "head": "AN",
+      "pickup": 2,
+      "syl": 7,
+      "ko": "혹시 ~해 주실 수 있을까요?",
+      "ja": "〜していただくことはできませんか"
+     },
+     {
+      "t": "bring the delivery forward?",
+      "stress": "BRING the de-LIV-er-y FOR-ward",
+      "head": "BRING",
+      "pickup": 0,
+      "syl": 8,
+      "ko": "납기를 앞당기다",
+      "ja": "納期を前倒しする"
+     }
+    ],
+    "who": {
+     "ko": "모건(거래처)",
+     "ja": "モーガン（取引先）"
+    }
+   },
+   "me": {
+    "text": "I'm afraid that's not something we can commit to.",
+    "ko": "죄송하지만 그건 저희가 약속드리기 어려워요.",
+    "ja": "申し訳ないのですが、それはお約束できかねます。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "I'm afraid",
+      "stress": "I'm a-FRAID",
+      "head": "FRAID",
+      "pickup": 2,
+      "syl": 3,
+      "ko": "죄송하지만",
+      "ja": "申し訳ないのですが"
+     },
+     {
+      "t": "that's not something",
+      "stress": "that's NOT SOME-thing",
+      "head": "NOT",
+      "pickup": 1,
+      "syl": 4,
+      "ko": "그건 ~할 수 있는 게 아니에요",
+      "ja": "それは〜できることではありません"
+     },
+     {
+      "t": "we can commit to.",
+      "stress": "we can com-MIT to",
+      "head": "MIT",
+      "pickup": 3,
+      "syl": 5,
+      "ko": "저희가 약속드릴",
+      "ja": "うちがお約束"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-03-03-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "bring",
+     "opts": [
+      "bring",
+      "take",
+      "carry"
+     ],
+     "opts_ko": [
+      "bring",
+      "take",
+      "draw"
+     ],
+     "opts_ja": [
+      "bring",
+      "carry",
+      "take"
+     ],
+     "note": {
+      "ko": "bring the delivery forward → /brɪŋðə dəlɪvri fɔrwɚd/: the 와 de- 가 둘 다 /ə/ 로 약해 「ŋðədə」로 흘러요. delivery 는 빠르면 세 음절.\n한국어 「앞으로 가져가다」 느낌으로 take 를 넣기 쉬워요 — take ... forward 는 「(일을) 진척시키다」라 날짜에는 안 맞아요. 날짜를 앞당기는 짝은 bring ... forward(미국 직장에서는 move ... up 이 더 흔해요).",
+      "ja": "bring the delivery forward → /brɪŋðə dəlɪvri fɔrwɚd/：theとde-がどちらも/ə/と弱く流れます。deliveryは速いと3音節。\n会計の「繰り越す」carry forwardを思い出してcarryを入れがち — carry forwardは次の期へ送る（後ろへ回す）意味。日付を前へ持ってくるのはbring ... forward（米国の職場ではmove ... upの方がよく使われます）。"
+     },
+     "same_line": [
+      "adv-03-03-s2"
+     ]
+    },
+    {
+     "id": "adv-03-03-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "forward",
+     "opts": [
+      "forward",
+      "onward",
+      "frontward"
+     ],
+     "opts_ko": [
+      "forward",
+      "onward",
+      "upward"
+     ],
+     "opts_ja": [
+      "forward",
+      "frontward",
+      "onward"
+     ],
+     "note": {
+      "ko": "forward → /fɔrwɚd/: 둘째 음절은 /wɚd/ 로 약하고, 문장 끝이라 내려가요.\n한국어 「앞으로」를 「계속 앞으로」로 잡으면 onward 가 나와요 — onward 는 「그 뒤로 계속」이라 날짜를 당기는 뜻이 없어요. 앞당기기는 forward.",
+      "ja": "forward → /fɔrwɚd/：2音節目は/wɚd/と弱く、文末なので下がります。\n日本語の「前へ」からfrontwardを入れがち — frontwardは体や物の向きで、日付を早めるのはforward。"
+     },
+     "same_line": [
+      "adv-03-03-s1"
+     ]
+    },
+    {
+     "id": "adv-03-03-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "commit",
+     "opts": [
+      "commit",
+      "guarantee",
+      "stand"
+     ],
+     "opts_ko": [
+      "commit",
+      "guarantee",
+      "stand"
+     ],
+     "opts_ja": [
+      "commit",
+      "stand",
+      "accept"
+     ],
+     "note": {
+      "ko": "commit to → /kəmɪt tu/: com- 은 /kə/ 로 약하고 MIT 만 세요. t 두 개가 하나로 이어져 /kəmɪtu/.\n한국어 「장담하다」에서 guarantee 를 넣기 쉬워요 — guarantee 는 뒤에 to 가 남는 꼴(something we can guarantee to)로 안 써요. 「~하겠다고 확약」은 commit to.",
+      "ja": "commit to → /kəmɪt tu/：com-は/kə/と弱く、MITだけが強い。tが二つ一つにつながります。\n「〜に応じる」をstand toやaccept toにしがち — どちらもsomething we can 〜 toの形では使いません。「〜すると確約する」はcommit to。"
+     },
+     "same_line": []
+    }
+   ]
+  },
+  {
+   "key": "adv-03-04",
+   "day": 2,
+   "pa": {
+    "text": "Fair enough. Could you keep us posted, then?",
+    "ko": "알겠어요. 그럼 진행 상황 계속 알려 주실래요?",
+    "ja": "わかりました。では、状況を随時知らせてもらえますか？",
+    "syl": 10,
+    "chunks": [
+     {
+      "t": "Fair enough.",
+      "stress": "FAIR e-NOUGH",
+      "head": "FAIR",
+      "pickup": 0,
+      "syl": 3,
+      "ko": "알겠어요(그럴 만하네요)",
+      "ja": "わかりました（もっともです）"
+     },
+     {
+      "t": "Could you keep us posted, then?",
+      "stress": "could you KEEP us POST-ed THEN",
+      "head": "KEEP",
+      "pickup": 2,
+      "syl": 7,
+      "ko": "그럼 계속 알려 주실래요?",
+      "ja": "では随時知らせてもらえますか"
+     }
+    ],
+    "who": {
+     "ko": "모건(거래처)",
+     "ja": "モーガン（取引先）"
+    }
+   },
+   "me": {
+    "text": "Will do. I'll keep you in the loop on our end.",
+    "ko": "그럴게요. 저희 쪽 상황은 계속 공유해 드릴게요.",
+    "ja": "承知しました。こちらの状況は随時共有します。",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "Will do.",
+      "stress": "will DO",
+      "head": "DO",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "그럴게요",
+      "ja": "承知しました"
+     },
+     {
+      "t": "I'll keep you in the loop",
+      "stress": "I'll KEEP you in the LOOP",
+      "head": "KEEP",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "계속 공유해 드릴게요",
+      "ja": "随時共有します"
+     },
+     {
+      "t": "on our end.",
+      "stress": "on our END",
+      "head": "END",
+      "pickup": 2,
+      "syl": 3,
+      "ko": "저희 쪽",
+      "ja": "こちら側の"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-03-04-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "keep",
+     "opts": [
+      "keep",
+      "let",
+      "stay"
+     ],
+     "note": {
+      "ko": "keep us posted → /kiːpəs poʊstɪd/: keep 의 p 가 us 에 붙어 keep‿us 가 한 낱말처럼, posted 끝 -ed 는 /ɪd/ 짧게.\n한국어 「알려 주세요」에서 let us know 를 떠올려 let 을 넣기 쉬워요 — let 은 know 와, posted 는 keep 과 짝이에요.",
+      "ja": "keep us posted → /kiːpəs poʊstɪd/：keepのpがusにつき、keep‿usが一語のよう。postedの-edは/ɪd/と短く。\n「stay posted（自分が情報を追い続ける）」を覚えていてstayを入れがち — stayは目的語usを取れません。相手に知らせ続けてもらうのはkeep us posted。"
+     },
+     "same_line": [
+      "adv-03-04-s2"
+     ]
+    },
+    {
+     "id": "adv-03-04-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "posted",
+     "opts": [
+      "posted",
+      "known",
+      "contacted"
+     ],
+     "note": {
+      "ko": "posted → /poʊstɪd/: st 와 -ed 사이 모음은 아주 짧고 문장 끝 then 앞에서 낮아져요.\n한국어 「알려 주다」에서 let us know 를 늘여 known 을 넣기 쉬워요 — keep us known 은 쓰지 않아요. 「계속 소식 주기」는 keep us posted(또는 informed).",
+      "ja": "posted → /poʊstɪd/：stと-edの間の母音はごく短く、文末thenの前で低くなります。\n日本語の「連絡」からcontactedを入れがち — keep us contactedとは言いません。「随時知らせる」はkeep us posted。"
+     },
+     "same_line": [
+      "adv-03-04-s1"
+     ]
+    },
+    {
+     "id": "adv-03-04-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "loop",
+     "opts": [
+      "loop",
+      "circle",
+      "ring"
+     ],
+     "opts_ko": [
+      "loop",
+      "circle",
+      "line"
+     ],
+     "opts_ja": [
+      "loop",
+      "ring",
+      "line"
+     ],
+     "note": {
+      "ko": "in the loop → /ɪnðə luːp/: in the 는 /ɪnðə/ 로 붙고, loop 끝 p 는 on 앞에서 가볍게 넘어가요(loop‿on).\n한국어 「한 울타리 안에」 느낌으로 circle 을 넣기 쉬워요 — 업무 정보를 계속 받는 사람 무리는 the loop 예요.",
+      "ja": "in the loop → /ɪnðə luːp/：in theは/ɪnðə/とくっつき、loopの最後のpはonの前で軽くつながります。\n日本語の「輪の中に入れる」からringを入れがち — 仕事の情報が回ってくる仲間はthe loopです。"
+     },
+     "same_line": [
+      "adv-03-04-s4"
+     ]
+    },
+    {
+     "id": "adv-03-04-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "keep",
+     "opts": [
+      "keep",
+      "hold",
+      "take"
+     ],
+     "note": {
+      "ko": "I'll keep you → /aɪl kiːpjə/: I'll 은 /əl/ 까지 줄고, keep 의 p 가 you 에 붙어 /kiːpjə/.\n한국어 「계속 ~해 두다」에서 hold 를 넣기 쉬워요 — hold 는 붙잡아 두는 것이고, 정보 흐름 안에 「둔다」는 keep 이에요.",
+      "ja": "I'll keep you → /aɪl kiːpjə/：I'llは/əl/まで縮み、keepのpがyouにくっついて/kiːpjə/。\n日本語の「〜しておく」の感覚でholdを入れがち — holdはつかんで押さえること。情報の流れの中に「置いておく」のはkeep。"
+     },
+     "same_line": [
+      "adv-03-04-s3"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,617 @@
+{
+ "v": "2026-12-23",
+ "lang": "en",
+ "level": "adv",
+ "learners": [
+  "ko",
+  "ja"
+ ],
+ "key": "adv_u01",
+ "target": "R",
+ "title": {
+  "ko": "월요일 아침, 지난 주말",
+  "ja": "月曜の朝、週末の話"
+ },
+ "scene": {
+  "ko": "월요일 아침 사무실 탕비실. 옆자리 동료 샘이 커피를 들고 와서 주말 이야기를 꺼내요. 나는 이사를 하기로 했었는데…",
+  "ja": "月曜の朝、オフィスの給湯室。隣の席の同僚サムがコーヒー片手に週末の話をふってきます。わたしは引っ越しの予定だったのですが…"
+ },
+ "who": {
+  "pa": {
+   "ko": "샘(동료)",
+   "ja": "サム（同僚）"
+  },
+  "me": {
+   "ko": "나",
+   "ja": "わたし"
+  }
+ },
+ "day_spots": {
+  "1": 7,
+  "2": 7
+ },
+ "day_order": {
+  "1": [
+   "adv-01-01-s2",
+   "adv-01-02-s1",
+   "adv-01-02-s3",
+   "adv-01-01-s1",
+   "adv-01-01-s3",
+   "adv-01-02-s2",
+   "adv-01-02-s4"
+  ],
+  "2": [
+   "adv-01-03-s1",
+   "adv-01-03-s3",
+   "adv-01-04-s1",
+   "adv-01-03-s2",
+   "adv-01-03-s4",
+   "adv-01-04-s2",
+   "adv-01-04-s3"
+  ]
+ },
+ "rules": {
+  "order": "같은 문장(same_line) 자리는 연달아 내지 않음 · day_order 는 간격 ≥ 2 로 짠 추천 순서",
+  "screen": "빈칸 문제에서 같은 문장의 다른 자리는 글로 보이지 않게(…) · F 맥락(상대 말)은 소리로만 · 글은 답한 뒤에"
+ },
+ "pairs": [
+  {
+   "key": "adv-01-01",
+   "day": 1,
+   "pa": {
+    "text": "So, do anything fun over the weekend?",
+    "ko": "그래서, 주말에 재밌는 거 했어요?",
+    "ja": "で、週末なんか楽しいことした？",
+    "syl": 10,
+    "chunks": [
+     {
+      "t": "So, do anything fun",
+      "stress": "so do AN-y-thing FUN",
+      "head": "AN",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "그래서, 재밌는 거 했어요?",
+      "ja": "で、何か楽しいことした？"
+     },
+     {
+      "t": "over the weekend?",
+      "stress": "o-ver the WEEK-end",
+      "head": "WEEK",
+      "pickup": 3,
+      "syl": 5,
+      "ko": "주말에",
+      "ja": "週末に"
+     }
+    ],
+    "who": {
+     "ko": "샘(동료)",
+     "ja": "サム（同僚）"
+    }
+   },
+   "me": {
+    "text": "Not much. I just ended up catching up on sleep.",
+    "ko": "별거 없어요. 그냥 밀린 잠만 자다 끝났어요.",
+    "ja": "特に何も。結局、たまってた睡眠を取り戻しただけ。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Not much.",
+      "stress": "NOT MUCH",
+      "head": "NOT",
+      "pickup": 0,
+      "syl": 2,
+      "ko": "별거 없어요",
+      "ja": "特に何も"
+     },
+     {
+      "t": "I just ended up",
+      "stress": "I just END-ed up",
+      "head": "END",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "그냥 ~하다 끝났어요",
+      "ja": "結局〜しただけ"
+     },
+     {
+      "t": "catching up on sleep.",
+      "stress": "CATCH-ing up on SLEEP",
+      "head": "CATCH",
+      "pickup": 0,
+      "syl": 5,
+      "ko": "밀린 잠을 자는 것",
+      "ja": "たまった睡眠を取り戻す"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-01-01-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "do anything",
+     "opts": [
+      "do anything",
+      "done anything",
+      "get anything"
+     ],
+     "note": {
+      "ko": "do anything → /dəɛniθɪŋ/: 주어 you 가 빠진 말이라 do 가 /də/ 로 아주 작고, 바로 AN 에 붙어요.\n한국어 화자는 문장 첫머리를 크게 기다려서 do · done 의 끝소리를 놓쳐요 — do 면 모음 /ə/ 하나, done 이면 /n/ 이 AN 앞에 붙고, get 이면 첫 소리가 /ɡ/ 예요.",
+      "ja": "do anything → /dəɛniθɪŋ/：主語youが落ちた形なのでdoは/də/とごく小さく、すぐANにくっつきます。\n日本語話者は文頭を大きく待って語尾を聞き落としがち — doなら母音/ə/一つ、doneなら/n/がANの前につき、getなら頭が/ɡ/です。"
+     },
+     "same_line": []
+    },
+    {
+     "id": "adv-01-01-s2",
+     "side": "me",
+     "kind": "R",
+     "at": "ended up",
+     "opts": [
+      "ended up",
+      "end up",
+      "wound up"
+     ],
+     "note": {
+      "ko": "ended up → /ɛndɪdʌp/: -ed 는 /ɪd/ 짧은 약음절 하나라, 빠르면 end up 과 한 음절 차이뿐이에요.\n한국어 화자는 약한 -ed 를 흘려들어 시제를 놓쳐요 — END 다음 짧은 /ɪd/ 하나에 귀를 대 보세요.",
+      "ja": "ended up → /ɛndɪdʌp/：-edは/ɪd/の短い弱音節ひとつ。速いとend upとの差は1音節だけ。\n日本語話者は全部に母音を立てがち — 実際は/dɪ/がほぼ消えるほど短い。"
+     },
+     "same_line": [
+      "adv-01-01-s3"
+     ]
+    },
+    {
+     "id": "adv-01-01-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "catching up on",
+     "opts": [
+      "catching up on",
+      "catching up with",
+      "cutting back on"
+     ],
+     "note": {
+      "ko": "catching up on → /kæʧɪŋʌpɑn/: -ing 의 ŋ 이 up 에, up 의 p 가 on 에 붙어 끊김 없이 흘러요.\n한국어 화자는 낱말마다 받침처럼 닫아 끊어요 — 자음을 다음 모음에 넘겨 이어 들으세요.",
+      "ja": "catching up on → /kæʧɪŋʌpɑn/：-ingのŋがupに、upのpがonにくっついて切れ目なく流れます。\n日本語話者は単語ごとに母音で区切りがち — 子音を次の母音に渡してつなげます。"
+     },
+     "same_line": [
+      "adv-01-01-s2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-01-02",
+   "day": 1,
+   "pa": {
+    "text": "Hang on, weren't you supposed to be moving?",
+    "ko": "잠깐, 이사하기로 하지 않았어요?",
+    "ja": "ちょっと待って、引っ越すはずじゃなかった？",
+    "syl": 10,
+    "chunks": [
+     {
+      "t": "Hang on,",
+      "stress": "hang ON",
+      "head": "ON",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "잠깐",
+      "ja": "ちょっと待って"
+     },
+     {
+      "t": "weren't you supposed to be moving?",
+      "stress": "WEREN'T you sup-POSED to be MOV-ing",
+      "head": "WEREN'T",
+      "pickup": 0,
+      "syl": 8,
+      "ko": "이사하기로 하지 않았어요?",
+      "ja": "引っ越すはずじゃなかった？"
+     }
+    ],
+    "who": {
+     "ko": "샘(동료)",
+     "ja": "サム（同僚）"
+    }
+   },
+   "me": {
+    "text": "Yeah, but it fell through at the last minute.",
+    "ko": "네, 근데 마지막에 틀어졌어요.",
+    "ja": "うん、でも直前でなくなっちゃって。",
+    "syl": 10,
+    "chunks": [
+     {
+      "t": "Yeah,",
+      "stress": "YEAH",
+      "head": "YEAH",
+      "pickup": 0,
+      "syl": 1,
+      "ko": "네",
+      "ja": "うん"
+     },
+     {
+      "t": "but it fell through",
+      "stress": "but it FELL THROUGH",
+      "head": "FELL",
+      "pickup": 2,
+      "syl": 4,
+      "ko": "근데 그게 틀어졌어요",
+      "ja": "でもそれがだめになった"
+     },
+     {
+      "t": "at the last minute.",
+      "stress": "at the LAST MIN-ute",
+      "head": "LAST",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "마지막 순간에",
+      "ja": "直前で"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-01-02-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "weren't you",
+     "opts": [
+      "weren't you",
+      "aren't you",
+      "weren't they"
+     ],
+     "note": {
+      "ko": "weren't you → /wɝnʧə/: n 뒤 t 는 거의 사라지고 t+y 가 /ʧ/ 로 붙어요. 들리는 건 /wɝn/ 과 /ʧə/ 뿐.\n한국어 화자는 부정의 t 를 찾으려다 놓쳐요 — 과거(weren't)와 현재(aren't)는 첫 소리 /w/ 로 가려요.",
+      "ja": "weren't you → /wɝnʧə/：nの後のtはほぼ消え、t+yが/ʧ/にくっつきます。聞こえるのは/wɝn/と/ʧə/だけ。\n日本語話者はtを立てて待ちがち — 過去(weren't)と現在(aren't)は頭の/w/で聞き分けます。"
+     },
+     "same_line": [
+      "adv-01-02-s2"
+     ]
+    },
+    {
+     "id": "adv-01-02-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "supposed to",
+     "opts": [
+      "supposed to",
+      "going to",
+      "meant to"
+     ],
+     "note": {
+      "ko": "supposed to → /səpoʊstə/: 첫 음절 su 는 /sə/ 로 거의 사라지고, -ed 의 d 는 뒤 t 에 먹혀 안 나요.\n한국어 화자는 su 를 또렷이 기다려요 — 실제로 귀에 남는 건 POSE 하나예요.",
+      "ja": "supposed to → /səpoʊstə/：頭のsuは/sə/でほとんど消え、-edのdは後ろのtに飲まれて鳴りません。\n日本語話者は拍を全部数えがち — 実際に残るのはPOSEだけ。"
+     },
+     "same_line": [
+      "adv-01-02-s1"
+     ]
+    },
+    {
+     "id": "adv-01-02-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "but it",
+     "opts": [
+      "but it",
+      "but that",
+      "but this"
+     ],
+     "note": {
+      "ko": "but it → /bʌɾɪt/: but 의 t 가 모음 앞에서 굴러 /ɾ/ 가 되고 it 과 한 덩어리가 돼요.\n한국어 화자는 but 끝을 닫고 멈춰서 it 이 따로 놀아요 — 굴러 넘어가는 /ɾ/ 를 들으면 it 이에요.",
+      "ja": "but it → /bʌɾɪt/：butのtが母音の前ではじく音/ɾ/になり、itと一かたまりに。\n日本語話者は促音で止めがち — はじく/ɾ/が聞こえたらit です。"
+     },
+     "same_line": [
+      "adv-01-02-s4"
+     ]
+    },
+    {
+     "id": "adv-01-02-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "at the last minute",
+     "opts": [
+      "at the last minute",
+      "in the last minute",
+      "at the last moment"
+     ],
+     "note": {
+      "ko": "at the last minute → /əɾə læs mɪnɪt/: at 의 t 가 굴러 the 와 붙고, last 의 t 는 m 앞에서 빠져요.\n한국어 화자는 at·in 같은 약한 전치사를 흘려들어요 — 맨 앞 /ə/ 하나가 at 이에요(in 이면 /ɪn/).",
+      "ja": "at the last minute → /əɾə læs mɪnɪt/：atのtがはじいてtheとくっつき、lastのtはmの前で落ちます。\n日本語話者はtに母音を足しがち — /læs mɪnɪt/ と詰めて。"
+     },
+     "same_line": [
+      "adv-01-02-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-01-03",
+   "day": 2,
+   "pa": {
+    "text": "Ouch. Did you at least get your deposit back?",
+    "ko": "아이고. 보증금이라도 돌려받았어요?",
+    "ja": "うわ。せめて手付金は戻ってきた？",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "Ouch.",
+      "stress": "OUCH",
+      "head": "OUCH",
+      "pickup": 0,
+      "syl": 1,
+      "ko": "아이고",
+      "ja": "うわ"
+     },
+     {
+      "t": "Did you at least",
+      "stress": "did you at LEAST",
+      "head": "LEAST",
+      "pickup": 3,
+      "syl": 4,
+      "ko": "~라도 했어요?",
+      "ja": "せめて〜した？"
+     },
+     {
+      "t": "get your deposit back?",
+      "stress": "GET your de-POS-it BACK",
+      "head": "GET",
+      "pickup": 0,
+      "syl": 6,
+      "ko": "보증금을 돌려받다",
+      "ja": "手付金を取り戻す"
+     }
+    ],
+    "who": {
+     "ko": "샘(동료)",
+     "ja": "サム（同僚）"
+    }
+   },
+   "me": {
+    "text": "Yeah, they gave it back anyway, which was pretty decent of them.",
+    "ko": "네, 그래도 돌려줬어요. 꽤 괜찮은 사람들이었죠.",
+    "ja": "うん、それでも返してくれた。けっこう親切だったよ。",
+    "syl": 16,
+    "chunks": [
+     {
+      "t": "Yeah,",
+      "stress": "YEAH",
+      "head": "YEAH",
+      "pickup": 0,
+      "syl": 1,
+      "ko": "네",
+      "ja": "うん"
+     },
+     {
+      "t": "they gave it back anyway,",
+      "stress": "they GAVE it BACK AN-y-way",
+      "head": "GAVE",
+      "pickup": 1,
+      "syl": 7,
+      "ko": "그래도 돌려줬어요",
+      "ja": "それでも返してくれた"
+     },
+     {
+      "t": "which was pretty decent of them.",
+      "stress": "which was PRET-ty DE-cent of them",
+      "head": "PRET",
+      "pickup": 2,
+      "syl": 8,
+      "ko": "그건 꽤 괜찮은 일이었죠",
+      "ja": "それはけっこう親切だった"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-01-03-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "Did you",
+     "opts": [
+      "Did you",
+      "Do you",
+      "Would you"
+     ],
+     "note": {
+      "ko": "Did you → /dɪdʒə/: d+y 가 /dʒ/ 로 붙고 you 는 /jə/ 도 아닌 /ə/ 로 줄어요.\n한국어 화자는 첫 낱말을 크게 기다려요 — 묻는 말 첫머리는 가장 약한 곳이라 /dʒə/ 한 박으로 지나가요.",
+      "ja": "Did you → /dɪdʒə/：d+yが/dʒ/にくっつき、youは/jə/どころか/ə/まで縮みます。\n日本語話者は2拍で待ちがち — 疑問文の頭はいちばん弱く、/dʒə/一つで通り過ぎます。"
+     },
+     "same_line": [
+      "adv-01-03-s2"
+     ]
+    },
+    {
+     "id": "adv-01-03-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "get your",
+     "opts": [
+      "get your",
+      "get the",
+      "get their"
+     ],
+     "note": {
+      "ko": "get your → /ɡɛʧɚ/: get 의 t 와 your 의 y 가 만나 /ʧ/ 로 붙고, your 는 /jɚ/ 를 넘어 /ɚ/ 만 남아요.\n한국어 화자는 your 를 또렷한 낱말로 기다려 the · their 와 못 가려요 — /ʧɚ/(your) · /ɾə/(the) · /ɾɛr/(their) 의 첫 자음을 들으세요.",
+      "ja": "get your → /ɡɛʧɚ/：getのtとyourのyが合わさって/ʧ/になり、yourは/jɚ/どころか/ɚ/だけが残ります。\n日本語話者はyourを一語として待ちがち — /ʧɚ/(your)・/ɾə/(the)・/ɾɛr/(their)の頭の子音で聞き分けます。"
+     },
+     "same_line": [
+      "adv-01-03-s1"
+     ]
+    },
+    {
+     "id": "adv-01-03-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "gave it",
+     "opts": [
+      "gave it",
+      "gave her",
+      "gave them"
+     ],
+     "note": {
+      "ko": "gave it back → /ɡeɪvɪt bæk/: gave 의 v 가 it 에 붙어 /ɡeɪvɪt/, it 의 t 는 b 앞에서 막히기만 해요.\n한국어 화자는 약한 it 을 못 듣고 뒤 back 만 잡아요 — v 뒤가 /ɪt/(it) · /ɚ/(her) · /ðəm/(them) 중 무엇인지 들으세요.",
+      "ja": "gave it back → /ɡeɪvɪt bæk/：gaveのvがitにつき/ɡeɪvɪt/、itのtはbの前で止めるだけ。\n日本語話者はvの後に母音を足してitを別の拍にしがち — vの後ろが/ɪt/(it)・/ɚ/(her)・/ðəm/(them)のどれかを聞きます。"
+     },
+     "same_line": [
+      "adv-01-03-s4"
+     ]
+    },
+    {
+     "id": "adv-01-03-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "of them",
+     "opts": [
+      "of them",
+      "of her",
+      "of you"
+     ],
+     "note": {
+      "ko": "decent of them → /diːsn̩əvəm/: of 는 /əv/, them 은 th 가 빠져 /əm/ 으로 줄어요. -cent 도 모음 없이 /sn̩/.\n한국어 화자는 them 의 th 를 찾다 놓쳐요 — 빠른 말에서 them 은 /əm/ 이 정상이에요.",
+      "ja": "decent of them → /diːsn̩əvəm/：ofは/əv/、themはthが落ちて/əm/に。-centも母音なしの/sn̩/。\n日本語話者は母音を足して拍を増やしがち — 実際は/sn̩əvəm/と詰まります。"
+     },
+     "same_line": [
+      "adv-01-03-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-01-04",
+   "day": 2,
+   "pa": {
+    "text": "So are you going to start looking again, or hold off for a bit?",
+    "ko": "그럼 다시 집 알아볼 거예요, 아니면 좀 미뤄 둘 거예요?",
+    "ja": "じゃあ、また物件探し始めるの？それともしばらく様子見？",
+    "syl": 17,
+    "chunks": [
+     {
+      "t": "So are you going to",
+      "stress": "so are you GO-ing to",
+      "head": "GO",
+      "pickup": 3,
+      "syl": 6,
+      "ko": "그럼 ~할 거예요?",
+      "ja": "じゃあ〜するの？"
+     },
+     {
+      "t": "start looking again,",
+      "stress": "START LOOK-ing a-GAIN",
+      "head": "START",
+      "pickup": 0,
+      "syl": 5,
+      "ko": "다시 알아보기 시작",
+      "ja": "また探し始める"
+     },
+     {
+      "t": "or hold off for a bit?",
+      "stress": "or HOLD OFF for a BIT",
+      "head": "HOLD",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "아니면 좀 미뤄 둘 거예요?",
+      "ja": "それともしばらく見送る？"
+     }
+    ],
+    "tts_text": "So are you gonna start looking again, or hold off for a bit?",
+    "who": {
+     "ko": "샘(동료)",
+     "ja": "サム（同僚）"
+    }
+   },
+   "me": {
+    "text": "Honestly, I'm in no rush this time around.",
+    "ko": "솔직히 이번엔 전혀 급하지 않아요.",
+    "ja": "正直、今回はぜんぜん急いでないんだ。",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "Honestly,",
+      "stress": "HON-est-ly",
+      "head": "HON",
+      "pickup": 0,
+      "syl": 3,
+      "ko": "솔직히",
+      "ja": "正直"
+     },
+     {
+      "t": "I'm in no rush this time around.",
+      "stress": "I'm in NO RUSH this TIME a-ROUND",
+      "head": "NO",
+      "pickup": 2,
+      "syl": 8,
+      "ko": "이번엔 전혀 급하지 않아요",
+      "ja": "今回はぜんぜん急いでない"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-01-04-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "are you going to",
+     "opts": [
+      "are you going to",
+      "did you want to",
+      "aren't you going to"
+     ],
+     "note": {
+      "ko": "are you going to → /ɚjəɡʌnə/: are 는 /ɚ/, you 는 /jə/, going to 는 /ɡʌnə/ 로 줄어 네 낱말이 세 음절쯤 돼요.\n한국어 화자는 are 를 놓쳐 시제를 못 잡아요 — 맨 앞 /ɚ/(are) · /dɪdʒə/(did you) · /ɑrn/(aren't) 차이를 들으세요.",
+      "ja": "are you going to → /ɚjəɡʌnə/：areは/ɚ/、youは/jə/、going toは/ɡʌnə/に縮み、4語が3音節ほどに。\n日本語話者は7拍で待ちがち — 頭の/ɚ/(are)・/dɪdʒə/(did you)・/ɑrn/(aren't)の差だけ聞きます。"
+     },
+     "same_line": [
+      "adv-01-04-s2"
+     ]
+    },
+    {
+     "id": "adv-01-04-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "looking again",
+     "opts": [
+      "looking again",
+      "looking around",
+      "looking at one"
+     ],
+     "note": {
+      "ko": "looking again → /lʊkɪŋəɡɛn/: -ing 의 ŋ 이 again 의 약한 a- 에 붙어 「ing-a」가 한 소리처럼 들려요.\n한국어 화자는 again 첫 /ə/ 를 놓쳐 gain 만 들어요 — 끝 강세가 GAIN 인지 ROUND 인지로 가려요.",
+      "ja": "looking again → /lʊkɪŋəɡɛn/：-ingのŋがagainの弱いa-にくっつき、「ing-a」が一つの音に。\n日本語話者はngの後に母音を足しがち — 最後の強勢がGAINかROUNDかで聞き分けます。"
+     },
+     "same_line": [
+      "adv-01-04-s1"
+     ]
+    },
+    {
+     "id": "adv-01-04-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "in no rush",
+     "opts": [
+      "in no rush",
+      "in a rush",
+      "in a hurry"
+     ],
+     "note": {
+      "ko": "I'm in no rush → /aɪmɪn noʊ rʌʃ/: I'm 의 m 이 in 에 붙어 /aɪmɪn/ 한 덩어리, 센 것은 NO 하나예요.\n한국어 화자는 작은 a 와 no 를 같은 「약한 말」로 흘려들어 뜻이 거꾸로 돼요 — /noʊ/ 는 길고 세고, a 는 /ə/ 로 거의 안 들려요.",
+      "ja": "I'm in no rush → /aɪmɪn noʊ rʌʃ/：I'mのmがinにつき/aɪmɪn/とひとかたまり、強いのはNOだけ。\n日本語話者はaとnoを同じ小さな語として聞き流し、意味が逆になりがち — /noʊ/は長く強く、aは/ə/でほとんど聞こえません。"
+     },
+     "same_line": []
+    }
+   ]
+  }
+ ]
+}

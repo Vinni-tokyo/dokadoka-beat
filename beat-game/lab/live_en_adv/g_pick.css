@@ -1,0 +1,42 @@
+/* 고급 영어 고르기 판(g_pick.js) — 말 판(위 · var(--say)) · 상태 띠(core) · 후보 셋(띠 아래 · 화면 아래 전체가 누르는 자리) */
+.pk{position:absolute;inset:0;font-family:var(--ff);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.pkSay{position:absolute;left:0;right:0;top:0;height:var(--say);display:flex;flex-direction:column;gap:10px;padding:14px 18px 12px;overflow:hidden}
+.pkHd{flex:none;display:flex;align-items:center;justify-content:space-between;min-height:28px}
+.pkWho{font-size:14px;font-weight:700;color:var(--voice)}
+.pkMeter{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800;color:var(--txt)}
+.pkHp{display:flex;gap:2px;font-size:20px;line-height:1}
+.pkHp i{font-style:normal;color:#3a3a4a}.pkHp i.on{color:var(--seal)}
+.pkLine{flex:none;font-size:26px;line-height:1.35;font-weight:700;color:var(--txt);word-break:normal;overflow-wrap:break-word}
+.pk.rv .pkLine{font-size:22px}
+.pkBl{display:inline-block;min-width:2.6em;padding:0 .3em;border-bottom:3px solid var(--me);color:var(--me);text-align:center;line-height:1.1}
+.pkMk{color:var(--dim)}
+.pkAns{color:var(--me);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.pkNo{font-size:18px;font-weight:700;color:var(--sub)}
+.pkMean{flex:none;font-size:17px;line-height:1.4;color:var(--sub);font-weight:600}
+.pkMean:empty,.pkNote:empty{display:none}
+.pkNote{flex:1;min-height:0;overflow:auto;font-size:16px;line-height:1.45;color:var(--txt);white-space:pre-line;padding:10px 12px;border-radius:12px;background:#9d8cff14}
+html[lang=ja] .pkMean,html[lang=ja] .pkNote{line-break:strict}
+/* 후보: 띠 아래 남은 높이 전부 · 한 칸 ≥ 64px · 켜진 칸 = 연두 테 + 2박 진행 막대 */
+.pkOpts{position:absolute;left:12px;right:12px;top:calc(var(--say) + var(--band) + 12px);bottom:44px;display:flex;flex-direction:column;gap:10px;--pf:0}
+.pkO{position:relative;flex:1 1 0;min-height:56px;max-height:96px;display:flex;align-items:center;justify-content:center;padding:0 16px;border-radius:18px;background:var(--sf);border:2px solid var(--line);color:var(--sub);overflow:hidden;transition:background-color .06s,border-color .06s,color .06s}
+.pkO b{font-size:24px;font-weight:700;text-align:center;line-height:1.2}
+.pkO.lit{background:#c8ff3e1a;border-color:var(--me);color:var(--txt)}
+.pkO.lit::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--me);transform-origin:left;transform:scaleX(var(--pf))}
+.pkO.pick{border-color:var(--txt);color:var(--txt);background:#ffffff14;transition:none}
+.pkO.ok{background:#c8ff3e33;border-color:var(--me);color:var(--txt)}
+.pkO.ok::before{content:"✓";position:absolute;left:16px;font-size:24px;font-weight:800;color:var(--me)}
+.pkO.ng{background:#ff5a4a2a;border-color:var(--seal);color:var(--txt)}
+.pkO.ng::before{content:"✕";position:absolute;left:16px;font-size:22px;font-weight:800;color:var(--seal)}
+.pk.rv .pkO:not(.ok):not(.ng){opacity:.45}
+.pkHint{position:absolute;left:0;right:0;bottom:12px;padding:0 16px;line-break:strict;text-align:center;font-size:15px;font-weight:700;color:var(--sub)}
+.pkGray{position:absolute;z-index:6;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#8a8aa0;pointer-events:none;animation:pkGr .7s ease-out forwards}
+@keyframes pkGr{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.4)}}
+@media (max-height:700px){.pkLine{font-size:22px}.pkO b{font-size:21px}.pkSay{gap:6px;padding-top:10px}}
+/* 12-23 검수 A안: 누른 칸 = 고른 것 · 칸 밖 = 작은 흔들림 · 소리 시계가 서면 「다시」 단추 */
+.pkO{cursor:pointer}
+.pkOpts.shk{animation:pkShk .22s ease-in-out}
+@keyframes pkShk{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pkWake{position:absolute;z-index:8;left:24px;right:24px;top:calc(var(--say) + var(--band) + 40px);min-height:64px;border-radius:18px;background:var(--me);color:var(--ink);font-size:20px;font-weight:800;box-shadow:0 6px 24px #0008}
+/* 12-23 재검수: 풀이 쪽지 읽는 동안 「다음」 */
+.pkNext{position:absolute;z-index:7;left:12px;right:12px;bottom:12px;height:60px;border-radius:18px;background:var(--me);color:var(--ink);font-size:20px;font-weight:800}
+.pkNote{font-size:17px}

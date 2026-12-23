@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0b10">
+<title>Dokadoka Beat · English Advanced</title>
+<meta name="description" content="Native-speed English, on the beat — about 8 minutes a day.">
+<meta property="og:title" content="Dokadoka Beat · English Advanced">
+<meta property="og:description" content="Native-speed English, on the beat — about 8 minutes a day.">
+<meta property="og:type" content="website">
+<!-- 2026-12-23 고급 영어 시제품(설계 FLOW_DESIGN_2026-12-23 2판 · 단원 U1 R · U2 R · U3 C · 초점 판 · 실전 맛보기는 이번엔 없음)
+     판 껍데기 · 시계 · 지연 보정 = ../live/core.js · 리듬 따라 말하기 = ../live/g_rally.js · 첫 듣기 = ../live/g_intro.js (고치지 않음 · 훅만)
+     이 폴더: g_pick.js(고르기 판) · adv.js(자료 · 하루 순서 · 간격 복습 · 역할 대화 · 화면) · 꼬리 ?ui=ko|ja · ?reset=1 · ?day=N -->
+<link rel="stylesheet" href="../live/live.css?v=6">
+<link rel="stylesheet" href="../live/g_intro.css?v=2">
+<link rel="stylesheet" id="ryCss" href="../live/g_rally.css?v=72">
+<link rel="stylesheet" href="../live_en/en.css?v=3">
+<link rel="stylesheet" id="pkCss" href="g_pick.css?v=3">
+<link rel="stylesheet" href="adv.css?v=3">
+<script src="../../pwa.js?v=2"></script></head><body>
+<div id="app">
+
+ <!-- 홈: 첫날 = 약속 한 줄 + 큰 ▶ 하나 · 2일째부터 = 오늘 반복 · 오늘 한 줄 · 「오늘 · 12분」 + 「짧게 5분」 · 아래 띠 3칸 -->
+ <section id="home" class="scr">
+  <header class="enTop"><b lang="en">Dokadoka Beat · English</b><span class="hUi"><button type="button" data-ui="ko" lang="ko">한국어</button><button type="button" data-ui="ja" lang="ja">日本語</button></span></header>
+  <div class="hFirst"><p class="hPromise" data-t="promise"></p><p class="hPromiseS" data-t="promiseS"></p></div>
+  <div class="hDay"><span class="hRepsL" data-t="reps"></span><b id="hReps">0</b><p id="hLine"></p></div>
+  <p class="hSave" id="hSave" data-t="hSave" hidden></p>
+  <div class="hBtns"><button class="btnMain" id="hGo" type="button"></button><button class="btnSub" id="hShort" type="button" data-t="short" hidden></button></div>
+ </section>
+
+ <!-- 판 사이 한 장: 다음에 손이 할 일(1.6초 · 누르면 바로) -->
+ <section id="nx" class="scr"><div class="nxBox"><p class="nxDone" id="nxD"></p><i id="nxIc"></i><b id="nxA"></b><small id="nxB"></small></div></section>
+
+ <!-- 판(../live/core.js 가 씀) -->
+ <section id="play" class="scr">
+  <header id="top"><button class="pill" id="xClose" type="button" data-ta="close">✕</button><span id="tProg" aria-hidden="true"></span><button type="button" id="tFeel" hidden></button><span id="tScene" hidden></span></header>
+  <div id="win"></div>
+  <footer id="bot" hidden>
+   <div class="bRow"><span id="dots"></span><span id="judge"></span></div>
+   <div id="line"></div>
+  </footer>
+  <div id="foot" hidden></div>
+  <div id="quit" hidden><div class="qBox"><b data-t="quitQ"></b><span data-t="quitS"></span><div class="qRow"><button type="button" class="btnSub" id="qYes" data-t="quitY"></button><button type="button" class="btnMain" id="qNo" data-t="quitN"></button></div></div></div>
+ </section>
+
+ <!-- 진 판 · 소리 못 받음: 한 번 더 / 넘어가기 -->
+ <section id="ask" class="scr"><div class="enRes"><b class="enFailH" id="askQ"></b><p class="askS" id="askS" hidden></p><div class="askW" id="askW"></div></div><div class="enBtns"><button class="btnSub" id="askB" type="button"></button><button class="btnMain" id="askA" type="button"></button></div></section>
+
+ <!-- 오늘 결과: 오늘 반복(맨 위) · 귀 재 보기 n/12 + 찍기 선 · 판별 수 · 오늘 문장 들림/말함 · 밀린 복습 · 내일 -->
+ <section id="res" class="scr">
+  <header class="enTop"><b data-t="rT"></b></header>
+  <div class="rWrap"><span class="enBigL" data-t="reps"></span><b class="enBig" id="rReps">0</b><div id="rBody"></div></div>
+  <p class="rTmr rTmrF" id="rTmrF"></p>
+  <div class="enBtns"><button class="btnSub" id="rCal" type="button" data-t="cal"></button><button class="btnMain" id="rEnd" type="button" data-t="end"></button></div>
+ </section>
+
+ <!-- 골라서 하기 · 내 기록 -->
+ <section id="pkS" class="scr"><header class="enTop"><b data-t="pkT"></b></header><div class="rWrap" id="pkBody"></div></section>
+ <section id="rec" class="scr"><header class="enTop"><b data-t="recT"></b></header><div class="rWrap" id="recBody"></div></section>
+
+ <nav class="tabs" id="advTabs" hidden>
+  <button type="button" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-t="tToday"></span></button>
+  <button type="button" data-go="pkS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-t="tPick"></span></button>
+  <button type="button" data-go="rec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-t="tRec"></span></button>
+ </nav>
+</div>
+<script src="../live/core.js?v=43"></script>
+<script src="../live/g_rally.js?v=94"></script>
+<script src="adv.js?v=3"></script>
+<script src="../live/g_intro.js?v=3"></script>
+<script src="g_pick.js?v=3"></script>
+</body></html>
