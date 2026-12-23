@@ -24,9 +24,9 @@
      · 녹음 뒤(맞대 보기) = 무대가 84 띠로 접힘 · S9 말 알아듣기 = asr_ui/SPEC.md 시안 B: 판정 한마디 + 구문 칸(말함 연두 · 빈칸 점선) + 뜻 + 도구 줄(원어민 ▶ · 마이크 · 내 소리 ▶) */
 (function(){'use strict';
 const L=window.LIVE,esc=L.esc,here=((document.currentScript&&document.currentScript.src)||'').replace(/[^/]*$/,'');
-{const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_role.css?v=11';document.head.append(k)}
-if(![...document.querySelectorAll('link')].some(l=>/g_words\.css/.test(l.href))){const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_words.css?v=9';document.head.append(k)}   /* 녹음 화면 꼴(.wdMicB …)은 낱말 익히기 것을 그대로 */
-const asrReady=new Promise(r=>{if(L.asr)return r();const s=document.createElement('script');s.src=here+'asr.js?v=23';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
+{const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_role.css?v=12';document.head.append(k)}
+if(![...document.querySelectorAll('link')].some(l=>/g_words\.css/.test(l.href))){const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_words.css?v=18';document.head.append(k)}   /* 녹음 화면 꼴(.wdMicB …)은 낱말 익히기 것을 그대로 */
+const asrReady=new Promise(r=>{if(L.asr)return r();const s=document.createElement('script');s.src=here+'asr.js?v=24';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
 const avReady=new Promise(r=>{if(window.Avatar)return r();const s=document.createElement('script');s.src=here+'avatar.js?v=2';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});   /* 12-21 역할 아바타(그림 담당 · Avatar.svg/prop/lookOf) */
 const PLAY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.8v12.4L16 10z" fill="currentColor"/></svg>';
 const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -399,7 +399,7 @@ L.reg('role',{async run(stage,o){
    if(cv){cv=null;if(!echo){base='turn';fold(false);PN=null;draw()}}}   /* 다시 말할 땐 지난 판정을 걷고 · 뜻 보고 · 기억해서는 내 문장을 다시 가림(🟡3) · 따라는 판정 화면에서 「듣고 있어요」 */
   row.ms=Math.round(performance.now()-t0);nextMs.push(BAR.nextAt?Math.round(performance.now()-BAR.nextAt):null);row.nat=q.natN;row.my=q.myN;row.ot=BAR.otN;
   stage.audio.stop();avStill();
-  if(res)(line==='pa'?askRecs:myRecs).push({key:x.key,bar:n,hint:echo?'text':step==='mean'?'mean':row.help?'heard':null,ok:true,buf:res.buf,step});
+  if(res)(line==='pa'?askRecs:myRecs).push({key:x.key,bar:n,hint:echo?'text':step==='mean'?'mean':row.help?'heard':null,ok:true,said:res.asr==='ok',buf:res.buf,step});   /* said = 말을 알아들음(소리만 잡힌 것과 다름) */
   rows.push(row);return row}
 
  // ── 카드(창 안을 덮음 · 「시작 ›」 0.4초 잠금 · 역할 카드는 소품이 건너간 뒤 +0.4초) ──
@@ -444,7 +444,7 @@ L.reg('role',{async run(stage,o){
   +cbub('me',esc(meName(M0))+chipV('me',M0.me),'<div class="j jp" lang="ja">'+ckH(D.me)+'</div><div class="k">'+esc(D.me.ko)+'</div>')+'</div><p class="sm">듣고 따라 → 뜻 보고 → 기억해서</p>';
  const ch2=(c,t)=>'<span class="rlChip '+c+'">'+esc(t)+'</span>';
  /* 역할 카드 ①(따라 → 역할 놀이 · 나 = pa 쪽): 따라 2/2 에서 짝이 쓰던 pa 소품이 나에게 건너옴 · 짝은 내 줄 소품 */
- const role1=fst=>({html:'<div class="ct">✓ 따라 말하기 끝 · 이제 역할 놀이</div><h1>'+(fst?'내 역할: <em>'+esc(otName(R0))+'</em>':'이번엔 <em>내가 '+esc(otName(R0))+'</em>')+'</h1><p>내가 먼저 '+esc(R0.me)+' → '+esc(iGa(M0.name||'상대'))+' '+esc(M0.ot)+'</p>'
+ const role1=fst=>({html:'<div class="ct">'+(rows.some(r=>r.spoke)?'✓ ':'')+'따라 말하기 끝 · 이제 역할 놀이</div><h1>'+(fst?'내 역할: <em>'+esc(otName(R0))+'</em>':'이번엔 <em>내가 '+esc(otName(R0))+'</em>')+'</h1><p>내가 먼저 '+esc(R0.me)+' → '+esc(iGa(M0.name||'상대'))+' '+esc(M0.ot)+'</p>'
   +cardStg({pa:{look:lookOf(D,'me'),nm:esc(M0.name||'상대')+' · 원어민',ch:ch2('ov','② '+M0.ot),rn:esc(M0.name||'')},me:{look:lookOf(D,'pa'),nm:esc(meName(R0)),ch:ch2('om','① '+R0.me),rn:esc(R0.name||'')}})
   +(M0.name?'<p class="sm">'+esc(M0.name)+' 차례는 원어민이 해요</p>':''),   /* 검수 v2: 01-03 · 01-04 「김 씨」 = 나 → 이번엔 원어민이 한다고 한 줄 */
   anim:null});   /* 12-21 검수 🟡2: 따라 2/2 무대가 이미 이 차림(왼쪽 상대 · 오른쪽 나) → 건너갈 것 없음 */
@@ -502,22 +502,22 @@ L.reg('role',{async run(stage,o){
   const asrUsed=asrOn()&&rows.some(r=>r.tries),ok=asrUsed?!!fr.asrFirst&&!fr.help:fr.spoke&&!fr.help,caught=asrUsed&&!ok&&fr.asr==='ok';
   const cs=ckSum(rows),ckW=CHK&&asrUsed&&!!cs;   /* 12-20 검수 🟡9: 말 알아듣기 판 = 큰 글은 첫 시도 기준 · 다시 해서 맞혔으면 작게 */
   const fx=ckW&&!ok?(cs.n===cs.m?'다시 해서 다 맞힘':fr.ck&&fr.ck.okAt?'다시 해서 맞힘':''):'';
-  const word=ckW?(ok?'통했다':'내일 한 번 더'):asrUsed?(ok?'통했다':caught?'다시 붙잡았다':'내일 한 번 더'):ok?(fr.cut?'기억해서 말했어요':'끝까지 말했어요'):fr.spoke?'들어 보고 말했어요':'내일 한 번 더';
+  const word=ckW?(ok?'통했다':'한 번 더 해 봐요'):asrUsed?(ok?'통했다':caught?'다시 붙잡았다':'한 번 더 해 봐요'):ok?'소리 냈어요':fr.spoke?'들어 봤어요':rows.some(r=>r.spoke)?'한 번 더 해 봐요':'녹음 없이 했어요';   /* 12-23 알아듣기 꺼짐 = 소리만 잡음 → 「말했어요」라 하지 않음 */
   const gap=fr.ck&&fr.ck.n.length?fr.ck.of-fr.ck.n[fr.ck.n.length-1]:0;   /* 12-21 검수 🟡8: 못 맞힌 날 = 사실만(성공 꼬리표 없음) · 마지막 녹음의 빈칸 수 */
-  const sub=!fr.spoke?'':word==='내일 한 번 더'?'기억해서 말해 봤어요'+(gap>0?' · 내일 '+gap+'곳 더':''):fr.help?'한 번 듣고, 일본어로 '+past(M0.act):fr.asr==='ok'?'글 없이, 일본어로 '+past(M0.act):'글 없이, 기억해서 '+past(M0.act);
+  const sub=!fr.spoke?'':word==='한 번 더 해 봐요'?'기억해서 소리 냈어요'+(gap>0?' · '+gap+'곳 남음':''):fr.help?'한 번 듣고, '+(fr.asr==='ok'?'일본어로 '+past(M0.act):'소리 냈어요'):fr.asr==='ok'?'글 없이, 일본어로 '+past(M0.act):'글 없이, 기억해서 소리 냈어요';
   dbg.ph='fin';await finale(ckW?ok:ok||caught,word,sub,fx);if(stage.aborted)return;
   // 돌려주는 값(§13 · g_sing 과 같은 칸)
   const reply=rows.filter(r=>r.line==='me'&&r.step!=='echo'),firstRows=reply.map(r=>({key:r.key,kind:'speak',ok:(asrUsed?r.asr==='ok':r.spoke)&&!r.help,firstTry:true,how:asrUsed?(r.asr==='ok'?'asr':'none'):r.spoke?'self?':'none',hint:r.step==='mean'?'mean':r.help?'heard':null,bar:P&&r.key===pk?0:r.n+1,spoke:mic?r.spoke:null,rt:null,heard:''}));
   const pickRec=(list,k,order)=>{for(const s of order){const m=list.filter(x=>x.key===k&&x.step===s).pop();if(m)return m}return null};
   const meRec=pickRec(myRecs,key,['free','mean','echo']),paRec=pickRec(askRecs,key,['mean','echo']),pastRec=P?pickRec(myRecs,pk,['free','mean']):null;
-  const myRec=[pastRec,meRec].filter(Boolean).map(m=>({key:m.key,bar:m.bar,hint:m.hint,ok:true,buf:m.buf}));
+  const myRec=[pastRec,meRec].filter(Boolean).map(m=>({key:m.key,bar:m.bar,hint:m.hint,ok:true,said:m.said,buf:m.buf}));
   const counts={echo:0,mean:0,free:0,help:0};for(const r of rows)if(r.spoke)counts[r.step==='free'&&r.help?'help':r.step]++;   /* 마디당 1(다시 말하기는 안 셈) · 지난 말 마디도 기억해서로 셈 · 들어 보기를 쓴 기억해서 = help */
   const firstN=firstRows.filter(f=>f.ok).length,secs=Math.round((now()-tStart)*10)/10;
   dbg.res={reps:heard+rows.filter(r=>r.spoke).length,heard,spoke:rows.filter(r=>r.spoke).length,secs,bars:rows.length};   /* 시험용: 들은 횟수 · 말한 마디 수 */
   return {ok,word,spokeOk:asrUsed?rows.some(r=>r.asr==='ok'):null,asked:true,first:firstRows,firstN,of:firstRows.length,caught:caught?1:0,retried:0,retry:[],passN:firstN,
    said:reply.filter(r=>r.spoke).length,askSaid:rows.some(r=>r.line==='pa'&&r.step==='mean'&&r.spoke)?1:0,askOf:1,
    ask:rows.filter(r=>r.line==='pa').map(r=>({key:r.key,type:r.step,said:r.spoke,how:r.asr==='ok'?'asr':'self?',ok:r.spoke,spoke:r.spoke,heard:''})),
-   askRec:paRec?[{key:paRec.key,bar:paRec.bar,hint:paRec.hint,buf:paRec.buf}]:[],myRec,myBuf:meRec?meRec.buf:null,myKey:meRec?key:null,
+   askRec:paRec?[{key:paRec.key,bar:paRec.bar,hint:paRec.hint,said:paRec.said,buf:paRec.buf}]:[],myRec,myBuf:meRec?meRec.buf:null,myKey:meRec?key:null,
    asr:asrUsed,mic:!!mic,voiced:mic?reply.filter(r=>r.spoke).length:null,rt:firstRows.map(()=>null),meWave:null,heard,taps:0,
    reps:heard+rows.filter(r=>r.spoke).length,secs,
    role:{bars:rows.map(r=>({n:r.n,step:r.step,line:r.line,key:r.key,spoke:r.spoke,tries:r.tries,asr:r.asr,ms:r.ms,quiet:r.quiet,cut:r.cut,nat:r.nat,my:r.my,ot:r.ot,help:r.help,skip:r.skip,ck:r.ck||null})),cards:cardMs,counts,past:pk||null,line:sub,chk:cs,fx},

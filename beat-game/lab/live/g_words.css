@@ -158,7 +158,6 @@
 .wdHold{position:relative;height:36px;padding:0 14px;border-radius:18px;font:700 14px/1 var(--ff);color:var(--txt);background:var(--sf2);box-shadow:inset 0 0 0 1.5px var(--line)}
 .wdHold::before{content:'';position:absolute;inset:-4px -2px}   /* 누를 자리 44 */
 .wdGoOn{width:min(100%,240px);height:56px;border-radius:28px;background:var(--me);color:var(--ink,#0b0b10);font:800 18px/1 var(--ff)}
-.wdTick{font-size:30px;font-weight:800;color:var(--me);vertical-align:-4px;margin-left:2px}   /* 검수 🟢7: ✓ 크게 */
 .wdLater{color:var(--sub);font-weight:700}
 .wdHint{color:#d8d8e0;font-weight:700}
 .wdRec .wdHint{margin-bottom:2px}
@@ -236,3 +235,4 @@
 .wdSay[data-fit="6"] .wdW{font-size:calc(var(--fW) - 12px)}
 .wdSay[data-fit="6"] .wdR{display:none}
 .wdSay[data-fit="6"] .wdK{font-size:18px}
+@media (max-height:700px){.wdOpts{gap:6px}.wdOpts button{height:44px;font-size:17px}.wdOpts+.wdNote{margin-top:6px;font-size:13px}.wdRec.hasHint .wdRl{display:none}.wdRec.hasHint .wdPair button{height:40px}}   /* 12-23 검수: 360×640 에서 띠 밑으로 들어가거나 아래가 잘리지 않게(「말해요」는 띠에도 있음) */

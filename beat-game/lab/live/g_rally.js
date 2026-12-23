@@ -175,6 +175,7 @@ LIVE.reg('rally',{async run(stage,o){
  // 12-21 사용자 「해당 문장만 딱 맞게 보여줘」: 상대 말 · 내 말 두 덩이를 만들어 두고 지금 칸의 것 하나만 보임(이름표 보라 = 상대 · 연두 = 나) · 덩어리별 일본어 + 뜻
  //  발음은 박 줄 아래 한 곳에만(덩어리 자리 · 재생 막대와 같은 줄이라 칠 때 눈이 거기 있음) · 말풍선 · 내 대답 문장 뜻 줄 · 흐린 다른 문장은 뺌
  // 뜻 글은 뼈대 한 곳에서(소개 · 보기 · 결과와 같은 글): 문장 뜻 = LIVE.ko · 덩어리 줄의 뜻 = LIVE.koChunks(덩어리 뜻을 이어 붙여 문장 뜻을 만들지 않음 · 한 덩어리 문장은 문장 뜻)
+ const bareJ=t=>String(t||'').replace(/[、。？?！!\s]/g,'');
  const koPa=LIVE.ko?LIVE.ko(o.key,'pa'):s.pa.ko,koMe=LIVE.ko?LIVE.ko(o.key,'me'):s.me.ko;
  const MT=(LIVE.tag&&LIVE.tag(o.key,'me'))||'내 대답';
  const XR=(LIVE.extra?(await LIVE.extra().catch(()=>({})))[o.key]:null)||{};   /* 12-22 쌓기 곡 주고받기 칸 이름표(덧자료 bcAsk · bcAns · 없으면 「나 · 물어요」 · 「나 · 대답해요」 · 시편 = 앞 줄 · 뒷 줄) */   /* 12-20 역할 놀이 검수 🟡2: 내 쪽 이름표 = 역할 칸(대답해요 → 내 대답 · 물어봐요 → 내가 묻는 말 · 그 밖 → 내 말) */
@@ -222,7 +223,7 @@ LIVE.reg('rally',{async run(stage,o){
  // 12-19 검수 Y2: 그 문장 첫날(LIVE.firstDay)만 곡 앞에 한 장 — 그림 셋(① 듣고 → ② 소리 내어 따라 말하며 → ③ 막대가 점에 닿을 때 톡) · 「시작」을 눌러야 넘어감(저절로 안 넘어감) · 12-19 재검수 N4 · N5: 보일지는 core 가 정함(o.how · 학습자가 처음 두 번 · ?how=0 끔 · ?how=1 늘) — 이때 core 는 간지 · 시작 신호를 건너뜀(이 「시작」 하나)
  {if(o.how){setState(null,'','');
   const hw=document.createElement('div'),bcRun=!!(await bcKey(o.key))&&!['d','flow'].includes(Q.get('ui'));hw.className='ryHow';   /* 12-22 ① bc 판(장애물 넘기) = 한 줄 */
-  hw.innerHTML=bcRun?'<p class="ryHow1">공이 장애물에 닿을 때 톡</p><button type="button" class="btnMain">시작</button>':'<ol><li><b>1</b><i class="hEar">'+ICO.ear+'</i><span>듣고</span></li><li class="ar"></li><li><b>2</b><i class="hSay">'+ICO.say+'</i><span>소리 내어 따라 말하며</span></li><li class="ar"></li><li><b>3</b><i class="hBar"><u></u><s></s></i><span>막대가 점에 닿을 때 톡</span></li></ol><button type="button" class="btnMain">시작</button>';
+  hw.innerHTML=bcRun?'<p class="ryHow1">'+(LIVE._dbg.first?'아까처럼 박에 맞춰 톡<br>이번엔 장애물을 넘어요':'공이 장애물 앞에 오면 톡')+'</p><button type="button" class="btnMain">시작</button>':'<ol><li><b>1</b><i class="hEar">'+ICO.ear+'</i><span>듣고</span></li><li class="ar"></li><li><b>2</b><i class="hSay">'+ICO.say+'</i><span>소리 내어 따라 말하며</span></li><li class="ar"></li><li><b>3</b><i class="hBar"><u></u><s></s></i><span>막대가 점에 닿을 때 톡</span></li></ol><button type="button" class="btnMain">시작</button>';
   root.append(hw);const go=hw.lastChild;try{go.focus({preventScroll:true})}catch(x){}
   const ok=await Promise.race([new Promise(r=>{go.onclick=()=>r(true)}),stage.wait(1e6).then(()=>false)]);hw.remove();
   if(!ok||stage.aborted)return;setState('listen','듣기','소리를 불러와요')}}
@@ -356,7 +357,8 @@ LIVE.reg('rally',{async run(stage,o){
    const mk=[];
    for(const g of segs){const w=sideOf(g);if(!w||g.who==='in'||g.who==='end')continue;
     const sb=g.bcU?g:P.bc&&g.kind==='tut'?P.bars.find(b=>b.kind==='hit'&&b.who===g.w):null,u=sb&&sb.bcU||U2[w],el=document.createElement('div');   /* bc: 그 칸에 소리 나는 덩어리만(따라 쳐 보기 = 그쪽 첫 칸) */
-    const kw=u===U2[w]?KC[w]:u.ck.map((k,i)=>{if(sb.bcK&&sb.bcK[i])return sb.bcK[i];for(const x of [U.A,U.B]){const j=x&&x.ck?x.ck.findIndex(c=>c[0]===k[0]):-1;if(j>=0&&Array.isArray(x.ko)&&x.ko[j])return x.ko[j]}return ''});   /* 덩어리 뜻 = 곡 자료(bc_all ko) · 없으면 rally_ui ko(같은 덩어리 글) */
+    const kw=u===U2[w]?KC[w]:u.ck.map((k,i)=>{for(const v of ['pa','me']){const ci=s[v].chunks.findIndex(c=>bareJ(c.jp)===bareJ(k[0]));if(ci>=0)return LIVE.koChunks(o.key,v)[ci]}   /* 12-23 같은 덩어리면 다른 화면과 같은 뜻(LIVE.koChunks) 먼저 */
+     if(sb.bcK&&sb.bcK[i])return sb.bcK[i];for(const x of [U.A,U.B]){const j=x&&x.ck?x.ck.findIndex(c=>c[0]===k[0]):-1;if(j>=0&&Array.isArray(x.ko)&&x.ko[j])return x.ko[j]}return ''});   /* 덩어리 뜻 = 곡 자료(bc_all ko) · 없으면 rally_ui ko(같은 덩어리 글) */
     el.className='rdS '+w+(g.notes&&g.notes.length?' H':'')+(g.hide?' hide':'');
     el.innerHTML=u.ck.map((c,i)=>'<div class="rdCk"><span class="rdJ" lang="ja">'+[...c[0]].map(ch=>'<span class="rdG">'+esc(ch)+'</span>').join('')+'</span>'+(per?'<span class="rdK">'+esc(kw[i]||'')+'</span>':'')+'</div>').join('');
     tape.append(el);mk.push({g,w,u,el,ks:[...el.children]})}
@@ -407,6 +409,7 @@ LIVE.reg('rally',{async run(stage,o){
   function pickLabel(now,g,nx,W0){
    if(g.who==='in'||g.kind==='tut'&&phase!=='tut')return nx&&nx.who!=='end'&&nx.who!=='in'&&nx.kind!=='tut'&&(nx.kind==='listen'?now>=nx.a-.3:inView(nx,now,W0))?[lab(nx),nx]:[INL,null];
    if(g.demo)return [['dm','보세요 · 이렇게 넘어요','pa'],g];   /* 27차 시범 마디 */
+   if(g.kind==='tut'&&BC&&R.tutWait)return [['tn'+g.w,'지금 톡! 화면 어디든',g.w],g];   /* 12-23 검수: 공이 서서 기다리는 동안 */
    if(g.kind==='tut'&&BC)return [['tf'+g.w,'따라 쳐 보기 · 장애물 앞에서 톡',g.w],g];   /* 12-22 ④ bc: 따라 쳐 보기 띠 글은 한 줄 고정(색만 그 마디 사람) */
    if(g.kind==='tut'){const t1=segs.find(x=>x.kind==='tut'&&!x.demo)||segs[0];if(!tapsAll&&now>=t1.a+2*BAR)return [['tz','따라 쳐 보기 · 화면 아무 데나 톡',g.w],g];
     const q=LP.find(q=>q.t>=now-.05);if(!q||W0*ANC+q.x-(now-t0)*SPD>W0-24&&q.t-now>2*B+.15)return [['tw','따라 쳐 보기 · 곧 시작',g.w],g];return [lab(g),g]}   /* 26차: 안내 뒤 첫 원까지 2박 넘게 */
@@ -596,8 +599,8 @@ LIVE.reg('rally',{async run(stage,o){
   view=seg.kind==='listen'?'listen':'hit';const tut=seg.kind==='tut';
   root.dataset.view=view;root.dataset.who=seg.who;root.dataset.tw=seg.w||'';root.classList.toggle('hide',!!seg.hide);
   const fin=seg.who==='end',tl=fin||A?tally():null,low=fin&&tl.got<P.taps/2;
-  root.classList.toggle('fin',pil&&fin);if(pil&&fin)endEl.textContent='익히기 끝 · '+tl.got+'번 쳤어요';   /* 단계 이름(박에 맞춰 익히기)은 위 줄에 있으니 「익히기 끝」만 · 전체 이름은 375 에서 넘침(390px) */
-  if(A)return A.show(seg,fin,fin&&P.bc?segs.filter(g=>g.bc&&g.who==='me'&&g.notes.some(clean)).length+'번 말했어요 · '+tl.got+'번 쳤어요':pil?'익히기 끝 · '+tl.got+'번 쳤어요':!low?'잘했어요':tl.got?'박이 아직 낯설어요':'이번엔 듣기만 했어요');
+  root.classList.toggle('fin',pil&&fin);if(pil&&fin)endEl.textContent=tl.got?'익히기 끝 · '+tl.got+'번 쳤어요':'익히기 끝';   /* 단계 이름(박에 맞춰 익히기)은 위 줄에 있으니 「익히기 끝」만 · 전체 이름은 375 에서 넘침(390px) */
+  if(A)return A.show(seg,fin,low&&plays<2?(tl.got?'박에 맞춰 '+tl.got+'번':'이번엔 듣기만 했어요'):pil||P.bc?'익히기 끝 · '+(tl.got?'박에 맞춰 '+tl.got+'번':'다음엔 박에 맞춰 톡'):!low?'잘했어요':tl.got?'박이 아직 낯설어요':'이번엔 듣기만 했어요');
   if(pil)return showPil(seg,tut,fin);
   guide.textContent=tut?'막대가 점에 닿을 때 화면 어디든 톡 · 점수는 안 매겨요':'';   /* 치는 칸은 띠가 · 듣는 칸은 예고 줄이 같은 말을 함(12-21 같은 말 두 번 뺌) */
   if(view==='hit')setState('tap',tut?'톡':seg.who==='pa'?'상대 말 따라 · 톡':MT+' · 톡',tut?tutSub(seg):seg.hide?'글 없이':'');   /* 12-19 검수 Y1: 띠 글 하나로 누구 말인지 · 오른쪽 작은 글은 판정 한 줄 자리 */

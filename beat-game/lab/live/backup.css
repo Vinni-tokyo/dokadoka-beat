@@ -1,0 +1,9 @@
+/* 기록 되살리기 확인 창(backup.js) */
+.bkup{position:absolute;inset:0;z-index:30;background:#0b0b10cc;display:flex;align-items:flex-end;padding:0 16px 28px}
+.bkup .qBox{min-width:0}
+.bkup .qBox>span{font-size:15px;line-height:1.45;word-break:keep-all}
+.bkRow{display:flex;flex-direction:column;gap:2px;margin-top:6px;padding:12px 14px;border-radius:14px;background:var(--sf2)}
+.bkRow small{font-size:13px;color:var(--sub)}
+.bkRow b{font-size:18px;font-weight:800;line-height:1.35;word-break:keep-all}
+.bkRow.to{box-shadow:inset 0 0 0 2px var(--me)}
+.hFLinks button{flex:1 0 auto;padding:0;font-size:14px;white-space:nowrap}   /* 세 줄글을 한 줄에: 높이를 늘리면 작은 폰에서 위 제목이 잘림 */

@@ -24,7 +24,7 @@
 const E=LIVE.esc,Q=new URLSearchParams(location.search);
 const css=new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href='result.css';l.onload=l.onerror=r;document.head.append(l);setTimeout(r,1500)});
 const KINDS=['listen','speak','read','write'],KO=['듣기','말하기','읽기','쓰기'],MK=['○','◐','●'];
-const SEAL={heard:'알아<br>들음',said:'말함',mine:'내 말'};   /* 12-22 R17: 「들림」 → 「알아들음」(저장 칸 이름은 그대로) */
+const SEAL={heard:'알아<br>들음',said:'말함',mine:'내 말'},SL=(m,k)=>m==='said'&&!(LIVE.saidName&&LIVE.saidName(k)==='말함')?'소리<br>냄':SEAL[m];   /* 12-22 R17: 「들림」 → 「알아들음」(저장 칸 이름은 그대로) */
 const BEAT=.533;
 const koOf=(k,who,fb)=>{try{const t=k&&LIVE.ko&&LIVE.ko(k,who);if(typeof t==='string'&&t)return t}catch(e){}return fb};   /* 뜻 글 한 곳(뼈대 LIVE.ko · 없으면 옛 값) */
 const gv=(sum,k)=>sum[k]!==undefined?sum[k]:sum.singRes&&sum.singRes[k]!==undefined?sum.singRes[k]:undefined;
@@ -74,12 +74,12 @@ function view(sum,ans){
   if(sum.taps)sm.push('받아 친 수 '+fr({n:sum.taps,of:sum.tapsOf??20}));
   if(!V.big.of&&sum.base&&sum.base.of>=3)sm.push('처음엔 '+fr(sum.base));
   if(V.big.of)sm.push('오늘 익힌 문장 <b>'+(sum.kept||0)+'</b>');
-  V.grab=sum.regrab?'내일 한 번 더 볼 말 '+sum.regrab:''}   /* 판 안 글(「이 말이었어요 · 내일 한 번 더」)과 같은 말로 */
+  V.grab=sum.regrab?'처음에 놓친 말 '+sum.regrab:''}   /* 12-23 「내일」 약속 뺌(늘 다시 나오지는 않음) */
  else{
   const f=sum.sing||sum.first||{n:0,of:0},th=sum.through||(f.of&&f.n*4<f.of*3?(sum.regrab?'regrab':'tomorrow'):'ok');
-  V.word={ok:'통했다',regrab:'다시 붙잡았다',tomorrow:'내일 한 번 더'}[th];V.big=f;
+  V.word={ok:'통했다',regrab:'다시 붙잡았다',tomorrow:'한 번 더 해 봐요'}[th];V.big=f;
   const add=sum.saidAdd??(ans==='yes'?1:0);
-  sm.push('말한 문장 <b>+'+add+'</b>'+(sum.saidAll!=null?' (모두 '+sum.saidAll+')':''));
+  sm.push('소리 낸 말 '+(add?'<b>+'+add+'</b>'+(sum.saidAll!=null?' (모두 '+sum.saidAll+')':''):'모두 <b>'+(sum.saidAll||0)+'</b>'));
   V.grab=sum.regrab?'다시 붙잡은 마디 '+sum.regrab:''}
  // core 가 큰 숫자 · 작은 숫자를 정해 주면 그대로 따름
  if(sum.big){const b=sum.big;if(quiet)V.big={n:b.n||0,of:b.of||0,lab:LAB(b.label)};else{V.word=b.label;V.big={n:b.n||0,of:b.of||0}}
@@ -90,7 +90,7 @@ function view(sum,ans){
  // 「통했다」 여부는 판(g_sing)이 돌려준 ok 그대로(판 끝 글과 결과가 어긋나지 않게)
  if(!quiet){const gok=sum.singRes&&typeof sum.singRes.ok==='boolean'?sum.singRes.ok:null;
   const gw=sum.singRes&&sum.singRes.word;   /* 판 끝에 실제로 나온 글(있으면 그 글 그대로) */
-  if(gok!==null)V.word=typeof gw==='string'&&gw&&(gw==='통했다')===gok?gw:gok?'통했다':(sum.singRes.caught??sum.regrab)?'다시 붙잡았다':'내일 한 번 더';   /* g_sing 판 끝 글과 같은 식 */
+  if(gok!==null)V.word=typeof gw==='string'&&gw&&(gw==='통했다')===gok?gw:gok?'통했다':(sum.singRes.caught??sum.regrab)?'다시 붙잡았다':'한 번 더 해 봐요';   /* g_sing 판 끝 글과 같은 식 */
   V.ok=V.word==='통했다';V.spokeOk=gv(sum,'spokeOk')!==false}
  V.redo=gv(sum,'redo')===true;V.along=+gv(sum,'sayAlong')||0;V.myBuf=!quiet&&gv(sum,'myBuf')&&gv(sum,'myBuf').getChannelData?gv(sum,'myBuf'):null;
  /* 카드에 뜬 문장의 녹음만 틀기: myRec 이 있으면 그 가운데 오늘 문장 것(도움 없는 마디 > 통과 > 뒤 마디). 2일차 첫 마디는 어제 문장이라 myBuf 가 다른 문장일 수 있음 */
@@ -204,21 +204,20 @@ LIVE.reg('result',{async run(card,sum0){
    +'<div class="hxW"><canvas id="rxW1"></canvas>'+(V&&V.me?'<div class="mw"><span class="who">나</span><canvas id="rxW2"></canvas></div>':'')+'</div>'
    +(my?'<div class="hxCmp"><button type="button" class="cb nat" data-say="'+E(me.audio)+'">원어민 '+PLAY+'</button><button type="button" class="cb my" data-my="1">내 목소리 '+PLAY+'</button></div><p class="hxPriv">녹음은 이 폰 안에만 남아요 · 내 책에서 다시 들어요</p>':'')
    +(o.ask?'':'<div class="hxCh">'+me.chunks.map(c=>'<div><b class="jp" lang="ja">'+E(c.jp)+'</b><i>=</i><span>'+E(c.ko)+'</span>'+(c.note?'<small>'+E(c.note)+'</small>':'')+'</div>').join('')+(use?'<p class="use">'+E(use)+'</p>':'')+'</div>')
-   +'</div>'+(o.seal?'<i class="ink"></i><div class="rxSeal big '+o.seal+'">'+SEAL[o.seal]+'</div>':'')+'</div>'}
+   +'</div>'+(o.seal?'<i class="ink"></i><div class="rxSeal big '+o.seal+'">'+SL(o.seal,s.key)+'</div>':'')+'</div>'}
  /* 12-19 S9 역할 놀이 판(R2~R5): 줄마다 같은 꼴 [역할 · 한 일] 일본어 · 뜻 · [원어민 ▶][내 소리 ▶] · 물결 없음 · 녹음이 없는 줄은 「내 소리 ▶」 뺌 */
  /* 12-20 역할 놀이 검수 🟡2: 이름표 = 역할 칸 기준(core LIVE.tag · 칸 없으면 원래 글) */
  const TG=(k,w,d)=>(LIVE.tag&&LIVE.tag(k,w))||d;
  function roleHero(s,V,o){const x=EXR[s.key]||{},pa={name:x.youRole||((LIVE.STORY||{}).who||{})[s.key]||(s.role&&s.role!=='상대'?s.role:'')||'상대',act:x.youAct||'말해요'},me={name:x.meRole||'',act:x.meAct||'대답해요'};
   const jong=w=>{const c=String(w||'').slice(-1).charCodeAt(0);return c>=0xAC00&&c<=0xD7A3?(c-0xAC00)%28:0},ro=w=>w+(jong(w)&&jong(w)!==8?'으로':'로'),past=v=>String(v==='물어요'?'물어봐요':v).replace(/봐요$/,'봤어요').replace(/해요$/,'했어요');
-  const fail=V.word==='내일 한 번 더';   /* 12-21 검수 🟡8: 못 맞힌 날 = 사실만(「말해 봤어요」 · 성공 꼬리표 없음) */
-  const how=(r,a,mine)=>!r?'':fail?(r.hint==='text'?'따라 말해 봤어요':r.hint==='heard'?'들어 보고 말해 봤어요':r.hint==='mean'?(mine?'뜻 보고 말해 봤어요':ro(a.name)+' 말해 봤어요'):(mine?'기억해서 말해 봤어요':ro(a.name)+' 말해 봤어요')):r.hint==='text'?'따라 말했어요':r.hint==='heard'?'들어 보고 '+past(a.act):r.hint==='mean'?(mine?'뜻 보고 '+past(a.act):'내가 '+ro(a.name)+' '+past(a.act)):(mine?'기억해서 '+past(a.act):'내가 '+ro(a.name)+' '+past(a.act));
+  const how=(r,a,mine)=>!r?'':!r.said?(r.hint==='text'?'따라':r.hint==='heard'?'들어 보고':!mine?'내가 '+ro(a.name):r.hint==='mean'?'뜻 보고':'기억해서')+' 소리 냈어요':r.hint==='text'?'따라 말했어요':r.hint==='heard'?'들어 보고 '+past(a.act):r.hint==='mean'?(mine?'뜻 보고 '+past(a.act):'내가 '+ro(a.name)+' '+past(a.act)):(mine?'기억해서 '+past(a.act):'내가 '+ro(a.name)+' '+past(a.act));
   const row=(w,who,buf,my)=>'<div class="rxRw '+w+'"><div class="who">'+E(who)+'</div><b class="jp" lang="ja">'+jpSpans(s[w])+'</b><strong>'+E(koOf(s.key,w,s[w].ko))+'</strong>'
    +'<div class="hxCmp"><button type="button" class="cb nat" data-say="'+E(s[w].audio)+'">원어민 '+PLAY+'</button>'+(buf?'<button type="button" class="cb my" data-my="'+my+'">내 소리 '+PLAY+'</button>':'')+'</div></div>';
   return '<div class="hxWrap'+(o.seal?(o.still?' still':' wait'):'')+'"><div class="card hx rxRole">'
    +row('pa',[pa.name,how(V.paRec,pa,false)].filter(Boolean).join(' · '),V.askBuf,'ask')+'<i class="rxDiv"></i>'
    +row('me',['나'+(me.name?' · '+me.name:''),how(V.meRec,me,true)].filter(Boolean).join(' · '),V.myBuf,'1')
    +(V.askBuf||V.myBuf?'<p class="hxPriv">녹음은 이 폰 안에만 남아요 · 내 책에서 다시 들어요</p>':'')
-   +'</div>'+(o.seal?'<i class="ink"></i><div class="rxSeal big '+o.seal+'">'+SEAL[o.seal]+'</div>':'')+'</div>'}
+   +'</div>'+(o.seal?'<i class="ink"></i><div class="rxSeal big '+o.seal+'">'+SL(o.seal,s.key)+'</div>':'')+'</div>'}
  function heroWire(s,V){
   const c1=body.querySelector('#rxW1'),c2=body.querySelector('#rxW2');if(!c1)return;
   w1=card.Wave(c1);idle=null;card.load(s.me.audio).then(b=>{idle=trim(b);if(!dead&&!playing)w1.native(idle)}).catch(()=>{});
@@ -255,21 +254,21 @@ LIVE.reg('result',{async run(card,sum0){
   const okV=!quiet&&(V.role?!!(sm.singRes&&sm.singRes.ok):V.word==='통했다');   /* S9 역할 놀이: 판이 준 ok(알아듣기 꺼짐 판은 「통했다」 글이 없음) */
   /* 실제 한 일 그대로: 인식이 맞다 함 = 듣고 소리 내어 대답 · 스스로 확인 = 말한 뒤 뜻 셋 중 고름. 인식이 한 번도 안 맞았으면(spokeOk false) 글 없음 */
   const claim=V.role?(V.role.line||''):!okV||V.spokeOk===false?'':sm.asr?'상대 말만 듣고 소리 내어 대답했어요':ans==='yes'?(V.p3?'상대 말을 듣고 소리 내어 대답했어요':'상대 말을 듣고 말한 뒤, 뜻을 셋 중에서 골랐어요'):'';   /* 3장 입 판은 고르기가 없음(재검수 12-19 #1) */
-  /* 3장 입 판(재검수 12-19 #2): 고르기가 없어 「첫 번에 n/4」 대신 「말한 마디 n」(0 이면 뺌) */
+  /* 3장 입 판(재검수 12-19 #2): 고르기가 없어 「첫 번에 n/4」 대신 「소리 낸 마디 n」(0 이면 뺌) */
   const said3=!quiet&&V.p3?+((sum.singRes||{}).said)||0:0;
-  const l1=((quiet?(V.soft&&!V.big.n?'':V.big.lab+' '+num):V.p3?[okV?'':E(V.word),said3?'말한 마디 <b>'+said3+'</b>':''].filter(Boolean).join(' · '):(num?(okV?'':E(V.word)+' · ')+'첫 번에 '+num:E(V.word)))+(V.along?' · 같이 친 마디 <b>'+V.along+'</b>':'')+(quiet&&+gv(sum,'miss')>0?' · 틀린 물음 <b>'+(+gv(sum,'miss'))+'</b>':'')+(V.askSaid?' · 소리 내어 물어본 마디 <b>'+V.askSaid+'</b>':'')).replace(/^ · /,'');
+  const l1=((quiet?(V.soft&&!V.big.n?'':V.big.lab+' '+num):V.p3?[okV?'':E(V.word),said3?'소리 낸 마디 <b>'+said3+'</b>':''].filter(Boolean).join(' · '):(num?(okV?'':E(V.word)+' · ')+'첫 번에 '+num:E(V.word)))+(V.along?' · 같이 친 마디 <b>'+V.along+'</b>':'')+(quiet&&+gv(sum,'miss')>0?' · 틀린 물음 <b>'+(+gv(sum,'miss'))+'</b>':'')+(V.askSaid?' · 소리 내어 물어본 마디 <b>'+V.askSaid+'</b>':'')).replace(/^ · /,'');
   const tn=!today&&(V.rest.find(x=>x.key===k0)||{}).note;
   const scEnd=V.scene.of&&V.scene.done>=V.scene.of&&sm.dayType!=='restart'&&!V.redo?V.scene.name+' '+V.scene.of+'문장 끝':'';
   const l2=[V.newDeep?'할 수 있는 말 +'+V.got.filter(x=>x.mark==='mine').length:(tn||V.grab||V.note||''),scEnd].filter(Boolean).join(' · ');
   const rc=V.role&&V.role.counts,rcN=rc?rc.echo+rc.mean+rc.free+(rc.help||0):0;
-  const rec=V.role?'<div class="card rec"><div class="rt"><strong>'+(okV?'':E(V.word)+' · ')+'소리 내어 말한 문장 <b>'+rcN+'번</b></strong><span class="rxRc">'+[['따라',rc.echo],['뜻 보고',rc.mean],['기억해서',rc.free]].concat(rc.help?[['들어 보고',rc.help]]:[]).map(([t,n])=>'<i>'+t+' <b>'+n+'</b></i>').join('')+'</span>'+(l2?'<span>'+E(LAB(l2))+'</span>':'')+'</div><button type="button" class="more" data-act="open">기록 보기 ▾</button></div>'
+  const rec=V.role?'<div class="card rec"><div class="rt"><strong>'+[okV?'':E(V.word),rcN?'소리 낸 문장 <b>'+rcN+'번</b>':''].filter(Boolean).join(' · ')+'</strong><span class="rxRc">'+[['따라',rc.echo],['뜻 보고',rc.mean],['기억해서',rc.free],['들어 보고',rc.help]].filter(x=>x[1]).map(([t,n])=>'<i>'+t+' <b>'+n+'</b></i>').join('')+'</span>'+(l2?'<span>'+E(LAB(l2))+'</span>':'')+'</div><button type="button" class="more" data-act="open">기록 보기 ▾</button></div>'
    :'<div class="card rec"><div class="rt"><strong>'+l1+'</strong>'+(l2?'<span>'+E(LAB(l2))+'</span>':'')+'</div><button type="button" class="more" data-act="open">기록 보기 ▾</button></div>';
   const thru=claim?'<div class="thru"><span>'+E(claim)+'</span></div>':'';   /* 설명 글만(「통했다」는 판 끝에서 이미 크게 봄) */
   // 펼친 기록(작은 숫자 · 도장 목록 · 네 스킬 칸 · 노선)
   let st='';
-  V.got.forEach((x,i)=>{st+='<div class="rxSt'+(i?' sub':'')+'"><div class="rxSeal '+x.mark+'">'+SEAL[x.mark]+'</div><div class="tx"><b class="jp" lang="ja">'+E(x.jp)+'</b><span>'+E(x.ko)+'</span></div></div>'});
+  V.got.forEach((x,i)=>{st+='<div class="rxSt'+(i?' sub':'')+'"><div class="rxSeal '+x.mark+'">'+SL(x.mark,x.key)+'</div><div class="tx"><b class="jp" lang="ja">'+E(x.jp)+'</b><span>'+E(x.ko)+'</span></div></div>'});
   V.rest.forEach(x=>{
-   if(x.mark)st+='<div class="rxSt'+(V.got.length?' sub':'')+'"><div class="rxSeal '+x.mark+'">'+SEAL[x.mark]+'</div><div class="tx"><b class="jp" lang="ja">'+E(x.jp)+'</b><span>'+E(x.ko)+'</span></div></div>';   /* 이미 받은 도장(진한 「내 말」)은 도장 그대로 */
+   if(x.mark)st+='<div class="rxSt'+(V.got.length?' sub':'')+'"><div class="rxSeal '+x.mark+'">'+SL(x.mark,x.key)+'</div><div class="tx"><b class="jp" lang="ja">'+E(x.jp)+'</b><span>'+E(x.ko)+'</span></div></div>';   /* 이미 받은 도장(진한 「내 말」)은 도장 그대로 */
    else if(x.dots!=null&&!x.note)st+='<div class="rxPast"><b class="jp" lang="ja">'+E(x.jp)+'</b><span class="pd">'+[0,1].map(i=>'<i class="'+(i<x.dots?'f':'')+'"></i>').join('')+'</span><span class="pn">'+(x.dots>=2?'말하기 한 번이면 진한 도장':'뜻 확인 '+x.dots+'/2')+'</span></div>';
    else st+='<div class="rxSt'+(V.got.length?' sub':'')+'"><div class="rxSeal none">·</div><div class="tx"><b class="jp" lang="ja">'+E(x.jp)+'</b><span>'+E(x.note||x.ko)+'</span></div></div>'});
   const off=i=>i>1;
@@ -277,7 +276,7 @@ LIVE.reg('result',{async run(card,sum0){
   for(const r of V.grid)grid+='<div class="gr"><span>'+r.n+'</span>'+r.v.map((v,i)=>'<i class="c'+(off(i)?' off':'')+(r.chg.includes(KINDS[i])?' chg':'')+'">'+mark(v)+'</i>').join('')+'</div>';
   const sc=V.scene,route='<i class="stn now"></i><b>'+E(sc.name)+'</b>'+(sc.of?'<em>'+sc.done+'/'+sc.of+'</em>':'')+'<u style="--p:'+(sc.of?Math.round(sc.done/sc.of*100):0)+'%"></u><i class="stn"></i><span>'+(sc.next?E(sc.next):'마지막 역')+'</span>';
   const sheet='<div class="rxSheet"><div class="shTop"><b>오늘 기록</b><button type="button" class="more" data-act="close">접기 ▴</button></div>'
-   +'<div class="shBig">'+(V.above?'<span>할 수 있는 말 <b>'+V.can+'</b></span>':'')+'<span>'+(quiet?(V.soft&&!V.big.n?'':V.big.lab+' <b>'+V.big.n+(V.big.of?'/'+V.big.of:'')+'</b>'):V.word+(V.p3?(said3?' · 말한 마디 <b>'+said3+'</b>':''):V.big.of?' · 첫 번에 <b>'+V.big.n+'/'+V.big.of+'</b>':''))+'</span></div>'
+   +'<div class="shBig">'+(V.above?'<span>할 수 있는 말 <b>'+V.can+'</b></span>':'')+'<span>'+(quiet?(V.soft&&!V.big.n?'':V.big.lab+' <b>'+V.big.n+(V.big.of?'/'+V.big.of:'')+'</b>'):V.word+(V.p3?(said3?' · 소리 낸 마디 <b>'+said3+'</b>':''):V.big.of?' · 첫 번에 <b>'+V.big.n+'/'+V.big.of+'</b>':''))+'</span></div>'
    +(s?'<div class="card rxChs">'+[['pa',TG(s.key,'pa','묻는 말')],['me',TG(s.key,'me','내 대답')]].map(([w,tag])=>'<div class="rxChR '+w+'"><span class="rxChT">'+E(tag)+'</span><div class="rxChC">'+s[w].chunks.map(c=>'<button type="button" class="rxC" data-say="'+E(c.audio)+'"><b class="jp" lang="ja">'+E(c.jp)+'</b><small>'+E(c.sound||'')+'</small><i>'+E(c.ko)+'</i></button>').join('')+'</div></div>').join('')+'</div>':'')   /* 덩어리 상자 두 줄(12-18 · 소개 화면과 같은 꼴 · 펼침 안) */
    +(V.small?'<div class="rxSmall">'+V.small+'</div>':'')+(V.grab?'<div class="rxGrab">'+V.grab+'</div>':'')+(V.note?'<div class="rxGrab">'+E(V.note)+'</div>':'')
    +(st?'<div class="card rxStamps">'+st+'</div>':'')+'<div class="card rxGrid">'+grid+'</div>'+(pat?'<div class="rxPat"><i>문형</i><b>'+E(pat.name)+'</b>'+(pat.ko?'<span>'+E(pat.ko)+'</span>':'')+'</div>':'')+'<div class="card rxRoute">'+route+'</div>'

@@ -151,7 +151,7 @@ const KN=['','한','두','세','네','다섯','여섯'],jongOf=w=>{const c=Strin
 function guVerdict(c,o,gi){o=o||{};const k=o.k||1;
  if(o.quiet||(c&&!c.all&&o.sound===false))return {cls:'none',t:'소리가 안 들렸어요',s:'마이크 가까이에서 다시',plain:true};
  if(c.all)return {cls:'ok',t:'다 말했어요',s:k>=2?k+'번 만에 붙잡았어요':'',seal:k>=2};
- if((o.fails||0)>=3)return {cls:'okay',t:'괜찮아요 · 다음에 또 나와요',s:'',give:true};
+ if((o.fails||0)>=3)return {cls:'okay',t:'괜찮아요 · 다음으로 가요',s:'',give:true};
  const miss=c.marks.filter(m=>m!=='y').length,half=c.marks.some(m=>m==='h'||m==='t');
  if(!c.n&&!half)return {cls:'none',t:'소리는 들렸는데 문장과 달라요',s:o.other?'방금 건 '+o.other+' 말 같아요':'원어민 소리를 먼저 들어 봐요',flash:true};
  if(!c.marks.includes('n')&&c.marks.includes('t')&&gi){const g=gi.gus[c.marks.indexOf('t')],w=g.kOk?g.kh:g.ko;return {cls:'part',t:'거의 다 왔어요',s:'『'+w+'』'+(jongOf(w)?'이':'가')+' 다르게 들렸어요'}}

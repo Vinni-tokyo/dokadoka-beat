@@ -40,7 +40,7 @@ function chap(c,head){enter(c);const p=pg(c),st=stepOf(c),d=P.d[L.today()]||{hea
  const lf=left(c),td=todo(c);
  $('acBody').innerHTML=(head||st==='done'?'<p class="acHd">'+(head||'다 했어요')+'</p>':'')
   +row('v1',p.v1===1)+row('learn',!lf.length,c.s.map(s=>'<small data-k="'+s.k+'" class="'+(p.s[s.k]?'on':'')+'">'+(p.s[s.k]?'✓ <b class="jp" lang="ja">'+esc(s.jp)+'</b> ':'')+esc(s.ko)+'</small>').join(''))+row('v2',p.v2===1)+row('try',!td.length)
-  +(st==='done'||head?'<p class="acRep">오늘 반복 <b>'+(d.hear+d.say)+'</b>번 <small>들은 말 '+d.hear+' · 말한 말 '+d.say+'</small></p>':'');
+  +(st==='done'||head?'<p class="acRep">오늘 반복 <b>'+(d.hear+d.say)+'</b>번 <small>들은 말 '+d.hear+' · 따라 한 말 '+d.say+'</small></p>':'');
  const nx=CHS()[CHS().indexOf(c)+1]||null;
  $('acGo').innerHTML=st==='v1'?'▶ 광고 그냥 보기 <small>'+c.sec+'초</small>':st==='learn'?(lf.length===c.s.length?'말 배우기':'다음 말 배우기')+' <small>'+mins(secOf(lf[0]))+'</small>':st==='v2'?'▶ 광고 다시 보기 <small>'+c.sec+'초</small>':st==='try'?'내가 해 보기 <small>말 '+td.length+'개</small>':nx?'다음 광고 · '+esc(nx.t)+' ›':'광고 목록 ›';
  $('acGo').onclick=()=>st==='done'?(nx?(begun(nx)?chap(nx):video(nx,1)):toList()):go(c,st);
@@ -54,7 +54,7 @@ async function learn(c,s){const k=s.k,again=!!pg(c).s[k],pilot={words:true,calm:
  const o=x=>Object.assign({key:k,item:L.item(k),sent:L.sent(k),prev:[],day:1,pilot,single:true},x),m=i=>({scene:c.t,i,n:3,names:NM});
  let r=await mod('cut',o({mode:'cut',words:'words'}),m(0));if(!r)return chap(c);
  r=await mod('words',o({mode:'words'}),m(1));if(!r)return chap(c);
- {const w=r.words||{},a=w.rec||{},b=w.say||{};cnt({hear:r.reps,say:(a.n||0)+(b.n||0)})}
+ {const w=r.words||{},a=w.rec||{},b=w.say||{};cnt({hear:r.reps,say:(a.n||0)-(a.quiet||0)+(b.n||0)-(b.quiet||0)})}
  const how=P.how<2;if(how){P.how++;save()}else await L._ad.cue(NM[2]);
  r=await mod('rally',o({mode:'practice',how}),m(2));if(!r)return chap(c);
  const n=Math.max(0,(r.sayAlong||0)-(r.sayPa||0));cnt({hear:r.reps,say:n,tap:r.taps});

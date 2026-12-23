@@ -32,13 +32,13 @@
      · 모아 보기 = 「N개 다 말했어요 ✓」 + 줄마다 ▶ 하나(원어민 → 내 소리) · 「못 한 것만 한 번 더」 · 「뜻 맞히기 ›」 · 처음 한 번 안내 셋(once1) · 녹음 중 마이크 테두리만 */
 (function(){'use strict';
 const L=window.LIVE,esc=L.esc,here=((document.currentScript&&document.currentScript.src)||'').replace(/[^/]*$/,'');
-{const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_words.css?v=17';document.head.append(k)}
+{const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_words.css?v=18';document.head.append(k)}
 const AUTO=/[?&]auto=1/.test(location.search);
-const asrReady=new Promise(r=>{if(L.asr)return r();const s=document.createElement('script');s.src=here+'asr.js?v=22';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
+const asrReady=new Promise(r=>{if(L.asr)return r();const s=document.createElement('script');s.src=here+'asr.js?v=24';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
 const SPK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
 const PLAY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.8v12.4L16 10z" fill="currentColor"/></svg>';
 const IC=p=>'<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
-const IC_OK='<path d="M6 14.5l5.5 5.5L22 8.5"/>',IC_PAUSE='<path d="M10 7v14M18 7v14" stroke-width="3.2"/>',IC_NEXT='<path d="M6 14h15M15.5 8.5 21 14l-5.5 5.5"/>';
+const IC_PAUSE='<path d="M10 7v14M18 7v14" stroke-width="3.2"/>',IC_NEXT='<path d="M6 14h15M15.5 8.5 21 14l-5.5 5.5"/>';
 /* 처음 한 번 안내(12-21 검수): 이 기기에서 한 번 · ?reset=1 로 열면 지움(core 가 주소에서 reset 을 먼저 지우므로 처음 연 주소를 봄) */
 const ONCE='dkbeat.lab.live.wdOnce',onceM={},HINT1='듣고 → 따라 말해요 · 저절로 넘어가요';
 try{if(/[?&]reset=1/.test(((performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{}).name||''))localStorage.removeItem(ONCE)}catch(e){}
@@ -384,7 +384,7 @@ L.reg('words',{async run(stage,o){
     ADV.buf=null;R.skip++;ph('idle');look('wait');rl.innerHTML='<span class="wdLater">다음에 해요</span>';bandIc('pick','다음에 해요',IC_NEXT);
     const my0=tok;stage.wait(.6).then(ok=>{if(ok&&!over&&my0===tok)done(true)});return}
    advTap=false;quietRun=0;skip.hidden=true;skip.classList.remove('big');note.textContent='';if(cut)R.cut++;buf=b;ADV.buf=b;ADV.ok=null;
-   ph('idle');look('done');rl.innerHTML='들었어요 <b class="wdTick">✓</b>';bandIc('speak','들었어요',IC_OK);   /* 🟢7 · 10 */
+   ph('idle');look('done');rl.textContent='녹음했어요';band('speak','녹음했어요','');   /* 12-23 소리만 잡힌 것이라 ✓ 없음(알아들으면 낱말이 연두) */
    const my0=tok,t=now();
    (async()=>{
     const ckP=c?(async()=>{const tx=await c.final(1200);c.stop();if(over||stage.aborted||my0!==tok)return;
@@ -456,8 +456,8 @@ L.reg('words',{async run(stage,o){
   /* 모아 보기(검수 🟡5): 맨 위 「N개 다 말했어요 ✓」 · 한 줄 = 낱말 · 뜻 · ▶ 하나(원어민 → 내 소리 이어서) · 안 말한 줄 = 「내 소리 없음」 · 「(못 한 것만) 한 번 더」 · 「뜻 맞히기 ›」(누름) */
   async function summary(){
    dbg.ph='sum';root.dataset.ph='sum';cur=-1;top.hidden=true;root.classList.remove('kOn','myOn');A.stop();stage.glow(null);band(null);
-   const k=got.filter(Boolean).length,sm=document.createElement('div');sm.className='wdSum';
-   sm.innerHTML='<div class="wdSumH'+(k===N?' all':'')+'">'+(k===N?N+'개 다 말했어요 ✓':k?k+'개 말했어요':'아직 말한 낱말이 없어요')+'</div><div class="wdSumL">'
+   const k=got.filter(Boolean).length,ck=hit.filter(x=>x!==null).length,h=hit.filter(Boolean).length,sm=document.createElement('div');sm.className='wdSum';
+   sm.innerHTML='<div class="wdSumH'+(h===N?' all':'')+'">'+(h===N?N+'개 다 말했어요 ✓':ck?'알아들은 낱말 '+h+'/'+N:k?k+'개 소리 냈어요':'녹음된 소리가 없어요')+'</div><div class="wdSumL">'
     +W.map((w,j)=>'<div class="wdSr"><div class="wdSw"><b class="jp" lang="ja">'+esc(w.jp)+'</b><small>'+esc(w.ko)+(hit[j]?' <em>✓ 맞음</em>':'')+(got[j]?'':' <span class="wdSno">· 내 소리 없음</span>')+'</small></div>'
     +'<button type="button" class="wdPl" data-p="'+j+'" aria-label="'+(got[j]?'원어민 · 내 소리 듣기':'원어민 듣기')+'"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></button></div>').join('')+'</div>'
     +'<button type="button" class="wdAgain">'+(k===N?'한 번 더':'못 한 것만 한 번 더')+'</button>';
@@ -501,7 +501,7 @@ L.reg('words',{async run(stage,o){
   let t;
   if(ok){B.forEach((b,j)=>b.classList.add(j===got?'ok':'off'));band('review','이 낱말이에요','맞아요');stage.sfx('perfect');vib(12);t=now()+.25}
   else{B.forEach((b,j)=>{if(j===got){b.classList.add('no');b.insertAdjacentHTML('beforeend','<small>내가 고른 것</small>')}else if(j!==p)b.classList.add('off')});   /* 누른 칸 = 회색 테 + 작은 표시 · 나머지 흐림 · 빨강 없음 */
-   band('review','이 낱말이에요',again?'':'다시 붙잡을 낱말');if(!await stage.wait(.2))return null;B[p].classList.add('ok');t=now()+.15}
+   band('review','이 낱말이에요',again||res.words.quiz.filter(q=>!q.ok).length>2?'':'조금 뒤 한 번 더');if(!await stage.wait(.2))return null;B[p].classList.add('ok');t=now()+.15}
   play(wb[i],t);
   if(RECON){const nx=isLast&&isLast(ok)?SAYGO:'다음 ›';lock(nx);if(!await at(t+sp[i].b+.1))return null;dbg.ph='next';if(!await press(nx,400))return null}   /* 12-19 N1: 마지막 물음은 다음 단계 이름 */   /* 3장(12-19 사용자: 저절로 넘어가지 않게): 표시 + 소리 → 「다음 ›」이 밝아짐 → 내가 누름 */
   else if(!await at(t+sp[i].b+(ok?1:1.2)))return null;

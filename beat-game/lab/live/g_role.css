@@ -182,7 +182,7 @@
 .rlVerb.me{background:var(--me)}
 .rlVerb.pa{background:var(--voice)}
 .rlLad.st{align-self:stretch;margin:8px 0 0}
-.rlCard .rlFw{font:800 44px/1 var(--ff);color:var(--sub)}
+.rlCard .rlFw{font:800 44px/1 var(--ff);color:var(--sub);word-break:keep-all}
 .rlCard .rlFw.ok{color:var(--me)}
 .rlFinC{align-self:stretch;text-align:left;background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px}
 .rlFinC .who{font:700 14px/1 var(--ff);margin-bottom:6px}

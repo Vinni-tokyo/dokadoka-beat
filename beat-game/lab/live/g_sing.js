@@ -15,7 +15,7 @@
      said(도움 없는 마디(hint:null) 중 말함이 잡힌 수 — 인식: 맞다고 함 · 꺼짐: 마이크로 소리 시작이 잡힘 · 마이크 없으면 0),
      asr, mic, voiced(따라 말하기 마디를 뺀 마디 중 내 차례에 소리가 시작된 수 · 마이크 없으면 null), rt:[ms|null …],
      retried, caught, retry:[{key,bar,ok}], passN, of:3, meWave:[0~1 …]|null, heard, taps:0, reps, secs,
-     word('통했다'|'다시 붙잡았다'|'내일 한 번 더' — 판 끝에 실제로 띄운 글 · ok 와 늘 같은 판정),
+     word('통했다'|'다시 붙잡았다'|'한 번 더 해 봐요' — 판 끝에 실제로 띄운 글 · ok 와 늘 같은 판정),
      spokeOk(인식이 켜져 있었는데 한 번도 못 알아들음 = false · 한 번이라도 알아들음 = true · 인식을 안 씀 = null),
      asked(판 안에서 「말했어요 / 아직이에요」를 이미 물었나),
      myRec:[{key,bar,hint,ok,buf(AudioBuffer)}](내 차례에 담은 내 목소리 · 조용했던 마디는 없음) · myBuf(그 가운데 하나: 도움 없는 마디 > 통과 > 뒤 마디) · myKey }
@@ -53,7 +53,7 @@ const PACE_CALM={START:1.5,ECHO_GAP:1,READY:.9,READY_MEAN:2.2,ASK_MEAN_SHOW:2.2,
 L.PACE={now:PACE_NOW,calm:PACE_CALM};
 const here=((document.currentScript&&document.currentScript.src)||'').replace(/[^/]*$/,'');
 {const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_sing.css?v=7';document.head.append(k)}
-const asrReady=new Promise(r=>{if(L.asr)return r();const s=document.createElement('script');s.src=here+'asr.js?v=23';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
+const asrReady=new Promise(r=>{if(L.asr)return r();const s=document.createElement('script');s.src=here+'asr.js?v=24';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
 let DATA=null,AQ={};   // AQ = 묻는 말 별칭(asr_alias_ask.json · 12-18 · 대답 별칭과 같은 절차 make_alias.py … ask)
 const data=()=>DATA||(DATA=Promise.all([L.extra().catch(()=>({}))].concat(['asr_alias.json','asr_alias_ask.json'].map(f=>fetch(here+f).then(r=>r.json()).catch(()=>({}))))).then(([ex,al,aq])=>(AQ=aq,{ex,al})));   /* 덧자료는 1권 · 2권 합친 것(core) */
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -320,7 +320,7 @@ L.reg('sing',{async run(stage,o){
   f.innerHTML='<div class="fWord'+(ok?' ok':'')+'">'+word+'</div>'
    +'<div class="fCard"><div class="sgPa" data-m="text"><div class="t">상대</div><div class="j jp" lang="ja">'+esc(s.pa.jp)+'</div><div class="k">'+esc(s.pa.ko)+'</div></div><i class="fLink"></i>'
    +'<div class="fMe"><div class="t">내 대답</div><div class="j jp" lang="ja">'+esc(s.me.jp)+'</div><div class="k">'+esc(meanOf(s.key))+'</div></div></div>'
-   +(ok?'<div class="fSub">'+(r4.how==='asr'?'방금, 글 없이 일본어로 대답했어요':(r4.spoke&&spokeOk!==false)||r4.told===true?'방금, 글 없이 소리 내어 대답했어요':'글 없이 듣고, 내 대답 뜻을 골랐어요')+'</div>':'');   /* 마지막 마디를 실제로 통과한 길대로(머리 주석) */
+   +(ok?'<div class="fSub">'+(r4.how==='asr'?'방금, 글 없이 일본어로 대답했어요':r4.told===true?'방금, 글 없이 소리 내어 대답했어요':r4.spoke&&spokeOk!==false?'방금, 글 없이 소리 냈어요':'글 없이 듣고, 내 대답 뜻을 골랐어요')+'</div>':'');   /* 마지막 마디를 실제로 통과한 길대로(머리 주석) */
   if(ok){stage.glow('me');const t=ac.currentTime+.2;
    [523,659,784].forEach((hz,i)=>{const x=ac.createOscillator(),g=ac.createGain(),w=t+i*.08;x.type='square';x.frequency.value=hz;g.gain.setValueAtTime(.1,w);g.gain.exponentialRampToValueAtTime(.001,w+.07);x.connect(g);g.connect(ac.destination);x.start(w);x.stop(w+.09)});
    {const x=ac.createOscillator(),g=ac.createGain();x.frequency.setValueAtTime(110,t);x.frequency.exponentialRampToValueAtTime(60,t+.12);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);x.connect(g);g.connect(ac.destination);x.start(t);x.stop(t+.16)}
@@ -333,7 +333,7 @@ L.reg('sing',{async run(stage,o){
  const CARD={mean:['say','뜻만 보고 말하기','이번엔 일본어 글 없이, 뜻만 보고 말해요.'],free:['mic','도움 없이 대답하기','상대 말만 듣고 대답해요. 글도 뜻도 없어요.'],again:['re','놓친 말 한 번 더','뜻을 보고 한 번 더 말해요.']};
  const GN={echo:'따라 말하기',mean:'뜻 보고 말하기',free:'도움 없이'};
  /* 판 첫 마디가 「지난 말 · 도움 없이」일 때 그 앞 카드(검수 12-19 #5) · 「어제」는 정말 어제일 때만(8차: 오늘 배운 말에 「어제」라 하지 않음) */
- const startCard=k=>['mic',o.miss&&o.miss===k?'아까 틀린 말 한 번 더':(L.rec.kept&&L.rec.kept().includes(k)?'아까 배운 말':L.rec.gap&&L.rec.gap()>0?'지난번에 배운 말':'어제 말')+' 먼저','도움 없이 말해 봐요. 상대 말만 듣고 대답해요.'];
+ const startCard=k=>['mic',o.miss&&o.miss===k?'아까 틀린 말 한 번 더':(L.rec.kept&&L.rec.kept().includes(k)?'아까 배운 말':'지난 말')+' 먼저','도움 없이 말해 봐요. 상대 말만 듣고 대답해요.'];
  /* 카드를 걷기 전에 다음 마디 첫 화면을 먼저 그림(검수 12-19 #4 · 0.3초 동안 앞 마디 화면이 비치지 않게) — 그 마디가 소리와 함께 그릴 화면과 같은 꼴 · 띠 작은 글만 「곧 시작」 */
  const pre=q=>{if(!q)return;const s=q.sent;hint.textContent='';pvShow(false);root.dataset.ph='wait';
   if(q.again){say(s,{me:'mean'});band('think','곧 내 차례','')}
@@ -375,7 +375,7 @@ L.reg('sing',{async run(stage,o){
   retry.push({key:r.key,bar:r.bar,ok:r.ok})}
  if(!await stage.at(T+out))return;
  const up=first.filter(f=>f.how!=='echo'),passN=up.filter(f=>f.ok).length,free=first.filter(f=>f.hint==null),ok=passN>=2&&first[3].ok,caught=retry.filter(x=>x.ok).length;
- const word=ok?'통했다':caught?'다시 붙잡았다':'내일 한 번 더',asrUsed=first.some(f=>f.how==='asr'||f.how==='none'||f.asr),spokeOk=asrUsed?first.some(f=>f.asr):null;
+ const word=ok?'통했다':caught?'다시 붙잡았다':'한 번 더 해 봐요',asrUsed=first.some(f=>f.how==='asr'||f.how==='none'||f.asr),spokeOk=asrUsed?first.some(f=>f.asr):null;
  await finale(ok,word,spokeOk,bars[3],first[3]);if(stage.aborted)return;
  // 내 목소리 하나 고르기: 도움 없는 마디 > 통과한 마디 > 따라 말하기가 아닌 마디 > 뒤 마디
  const best=myRec.map((m,i)=>[(m.hint==null?8:0)+(m.ok?4:0)+(m.echo?0:2)+i/100,m]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])[0]||null;

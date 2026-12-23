@@ -115,7 +115,7 @@ LIVE.reg('answer',{async run(stage,o){
  if(!ear)plan.splice(0,plan.length,...vary(plan,mode==='main'&&!!o.restart));
  const st={pos:[],used:new Set()},A=stage.audio,dbg=LIVE._dbg.ans={mode,bar:0,ph:'',ok:-1};
  const rec=LIVE.rec,nth=rec&&rec.day?rec.day():o.day||1;                   // 몇 번째 하는 날(1부터)
- const newKey=rec.kept().concat(rec.learned(o.key)?[]:[o.key]);              // 오늘 새로 배우는(배운) 말 — 소리 점검 띠의 「어제 배운 말」은 이것이 아닌 문장에만
+ const newKey=rec.kept().concat(rec.learned(o.key)?[]:[o.key]);              // 오늘 새로 배우는(배운) 말 — 소리 점검 띠의 「지난 말」은 이것이 아닌 문장에만
 
  // ── 화면: 말 판(듣는 동안은 큰 물결만) · 상태 띠 · 손 자리(고를 칸) · 발 줄 ──
  const root=document.createElement('div');root.className='an'+(ear?' ear':'');
@@ -174,12 +174,12 @@ LIVE.reg('answer',{async run(stage,o){
   const h=A.playBuf(buf,{when:on-sp.a});reps++;sync.at.push(Math.round((h.when+sp.a-on)*1e4)/10);return h.when+sp.b};
  const say=async(id,lead)=>{const buf=await A.load(id);if(stage.aborted||skipped)return false;return until(sayBuf(buf,lead)+.18)};
 
- /* 12-22 시편 검수 🟡5(모든 권): 「조금 뒤 한 번 더」는 실제로 다시 묻는 물음에만 — 본무대 마지막 핵심(첫 번) · 하루 판 소리 점검(core 가 본무대 · 역할 대화에서 다시 물음 = o.reask) */
- const reAsk=(q,i,total,again)=>!again&&(mode==='main'&&!o.restart&&i===total-1&&q.q==='core'&&q.key===o.key||mode==='check'&&o.reask===true)?'조금 뒤 한 번 더':'';
+ /* 12-22 시편 검수 🟡5(모든 권): 「조금 뒤 한 번 더」는 실제로 다시 묻는 물음에만 — 본무대 마지막 핵심(첫 번) · 12-23 점검은 뺌(「오늘은 여기까지」를 고르면 다시 안 물음) */
+ const reAsk=(q,i,total,again)=>!again&&mode==='main'&&!o.restart&&i===total-1&&q.q==='core'&&q.key===o.key?'조금 뒤 한 번 더':'';
  // ── 마디 하나 ──
  async function bar(q,i,total,again){
   dbg.bar=i+1;dbg.ok=q.ok;dbg.q=q.q;dbg.key=q.key;if(q.q==='core'&&!ear)CORED.add(LIVE.today()+q.key);
-  const from=q.tag||(mode==='check'&&!newKey.includes(q.key)&&rec.learned(q.key)?(rec.gap()===0&&nth<=2?'어제 배운 말':'전에 배운 말'):q.q==='amean'?'내 대답':q.q==='chunk'?q.back.me.tag:'상대 말'),B=q.back;   /* 12-19 재검수 N6: core 가 붙인 이름표(「아까 틀린 말」)가 먼저 */
+  const from=q.tag||(mode==='check'&&!newKey.includes(q.key)&&rec.learned(q.key)?'지난 말':q.q==='amean'?'내 대답':q.q==='chunk'?q.back.me.tag:'상대 말'),B=q.back;   /* 12-19 재검수 N6: core 가 붙인 이름표(「아까 틀린 말」)가 먼저 */
   optEl.forEach((b,k)=>{b.className='anOpt';b.firstChild.textContent=q.opts[k]});
   hint.textContent=ear?'아직 안 배운 말이에요. 몇 개나 들리는지만 볼게요':nth<=3&&i===0&&!again?'듣고 나면 고를 뜻이 나와요':'';
   timer(0);phase('listen');state('listen',again?'듣기 · 한 번 더':'듣기 · 글 없이',from);
@@ -268,7 +268,7 @@ LIVE.reg('answer',{async run(stage,o){
   const got=await waitPick(A.ctx.currentTime+PICKN);curQ=null;if(stage.aborted||skipped)return null;timer(0);
   const ok=got===pos;phase('held');
   if(ok){optEl.forEach((b,k)=>b.classList.add(k===got?'ok':'off'));state('review','이 낱말이에요','맞아요');stage.sfx('perfect');vib(12)}
-  else{optEl.forEach((b,k)=>{if(k!==pos)b.classList.add(k===got?'no':'off')});state('review','이 낱말이에요','다시 붙잡을 낱말');if(!await until(A.ctx.currentTime+.36))return null;optEl[pos].classList.add('ok')}
+  else{optEl.forEach((b,k)=>{if(k!==pos)b.classList.add(k===got?'no':'off')});state('review','이 낱말이에요','');if(!await until(A.ctx.currentTime+.36))return null;optEl[pos].classList.add('ok')}
   stage.wait(.16).then(v=>{if(v)optEl.forEach((b,k)=>{if(k!==pos)b.classList.add('gone')})});
   meEl.className='anMe mine';meEl.innerHTML='<small>낱말</small><b class="jp anJp" lang="ja">'+esc(q.jp)+'</b><div class="anRow"><div class="anTx"><i>'+esc(q.rd)+'</i><span>'+esc(q.ko)+'</span></div></div>';
   phase('back');fit();

@@ -1,0 +1,35 @@
+/* 첫 박자(g_first.js) · 첫날 홈의 박 느낌 — 보라 = 원어민 · 연두 = 나 */
+.fb{position:absolute;inset:0;font-family:var(--ff)}
+.fbSay{position:absolute;left:0;right:0;top:0;height:var(--say);padding:16px 20px 8px;display:flex;flex-direction:column;justify-content:center;gap:16px;overflow:hidden}
+.fbTag{align-self:flex-start;font:800 14px/1.3 var(--ff);color:var(--voice)}
+.fbCk{display:flex;flex-direction:column;gap:2px;min-width:0;padding-left:14px;border-left:4px solid var(--line)}
+.fbCk.now{border-color:var(--voice)}
+.fb.me .fbCk.now{border-color:var(--me)}
+.fbCk small{font-size:15px;line-height:1.3;color:var(--sub)}
+.fbCk b{font-size:44px;font-weight:800;line-height:1.2;white-space:nowrap;color:var(--txt)}
+.fbCk.now b{color:var(--voice)}
+.fb.me .fbCk.now b{color:var(--me)}
+.fbCk span{font-size:20px;font-weight:700;line-height:1.3;color:var(--txt);word-break:keep-all}
+.fbHand{position:absolute;left:0;right:0;top:calc(var(--say) + var(--band));bottom:0}
+.fbPads{position:absolute;left:12px;right:16px;top:50%;height:84px;display:flex;align-items:center;gap:10px}
+.fbHome{flex:none;width:32px;height:4px;border-radius:2px;background:var(--line);align-self:flex-start}
+.fbPad{position:relative;flex:1;max-width:96px;height:84px;border-radius:20px;display:grid;place-items:center;font-style:normal;background:#9d8cff1f;box-shadow:inset 0 0 0 2px #9d8cff66;color:var(--voice)}
+.fbPad.lit{background:var(--voice)}
+.fbPad b{font-size:22px;font-weight:800;visibility:hidden}
+.fbPad em{position:absolute;left:0;right:0;top:calc(100% + 8px);text-align:center;font:800 17px/1.2 var(--ff);font-style:normal;color:var(--me)}
+.fb.me .fbPad{background:#c8ff3e14;box-shadow:inset 0 0 0 2px #c8ff3e99;color:var(--me)}
+.fb.me .fbPad b{visibility:visible}
+.fb.me .fbPad.lit{background:#c8ff3e40}
+.fb.me .fbPad.hit,.fb .fbPad.hit{background:var(--me);color:var(--ink);box-shadow:none;animation:fbHit .14s ease-out}
+@keyframes fbHit{from{transform:scale(.9)}to{transform:none}}
+.fbBall{position:absolute;left:0;top:calc(50% - 24px);width:22px;height:22px;border-radius:50%;background:var(--voice);z-index:2}
+.fb.me .fbBall{background:var(--me)}
+
+/* 첫날 홈: 소리 없이 126.8박(첫 곡과 같은 빠르기)으로 뛰는 소리 막대 · 큰 단추. 움직임 줄이기 = live.css 가 모두 끔 */
+.hFBars i{animation:hfBeat .4732s ease-out infinite}
+.hFBars i:nth-child(even){animation-duration:.9464s}
+#home:has(#hFirst:not([hidden])) #hGo{animation:hfGo .4732s ease-out infinite}
+@keyframes hfBeat{0%{transform:scaleY(1.3);opacity:.85}70%,100%{transform:none;opacity:.45}}
+@keyframes hfGo{0%{transform:scale(1.018)}60%,100%{transform:none}}
+@media (max-height:700px){#home .hFSteps{display:block}}   /* 작은 폰에서도 「박에 맞춰 톡톡」 한 줄은 보임 */
+#home .hFirst{flex:none}   /* 첫날 묶음이 위아래 빈칸에 눌려 머리줄과 겹치던 것 → 제 높이만큼 자리를 가짐 */
