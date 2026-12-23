@@ -21,7 +21,7 @@ const lay=(base,snd,ks,spd)=>{const xs=[];ks.forEach(k=>{k.firstChild.style.minW
   if(i&&x>e+.5)ks[i-1].firstChild.style.minWidth=(x-GAP-xs[i-1]).toFixed(1)+'px';xs.push(x)});return xs};
 // 공: v = {segs, inst, B(4분), ball, bb, bu, box, view, anc, H(), sparks, vib, out()} · tap(t) 톡 · hit(n) 그 톡이 맞은 음 · frame(now)
 function make(v){
- const {B,ball,bb,bu,box,view}=v,E=B/2,UP=90,LOW=28,G1=2*UP/E/E,G2=2*LOW/E/E;   /* 땅에서 뜀 = 높이 90 · 지붕에서 = 28 · 둘 다 한 박(4분) 동안 떠 있음 */
+ const {B,ball,bb,bu,box,view}=v,E=B/2,UP=90,LOW=56,G1=2*UP/E/E,G2=2*LOW/E/E;   /* 땅에서 뜀 = 높이 90 · 지붕에서 = 56(저절로 통통 16 과 뚜렷이 다르게 · 12-23 사용자 「기차 위에서도 점프」) · 둘 다 한 박(4분) 동안 떠 있음 */
  let S,cells=[],K=[],taps=[],last='',t0=0,SPD=200,life=LIVES,free=false,lost=new Set(),gaveOut=false,lastTap=-9,mash=false;
  const reset=()=>{S=null;taps=[];last=''};reset();
  const lf=document.createElement('div');lf.className='tnL';box.append(lf);
@@ -35,29 +35,30 @@ function make(v){
    cells.push(C)}}
  // 가로 자리(띠): 화면에서 늘 같은 곳 → 기차는 언제나 한 속도로 달려옴(12-23 사용자 「열차 속도는 일정해야 해」)
  const path=t=>(t-t0)*SPD;
+ // R-.01 = 앞머리에 막 닿은 순간의 셈 오차를 「올라탐」으로 안 봄(안 눌렀는데 저절로 올라타던 것)
  // 공 밑의 높이(둥근 공이 네모 모서리를 타고 넘는 꼴까지)
- function floor(x){const H=v.H();let f=0;const r=(l,z,top)=>{const d=x<l?l-x:x>z?x-z:0;if(d<R)f=Math.max(f,top-R+Math.sqrt(R*R-d*d))};
+ function floor(x){const H=v.H();let f=0;const r=(l,z,top)=>{const d=x<l?l-x:x>z?x-z:0;if(d<R-.01)f=Math.max(f,top-R+Math.sqrt(R*R-d*d))};
   for(const C of cells)if(x>C.F-R&&x<C.end+R){r(C.F,C.end,H);for(const l of C.lips)r(l,l+LIPW,H+LIP)}return f}
  const at=t=>path(t)+S.o*Math.exp(-(t-S.ot)/.09);              // 눌렸다 풀린 만큼은 0.09초로 따라잡음
  const air=(t,h,vy,g)=>{S.y={t,h,v:vy,g}};
  const yAt=t=>{const y=S.y,d=t-y.t;return y.h+y.v*d-y.g*d*d/2};
  const carAt=x=>{for(const C of cells)if(x>=C.F-R&&x<=C.end+R){let i=0;C.it.xs.forEach((f,j)=>{if(x>=f-R)i=j});return C.it.ks[i].firstChild}return null};
- function jump(t){const H=v.H(),up=S.h>=H-R&&!(S.pr&&!S.pr.lip);S.buf=false;S.dj=S.d||0;up?air(t,S.h,2*LOW/E,G2):air(t,S.h,2*UP/E,G1);S.s=t;
+ function jump(t){const H=v.H(),up=S.h>=H-R&&!(S.pr&&!S.pr.lip);S.buf=false;S.bt=-9;S.dj=S.d||0;up?air(t,S.h,2*LOW/E,G2):air(t,S.h,2*UP/E,G1);S.s=t;
   bb.animate([{transform:'scale(1.2,.78)'},{transform:'scale(.88,1.14)',offset:.35},{transform:'none'}],{duration:190,easing:'ease-out'})}
  function land(t,x,f){S.y=null;S.h=f;S.l=t;bb.animate([{transform:'scale(1.22,.76)'},{transform:'none'}],{duration:110,easing:'ease-out'});const c=f>R&&carAt(x);
   if(c){c.animate([{transform:'none'},{transform:'translateY(2px) scaleY(.95)',offset:.3},{transform:'none'}],{duration:170,easing:'ease-out'});
    if(S.pop){const p=S.pop;S.pop=null;const it=v.inst.get(p.g);if(it&&p.n.k==='perfect'&&!p.n.multi)v.sparks({parentNode:it.el,style:{left:x.toFixed(1)}})}}
-  if(S.buf)jump(t)}
+  if(S.buf||t-S.bt<.15)jump(t)}
  function burst(k,t){const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,X0=view.clientWidth*v.anc+S.x-(t-t0)*SPD,Y0=ball.offsetTop+R-S.h;
   for(let i=0;i<9;i++){const d=document.createElement('i'),a=(-205+115*i/8)*Math.PI/180,r=44+(i*13)%30,cx=Math.cos(a),sy=Math.sin(a);d.className='tnFr'+(i%2?' b':'');d.style.left=X0+'px';d.style.top=Y0+'px';view.append(d);
    d.animate([{transform:'none',opacity:1},{transform:'translate('+cx*r+'px,'+sy*r+'px) rotate('+i*70+'deg)',opacity:1,offset:.5},{transform:'translate('+cx*r*1.25+'px,'+(sy*r+26)+'px) rotate('+i*130+'deg)',opacity:0}],{duration:500,easing:'ease-out'}).onfinish=()=>d.remove()}
   if(!calm)box.animate([{transform:'translateX(-5px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:170});v.vib(40);
   const g=k.C.g,cnt=g.kind!=='tut'&&!free&&!lost.has(g);
   if(LIVE._rally.blog)(LIVE._rally.clog=LIVE._rally.clog||[]).push({burst:1,t,T:k.n.T,k:k.n.k||null,multi:!!k.n.multi,cnt});
-  Object.assign(S,{gone:t,pr:null,y:null,o:0,safe:g,buf:false,h:0});
+  Object.assign(S,{gone:t,ge:Math.max(t+.6,k.C.te+.03),pr:null,y:null,o:0,safe:g,buf:false,h:0});
   if(!cnt)return;lost.add(g);life--;paint();if(life<=0&&!gaveOut){gaveOut=true;setTimeout(()=>v.out(),650)}}
- // 한 시각까지 공을 옮김
- function go(t){if(S.gone!=null){if(t<S.gone+.6&&!LIVE._rally.tutWait)return;S.gone=null;const x=path(t),f=floor(x);S.x=x;S.h=f;if(!LIVE._rally.tutWait){S.h=f+100;air(t,S.h,-60,G1)}}
+ // 한 시각까지 공을 옮김 · 깨진 뒤 새 공은 그 기차가 다 지나간 뒤 땅에(지붕에는 톡으로만 올라감)
+ function go(t){if(S.gone!=null){if(t<S.ge&&!LIVE._rally.tutWait)return;S.gone=null;const x=path(t),f=floor(x);S.x=x;S.h=f;if(!LIVE._rally.tutWait){S.h=f+100;air(t,S.h,-60,G1)}}
   if(S.pr){S.x=Math.min(S.x+1e3,S.pr.F-R,path(t))}else S.x=at(t);
   const f=floor(S.x);
   if(S.y){let h=yAt(t);const vy=S.y.v-S.y.g*(t-S.y.t);if(h<=f){if(vy<=0)land(t,S.x,f);else S.h=f}
@@ -68,10 +69,10 @@ function make(v){
    else if(n.k==='miss'||n.multi&&!S.y)burst(k,t);
    else if(clean(n)&&!S.y)jump(t)}}
  function step(now){
-  if(!S){S={t:now,o:0,ot:now,h:0,x:path(now),l:now,d:0,dj:0,y:null,pr:null,gone:null,buf:false};S.h=floor(S.x);const C=cells.find(c=>now>c.A&&now<c.te+.3);if(C)S.safe=C.g}
+  if(!S){S={t:now,o:0,ot:now,h:0,x:path(now),l:now,d:0,dj:0,y:null,pr:null,gone:null,buf:false,bt:-9};S.h=floor(S.x);const C=cells.find(c=>now>c.A&&now<c.te+.3);if(C)S.safe=C.g}
   const ev=K.filter(k=>k.t>S.t&&k.t<=now).map(k=>({t:k.t,k})).concat(taps.filter(t=>t<=now).map(t=>({t:Math.max(t,S.t),tap:1}))).sort((a,b)=>a.t-b.t);taps=taps.filter(t=>t>now);
   for(const e of ev){go(e.t);
-   if(e.tap){if(S.gone==null&&!S.y)jump(e.t);else S.air=true;continue}
+   if(e.tap){if(S.gone==null&&!S.y)jump(e.t);else{S.air=true;if(!mash)S.bt=e.t}continue}   /* 내려앉기 0.15초 앞까지의 톡은 내려앉자마자 뜀 */
    const k=e.k,ok=S.gone!=null||S.safe===k.C.g||S.h+R>=v.H()+(k.lip?LIP:0);
    if(LIVE._rally.blog)(LIVE._rally.clog=LIVE._rally.clog||[]).push({A:k.t,snd:k.C.g.a+k.C.it.snd[k.i],T:k.n.T,i:k.i,who:k.C.g.who,ok,h:S.h,gone:S.gone!=null||S.safe===k.C.g,touch:k.F-(k.t-t0)*SPD-R-(S.x-(k.t-t0)*SPD)});
    if(!ok)S.pr=k}
