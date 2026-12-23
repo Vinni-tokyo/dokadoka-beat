@@ -7,7 +7,7 @@
      화면: 홈 → 넘김 → 판(무대 껍데기) → 결과 카드 → 홈
      시험 꼬리: ?day=N(오늘 + N일) · ?reset=1(기록 지움) · ?only=rally|answer|sing|result[&mode=check|main|quiet|voice](그 판만 돌림)
      게임 담당은 core.js 맨 위 주석(게임 모듈 인터페이스)만 보면 됩니다. -->
-<link rel="stylesheet" href="live.css?v=5">
+<link rel="stylesheet" href="live.css?v=6">
 <link rel="stylesheet" href="g_intro.css?v=2">
 <link rel="stylesheet" href="onb.css?v=6">
 <link rel="stylesheet" href="ad.css?v=1">
@@ -200,9 +200,9 @@
   <!-- 12-22 사용자 「이름이 직관적이지 않다 · 닫기를 누르면 시작될 것 같다」: 하는 일 이름 + 그림 + 줄마다 ▶(누르면 바로 시작) · 닫기 = 위 ✕ · 바깥 누름 -->
   <small class="pkAsk">무엇을 할까요? 누르면 바로 시작해요</small>
   <button type="button" class="pkGo pkAll" data-w="all"><u class="pkIc" data-ic="all"></u><span>전부 차례대로<small class="pkPath" id="pkAllS"></small></span><em><b>▶</b><i id="pkAllT">3분</i></em></button>
-  <button type="button" class="pkGo" data-w="rally"><u class="pkIc" data-ic="rally"></u><span>리듬 따라 말하기<small>노래 위에서 끝말부터 하나씩 붙여 말해요</small><span class="pkL1">말 배우기부터 해요</span></span><em><b>▶</b><i>1분</i></em></button>
-  <button type="button" class="pkGo" data-w="main"><u class="pkIc" data-ic="main"></u><span>듣고 뜻 맞히기<small>글 없이 듣고 무슨 뜻인지 골라요</small><span class="pkL1">말 배우기부터 해요</span></span><em><b>▶</b><i>30초</i></em></button>
-  <button type="button" class="pkGo" data-w="voice"><u class="pkIc" data-ic="voice"></u><span>역할 대화<small>상대와 주고받으며 소리 내어 말해요</small><span class="pkL1">말 배우기부터 해요</span></span><em><b>▶</b><i id="pkVoT">1분 20초</i></em></button></div></div>
+  <button type="button" class="pkGo" data-w="rally"><u class="pkIc" data-ic="rally"></u><span>리듬 따라 말하기<small>노래 위에서 끝말부터 하나씩 붙여 말해요</small></span><em><b>▶</b><i>1분</i></em></button>
+  <button type="button" class="pkGo" data-w="main"><u class="pkIc" data-ic="main"></u><span>듣고 뜻 맞히기<small>글 없이 듣고 무슨 뜻인지 골라요</small></span><em><b>▶</b><i>30초</i></em></button>
+  <button type="button" class="pkGo" data-w="voice"><u class="pkIc" data-ic="voice"></u><span>역할 대화<small>상대와 주고받으며 소리 내어 말해요</small></span><em><b>▶</b><i id="pkVoT">1분 20초</i></em></button></div></div>
  <!-- 12-22 아래 띠(onboard R8): 오늘 · 골라서 · 내 기록 — 첫날 꼴 · 판 · 결과 · ?only= 에는 없음 -->
  <nav class="tabs" id="tabs" hidden aria-label="화면">
   <button type="button" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12-7.500z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>오늘</button>
@@ -213,7 +213,7 @@
 <script src="story.js?v=2"></script>
 <script src="story_n4.js"></script>
 <script src="story_ps.js?v=2"></script>
-<script src="core.js?v=37"></script>
+<script src="core.js?v=38"></script>
 <script src="g_rally.js?v=84"></script>
 <script src="g_answer.js?v=5"></script>
 <script src="g_sing.js?v=23"></script>
