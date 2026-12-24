@@ -77,7 +77,8 @@
 .bt.tn .rdS .rdG{position:absolute;top:26px;width:var(--raJ);text-align:center;transition:color .05s}
 .bt.tn .rdS .rdG.l{color:#fff}   /* 노래방: 소리 난 글자 = 흰색 */
 .bt.gap .tnX{visibility:hidden}
-.bt.tn .rdK{position:absolute;right:16px;top:5px;margin:0;font-size:17px;line-height:1.2;z-index:1}   /* 뜻도 구름 안에 · 구름과 함께 흘러감 · 오른쪽 = 튀어 오르는 동전에 안 가리고 말이 끝날 때까지 보임 */
+.bt.tn .rdK{position:absolute;left:0;top:5px;margin:0;font-size:17px;line-height:1.2;z-index:1}   /* 뜻도 구름 안에 · 구름과 함께 흘러감 · 낱말마다 그 위에(자리는 g_train.js gloss) */
+.bt.tn .rdK b{position:absolute;left:0;top:0;font-weight:inherit}
 .bt.tn .rdS.me .rdJ{--cl:#2a3416;color:#a9c65c}
 .bt.tn .rdS.cur.pa .rdCk.on .rdJ{--cl:#4c4088;background:var(--cl);color:#b9aeff}
 .bt.tn .rdS.cur.me .rdCk.on .rdJ{--cl:#4c6118;background:var(--cl);color:#b7d667}

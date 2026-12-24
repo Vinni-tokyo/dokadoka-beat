@@ -18,7 +18,7 @@ const BQ=new URLSearchParams(location.search).get('beat'),beat=k=>BQ==='0'?false
 //  12-25 밤(사용자 「바닥에 기차는 없어도 될 것 같아」 → 「구름의 아주 시작 부분, 구문 발화 시작점에 동전을 심어 놓고 점프해서 치도록 · 맞추면 동전이 위로 튀어오르고 그 동전이 내 점수」): 치는 자리 = 원어민 구문의 첫소리 하나씩 · 처음 두 칸은 듣기만
 //  12-24(사용자 「코치라노 · 세이카츠 각각 시작 위치에 동전」 · 「구름 속 대사는 음원과 거의 같은 순서로 · 노래방 정도의 정확도」): KT = 덩어리 → 글자마다 [구문 첫소리부터 그 글자 모음이 울리는 때(초)] (음원을 재서 씀 · 한자는 첫 읽는 소리)
 //   · KW = 덩어리 안에서 뒤 낱말이 시작하는 [칸 자리(8분), 글자 번호] — 生(せ .470초) · 日(に .468초)가 둘째 박(.473초)과 0.005초 안
-let KT={},KW={},HI={},EN={},FJ=30,TZ={J:30,spd:300};const use=k=>{const d=tn(k);if(d){KT=d.kt;KW=d.kw;HI=d.hi;EN=d.en;FJ=d.FJ;TZ={J:d.J,spd:d.spd}}},hiOf=c=>c.kind==='L'&&HI[c.i];
+let KT={},KW={},KG={},HI={},EN={},FJ=30,TZ={J:30,spd:300};const use=k=>{const d=tn(k);if(d){KT=d.kt;KW=d.kw;KG=d.kg||{};HI=d.hi;EN=d.en;FJ=d.FJ;TZ={J:d.J,spd:d.spd}}},hiOf=c=>c.kind==='L'&&HI[c.i];
 const beats=(key,c)=>c.kind!=='L'||c.i<2?[]:c.ck.filter((k,i)=>hiOf(c)!==i).flatMap(k=>[k[1],...(KW[k[0]]||[]).filter(w=>w[0]!=null).map(w=>k[1]+w[0])]);
 // 글자 가운데 자리(px · 첫 글자 = 0): 낱말 첫 글자만 소리 자리(= 동전 바로 위) · 낱말 안은 붙여 씀(12-24 사용자 「니혼고는 니에 동전만 · 단어는 묶어 줘 · 음절을 다 잘라 놓을 필요 없어」)
 const kt0=t=>Math.min(0,(KT[t]||[0])[0]);   /* 첫 글자가 박보다 앞서는 말(영어의 약한 첫소리)만 음수 · 일본어 곡은 늘 0 */
@@ -39,8 +39,15 @@ const joined=(snd,i)=>i>0&&snd[i]-snd[i-1]<NEAR2;                // 앞 덩어�
 const size=(sets,J0)=>{const fit=(J,spd)=>sets.every(([ck,snd])=>{let x=0;return ck.every((c,i)=>{const j=!i||joined(snd,i),at=(snd[i]-snd[0])*spd,ok=j||x<=at;if(!j)x=at;x+=c.length*J+PAD+GAP;return ok})});
  for(const [spd,min] of [[240,28],[300,24]])for(let J=J0;J>=min;J--)if(fit(J,spd))return {J,spd};return {J:24,spd:300}};
 // 칸 자리(base = 칸 시작 자리): 첫 칸과 턱 있는 칸의 머리 = 제 첫소리 + LAG 에 공 오른쪽 끝에 닿음 · 앞 칸은 그 머리까지 늘여 이어 붙임 · 턱 없는 칸은 바로 뒤에
+/* 뜻 = 그 일본어 낱말 바로 위 가운데(12-24 사용자: 오른쪽 끝에 몰리면 오른쪽 낱말의 뜻으로 오해) · KG = 낱말마다 나눈 뜻('' = 앞 낱말과 한 묶음) · 못 나누는 말은 구름 가운데 */
+const gloss=(k,txt,p,W)=>{if(!k||!k.classList.contains('rdK'))return;const ko=k._ko??=k.textContent,c=[...txt],kg=KG[txt],at=[0,...(KW[txt]||[]).map(w=>w[1]).sort((a,b)=>a-b)],gr=[];
+ if(kg)kg.forEach((t,i)=>{if(t)gr.push([t,at[i]])});else gr.push([ko,0]);
+ k.innerHTML='';const bs=gr.map(([t],i)=>{const b=document.createElement('b');b.textContent=t;if(i)k.append(' ');k.append(b);return b}),ws=bs.map(b=>b.getBoundingClientRect().width),x=[];
+ gr.forEach(([,a],i)=>{const z=(i+1<gr.length?gr[i+1][1]:c.length)-1;x[i]=Math.max(i?x[i-1]+ws[i-1]+6:8,CX+(p[a]+p[z])/2-ws[i]/2)});
+ for(let i=gr.length-1,r=W-8;i>=0;i--){x[i]=Math.max(4,Math.min(x[i],r-ws[i]));r=x[i]-6}
+ bs.forEach((b,i)=>b.style.left=x[i].toFixed(1)+'px')};
 const lay=(base,snd,ks,spd,bt)=>{if(bt)return snd.map((x,i)=>{const j=ks[i].firstChild,gs=[...j.querySelectorAll('.rdG')],p=spots(j.textContent,spd),full=CX+p[p.length-1]+TZ.J/2+14,k0=kt0(j.textContent),room=i+1<snd.length?(snd[i+1]+kt0(ks[i+1].firstChild.textContent)-x-k0)*spd-4:1e9;
-  gs.forEach((e,n)=>{e.style.left=(CX+p[n]-TZ.J/2).toFixed(1)+'px'});j.style.width=Math.min(full,room).toFixed(1)+'px';j.classList.toggle('nr',full+18>room);return base+(x+k0+NT0)*spd-CX});const LAG=bt?0:LAGN;const xs=[];ks.forEach(k=>{k.firstChild.style.minWidth=''});
+  gs.forEach((e,n)=>{e.style.left=(CX+p[n]-TZ.J/2).toFixed(1)+'px'});j.style.width=Math.min(full,room).toFixed(1)+'px';j.classList.toggle('nr',full+18>room);gloss(ks[i].querySelector('.rdK'),j.textContent,p,Math.min(full,room));return base+(x+k0+NT0)*spd-CX});const LAG=bt?0:LAGN;const xs=[];ks.forEach(k=>{k.firstChild.style.minWidth=''});
  ks.forEach((k,i)=>{const e=i?xs[i-1]+ks[i-1].getBoundingClientRect().width+GAP:-1e9,x=i&&joined(snd,i)?e:Math.max(e,base+(snd[i]+LAG)*spd+R);
   if(i&&x>e+.5)ks[i-1].firstChild.style.minWidth=(x-GAP-xs[i-1]).toFixed(1)+'px';xs.push(x)});return xs};
 // 공: v = {segs, inst, B(4분), ball, bb, bu, box, view, anc, H(), sparks, vib, out()} · tap(t) 톡 · hit(n) 그 톡이 맞은 음 · frame(now)
