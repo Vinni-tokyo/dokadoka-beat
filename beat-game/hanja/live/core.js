@@ -38,20 +38,28 @@ const esc=HJ.esc;
 /* ── 권 */
 HJ.VOL={1:{n:63,total:1000,name:'천자문',file:'cjm',pw:'쌍',pre:'c',long:'1권 · 천자문'},
         2:{n:93,total:1478,name:'교육·상용',file:'ext',pw:'묶음',pre:'e',long:'2권 · 교육·상용 한자'}};
+/* 12-24 상품화: 셋째 길 = JLPT N5·N4 순서(글자는 1·2권 카드 그대로 · 차례 path.js · 도장도 글자마다라 이어짐 · 큰 글자는 일본 글자 国, 한국 글자 國은 alt) */
+HJ.VOL[1].tag='1권';HJ.VOL[2].tag='2권';if(HJ.PATH)HJ.VOL[3]={n:Math.ceil(HJ.PATH.ids.length/16),total:HJ.PATH.ids.length,name:'N5·N4',tag:'JLPT',pw:'묶음',secs:HJ.PATH.secs};
+HJ.vols=()=>HJ.PATH?[3,1,2]:[1,2];
+HJ.pathCh=c=>{const f=HJ.PATH&&HJ.PATH.form[c.id];return f?Object.assign({},c,{k:f,alt:c.k,ko0:c.k}):c};
 /* 마당(골라서 지도 머리 · 바로 가기 칩) — 12-22 리드: 1권 = 10단계씩 · 2권 = 자료 경계(ext_day 1~24 중학 교육용 기초 · 25~64 고교 교육용(64 는 교육용 14자+2) · 65~93 교육용 아닌 일본 상용) */
 HJ.VOL[2].secs=[{a:1,b:24,n:'중학 교육용',c:'중학'},{a:25,b:64,n:'고교 교육용',c:'고교'},{a:65,b:93,n:'일본 상용한자',c:'일본 상용'}];
 HJ.secsOf=vol=>{const V=HJ.VOL[vol];if(V.secs)return V.secs;const o=[];for(let a=1;a<=V.n;a+=10){const b=Math.min(V.n,a+9);o.push({a,b,n:`${a}~${b}단계`,c:`${a}~${b}`})}return o};
-HJ.pairsOf=(vol,day)=>day>=HJ.VOL[vol].n?1:2;
+HJ.pairsOf=(vol,day)=>day<HJ.VOL[vol].n||HJ.VOL[vol].total%16>8?2:1;
 HJ.pairName=(vol,pi)=>(pi?'뒤 ':'앞 ')+HJ.VOL[vol].pw;
 /* 단계 d 의 글자 id(자료를 안 읽고도 진도 점을 셈) */
-HJ.idsOf=(vol,day,pair)=>{const V=HJ.VOL[vol],a=(day-1)*16+(pair==null?0:pair*8),n=pair==null?16:8,o=[];
+HJ.idsOf=(vol,day,pair)=>{const V=HJ.VOL[vol],a=(day-1)*16+(pair==null?0:pair*8),n=pair==null?16:8,o=[];if(vol===3)return HJ.PATH.ids.slice(a,a+n);
  for(let i=0;i<n;i++){const k=a+i+1;if(k>V.total)break;o.push(vol===2?'e'+String(k).padStart(4,'0'):'c'+String(k).padStart(3,'0'))}return o};
 
 /* ── 자료(단계 파일 · 한 번 읽으면 메모리) */
 const DAYS={};
 HJ.dayFile=(vol,d)=>`hanja/${HJ.VOL[vol].file}_day${String(d).padStart(2,'0')}.json`;
 HJ.getJ=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
-HJ.day=(vol,d)=>{const k=vol+'-'+d;if(DAYS[k])return DAYS[k];
+const srcOf=id=>[id[0]==='e'?2:1,Math.ceil(parseInt(id.slice(1),10)/16)];
+const pathDay=async d=>{const ids=HJ.idsOf(3,d),Ds=await Promise.all(ids.map(id=>HJ.day(...srcOf(id)))),cs=ids.map((id,i)=>Ds[i]&&Ds[i].CH[id]).filter(Boolean).map(HJ.pathCh);
+ if(cs.length<ids.length){delete DAYS['3-'+d];return null}const CH={};for(const c of cs)CH[c.id]=c;
+ return {vol:3,day:d,chars:cs,CH,pairs:[0,8].filter(a=>cs[a]).map((a,i)=>({i,chars:cs.slice(a,a+8),gus:[]})),raw:{}}};
+HJ.day=(vol,d)=>{const k=vol+'-'+d;if(DAYS[k])return DAYS[k];if(vol===3)return DAYS[k]=pathDay(d);
  const p=DAYS[k]=HJ.getJ(HJ.dayFile(vol,d)).then(D=>{if(!D||!D.chars){delete DAYS[k];return null}return norm(vol,d,D)});return p};
 function norm(vol,d,D){
  const CH={};for(const c of D.chars){c.vol=vol;c.day=d;CH[c.id]=c}
@@ -67,7 +75,7 @@ function norm(vol,d,D){
 let MEANP=null;HJ.mean=()=>MEANP||(MEANP=Promise.all([HJ.getJ('hanja/spell_mean.json'),HJ.getJ('hanja/spell_mean_ext.json')]).then(([a,b])=>{
  const m=Object.assign({},a||{},b||{}),byEum={};for(const id in m){const x=m[id];if(!x||!x.dis)continue;for(const w of x.dis){const e=String(w.hun||'').split(' ').pop();if(!e)continue;(byEum[e]||(byEum[e]=[])).push(w)}}
  return {m,byEum}}));
-const STK={};HJ.strokes=(vol,d)=>STK[vol+'-'+d]||(STK[vol+'-'+d]=HJ.getJ(vol===2?`hanja/strokes/e${String(d).padStart(3,'0')}.json`:`hanja/strokes/d${String(d).padStart(2,'0')}.json`).then(j=>(j&&j.c)||{}));
+const STK={};HJ.strokes=(vol,d)=>STK[vol+'-'+d]||(STK[vol+'-'+d]=HJ.getJ(vol===3?`hanja/strokes/p${String(d).padStart(2,'0')}.json`:vol===2?`hanja/strokes/e${String(d).padStart(3,'0')}.json`:`hanja/strokes/d${String(d).padStart(2,'0')}.json`).then(j=>(j&&j.c)||{}));
 HJ.games=HJ.games||{};
 let JAF=null;HJ.jaForm=()=>JAF||(JAF=HJ.getJ('hanja/ja_form.json').then(j=>(j&&j.map)||{}));
 let ONP=null;HJ.onPool=()=>ONP||(ONP=HJ.getJ('hanja/on_pool.json').then(j=>(j&&j.on)||[]));
@@ -123,7 +131,7 @@ const S=HJ.snd={
   if(!o.dec)o.dec=o.bytes.then(a=>{if(!a)return null;const x=S.ctx();if(!x)return null;return new Promise(res=>x.decodeAudioData(a.slice(0),res,()=>res(null)))}).catch(()=>null);return o.dec},
  stop(){try{if(curSrc){curSrc.onended=null;curSrc.stop()}}catch(e){}curSrc=null},
  /* 한 파일 재생 → {played, dur, t0(오디오 시각)} · when = 오디오 시각에 예약(없으면 지금+0.03) · solo=false 면 앞 소리를 안 끊음 */
- async play(u,o){o=o||{};const buf=await S.load(u);const x=ac;if(!buf||!x||o.cancel&&o.cancel())return {played:false,dur:0,t0:x?x.currentTime:0};
+ async play(u,o){o=o||{};const buf=await S.load(u);const x=ac;if(!buf&&!HJ.SHOT&&S.ent(u).fail&&!(o.cancel&&o.cancel()))HJ.noSnd();if(!buf||!x||o.cancel&&o.cancel())return {played:false,dur:0,t0:x?x.currentTime:0};
   if(o.solo!==false)S.stop();const s=x.createBufferSource();s.buffer=buf;s.connect(x.destination);if(o.solo!==false)curSrc=s;
   const t0=Math.max(x.currentTime+.03,o.when||0);s.start(t0);if(o.count)HJ.L.heard(1);if(o.onStart)o.onStart(t0);
   return new Promise(res=>{let d=false;const f=()=>{if(d)return;d=true;res({played:true,dur:buf.duration,t0})};s.onended=f;setTimeout(f,(t0-x.currentTime+buf.duration)*1000+400)})},
@@ -133,6 +141,9 @@ const S=HJ.snd={
   return {played:r.played||r2.played,dur:r.dur+r2.dur}},
  tone(seq,vol){const x=ac;if(HJ.SHOT||!x)return;const t0=x.currentTime+.01;for(const [f,st,du] of seq){const os=x.createOscillator(),g=x.createGain();os.type='square';os.frequency.value=f;g.gain.setValueAtTime(vol,t0+st);g.gain.exponentialRampToValueAtTime(.0005,t0+st+du);os.connect(g).connect(x.destination);os.start(t0+st);os.stop(t0+st+du+.02)}}
 };
+/* 12-24 소리 파일을 못 받으면 한 줄 안내(그동안은 조용히 넘어가 왜 안 들리는지 몰랐음) · 30초에 한 번 */
+let nsT=0;HJ.noSnd=()=>{if(Date.now()-nsT<30000)return;nsT=Date.now();HJ.toast(navigator.onLine===false?'인터넷이 끊겨서 소리를 못 받았어요':'소리를 못 받았어요 · 인터넷을 확인해 주세요')};
+HJ.toast=t=>{let e=$('hjToast');if(!e){e=document.createElement('div');e.id='hjToast';e.setAttribute('role','status');$('app').append(e)}e.textContent=t;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),4000)};
 const st=n=>Math.pow(2,n/12);
 HJ.SFX={ok:()=>S.tone([[988,0,.07],[1319,.07,.08]],.05),
  hi:k=>{const m=st(Math.min(4,k|0));S.tone([[1319*m,0,.06],[1760*m,.06,.09]],.06)},
@@ -154,8 +165,10 @@ HJ.order=()=>['meet','snd','mean','read'].concat(HJ.L.set.write?['write']:[]).fi
 HJ.QSEC={snd:6,mean:6,hun:5,on:5};
 HJ.dur=s=>s<60?`약 ${Math.max(10,Math.round(s/10)*10)}초`:s%60<15||s%60>=45?`약 ${Math.round(s/60)}분`:`약 ${Math.floor(s/60)}분 30초`;
 HJ.mins=steps=>Math.max(1,Math.round(steps.reduce((s,k)=>s+HJ.STEPS[k].sec,0)/60));
-HJ.left=(vol,day,pair)=>{const p=HJ.L.pair(vol,day,pair);return HJ.order().filter(k=>!p[k])};
-HJ.next=()=>{const L=HJ.L,last=L.S.hj.last||{vol:1,day:1,pair:0},vol=last.vol===2?2:1,V=HJ.VOL[vol];
+HJ.left=(vol,day,pair)=>{let p=HJ.L.pair(vol,day,pair);
+ if(vol===3){const rs=HJ.idsOf(3,day,pair).map(id=>HJ.L.S.c[id]||{}),all=f=>rs.every(f);p=Object.assign({},all(r=>r.met)&&{meet:1},all(r=>r.snd)&&{snd:1},all(r=>r.mean)&&{mean:1},all(r=>r.hun&&r.on)&&{read:1},all(r=>r.write)&&{write:1},p)}   /* 1·2권에서 이미 익힌 묶음은 다시 안 시킴 */
+return HJ.order().filter(k=>!p[k])};
+HJ.next=()=>{const L=HJ.L,last=L.last()||{vol:1,day:1,pair:0},vol=HJ.VOL[last.vol]?last.vol:1,V=HJ.VOL[vol];
  const seq=[];for(let d=1;d<=V.n;d++)for(let p=0;p<HJ.pairsOf(vol,d);p++)seq.push([d,p]);
  let i=seq.findIndex(([d,p])=>d===last.day&&p===last.pair);if(i<0)i=0;
  for(let k=0;k<seq.length;k++){const [d,p]=seq[(i+k)%seq.length],l=HJ.left(vol,d,p);if(l.length)return {vol,day:d,pair:p,steps:l,fresh:l.length===HJ.order().length,wrap:i+k>=seq.length}}

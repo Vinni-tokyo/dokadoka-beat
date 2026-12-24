@@ -115,7 +115,7 @@ async function review(){
  const rid=++RID,ids=L().due(8);if(!ids.length)return HJ.home.open();
  const ds={};for(const id of ids){const vol=id[0]==='e'?2:1,d=Math.ceil(parseInt(id.slice(1),10)/16);ds[vol+'-'+d]=[vol,d]}
  const Ds=(await Promise.all(Object.values(ds).map(([v,d])=>HJ.day(v,d)))).filter(Boolean);if(rid!==RID)return;
- const chars=ids.map(id=>{for(const D of Ds)if(D.CH[id])return D.CH[id];return null}).filter(Boolean);
+ const chars=ids.map(id=>{for(const D of Ds)if(D.CH[id])return (L().last()||{}).vol===3?HJ.pathCh(D.CH[id]):D.CH[id];return null}).filter(Boolean);
  if(!chars.length)return HJ.home.open();
  const pool=[...new Set(Ds.flatMap(D=>D.chars))],CH={};for(const c of pool)CH[c.id]=c;
  const c0=chars[0],o={vol:c0.vol,day:Math.min(...chars.filter(c=>c.vol===c0.vol).map(c=>c.day)),pair:0,steps:['snd','read'],from:'home',review:true};
@@ -139,7 +139,7 @@ function result(R){
  $('rMin').textContent=`약 ${Math.max(1,Math.round((Date.now()-R.t0)/60000))}분`;
  $('rN').textContent='×'+L().heardToday();
  $('rDone').hidden=!dn;$('rDone').textContent=dn?todayDone():'';
- const rp=L().rvPassed(V.pre);
+ const rp=L().rvPassed(R.vol===3?'p':V.pre);
  if(R.o.review){
   $('rHd').textContent=`복습 끝 · ${cs.length}자`;
   $('r8').innerHTML=cs.map((c,i)=>{const p=R.rvPass[i];return `<div class="${p?'rvOk':'rvNg'}" data-id="${c.id}"><span class="hjB">${esc(c.k)}</span><small>${esc(HJ.he(c))}</small><em>${p?'통과':'내일 다시'}</em></div>`}).join('');
@@ -163,6 +163,7 @@ function result(R){
  else if(dn){b.innerHTML='홈으로';b.onclick=()=>HJ.home.open();nextBtn(R,e,true)}
  else nextBtn(R,b);
  $('rLeg').innerHTML='<span><i></i>소리 · 뜻 · 읽기 도장</span>'+(wr?'<span><i class="w"></i>쓰기</span>':'')+'<span><u></u>셋 다 = 다 익힘(은)'+(wr?' · 넷 = 금':'')+'</span>';
+ if(HJ.bk)HJ.bk.keep();
  window.HL&&(HL.at='result',HL.result={seal:R.nSeal,silver:silv,n:cs.length,q:Object.assign({},Q),star,heard:L().heardToday(),done:dn,title:$('rHd').textContent})}
 
 HJ.play={run,review,quit,_result:result,_gate:gate,get R(){return R},

@@ -17,6 +17,7 @@ const IC={play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="cur
  pause:'<svg viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/></svg>',
  prev:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  next:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const V0=()=>HJ.VOL[A.vol].tag+(A.vol===3?' '+HJ.VOL[3].name:'');
 const rd=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
 const wr=v=>{if(HJ.SHOT)return;try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
 const S=HJ.snd;
@@ -36,7 +37,7 @@ const save=()=>{if(!A)return;const s=rd();s.ja=A.ja;s.p=s.p||{};s.p[A.vol]={from
 function draw(){const el=A.el,c=A.list[A.i],on=HJ.on(c);
  el.querySelector('.aK').textContent=c.k;
  el.querySelector('.aLine').innerHTML=`<span class="h">${esc(HJ.he(c))}</span>${on?`<span class="d">·</span><span class="j" lang="ja">${esc(on)}<small>${esc(HJ.KR(on))}</small></span>`:''}`;
- el.querySelector('.aMeta').textContent=A.done?`${A.vol}권 끝`:`${A.vol}권 ${A.day}단계 · ${A.i+1}/${A.list.length}`;
+ el.querySelector('.aMeta').textContent=A.done?`${V0()} 끝`:`${V0()} ${A.day}단계 · ${A.i+1}/${A.list.length}`;
  el.querySelector('.aGu').className='aGu';
  ctl();media(c);window.HL&&(window.HL.auto={vol:A.vol,day:A.day,i:A.i,k:c.k,playing:A.playing,ja:A.ja,n:A.n})}
 function ctl(){const b=A.el.querySelector('.aPlay');b.innerHTML=A.playing?IC.pause:IC.play;b.setAttribute('aria-label',A.playing?'멈춤':'다시');
@@ -77,7 +78,7 @@ function wake(on){if(!A)on=false;A&&(A.wantWake=on);
  if(!on&&WL){WL.release().catch(()=>{});WL=null}}
 document.addEventListener('visibilitychange',()=>{if(A&&A.wantWake&&document.visibilityState==='visible')wake(true)});
 function media(c){if(!('mediaSession' in navigator)||HJ.SHOT)return;try{
- navigator.mediaSession.metadata=new MediaMetadata({title:`${c.k} ${HJ.he(c)}`,artist:`${A.vol}권 ${A.day}단계`,album:'도카도카 비트 · 한자'})}catch(e){}}
+ navigator.mediaSession.metadata=new MediaMetadata({title:`${c.k} ${HJ.he(c)}`,artist:`${V0()} ${A.day}단계`,album:'도카도카 비트 · 한자'})}catch(e){}}
 function mediaOn(on){if(!('mediaSession' in navigator))return;const m=navigator.mediaSession;
  const H={play:()=>play(true),pause:()=>play(false),nexttrack:()=>jump(1),previoustrack:()=>jump(-1)};
  for(const k in H)try{m.setActionHandler(k,on?H[k]:null)}catch(e){}
@@ -91,7 +92,7 @@ window.addEventListener('keydown',e=>{if(!A)return;e.stopPropagation();if(e.repe
 
 function close(){if(!A)return;save();A.tok=++TOK;A.playing=false;S.stop();wake(false);mediaOn(false);A.el.remove();A=null;if(window.HL)window.HL.auto=null}
 
-async function open(vol,day){vol=vol===2?2:1;if(A)close();S.ctx();
+async function open(vol,day){vol=HJ.VOL[vol]?vol:1;if(A)close();S.ctx();
  const s=rd(),p=s.p&&s.p[vol];
  const el=document.createElement('div');el.id='auto';el.setAttribute('role','dialog');el.setAttribute('aria-label','자동 듣기');
  el.innerHTML=`<div class="aTop"><button class="aX" aria-label="닫기">✕</button><button class="aJa"><i></i>일본 소리</button></div>

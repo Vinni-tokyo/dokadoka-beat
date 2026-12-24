@@ -11,8 +11,8 @@ const LOCK='<svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx=
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const label=(D,p)=>{if(!D)return '';const P=D.pairs[p||0];if(!P)return '';return P.gus.length?P.gus.map(g=>g.han).join(' '):P.chars.map(c=>c.k).join('').replace(/^(.{4})/,'$1 ')};
 function open(v){
- HJ.show('pick');vol=v||vol||((L().S.hj.last||{}).vol===2?2:1);
- $('pkVol').innerHTML=[1,2].map(k=>`<button data-v="${k}" class="${k===vol?'on':''}">${k}권 ${HJ.VOL[k].name}<small>${L().learned(k)}/${HJ.VOL[k].total}</small></button>`).join('');
+ HJ.show('pick');vol=v||vol||(L().last()||{}).vol||1;
+ $('pkVol').innerHTML=HJ.vols().map(k=>`<button data-v="${k}" class="${k===vol?'on':''}">${HJ.VOL[k].name}<small>${L().learned(k)}/${HJ.VOL[k].total}</small></button>`).join('');
  $('pkVol').onclick=e=>{const b=e.target.closest('[data-v]');if(b){vol=+b.dataset.v;open(vol)}};
  const bu=rd('dkbeat.bushu'),on=rd('dkbeat.onrule');
  $('pkBuN').textContent=`글자 속 조각 · ${bu&&bu.r?Object.values(bu.r).filter(r=>r&&r.s>=1).length:0}/20`;

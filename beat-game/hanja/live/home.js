@@ -15,12 +15,12 @@ function btnLabel(nx){const k=nx.steps[0],pw=HJ.VOL[nx.vol].pw,n=HJ.idsOf(nx.vol
 function act(from){const due=L().due(8);
  if(due.length)return {review:true,html:`▶ 어제 글자 다시<small>${due.length}자 · 약 ${Math.max(1,Math.round(due.length*(HJ.QSEC.snd+HJ.QSEC.hun)/60))}분</small>`,small:`<u>어제 글자 다시 · ${due.length}자</u> ›`,go:()=>{HJ.snd.ctx();HJ.play.review()}};
  const nx=HJ.next();
- if(nx.done){const v=nx.vol;return v===1?{html:'▶ 2권 시작<small>교육·상용 1단계 · 약 5분</small>',small:'<u>2권 시작</u> ›',go:()=>{L().setLast(2,1,0);HJ.snd.ctx();const n2=HJ.next();HJ.play.run({vol:2,day:1,pair:0,steps:n2.steps,from:'home',gateFirst:true})}}
+ if(nx.done){const v=nx.vol;return v!==2?{html:'▶ 2권 시작<small>교육·상용 1단계 · 약 5분</small>',small:'<u>2권 시작</u> ›',go:()=>{L().setLast(2,1,0);HJ.snd.ctx();const n2=HJ.next();HJ.play.run({vol:2,day:1,pair:0,steps:n2.steps,from:'home',gateFirst:true})}}
   :{html:'골라서 하기<small>다 만난 글자를 다시</small>',small:'<u>골라서 하기</u> ›',go:()=>HJ.pick.open()}}
  return {html:btnLabel(nx),small:`<u>더 하기 · ${esc(HJ.pairT(nx.vol,nx.day,nx.pair))}</u> ›`,go:()=>{HJ.snd.ctx();HJ.play.run({vol:nx.vol,day:nx.day,pair:nx.pair,steps:nx.steps,from:from||'home',gateFirst:true})}}}
 async function open(){
  HJ.show('home');const nx=HJ.next(),vol=nx.vol,V=HJ.VOL[vol],day=nx.day;
- $('hVol').textContent=vol+'권';$('hName').textContent=V.name;$('hStep').textContent=`· ${day}단계`;
+ $('hVol').textContent=V.tag;$('hName').textContent=V.name;$('hStep').textContent=`· ${day}단계`;
  const ln=L().learned(vol);$('hLearn').innerHTML=`익힌 글자 ${ln}<i><u style="width:${(100*ln/V.total).toFixed(1)}%"></u></i>`;
  $('hLead').textContent=`${day}단계 · ${HJ.idsOf(vol,day).length}자`;
  /* 단계 끝 직후 한 줄 */
@@ -30,7 +30,7 @@ async function open(){
  $('hOk').hidden=!ok&&!dn;$('hOk').classList.toggle('big',dn);$('hOk').textContent=dn?'오늘 끝 ✓ · 더 하기는 아래':ok?`오늘 ${pd}단계 ${HJ.idsOf(vol,pd).length}자 ✓`:'';
  /* 단계 점(그 열 10개) */
  const g0=Math.floor((day-1)/10)*10+1,g1=Math.min(V.n,g0+9);let dots='';for(let d=g0;d<=g1;d++){const s=HJ.dayState(vol,d);dots+=`<i class="${s.st} ${s.gold?'gold':''} ${d===day?'now':''}"></i>`}
- $('hStg').innerHTML=`<span>${vol}권</span>${dots}<span class="r">단계 고르기 ›</span>`;$('hStg').setAttribute('aria-label',`${g0}~${g1}단계 · 단계 고르기`);
+ $('hStg').innerHTML=`<span>${V.tag}</span>${dots}<span class="r">단계 고르기 ›</span>`;$('hStg').setAttribute('aria-label',`${g0}~${g1}단계 · 단계 고르기`);
  $('hStg').onclick=()=>HJ.pick.open(vol);
  const au=$('hAuto');au.hidden=!(HJ.auto&&HJ.auto.open);au.onclick=()=>{if(!(HJ.auto&&HJ.auto.open))return;HJ.snd.ctx();HJ.auto.open(vol,day)};   /* 12-22 리드: 지금 차례 단계 자동 듣기(개발 D auto.js · 없으면 숨김) */$('hVolB').onclick=()=>volSheet(vol);   /* 12-22 리드: 점 줄 → 그 권 단계 지도(지금 단계로) · 권 표 → 권 바꾸기 */
  /* 순서 줄 */
@@ -56,10 +56,10 @@ async function open(){
   $('hIdleR').textContent=Q.gus.length?Q.gus.map(g=>g.han).join(' '):Q.chars.map(c=>c.k).join('').replace(/^(.{4})/,'$1 ')}
  for(const c of P.chars)HJ.snd.prefetch(HJ.snd.kAu(c))}
 /* 권 바꾸기 시트(첫 실행 「다른 권부터」 · 홈 권 표) — 고른 권의 마지막 자리(lastBy)에서 이어 감 */
-function volSheet(cur){HJ.sheet(`<div class="grab"></div><h2>어느 권을 할까요?</h2><div class="sub">나중에 「골라서」에서 언제든 바꿔요</div>
-  <button class="opt big" data-v="1"><div><b>1권 · 천자문${cur===1?' ✓':''}</b><small>옛 글 네 자씩 · 1000자 · 63단계</small></div><span class="go">›</span></button>
-  <button class="opt big" data-v="2"><div><b>2권 · 교육·상용 한자${cur===2?' ✓':''}</b><small>일본 생활에서 많이 쓰는 글자 · ${HJ.VOL[2].total}자 · ${HJ.VOL[2].n}단계</small></div><span class="go">›</span></button>`,
-  e=>{const b=e.target.closest('[data-v]');if(!b)return;HJ.sheet(null);const v=+b.dataset.v;if(v===cur)return;const l=(L().S.hj.lastBy||{})[v];L().setLast(v,l?l.day:1,l?l.pair:0);open()})}
+HJ.volOpts=cur=>{const o=(v,t,s)=>HJ.VOL[v]?`<button class="opt big" data-v="${v}"><div><b>${t}${cur===v?' ✓':''}</b><small>${s}</small></div><span class="go">›</span></button>`:'';
+ return o(3,'JLPT N5 · N4 순서','일본어 시험 준비 · 쉬운 글자부터 · 245자')+o(1,'1권 · 천자문','옛 글 네 자씩 · 1000자 · 63단계')+o(2,'2권 · 교육·상용 한자',`일본 생활에서 많이 쓰는 글자 · ${HJ.VOL[2].total}자 · ${HJ.VOL[2].n}단계`)};
+function volSheet(cur){HJ.sheet(`<div class="grab"></div><h2>어느 길로 할까요?</h2><div class="sub">익힌 글자는 어느 길에서나 이어져요</div>`+HJ.volOpts(cur),
+  e=>{const b=e.target.closest('[data-v]');if(!b)return;HJ.sheet(null);const v=+b.dataset.v;if(v===cur)return;const l=L().lastOf(v);L().setLast(v,l?l.day:1,l?l.pair:0);open()})}
 /* 첫 실행: 띠 없음 · 天地玄黃 · 「▶ 들어 보기」 = 간지 없이 바로 만나기 */
 async function first(){
  HJ.show('first');window.HL&&(HL.at='first');
@@ -68,19 +68,17 @@ async function first(){
  $('fRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;HJ.snd.ctx();vis(b);HJ.snd.kj(D.CH[b.dataset.id])};
  if(D){HJ.snd.prefetch(HJ.snd.gAu(D.pairs[0].gus[0]));for(const c of D.pairs[0].chars){HJ.snd.prefetch(HJ.snd.kAu(c));HJ.snd.prefetch(HJ.snd.jAu(c))}}
  $('fGo').onclick=()=>{HJ.snd.ctx();L().setLast(1,1,0);HJ.play.run({vol:1,day:1,pair:0,steps:HJ.order(),from:'home',gateFirst:false,first:true})};
- $('fOther').onclick=()=>HJ.sheet(`<div class="grab"></div><h2>어디서 시작할까요?</h2><div class="sub">나중에 「골라서」에서 언제든 바꿔요</div>
-  <button class="opt big" data-v="1"><div><b>1권 · 천자문</b><small>옛 글 네 자씩 · 1000자 · 63단계</small></div><span class="go">›</span></button>
-  <button class="opt big" data-v="2"><div><b>2권 · 교육·상용 한자</b><small>일본 생활에서 많이 쓰는 글자 · ${HJ.VOL[2].total}자 · ${HJ.VOL[2].n}단계</small></div><span class="go">›</span></button>`,
-  e=>{const b=e.target.closest('[data-v]');if(!b)return;HJ.sheet(null);if(b.dataset.v==='2'){L().setLast(2,1,0);open()}})}   /* 첫 화면 문구 그대로(volSheet 와 같은 일) */
+ $('fOther').onclick=()=>{HJ.snd.ctx();if(!HJ.VOL[3])return volSheet(1);L().setLast(3,1,0);HJ.play.run({vol:3,day:1,pair:0,steps:HJ.order(),from:'home',gateFirst:false,first:true})};
+ $('fTwo').onclick=()=>volSheet(1)}
 /* 권 끝 */
 function volEnd(vol){
  HJ.show('volEnd');const V=HJ.VOL[vol],c=L().counts(vol);window.HL&&(HL.at='volEnd');
- $('veSeal').innerHTML=vol===1?'千字<br>文':'常用';$('veH').innerHTML=`${esc(V.name)} ${V.total}자를<br>다 만났어요`;
- $('veCells').innerHTML=HJ.cellsH(vol);$('veP').innerHTML=`은 ${c.s} · 금 ${c.g}`+(vol===1?'<br>다음은 일본 생활 글자예요':'');
+ $('veSeal').innerHTML=vol===1?'千字<br>文':vol===3?'N5<br>N4':'常用';$('veH').innerHTML=`${esc(V.name)} ${V.total}자를<br>다 만났어요`;
+ $('veCells').innerHTML=HJ.cellsH(vol);$('veP').innerHTML=`은 ${c.s} · 금 ${c.g}`+(vol!==2?'<br>다음은 일본 생활 글자예요':'');
  const b=$('veGo');
- if(vol===1){b.innerHTML='2권 시작<small>교육·상용 1단계 · 약 5분</small>';b.onclick=()=>{L().setLast(2,1,0);HJ.snd.ctx();HJ.play.run({vol:2,day:1,pair:0,steps:HJ.order(),from:'home',gateFirst:true})}}
+ if(vol!==2){b.innerHTML='2권 시작<small>교육·상용 1단계 · 약 5분</small>';b.onclick=()=>{L().setLast(2,1,0);HJ.snd.ctx();HJ.play.run({vol:2,day:1,pair:0,steps:HJ.order(),from:'home',gateFirst:true})}}
  else{b.innerHTML='홈으로';b.onclick=()=>open()}
- $('veBook').innerHTML=`<u>${vol}권 수첩 보기</u> ›`;$('veBook').onclick=()=>HJ.rec.open(vol)}
+ $('veBook').innerHTML=`<u>${V.tag} 수첩 보기</u> ›`;$('veBook').onclick=()=>HJ.rec.open(vol)}
 /* 아래에서 올라오는 판(공용) */
 HJ.sheet=(html,onclick)=>{const o=$('sheetOv');if(html==null){o.hidden=true;$('sheet').onclick=null;return}
  $('sheet').innerHTML=html;$('sheet').onclick=onclick||null;o.hidden=false;$('sheetBg').onclick=()=>HJ.sheet(null);$('sheet').scrollTop=0};

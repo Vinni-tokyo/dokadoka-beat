@@ -4,9 +4,11 @@
 <meta http-equiv="Cache-Control" content="no-cache"><meta http-equiv="Pragma" content="no-cache">
 <base href="../../">
 <title>도카도카 비트 · 한자</title>
+<meta name="description" content="하늘 천 · テン. 한국 훈음과 일본 소리를 함께 듣고 익히는 한자. 천자문 1000자, 교육용·상용한자, JLPT N5·N4 순서.">
+<meta property="og:title" content="도카도카 비트 · 한자"><meta property="og:description" content="하늘 천 · テン — 한국 훈음과 일본 소리를 함께 듣고 익혀요"><meta property="og:type" content="website">
 <!-- 한자 라이브 홈 한 장(SPEC hanja_live v1 · 12-22 천자문 세션) — 1권 천자문 · 2권 교육·상용 · 쌍(8자) 한 판 = 만나기 → 소리 → 뜻 → 읽기
      <base> 로 beat-game/ 기준 주소(자료 hanja/… · 글꼴 fonts/… · pwa.js) · 화면별 파일은 hanja/live/*.js -->
-<link href="fonts/hanja.css?v=2" rel="stylesheet"><link href="hanja/live/live.css?v=5" rel="stylesheet">
+<link href="fonts/hanja.css?v=2" rel="stylesheet"><link href="hanja/live/live.css?v=6" rel="stylesheet">
 <script src="pwa.js?v=2"></script>
 </head><body>
 <div id="app">
@@ -22,7 +24,8 @@
   </div>
   <div class="foot">
    <button class="btnMain" id="fGo">▶ 들어 보기<small>약 1분</small></button>
-   <button class="lnk" id="fOther"><u>다른 권부터</u> ›</button>
+   <button class="btnSub2" id="fOther">JLPT N5부터<small>일본어 시험 순서 · 一 二 三 …</small></button>
+   <div class="fLn"><button class="lnk" id="fTwo"><u>다른 길 보기</u></button><button class="lnk" id="fPut"><u>기록 되살리기</u></button></div>
   </div>
  </section>
 
@@ -112,6 +115,10 @@
    <button class="sRow" id="setHow">학습 방법 설명<i></i></button>
    <button class="sRow" id="setWrite">쓰기를 순서에 넣기<i></i></button>
    <button class="sRow" id="setCal">이어폰 박 맞추기<i></i></button>
+   <div class="setH">기록 · 자료</div>
+   <button class="sRow" id="setGet">기록 파일로 받기<i>폰 바꿀 때 ›</i></button>
+   <button class="sRow" id="setPut">기록 되살리기<i>›</i></button>
+   <button class="sRow" id="setSrc">자료 출처<i>›</i></button>
   </div>
   <nav class="tabs" id="rcTabs"></nav>
  </section>
@@ -135,20 +142,22 @@
  <!-- 다른 판(부수 · 음독 규칙 · 박에 맞춰 치기) -->
  <div class="ext" id="ext" hidden><iframe id="extF" title="다른 판"></iframe><button class="xx" id="extX" aria-label="닫기">✕</button></div>
 </div>
-<script src="hanja/live/ledger.js?v=2"></script>
-<script src="hanja/live/core.js?v=7"></script>
-<script src="hanja/live/shell.js?v=1"></script>
-<script src="hanja/live/home.js?v=2"></script>
-<script src="hanja/live/pick.js?v=4"></script>
-<script src="hanja/live/rec.js?v=1"></script>
-<script src="hanja/live/g_meet.js?v=1"></script>
+<script src="hanja/live/path.js?v=1"></script>
+<script src="hanja/live/ledger.js?v=3"></script>
+<script src="hanja/live/core.js?v=8"></script>
+<script src="hanja/live/shell.js?v=2"></script>
+<script src="hanja/live/home.js?v=3"></script>
+<script src="hanja/live/pick.js?v=5"></script>
+<script src="hanja/live/rec.js?v=2"></script>
+<script src="hanja/live/g_meet.js?v=2"></script>
 <script src="hanja/live/g_snd.js?v=1"></script>
 <script src="hanja/live/g_tap.js?v=1"></script>
 <script src="hanja/live/g_mean.js?v=1"></script>
 <script src="hanja/live/g_read.js?v=1"></script>
 <script src="hanja/live/g_write.js?v=1" onerror="this.remove()"></script>
 <script src="hanja/live/shot.js?v=2" onerror="this.remove()"></script>
+<script src="hanja/live/backup.js?v=1"></script>
 <script>HJ.boot()</script>
-<script src="hanja/live/auto.js?v=1"></script>
+<script src="hanja/live/auto.js?v=2"></script>
 <script src="hanja/live/kana.js?v=2"></script>
 </body></html>

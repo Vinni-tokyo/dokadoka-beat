@@ -42,13 +42,13 @@ HJ.games.meet=async function(ctx){
  /* 글자 카드 */
  const JF=await HJ.jaForm();const seen=new Set();
  for(let i=ctx.shot?1:0;i<cs.length;i++){if(!alive())return;const c=cs[i],on=HJ.on(c),jw=HJ.jwOn(c),kw=(c.ko_words||[])[0],rule=HJ.rule(c),std=HJ.heStd(c),jf=JF[c.k];
-  const kx=kw?[...String(kw.han||'')].indexOf(c.k):-1,ks=kx>=0&&[...kw.w].length===[...kw.han].length?[...kw.w][kx]:'',du=ks&&ks!==c.eum?`${c.eum} → ${ks}${kx===0?'(낱말 첫머리)':''}`:'';
+  const kx=kw?[...String(kw.han||'')].indexOf(c.ko0||c.k):-1,ks=kx>=0&&[...kw.w].length===[...kw.han].length?[...kw.w][kx]:'',du=ks&&ks!==c.eum?`${c.eum} → ${ks}${kx===0?'(낱말 첫머리)':''}`:'';
   const gm=!kw&&!jw?(P.gus.find(g=>g.cs.includes(c))||{}).ko:'';
   ctx.nm(`만나기 · ${i+1}/${cs.length}`);
   const r=HJ.L.ch(c.id);if(!r.met&&!ctx.shot){r.met=HJ.L.today();HJ.L.touch();HJ.L.save()}
   const rk=rule&&!seen.has(rule.split(' ')[0]);if(rule)seen.add(rule.split(' ')[0]);
   const note=[std?`대표 훈 ${std}`:'',du,rk&&on?`${c.eum} → ${on} · ${rule}`:''].filter(Boolean).join(' · ');
-  el.innerHTML=`<div class="say"><div class="pips">${cs.map((_,j)=>`<i class="${j<i?'d':j===i?'on':''}"></i>`).join('')}</div><div class="bigK">${esc(c.k)}</div><div class="two" id="mTwo">${HJ.two(c)}</div>${jf?`<div class="jaf">일본 글자 <b lang="ja">${esc(jf)}</b></div>`:''}</div>${BAND}
+  el.innerHTML=`<div class="say"><div class="pips">${cs.map((_,j)=>`<i class="${j<i?'d':j===i?'on':''}"></i>`).join('')}</div><div class="bigK">${esc(c.k)}</div><div class="two" id="mTwo">${HJ.two(c)}</div>${c.ko0?`<div class="jaf">한국 글자 <b>${esc(c.ko0)}</b></div>`:jf?`<div class="jaf">일본 글자 <b lang="ja">${esc(jf)}</b></div>`:''}</div>${BAND}
    <div class="hands"><div class="words">${kw?`<div class="wd"><span class="l">한국 낱말</span>${esc(kw.w)} <span class="hj">${esc(kw.han)}</span></div>`:''}${jw?`<div class="wd"><span class="l">일본 낱말</span><span class="jp hj" lang="ja">${esc(jw.jp)}</span> <em><span lang="ja">${esc(jw.kana||'')}</span>(${esc(jw.kr)}) · ${esc(jw.ko)}</em>${jw.kun?'<span class="tg">훈독</span>':''}</div>`:''}${gm?`<div class="wd"><span class="l">구 뜻</span><em>${esc(gm)}</em></div>`:''}</div>
    ${note?`<div class="wnote">${esc(note)}</div>`:''}
    <div class="ctl"><button class="playB" id="mP" aria-label="다시 듣기">${SPK2}</button><button class="btnIn" id="mN">${i===cs.length-1?'만나기 끝 ›':'다음 글자 ›'}</button></div></div>`;

@@ -364,3 +364,12 @@ button:disabled{cursor:default}
 .ext{position:absolute;inset:0;z-index:30;background:var(--bg)}
 .ext iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ext .xx{position:absolute;right:8px;top:6px;width:44px;height:44px;border-radius:50%;background:#000c;color:#fff;font-size:18px;z-index:2;box-shadow:0 0 0 1px #fff3}
+
+/* ── 12-24 상품화: 첫 화면 두 길 · 기록 · 출처 · 소리 안내 */
+.btnSub2{height:60px;border-radius:30px;border:2px solid var(--line);background:var(--sf);font-size:18px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;width:100%;flex:none;margin-top:6px}
+.btnSub2 small{font-size:14px;font-weight:600;color:var(--sub)}.btnSub2:active{background:var(--sf2)}
+.fLn{display:flex;justify-content:center;gap:28px;flex:none}
+#hjToast{position:absolute;left:20px;right:20px;top:calc(56px + env(safe-area-inset-top));z-index:80;padding:14px 16px;border-radius:14px;background:var(--txt);color:var(--ink);font-size:15px;font-weight:700;text-align:center;opacity:0;transform:translateY(-8px);transition:.18s;pointer-events:none}
+#hjToast.on{opacity:1;transform:none}
+.bkR{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:var(--sf2);margin-bottom:8px}.bkR small{font-size:14px;color:var(--sub)}.bkR b{font-size:17px}.bkN{width:100%}
+.crd{display:flex;flex-direction:column;gap:14px}.crd b{font-size:15px}.crd p{font-size:14px;line-height:1.5;color:var(--sub);margin-top:2px;user-select:text;-webkit-user-select:text}.crd a{color:var(--txt);text-decoration:underline}

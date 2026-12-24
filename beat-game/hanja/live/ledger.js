@@ -39,7 +39,7 @@ const addD=n=>{const t=new Date();t.setDate(t.getDate()+n);return t.toLocaleDate
 const INT=[1,3,7,14,30];
 const L=HJ.L={
  KEY,today,
- open(opt){memOnly=!!(opt&&opt.mem);if(opt&&opt.reset){try{localStorage.removeItem(KEY);localStorage.removeItem(OLD)}catch(e){}}
+ open(opt){memOnly=!!(opt&&opt.mem);if(opt&&opt.reset){try{localStorage.removeItem('dkhj.path');localStorage.removeItem(KEY);localStorage.removeItem(OLD)}catch(e){}}
   S=fix(rd(KEY));merge();L.save();return S},
  get S(){return S},
  save(){wr(KEY,S)},
@@ -49,7 +49,7 @@ const L=HJ.L={
  due(n,at){const t=at||today(),a=[];for(const id in S.hj.rv){const x=S.hj.rv[id];if(x&&x.d<=t)a.push([x.d,id])}a.sort((p,q)=>p[0]<q[0]?-1:p[0]>q[0]?1:p[1]<q[1]?-1:1);return a.slice(0,n||8).map(x=>x[1])},
  dueTomorrow(){return L.due(99,addD(1)).length},
  review(id,pass){const x=S.hj.rv[id]||(S.hj.rv[id]={s:0,d:today()});if(pass){x.s=(x.s|0)+1;x.d=addD(INT[Math.min(x.s,INT.length-1)]);x.ok=today()}else{x.s=0;x.d=addD(1)}L.touch();L.save();return x},
- rvPassed(pre){let n=0;for(const id in S.hj.rv)if((!pre||id[0]===pre)&&S.hj.rv[id].s>0)n++;return n},
+ rvPassed(pre){let n=0;for(const id in S.hj.rv)if((!pre||(pre==='p'?HJ.PATH.set.has(id):id[0]===pre))&&S.hj.rv[id].s>0)n++;return n},
  /* 오늘 다 끝낸 새 쌍 수(만나기~읽기가 다 있고 마지막이 오늘) — 2개 = 오늘 끝 */
  pairsToday(){const t=today();let n=0;for(const k in S.hj.p){const p=S.hj.p[k],ds=['meet','snd','mean','read'].map(x=>p[x]);if(ds.every(Boolean)&&ds.sort().pop()===t)n++}return n},
  touch(){if(!S.hj.since)S.hj.since=today()},
@@ -57,12 +57,15 @@ const L=HJ.L={
  isGold(r){return L.isSilver(r)&&!!r.write},
  /* 칸 상태: 'g' 금 · 's' 은 · 'p' 하는 중(만남 · 도장 하나라도) · '' 빈칸 */
  state(id){const r=S.c[id];if(!r)return '';return L.isGold(r)?'g':L.isSilver(r)?'s':(r.met||r.snd||r.mean||r.hun||r.on||r.write)?'p':''},
- learned(vol){const pre=vol===2?'e':'c';let n=0;for(const id in S.c)if(id[0]===pre&&L.isSilver(S.c[id]))n++;return n},
- counts(vol){const pre=vol===2?'e':'c',o={s:0,g:0,p:0};for(const id in S.c){if(id[0]!==pre)continue;const t=L.state(id);if(t==='g'){o.g++;o.s++}else if(t==='s')o.s++;else if(t==='p')o.p++}return o},
+ learned(vol){if(vol===3)return HJ.PATH.ids.filter(id=>L.isSilver(S.c[id])).length;const pre=vol===2?'e':'c';let n=0;for(const id in S.c)if(id[0]===pre&&L.isSilver(S.c[id]))n++;return n},
+ counts(vol){const pre=vol===2?'e':'c',o={s:0,g:0,p:0};for(const id in S.c){if(vol===3?!HJ.PATH.set.has(id):id[0]!==pre)continue;const t=L.state(id);if(t==='g'){o.g++;o.s++}else if(t==='s')o.s++;else if(t==='p')o.p++}return o},
  pk:(vol,day,pair)=>`${vol}-${day}-${pair}`,
  pair(vol,day,pair){return S.hj.p[L.pk(vol,day,pair)]||{}},
  stepDone(vol,day,pair,step){const p=S.hj.p[L.pk(vol,day,pair)]||(S.hj.p[L.pk(vol,day,pair)]={});if(!p[step])p[step]=today();L.touch();L.save()},
- setLast(vol,day,pair){S.hj.last={vol,day,pair};(S.hj.lastBy||(S.hj.lastBy={}))[vol]={vol,day,pair};L.save()},   /* lastBy = 권마다 마지막 자리(권 바꾸기 시트가 씀) */
+ /* 12-24 셋째 길(JLPT)의 자리는 따로 dkhj.path 에 둔다 — 라이브 무대 기록 받기(backup.js)가 last.vol 을 1|2 로만 알아서, 여기에 3 을 쓰면 한자 기록이 통째로 빠짐 */
+ last(){const p=rd('dkhj.path');return p&&p.on&&HJ.VOL&&HJ.VOL[3]?{vol:3,day:p.day,pair:p.pair}:S.hj.last},
+ lastOf(v){return v===3?rd('dkhj.path'):(S.hj.lastBy||{})[v]},
+ setLast(vol,day,pair){if(vol===3)return wr('dkhj.path',{on:1,day,pair});const q=rd('dkhj.path');if(q&&q.on)wr('dkhj.path',{on:0,day:q.day,pair:q.pair});S.hj.last={vol,day,pair};(S.hj.lastBy||(S.hj.lastBy={}))[vol]={vol,day,pair};L.save()},   /* lastBy = 권마다 마지막 자리(권 바꾸기 시트가 씀) */
  heard(n){const d=today(),x=S.hj.days[d]||(S.hj.days[d]={h:0});x.h=(x.h|0)+(n||1);L.touch();L.save()},
  heardToday(){const x=S.hj.days[today()];return x?x.h|0:0},
  weekDays(){let n=0;const t=new Date();for(let i=0;i<7;i++){const d=new Date(t);d.setDate(t.getDate()-i);const x=S.hj.days[d.toLocaleDateString('sv')];if(x&&x.h>0)n++}return n},
