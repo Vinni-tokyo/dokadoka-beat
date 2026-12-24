@@ -66,7 +66,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     if (+N > 8) { await page.click('.koVol[data-v="2"]'); await sleep(300) }
     info.lock = await page.$eval('.koCh[data-c="K' + N + '"]', e => e.classList.contains('lock'));
     await page.click('.koCh[data-c="K' + N + '"]'); await sleep(600); await shot('01d_story');
-    if (await page.$('#stGo:not([hidden])')) { await page.click('#stGo'); await sleep(600) }
+    if (await page.isVisible('#stGo')) { await page.click('#stGo'); await sleep(600) }
     info.chOn = await page.evaluate(() => document.querySelector('.scr.on').id); await shot('01e_ch');
     info.cards = await page.$$eval('.koCard', a => a.map(e => e.dataset.k + (e.classList.contains('soon') ? ':soon' : '')));
     await page.click('#chGo');
