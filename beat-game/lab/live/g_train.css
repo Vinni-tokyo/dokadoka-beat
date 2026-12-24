@@ -48,30 +48,38 @@
 .tnOut p{margin:0 0 12px;font:600 16px/1.3 var(--ff);color:var(--txt)}
 .tnOut b{font:700 24px/1.2 var(--ff);color:var(--txt)}
 .tnOut button{width:240px}
-/* 박 판(12-24): 원어민 기차 = 위 선로(듣기만) · 내 기차 = 아래 선로(공이 있는 땅) */
+/* 박 판(12-25): 위 = 말소리 조각구름(원어민 보라 · 나 연두) · 아래 = 공과 상자 */
 .rdBox.bt{--rdT:230px}
 .bt .rdS{top:66px}
-.bt .rdView::before{content:"";position:absolute;left:0;right:0;top:calc(66px + var(--raJ,34px)*1.12 + 13px);height:2px;background:#9d8cff40}
 .bt .rdBall b{transition:transform .07s ease-out}
 .bt .rdBall.rdy b{transform:scale(1.05,.95)}
 .bt .tnJ{top:calc(var(--raLy) + 19px + 23px + var(--rdT) + var(--raJ,34px)*1.12 + 62px)}
 .bt .raLbl.me{top:calc(var(--raLy) + 23px + var(--rdT) + var(--raJ,34px)*1.12 + 48px)}   /* 내 차례 글은 내 선로 밑 · 원어민 글은 위 선로 위 */
 .bt .tnJ{top:calc(var(--raLy) + 23px + var(--rdT) + var(--raJ,34px)*1.12 + 40px)}
-.bt .tnJ.bell{top:calc(var(--raLy) + 23px + var(--rdT) - 36px);left:calc(28% - 38px);font-size:20px;color:var(--me)}
 .bt .rdBall b{scale:1.25}   /* 공 30px(부딪히는 셈은 그대로) */
 .tnP[hidden]{display:none}
-/* 기차 위에서 놓친 공 */
-.tnFall{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#fff;z-index:4;pointer-events:none}
 
-/* 12-24 밤: 위 선로 = 말(원어민 보라 · 나 연두) · 아래 선로 = 치는 박마다 한 칸(글 없음) */
-.tnBt{position:absolute;left:0;top:calc(var(--rdT) - 66px + var(--raJ,34px)*1.12 - 12px)}   /* 낮은 기차 = 높이 25(바퀴까지) */
-.tn .tnBt .rdCk+.rdCk::before{top:12px}
-.tn .rdS .tnBt .rdJ{display:block;height:20px;margin:0;padding:0;line-height:0;border-radius:8px 8px 5px 5px;box-sizing:border-box;background:#313c19;border-color:var(--me)}
+.tnBt{position:absolute;left:0;top:calc(var(--rdT) - 66px + var(--raJ,34px)*1.12 - 12px)}   /* 상자 자리의 기준 = 땅 위 25 */
 .bt .raLbl.me.up{top:var(--raLy)}
 .bt .rdTip{top:calc(var(--raLy) + 23px + var(--rdT) + var(--raJ,34px)*1.12 + 84px);font:700 18px/1.2 var(--ff);color:var(--txt)}
 /* 머리 위 상자: 밑 = 땅 위 80px(tnBt 윗변 = 땅 위 25 → 80 + 34 − 25 = 89) */
-.tnX{position:absolute;top:-89px;width:34px;height:34px;margin-left:-17px;box-sizing:border-box;border:3px solid #c8ff3e;border-radius:8px;background:linear-gradient(#c8ff3e,#c8ff3e) 50% 50%/3px 100% no-repeat,linear-gradient(#c8ff3e,#c8ff3e) 50% 50%/100% 3px no-repeat,#5d7a1c}
+.tnX{position:absolute;top:-89px;width:34px;height:34px;margin-left:-17px;box-sizing:border-box;border:3px solid #ffcf3f;border-radius:8px;background:linear-gradient(#ffcf3f,#ffcf3f) 50% 50%/3px 100% no-repeat,linear-gradient(#ffcf3f,#ffcf3f) 50% 50%/100% 3px no-repeat,#8a6510;transition:opacity .2s}   /* 노랑 = 치는 것(연두 = 내가 말하는 것과 안 섞이게) */
 .tnX.br{visibility:hidden}
 .tnXf{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:12px;background:#fff;z-index:5;pointer-events:none}
-.tnXp{position:absolute;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:3px;background:var(--me);z-index:5;pointer-events:none}
+.tnXp{position:absolute;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:3px;background:#ffcf3f;z-index:5;pointer-events:none}
 .tnXp.w{background:#fff;width:9px;height:9px}
+.tnX.no{border-color:#4a4a5c;background:#1c1c26;transform:translateY(78px) rotate(14deg);opacity:0;transition:transform .42s ease-in,opacity .42s ease-in,background .1s}
+/* 말소리 조각구름(12-25 사용자 「기차가 아니라 말소리 구름 · 뭉개뭉개 말고 조각구름」): 납작한 몸 + 위로 작은 봉우리 둘 + 떨어져 나온 조각 둘 · 테두리 · 바퀴 · 이음쇠 없음 */
+.bt.tn .rdS .rdJ{--cl:#2b2647;border:0;border-radius:24px 24px 18px 22px;background:var(--cl);padding:8px 18px}
+.bt.tn .rdS.me .rdJ{--cl:#2a3416}
+.bt.tn .rdS.cur.pa .rdCk.on .rdJ{--cl:#4c4088;background:var(--cl)}
+.bt.tn .rdS.cur.me .rdCk.on .rdJ{--cl:#4c6118;background:var(--cl)}
+.bt.tn .rdCk+.rdCk::before{display:none}
+.bt.tn .rdJ::before{content:"";position:absolute;z-index:-1;left:20%;top:-14px;width:40px;height:34px;border-radius:50%;background:var(--cl);box-shadow:32px 5px 0 -3px var(--cl),-22px 9px 0 -7px var(--cl)}
+.bt.tn .rdJ::after{left:auto;right:-17px;bottom:9px;width:13px;height:8px;border-radius:8px;background:var(--cl);box-shadow:-6px 10px 0 -1px var(--cl),9px -9px 0 -2px var(--cl)}
+.bt.tn .rdCk:nth-child(even) .rdJ{border-radius:22px 24px 24px 17px}
+.bt.tn .rdCk:nth-child(even) .rdJ::before{left:auto;right:20%;box-shadow:-34px 6px 0 -5px var(--cl),22px 10px 0 -8px var(--cl)}
+/* 남은 기회 = 하트(박 판) */
+.tnL.ht{transform-origin:100% 50%}
+.tnL.ht i{width:22px;height:20px;border-radius:0;border:0;background:#fff;clip-path:path('M11 19C4 13 1 10 1 6a5 5 0 0 1 10-2a5 5 0 0 1 10 2c0 4-3 7-10 13z')}
+.tnL.ht i.x{border:0;background:#3a3a48}

@@ -365,8 +365,7 @@ LIVE.reg('rally',{async run(stage,o){
     el.className='rdS '+w+(g.notes&&g.notes.length?' H':'')+(g.hide?' hide':'');
     el.innerHTML=u.ck.map((c,i)=>'<div class="rdCk"><span class="rdJ" lang="ja">'+[...c[0]].map(ch=>'<span class="rdG">'+esc(ch)+'</span>').join('')+'</span>'+(per?'<span class="rdK">'+esc(kw[i]||'')+'</span>':'')+'</div>').join('');
     tape.append(el);mk.push({g,w,u,el,ks:[...el.children]})}
-   const allT=TM?segs.flatMap(g=>(g.notes||[]).map(n=>n.T)):[];   /* 칸 길이 = 다음 치는 자리까지(리듬이 눈에 보임) */
-   const beatCars=(g,el)=>{const d=document.createElement('div'),W=g.notes.map(n=>{const z=Math.min(9e9,...allT.filter(t=>t>n.T+.01))-n.T;return (z<2.05*B?z:B)*SPD-6}),xs=g.notes.map(n=>(n.T-t0+TR.LAGB)*SPD+11.25);d.className='tnBt';d.innerHTML=xs.map((x,i)=>'<div class="rdCk" style="left:'+x.toFixed(1)+'px"><span class="rdJ" style="width:'+W[i].toFixed(1)+'px">&nbsp;</span></div>').join('');el.append(d);return {el:d,ks:[...d.children],xs,ws:W,snd:g.notes.map(n=>n.T-g.a)}};   /* 박 판: 치는 박마다 기차 한 칸 */
+   const beatCars=(g,el)=>{const d=document.createElement('div'),xs=g.notes.map(n=>(n.T-t0)*SPD);d.className='tnBt';el.append(d);return {el:d,ks:[],xs,ws:xs.map(()=>0),snd:g.notes.map(n=>n.T-g.a)}};   /* 박 판: 상자가 붙는 자리(그리기는 g_train.js) */
    SPD=200;for(const m of mk)m.ks.forEach((k,i)=>{const t1=i+1<m.ks.length?m.u.ck[i+1][1]*E:BAR-.25,need=(k.getBoundingClientRect().width+14)/(t1-m.u.ck[i][1]*E);if(need>SPD)SPD=need});SPD=Math.min(Math.ceil(SPD),Math.round(240*Math.min(390,innerWidth)/390));if(TR)SPD=TM?Math.max(TZ.spd,(view.clientWidth*(1-ANC)-11.25)/(2*B)):TZ.spd;   /* 박 판: 기차 머리는 치기 꼭 두 박 앞에 화면 끝에서 나타나 · 한 박 앞(땡)에 신호등 · 치는 박에 공 — 같은 간격 */
    PUSH=0;const it0=new Map();   /* 12-21 리드 · 검수 🔴1: 상한 240px/s(폭 390 기준 · 좁으면 비례) */
    // 12-22 리드(사용자 「마다부터 문장이 음원보다 늦게 나와」): 겹침은 뒤 덩어리를 늦게 밀지 않고 앞 덩어리를 왼쪽(일찍)으로 당겨 풂 — 어떤 덩어리도 제 소리 시각보다 늦게 앵커에 오지 않음
@@ -396,7 +395,7 @@ LIVE.reg('rally',{async run(stage,o){
     PT.forEach((p,i)=>{if(!p.tg)return;const z=PT[i+1];p.at=z?p.t+(z.t-p.t)/3:p.t+E/3;p.ox=z?p.x+(z.x-p.x)/3:p.x+E*SPD/3;   /* 27차: 꼭대기 → 호의 앞 1/3(그 자리 공 높이 ≈ 32px · 8분 호 ≈ 21px > 장애물 16px) */p.n.at=p.at;if(p.n.el)p.n.el.style.left=p.ox.toFixed(1)+'px'});
     if(!gnd.isConnected)view.prepend(gnd)}   /* 땅 선 = 띠 창에 고정(고른 선이라 흘러도 같아 보임 · 긴 요소 안 만듦) */
    lit=null;ckOn=-2;bk=''}
-  const lab=g=>!g?['','',' ']:g.rest?(g.swap?['rs','역할 바꿔요'+(g.nxb&&g.nxb.ask?' · 이번엔 내가 물어요':''),TM&&g.nxw==='me'?'me up':g.nxw]:g.nxb?lab(g.nxb):['','',' ']):g.bc?(g.who==='pa'?['bl','<i class="ic">'+ICO.ear+'</i>원어민 · '+(TM?(g.auto?'들어요':'들으며 톡톡'):(TR?'들으며':'듣고')+' 톡'),'pa']:[g.ask?'bq':g.ans?'ba':g.mic?'bm':'bs',(g.mic?'<i class="bcMic"></i>':'')+(g.ask?XR.bcAsk||'나 · 물어요':g.ans?XR.bcAns||'나 · 대답해요':TM?(g.cell<6?'나 · 치지 말고 말해요':'나 · 말해요'):'나 · 말하며 톡'),TM?'me up':'me']):g.kind==='tut'?['t',RUN?'이제 직접 · '+(TR?TR.tx(o.key).HOP:'장애물 앞에서 톡'):'따라 쳐 보기 · 공이 원에 닿을 때 톡',g.w]   /* 12-22 ⑨ 쉼 칸 = 다음 차례 색 · 주고받기 말하기 칸 = 물어요/대답해요 · ⑧ 첫 말하기 칸만 연두 마이크 점 깜빡 */:g.who==='pa'?(g.kind==='listen'?['pl','<i class="ic">'+ICO.ear+'</i>'+PN+' · 들어요','pa']:['ph',PN+' · 톡','pa'])
+  const lab=g=>!g?['','',' ']:g.rest?(g.swap?['rs','역할 바꿔요'+(g.nxb&&g.nxb.ask?' · 이번엔 내가 물어요':''),TM&&g.nxw==='me'?'me up':g.nxw]:g.nxb?lab(g.nxb):['','',' ']):g.bc?(g.who==='pa'?['bl','<i class="ic">'+ICO.ear+'</i>원어민 · '+(TM?(g.auto?'들어요':''+(TM?'상자가 오면 톡':'들으며 톡톡')+''):(TR?'들으며':'듣고')+' 톡'),'pa']:[g.ask?'bq':g.ans?'ba':g.mic?'bm':'bs',(g.mic?'<i class="bcMic"></i>':'')+(g.ask?XR.bcAsk||'나 · 물어요':g.ans?XR.bcAns||'나 · 대답해요':TM?(g.cell<6?'나 · 치지 말고 말해요':'나 · 말해요'):'나 · 말하며 톡'),TM?'me up':'me']):g.kind==='tut'?['t',RUN?'이제 직접 · '+(TR?TR.tx(o.key).HOP:'장애물 앞에서 톡'):'따라 쳐 보기 · 공이 원에 닿을 때 톡',g.w]   /* 12-22 ⑨ 쉼 칸 = 다음 차례 색 · 주고받기 말하기 칸 = 물어요/대답해요 · ⑧ 첫 말하기 칸만 연두 마이크 점 깜빡 */:g.who==='pa'?(g.kind==='listen'?['pl','<i class="ic">'+ICO.ear+'</i>'+PN+' · 들어요','pa']:['ph',PN+' · 톡','pa'])
    :g.who==='me'?(g.kind==='listen'?['ml','<i class="ic">'+ICO.ear+'</i>'+MT+' · 들어요','me']:['mh'+(g.hide?'x':''),MT+' · 말하며 톡'+(g.hide?' · 일본어 없이':''),'me']):['','',' '];
   // 불티(딱만): 고리 위로 작은 연두 점 4개가 위쪽 부채꼴(−135° ~ −45°)로 튀었다 사라짐(280ms · 퍼지는 원 아님)
   // 타겟 원 깨짐(25차): 조각(원 색 · 5×2.5px)이 위 · 옆으로 튀었다 떨어지며 사라짐(320ms) — 퍼지는 원 · 모이는 원 아님
@@ -412,7 +411,7 @@ LIVE.reg('rally',{async run(stage,o){
   const onRs=()=>{if(!root.isConnected)return removeEventListener('resize',onRs);fit()};addEventListener('resize',onRs);
   // 이름표 고르기(검수 🟡2 · 🟡4 · 🟢): 들어가기 · 따라 쳐 보기 뒤 = 「곧 시작 · ○○ 말부터」(회색 · 둘레 없음) · 「들어요」는 그 문장 소리 0.3초 앞부터
   //  소리가 끝난(0.3초 뒤) 칸 = 다음 칸 미리(듣기면 「다음 · ○○ 말」) · 따라 쳐 보기 = 첫 고리가 화면에 들어오기 전엔 「곧 시작」 · 두 마디 동안 안 치면 「화면 아무 데나 톡」. 둘레 색 = 이름표 색(같은 칸)
-  const INL=['in',TM?'먼저 들어요 · 곧 시작':TR?'박마다 톡톡 · 곧 시작':PN+(RUN?'부터 · 장애물 오면 톡':'부터 · 원이 오면 톡'),'hint'];   /* 26차 */
+  const INL=['in',TM?'한 번 듣고 나서 쳐요':TR?'박마다 톡톡 · 곧 시작':PN+(RUN?'부터 · 장애물 오면 톡':'부터 · 원이 오면 톡'),'hint'];   /* 26차 */
   const inView=(g,now,W0)=>{const q=g.notes&&LP.find(q=>g.notes.includes(q.n));return q?W0*ANC+q.x-(now-t0)*SPD<=W0-8:now>=g.a-1}   /* 그 칸 첫 원이 화면에 들어왔나(≈1초 앞) */
   function pickLabel(now,g,nx,W0){
    if(g.who==='in'||g.kind==='tut'&&phase!=='tut')return nx&&nx.who!=='end'&&nx.who!=='in'&&nx.kind!=='tut'&&(nx.kind==='listen'?now>=nx.a-.3:inView(nx,now,W0))?[lab(nx),nx]:[INL,null];
@@ -516,7 +515,7 @@ LIVE.reg('rally',{async run(stage,o){
    // 헛탭(어느 음의 창에도 안 듦 · 12-21 리드): 공 아래 지금 자리에 회색 5px 점이 120ms 보였다 사라짐 — 소리 · 진동 · 퍼짐 없음 · 고리 · 공 · 글자는 그대로
    //  검수 🟡3: 점은 공 바로 밑(과녁처럼 안 보이게) · 듣는 칸에서 처음 한 번 「듣고 나서 쳐요」 · 치는 칸 한 문장에 헛탭 3번 넘으면 「고리에서만 톡」 한 번(이름표 옆 작은 글 1.5초)
    off(lis){if(!this.on)return;if(TM&&shown&&shown.auto&&++lisN===3)lisT=performance.now()+2500;   /* 듣는 칸에서 세 번 치면 한 번만 알림(벌 없음) */
-    if(TM&&trn){stage.sfx('whiff');trn.whiff(lastT);if(!lis&&Math.abs(trn.offBy(lastT))<.6*B){trn.judge('off',trn.offBy(lastT));setCombo(0)}return}if(TR){if(trn&&trn.free1(lastT)){stage.sfx('hit');setCombo(combo+1)}return}   /* 빈 박을 맞춰 친 것도 연속에 쌓임(12-23 사용자 「리듬에 맞춰 탭핑하는 느낌」) */if(RUN){offP=performance.now();if(!lis&&shown&&!tipR&&(shown.offN=(shown.offN||0)+1)>3){tipR=true;tip.classList.toggle('pa',lbl.classList.contains('pa'));this.tip('장애물 앞에서 톡',1.5);const q=LP.find(q=>q.t>lastNow&&q.n.el&&q.n.el._m);if(q)q.n.el._m.animate([{filter:'brightness(1)'},{filter:'brightness(2)',boxShadow:'0 0 10px currentColor',offset:.25},{filter:'brightness(1)',offset:.5},{filter:'brightness(2)',boxShadow:'0 0 10px currentColor',offset:.75},{filter:'brightness(1)'}],{duration:1000})}return}   /* 27차: 이름표 색 · 크기 + 다음 발판 1초 반짝 */const d=document.createElement('i');d.className='rdOff';d.style.left=lastBx.toFixed(1)+'px';d.style.top='calc(var(--rdT) - '+(14.5+lastHy-11.5).toFixed(1)+'px)';tape.append(d);
+    if(TM&&trn){stage.sfx('whiff');trn.whiff(lastT);if(!lis&&Math.abs(trn.offBy(lastT))<.8*B){trn.judge('off',trn.offBy(lastT));setCombo(0)}return}if(TR){if(trn&&trn.free1(lastT)){stage.sfx('hit');setCombo(combo+1)}return}   /* 빈 박을 맞춰 친 것도 연속에 쌓임(12-23 사용자 「리듬에 맞춰 탭핑하는 느낌」) */if(RUN){offP=performance.now();if(!lis&&shown&&!tipR&&(shown.offN=(shown.offN||0)+1)>3){tipR=true;tip.classList.toggle('pa',lbl.classList.contains('pa'));this.tip('장애물 앞에서 톡',1.5);const q=LP.find(q=>q.t>lastNow&&q.n.el&&q.n.el._m);if(q)q.n.el._m.animate([{filter:'brightness(1)'},{filter:'brightness(2)',boxShadow:'0 0 10px currentColor',offset:.25},{filter:'brightness(1)',offset:.5},{filter:'brightness(2)',boxShadow:'0 0 10px currentColor',offset:.75},{filter:'brightness(1)'}],{duration:1000})}return}   /* 27차: 이름표 색 · 크기 + 다음 발판 1초 반짝 */const d=document.createElement('i');d.className='rdOff';d.style.left=lastBx.toFixed(1)+'px';d.style.top='calc(var(--rdT) - '+(14.5+lastHy-11.5).toFixed(1)+'px)';tape.append(d);
     if(!lis&&shown&&!tipR&&(shown.offN=(shown.offN||0)+1)>3){tipR=true;this.tip('원이 있을 때만 톡',1.5)}   /* 25차: 「듣고 나서 쳐요」 없앰(듣는 칸도 침) */
     d.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:120,easing:'linear'}).onfinish=()=>d.remove()},
    tip(t,sec){tip.textContent=t;tipT=performance.now()+sec*1000},
@@ -574,7 +573,7 @@ LIVE.reg('rally',{async run(stage,o){
   d.animate([{opacity:1},{opacity:0}],{duration:180,easing:'ease-out'}).onfinish=()=>d.remove()};
  stage.tapZone(playEl,ev0=>{
   if(view==='ask'||held)return;
-  if(tutWait){const {n}=tutWait,g=tutCur;tutWait=null;tutGot++;tutMiss=0;watch();tapsAll++;retime(g,g.a+hnow()+.02-n.T);g.fed=true;n.k='perfect';n.dt=0;n.end=true;if(A.trn){A.trn.tap(n.T);A.trn.hit(n,g);}kick(g.a);stage.sfx(A.beat?'pop':'perfect');if(A.beat)stage.sfx('crack');edge(1);vib(18);return}   /* 12-22 ④ 기다려 준 장애물: 친 순간부터 다시 흐름(박도 그 자리에서) */
+  if(tutWait){const {n}=tutWait,g=tutCur;tutWait=null;tutGot++;tutMiss=0;watch();tapsAll++;retime(g,g.a+hnow()+.02-n.T);g.fed=true;n.k='perfect';n.dt=0;n.end=true;if(A.trn){A.trn.tap(n.T);A.trn.hit(n,g);}kick(g.a);stage.sfx(A.beat?'box':'perfect');edge(1);vib(18);return}   /* 12-22 ④ 기다려 준 장애물: 친 순간부터 다시 흐름(박도 그 자리에서) */
   watch();const ev={t:ev0.t+sh,raw:ev0.raw+sh},dz=!!(A&&A.D);if(!dz)spot(ev0.x,ev0.y);   /* D안: 누른 자리 번쩍은 음에 붙은 탭만(아래) */
   tapLog.push(ev.t+LAT.offset());if(A&&A.trn&&!A.beat)A.trn.tap(ev.t);   /* 글자 기차: 언제 톡 해도 뜀 */
   const quick=ev.t-lastT<.1;lastT=ev.t;                                    /* 0.1초 안 겹쳐 친 것만 「천천히」(8분 두 점을 ±40ms 로 쳐도 사이는 0.15초를 넘음) */
@@ -591,7 +590,7 @@ LIVE.reg('rally',{async run(stage,o){
   n.k=k;n.dt=dt;n.raw=ev.raw;n.bias=dt+LIVE.lat.offset();
   if(A){if(!n.el){const g=segs.find(x=>x.notes&&x.notes.includes(n));if(g)A.early(g)}}
   else if(!(n.el&&n.el.isConnected)){const g=segs.find(x=>x.notes&&x.notes.includes(n));if(g&&g!==laneSeg)buildLane(g)}   /* 다음 마디 첫 음을 박 줄이 바뀌기 전에(일찍) 쳐도 그 점이 바로 반응하게 */
-  if(A&&A.beat){{const q=live.filter(m=>m.T<=n.T).sort((a,b)=>b.T-a.T);let r=0;while(q[r+1]&&q[r].T-q[r+1].T<2.05*B)r++;stage.sfx(k==='perfect'?'pop':'pops',0,r);stage.sfx('crack',0,k==='perfect'?1:.5)}A.trn.tap(ev.t)}else stage.sfx(k==='perfect'?'perfect':'hit');edge(k==='perfect'?1:.7);feel(n,k,quick);
+  if(A&&A.beat){stage.sfx('box');A.trn.tap(ev.t)}else stage.sfx(k==='perfect'?'perfect':'hit');edge(k==='perfect'?1:.7);feel(n,k,quick);
   if(!n.tut)setCombo(quick?0:combo+1)},{wave:false});   // 물결은 원어민 소리만(탭 자국을 물결에 안 그림)
 
  // ── 그림(귀에 들리는 시계를 읽기만 함) ──
@@ -665,8 +664,8 @@ LIVE.reg('rally',{async run(stage,o){
   if(held||!segs.length)return;
   let now=clock(ts)+.008;
   if(BCR&&phase==='tut'&&tutCur&&!tutWait&&tutMiss>=(A.beat?(tutGot<2?0:2):A.trn?1:3)){const n=tutCur.notes.find(n=>!n.k);const e=A.trn?0:.08;if(n&&now>=n.T-e){tutWait={n,fz:n.T-e};stage.beat.stop();skipOn()}}   /* 12-22 ④ 세 번 놓치면 공이 장애물 앞에서 기다림(박 소리도 멈춤 · 톡 하면 다시) */
-  // 박 판: 「땡」(치기 꼭 한 박 앞) + 치기 반 박 앞부터 음악을 비워 톡 소리가 들어갈 자리를 냄(원어민 목소리가 남아 있으면 안 비움)
-  if(A&&A.beat&&!tutWait&&(phase==='tut'||phase==='song'))for(const n of live){const d=n.T-B-cnow();if(n.bell===n.T||n.k||d>.15)continue;n.bell=n.T;if(d<-.03||live.some(m=>m.T<n.T-.03&&m.T>n.T-2.05*B))continue;stage.sfx('bell',n.T-B-sh);
+  // 박 판: 치기 반 박 앞부터 음악을 비워 톡 소리가 들어갈 자리를 냄(원어민 목소리가 남아 있으면 안 비움)
+  if(A&&A.beat&&!tutWait&&(phase==='tut'||phase==='song'))for(const n of live){const d=n.T-B-cnow();if(n.bell===n.T||n.k||d>.15)continue;n.bell=n.T;if(d<-.03||live.some(m=>m.T<n.T-.03&&m.T>n.T-2.05*B))continue;
    const i=segs.findIndex(g=>g.notes&&g.notes.includes(n)),pv=segs[i-1],v=phase==='song'&&songH&&songH.gain;if(v&&!(pv&&pv.who==='pa'&&pv.a+pv.vend>n.T-B/2)){v.setTargetAtTime(.35,n.T-B/2-sh,.02);v.setTargetAtTime(1,n.T-.08-sh,.02)}}
   if(tutWait)now=tutWait.fz;R.fnow=now;                                       /* 시험: 이 프레임이 그린 시각 */
   let si=0;while(si+1<segs.length&&now>=vb(segs[si+1],si+1))si++;
@@ -733,7 +732,7 @@ LIVE.reg('rally',{async run(stage,o){
  function unhold(){if(!held||outEl)return;watch();held=false;stuck=0;mvT=0;if(phase==='tut')restartTut();else if(phase==='gap')T0=cnow()+.5+PRE;else if(phase==='song')restartSong()}
  // 12-23 글자 기차: 공 5개를 다 씀 → 곡을 멈추고 고름. 다시 하기 = 곡 처음부터(같은 칸들을 새 시각으로 · 판정을 비움 → 끊긴 판은 안 셈) · 생명 없이 = 그 칸 앞 듣는 칸부터
  function ranOut(){if(outEl||done||stage.aborted||!root.isConnected||phase!=='song')return;hold();
-  outEl=document.createElement('div');outEl.className='tnOut';outEl.innerHTML='<b>공을 다 썼어요</b><p>'+LIVE.train.tx(o.key).TIP+'</p><button type="button" class="btnMain">다시 하기</button><button type="button" class="btnSub">공 걱정 없이 끝까지</button>';root.append(outEl);
+  outEl=document.createElement('div');outEl.className='tnOut';outEl.innerHTML='<b>'+(A.beat?'하트를 다 썼어요':'공을 다 썼어요')+'</b><p>'+LIVE.train.tx(o.key).TIP+'</p><button type="button" class="btnMain">다시 하기</button><button type="button" class="btnSub">'+(A.beat?'놓쳐도 끝까지 하기':'공 걱정 없이 끝까지')+'</button>';root.append(outEl);
   const shut=()=>{outEl.remove();outEl=null;watch();held=false;stuck=0},t=performance.now(),ok=()=>!stage.paused&&performance.now()-t>400;   /* 치던 손이 단추를 누르지 않게 0.4초 */
   outEl.children[2].onclick=()=>{if(!ok())return;shut();tapsAll=0;lastT=-9;A.trn.lives();const g=segs.find(x=>x.kind!=='tut'),na=cnow()+.4+PRE;T0+=na-g.a;R.T0=T0;retime(g,na);R.first=T0+P.first;kick(na,true);playFrom(0)};
   outEl.children[3].onclick=()=>{if(!ok())return;A.trn.lives(true);const h=hnow();shut();restartSong(h)}}

@@ -372,17 +372,13 @@ function tone(type,f0,f1,dur,vol,when){const c=ctx(),t=Math.max(when||0,c.curren
 function fire(x,dest){x.g.connect(dest);x.o.start(x.t);x.o.stop(x.t+x.dur+.02)}
 function hiss(dur,vol,when,dest,hp){const c=ctx(),t=Math.max(when||0,c.currentTime),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
  s.buffer=A.noise;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(dest);s.start(t);s.stop(t+dur+.02)}
-const TOK=[659.3,830.6,987.8,1108.7,987.8,830.6];   /* 미 · 솔# · 시 · 도# · 시 · 솔# */
 function sfx(name,when,k){ctx();
  if(name==='tick')fire(tone('square',1760,1760,.03,.25,when),A.fx);
  else if(name==='hit')fire(tone('triangle',260,130,.09,.8,when),A.fx);
  else if(name==='perfect'){const t=Math.max(when||0,A.ctx.currentTime);fire(tone('square',880,880,.05,.3,t),A.fx);fire(tone('square',1320,1320,.08,.3,t+.05),A.fx)}
  else if(name==='clap'||name==='clap2'){hiss(.08,.5,when,A.fx,1400);fire(tone('triangle',name==='clap2'?330:220,name==='clap2'?165:110,.07,.6,when),A.fx)}   /* 12-23 박 판: 박마다 치는 손뼉 소리(clap2 = 말 첫소리 박) */
- /* 12-24 박 판(리듬 천국 영상에서 잰 것): 땡 = 치기 꼭 한 박 앞 신호 · pop = 딱 맞은 톡(음악보다 훨씬 크게) · pops = 조금 벗어난 톡(둔한 소리) · whiff = 헛손질 */
- else if(name==='bell'){fire(tone('sine',1661,1661,.2,.26,when),A.voice);fire(tone('sine',3322,3322,.09,.1,when),A.voice)}
- else if(name==='pop'){const f=TOK[(k||0)%TOK.length];fire(tone('sine',f,f,.2,.34,when),A.voice);fire(tone('sine',f*3.93,f*3.93,.06,.13,when),A.voice);hiss(.015,.08,when,A.voice,7000)}   /* 12-25 사용자 「효과음이 너무 탁해」: 맑은 나무 건반 소리 · 곡의 조(올림다단조) 다섯 음에서 한 줄 안에 차례로 오름 */
- else if(name==='pops'){const f=TOK[(k||0)%TOK.length];fire(tone('sine',f,f,.12,.22,when),A.voice)}
- else if(name==='crack'){const t=Math.max(when||0,A.ctx.currentTime),g=k||1;hiss(.03,.26*g,t,A.voice,1800);hiss(.05,.2*g,t+.028,A.voice,3200);hiss(.09,.11*g,t+.06,A.voice,5200)}   /* 12-25 머리 위 상자가 깨지는 소리: 「빠」 뒤에 잔 조각 둘(톡 음과 함께 남 · k = 세기) */
+ /* 12-25 박 판(사용자 「소리가 여러 개로 바뀌고 있는데 · 마리오는 어떤 방식이었는지 보고 참고해서」): 같은 동작 = 늘 같은 소리 하나 · 상자 = 짧은 첫 음 + 0.08초 뒤 높은 둘째 음이 길게 울림(원리만 · 음과 음색은 우리 것 — 곡의 조 올림다단조의 도# → 솔#) · whiff = 상자 없이 뛴 소리(아주 작게) */
+ else if(name==='box'){const t=Math.max(when||0,A.ctx.currentTime);for(const [f,d,a,l] of [[1108.7,0,.07,.2],[1661.2,.08,.42,.24]]){fire(tone('triangle',f,f,a,l,t+d),A.voice);fire(tone('square',f,f,a*.7,l*.16,t+d),A.voice)}}
  else if(name==='whiff')hiss(.05,.07,when,A.voice,5000);
  else if(name==='stamp'){fire(tone('sine',110,42,.2,1,when),A.fx);hiss(.07,.5,when,A.fx,1200)}}
 LIVE.audio={get ctx(){return ctx()},load,env,playBuf};LIVE.sfx=sfx;
