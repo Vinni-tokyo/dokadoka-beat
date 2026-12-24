@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0b10">
+<title>ドカドカビート · 韓国語</title>
+<!-- 2026-12-24 라이브 무대 한국어판(일본인을 위한 한국어 · 시제품 · 2권 17장 뼈대 · 화면 글 일본어)
+     영어판(../live_en)과 같은 꼴: 판 껍데기 · 시계 · 지연 보정 = ../live/core.js · 연습 판 = ../live/g_rally.js · 새 말 소개 3쪽 = ../live/g_intro.js 를 그대로 씀. 이 폴더는 입구 · 자료 어댑터 · 권/장 화면 · 화면 글(ko.js)만.
+     화면: 홈(오늘 반복 · 레벨 · 이어 하기 · 1巻/2巻 · 장 지도) → (장 처음이면 이야기) → 장(대화 카드 · 곡 없는 대화 = 準備中) → (대화 처음이면 소개) → 연습 판 → 결과 → … → 장 끝
+     꼬리: ?reset=1(한국어판 기록 지움) · ?tut=0|1 · ?how=0|1 · ?intro=0|1 · ?day=N -->
+<link rel="stylesheet" href="../live/live.css?v=6">
+<link rel="stylesheet" href="../live/g_intro.css?v=2">
+<link rel="stylesheet" id="ryCss" href="../live/g_rally.css?v=72">
+<link rel="stylesheet" href="ko.css?v=2">
+<script src="../../pwa.js?v=2"></script></head><body>
+<div id="app">
+
+ <!-- 홈: 오늘 반복 · 레벨 · 이어 하기 큰 단추 · 권 고르기 · 장 지도 -->
+ <section id="home" class="scr" data-nt>
+  <header class="koTop"><b>ドカドカビート · 韓国語</b><span class="koLv"><b id="hLv"></b><i><u id="hXp"></u></i></span></header>
+  <div class="koReps"><span data-t="reps"></span><b id="hReps">0</b><span class="koStreak" id="hDay"></span><span class="koXpT" id="hXpT"></span></div>
+  <button class="btnMain koGo" id="hGo" type="button"></button>
+  <div class="koVols" role="tablist"><button type="button" class="koVol" data-v="1">1巻</button><button type="button" class="koVol" data-v="2">2巻</button></div>
+  <div class="koMap" id="hMap"></div>
+  <div id="hVid" hidden></div><!-- 다음: 영상 단원(KO_VIDEO_FLOW) 들어갈 자리 · 지금은 비어 있음 -->
+ </section>
+
+ <!-- 장 앞 이야기 -->
+ <section id="story" class="scr" data-nt>
+  <header class="koTop"><button type="button" class="pill" id="stX" data-ta="close">‹</button><b id="stT"></b></header>
+  <div class="koStory" id="stBody"></div>
+  <button class="btnMain" id="stGo" type="button"></button>
+ </section>
+
+ <!-- 장: 오늘 반복 · 오늘 할 일 한 줄 · 대화 카드(카드를 누르면 듣기 + 고르기) · 큰 단추 하나(고른 대화 시작) -->
+ <section id="ch" class="scr" data-nt>
+  <header class="koTop"><button type="button" class="pill" id="chX" data-ta="close">‹</button><b id="chT"></b><button type="button" class="koLink" id="chStory" data-t="story"></button></header>
+  <div class="koReps"><span id="chRepsL"></span><b id="chReps">0</b></div>
+  <div class="koDay" id="chDay"></div>
+  <div class="koMsg" id="chMsg" hidden></div>
+  <div class="koList" id="chList"></div>
+  <button class="btnMain" id="chGo" type="button"></button>
+ </section>
+
+ <!-- 판(../live/core.js 가 씀 · 라이브 무대와 같은 틀) -->
+ <section id="play" class="scr">
+  <header id="top"><button class="pill" id="xClose" type="button" data-ta="close">✕</button><span id="tProg" aria-hidden="true"></span><button type="button" id="tFeel" hidden></button><span id="tScene" hidden></span></header>
+  <div id="win"></div>
+  <footer id="bot" hidden>
+   <div class="bRow"><span id="dots"></span><span id="judge"></span></div>
+   <div id="line"></div>
+  </footer>
+  <div id="foot" hidden></div>
+  <div id="quit" hidden data-nt><div class="qBox"><b data-t="quitQ"></b><span data-t="quitS"></span><div class="qRow"><button type="button" class="btnSub" id="qYes" data-t="quitY"></button><button type="button" class="btnMain" id="qNo" data-t="quitN"></button></div></div></div>
+ </section>
+
+ <!-- 결과: 오늘 반복(큰 수) · 레벨업 · 들은 번 · 따라 말한 번 · 맞힌 톡 · 뒷이야기 · 두 문장 · 문형 · 발음 · 단추(장 · 한 번 더 · 다음) -->
+ <section id="res" class="scr" data-nt>
+  <header class="koTop"><b id="rsT"></b></header>
+  <div class="koRes">
+   <span class="koBigL" data-t="reps"></span><b class="koBig" id="rsReps">0</b>
+   <b class="koLvUp" id="rsLv" hidden></b>
+   <div class="koRow"><span><span data-t="heard"></span> <b id="rsCall">0</b></span><span><span data-t="said"></span> <b id="rsResp">0</b></span><span><span data-t="hit"></span> <b id="rsBeat"></b></span></div>
+   <div class="koSent" id="rsSent"></div>
+  </div>
+  <div class="koBtns"><button class="btnSub" id="rsList" type="button" data-t="list"></button><button class="btnSub" id="rsAgain" type="button" data-t="again"></button><button class="btnMain" id="rsNext" type="button"></button></div>
+ </section>
+
+ <!-- 장 끝: 이야기 close · 오늘 반복 · 이 장에서 익힌 문장 · 다음 장 | 홈 -->
+ <section id="end" class="scr" data-nt>
+  <header class="koTop"><b id="edT"></b></header>
+  <div class="koRes koEnd">
+   <b class="koEndH" id="edH"></b>
+   <p class="koStoryEnd" id="edStory"></p>
+   <span class="koBigL" data-t="reps"></span><b class="koBig" id="edReps">0</b>
+   <ul class="koSents" id="edSents"></ul>
+  </div>
+  <button class="btnMain" id="edList" type="button"></button>
+ </section>
+
+ <!-- 소리를 못 받음: 말없이 목록으로 가지 않음 -->
+ <section id="fail" class="scr" data-nt>
+  <div class="koRes"><b class="koFailH" id="flH" data-t="noSnd"></b><span class="koFailS" data-t="noSndS"></span></div>
+  <div class="koBtns"><button class="btnSub" id="flList" type="button" data-t="list"></button><button class="btnMain" id="flRetry" type="button" data-t="retry"></button></div>
+ </section>
+</div>
+<script src="../live/core.js?v=47"></script>
+<script src="../live/g_rally.js?v=104"></script>
+<script src="ko.js?v=2"></script>
+<script src="../live/g_intro.js?v=3"></script>
+</body></html>

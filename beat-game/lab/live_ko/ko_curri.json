@@ -1,0 +1,243 @@
+{
+ "_note": "make_ko_curri.py 가 ko_ch*.json · ko_story_*.json 에서 만듦(손으로 고치지 않음). 곡 유무는 화면이 drill_ko.json 으로 봄.",
+ "v": 1,
+ "vols": [
+  {
+   "vol": 1,
+   "name_ja": "1巻 · ソウル最初の月",
+   "name_ko": "1권 · 서울 첫 달",
+   "chs": [
+    {
+     "n": 1,
+     "id": "K1",
+     "file": "ko_ch1.json",
+     "name_ja": "コンビニのレジ · ソウル最初の夜",
+     "name_ko": "편의점 계산대 · 서울 첫날 밤",
+     "ks": [
+      "ko-konbini-1",
+      "ko-konbini-2",
+      "ko-konbini-3"
+     ],
+     "ready": true,
+     "story": {
+      "open": [
+       "夜十時、ソウル。スーツケースの車輪がひとつ、ガタガタ鳴っています。明日からここで働いて、ここで暮らします。",
+       "知っている韓国語は「アンニョンハセヨ」と「カムサハムニダ」の二つだけ。",
+       "宿へ向かう坂の下に、明かりのついたコンビニがあります。今夜の晩ごはんはここで買うことにしました。"
+      ],
+      "close": "コンビニのレジで聞く言葉は、だいたいこの三つ。袋は要りますか、お支払いはどうしますか、レシートはどうしますか。もうソウルのどのコンビニでも大丈夫です。"
+     },
+     "before": {
+      "ko-konbini-1": "三角おにぎりとカップラーメンをレジに置きます。店員さんがバーコードを読み取りながら、短く何か聞きます。",
+      "ko-konbini-2": "画面に金額が出ました。財布には日本から持ってきたカードが一枚。店員さんがこちらを見ます。",
+      "ko-konbini-3": "ピッ。支払いが終わって、レジから細長い紙が出てきます。"
+     },
+     "after": {
+      "ko-konbini-1": "店員さんが袋を一枚広げて、おにぎりを入れてくれます。ソウルで初めての韓国語、通じました。",
+      "ko-konbini-2": "店員さんが読み取り機を指さします。カードを差し込むと、すぐに終わりました。",
+      "ko-konbini-3": "店員さんがうなずいて、紙を引っ込めます。ドアを出るとき、後ろから「안녕히 가세요」。今度はわかります。"
+     }
+    },
+    {
+     "n": 2,
+     "id": "K2",
+     "file": "",
+     "name_ja": "食堂 · 注文する",
+     "name_ko": "식당 · 주문",
+     "ks": [],
+     "ready": false,
+     "story": {},
+     "before": {},
+     "after": {}
+    },
+    {
+     "n": 3,
+     "id": "K3",
+     "file": "",
+     "name_ja": "地下鉄 · 道をたずねる",
+     "name_ko": "지하철 · 길 묻기",
+     "ks": [],
+     "ready": false,
+     "story": {},
+     "before": {},
+     "after": {}
+    },
+    {
+     "n": 4,
+     "id": "K4",
+     "file": "",
+     "name_ja": "初出勤 · あいさつと自己紹介",
+     "name_ko": "첫 출근 · 인사와 자기소개",
+     "ks": [],
+     "ready": false,
+     "story": {},
+     "before": {},
+     "after": {}
+    },
+    {
+     "n": 5,
+     "id": "K5",
+     "file": "",
+     "name_ja": "下宿の朝",
+     "name_ko": "하숙집 아침",
+     "ks": [],
+     "ready": false,
+     "story": {},
+     "before": {},
+     "after": {}
+    },
+    {
+     "n": 6,
+     "id": "K6",
+     "file": "",
+     "name_ja": "かぜをひいた日 · 薬局",
+     "name_ko": "감기 든 날 · 약국",
+     "ks": [],
+     "ready": false,
+     "story": {},
+     "before": {},
+     "after": {}
+    },
+    {
+     "n": 7,
+     "id": "K7",
+     "file": "",
+     "name_ja": "会食 · 一杯の約束",
+     "name_ko": "회식 · 한잔 약속",
+     "ks": [],
+     "ready": false,
+     "story": {},
+     "before": {},
+     "after": {}
+    },
+    {
+     "n": 8,
+     "id": "K8",
+     "file": "",
+     "name_ja": "ソヨンと過ごした土曜日",
+     "name_ko": "서연과 보낸 토요일",
+     "ks": [],
+     "ready": false,
+     "story": {},
+     "before": {},
+     "after": {}
+    }
+   ]
+  },
+  {
+   "vol": 2,
+   "name_ja": "2巻 · ソウルの暮らし",
+   "name_ko": "2권 · 서울 생활",
+   "chs": [
+    {
+     "n": 9,
+     "id": "K9",
+     "file": "",
+     "name_ja": "病院 · 休みの連絡",
+     "name_ko": "병원 · 쉬는 날 연락",
+     "ks": [],
+     "ready": false,
+     "story": {},
+     "before": {},
+     "after": {}
+    },
+    {
+     "n": 10,
+     "id": "K10",
+     "file": "",
+     "name_ja": "韓国語が上達 · 語学堂",
+     "name_ko": "한국어가 늘어요 · 어학당",
+     "ks": [],
+     "ready": false,
+     "story": {},
+     "before": {},
+     "after": {}
+    },
+    {
+     "n": 11,
+     "id": "K11",
+     "file": "",
+     "name_ja": "服を買いに · 比べる · 交換",
+     "name_ko": "옷 사러 간 날",
+     "ks": [],
+     "ready": false,
+     "story": {},
+     "before": {},
+     "after": {}
+    },
+    {
+     "n": 12,
+     "id": "K12",
+     "file": "",
+     "name_ja": "うっかりした日 · おわび",
+     "name_ko": "깜빡한 날 · 사과",
+     "ks": [],
+     "ready": false,
+     "story": {},
+     "before": {},
+     "after": {}
+    },
+    {
+     "n": 13,
+     "id": "K13",
+     "file": "",
+     "name_ja": "聞いた話を伝える",
+     "name_ko": "들은 소식 전하기",
+     "ks": [],
+     "ready": false,
+     "story": {},
+     "before": {},
+     "after": {}
+    },
+    {
+     "n": 14,
+     "id": "K14",
+     "file": "",
+     "name_ja": "釜山旅行の計画",
+     "name_ko": "부산 여행 계획",
+     "ks": [],
+     "ready": false,
+     "story": {},
+     "before": {},
+     "after": {}
+    },
+    {
+     "n": 15,
+     "id": "K15",
+     "file": "",
+     "name_ja": "部屋さがし · 不動産屋",
+     "name_ko": "집 구하기 · 부동산",
+     "ks": [],
+     "ready": false,
+     "story": {},
+     "before": {},
+     "after": {}
+    },
+    {
+     "n": 16,
+     "id": "K16",
+     "file": "",
+     "name_ja": "銀行 · 外国人登録",
+     "name_ko": "은행 · 외국인 등록",
+     "ks": [],
+     "ready": false,
+     "story": {},
+     "before": {},
+     "after": {}
+    },
+    {
+     "n": 17,
+     "id": "K17",
+     "file": "",
+     "name_ja": "新しいチームの最初の週",
+     "name_ko": "새 팀 첫 주",
+     "ks": [],
+     "ready": false,
+     "story": {},
+     "before": {},
+     "after": {}
+    }
+   ]
+  }
+ ]
+}
