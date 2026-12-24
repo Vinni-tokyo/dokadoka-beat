@@ -10,14 +10,14 @@
 <link rel="stylesheet" href="../live/live.css?v=6">
 <link rel="stylesheet" href="../live/g_intro.css?v=2">
 <link rel="stylesheet" id="ryCss" href="../live/g_rally.css?v=72">
-<link rel="stylesheet" href="ko.css?v=4">
+<link rel="stylesheet" href="ko.css?v=5">
 <script src="../../pwa.js?v=2"></script></head><body>
 <div id="app">
 
  <!-- 홈: 오늘 반복 · 레벨 · 이어 하기 큰 단추 · 권 고르기 · 장 지도 -->
  <section id="home" class="scr" data-nt>
-  <header class="koTop"><b>ドカドカビート · 韓国語</b><span class="koLv"><b id="hLv"></b><i><u id="hXp"></u></i></span></header>
-  <div class="koReps"><span data-t="reps"></span><b id="hReps">0</b><span class="koStreak" id="hDay"></span><span class="koXpT" id="hXpT"></span></div>
+  <header class="koTop"><b>ドカドカビート · 韓国語</b><span class="koLv"><b id="hLv"></b><span class="koLvB"><i><u id="hXp"></u></i><small class="koXpT" id="hXpT"></small></span></span></header>
+  <div class="koReps"><span data-t="reps"></span><b id="hReps">0</b><span class="koStreak" id="hDay"></span></div>
   <button class="btnMain koGo" id="hGo" type="button"></button>
   <div class="koVols" role="tablist"><button type="button" class="koVol" data-v="1">1巻</button><button type="button" class="koVol" data-v="2">2巻</button></div>
   <div class="koMap" id="hMap"></div>
@@ -60,7 +60,7 @@
   <div class="koRes">
    <span class="koBigL" data-t="reps"></span><b class="koBig" id="rsReps">0</b>
    <b class="koLvUp" id="rsLv" hidden></b>
-   <div class="koRow"><span><span data-t="heard"></span> <b id="rsCall">0</b></span><span><span data-t="said"></span> <b id="rsResp">0</b></span><span><span data-t="hit"></span> <b id="rsBeat"></b></span></div>
+   <div class="koRow"><span><span data-t="heard"></span> <b id="rsCall">0</b></span><span><span data-t="said"></span> <b id="rsResp">0</b></span><span><span id="rsHitL" data-t="hit"></span> <b id="rsBeat"></b></span></div>
    <div class="koSent" id="rsSent"></div>
   </div>
   <div class="koBtns"><button class="btnSub" id="rsList" type="button" data-t="list"></button><button class="btnSub" id="rsAgain" type="button" data-t="again"></button><button class="btnMain" id="rsNext" type="button"></button></div>
@@ -87,6 +87,6 @@
 </div>
 <script src="../live/core.js?v=47"></script>
 <script src="../live/g_rally.js?v=104"></script>
-<script src="ko.js?v=4"></script>
+<script src="ko.js?v=5"></script>
 <script src="../live/g_intro.js?v=3"></script>
 </body></html>

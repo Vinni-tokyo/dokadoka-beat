@@ -5,18 +5,19 @@
  tap = [[치는 칸, 덩어리 번호, 글자 번호]] — 치는 칸 = g_rally fillC 와 같은 셈. 글자 = 그 칸 음절(hits.syl).
        hits.syl 은 들리는 소리(연음: 필요 → 「피」)라 글자 그대로 없으면 첫소리 + 가운뎃소리가 같은 글자(앞 글자 뒤에서 처음).
 박 표에 없는 열쇠(곡 준비 중)는 건너뜀. 실행: python3 make_rally_ui.py  (이 폴더에서)"""
-import json, os
+import glob, json, os
 H = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(H, 'drill_ko.json')))['keys']
-K = json.load(open(os.path.join(H, 'ko_ch1.json')))['items']
+K = {}
+for f in sorted(glob.glob(os.path.join(H, 'ko_ch*.json'))):
+    K.update(json.load(open(f)).get('items', {}))
 
 
-def fill_c(x, hits):  # g_rally.js fillC 그대로
+def fill_c(x, hits):  # ko.js drillKeys 채우기 그대로(12-24 검수 🟡14: 이웃 2칸(한 박) 이상만 · 반 박 늦은 손이 옆 점에 걸리지 않게) — g_rally fillC 는 이 결과에 더 넣지 않음
     c = list(x['c'])
-    for gap in (1.5, 1):
-        for h in sorted([h for h in hits if float(h['pos']).is_integer() and abs(h['err_ms']) <= 26], key=lambda h: abs(h['err_ms'])):
-            if len(c) < 3 and all(abs(p - h['pos']) >= gap for p in c):
-                c.append(h['pos'])
+    for h in sorted([h for h in hits if float(h['pos']).is_integer() and abs(h['err_ms']) <= 26], key=lambda h: abs(h['err_ms'])):
+        if len(c) < 3 and all(abs(p - h['pos']) >= 2 for p in c):
+            c.append(h['pos'])
     return sorted(c)
 
 

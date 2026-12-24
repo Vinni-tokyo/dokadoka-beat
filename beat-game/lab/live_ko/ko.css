@@ -134,3 +134,59 @@ html[lang=ja] .ryHow li>span{text-wrap:balance}
 .koChPat i{font-style:normal;font-size:11px;font-weight:800;padding:1px 7px;border-radius:9px;background:var(--sf2)}
 .koChPat span{color:var(--txt);font-weight:700}
 .koChPat b{flex-basis:100%;font-size:12px;font-weight:600}
+/* 12-24 첫 사용자 검수 손질 */
+.koReps>span{white-space:nowrap}
+.koTop>b{flex:1;min-width:0}
+#home .koTop>b{font-size:16px}
+.koLvB{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.koLvB .koXpT{margin:0;font-size:10px;line-height:1;white-space:nowrap}
+.koGo small+b,.koGo b+small{margin-top:1px}
+.btnMain.soft{background:var(--sf2);color:var(--txt);box-shadow:inset 0 0 0 1px var(--line)}
+.btnMain.soft small{opacity:.7}
+#story .btnMain{width:auto;align-self:stretch}
+.raBox.hide .koKana{visibility:hidden}
+/* 하는 법 ③ 그림 = 공이 점으로 떨어짐(시안 A 와 같은 그림 말) */
+.ryHow .hBar u{top:9px;width:14px;height:14px;margin:0 0 0 -7px;background:var(--me);box-shadow:0 0 8px #c8ff3e8c}
+.ryHow .hBar s{top:auto;bottom:10px;width:20px;height:6px;margin-left:-10px;border-radius:3px;background:none;box-shadow:inset 0 0 0 2px var(--me)}
+/* 소개 ① 쪽 장면 한 줄 */
+.koScene{margin:2px 0 4px;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.5;color:var(--sub);word-break:normal;line-break:strict}
+.koScene p{margin:0;color:var(--txt);opacity:.85}
+.koScene small{font-size:12px;font-weight:700}
+/* 결과 · 장 화면 문형 · 발음: 가타카나 크게 + 한글 작게 */
+.koKa{font-weight:800;color:var(--txt)}
+.koHg{font-size:.8em;opacity:.65;margin-left:2px}
+.koPatK{font-size:15px}
+.koChPat .koPatK{font-size:13px}
+/* 言ってみる · 복습(판 안 · 음악 없음) */
+.koSay,.koRv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px 20px;text-align:center;word-break:normal;line-break:strict}
+.kySt{position:absolute;top:10px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--sub)}
+.kySt span{display:flex;gap:4px}
+.kySt i{width:8px;height:8px;border-radius:50%;background:var(--sf2)}
+.kySt i.d{background:var(--sub)}.kySt i.on{background:var(--me)}
+.kyWho{font-size:14px;font-weight:700;color:var(--voice)}
+.koSay.me .kyWho{color:var(--me)}
+.kyTx{font-size:30px;font-weight:800;line-height:1.3;word-break:keep-all}
+.kyTx span{opacity:.3;transition:opacity .15s}.kyTx span.on{opacity:1}
+.koSay.me .kyTx span.on{color:var(--me)}
+.kyKa{font-size:18px;font-weight:700;opacity:.85}
+.kyJa{font-size:15px;color:var(--sub)}
+.kyCue{margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--voice)}
+.kyCue.say{color:var(--me)}
+.kyCue .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:currentColor}
+.kyCue .ic svg{width:30px;height:30px;color:var(--ink)}
+.kyCue b{font-size:20px;font-weight:800}
+.kyCue u{display:block;width:160px;height:5px;border-radius:3px;background:var(--sf2);overflow:hidden;visibility:hidden}
+.kyCue.say u{visibility:visible}
+.kyCue s{display:block;height:100%;background:currentColor;transform-origin:0 50%;transform:scaleX(0)}
+.kyCue u[hidden]{display:none}
+.kyL{margin:0;font-size:13px;color:var(--sub)}
+.kvOps{display:flex;flex-direction:column;gap:10px;width:100%;max-width:360px}
+.kvOp{min-height:56px;padding:10px 14px;border-radius:16px;background:var(--sf);border:1px solid var(--line);font-size:17px;font-weight:700;color:var(--txt)}
+.kvOp.ok{border-color:var(--me);box-shadow:inset 0 0 0 2px var(--me)}
+.kvOp.ng{border-color:#ff5a4a;opacity:.7}
+.kvRe{display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:20px;background:var(--sf2);font-size:14px;font-weight:700;color:var(--sub)}
+.kvRe svg{width:18px;height:18px}
+.kvRe[hidden],.kvA[hidden],.kvB[hidden]{display:none}
+.kvJa{font-size:22px;font-weight:800;line-height:1.4}
+.koRv .koL{align-items:center}
+.kyWho.me{color:var(--me)}
