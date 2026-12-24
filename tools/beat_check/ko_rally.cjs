@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const WT = '/home/kim-h/.claude-tmp/claude-1000/s/794226562301/scratchpad/kowt';
 const OUT = process.env.OUT || path.join(__dirname, 'out', 'ko_rally'); fs.mkdirSync(OUT, { recursive: true });
-const which = process.argv[2] || 'ko', W = +(process.argv[3] || 390), H = +(process.argv[4] || 844);
+const arg = process.argv[2] || 'ko', LATE = arg === 'kolate', STALL = arg === 'kostall', which = LATE || STALL ? 'ko' : arg, W = +(process.argv[3] || 390), H = +(process.argv[4] || 844);
 const BASE = 'http://127.0.0.1:' + (process.env.PORT || 8817) + '/beat-game/lab/';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
@@ -25,6 +25,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   if (which === 'koend') await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', 1); localStorage.setItem('dkbeat.ko.live', JSON.stringify({ v: 1, days: {}, runs: { 'ko-konbini-1': 1, 'ko-konbini-2': 1 }, intro: { 'ko-konbini-1': 1, 'ko-konbini-2': 1, 'ko-konbini-3': 1 }, story: { K1: 1 }, end: {}, vol: 1, lv: 1 })) } });
   const url = which === 'koend' ? BASE + 'live_ko/' : (which === 'ko' || /^ko\d+$/.test(which)) ? BASE + 'live_ko/?reset=1' : which === 'en' ? BASE + 'live_en/?reset=1&ui=ja' : BASE + 'live/?reset=1&only=rally';
   await page.goto(url);
+  // kolate: 곡(phase song)에서만 반 박 늦게 침(따라 쳐 보기는 제때 · 곡으로 넘어가야 하므로) → 동전 0 · 공이 안 뜸이어야 함
+  await page.evaluate(late => { window.__late = late }, LATE);
   // 판 봇: 칠 음(R.live) 을 소리 시계로 보고 T 에 닿으면 F 키(한 음 한 번)
   await page.evaluate(() => {
     const L = window.LIVE; window.__shots = []; window.__fired = new Map();
@@ -34,7 +36,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       const now = c.currentTime - L.lat.out - L.lat.offset() + R.sh;
       for (const n of R.live) {
         if (n.k || n.demo || window.__fired.has(n)) continue;
-        if (now >= n.T && now - n.T < .1) { window.__fired.set(n, now - n.T); window.dispatchEvent(new KeyboardEvent('keydown', { key: 'f' })); break; }
+        const d = window.__late && R.phase === 'song' ? R.B / 2 : 0;
+        if (now >= n.T + d && now - n.T - d < .1) { window.__fired.set(n, now - n.T); window.dispatchEvent(new KeyboardEvent('keydown', { key: 'f' })); break; }
       }
     }, 2);
   });
@@ -76,27 +79,42 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await shot('01b_ch'); await page.click('#chGo');
   }
   // 소개(있으면) → 연습 판 → 결과
-  const t0 = Date.now(); let n3 = 0, midShot = false, howShot = false;
+  const t0 = Date.now(); let n3 = 0, ckTry = 0, midShot = 0, howShot = false, rsShot = false; info.tnOut = 0; info.jumps = [];
   for (;;) {
     if (Date.now() - t0 > 300000) { info.timeout = true; break; }
+    // kostall(12-25): 「言ってみる」에서 소리 시계를 세워도 8초 안에 다음 점으로 넘어가야 함(실제 폰 통화 · 잠금 · 바쁜 기계에서 멈추던 것)
+    if (STALL && info.stallOk == null && await page.$('.koSay .kySt i.on')) {
+      const at0 = await page.evaluate(() => [...document.querySelectorAll('.koSay .kySt i')].findIndex(e => e.classList.contains('on')));
+      await page.evaluate(() => LIVE._in3.ctx().suspend()); const t1 = Date.now(); let moved = false;
+      while (Date.now() - t1 < 8000) { await sleep(250); const n = await page.evaluate(() => { const r = document.querySelector('.koSay'); return r ? [...r.querySelectorAll('.kySt i')].findIndex(e => e.classList.contains('on')) : 99 }); if (n !== at0) { moved = true; break } }
+      info.stallOk = moved; info.stallMs = Date.now() - t1; await page.evaluate(() => LIVE._in3.ctx().resume()); continue;
+    }
     const st = await page.evaluate(() => {
       const on = document.querySelector('.scr.on'); const id = on && on.id;
       const nx = document.querySelector('#foot [data-a=next]'), go = document.querySelector('#foot .i3Go'), how = document.querySelector('.ryHow button'), ask = document.querySelector('.ryAsk:not([hidden]) .rySkip');
       const ck = [...document.querySelectorAll('.i3C')].filter(c => !c.querySelector('.hd.on'));
-      return { id, page: document.querySelector('.in3') ? (document.querySelector('.in3.one') ? 'one' : 'ck') : '', nx: !!(nx && !nx.disabled), go: !!go, ck: ck.length, how: !!(how && how.offsetParent), ask: !!ask, ra: !!document.querySelector('.raBox:not([hidden])'), sheet: !!document.querySelector('.bSh') };
+      const vis = q => { const e = document.querySelector(q); return !!(e && e.getClientRects().length) };
+      return { tnRs: vis('.tnRs .btnMain'), tnOut: vis('.tnOut .btnSub'), tn: !!document.querySelector('.bt.tn .rdJ'), id, page: document.querySelector('.in3') ? (document.querySelector('.in3.one') ? 'one' : 'ck') : '', nx: !!(nx && !nx.disabled), go: !!go, ck: ck.length, how: !!(how && how.offsetParent), ask: !!ask, ra: !!document.querySelector('.raBox:not([hidden])'), sheet: !!document.querySelector('.bSh') };
     });
     if (st.id === 'res' || st.id === 'fail' || (which === 'ja' && st.id !== 'play' && st.id !== 'gate' && Date.now() - t0 > 5000)) { info.endScr = st.id; break; }
+    if (st.tnOut) { info.tnOut++; await shot('05c_out'); await sleep(600); await page.click('.tnOut .btnSub'); continue; }   // 하트를 다 씀(반 박 늦은 판) → 끝까지
+    if (st.tnRs) { if (!rsShot) { rsShot = true; await sleep(1800); await shot('06a_score'); info.score = await page.evaluate(() => ({ txt: document.querySelector('.tnRs').innerText.replace(/\s+/g, ' '), font: getComputedStyle(document.querySelector('.tnRs li b')).fontFamily })) } await page.click('.tnRs .btnMain'); await sleep(500); continue; }
     if (st.sheet) { await page.click('.bSh button:last-child').catch(() => {}); await sleep(500); continue; }
     if (st.page === 'one') { if (st.nx) { await sleep(500); if (n3++ < 1) await shot('02_intro1'); await page.click('#foot [data-a=next]'); await sleep(600) } else await sleep(200); continue }
     if (st.page === 'ck') {
-      if (st.ck) { await sleep(450); await page.click('.i3C:not(:has(.hd.on))'); await sleep(1800); continue }
+      if (st.ck) { await sleep(450); if (++ckTry > 40) throw new Error('소개 카드가 끝내 안 눌림'); await page.click('.i3C:not(:has(.hd.on))', { timeout: 4000 }).catch(() => {}); await sleep(1800); continue }   // 소리 나는 동안 다른 카드가 막힘(바쁜 기계) → 다시 시도
       await shot('03_intro3'); await sleep(450); await page.click('#foot .i3Go'); await sleep(800); continue
     }
     if (st.how) { if (!howShot) { howShot = true; await shot('04_how') } await sleep(500); await page.click('.ryHow button'); continue }
     if (st.ask) { info.asked = true; await page.click('.ryAsk .rySkip'); continue }
-    if (st.ra && !midShot && Date.now() - t0 > 25000) {
+    if ((st.ra || st.tn) && midShot < 3 && Date.now() - t0 > 25000) {
       const ph = await page.evaluate(() => LIVE._rally && LIVE._rally.phase);
-      if (ph === 'song') { midShot = true; await sleep(9000); await shot('05_play') }
+      if (ph === 'song') { midShot++; await sleep(midShot === 1 ? 9000 : 20000); await shot('05_play' + midShot);
+        if (st.tn) info['cloud' + midShot] = await page.evaluate(() => {   // 구름 · 동전 · 뜻이 화면 안 · 한글 글꼴
+          const W = document.documentElement.clientWidth, box = q => [...document.querySelectorAll(q)].map(e => e.getBoundingClientRect()).filter(r => r.width && r.right > 0 && r.left < W);
+          const j = document.querySelector('.bt.tn .rdJ');
+          return { clouds: box('.bt.tn .rdJ').length, coins: box('.tnX').length, gloss: [...document.querySelectorAll('.bt.tn .rdK b')].filter(b => { const r = b.getBoundingClientRect(); return r.width && r.right > 0 && r.left < W }).map(b => b.textContent).slice(0, 6), lit: document.querySelectorAll('.bt.tn .rdG.l').length, font: j && getComputedStyle(j).fontFamily, lang: j && j.lang };
+        }) }
     }
     await sleep(300);
   }
@@ -111,7 +129,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   info.last = await page.evaluate(() => { const x = (window.LIVE_KO || window.LIVE_EN || {}).last; return x && { ok: x.ok, taps: x.taps, of: x.of, sayAlong: x.sayAlong, reps: x.reps } });
   await sleep(600); await shot('06_res');
   if (which === 'ko') {
-    info.res = await page.evaluate(() => ({ reps: document.getElementById('rsReps').textContent, call: document.getElementById('rsCall').textContent, resp: document.getElementById('rsResp').textContent, beat: document.getElementById('rsBeat').textContent, next: document.getElementById('rsNext').textContent, st: LIVE_KO.st.days }));
+    info.res = await page.evaluate(() => ({ reps: document.getElementById('rsReps').textContent, call: document.getElementById('rsCall').textContent, resp: document.getElementById('rsResp').textContent, beat: document.getElementById('rsBeat').textContent, next: document.getElementById('rsNext').textContent, st: LIVE_KO.st.days,
+      saidL: document.getElementById('rsResp').previousElementSibling.textContent, hitL: document.getElementById('rsHitL').textContent, lv: document.getElementById('rsLv').hidden ? '' : document.getElementById('rsLv').textContent,
+      after: (document.querySelector('#rsSent .koAfter') || {}).textContent || '', retry: !!document.querySelector('#rsSent .koRetry'), home: !document.getElementById('rsHome').hidden}));
     info.miss = await page.evaluate(() => [...LIVE_KO.miss]);
     await page.click('#rsNext'); await sleep(800); await shot('07_after');
     info.after = await page.evaluate(() => ({ on: document.querySelector('.scr.on').id, lv: document.getElementById('hLv').textContent, reps: document.getElementById('hReps').textContent, dots: [...document.querySelectorAll('.koCh')][0].innerHTML.match(/<s class="[^"]*"/g) }));
@@ -140,10 +160,21 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   if (info.miss && info.miss.length) fails.push('사전에 없는 글 ' + info.miss.length);
   const isKo = which === 'ko' || /^ko\d+$/.test(which);
   if (/^ko\d+$/.test(which) && info.lock) fails.push('장 잠김');
-  if (isKo && !(j.n > 0 && j.of === j.n)) fails.push('판정 ' + j.of + '/' + j.n);
+  if (isKo && !LATE && !(j.n > 0 && j.of === j.n)) fails.push('판정 ' + j.of + '/' + j.n);
+  if (which === 'ko' && info.res) {   // 12-25 검수: 구름 판 결과 = 이름표가 실제 셈 · 들은 수 = 점수 화면 수 합 · 0번 친 판 = 0 · 레벨업/마무리 없음 · 「もう一回」
+    const sc = info.score && info.score.txt, hs = sc ? [...sc.matchAll(/文ぜんぶ (\d+)回 · 一部 (\d+)回/g)].reduce((a, m) => a + +m[1] + +m[2], 0) : null;
+    info.heardScore = hs;
+    if (hs != null && +info.res.call !== hs) fails.push('들은 수 ' + info.res.call + ' ≠ 점수 화면 ' + hs);
+    if (info.res.saidL !== 'コインを取ったセリフ') fails.push('이름표 ' + info.res.saidL);
+    if (+info.res.resp !== (last.sayAlong | 0)) fails.push('친 칸 ' + info.res.resp + ' ≠ ' + last.sayAlong);
+    if (LATE && (info.res.resp !== '0' || info.res.lv || !info.res.retry || /通じ/.test(info.res.after) || info.res.next !== 'もう一回')) fails.push('0번 판 결과 ' + JSON.stringify({ resp: info.res.resp, lv: info.res.lv, retry: info.res.retry, next: info.res.next }));
+    if (!info.res.home) fails.push('今日はここまで 없음');
+  }
+  if (LATE) { info.lateGot = await page.evaluate(() => { const R = LIVE._rally; return R ? R.notes.filter(n => n.k && n.k !== 'miss').length : -1 }); if (info.lateGot !== 0 || (last.taps | 0) !== 0) fails.push('반 박 늦은 손이 맞음 ' + info.lateGot + ' · taps ' + last.taps); }
+  if (STALL && !info.stallOk) fails.push('소리 시계가 서면 言ってみる 가 멈춤 ' + JSON.stringify({ ok: info.stallOk, ms: info.stallMs }));
   if (isKo && !last.ok) fails.push('판 끝 안 됨');
   if (isKo && info.endScr !== 'res') fails.push('결과 화면 아님 ' + info.endScr);
-  info.verdict = fails.length ? 'FAIL ' + fails.join(' · ') : 'PASS ' + (isKo ? j.of + '/' + j.n + ' · 오차 최대 ' + j.max + 'ms' : which);
+  info.verdict = fails.length ? 'FAIL ' + fails.join(' · ') : 'PASS ' + (LATE ? '반 박 늦은 손 · 맞음 0/' + (j.of | 0) + ' · 하트 다 씀 ' + info.tnOut + '번' : isKo ? j.of + '/' + j.n + ' · 오차 최대 ' + j.max + 'ms' + (info.res ? ' · 오늘 반복 ' + info.res.reps + '(들음 ' + info.res.call + ' · 침 ' + info.res.resp + ')' : '') : which);
   console.log(JSON.stringify(info, null, 1));
   console.log(info.verdict);
   await br.close();

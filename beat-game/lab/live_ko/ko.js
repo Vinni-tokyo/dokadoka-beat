@@ -15,7 +15,10 @@
    반복 수: 콜 = 듣는 칸 수 · 리스폰스 = 따라 친 칸(g_rally sayAlong) 수 · 합 = 오늘 반복. 소개(박 없음)의 소리는 안 셈.
    저장: localStorage 'dkbeat.ko.live'(일본어 무대 · 영어판과 따로 · 못 써도 판은 돎) = {v:1, days{날:{call,resp,runs,keys}}, runs{열쇠:판 수}, intro{열쇠:1}, story{장:1}, end{장:1}, vol, lv}.
    다음 자리(영상 단원 · KO_VIDEO_FLOW): 홈 아래 #hVid(지금은 숨김) · LIVE_KO.after = 대화 하나 끝난 뒤 부를 곳(지금은 없음).
-   꼬리: ?reset=1 · ?tut=0|1 · ?how=0|1 · ?intro=0|1 · ?day=N(core: N일 뒤로 셈) */
+   12-25 동전 구름 판(일본어 본편과 같은 판 · ../live/g_train.js): 작곡 담당 ko_bc.json(열쇠 '<대화>_bc' · 쌓기 곡 · tn = 글자 시각 kt · 낱말 kw · 뜻 kg)이 있는 대화는 구름 판,
+     없는 대화는 지금 연습 곡 판(drill_ko.json) — g_rally 훅 LIVE.bcKeys(그 열쇠만 drillKeys 무대에서도 켬) · LIVE.bcLoad(core 를 안 띄우니 시작 때 직접) · LIVE.trainTx(구름 판 안내 글 = 일본어).
+     구름 판 셈: 콜 = 원어민 칸(L) 수 × 판 수(r.reps) · 리스폰스 = 동전을 박에 맞게 친 칸(r.sayAlong).
+   꼬리: ?reset=1 · ?tut=0|1 · ?how=0|1 · ?intro=0|1 · ?day=N(core: N일 뒤로 셈) · ?bc=0(구름 판 끔 · g_rally) */
 (function(){'use strict';
 const L=window.LIVE,Q=new URLSearchParams(location.search),$=id=>document.getElementById(id),esc=L.esc;
 const SK='dkbeat.ko.live',HANGUL=/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]/;
@@ -25,7 +28,7 @@ let ST=(()=>{try{const v=JSON.parse(localStorage.getItem(SK));if(v&&v.v===1&&v.d
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}};
 
 // ── 이 화면들의 글 · # = 숫자 자리 ──
-const T={reps:'今日のくり返し',go:'会話#をスタート',t1:'約1分',t2:'約2分',next:'次の会話',again:'もう一回',list:'一覧',home:'ホーム',
+const T={reps:'今日のくり返し',go:'会話#をスタート',t1:'約1分',t2:'約2分',tM:'約#分',dayN:'今日 #つ · #',stopOk:'今日はここまででもOK',coinLn:'コインを取ったセリフ',coinN:'リズムで取ったコイン',retryS:'コインが取れませんでした。もう一回やってみよう',next:'次の会話',again:'もう一回',list:'一覧',home:'ホーム',
  heard:'聞いた回数',said:'まねした回数',hit:'合ったタップ',dlg:'会話#',blk:'パート#',pat:'文型',tip:'発音',
  close:'閉じる',quitQ:'やめますか？',quitS:'いまのプレイは記録されません',quitY:'やめる',quitN:'つづける',done:'クリア',today_:'今日クリア',err:'データを読みこめませんでした。開きなおしてください。',
  today:'今日は会話#つ',prev:'#は#回くり返し',allDone:'この章の会話#つクリア · また明日',yday:'昨日',md:(m,d)=>m+'月'+d+'日',
@@ -65,11 +68,23 @@ const JA={'듣기':'聞く','들어요':'聞いて','톡':'タップ','한 번 �
  '내가 할 대답':'わたしの答え','덩어리로 듣기':'区切って聞く','누르면 그 소리':'おすとその音','눌러 들어 보세요 ▾':'おして聞いてみて ▾','이것도 들어 봐요 ▾':'これも聞いてみて ▾',
  '‹ 뒤로':'‹ 戻る','다음 ›':'次 ›','뒤로':'戻る','다시 듣기':'もう一度聞く','눌러서 듣기':'おして聞く','박에 맞춰 익히기':'リズムで練習','1분 10초':'約1分','리듬 따라 말하기':'リズムで言ってみる',
  '묻는 말':'相手のことば','소리가 안 들려요?':'音が聞こえませんか？','소리가 안 들리면':'音が聞こえないとき','무음 · 진동 모드 끄기':'マナーモードを切る','아이폰은 옆 스위치':'iPhoneは横のスイッチ',
- '소리 크게':'音量を上げる','폰 옆 소리 단추':'スマホ横の音量ボタン','다시 들어 보기':'もう一度聞いてみる'};
+ '소리 크게':'音量を上げる','폰 옆 소리 단추':'スマホ横の音量ボタン','다시 들어 보기':'もう一度聞いてみる',
+ /* 12-25 구름 판(g_rally · g_train 박 판) */
+ '내 점수':'スコア','다음':'次','하트를 다 썼어요':'ハートがなくなりました','다시 하기':'もう一回','놓쳐도 끝까지 하기':'ミスしても最後まで',
+ '놓쳤어요':'ミス','늦어요':'おそい','빨라요':'はやい','톡!':'タップ！','5번 연달아! 하트 +1':'5回連続！ハート +1',
+ '안내 글 끄기':'案内をけす','이제 노래 · 먼저 듣기만 해요':'いよいよ曲 · まずは聞くだけ','원어민':'ネイティブ','원어민 · 들어요':'ネイティブ · 聞いて','원어민 · 동전이 오면 톡':'ネイティブ · コインが来たらタップ',
+ '다음 · 원어민':'次 · ネイティブ','다음 · 나':'次 · わたし','다음 · 같이 말해요':'次 · いっしょに言って','같이 말해요':'いっしょに言って','같이 대답해요':'いっしょに答えて','같이 물어요':'いっしょにたずねて',
+ '치지 말고 같이 말해요':'タップせず、いっしょに言って','나 · 말해요':'わたし · 言って','나 · 대답해요':'わたし · 答えて','나 · 물어요':'わたし · たずねて','나 · 치지 말고 말해요':'わたし · タップせずに言って',
+ '동전이 오면 톡':'コインが来たらタップ','뛰고, 공중에서 또 톡':'ジャンプして、空中でもう一回タップ','적이 와요 · 박에 톡, 밟으면 +2':'敵が来る · リズムでタップ、ふんだら +2',
+ '잠깐 쉬어요 ♪':'ひと休み ♪','역할 바꿔요':'役を交代','역할 바꿔요 · 이번엔 내가 물어요':'役を交代 · 今度はわたしがたずねる','보세요 ·':'見て',
+ '따라 쳐 보기 · 곧 시작':'まねしてタップ · もうすぐ','박마다 톡톡 · 곧 시작':'リズムごとにタップ · もうすぐ','지금 톡! 화면 어디든':'いまタップ！画面のどこでも',
+ '그냥 시작':'すぐスタート','다음엔 쿵에 맞춰 톡':'次は「ドン」に合わせてタップ'};
 const JAP=[[/^(\d+)번 연속$/,'$1回連続'],[/^익히기 끝 · (\d+)번 쳤어요$/,'練習おわり · $1回タップ'],[/^익히기 끝 · 박에 맞춰 (\d+)번$/,'練習おわり · リズムに合わせて$1回'],[/^박에 맞춰 (\d+)번$/,'リズムに合わせて$1回'],[/^(\d+)번 쳤어요$/,'$1回タップ'],
  [/^이번엔 치지 않았어요 · (?:공이 점에 떨어질 때|(?:연두 )?막대가 점에 닿을 때) 화면 어디든 톡 치면 돼요$/,'今回はタップがありませんでした。ボールが点に落ちたら、画面のどこでもタップ'],[/^(?:공이 점에 떨어질 때|(?:연두 )?막대가 점에 닿을 때) 화면 어디든 톡 치면 돼요$/,'ボールが点に落ちたら、画面のどこでもタップ'],[/^받아 친 박 (\d+) \/ (\d+) · 한 번 더 하면 손에 붙어요$/,'合ったタップ $1 / $2。もう一回で手になじみます'],
  [/^(.+?)[이가] 묻는 말$/,'$1のことば'],[/^(.+?) 말 · 들어요$/,'$1のことば · 聞いて'],[/^(.+?) 말 따라 · 톡$/,'$1のことばをまねして · タップ'],[/^묻는 말 · (.+)$/,'$1のことば'],[/^(\d+)개 더 들으면 시작$/,'あと$1つ聞いたらスタート'],[/^(.+?)에서 · (\d+\/\d+)$/,'$1 · $2'],
- [/^(\d+)\/(\d+)쪽$/,'$1/$2ページ']];
+ [/^(\d+)\/(\d+)쪽$/,'$1/$2ページ'],
+ [/^노래 시작 · (\d+)$/,'曲スタート · $1'],[/^(\d+)분 (\d+)초$/,'$1分$2秒'],[/^(\d+)분$/,'$1分'],[/^(\d+)초$/,'$1秒'],[/^이제 직접 · (.*[\u3040-\u30ff].*)$/,'こんどは自分で · $1'],
+ [/^최고 기록 (\d+)점 · 만점 (\d+)점$/,'ベスト $1点 · 満点 $2点'],[/^새 최고 기록! · 만점 (\d+)점$/,'ベスト更新！ · 満点 $1点']];   /* 12-25 구름 판 결과(g_rally tnRs) */
 const MISS=new Set();
 const BITS=[['글 없이','文字なし'],['이번엔','今回は'],['다음','次'],['들어요','聞いて'],['듣기','聞く'],['따라','まねして'],['톡','タップ'],['하나 더','もう1つ']];
 function tr(s){if(!s)return null;const k=s.trim();if(!k||!HANGUL.test(s))return null;if(JA[k]!=null)return s.replace(k,JA[k]);
@@ -84,6 +99,7 @@ function walk(n){
  if(n.lang==='ja'){n.lang='ko';return}                                       // 라이브 무대가 lang=ja 로 그린 칸 = 배울 글(여기선 한글)
  if(keep(n))return;
  if(n.classList.contains('raBox'))kanaA(n);
+ if(n.classList.contains('tnRs'))tnHeard(n);
  if(n.classList.contains('i3Hd')&&n.closest('.in3.one.ask'))sceneLine(n);
  for(const a of ['aria-label','title'])if(n.hasAttribute(a)){const v=tr(n.getAttribute(a));if(v!=null)n.setAttribute(a,v)}
  for(const c of [...n.childNodes])walk(c);
@@ -108,9 +124,12 @@ function kanaA(box){const s=CURS;if(!s||box.dataset.ko)return;box.dataset.ko=1;
  for(const sd of box.querySelectorAll('.raSide')){const w=sd.classList.contains('pa')?'pa':'me',ko=sd.querySelector('.raKo');if(!ko||!s[w].kana)continue;
   const p=document.createElement('p');p.className='koKana';p.dataset.nt=1;p.textContent=s[w].kana;sd.insertBefore(p,ko)}
  dispatchEvent(new Event('resize'))}
+// 12-25 구름 판 결과(g_rally tnRs)의 줄마다 「문장 <u>n번</u> · 부분 <u>m번</u> 들었어요」 → 일본어 어순으로 통째(조각 글로 나눠 바꾸면 어순이 깨짐)
+function tnHeard(box){for(const e of box.querySelectorAll('li em')){if(e.dataset.nt)continue;const u=[...e.querySelectorAll('u')].map(x=>x.textContent.replace(/\D/g,''));if(u.length!==2)continue;
+ e.dataset.nt=1;e.innerHTML='文ぜんぶ <u>'+u[0]+'回</u> · 一部 <u>'+u[1]+'回</u> 聞きました'}}
 // 12-24 검수 🟡4: 소개 ① 쪽 머리 아래 = 장면 한 줄(장 before) + 「会話n/3 · 約2分」
 function sceneLine(hd){const s=CURS,c=s&&chOf(s.key);if(!c||hd.nextElementSibling&&hd.nextElementSibling.classList.contains('koScene'))return;
- const p=document.createElement('div');p.className='koScene';p.dataset.nt=1;p.innerHTML=(c.before[s.key]?'<p>'+esc(c.before[s.key])+'</p>':'')+'<small>'+esc(t('dlg',c.ks.indexOf(s.key)+1)+'/'+c.ks.length+' · '+t('t2'))+'</small>';hd.after(p)}
+ const p=document.createElement('div');p.className='koScene';p.dataset.nt=1;p.innerHTML=(c.before[s.key]?'<p>'+esc(c.before[s.key])+'</p>':'')+'<small>'+esc(t('dlg',c.ks.indexOf(s.key)+1)+'/'+c.ks.length+' · '+tm(s.key))+'</small>';hd.after(p)}
 // 판정 글이 화면 밖으로 나가지 않게(en.js 와 같음 · 움직임 · 시각은 그대로)
 function popClamp(p){const n=p.parentNode;if(!n)return;const cx=n.getBoundingClientRect().left,w=p.offsetWidth*1.25,W=document.documentElement.clientWidth,M=6,o=p.style.transformOrigin||'50% 100%';
  const a=o.startsWith('0')?cx-18:o.startsWith('100')?cx+18-w:cx-w/2,z=a+w,d=a<M?M-a:z>W-M?W-M-z:0;if(d)p.style.left=Math.round(d)+'px'}
@@ -127,6 +146,15 @@ const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return 
 L.drillKeys=()=>DK||(DK=(async()=>{let own={};try{own=(await getJ('drill_ko.json')).keys||{}}catch(e){}
  const out={};for(const k in own){const x=Object.assign({},own[k]),f={};for(const g in x.files||{})f[g]=/\//.test(x.files[g])?x.files[g]:'../live_ko/'+x.files[g];x.files=f;fill2(x);out[k]=x}   /* g_rally 는 '../drill/'+파일 로 부름 → 작곡 담당 길('../drill_ko/…' = lab/drill_ko · 음원 저장소 같은 길)은 그대로 · 이름만이면 이 폴더 */
  if(!Object.keys(out).length)DK=null;return out})());
+/* 12-25 쌓기 곡(구름 판): ko_bc.json 은 작곡 담당이 장을 구울 때마다 늘어남 → 캐시 없이 · 못 읽으면 {}(모두 연습 곡 판 · 다음 판에 다시) · files 는 '../drill_ko/…'(g_rally 가 '../drill/' 를 앞에 붙임 = lab/drill_ko) */
+let BK=null;
+L.bcKeys=()=>BK||(BK=fetch('ko_bc.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.keys||{}).catch(()=>{BK=null;return {}}));
+const bcOn=k=>!!(L.bcTn&&L.bcTn(k));                                          // 이 대화가 구름 판인가(g_rally 가 bcLoad 뒤에 앎)
+L.trainTx={WHEN:'コインがボールの上に来たら',HOW:'コインがボールの上に来たらタップ！<br>上の雲はタップせず、いっしょに言ってみて<small>ハート5つ · 逃すとハート半分 · 10回でおわり</small>',
+ HEART:'逃すとハート半分 · 10回でおわり',BACK:'5回連続！ハート +1',OUT:'逃すとハート半分 · 10回でおわり<br>5回連続で取るとハートが1つもどる',
+ HOP:'コインがボールの上に来たらタップ',TIP:'コインがボールの上に来たらタップ',DEMO:'',
+ HI:'高いコインは2回タップ · +3',EN:'敵が来る · タップしてジャンプ、ふんだら +2',
+ FIRST:'だいじょうぶ · 次はタップしてジャンプ',NM:['コイン 1点','高いコイン 3点','ふんだ敵 2点']};   /* 12-25 g_train 22 의 새 자리(첫 부딪힘 · 점수 화면 이름 셋) */   /* g_train.js TB 와 같은 자리 · 같은 뜻 */
 let READY={};                                                               // 곡이 있는 대화(박 표 열쇠)
 
 // ── 문장 · 덩어리 소리: 연습 곡에서 잘라 냄(core load 와 같은 이름이라 곡을 한 번만 받음 · en.js 와 같은 셈) ──
@@ -152,6 +180,8 @@ L.reg('koIntro',{run:(stage,o)=>L.intro3(stage,o)});
 //   말할 것 = 바로 앞에 들려준 그 소리만(덩어리면 그 덩어리 · 문장이면 그 문장) · 말할 틈 = 그 소리 길이 + 0.6초(문장 + 0.9초) · 시각은 모두 AudioContext(stage.at)
 //   셈: 문장 통째 들려줌 = 들은 횟수 1 · 문장 통째 말할 틈 = 말한 횟수 1(덩어리는 문장의 조각이라 안 셈)
 const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+/* 12-25 소리 시계(AudioContext)가 서면(폰 통화 · 잠금 · 바쁜 기계) stage.at 이 끝없이 기다림 → 보통 시계(stage.wait · 멈춤 존중)로 1.5초 늦게라도 넘어감 */
+const atOr=(stage,t)=>Promise.race([stage.at(t),stage.wait(Math.max(0,t-IN3.ctx().currentTime)+1.5)]);
 L.reg('koSay',{run:async(stage,o)=>{const s=o.sent,k=o.key,LT=IN3.LAT,ids=[];
  for(const w of ['pa','me']){if(s[w].chunks.length>1)s[w].chunks.forEach((_,i)=>ids.push([w,i]));ids.push([w,-1])}
  let bs;try{bs=await Promise.all(ids.map(([w,i])=>koLoad('ko:'+k+':'+w+(i<0?'':':'+i))))}catch(e){if(stage.aborted)return;throw e}
@@ -166,10 +196,10 @@ L.reg('koSay',{run:async(stage,o)=>{const s=o.sent,k=o.key,LT=IN3.LAT,ids=[];
    +'<div class="kyCue"><i class="ic">'+SPK+'</i><b>'+esc(t('sayH'))+'</b><u><s></s></u></div><p class="kyL">'+esc(t('sayL'))+'</p>';
   const cue=root.querySelector('.kyCue'),bar=cue.querySelector('s');
   const h=stage.audio.playBuf(b,{glow:false,wave:false});if(i<0)call++;
-  if(!await stage.at(h.when+LT.out+b.duration+.1))return;
+  if(!await atOr(stage,h.when+LT.out+b.duration+.1))return;
   const gap=b.duration+(i<0?.9:.6),t1=IN3.ctx().currentTime;cue.classList.add('say');cue.querySelector('.ic').innerHTML=MIC;cue.querySelector('b').textContent=t('sayS');
   bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:gap*1000,fill:'forwards',easing:'linear'});
-  if(!await stage.at(t1+gap))return;if(i<0)resp++}
+  if(!await atOr(stage,t1+gap))return;if(i<0)resp++}
  return {ok:true,first:[],call,resp}}});
 
 // ── 12-24 검수 🟡9 다음 날 복습(홈 큰 단추 · 하루 한 번 · 점수 낮은 대화부터 3개): ① 聞いて選ぶ(상대 말 듣고 뜻 셋 가운데) ② 声に出して答える(내 대답 뜻만 보고 말함 → お手本)
@@ -201,7 +231,7 @@ L.reg('koReview',{run:async(stage,o)=>{const LT=IN3.LAT,root=document.createElem
   const cue=root.querySelector('.kyCue');cue.classList.remove('say');cue.querySelector('.ic').innerHTML=SPK;cue.querySelector('b').textContent=t('rvM');cue.querySelector('u').hidden=true;
   root.querySelector('.kvB').hidden=false;const re=root.querySelector('.kvRe');re.hidden=false;
   let again=false;re.onclick=()=>{again=true};h=play(bB);
-  for(;;){if(!await stage.at(endOf(h,bB)))return;if(!await stage.wait(1.2))return;if(!again)break;again=false;h=play(bB)}
+  for(;;){if(!await atOr(stage,endOf(h,bB)))return;if(!await stage.wait(1.2))return;if(!again)break;again=false;h=play(bB)}
   /* 1.2초 안에 「もう一度聞く」를 누르면 한 번 더 들려주고 다시 기다림 */}
  return {ok:true,first:[],call,resp,out}}});
 
@@ -281,7 +311,8 @@ function home(){applyUI();stopCard();const x=xp(),lv=lvOf(x),nx=nextUp(),st=stre
  const go=$('hGo'),rk=revKeys();go.classList.remove('soft');
  if(rk.length){go.disabled=false;go.innerHTML='<small>'+esc(t('rv')+' · '+t('rvS'))+'</small><b>'+esc(t('rvB'))+'</b><small>'+esc(t('rvN',rk.length))+'</small>';go.onclick=()=>review(rk)}   /* 12-24 🟡9 이틀째부터 복습이 먼저 */
  else if(nx&&nx.done){go.disabled=false;go.classList.add('soft');go.innerHTML='<b>'+esc(t('todayEnd'))+'</b><small>'+esc(t('more'))+'</small>';go.onclick=()=>enterCh(nx.c,nx.k)}   /* 🟡7 오늘 몫 끝 = 약한 단추 */
- else if(nx){go.disabled=false;go.innerHTML='<small>'+esc(t('chN',nx.c.n)+' · '+nx.c.name_ja)+'</small><b>「'+esc(ITEMS[nx.k].A.ja)+'」</b><small>'+esc((learned(nx.k)||ST.story[nx.c.id]?t('cont'):t('first'))+' · '+tm(nx.k))+'</small>';go.onclick=()=>enterCh(nx.c,nx.k)}   /* 🟡6 둘째 줄 = 일본어 뜻 · 시간 */
+ else if(nx){go.disabled=false;const lf=left(nx.c);   /* 12-25 검수 1: 하루 몫 전체(이 장에서 오늘 안 한 대화 · 곡 길이로 셈) */
+  go.innerHTML='<small>'+esc(t('chN',nx.c.n)+' · '+nx.c.name_ja)+'</small><b>「'+esc(ITEMS[nx.k].A.ja)+'」</b><small>'+esc((learned(nx.k)||ST.story[nx.c.id]?t('cont'):t('first'))+' · '+(lf.length>1?t('dayN',lf.length,minOf(lf.reduce((a,k)=>a+secOf(k),0))):tm(nx.k)))+'</small>';go.onclick=()=>enterCh(nx.c,nx.k)}   /* 🟡6 둘째 줄 = 일본어 뜻 · 시간 */
  else{go.disabled=true;go.textContent=t('soonS')}
  for(const b of document.querySelectorAll('.koVol'))b.classList.toggle('on',+b.dataset.v===ST.vol);
  const dk=dayRec().keys;
@@ -299,10 +330,13 @@ function story(c,k){applyUI();$('stT').textContent=t('chN',c.n)+' · '+c.name_ja
 // ── 장 화면: 대화 카드(누르면 듣기 + 고르기 · 곡 없는 쌍 = 準備中) · 큰 단추 하나 ──
 let SEL=null;
 const left=c=>c.ks.filter(k=>playable(k)&&!dayRec().keys[k]);
-const tm=k=>t(ST.intro[k]&&Object.keys(ST.runs).length?'t1':'t2');
+/* 12-25 검수 1: 대화 하나 걸리는 초 = 구름 판은 곡 길이(g_rally rallySec · 따라 쳐 보기 포함) + 처음이면 소개 · 言ってみる 약 100초 · 연습 곡 판은 예전 값(1분 · 2분) */
+const secOf=k=>{const s=bcOn(k)&&L.rallySec?L.rallySec(k):0,i=!ST.intro[k];return s?s+(i?100:0):!i&&Object.keys(ST.runs).length?60:120};
+const minOf=s=>t('tM',Math.max(1,Math.round(s/60)));
+const tm=k=>minOf(secOf(k));
 function chapter(c,k){applyUI();stopCard();msg('');CUR=c;$('chT').textContent=t('chN',c.n)+' · '+c.name_ja;$('chRepsL').textContent=t('reps');$('chReps').textContent=repsOf();
  const dk=dayRec().keys,lf=left(c),op=c.ks.filter(playable),pv=Object.keys(ST.days).filter(d=>d<today()&&ST.days[d].runs).sort().pop();
- $('chDay').textContent=(pv?t('prev',pv===L.dateOf(-1)?t('yday'):mdOf(pv),repsOf(pv))+' · ':'')+(lf.length?t('today',lf.length):t('allDone',op.length));
+ $('chDay').textContent=(pv?t('prev',pv===L.dateOf(-1)?t('yday'):mdOf(pv),repsOf(pv))+' · ':'')+(lf.length?t('today',lf.length)+' · '+minOf(lf.reduce((q,x)=>q+secOf(x),0)):t('allDone',op.length));
  const un=c.ks.find(q=>playable(q)&&!learned(q));   /* 🟡12 안 배운 대화가 있으면 고른 대화 = 그 첫 대화(카드 누름 = 듣기만) */
  SEL=un||(k&&playable(k)?k:SEL&&c.ks.includes(SEL)&&playable(SEL)?SEL:lf[0]||op[0]||null);
  $('chList').innerHTML=c.ks.map((q,i)=>{const x=ITEMS[q],ok=playable(q);if(!x)return '';return '<button type="button" class="koCard'+(dk[q]?' done':'')+(q===SEL?' sel':'')+(ok?'':' soon')+'" data-k="'+q+'"'+(ok?'':' aria-disabled="true"')+' aria-label="'+esc((ok?t('listen'):t('soon'))+' '+(i+1))+'"><span class="koN"><b>'+(i+1)+'</b>'+(ok?'<i class="koSpk">'+SPK+'</i>':'')+'</span><span class="koTx">'
@@ -328,23 +362,34 @@ async function play(k){const s=SENT[k];if(!s||!playable(k))return;stopCard();CUR
  if(!r)return chapter(CUR,k);                                              // ✕ → 그만하기: 기록 없음
  if(r.error||!r.ok)return fail(k);
  const P=L._rally&&L._rally.plan,plays=r.again?2:1,lis=P?P.bars.filter(b=>b.kind==='listen'&&(b.who==='pa'||b.who==='me')).length:0;
- const call=lis*plays+sayN.call,resp=(r.sayAlong|0)+sayN.resp,d=ST.days[today()]=dayRec(),lv0=lvOf(xp()),wasDone=chDone(CUR);
+ /* 12-25 검수 2: 구름 판 = 점수 화면(g_rally tnRs)과 같은 셈 — 들은 수 = 두 문장의 「文ぜんぶ + 一部」 합 × 판 수 · 친 수 = 동전을 박에 맞게 친 칸(r.sayAlong · 안 치면 0)
+    소개 뒤 言ってみる(sayN)는 구름 판 결과에 안 넣음(점수 화면 수와 어긋나고 · 말한 증거가 없음) · 연습 곡 판은 예전 셈 그대로 */
+ const bc=P&&P.bc?(await L.bcKeys())[k+'_bc']:null,bp=bc&&P.reps?Math.max(1,Math.round((r.reps|0)/P.reps)):plays;
+ const call=bc?heardBc(bc)*bp:lis*plays+sayN.call,resp=bc?r.sayAlong|0:(r.sayAlong|0)+sayN.resp,d=ST.days[today()]=dayRec(),lv0=lvOf(xp()),wasDone=chDone(CUR);
  d.call+=call;d.resp+=resp;d.runs++;d.keys[k]=1;ST.runs[k]=(ST.runs[k]|0)+1;if(r.of)ST.sc[k]=(r.taps|0)/r.of;
- const lv1=lvOf(xp()),up=lv1>ST.lv&&lv1>lv0;if(up)ST.lv=lv1;save();
- result(k,{call,resp,taps:r.taps|0,of:r.of|0,up:up?lv1:0,chEnd:!wasDone&&chDone(CUR)&&!ST.end[CUR.id]})}
+ const zero=r.of>0&&!(r.taps|0);   /* 12-25 검수 3: 맞은 동전(톡) 0 = 레벨업 · 이야기 마무리를 안 보이고 「もう一回」(레벨은 다음 판에 보임 · 기록은 남김) */
+ const lv1=lvOf(xp()),up=!zero&&lv1>ST.lv&&lv1>lv0;if(up)ST.lv=lv1;save();
+ result(k,{call,resp,taps:r.taps|0,of:r.of|0,up:up?lv1:0,bc:!!bc,zero,chEnd:!wasDone&&chDone(CUR)&&!ST.end[CUR.id]})}
+// 구름 판 점수 화면(g_rally result 의 row)과 같은 셈: 문장마다 「文ぜんぶ」(모든 덩어리가 나온 칸 · sv 곡은 말하기 칸도) + 「一部」(덩어리 들은 수 합 − 文ぜんぶ × 덩어리 수)
+function heardBc(D){const sv=!!(D.tn&&D.tn.sv);return ['A','B'].reduce((a,w)=>{const N=(D.chunks[w]||[]).length;if(!N)return a;
+ const full=D.cells.filter(x=>(x.kind==='L'||sv&&x.kind==='S')&&x.who===w&&new Set(x.ck.map(q=>q[0])).size===N).length,
+  part=Object.values(D.counts||{}).filter(x=>x.w===w).reduce((q,x)=>q+x.hear+(sv?x.say:0),0)-full*N;return a+full+part},0)}
 const first=s=>{const m=/^(.+?。)/.exec(s||'');return m?m[1]:s||''};
 function result(k,x){applyUI();const c=chOf(k),i=c.ks.indexOf(k),it=ITEMS[k],lf=left(c),nx=c.ks.slice(i+1).concat(c.ks.slice(0,i)).find(q=>lf.includes(q));
  $('rsT').textContent=t('chN',c.n)+' · '+t('dlg',i+1);$('rsReps').textContent=repsOf();$('rsCall').textContent=x.call;$('rsResp').textContent=x.resp;$('rsBeat').textContent=x.taps+' / '+x.of;
  $('rsLv').hidden=!x.up;$('rsLv').textContent=x.up?t('lvUp')+' '+t('lv')+' '+x.up:'';
- const pat=it.pat,pfs=(it.B.pitfalls||[]).concat(it.A.pitfalls||[]),pf=pfs.find(p=>/「[ァ-ヴー・ㇰ-ㇿ゚]+」/.test(p.ja||''))||pfs[0],tip=pf&&first(pf.ja),af=c.after[k];   /* 🟡5 「カナ」 가 든 발음 글 먼저 */
- $('rsSent').innerHTML=(af?'<p class="koAfter">'+esc(af)+'</p>':'')+line(it.A,'pa')+line(it.B,'me',askB(k)?'わたしの質問':'')
+ $('rsResp').previousElementSibling.textContent=t(x.bc?'coinLn':'said');$('rsHitL').textContent=t(x.bc?'coinN':'hit');   /* 12-25 검수 2: 구름 판 이름표 = 실제 셈 */
+ const pat=it.pat,pfs=(it.B.pitfalls||[]).concat(it.A.pitfalls||[]),pf=pfs.find(p=>/「[ァ-ヴー・ㇰ-ㇿ゚]+」/.test(p.ja||''))||pfs[0],tip=pf&&first(pf.ja),af=x.zero?null:c.after[k];   /* 🟡5 「カナ」 가 든 발음 글 먼저 */
+ $('rsSent').innerHTML=(x.zero?'<p class="koAfter koRetry">'+esc(t('retryS'))+'</p>':af?'<p class="koAfter">'+esc(af)+'</p>':'')+line(it.A,'pa')+line(it.B,'me',askB(k)?'わたしの質問':'')
   +(pat?'<p class="koPat">'+patHtml(pat)+'</p>':'')
   +(tip?'<p class="koTip"><i>'+esc(t('tip'))+'</i><span>'+kHtml(tip)+'</span></p>':'');
- const nb=$('rsNext');$('rsList').hidden=$('rsAgain').hidden=false;$('rsHitL').textContent=t('hit');
+ const nb=$('rsNext'),ag=$('rsAgain');$('rsList').hidden=ag.hidden=false;
  if(x.chEnd){nb.textContent=t('chEnd',c.n)+' ›';nb.onclick=()=>chEnd(c)}
  else if(nx){nb.textContent=t('next');nb.onclick=()=>play(nx)}
  else{nb.textContent=t('toHome');nb.onclick=home}
- $('rsAgain').onclick=()=>play(k);$('rsList').onclick=()=>chapter(c,k);
+ ag.onclick=()=>play(k);
+ if(x.zero){ag.textContent=nb.textContent;ag.onclick=nb.onclick;nb.textContent=t('again');nb.onclick=()=>play(k)}   /* 12-25 검수 3: 0번 친 판 = 큰 단추가 「もう一回」 · 원래 갈 곳은 옆 단추로 */
+ const sh=$('rsHome');sh.hidden=!(nx&&!x.chEnd);sh.onclick=home;   /* 12-25 검수 1: 오늘 몫이 남아도 대화 하나마다 나갈 자리(홈 · 기록은 이미 저장됨) */$('rsList').onclick=()=>chapter(c,k);
  if(typeof window.LIVE_KO.after==='function')try{window.LIVE_KO.after(k)}catch(e){}   /* 영상 단원 자리(아직 없음) */
  show('res')}
 // 장 끝: 이야기 close · 이 장에서 익힌 문장 · 다음 장(열렸으면) | 홈
@@ -361,7 +406,7 @@ async function review(ks){stopCard();const r=await L._runMod('koReview',{key:ks[
  const lv1=lvOf(xp()),up=lv1>ST.lv&&lv1>lv0;if(up)ST.lv=lv1;save();applyUI();
  $('rsT').textContent=t('rvEnd');$('rsReps').textContent=repsOf();$('rsCall').textContent=r.call|0;$('rsResp').textContent=r.resp|0;$('rsHitL').textContent=t('rvHit');$('rsBeat').textContent=hit+' / '+ks.length;
  $('rsLv').hidden=!up;$('rsLv').textContent=up?t('lvUp')+' '+t('lv')+' '+lv1:'';
- $('rsSent').innerHTML=ks.map(k=>line(ITEMS[k].B,'me')).join('');$('rsList').hidden=$('rsAgain').hidden=true;
+ $('rsSent').innerHTML=ks.map(k=>line(ITEMS[k].B,'me')).join('');$('rsList').hidden=$('rsAgain').hidden=$('rsHome').hidden=true;
  const nb=$('rsNext');nb.textContent=t('rvGo')+' ›';nb.onclick=home;show('res')}
 function fail(k){applyUI();$('flRetry').onclick=()=>k?play(k):home();$('flList').onclick=()=>k?chapter(chOf(k),k):home();show('fail')}
 
@@ -382,8 +427,9 @@ $('hMap').onclick=e=>{const b=e.target.closest('.koCh');if(!b)return;const c=CHS
 for(const b of document.querySelectorAll('.koVol'))b.onclick=()=>{ST.vol=+b.dataset.v;save();home()};
 (async()=>{const cu=await getJ('ko_curri.json');VOLS=cu.vols;CHS=[];for(const v of cu.vols)for(const c of v.chs)CHS.push(Object.assign({vol:v.vol},c));
  for(const v of cu.vols){const b=document.querySelector('.koVol[data-v="'+v.vol+'"]');if(b)b.textContent=v.name_ja}
- const [dk]=await Promise.all([L.drillKeys(),...CHS.filter(c=>c.ready&&c.file).map(c=>getJ(c.file).then(j=>Object.assign(ITEMS,j.items||{})).catch(e=>{console.warn(c.file,e);c.ready=false}))]);
- READY={};for(const k in dk)READY[k]=1;build();kBuild();ST.lv=Math.max(ST.lv,lvOf(xp()));home()})()
+ const [dk]=await Promise.all([L.drillKeys(),L.bcLoad&&L.bcLoad(),...CHS.filter(c=>c.ready&&c.file).map(c=>getJ(c.file).then(j=>Object.assign(ITEMS,j.items||{})).catch(e=>{console.warn(c.file,e);c.ready=false}))]);
+ READY={};for(const k in dk)READY[k]=1;build();
+ if(L.train&&L.train.css&&Object.keys(dk).some(bcOn))L.train.css();   /* 구름 판 「하는 법」(.ryHow1 small)은 판 그림(makeD)보다 먼저 뜸 → g_train.css 를 미리(번호는 g_train.js 가 정한 것) */kBuild();ST.lv=Math.max(ST.lv,lvOf(xp()));home()})()
  .catch(e=>{console.error(e);show('fail');$('flRetry').onclick=()=>location.reload();$('flList').hidden=true;$('flH').textContent=T.err});
 document.body.dataset.ready=1;
 })();

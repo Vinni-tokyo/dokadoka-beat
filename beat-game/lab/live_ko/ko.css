@@ -1,8 +1,8 @@
 /* 라이브 무대 한국어판(일본인을 위한 한국어 · 2026-12-23) — ../live/live.css 위에 이 폴더 화면(장 · 결과 · 오늘 끝)과 한글 · 가타카나 글만. 영어판 en.css 와 같은 틀(이름 en → ko) */
 #tFeel{display:none!important}   /* 이어폰 박 맞추기(feel.html)는 한국어 화면 · 이번 판엔 안 씀 */
 [lang=ko]{word-break:keep-all;overflow-wrap:break-word}
-html[lang=ja] .stage .ry,html[lang=ja] .stage .in3,html[lang=ja] .ryHow li>span,html[lang=ja] .koRes,html[lang=ja] #ch{word-break:normal;line-break:strict}   /* 일본어 안내 글은 띄어쓰기가 없어 keep-all 이면 안 접힘(하는 법 「…タップ」 잘림) · 한글 칸은 위 [lang=ko] 가 따로 keep-all */
-html[lang=ja] .ryHow li>span{text-wrap:balance}
+html[lang=ja] .stage .ry,html[lang=ja] .stage .in3,html[lang=ja] .ryHow li>span,html[lang=ja] .ryHow1,html[lang=ja] .koRes,html[lang=ja] #ch{word-break:normal;line-break:strict}   /* 일본어 안내 글은 띄어쓰기가 없어 keep-all 이면 안 접힘(하는 법 「…タップ」 잘림) · 한글 칸은 위 [lang=ko] 가 따로 keep-all */
+html[lang=ja] .ryHow li>span,html[lang=ja] .ryHow1{text-wrap:balance}   /* 12-25 구름 판 하는 법(.ryHow1 · g_rally.css keep-all)도 */
 
 /* 장 · 결과 머리 */
 .koTop{flex:none;height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px}
@@ -193,3 +193,4 @@ html[lang=ja] .ryHow li>span{text-wrap:balance}
 /* 12-25 세 언어 첫 홈으로 가는 「言語」 단추 · 홈 맨 위 줄 오른쪽 끝 · 본편 .hLang 과 같은 꼴 */
 .hLang{flex:none;height:48px;margin-right:-6px;padding:0 6px;display:flex;align-items:center;gap:5px;font-size:14px;font-weight:700;color:var(--sub);text-decoration:none}
 .hLang svg{width:18px;height:18px}
+.koRetry{color:var(--txt);font-weight:700}   /* 12-25 검수 3: 0번 친 판의 「もう一回やってみよう」 */
