@@ -23,7 +23,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   });
   const shot = async n => { await page.screenshot({ path: path.join(OUT, `${which}_${W}x${H}_${n}.png`) }); };
   if (which === 'koend') await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', 1); localStorage.setItem('dkbeat.ko.live', JSON.stringify({ v: 1, days: {}, runs: { 'ko-konbini-1': 1, 'ko-konbini-2': 1 }, intro: { 'ko-konbini-1': 1, 'ko-konbini-2': 1, 'ko-konbini-3': 1 }, story: { K1: 1 }, end: {}, vol: 1, lv: 1 })) } });
-  const url = which === 'koend' ? BASE + 'live_ko/' : which === 'ko' ? BASE + 'live_ko/?reset=1' : which === 'en' ? BASE + 'live_en/?reset=1&ui=ja' : BASE + 'live/?reset=1&only=rally';
+  const url = which === 'koend' ? BASE + 'live_ko/' : (which === 'ko' || /^ko\d+$/.test(which)) ? BASE + 'live_ko/?reset=1' : which === 'en' ? BASE + 'live_en/?reset=1&ui=ja' : BASE + 'live/?reset=1&only=rally';
   await page.goto(url);
   // 판 봇: 칠 음(R.live) 을 소리 시계로 보고 T 에 닿으면 F 키(한 음 한 번)
   await page.evaluate(() => {
@@ -61,6 +61,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await page.click('#chGo');
   }
   if (which === 'koend') { await page.waitForSelector('#home.on', { timeout: 20000 }); info.go0 = await page.$eval('#hGo', e => e.textContent); await page.click('#hGo'); await sleep(500); info.chOn = await page.evaluate(() => document.querySelector('.scr.on').id); await shot('01e_ch'); await page.click('#chGo') }
+  if (/^ko\d+$/.test(which)) {  // koN: N장 첫 쌍 한 판(장 지도에서 그 장 → 이야기 → 장 → 시작)
+    const N = which.slice(2); await page.waitForSelector('#home.on', { timeout: 20000 });
+    if (+N > 8) { await page.click('.koVol[data-v="2"]'); await sleep(300) }
+    info.lock = await page.$eval('.koCh[data-c="K' + N + '"]', e => e.classList.contains('lock'));
+    await page.click('.koCh[data-c="K' + N + '"]'); await sleep(600); await shot('01d_story');
+    if (await page.$('#stGo:not([hidden])')) { await page.click('#stGo'); await sleep(600) }
+    info.chOn = await page.evaluate(() => document.querySelector('.scr.on').id); await shot('01e_ch');
+    info.cards = await page.$$eval('.koCard', a => a.map(e => e.dataset.k + (e.classList.contains('soon') ? ':soon' : '')));
+    await page.click('#chGo');
+  }
   if (which === 'en') {
     await page.waitForSelector('#ch.on', { timeout: 20000 });
     await shot('01b_ch'); await page.click('#chGo');
@@ -128,10 +138,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   if (info.cons.length) fails.push('console ' + info.cons.length);
   if (info.nf.length) fails.push('404 ' + info.nf.length);
   if (info.miss && info.miss.length) fails.push('사전에 없는 글 ' + info.miss.length);
-  if (which === 'ko' && !(j.n > 0 && j.of === j.n)) fails.push('판정 ' + j.of + '/' + j.n);
-  if (which === 'ko' && !last.ok) fails.push('판 끝 안 됨');
-  if (which === 'ko' && info.endScr !== 'res') fails.push('결과 화면 아님 ' + info.endScr);
-  info.verdict = fails.length ? 'FAIL ' + fails.join(' · ') : 'PASS ' + (which === 'ko' ? j.of + '/' + j.n + ' · 오차 최대 ' + j.max + 'ms' : which);
+  const isKo = which === 'ko' || /^ko\d+$/.test(which);
+  if (/^ko\d+$/.test(which) && info.lock) fails.push('장 잠김');
+  if (isKo && !(j.n > 0 && j.of === j.n)) fails.push('판정 ' + j.of + '/' + j.n);
+  if (isKo && !last.ok) fails.push('판 끝 안 됨');
+  if (isKo && info.endScr !== 'res') fails.push('결과 화면 아님 ' + info.endScr);
+  info.verdict = fails.length ? 'FAIL ' + fails.join(' · ') : 'PASS ' + (isKo ? j.of + '/' + j.n + ' · 오차 최대 ' + j.max + 'ms' : which);
   console.log(JSON.stringify(info, null, 1));
   console.log(info.verdict);
   await br.close();

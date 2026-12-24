@@ -30,7 +30,18 @@ def at(txt, syl, frm):
     j = txt.find(syl, frm)
     if j >= 0:
         return j
-    return next((i for i in range(frm, len(txt)) if cv(txt[i]) and cv(txt[i]) == cv(syl)), -1)
+    i = next((i for i in range(frm, len(txt)) if cv(txt[i]) and cv(txt[i]) == cv(syl)), -1)
+    if i >= 0 or not cv(syl):
+        return i
+    fam = lambda c: {1: 0, 15: 0, 4: 3, 16: 3, 8: 7, 17: 7, 10: 9, 13: 12, 14: 12}.get(c, c)  # 된소리·거센소리로 들린 글자(겠 → 「껟」)는 예사소리 짝으로
+    f = lambda ch: cv(ch) and (fam(cv(ch)[0]), cv(ch)[1])
+    i = next((i for i in range(frm, len(txt)) if f(txt[i]) and f(txt[i]) == f(syl)), -1)
+    if i >= 0:
+        return i  # 연음(있어요 → 「써」): 글자 첫소리가 ㅇ 이고 가운뎃소리가 같은 글자
+    i = next((i for i in range(frm, len(txt)) if cv(txt[i]) and cv(txt[i])[0] == 11 and cv(txt[i])[1] == cv(syl)[1]), -1)
+    if i >= 0:
+        return i  # 숫자로 적은 말(2차 → 「이」): 그 숫자 글자
+    return next((i for i in range(frm, len(txt)) if txt[i].isdigit()), -1)
 
 
 keys = {}
@@ -42,13 +53,24 @@ for k, x in D.items():
         ch = K[k][W]['chunks']
         hits = next(c for c in x['cells'] if c['who'] == W)['hits']
         slot = {p['jp'].strip(): p['slot'] for p in x['parts'][W]}
-        ck = [[c['text'] + (' ' if i + 1 < len(ch) else ''), slot[c['text'].strip()]] for i, c in enumerate(ch)]
+        if all(c['text'].strip() in slot for c in ch):
+            ck = [[c['text'] + (' ' if i + 1 < len(ch) else ''), slot[c['text'].strip()]] for i, c in enumerate(ch)]
+        else:  # 곡에서 덩어리를 못 나눠 통째로 놓은 문장(작곡 nocut) — 박 표 parts 덩어리대로 보임
+            ps, txt, j, ck = x['parts'][W], x['text'][W], 0, []
+            for i, p in enumerate(ps):  # parts 글은 덩어리를 빈칸 없이 이은 것 → 곡 글(빈칸 있음)에서 같은 글자 수만큼 떼어 옴
+                n, s = len(p['jp'].replace(' ', '')), j
+                while n:
+                    n -= txt[j] != ' '
+                    j += 1
+                while j < len(txt) and txt[j] == ' ':
+                    j += 1
+                ck.append([txt[s:j] if i + 1 < len(ps) else txt[s:], p['slot']])
         assert ''.join(c[0] for c in ck) == x['text'][W], (k, W)
         tap, last = [], {}
         for p in fill_c(x[W], hits):
             ci = max(i for i, c in enumerate(ck) if c[1] <= p)
             sy = next(h['syl'] for h in hits if h['pos'] == p)
-            g = at(ck[ci][0], sy, last.get(ci, 0))
+            g = 0 if p == ck[ci][1] else at(ck[ci][0], sy, last.get(ci, 0))  # 덩어리 머리 박 = 첫 글자(같이 → 「가」가 가요 에 붙지 않게)
             assert g >= 0, (k, W, p, sy)
             last[ci] = g + 1
             tap.append([int(p) if float(p).is_integer() else p, ci, g])

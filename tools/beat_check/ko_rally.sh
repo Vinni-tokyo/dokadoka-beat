@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 한국어판(lab/live_ko · 일본인을 위한 한국어) 1장 한 판 확인 — 사용: tools/beat_check/ko_rally.sh [ko|koend]
+# 한국어판(lab/live_ko · 일본인을 위한 한국어) 1장 한 판 확인 — 사용: tools/beat_check/ko_rally.sh [ko|koN(예: ko4)|koend]
 #   공통 파일(lab/live/core.js · g_rally.js · g_intro.js) 번호를 올린 뒤 돌림 · 약 100초 · 통과 = 홈→이야기→소개→言ってみる→따라 쳐 보기→곡→결과 · 판정 n/n · 오류·콘솔·404·사전에 없는 글 0
 set -u
 UI="${1:-ko}"
