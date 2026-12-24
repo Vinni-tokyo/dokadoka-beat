@@ -101,7 +101,7 @@ let BCM=null;LIVE.bcLoad=()=>LIVE.drillKeys&&!LIVE.bcKeys?null:bcAll().then(m=>{
 const bcSync=k=>!BCM||bcOff(k)?null:bcOk(BCM[k+'_bc']);
 /* 12-22 시편 검수 🟡4(하루 길이): 시편 긴 곡(150초 넘음)은 리듬 단계에서 「B 쌓기 → 주고받기 1」만 — 인도자 줄 쌓기(A)와 줄 바꿔 주고받기(2)는 건너뜀(역할 대화가 맡음).
    곡 파일은 그대로(길이 · 속도 · 높이 그대로) · 앞 한 마디(반주만인 칸)부터 걸고 주고받기 1 끝 + 한 마디에서 0.8초에 걸쳐 줄이며 멈춤 · 칸 경계 · ?bcfull=1 이면 통째 */
-const bcCut=D=>{if(!/^ps-/.test(D.pair||'')||!(D.dur>=150)||Q.get('bcfull')==='1')return null;
+const bcCut=D=>{if(!/^ps-/.test(D.pair||'')||!(D.dur>=150)||D.tn||Q.get('bcfull')==='1')return null;   /* 12-24 새 리듬 게임 곡(tn · 166초 안)은 통째 */
  const i0=D.cells.findIndex(c=>/B 쌓기/.test(c.part)),i1=D.cells.map(c=>/주고받기 1/.test(c.part)).lastIndexOf(true);if(i0<1||i1<i0)return null;
  const a=D.cells[i0],z=D.cells[i1],ze=z.t0+z.bars*D.bar_s;return {i0,i1,off:Math.max(0,a.t0-D.bar_s),ze,end:Math.min(D.dur,ze+D.bar_s)}};
 LIVE.bcTn=k=>{const D=bcSync(k);return D&&D.tn};   /* 박 판 자료(g_train.js) */
