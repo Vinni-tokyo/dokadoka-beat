@@ -49,8 +49,9 @@
 .tnOut b{font:700 24px/1.2 var(--ff);color:var(--txt)}
 .tnOut button{width:240px}
 /* 박 판(12-25): 위 = 말소리 조각구름(원어민 보라 · 나 연두) · 아래 = 공과 상자 */
-.rdBox.bt{--rdT:230px}
-.bt .rdS{top:calc(var(--rdT) + var(--raJ,34px)*1.12 - 84px - 39px - var(--raJ,34px)*1.12)}   /* 구름 밑 = 땅 위 97(뛴 공의 머리) · 구름 키 = 글 줄 + 39 */
+.rdBox.bt{--rdT:250px}
+.bt .rdS{top:calc(var(--rdT) + var(--raJ,34px)*1.12 - 84px - 82px)}   /* 동전 있는 구름: 밑 = 땅 위 97(뛴 공의 머리) · 키 82 */
+.bt .rdS:not(.H){top:calc(var(--rdT) + var(--raJ,34px)*1.12 - 84px - 174px)}   /* 동전 없는 구름(듣기만 · 내 차례)은 그 위 하늘(12-24 사용자) · 키 70 */
 .bt .rdBall b{transition:transform .07s ease-out}
 .bt .rdBall.rdy b{transform:scale(1.05,.95)}
 .bt .tnJ{top:calc(var(--raLy) + 19px + 23px + var(--rdT) + var(--raJ,34px)*1.12 + 62px)}
@@ -59,7 +60,7 @@
 .bt .rdBall b{scale:1.25}   /* 공 30px(부딪히는 셈은 그대로) */
 .tnP[hidden]{display:none}
 
-.tnBt{position:absolute;left:0;top:calc(var(--raJ,34px)*1.12 + 39px + 72px);z-index:2}   /* 동전 자리의 기준 = 땅 위 25 */
+.tnBt{position:absolute;left:0;top:154px;z-index:2}   /* 동전 자리의 기준 = 땅 위 25 */
 .bt .raLbl.me.up{top:var(--raLy)}
 .bt .rdTip{top:calc(var(--raLy) + 23px + var(--rdT) + var(--raJ,34px)*1.12 + 84px);font:700 18px/1.2 var(--ff);color:var(--txt)}
 /* 구름 앞머리에 박힌 동전: 밑 = 땅 위 84 */
@@ -71,11 +72,17 @@
 .tnC.sc{left:26px;top:14px;display:flex;align-items:center;gap:7px;font-size:24px}
 .tnC.sc i{width:22px;height:22px;border-width:2px;background-size:3px 9px,auto}
 /* 말소리 조각구름(12-25 사용자 「기차가 아니라 말소리 구름 · 뭉개뭉개 말고 조각구름」): 납작한 몸 + 위로 작은 봉우리 둘 + 떨어져 나온 조각 둘 · 테두리 · 바퀴 · 이음쇠 없음 */
-.bt.tn .rdS .rdJ{--cl:#2b2647;border:0;border-radius:26px 26px 20px 24px;background:var(--cl);margin:0;padding:7px 18px 32px 46px}
-.bt.tn .rdK{margin:-31px 0 0 46px;font-size:18px;z-index:1}   /* 뜻도 구름 안에 · 구름과 함께 흘러감 */
-.bt.tn .rdS.me .rdJ{--cl:#2a3416}
-.bt.tn .rdS.cur.pa .rdCk.on .rdJ{--cl:#4c4088;background:var(--cl)}
-.bt.tn .rdS.cur.me .rdCk.on .rdJ{--cl:#4c6118;background:var(--cl)}
+.bt.tn .rdS .rdJ{--cl:#2b2647;border:0;border-radius:26px 26px 20px 24px;background:var(--cl);margin:0;padding:0;box-sizing:border-box;height:82px;color:#a99bf0}
+.bt.tn .rdS:not(.H) .rdJ{height:70px}
+.bt.tn .rdS .rdG{position:absolute;top:26px;width:var(--raJ);text-align:center;transition:color .05s}
+.bt.tn .rdS .rdG.l{color:#fff}   /* 노래방: 소리 난 글자 = 흰색 */
+.bt.gap .tnX{visibility:hidden}
+.bt .raEnd small{display:block;margin-top:26px;font:700 21px/1.3 var(--ff);white-space:normal}
+.bt .raEnd i{display:block;margin-top:4px;font:600 16px/1.3 var(--ff);font-style:normal;color:#b9b9c8}
+.bt.tn .rdK{position:absolute;right:16px;top:5px;margin:0;font-size:17px;line-height:1.2;z-index:1}   /* 뜻도 구름 안에 · 구름과 함께 흘러감 · 오른쪽 = 튀어 오르는 동전에 안 가리고 말이 끝날 때까지 보임 */
+.bt.tn .rdS.me .rdJ{--cl:#2a3416;color:#a9c65c}
+.bt.tn .rdS.cur.pa .rdCk.on .rdJ{--cl:#4c4088;background:var(--cl);color:#b9aeff}
+.bt.tn .rdS.cur.me .rdCk.on .rdJ{--cl:#4c6118;background:var(--cl);color:#b7d667}
 .bt.tn .rdCk+.rdCk::before{display:none}
 .bt.tn .rdJ::before{content:"";position:absolute;z-index:-1;left:20%;top:-14px;width:40px;height:34px;border-radius:50%;background:var(--cl);box-shadow:32px 5px 0 -3px var(--cl),-22px 9px 0 -7px var(--cl)}
 .bt.tn .rdJ::after{left:auto;right:-17px;bottom:9px;width:13px;height:8px;border-radius:8px;background:var(--cl);box-shadow:-6px 10px 0 -1px var(--cl),9px -9px 0 -2px var(--cl)}
@@ -85,4 +92,4 @@
 .tnL.ht{transform-origin:100% 50%}
 .tnL.ht i{width:22px;height:20px;border-radius:0;border:0;background:#fff;clip-path:path('M11 19C4 13 1 10 1 6a5 5 0 0 1 10-2a5 5 0 0 1 10 2c0 4-3 7-10 13z')}
 .tnL.ht i.x{border:0;background:#3a3a48}
-@media (max-width:380px){.bt.tn .rdS .rdJ{padding-left:41px;padding-right:9px}.bt.tn .rdK{margin-left:41px}.bt.tn .rdJ::after{display:none}}   /* 작은 폰: 이웃 구름이 안 겹치게 */
+.bt.tn .rdJ.nr::after{display:none}   /* 다음 구름이 바로 붙으면 조각 없음 */
