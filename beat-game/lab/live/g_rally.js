@@ -395,7 +395,7 @@ LIVE.reg('rally',{async run(stage,o){
    PT=LP.map(q=>({t:q.t,x:q.x,tg:1,n:q.n})).concat(bt.filter(t=>LP.every(q=>Math.abs(q.t-t)>E+1e-6)).map(t=>({t,x:(t-t0)*SPD,tg:0}))).sort((a,b)=>a.t-b.t);
    // run: 장애물 = 그 점프의 꼭대기 자리(뛰는 박 ~ 다음 착지 가운데) · 땅 선 = 띠 전체
    //  run2(사용자 「2번째 곡은 뛰어넘는 넓이가 이상할 정도로 넓어」): 발판 · 장애물 · 착지는 글자 x 가 아니라 박 시각 자리(시각 × 속도) — 뛰는 거리가 모든 곡에서 같음(밀린 곡만 글자와 조금 어긋남)
-   if(TR){if(!gnd.isConnected)view.prepend(gnd);trn=trn||TR.make({segs,inst:{get:g=>inst.get(g)},B,ball,bb,bu,box,view,anc:ANC,beat:TM,H:()=>TZ.J*1.12+21,sparks,vib,out:()=>ranOut(),sfx:n=>stage.sfx(n),tip:h=>say1(h==='f'?TR.tx(o.key).FIRST:h==='b'?TR.tx(o.key).BACK:h?TR.tx(o.key).HEART:TR.tx(o.key).TIP,h==='b'?3:TM?8:3)});trn.build(t0,SPD)}
+   if(TR){if(!gnd.isConnected)view.prepend(gnd);trn=trn||TR.make({segs,inst:{get:g=>inst.get(g)},B,ball,bb,bu,box,view,anc:ANC,beat:TM,H:()=>TZ.J*1.12+21,sparks,vib,out:()=>ranOut(),sfx:n=>stage.sfx(n),tip:h=>say1(h==='f'?TR.tx(o.key).FIRST:h==='b'?TR.tx(o.key).BACK:h?TR.tx(o.key).HEART:TR.tx(o.key).TIP,h==='b'||h==='f'?2.5:h==='h'?4:TM?8:3)});trn.build(t0,SPD)}
    else if(RUN){PT.forEach(p=>{if(!p.tg)return;p.x=(p.t-t0)*SPD;const m=p.n.el&&p.n.el._m;if(m)m.style.left=p.x.toFixed(1)+'px'});
     PT.forEach((p,i)=>{if(!p.tg)return;const z=PT[i+1];p.at=z?p.t+(z.t-p.t)/3:p.t+E/3;p.ox=z?p.x+(z.x-p.x)/3:p.x+E*SPD/3;   /* 27차: 꼭대기 → 호의 앞 1/3(그 자리 공 높이 ≈ 32px · 8분 호 ≈ 21px > 장애물 16px) */p.n.at=p.at;if(p.n.el)p.n.el.style.left=p.ox.toFixed(1)+'px'});
     if(!gnd.isConnected)view.prepend(gnd)}   /* 땅 선 = 띠 창에 고정(고른 선이라 흘러도 같아 보임 · 긴 요소 안 만듦) */
@@ -431,8 +431,8 @@ LIVE.reg('rally',{async run(stage,o){
     const q=LP.find(q=>q.t>=now-.05);if(!q||W0*ANC+q.x-(now-t0)*SPD>W0-24&&q.t-now>2*B+.15)return [['tw','따라 쳐 보기 · 곧 시작',g.w],g];return [lab(g),g]}   /* 26차: 안내 뒤 첫 원까지 2박 넘게 */
    const it=inst.get(g),done=it&&now>g.a+(g.vend||it.len)+.3;
    if(TM&&g.bc||TM&&g.rest){   /* 박 판: 이름표는 그 칸이 시작할 때만 바뀜 · 앞 칸 마지막 한 박(또는 말이 끝난 뒤)은 「다음 · 누구」(검수 12-24: 최대 1.2초 일찍 바뀌어 일찍 말하거나 치게 됨) */
-    const ln=g.notes&&g.notes[g.notes.length-1],sp=trn&&trn.next(now);
-    if(sp)return [[sp,sp==='hi'?'뛰고, 공중에서 또 톡':'적이 와요 · 박에 톡, 밟으면 +2','pa'],g];
+    const ln=g.notes&&g.notes[g.notes.length-1],sp=trn&&g.who!=='me'&&trn.next(now);   /* 내 차례에는 치라는 안내를 안 띄움(12-25 검수) */
+    if(sp)return [[sp,sp==='hi'?TR.tx(o.key).HI||'뛰고, 공중에서 또 톡':TR.tx(o.key).EN||'적이 와요 · 박에 톡, 밟으면 +2','pa'],g];
     if(g.who==='pa'&&nx&&nx.who==='me'&&(done||now>=nx.a-B))return [['nx',SVN?'다음 · 같이 말해요':'다음 · 나','me up'],g];
     if((g.who==='me'||g.pause)&&nx&&nx.who==='pa'&&now>=nx.a-B)return [['np','다음 · 원어민','pa'],g];
     if(nx&&nx.who==='end'&&done)return [['','',' '],g];
@@ -660,7 +660,7 @@ LIVE.reg('rally',{async run(stage,o){
   cue.textContent=tut?'곡과 같은 자리예요 · 두 번 맞히면 바로 곡':seg.cue||'';cue.classList.remove('soon');cue.classList.toggle('big',!tut&&!!seg.big);
   // 묶음 진행(4칸)
   {const b=tut?-1:fin?4:seg.blk;[...blkEl.children].forEach((x,i)=>{if(i<4){x.classList.toggle('f',i<b);x.classList.toggle('now',i===b)}});blkEl.lastChild.textContent=tut?'':fin?'끝':(b+1)+' / 4'}
-  hintT=0;light(seg,-1);
+  if(!(A&&A.beat))hintT=0;light(seg,-1);   /* 구름 판: 아래 글은 제 시간만 뜨고 사라짐(12-25 검수) */
   if(seg.who==='pa'||seg.who==='me')stage.wave.native(vw[seg.who],seg.a-PRE-sh);else stage.wave.clear();
   if(view==='hit'||seg.who==='end'||seg.who==='in'){stage.glow(null);glowOff=0}else{stage.glow('native');glowOff=seg.a+seg.vend}}   // 창 둘레: 원어민 소리가 나는 동안 보라 · 내 차례 연두
  let shown=null,done=false;
