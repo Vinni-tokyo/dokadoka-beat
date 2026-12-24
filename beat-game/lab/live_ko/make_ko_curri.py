@@ -2,7 +2,8 @@
 """한국어판 권 · 장 목록(ko_curri.json) 만들기 — 2026-12-24 dokabeat-game-engineer
 읽기: 이 폴더 ko_ch*.json(표현 담당 · 장 하나 = 파일 하나 · 1장 = ko_ch1.json) · ko_story_1.json · ko_story_2.json(이야기 글 · 있으면).
 쓰기: ko_curri.json = {v, vols:[{vol, name_ja, name_ko, chs:[{n, id, file, name_ja, name_ko, ks, ready, story{hook,open,close,next}, before, after, who}]}]}
- · 이야기 파일 꼴 = lab/live/story.js 의 LIVE_STORY 를 JSON 으로: ch{장id:{img,hook,open[],close,next}} · before · after · who{문장 열쇠:상대 이름}(장 파일 칸보다 먼저)
+ · 이야기 파일 꼴 = lab/live/story.js 의 LIVE_STORY 를 JSON 으로: ch{장id:{img,hook,open[],close,next}} · before · after · who{문장 열쇠:상대 이름}(장 파일 칸보다 먼저) · vol<권>.open = 권 첫머리
+ · 장 이름은 장 파일 chapter.name_ja/name_ko 가 먼저(뼈대 표는 파일이 없을 때만) · chapter.pat = 장 문형 축
  · 장 순서 · 권 나눔 = 뼈대(KO_CURRI_FRAME_2026-12-24 · 1권 1~8장 · 2권 9~17장). 아직 파일이 없는 장도 이름만 넣음(ready:false → 화면에서 準備中).
  · ready = 1장은 늘 참 · 그 밖은 파일 _note 의 "ready": true(또는 맨 위 "ready": true) — 다 쓴 장만 엶.
  · 곡이 있는지는 여기서 안 봄: 화면이 drill_ko.json(작곡 담당)을 읽어 곡 있는 쌍만 엶 → 곡이 들어오면 이 스크립트를 다시 안 돌려도 열림.
@@ -69,9 +70,11 @@ for v in (1, 2):
             pick = lambda f: {k: x for k, x in {**(ch.get(f) or {}), **(sv.get(f) or {})}.items() if k in ks and x}   # 이야기 파일이 장 파일보다 먼저
             who = {k: (sv.get('who') or {}).get(k) or (j['items'][k].get('who_ja') or '') for k in ks}
             c.update(file=os.path.basename(files[n]), name_ja=ch.get('name_ja') or ja, name_ko=ch.get('name_ko') or ko, ks=ks, ready=is_ready(n, j) and bool(ks),
-                     story={k: st.get(k) for k in ('hook', 'open', 'close', 'next') if st.get(k)}, before=pick('before'), after=pick('after'), who=who)
+                     story={k: st.get(k) for k in ('hook', 'open', 'close', 'next') if st.get(k)}, before=pick('before'), after=pick('after'), who=who, pat=ch.get('pat') or None)
         chs.append(c)
-    vols.append({'vol': v, 'name_ja': VOLS[v][0], 'name_ko': VOLS[v][1], 'chs': chs})
+    sv = stories.get(v) if isinstance(stories.get(v), dict) else {}
+    vo = sv.get(f'vol{v}') if isinstance(sv.get(f'vol{v}'), dict) else {}   # 권 첫머리(ko_story_2 vol2.open) → 그 권 첫 장 앞에 한 번
+    vols.append({'vol': v, 'name_ja': VOLS[v][0], 'name_ko': VOLS[v][1], 'open': vo.get('open') or [], 'chs': chs})
 out = {'_note': 'make_ko_curri.py 가 ko_ch*.json · ko_story_*.json 에서 만듦(손으로 고치지 않음). 곡 유무는 화면이 drill_ko.json 으로 봄.', 'v': 1, 'vols': vols}
 with open(os.path.join(H, 'ko_curri.json'), 'w', encoding='utf-8') as f:
     f.write(json.dumps(out, ensure_ascii=False, indent=1) + '\n')

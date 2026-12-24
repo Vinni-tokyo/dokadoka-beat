@@ -86,7 +86,7 @@ function walk(n){
 
 
 // ── 자료 어댑터: ko_curri.json + ko_chNN.json → core 의 sent 꼴(jp 자리 = 한글 · ko 자리 = 일본어 뜻 · 읽기 = 가타카나 · 소리 = 'ko:열쇠:쪽[:덩어리]') ──
-let CUR=null,ITEMS={},SENT={},CHS=[],CURS=null;                               // CHS = 모든 장(권 순서 · {n,id,vol,name_ja,ks,ready,story,before,after})
+let CUR=null,ITEMS={},SENT={},CHS=[],VOLS=[],CURS=null;                               // CHS = 모든 장(권 순서 · {n,id,vol,name_ja,ks,ready,story,before,after})
 const side=(k,w,p)=>({jp:p.text,ko:p.ja||'',kana:p.kana||'',sound:p.kana||'',audio:'ko:'+k+':'+w,chunks:p.chunks.map((c,i)=>({jp:c.text,ko:c.ja||'',kana:c.kana||'',sound:c.kana||'',audio:'ko:'+k+':'+w+':'+i,note:''}))});
 const whoOf=(c,k)=>(c&&c.who&&c.who[k])||(ITEMS[k]&&ITEMS[k].who_ja)||'';
 const askB=k=>!!(ITEMS[k]&&/[?？]\s*$/.test(ITEMS[k].B.text));            // 내 쪽이 되묻는 쌍(다음 쌍 A 가 대답) → 화면에서 「わたしの質問」
@@ -184,10 +184,11 @@ function home(){applyUI();stopCard();const x=xp(),lv=lvOf(x),nx=nextUp(),st=stre
    +(op?'<span class="koDots">'+c.ks.map(k=>'<s class="'+(!playable(k)?'x':learned(k)?(dk[k]?'on t':'on'):'')+'"></s>').join('')+'</span>':'<em>'+LOCK+esc(t('soon'))+'</em>')+'</button>'}).join('');
  show('home')}
 // 장에 들어가기: 처음이면 장 앞 이야기 한 장 → 장 화면
-function enterCh(c,k){if(!chOpen(c))return;if(!ST.story[c.id]&&c.story&&c.story.open&&c.story.open.length)return story(c,k);chapter(c,k)}
-function story(c,k){applyUI();$('stT').textContent=t('chN',c.n)+' · '+c.name_ja;
- $('stBody').innerHTML=(c.story.hook?'<b class="koHook">'+esc(c.story.hook).replace(/\n/g,'<br>')+'</b>':'')+c.story.open.map(p=>'<p>'+esc(p)+'</p>').join('');$('stGo').textContent=t('storyGo');
- $('stGo').onclick=()=>{ST.story[c.id]=1;save();chapter(c,k)};$('stX').onclick=home;show('story')}
+const volOpen=c=>{const v=VOLS.find(x=>x.vol===c.vol);return v&&v.open&&v.open.length&&!ST.story['V'+c.vol]&&CHS.find(x=>x.vol===c.vol)===c?v:null};   // 권 첫머리 = 그 권 첫 장 앞에 한 번
+function enterCh(c,k){if(!chOpen(c))return;if(volOpen(c)||!ST.story[c.id]&&c.story&&c.story.open&&c.story.open.length)return story(c,k);chapter(c,k)}
+function story(c,k){applyUI();$('stT').textContent=t('chN',c.n)+' · '+c.name_ja;const vo=volOpen(c);
+ $('stBody').innerHTML=(vo?'<b class="koVolH">'+esc(vo.name_ja)+'</b>'+vo.open.map(p=>'<p>'+esc(p)+'</p>').join('')+'<hr class="koHr">':'')+(c.story.hook?'<b class="koHook">'+esc(c.story.hook).replace(/\n/g,'<br>')+'</b>':'')+(c.story.open||[]).map(p=>'<p>'+esc(p)+'</p>').join('');$('stGo').textContent=t('storyGo');
+ $('stGo').onclick=()=>{ST.story[c.id]=1;if(vo)ST.story['V'+c.vol]=1;save();chapter(c,k)};$('stX').onclick=home;show('story')}
 
 // ── 장 화면: 대화 카드(누르면 듣기 + 고르기 · 곡 없는 쌍 = 準備中) · 큰 단추 하나 ──
 let SEL=null;
@@ -199,7 +200,7 @@ function chapter(c,k){applyUI();stopCard();msg('');CUR=c;$('chT').textContent=t(
  SEL=k&&playable(k)?k:SEL&&c.ks.includes(SEL)&&playable(SEL)?SEL:lf[0]||op[0]||null;
  $('chList').innerHTML=c.ks.map((q,i)=>{const x=ITEMS[q],ok=playable(q);if(!x)return '';return '<button type="button" class="koCard'+(dk[q]?' done':'')+(q===SEL?' sel':'')+(ok?'':' soon')+'" data-k="'+q+'"'+(ok?'':' aria-disabled="true"')+' aria-label="'+esc((ok?t('listen'):t('soon'))+' '+(i+1))+'"><span class="koN"><b>'+(i+1)+'</b>'+(ok?'<i class="koSpk">'+SPK+'</i>':'')+'</span><span class="koTx">'
   +line(x.A,'pa',whoOf(c,q))+line(x.B,'me',askB(q)?'わたしの質問':'')+(q===SEL&&c.before[q]?'<span class="koBefore">'+esc(c.before[q])+'</span>':'')+'</span>'+(dk[q]?'<em>'+esc(t('today_'))+'</em>':ok?'':'<em class="koSoon">'+esc(t('soon'))+'</em>')+'</button>'}).join('');
- $('chStory').hidden=!(c.story&&c.story.open);$('chStory').onclick=()=>story(c,SEL);
+ $('chStory').hidden=!(c.story&&c.story.open);const pt=c.pat;$('chPat').innerHTML=pt?'<i>'+esc(t('pat'))+'</i><span>'+esc(pt.ja||'')+'</span><b lang="ko">'+esc(pt.name||'')+'</b>':'';$('chPat').hidden=!pt;$('chStory').onclick=()=>story(c,SEL);
  goLabel();show('ch')}
 function goLabel(){const b=$('chGo');if(!SEL){b.disabled=true;b.textContent=t('soonS');b.onclick=null;return}b.disabled=false;b.innerHTML=esc(t('go',CUR.ks.indexOf(SEL)+1))+' <small>· '+esc(tm(SEL))+'</small>';b.onclick=()=>play(SEL)}
 async function play(k){const s=SENT[k];if(!s||!playable(k))return;stopCard();CURS=s;SEL=k;CUR=chOf(k);
@@ -255,7 +256,7 @@ $('chList').onclick=e=>{const c=e.target.closest('.koCard');if(!c||!playable(c.d
  if(before&&!c.querySelector('.koBefore'))c.querySelector('.koTx').insertAdjacentHTML('beforeend','<span class="koBefore">'+esc(before)+'</span>');goLabel();cardPlay(k,c)};
 $('hMap').onclick=e=>{const b=e.target.closest('.koCh');if(!b)return;const c=CHS.find(x=>x.id===b.dataset.c);if(c&&chOpen(c))enterCh(c)};
 for(const b of document.querySelectorAll('.koVol'))b.onclick=()=>{ST.vol=+b.dataset.v;save();home()};
-(async()=>{const cu=await getJ('ko_curri.json');CHS=[];for(const v of cu.vols)for(const c of v.chs)CHS.push(Object.assign({vol:v.vol},c));
+(async()=>{const cu=await getJ('ko_curri.json');VOLS=cu.vols;CHS=[];for(const v of cu.vols)for(const c of v.chs)CHS.push(Object.assign({vol:v.vol},c));
  for(const v of cu.vols){const b=document.querySelector('.koVol[data-v="'+v.vol+'"]');if(b)b.textContent=v.name_ja}
  const [dk]=await Promise.all([L.drillKeys(),...CHS.filter(c=>c.ready&&c.file).map(c=>getJ(c.file).then(j=>Object.assign(ITEMS,j.items||{})).catch(e=>{console.warn(c.file,e);c.ready=false}))]);
  READY={};for(const k in dk)READY[k]=1;build();ST.lv=Math.max(ST.lv,lvOf(xp()));home()})()

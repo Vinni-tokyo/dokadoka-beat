@@ -126,3 +126,11 @@ html[lang=ja] .ryHow li>span{text-wrap:balance}
 .koStoryNext:empty{display:none}
 .koSty{display:inline-block;vertical-align:middle;margin-left:6px;padding:1px 7px;border-radius:8px;background:var(--sf2);font:700 11px/1.5 var(--ff);font-style:normal;color:var(--sub)}
 .koL.me i{color:var(--me)}
+/* 12-24 2권: 권 첫머리(이야기 화면 맨 위) · 장 문형 축 한 줄 */
+.koVolH{display:block;font-size:15px;font-weight:800;color:var(--voice)}
+.koHr{width:100%;border:0;border-top:1px solid var(--line);margin:4px 0}
+.koChPat{flex:none;margin:-4px 18px 10px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:13px;line-height:1.45;color:var(--sub)}
+.koChPat[hidden]{display:none}
+.koChPat i{font-style:normal;font-size:11px;font-weight:800;padding:1px 7px;border-radius:9px;background:var(--sf2)}
+.koChPat span{color:var(--txt);font-weight:700}
+.koChPat b{flex-basis:100%;font-size:12px;font-weight:600}
