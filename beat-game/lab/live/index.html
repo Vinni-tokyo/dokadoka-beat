@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="ad.css?v=9">
 <link rel="stylesheet" href="g_first.css?v=1">
 <link rel="stylesheet" href="backup.css?v=1">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../../art/icons/icon-maskable-512.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../start/icons/icon-maskable-512.png">
 <script src="../../pwa.js"></script></head><body>
 <div id="app">
 
@@ -21,7 +21,7 @@
  <section id="home" class="scr">
   <!-- 맨 위 줄 52: 왼쪽 「1장 · 편의점 계산대」 + 문장 점(쉰 날은 「n일 만이에요 · 배운 말부터 2분」) · 맨 오른쪽 ≡ -->
   <header class="hTop"><span class="hChap" id="hChap"></span><button type="button" class="hPips" id="hPips" aria-label="이 장 지도 · 더 보기"></button><span class="hDay" id="hDay" hidden></span>
-   <a class="hLang" href="../start/index.html?intro=0" aria-label="다른 언어 고르기" onclick="location.replace(this.href);return false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 10h15M10 2.5c2.4 2.2 2.4 12.8 0 15M10 2.5c-2.4 2.2-2.4 12.8 0 15" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>언어</a>
+   <a class="hLang" data-hub href="../start/index.html?intro=0">언어</a>
    <button type="button" class="hMenu" id="hMenu" hidden aria-label="지도 · 기록 · 설정" aria-haspopup="dialog" aria-controls="hSheet"><span class="hMenuT">지도·기록</span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
   <div class="hBody" id="hBody">
    <!-- 12-22 첫날 꼴(onboard R2 · png A1): 머리글 = 이야기 한 줄 · 상대 말풍선(가림 · 소리 막대 22) · 내 대답 「?」 · 한 줄 -->
@@ -238,4 +238,5 @@
 <script src="ad_talk.js?v=3"></script>
 <script src="backup.js?v=1"></script>
 <script>LIVE.boot()</script>
+<script src="../start/home.js?v=1"></script>
 </body></html>

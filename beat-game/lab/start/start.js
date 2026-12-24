@@ -31,6 +31,7 @@ function draw(){const t=T[UI];document.documentElement.lang=UI;document.title=$(
  $('cards').innerHTML=order.map(k=>'<a class="card '+k+(k===last?' last':'')+'" data-k="'+k+'" href="'+APP[k].href()+'">'+ART[k]+'<b class="nm">'+t[k][0]+'</b><span class="pl">'+t[k][1]+'</span>'+(began.includes(k)?'':'<span class="nt'+(t[k][3]?' up':'')+'">'+t[k][2]+'</span>')+'<span class="go">'+(began.includes(k)?t.cont:t.go)+' ›</span></a>').join('')}
 $('ui').onchange=e=>{UI=ST.ui=e.target.value;ST.pick=1;save();draw()};   /* pick = 여기서 새로 고름 → 영어 앱에 한 번 알려 줌 */
 $('cards').onclick=e=>{const a=e.target.closest('.card');if(a){ST.go=a.dataset.k;if(ST.go==='en')delete ST.pick;save()}};
+window.dkBack=()=>'exit';   /* 설치형 앱: 첫 홈에서 뒤로 = 앱 닫기 */
 addEventListener('pageshow',e=>{if(e.persisted)draw()});   /* 앱에서 뒤로 오면 「이어서」를 새로 */
 draw();
 

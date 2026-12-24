@@ -6,8 +6,9 @@
 <!-- 2026-12-25 세 언어를 묶는 첫 화면: 인트로(처음 한 번 · 약 3초 · 누르면 넘김) → 언어 고르기 → 각 언어 앱(live · live_en_adv · live_ko)
      저장: localStorage 'dkbeat.start' = {ui, seen, last}. 각 앱의 기록은 읽기만 함(「이어서」 표시).
      꼬리: ?ui=ko|ja · ?intro=1(다시 보기) · ?intro=0 -->
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../../art/icons/icon-maskable-512.png">
-<link rel="stylesheet" href="start.css?v=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-maskable-512.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="start.css?v=2">
 <script src="../../pwa.js?v=2"></script></head><body>
 <main id="home">
  <header><b class="logo" id="logo"></b><label class="ui"><span id="uiL"></span><select id="ui" aria-label="설명 언어 · 説明の言語"><option value="ko">한국어</option><option value="ja">日本語</option></select></label></header>
@@ -21,5 +22,5 @@
  <i class="ball"></i></div>
  <p class="inT" id="inT"></p><p class="inS" id="inS"></p>
 </div>
-<script src="start.js?v=1"></script>
+<script src="start.js?v=2"></script>
 </body></html>
