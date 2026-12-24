@@ -47,7 +47,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     info.go0 = await page.$eval('#hGo', e => e.textContent);
     await page.click('.koVol[data-v="2"]'); await sleep(300); await shot('01c_vol2');
     info.map2 = await page.$$eval('.koCh', a => a.map(e => e.dataset.c + (e.classList.contains('lock') ? ':lock' : ':open')).join(' '));
-    await page.click('.koCh.lock', { force: true }); await sleep(200); info.lockStay = await page.evaluate(() => document.querySelector('.scr.on').id);
+    if (await page.$('.koCh.lock')) { await page.click('.koCh.lock', { force: true }); await sleep(200); info.lockStay = await page.evaluate(() => document.querySelector('.scr.on').id) }  // 곡 없는 장이 남아 있을 때만(17장 모두 열린 뒤엔 없음)
     await page.click('.koVol[data-v="1"]'); await sleep(300);
     await page.click('#hGo'); await sleep(500); info.afterGo = await page.evaluate(() => document.querySelector('.scr.on').id); await shot('01d_story');
     await page.click('#stGo'); await sleep(500); await shot('01e_ch');

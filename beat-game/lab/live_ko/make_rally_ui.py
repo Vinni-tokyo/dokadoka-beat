@@ -34,7 +34,8 @@ def at(txt, syl, frm):
     if i >= 0 or not cv(syl):
         return i
     fam = lambda c: {1: 0, 15: 0, 4: 3, 16: 3, 8: 7, 17: 7, 10: 9, 13: 12, 14: 12}.get(c, c)  # 된소리·거센소리로 들린 글자(겠 → 「껟」)는 예사소리 짝으로
-    f = lambda ch: cv(ch) and (fam(cv(ch)[0]), cv(ch)[1])
+    yv = lambda c, v: {2: 0, 6: 4, 7: 5, 12: 8, 17: 13}.get(v, v) if c == 12 else v  # ㅈ·ㅉ·ㅊ 뒤 ㅕ는 [ㅓ]로 남(가져가요 → 「저」)
+    f = lambda ch: cv(ch) and (fam(cv(ch)[0]), yv(fam(cv(ch)[0]), cv(ch)[1]))
     i = next((i for i in range(frm, len(txt)) if f(txt[i]) and f(txt[i]) == f(syl)), -1)
     if i >= 0:
         return i  # 연음(있어요 → 「써」): 글자 첫소리가 ㅇ 이고 가운뎃소리가 같은 글자
