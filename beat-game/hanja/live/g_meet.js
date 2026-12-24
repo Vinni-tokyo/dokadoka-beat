@@ -1,7 +1,7 @@
 /* 한자 라이브 · ① 만나기(hanja.html 구 듣기 · 글자 카드 몸통을 옮김 · 덤 뺌) — 12-22 천자문 세션
    1권: 구 듣기(구 소리에 맞춰 글자 4개 불 켜짐 · 시계 = AudioContext · 구 소리가 없으면 글자 소리 차례로) → 글자 카드 8장
    2권: 구가 없어 글자 카드만. 카드 = 가운데 큰 글자 + 두 소리 줄(같은 30px) + 한국 낱말 · 일본 낱말 + 대표 훈 · 받침 규칙(처음 나올 때만) 한 줄
-   넘김은 「다음 ›」 누를 때만(저절로 넘기지 않음). 카드를 보면 그 글자 met = 오늘.
+   소리가 끝나고 따라 말할 틈(2.2초) 뒤 저절로 넘어감(12-24 · 낱말은 자동 넘김) · 「다음 ›」 로 먼저 가도 됨 · 소리를 못 냈으면 기다림. 카드를 보면 그 글자 met = 오늘.
    12-22 검수: 첫 소리가 끝날 때까지 「다음」 흐림 → 끝나면 띠 「내 차례 · 따라 말해요」 · 일본 낱말에 한글 읽기 · 훈독 낱말이면 「훈독」 표
    · 두음(「로 → 노(낱말 첫머리)」) 한 줄 · 낱말이 없는 글자(昃 등)는 구 뜻 */
 (function(){
@@ -16,6 +16,9 @@ function onsets(g){if(g.onsets)return Promise.resolve(g.onsets);if(HJ.SHOT)retur
  return ONS[u]||(ONS[u]=HJ.getJ(u).then(j=>j&&j.onsets||null))}
 function parts(g){const t=String(g.hunum||'').trim().split(/\s+/);return t.length===g.cs.length*2?g.cs.map((c,i)=>t[2*i]+' '+t[2*i+1]):g.cs.map(HJ.he)}
 const click=(b,ctx)=>new Promise(res=>{b.onclick=()=>{b.onclick=null;res(true)};ctx.key=e=>{if((e.key==='Enter'||e.key===' '||e.code==='KeyF')&&!b.disabled){e.preventDefault();b.click();return true}return false}});
+/* 저절로 넘기기: 소리가 끝난 뒤 · 다시 듣기를 누르면 그 소리가 끝난 뒤부터 다시 셈 */
+let aT=0;const auto=(b,r)=>{clearTimeout(aT);if(r&&r.played!==false)aT=setTimeout(()=>{if(b.isConnected&&!b.disabled&&!document.hidden&&HJ.cur==='play'&&$sh())b.click()},2200)};
+const $sh=()=>{const s=document.getElementById('sheetOv');return !s||s.hidden};
 HJ.games.meet=async function(ctx){
  const el=ctx.el,cs=ctx.chars,P=ctx.P,alive=ctx.alive;
  const voice=on=>el.classList.toggle('voice',!!on);
@@ -34,11 +37,11 @@ HJ.games.meet=async function(ctx){
     cancelAnimationFrame(raf)}
    else for(let i=0;i<g.cs.length&&ok();i++){light(i);const t0=performance.now(),r=await HJ.snd.play(HJ.snd.kAu(g.cs[i]),{count:true,cancel:()=>!ok()});await HJ.sleep(Math.max(r.played?80:0,700-(performance.now()-t0)))}
    if(ok()){light(-2);voice(0);turn(el,1)}};
-  el.querySelector('#mgP').onclick=()=>{HJ.snd.ctx();turn(el,0);playGu()};
+  el.querySelector('#mgP').onclick=()=>{HJ.snd.ctx();turn(el,0);clearTimeout(aT);playGu().then(()=>alive()&&auto(nB,{}))};
   const nB=el.querySelector('#mgN');
-  if(!ctx.shot){nB.disabled=true;playGu().then(()=>{if(alive())nB.disabled=false})}else light(1);
+  if(!ctx.shot){nB.disabled=true;playGu().then(()=>{if(alive()){nB.disabled=false;auto(nB,{})}})}else light(1);
   if(ctx.shot)return new Promise(()=>{});
-  await click(el.querySelector('#mgN'),ctx);tok++;HJ.snd.stop()}
+  await click(el.querySelector('#mgN'),ctx);clearTimeout(aT);tok++;HJ.snd.stop()}
  /* 글자 카드 */
  const JF=await HJ.jaForm();const seen=new Set();
  for(let i=ctx.shot?1:0;i<cs.length;i++){if(!alive())return;const c=cs[i],on=HJ.on(c),jw=HJ.jwOn(c),kw=(c.ko_words||[])[0],rule=HJ.rule(c),std=HJ.heStd(c),jf=JF[c.k];
@@ -53,11 +56,11 @@ HJ.games.meet=async function(ctx){
    ${note?`<div class="wnote">${esc(note)}</div>`:''}
    <div class="ctl"><button class="playB" id="mP" aria-label="다시 듣기">${SPK2}</button><button class="btnIn" id="mN">${i===cs.length-1?'만나기 끝 ›':'다음 글자 ›'}</button></div></div>`;
   const ja=()=>el.querySelector('#mTwo .ja');
-  const say=()=>{voice(1);turn(el,0);return ctx.kj(c,{onJa:o=>{const j=ja();if(j)j.classList.toggle('play',o)}}).then(()=>{if(alive()){voice(0);turn(el,1)}})};
-  el.querySelector('#mP').onclick=()=>{HJ.snd.ctx();say()};
+  const say=()=>{voice(1);turn(el,0);return ctx.kj(c,{onJa:o=>{const j=ja();if(j)j.classList.toggle('play',o)}}).then(r=>{if(alive()){voice(0);turn(el,1)}return r})};
+  el.querySelector('#mP').onclick=()=>{HJ.snd.ctx();clearTimeout(aT);const t=++rp;say().then(r=>t===rp&&alive()&&auto(nB,r))};let rp=0;
   if(ctx.shot)return new Promise(()=>{});
   const nB=el.querySelector('#mN');nB.disabled=true;
-  setTimeout(()=>{if(alive())say().then(()=>{nB.disabled=false})},P.gus.length||i?250:0);
-  await click(el.querySelector('#mN'),ctx);HJ.snd.stop()}
+  setTimeout(()=>{if(alive())say().then(r=>{nB.disabled=false;if(!rp)auto(nB,r)})},P.gus.length||i?250:0);
+  await click(el.querySelector('#mN'),ctx);clearTimeout(aT);HJ.snd.stop()}
  ctx.key=null;return {n:cs.length,ok:cs.length,chip:'만나기 ✓'}};
 })();

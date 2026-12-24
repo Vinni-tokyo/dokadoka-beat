@@ -13,7 +13,7 @@ const KEY='dkbeat.seal',OLD='dkbeat.cjm';
 const today=()=>new Date().toLocaleDateString('sv');
 const MEM={};let memOnly=false;
 const rd=k=>{try{const v=memOnly?MEM[k]:localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}};
-const wr=(k,v)=>{try{const s=JSON.stringify(v);if(memOnly)MEM[k]=s;else localStorage.setItem(k,s)}catch(e){}};
+const wr=(k,v)=>{try{const s=JSON.stringify(v);if(memOnly)MEM[k]=s;else localStorage.setItem(k,s)}catch(e){if(!wr.t&&HJ.toast){wr.t=1;HJ.toast('이 브라우저에 기록을 저장하지 못했어요')}}};
 let S=null;
 function blank(){return {v:1,c:{},hj:{last:null,p:{},days:{},since:null,owe:[],set:{how:1,write:0},end:{},mig:null,rv:{}}}}
 function fix(s){
@@ -34,12 +34,12 @@ function merge(){
   if(o.start)early(o.start)}
  if(first&&(!h.since||first<h.since))h.since=first;
  if(!h.mig&&o)h.mig=today();
- for(const id in c)if(L.isSilver(c[id])&&!h.rv[id])h.rv[id]={s:0,d:addD(1)}}   /* 은인데 복습 칸이 없는 글자(옛 기록 · 합친 기록) → 내일 */
+ for(const id in c)if(L.isSilver(c[id])&&!h.rv[id])h.rv[id]={s:0,d:addD(1)};L.enroll()}   /* 은인데 복습 칸이 없는 글자(옛 기록 · 합친 기록) → 내일 */
 const addD=n=>{const t=new Date();t.setDate(t.getDate()+n);return t.toLocaleDateString('sv')};
 const INT=[1,3,7,14,30];
 const L=HJ.L={
  KEY,today,
- open(opt){memOnly=!!(opt&&opt.mem);if(opt&&opt.reset){try{localStorage.removeItem('dkhj.path');localStorage.removeItem(KEY);localStorage.removeItem(OLD)}catch(e){}}
+ open(opt){memOnly=!!(opt&&opt.mem);if(opt&&opt.reset){try{localStorage.removeItem('dkhj.path');localStorage.removeItem('dkhj.rvn');localStorage.removeItem(KEY);localStorage.removeItem(OLD)}catch(e){}}
   S=fix(rd(KEY));merge();L.save();return S},
  get S(){return S},
  save(){wr(KEY,S)},
@@ -47,8 +47,12 @@ const L=HJ.L={
  seal(id,k){const r=L.ch(id);if(r[k])return false;r[k]=today();if(L.isSilver(r)&&!S.hj.rv[id])S.hj.rv[id]={s:0,d:addD(INT[0])};L.touch();L.save();return true},
  /* 복습: 오늘까지 날짜가 온 글자(오래된 날짜 먼저 · 최대 n) · 통과/못 넘음 기록 */
  due(n,at){const t=at||today(),a=[];for(const id in S.hj.rv){const x=S.hj.rv[id];if(x&&x.d<=t)a.push([x.d,id])}a.sort((p,q)=>p[0]<q[0]?-1:p[0]>q[0]?1:p[1]<q[1]?-1:1);return a.slice(0,n||8).map(x=>x[1])},
+ /* 12-24 검수 🔴1: 읽기까지 끝낸 쌍의 글자는 도장이 모자라도(틀린 글자) 다음 날 복습에 넣음 */
+ enroll(){for(const k in S.hj.p){if(!S.hj.p[k].read)continue;const [v,d,p]=k.split('-').map(Number);if(!HJ.VOL||!HJ.VOL[v])continue;for(const id of HJ.idsOf(v,d,p))if(S.c[id]&&!S.hj.rv[id])S.hj.rv[id]={s:0,d:addD(1)}}},
+ /* 오늘 복습한 글자 수 · 16자를 넘으면 새 글자 먼저(장부 꼴은 라이브 무대 기록 받기가 그대로 견줘서 칸을 안 늘리고 따로 둠) */
+ rvToday(){const x=rd('dkhj.rvn');return x&&x.d===today()?x.n|0:0},
  dueTomorrow(){return L.due(99,addD(1)).length},
- review(id,pass){const x=S.hj.rv[id]||(S.hj.rv[id]={s:0,d:today()});if(pass){x.s=(x.s|0)+1;x.d=addD(INT[Math.min(x.s,INT.length-1)]);x.ok=today()}else{x.s=0;x.d=addD(1)}L.touch();L.save();return x},
+ review(id,pass){const x=S.hj.rv[id]||(S.hj.rv[id]={s:0,d:today()});if(pass){x.s=(x.s|0)+1;x.d=addD(INT[Math.min(x.s,INT.length-1)]);x.ok=today()}else{x.s=0;x.d=addD(1)}wr('dkhj.rvn',{d:today(),n:L.rvToday()+1});L.touch();L.save();return x},
  rvPassed(pre){let n=0;for(const id in S.hj.rv)if((!pre||(pre==='p'?HJ.PATH.set.has(id):id[0]===pre))&&S.hj.rv[id].s>0)n++;return n},
  /* 오늘 다 끝낸 새 쌍 수(만나기~읽기가 다 있고 마지막이 오늘) — 2개 = 오늘 끝 */
  pairsToday(){const t=today();let n=0;for(const k in S.hj.p){const p=S.hj.p[k],ds=['meet','snd','mean','read'].map(x=>p[x]);if(ds.every(Boolean)&&ds.sort().pop()===t)n++}return n},

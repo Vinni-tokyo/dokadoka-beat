@@ -12,8 +12,9 @@ function btnLabel(nx){const k=nx.steps[0],pw=HJ.VOL[nx.vol].pw,n=HJ.idsOf(nx.vol
  else t=`▶ ${HJ.STEPS[k].n}부터 이어서`;
  return `${t}<small>${esc(HJ.pairName(nx.vol,nx.pair))} ${n}자 · 약 ${HJ.mins(nx.steps)}분</small>`}
 /* 다음 할 일 하나(홈 큰 단추 · 결과 단추가 같이 씀): 복습 날짜가 온 글자 → 「어제 글자 다시」 · 아니면 다음 새 쌍 */
-function act(from){const due=L().due(8);
- if(due.length)return {review:true,html:`▶ 어제 글자 다시<small>${due.length}자 · 약 ${Math.max(1,Math.round(due.length*(HJ.QSEC.snd+HJ.QSEC.hun)/60))}분</small>`,small:`<u>어제 글자 다시 · ${due.length}자</u> ›`,go:()=>{HJ.snd.ctx();HJ.play.review()}};
+function act(from){const due=L().due(9999),n=due.length,k=Math.min(8,n);
+ /* 밀린 복습은 하루 16자까지 먼저 → 새 글자 → 오늘 새 쌍 2개를 마치면 나머지 */
+ if(n&&(L().rvToday()<16||L().pairsToday()>=2||HJ.next().done))return {review:true,html:`▶ 복습<small>${n>k?`${n}자 중 `:''}${k}자 · ${HJ.dur(k*(HJ.QSEC.snd+HJ.QSEC.hun))}</small>`,small:`<u>더 하기 · 복습 ${n}자</u> ›`,go:()=>{HJ.snd.ctx();HJ.play.review()}};
  const nx=HJ.next();
  if(nx.done){const v=nx.vol;return v!==2?{html:'▶ 2권 시작<small>교육·상용 1단계 · 약 5분</small>',small:'<u>2권 시작</u> ›',go:()=>{L().setLast(2,1,0);HJ.snd.ctx();const n2=HJ.next();HJ.play.run({vol:2,day:1,pair:0,steps:n2.steps,from:'home',gateFirst:true})}}
   :{html:'골라서 하기<small>다 만난 글자를 다시</small>',small:'<u>골라서 하기</u> ›',go:()=>HJ.pick.open()}}
@@ -26,7 +27,7 @@ async function open(){
  /* 단계 끝 직후 한 줄 */
  const pd=nx.pair===0&&nx.fresh&&day>1?day-1:0,t=L().today();let ok=false;
  if(pd){ok=true;const o=HJ.order(),np=HJ.pairsOf(vol,pd);for(let p=0;p<np;p++){const q=L().pair(vol,pd,p);if(!o.every(k=>q[k]))ok=false}if(!o.some(k=>L().pair(vol,pd,np-1)[k]===t))ok=false}   /* 마지막 쌍을 오늘 끝냈으면(앞 쌍은 어제여도) */
- const dn=L().pairsToday()>=2&&!L().due(1).length;   /* 오늘 끝: 그날 새 쌍 2개 · 복습 없음 → 큰 단추 대신 작은 「더 하기」 */
+ const dn=L().pairsToday()>=2&&(!L().due(1).length||L().rvToday()>=16);   /* 오늘 끝: 그날 새 쌍 2개 · 복습 없음 → 큰 단추 대신 작은 「더 하기」 */
  $('hOk').hidden=!ok&&!dn;$('hOk').classList.toggle('big',dn);$('hOk').textContent=dn?'오늘 끝 ✓ · 더 하기는 아래':ok?`오늘 ${pd}단계 ${HJ.idsOf(vol,pd).length}자 ✓`:'';
  /* 단계 점(그 열 10개) */
  const g0=Math.floor((day-1)/10)*10+1,g1=Math.min(V.n,g0+9);let dots='';for(let d=g0;d<=g1;d++){const s=HJ.dayState(vol,d);dots+=`<i class="${s.st} ${s.gold?'gold':''} ${d===day?'now':''}"></i>`}
@@ -38,6 +39,8 @@ async function open(){
  $('hOrder').innerHTML=HJ.order().map(k=>p[k]?`<span class="ok">✓ ${HJ.STEPS[k].n}</span>`:k===cur?`<b><span class="dot"></span> ${HJ.STEPS[k].n}</b>`:`<span>${HJ.STEPS[k].n}</span>`).join('→');
  const b=$('hGo'),m=$('hMore'),a=act('home');
  b.hidden=dn;m.hidden=!dn;if(dn){m.innerHTML=a.small;m.onclick=a.go}else{b.innerHTML=a.html;b.onclick=a.go}
+ if(a.review&&!dn)$('hOrder').innerHTML='<b><span class="dot"></span> 복습</b>→<span>새 글자</span>';
+ $('hNx').textContent=a.review&&!dn?'복습하고 나서 익힐 글자':'다음에 익힐 글자';
  HJ.tabs($('hTabs'),'home');
  window.HL&&(HL.at='home',HL.next=nx);
  /* 글자 카드(자료가 오면) */
@@ -52,9 +55,9 @@ async function open(){
  /* 그다음 쌍(흐리게) */
  let nd=day,np=P.i+1;if(np>=HJ.pairsOf(vol,day)){nd=day+1;np=0}
  const D2=nd<=V.n?await HJ.day(vol,nd):null;if(tk!==open.tk)return;
- $('hIdle').hidden=!D2;if(D2&&D2.pairs[np]){const Q=D2.pairs[np];$('hIdleT').textContent=`${nd===day?'':nd+'단계 '}${HJ.pairName(vol,np)} ${Q.chars.length}자 · 그다음`;
+ $('hIdle').hidden=!D2;if(D2&&D2.pairs[np]){const Q=D2.pairs[np];for(const c of Q.chars){HJ.snd.prefetch(HJ.snd.kAu(c));if(HJ.on(c))HJ.snd.prefetch(HJ.snd.jAu(c))}$('hIdleT').textContent=`${nd===day?'':nd+'단계 '}${HJ.pairName(vol,np)} ${Q.chars.length}자 · 그다음`;
   $('hIdleR').textContent=Q.gus.length?Q.gus.map(g=>g.han).join(' '):Q.chars.map(c=>c.k).join('').replace(/^(.{4})/,'$1 ')}
- for(const c of P.chars)HJ.snd.prefetch(HJ.snd.kAu(c))}
+ for(const c of P.chars){HJ.snd.prefetch(HJ.snd.kAu(c));if(HJ.on(c))HJ.snd.prefetch(HJ.snd.jAu(c))}}
 /* 권 바꾸기 시트(첫 실행 「다른 권부터」 · 홈 권 표) — 고른 권의 마지막 자리(lastBy)에서 이어 감 */
 HJ.volOpts=cur=>{const o=(v,t,s)=>HJ.VOL[v]?`<button class="opt big" data-v="${v}"><div><b>${t}${cur===v?' ✓':''}</b><small>${s}</small></div><span class="go">›</span></button>`:'';
  return o(3,'JLPT N5 · N4 순서','일본어 시험 준비 · 쉬운 글자부터 · 245자')+o(1,'1권 · 천자문','옛 글 네 자씩 · 1000자 · 63단계')+o(2,'2권 · 교육·상용 한자',`일본 생활에서 많이 쓰는 글자 · ${HJ.VOL[2].total}자 · ${HJ.VOL[2].n}단계`)};

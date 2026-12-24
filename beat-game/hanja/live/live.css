@@ -249,7 +249,7 @@ button:disabled{cursor:default}
 .gHow .hw{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600;line-height:1.35;word-break:keep-all}
 .gHow .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sf2);display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--sub)}
 .gHow .hw b{font-weight:800}
-.gHow .v{color:var(--voice)}.gHow .m{color:var(--me)}
+.gHow .spk svg{width:22px;height:22px;vertical-align:-5px;color:var(--voice)}.gHow .v{color:var(--voice)}.gHow .m{color:var(--me)}
 .gHow .chips{display:flex;gap:6px;flex-wrap:wrap}.gHow .chips span{padding:4px 10px;border-radius:10px;background:var(--sf2);font-size:16px;font-weight:800;color:var(--dim)}.gHow .chips span.on{background:var(--me);color:var(--ink)}
 @media (max-height:740px){.gDone{margin-bottom:8px}.gHow{margin-top:8px;padding:12px;gap:8px}.gName{font-size:34px}}
 

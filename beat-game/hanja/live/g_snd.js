@@ -28,7 +28,7 @@ HJ.games.snd=async function(ctx){
   window.HL&&(HL.q={kind:'snd',ans:o.indexOf(c),opts:o.map(x=>x.k),k:c.k,re:it.re});
   if(ctx.shot)return new Promise(()=>{});
   const voice=on=>el.classList.toggle('voice',!!on);
-  let qs=true;const qa=()=>alive()&&qs;voice(1);const sp=HJ.sleep(120).then(()=>qa()&&ctx.kj(c,{cancel:()=>!qa()})).then(()=>alive()&&voice(0));
+  let qs=true,mute=false;const qa=()=>alive()&&qs;voice(1);const sp=HJ.sleep(120).then(()=>qa()&&ctx.kj(c,{cancel:()=>!qa()})).then(r=>{if(!alive())return;voice(0);if(qa()&&r&&!r.played){mute=true;two.style.visibility='visible';sL.textContent='소리 없이 · 글을 보고 골라요'}});   /* 12-24 검수 🔴4 */
   el.querySelector('#sP').onclick=()=>{HJ.snd.ctx();if(!alive())return;voice(1);ctx.kj(c).then(()=>alive()&&voice(0))};
   await HJ.sleep(300);if(!alive())return;bs.forEach(b=>b.disabled=false);
   const j=await new Promise(res=>{bs.forEach((b,k)=>b.onclick=()=>res(k));ctx.key=e=>{const k='1234'.indexOf(e.key);if(k>=0&&bs[k]){bs[k].click();return true}return false}});
@@ -36,7 +36,7 @@ HJ.games.snd=async function(ctx){
   const ok=o[j]===c,t0=performance.now();
   if(ok){bs[j].classList.add('ok');bs.forEach((b,k)=>k!==j&&b.classList.add('dim'));box.textContent=c.k;box.classList.add('got');two.style.visibility='visible';
    ctx.flash();ctx.good();sL.textContent='맞아요';sS.textContent=HJ.he(c);sS.className='s ok';
-   if(!it.re){if(ctx.seal(c.id,'snd'))ctx.stamp(el.querySelector('#sSt'),'소리<br>도장');okN++}
+   if(!it.re&&!mute){if(ctx.seal(c.id,'snd'))ctx.stamp(el.querySelector('#sSt'),'소리<br>도장');okN++}
    ctx.q({ok:true,first:!it.re,pts:it.re?100:300,id:c.id});
    await HJ.sleep(120);if(!alive())return;await ctx.kj(c);if(!alive())return;await HJ.sleep(Math.max(150,1000-(performance.now()-t0)))}
   else{bs[j].classList.add('dim');bs[o.indexOf(c)].classList.add('ok');box.classList.add('shake');ctx.bad();sL.textContent='이 글자예요';sS.textContent=it.re?HJ.he(c):'두 문제 뒤 다시';sS.className='s';

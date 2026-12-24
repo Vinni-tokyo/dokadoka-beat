@@ -124,7 +124,7 @@ const S=HJ.snd={
  jAu:c=>`hanja/audio/j${c.id}.mp3?v=4`,
  gAu:g=>g.audio||`hanja/audio/${g.id}.mp3`,
  /* 받아 두기: 바이트는 손짓 전에도 받아 두고, 풀기는 소리 장치가 생긴 뒤 */
- ent(u){let o=BUF[u];if(o&&!(o.fail&&Date.now()-o.t>15000))return o;   /* 없던 파일은 15초 뒤 다시 물어봄(뒤에서 만드는 중인 2권 소리) */
+ ent(u){let o=BUF[u];if(o&&!(o.fail&&Date.now()-o.t>3000))return o;   /* 없던 파일은 3초 뒤 다시 물어봄(뒤에서 만드는 중인 2권 소리) */
   o=BUF[u]={t:Date.now(),fail:false,dec:null};o.bytes=fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null).then(a=>{if(!a)o.fail=true;return a});return o},
  prefetch(u){if(!HJ.SHOT)S.ent(u)},
  load(u){if(HJ.SHOT)return Promise.resolve(null);const o=S.ent(u);
@@ -154,7 +154,7 @@ HJ.vib=p=>{try{if(navigator.userActivation&&!navigator.userActivation.hasBeenAct
 HJ.cur='';HJ.from='home';
 HJ.show=id=>{const so=$('sheetOv');if(so)so.hidden=true;for(const s of document.querySelectorAll('#app>.scr'))s.hidden=s.id!==id;HJ.cur=id;window.scrollTo(0,0);document.dispatchEvent(new CustomEvent('hj:show',{detail:id}))};
 const TB=[['home','오늘','<path d="M6 4l12 8-12 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'],['pick','골라서','<path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],['rec','내 기록','<path d="M5 20V11M12 20V5M19 20v-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>']];
-HJ.tabs=(el,on)=>{el.hidden=HJ.L.firstDay();el.innerHTML=TB.map(([id,n,p])=>`<button data-tab="${id}" class="${on===id?'on':''}"><svg viewBox="0 0 24 24">${p}</svg>${n}</button>`).join('');
+HJ.tabs=(el,on)=>{el.hidden=on==='home'&&HJ.L.firstDay();el.innerHTML=TB.map(([id,n,p])=>`<button data-tab="${id}" class="${on===id?'on':''}"><svg viewBox="0 0 24 24">${p}</svg>${n}</button>`).join('');
  el.onclick=e=>{const b=e.target.closest('[data-tab]');if(b)HJ.go(b.dataset.tab)}};
 HJ.go=id=>{if(id==='home')HJ.home.open();else if(id==='pick')HJ.pick.open();else if(id==='rec')HJ.rec.open()};
 
@@ -190,17 +190,19 @@ HJ.boot=()=>{
 /* 12-22 라이브 무대 「특별 권 · 천자문」에서 옴(?from=live · 탭 동안 sessionStorage 로 유지): 홈 맨 위 「‹ 라이브 무대」 · 홈에서 뒤로 = 라이브 무대 */
  let fl=HJ.Q.get('from')==='live';try{if(fl)sessionStorage.setItem('dkhj.from','live');else fl=sessionStorage.getItem('dkhj.from')==='live'}catch(e){}
  HJ.fromLive=fl;
- if(fl){const LIVE='lab/live/index.html',toLive=()=>{location.href=LIVE};
-  for(const b of document.querySelectorAll('.toLive')){b.hidden=false;b.onclick=toLive}
-  const back=()=>{const so=$('sheetOv');if(so&&!so.hidden){HJ.sheet(null);return 'done'}
+ const LIVE='lab/live/index.html',toLive=()=>{location.href=LIVE};
+ if(fl)for(const b of document.querySelectorAll('.toLive')){b.hidden=false;b.onclick=toLive}
+ {const back=()=>{const so=$('sheetOv');if(so&&!so.hidden){HJ.sheet(null);return 'done'}
    if(HJ.kana&&HJ.kana.state){HJ.kana.back();return 'done'}   /* 가나의 뿌리: 배우기 → 표 → 닫기 */
    if(HJ.auto&&HJ.auto.state){HJ.auto.close();return 'done'}   /* 자동 듣기 화면이 떠 있으면 그것만 닫음 */
    if(!$('ext').hidden){HJ.pick.close();return 'done'}
-   if(HJ.cur==='home'||HJ.cur==='first'){toLive();return 'done'}
+   if(HJ.cur==='home'||HJ.cur==='first'){if(!fl)return '';toLive();return 'done'}
    if(HJ.cur==='play'||HJ.cur==='gate'){HJ.play.quit();return 'done'}
    HJ.home.open();return 'done'};
   window.dkBack=back;   /* 앱(안드로이드 뒤로 단추)이 먼저 물음 · done = 여기서 처리 */
-  if(!HJ.SHOT){history.pushState({hj:1},'');addEventListener('popstate',()=>{back();history.pushState({hj:1},'')})}}
+  /* 12-24 검수 🔴3: 바로 들어온 사람도 판 · 골라서에서 뒤로 = 홈 · 홈에서 뒤로 = 나감 */
+  let gd=false;const arm=()=>{if(!gd){gd=true;history.pushState({hj:1},'')}};
+  if(!HJ.SHOT){arm();addEventListener('popstate',()=>{gd=false;if(back())arm();else history.back()});document.addEventListener('hj:show',e=>{if(e.detail!=='home'&&e.detail!=='first')arm()})}}
  if(HJ.SHOT&&HJ.shot)return HJ.shot(HJ.SHOT);
  if(HJ.L.empty()&&HJ.Q.get('home')!=='1')HJ.home.first();else HJ.home.open()};
 })();

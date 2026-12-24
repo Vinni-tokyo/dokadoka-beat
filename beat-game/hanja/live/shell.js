@@ -29,7 +29,7 @@ function countOf(R,step,part){let n=extraOf(R,step,part).length+itemsOf(R,step,p
 
 /* ── 간지 */
 function how(step,R,part){const c=R.lead||R.chars[0]||{},on=HJ.on(c),he=HJ.he(c),v=t=>`<span class="v">「${esc(t)}」</span>`;
- if(step==='review')return [['소리를 듣고 <b>글자 고르기</b>'],['한국 소리가 빛날 때 <b class="m">톡</b>'],['둘 다 맞히면 <b>통과</b> · 며칠 뒤 또 봐요']];
+ if(step==='review')return [['소리를 듣고 <b>글자 고르기</b>'],['맞는 답이 빛날 때 <b class="m">톡</b>'],['둘 다 맞히면 <b>통과</b> · 며칠 뒤 또 봐요']];
  if(step==='meet')return [[`${v(he+(on?' · '+on:''))}${J(he+(on?' · '+on:''),'을').slice((he+(on?' · '+on:'')).length)} 들어요`],['따라 말하고 <b>다음 글자</b>']];
  if(step==='snd'){const a=[[`${v(he)}${J(he,'을').slice(he.length)} 들어요 · 다시 듣기 ${'<span class="spk">'+SPK+'</span>'}`],[`네 글자 중에서 <b class="m hj">${esc(c.k)}</b>${J(c.eum,'을').slice(c.eum.length)} 눌러요`]];
   if(R.P.gus.length)a.push(['끝에 <b>들은 차례대로 놓기</b> 1번']);return a}
@@ -40,7 +40,7 @@ function how(step,R,part){const c=R.lead||R.chars[0]||{},on=HJ.on(c),he=HJ.he(c)
    :[[`가운데 큰 글자를 봐요 · ${k}`],['한국 소리가 하나씩 나와요'],[`${v(he)}일 때 <b class="m">톡</b>`]]}
  if(step==='write')return [['획순을 봐요'],['밑그림 위에 따라 써요'],['소리만 듣고 써요']];
  return []}
-const SUB={meet:o=>`글자 카드 ${o}장`,snd:()=>'듣고 글자 고르기',mean:()=>'같은 소리 가려내기',read:(o,p)=>p==='on'?'② 일본 소리':'① 한국 훈음',write:()=>'손가락으로 따라 쓰기',review:o=>`어제 글자 다시 · ${o}자`};
+const SUB={meet:o=>`글자 카드 ${o}장`,snd:()=>'듣고 글자 고르기',mean:()=>'같은 소리 가려내기',read:(o,p)=>p==='on'?'② 일본 소리':'① 한국 훈음',write:()=>'손가락으로 따라 쓰기',review:o=>`만난 글자 다시 · ${o}자`};
 function gate(R,i,chip,part){return new Promise(res=>{
  const step=R.o.review?'review':R.steps[i],full=R.full,si=R.o.review?0:full.indexOf(step);HJ.show('gate');
  R.lead=R.o.review?R.chars[0]:step==='mean'&&(HJ.games.mean||{}).ex?(R.meanEx?R.meanEx.c:null):leadOf(R,step,part);   /* 뜻 판 첫 문제는 g_mean 의 계획(ex)이 정함 */
@@ -59,12 +59,12 @@ function gate(R,i,chip,part){return new Promise(res=>{
  window.HL&&(HL.at='gate:'+step+(part?':'+part:''),HL.lead=R.lead&&R.lead.k)})}
 
 /* ── 판 하나 */
-function stepRun(R,i,part){
- const step=R.steps[i],full=R.full,rid=RID,alive=()=>rid===RID;
- HJ.show('play');$('pSeg').innerHTML=full.map((k,j)=>`<i class="${j<full.indexOf(step)?'done':j===full.indexOf(step)?'on':''}"></i>`).join('');
+function stepRun(R,i,part,ov){   /* ov = 복습 둘째 문제(글자마다 다름) {step,chars} */
+ const step=ov?ov.step:R.steps[i],full=R.full,si=ov?1:full.indexOf(step),rid=RID,alive=()=>rid===RID;
+ HJ.show('play');$('pSeg').innerHTML=full.map((k,j)=>`<i class="${j<si?'done':j===si?'on':''}"></i>`).join('');
  $('pNm').textContent=HJ.STEPS[step].n;
  const old=$('pWin'),el=old.cloneNode(false);el.className='win';el.innerHTML='';old.replaceWith(el);
- const ctx={el,chars:R.chars,vol:R.vol,day:R.day,pair:R.pair,D:R.D,P:R.P,alive,shot:HJ.SHOT,snd:HJ.snd,step,part:part||'',
+ const ctx={el,chars:ov?ov.chars:R.chars,vol:R.vol,day:R.day,pair:R.pair,D:R.D,P:R.P,alive,shot:HJ.SHOT,snd:HJ.snd,step,part:part||'',
   extra:extraOf(R,step,part),lead:R.lead||null,meanEx:step==='mean'?R.meanEx:null,review:!!R.o.review,
   nm:t=>{if(alive())$('pNm').textContent=t},
   seal:(id,k)=>{if(!alive())return false;const n=L().seal(id,k);if(n){(R.nw[id]||(R.nw[id]={}))[k]=1;R.nSeal++}return n},
@@ -124,20 +124,26 @@ async function review(){
  for(const c of chars)HJ.snd.prefetch(HJ.snd.kAu(c));
  const go=await gate(R,0,'');if(rid!==RID)return;if(!go){RID++;return back(o)}
  const r1=await stepRun(R,0);if(rid!==RID||!r1)return;
- const m=document.createElement('div');m.className='mid';m.textContent='이제 한국 소리에 톡';R.ctx.el.appendChild(m);await HJ.sleep(1200);if(rid!==RID)return;
- R.lead=chars[0];const r2=await stepRun(R,1,'hun');if(rid!==RID||!r2)return;
+ /* 12-24 검수: 둘째 문제 = 빠진 도장부터(훈음 → 일본 소리 → 뜻) · 다 있으면 일본 소리와 한국 소리를 번갈아 */
+ const G={on:[],hun:[],mean:[]};for(const c of chars){const r=L().S.c[c.id]||{},on=HJ.on(c);let k=!r.hun?'hun':on&&!r.on?'on':'';
+  if(!k&&!r.mean){if(await HJ.games.mean.src(c))k='mean';else L().seal(c.id,'mean')}
+  G[k||(on&&!((L().S.hj.rv[c.id]||{}).s%2)?'on':'hun')].push(c)}
+ if(rid!==RID)return;
+ for(const [k,t] of [['on','일본 소리에'],['hun','한국 소리에'],['mean','뜻이 맞는 낱말에']]){const cs=G[k];if(!cs.length)continue;
+  const m=document.createElement('div');m.className='mid';m.textContent=`이제 ${t} 톡`;R.ctx.el.appendChild(m);await HJ.sleep(1200);if(rid!==RID)return;
+  R.lead=null;R.meanEx=null;const r2=await stepRun(R,1,k==='mean'?'':k,{step:k==='mean'?'mean':'read',chars:cs});if(rid!==RID||!r2)return}
  R.rvPass=chars.map(c=>{const p=R.rv[c.id]===true;L().review(c.id,p);return p});
  RID++;result(R)}
 
 /* ── 결과 카드 */
 function nextBtn(R,b,small){const a=HJ.home.act(R.o.from);   /* 홈 큰 단추와 같은 셈(복습 → 새 쌍) */
  if(small){b.innerHTML=a.small;b.onclick=a.go}else{b.innerHTML=a.html;b.onclick=a.go}}
-function todayDone(){const n=Math.min(8,L().dueTomorrow());return n?`오늘 끝 · 내일 ${n}자 복습`:'오늘 끝 ✓'}
+function todayDone(){const n=Math.min(16,L().dueTomorrow());return n?`오늘 끝 · 내일 ${n}자 복습`:'오늘 끝 ✓'}
 function result(R){
- HJ.show('result');const cs=R.chars,V=HJ.VOL[R.vol],full=R.o.steps.length>1&&!R.o.review,wOnly=R.o.steps.length===1&&R.o.steps[0]==='write',wr=R.o.steps.includes('write')||cs.some(c=>(L().S.c[c.id]||{}).write);
+ HJ.show('result');L().enroll();L().save();const cs=R.chars,V=HJ.VOL[R.vol],full=R.o.steps.length>1&&!R.o.review,wOnly=R.o.steps.length===1&&R.o.steps[0]==='write',wr=R.o.steps.includes('write')||cs.some(c=>(L().S.c[c.id]||{}).write);
  const dn=(full||R.o.review)&&L().pairsToday()>=2;
  $('rMin').textContent=`약 ${Math.max(1,Math.round((Date.now()-R.t0)/60000))}분`;
- $('rN').textContent='×'+L().heardToday();
+ {const mt=Object.values(L().S.c).filter(r=>r.met===L().today()).length,k=L().counts(R.vol),rv=R.o.review||!mt;$('rN').textContent=(rv?cs.length:mt)+'자';$('rNs').innerHTML=rv?'다시 본 글자':`오늘 만난 글자<br>${esc(V.name)} ${V.total}자 중 ${k.p+k.s}자`}
  $('rDone').hidden=!dn;$('rDone').textContent=dn?todayDone():'';
  const rp=L().rvPassed(R.vol===3?'p':V.pre);
  if(R.o.review){
@@ -145,7 +151,7 @@ function result(R){
   $('r8').innerHTML=cs.map((c,i)=>{const p=R.rvPass[i];return `<div class="${p?'rvOk':'rvNg'}" data-id="${c.id}"><span class="hjB">${esc(c.k)}</span><small>${esc(HJ.he(c))}</small><em>${p?'통과':'내일 다시'}</em></div>`}).join('');
   $('rLeg').innerHTML='';$('rStar').hidden=true;
   const np=R.rvPass.filter(Boolean).length;
-  $('rLine').innerHTML=`복습 통과 <b>${np}/${cs.length}</b>`+(np<cs.length?' · 못 넘은 글자는 내일 다시 나와요':' · 며칠 뒤 또 나와요');
+  $('rLine').innerHTML=`복습 통과 <b>${np}/${cs.length}</b>`+(np<cs.length?' · 못 넘은 글자는 내일 다시 나와요':' · 다음에 또 나와요');
   const b=$('rGo');if(dn){b.innerHTML='홈으로';b.onclick=()=>HJ.home.open();nextBtn(R,$('rEnd'),true)}else{nextBtn(R,b);$('rEnd').innerHTML='<u>여기서 끝내기</u>';$('rEnd').onclick=()=>HJ.home.open()}
   window.HL&&(HL.at='result',HL.result={review:true,pass:np,n:cs.length,heard:L().heardToday(),done:dn});return}
  $('rHd').textContent=wOnly?(R.last&&R.last.title||'쓰기 끝'):`${pairT(R.vol,R.day,R.pair)} 끝`;
@@ -155,14 +161,14 @@ function result(R){
  $('rStar').innerHTML=n?`<b>${'★'.repeat(star)}</b><s>${'★'.repeat(3-star)}</s> · 점수 ${Q.score.toLocaleString()} · 첫 시도 ${Q.firstOk}/${n}`:'';$('rStar').hidden=!n;
  const silv=cs.filter(c=>L().isSilver(L().S.c[c.id])).length,lack=cs.filter(c=>!L().isSilver(L().S.c[c.id]));
  if(full&&lack.length)L().owe(lack.slice(0,4));
- $('rLine').innerHTML=`새 도장 <b>${R.nSeal}</b> · 다 익힌 글자 <b>${silv}/${cs.length}</b>`+(wr?` · 금 글자 <b>${cs.filter(c=>L().isGold(L().S.c[c.id])).length}</b>`:'')+(rp?` · <span class="rp">복습 통과 ${rp}</span>`:'')
-  +(full&&lack.length?`<br>덜 된 ${lack.slice(0,4).map(c=>`<span class="hj">${esc(c.k)}</span>`).join(' ')} — 다음 판 앞에 한 번 더 나와요`:'');
+ $('rLine').innerHTML=`새 도장 <b>${R.nSeal}</b> · 도장 다 받은 글자 <b>${silv}/${cs.length}</b>`+(wr?` · 금 글자 <b>${cs.filter(c=>L().isGold(L().S.c[c.id])).length}</b>`:'')+(rp?` · <span class="rp">복습 통과 ${rp}</span>`:'')
+  +(full&&lack.length?`<br>덜 된 ${lack.slice(0,4).map(c=>`<span class="hj">${esc(c.k)}</span>`).join(' ')} ${lack.length>4?`외 ${lack.length-4}자 `:''}— 내일 복습에 다시 나와요`:'');
  const lastPair=R.day===V.n&&R.pair===HJ.pairsOf(R.vol,R.day)-1,ve=full&&lastPair&&!L().volEnd(R.vol);
  const b=$('rGo'),e=$('rEnd');e.innerHTML='<u>여기서 끝내기</u>';e.onclick=()=>back(R.o);
  if(ve){b.innerHTML='다음<small>'+esc(V.name)+' 끝</small>';b.onclick=()=>{L().markVolEnd(R.vol);HJ.home.volEnd(R.vol)}}
  else if(dn){b.innerHTML='홈으로';b.onclick=()=>HJ.home.open();nextBtn(R,e,true)}
  else nextBtn(R,b);
- $('rLeg').innerHTML='<span><i></i>소리 · 뜻 · 읽기 도장</span>'+(wr?'<span><i class="w"></i>쓰기</span>':'')+'<span><u></u>셋 다 = 다 익힘(은)'+(wr?' · 넷 = 금':'')+'</span>';
+ $('rLeg').innerHTML='<span><i></i>소리 · 뜻 · 읽기 도장</span>'+(wr?'<span><i class="w"></i>쓰기</span>':'')+'<span><u></u>셋 다 = 은'+(wr?' · 넷 = 금':'')+'</span>';
  if(HJ.bk)HJ.bk.keep();
  window.HL&&(HL.at='result',HL.result={seal:R.nSeal,silver:silv,n:cs.length,q:Object.assign({},Q),star,heard:L().heardToday(),done:dn,title:$('rHd').textContent})}
 
