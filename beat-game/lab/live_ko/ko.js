@@ -66,8 +66,11 @@ const JAP=[[/^(\d+)번 연속$/,'$1回連続'],[/^익히기 끝 · (\d+)번 쳤�
  [/^(.+?)[이가] 묻는 말$/,'$1のことば'],[/^(.+?) 말 · 들어요$/,'$1のことば · 聞いて'],[/^(.+?) 말 따라 · 톡$/,'$1のことばをまねして · タップ'],[/^묻는 말 · (.+)$/,'$1のことば'],[/^(\d+)개 더 들으면 시작$/,'あと$1つ聞いたらスタート'],[/^(.+?)에서 · (\d+\/\d+)$/,'$1 · $2'],
  [/^(\d+)\/(\d+)쪽$/,'$1/$2ページ']];
 const MISS=new Set();
+const BITS=[['글 없이','文字なし'],['이번엔','今回は'],['다음','次'],['들어요','聞いて'],['듣기','聞く'],['따라','まねして'],['톡','タップ'],['하나 더','もう1つ']];
 function tr(s){if(!s)return null;const k=s.trim();if(!k||!HANGUL.test(s))return null;if(JA[k]!=null)return s.replace(k,JA[k]);
- for(const [re,r] of JAP)if(re.test(k))return s.replace(k,k.replace(re,r));MISS.add(k);return null}
+ for(const [re,r] of JAP)if(re.test(k))return s.replace(k,k.replace(re,r));
+ if(/[\u3040-\u30ff\u4e00-\u9fff]/.test(k)){let v=k;for(const [a,b] of BITS)v=v.split(a).join(b);if(!HANGUL.test(v))return s.replace(k,v)}   /* L.tag 의 일본어 이름표가 든 글 */
+ MISS.add(k);return null}
 const keep=n=>{const e=n.nodeType===1?n:n.parentElement;return !!(e&&e.closest('[lang=ko],[data-nt]'))};   /* 배울 한글 · 이 파일이 그린 화면 */
 const inBlk=n=>{const p=n.parentNode;return !!(p&&p.tagName==='EM'&&p.parentNode&&p.parentNode.classList&&p.parentNode.classList.contains('ryBlk'))};
 function walk(n){
@@ -85,11 +88,13 @@ function walk(n){
 // ── 자료 어댑터: ko_curri.json + ko_chNN.json → core 의 sent 꼴(jp 자리 = 한글 · ko 자리 = 일본어 뜻 · 읽기 = 가타카나 · 소리 = 'ko:열쇠:쪽[:덩어리]') ──
 let CUR=null,ITEMS={},SENT={},CHS=[],CURS=null;                               // CHS = 모든 장(권 순서 · {n,id,vol,name_ja,ks,ready,story,before,after})
 const side=(k,w,p)=>({jp:p.text,ko:p.ja||'',kana:p.kana||'',sound:p.kana||'',audio:'ko:'+k+':'+w,chunks:p.chunks.map((c,i)=>({jp:c.text,ko:c.ja||'',kana:c.kana||'',sound:c.kana||'',audio:'ko:'+k+':'+w+':'+i,note:''}))});
-function build(){SENT={};for(const c of CHS)for(const k of c.ks){const x=ITEMS[k];if(x)SENT[k]={key:k,scene:{id:c.id,name:c.name_ja},role:x.who_ja||'',pa:side(k,'pa',x.A),me:side(k,'me',x.B)}}}
+const whoOf=(c,k)=>(c&&c.who&&c.who[k])||(ITEMS[k]&&ITEMS[k].who_ja)||'';
+const askB=k=>!!(ITEMS[k]&&/[?？]\s*$/.test(ITEMS[k].B.text));            // 내 쪽이 되묻는 쌍(다음 쌍 A 가 대답) → 화면에서 「わたしの質問」
+function build(){SENT={};for(const c of CHS)for(const k of c.ks){const x=ITEMS[k];if(x)SENT[k]={key:k,scene:{id:c.id,name:c.name_ja},role:whoOf(c,k),pa:side(k,'pa',x.A),me:side(k,'me',x.B)}}}
 L.sent=k=>SENT[k]||null;L.item=()=>({});L.extra=()=>Promise.resolve({});   /* 덧자료(일본어 무대 extra*.json)는 이 판에 없음 — 안 바꾸면 g_rally 가 이 폴더에서 찾다 404 */
 L.ko=(k,w)=>{const s=SENT[k];return s?s[w==='pa'?'pa':'me'].ko:''};
 L.koChunks=(k,w)=>{const s=SENT[k];return s?s[w==='pa'?'pa':'me'].chunks.map(c=>c.ko):[]};
-L.tag=()=>null;L.roleName=k=>SENT[k]?SENT[k].role:'';
+L.tag=(k,w)=>askB(k)&&/^me/.test(w||'')?'わたしの質問':null;   /* 라이브 무대 이름표(me · meW)를 바꿈 · 그 밖은 기본(「わたしの答え」) */L.roleName=k=>SENT[k]?SENT[k].role:'';
 L.tutFirst=()=>!Object.keys(ST.runs).length;                               // 따라 쳐 보기 = 한국어판에서 한 판도 끝낸 적 없을 때만
 
 // 시안 A(g_rally .raBox): 문장 아래 가타카나 한 줄(뜻 위) → g_rally fit() 을 다시 불러(resize) 점 자리를 맞춤
@@ -106,7 +111,7 @@ function popClampA(p){const W=document.documentElement.clientWidth,M=6,d=p.getBo
 let DK=null;
 const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
 L.drillKeys=()=>DK||(DK=(async()=>{let own={};try{own=(await getJ('drill_ko.json')).keys||{}}catch(e){}
- const out={};for(const k in own){const x=Object.assign({},own[k]),f={};for(const g in x.files||{})f[g]='../live_ko/'+String(x.files[g]).split('/').pop();x.files=f;out[k]=x}   /* g_rally 는 '../drill/'+파일 로 부름 → 이 폴더 파일(옛 '../drill_ko/…' 길도 이름만) */
+ const out={};for(const k in own){const x=Object.assign({},own[k]),f={};for(const g in x.files||{})f[g]=/\//.test(x.files[g])?x.files[g]:'../live_ko/'+x.files[g];x.files=f;out[k]=x}   /* g_rally 는 '../drill/'+파일 로 부름 → 작곡 담당 길('../drill_ko/…' = lab/drill_ko · 음원 저장소 같은 길)은 그대로 · 이름만이면 이 폴더 */
  if(!Object.keys(out).length)DK=null;return out})());
 let READY={};                                                               // 곡이 있는 대화(박 표 열쇠)
 
@@ -160,7 +165,8 @@ function nextUp(){for(const c of CHS)if(chOpen(c)){const k=c.ks.find(q=>playable
  const dk=dayRec().keys;for(const c of CHS)if(chOpen(c)){const k=c.ks.find(q=>playable(q)&&!dk[q]);if(k)return {c,k}}
  const c=CHS.filter(chOpen).pop();return c?{c,k:c.ks.find(playable)}:null}
 function applyUI(){for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);for(const e of document.querySelectorAll('[data-ta]'))e.setAttribute('aria-label',t(e.dataset.ta))}
-const line=(p,cls,who)=>'<span class="koL '+cls+'">'+(who?'<i>'+esc(who)+'</i>':'')+'<b lang="ko">'+esc(p.text)+'</b><span class="koK">'+esc(p.kana||'')+'</span><small>'+esc(p.ja||'')+'</small></span>';
+const STY={'합쇼':'かしこまり','반말':'タメ口'};
+const line=(p,cls,who)=>'<span class="koL '+cls+'">'+(who?'<i>'+esc(who)+'</i>':'')+'<b lang="ko">'+esc(p.text)+(STY[p.style]?'<em class="koSty">'+STY[p.style]+'</em>':'')+'</b><span class="koK">'+esc(p.kana||'')+'</span><small>'+esc(p.ja||'')+'</small></span>';
 const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const LOCK='<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2" fill="currentColor"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 
@@ -180,7 +186,7 @@ function home(){applyUI();stopCard();const x=xp(),lv=lvOf(x),nx=nextUp(),st=stre
 // 장에 들어가기: 처음이면 장 앞 이야기 한 장 → 장 화면
 function enterCh(c,k){if(!chOpen(c))return;if(!ST.story[c.id]&&c.story&&c.story.open&&c.story.open.length)return story(c,k);chapter(c,k)}
 function story(c,k){applyUI();$('stT').textContent=t('chN',c.n)+' · '+c.name_ja;
- $('stBody').innerHTML=c.story.open.map(p=>'<p>'+esc(p)+'</p>').join('');$('stGo').textContent=t('storyGo');
+ $('stBody').innerHTML=(c.story.hook?'<b class="koHook">'+esc(c.story.hook).replace(/\n/g,'<br>')+'</b>':'')+c.story.open.map(p=>'<p>'+esc(p)+'</p>').join('');$('stGo').textContent=t('storyGo');
  $('stGo').onclick=()=>{ST.story[c.id]=1;save();chapter(c,k)};$('stX').onclick=home;show('story')}
 
 // ── 장 화면: 대화 카드(누르면 듣기 + 고르기 · 곡 없는 쌍 = 準備中) · 큰 단추 하나 ──
@@ -192,7 +198,7 @@ function chapter(c,k){applyUI();stopCard();msg('');CUR=c;$('chT').textContent=t(
  $('chDay').textContent=(pv?t('prev',pv===L.dateOf(-1)?t('yday'):mdOf(pv),repsOf(pv))+' · ':'')+(lf.length?t('today',lf.length):t('allDone',op.length));
  SEL=k&&playable(k)?k:SEL&&c.ks.includes(SEL)&&playable(SEL)?SEL:lf[0]||op[0]||null;
  $('chList').innerHTML=c.ks.map((q,i)=>{const x=ITEMS[q],ok=playable(q);if(!x)return '';return '<button type="button" class="koCard'+(dk[q]?' done':'')+(q===SEL?' sel':'')+(ok?'':' soon')+'" data-k="'+q+'"'+(ok?'':' aria-disabled="true"')+' aria-label="'+esc((ok?t('listen'):t('soon'))+' '+(i+1))+'"><span class="koN"><b>'+(i+1)+'</b>'+(ok?'<i class="koSpk">'+SPK+'</i>':'')+'</span><span class="koTx">'
-  +line(x.A,'pa',x.who_ja)+line(x.B,'me')+(q===SEL&&c.before[q]?'<span class="koBefore">'+esc(c.before[q])+'</span>':'')+'</span>'+(dk[q]?'<em>'+esc(t('today_'))+'</em>':ok?'':'<em class="koSoon">'+esc(t('soon'))+'</em>')+'</button>'}).join('');
+  +line(x.A,'pa',whoOf(c,q))+line(x.B,'me',askB(q)?'わたしの質問':'')+(q===SEL&&c.before[q]?'<span class="koBefore">'+esc(c.before[q])+'</span>':'')+'</span>'+(dk[q]?'<em>'+esc(t('today_'))+'</em>':ok?'':'<em class="koSoon">'+esc(t('soon'))+'</em>')+'</button>'}).join('');
  $('chStory').hidden=!(c.story&&c.story.open);$('chStory').onclick=()=>story(c,SEL);
  goLabel();show('ch')}
 function goLabel(){const b=$('chGo');if(!SEL){b.disabled=true;b.textContent=t('soonS');b.onclick=null;return}b.disabled=false;b.innerHTML=esc(t('go',CUR.ks.indexOf(SEL)+1))+' <small>· '+esc(tm(SEL))+'</small>';b.onclick=()=>play(SEL)}
@@ -218,11 +224,11 @@ function result(k,x){applyUI();const c=chOf(k),i=c.ks.indexOf(k),it=ITEMS[k],lf=
  $('rsT').textContent=t('chN',c.n)+' · '+t('dlg',i+1);$('rsReps').textContent=repsOf();$('rsCall').textContent=x.call;$('rsResp').textContent=x.resp;$('rsBeat').textContent=x.taps+' / '+x.of;
  $('rsLv').hidden=!x.up;$('rsLv').textContent=x.up?t('lvUp')+' '+t('lv')+' '+x.up:'';
  const pat=it.pat,pf=(it.B.pitfalls||[])[0]||(it.A.pitfalls||[])[0],tip=pf&&first(pf.ja),af=c.after[k];
- $('rsSent').innerHTML=(af?'<p class="koAfter">'+esc(af)+'</p>':'')+line(it.A,'pa')+line(it.B,'me')
+ $('rsSent').innerHTML=(af?'<p class="koAfter">'+esc(af)+'</p>':'')+line(it.A,'pa')+line(it.B,'me',askB(k)?'わたしの質問':'')
   +(pat?'<p class="koPat"><i>'+esc(t('pat'))+'</i><b lang="ko">'+esc(pat.name)+'</b> <span>'+esc(pat.ja||'')+'</span></p>':'')
   +(tip?'<p class="koTip"><i>'+esc(t('tip'))+'</i><span>'+esc(tip)+'</span></p>':'');
  const nb=$('rsNext');
- if(x.chEnd){nb.textContent=t('next');nb.onclick=()=>chEnd(c)}
+ if(x.chEnd){nb.textContent=t('chEnd',c.n)+' ›';nb.onclick=()=>chEnd(c)}
  else if(nx){nb.textContent=t('next');nb.onclick=()=>play(nx)}
  else{nb.textContent=t('toHome');nb.onclick=home}
  $('rsAgain').onclick=()=>play(k);$('rsList').onclick=()=>chapter(c,k);
@@ -231,7 +237,7 @@ function result(k,x){applyUI();const c=chOf(k),i=c.ks.indexOf(k),it=ITEMS[k],lf=
 // 장 끝: 이야기 close · 이 장에서 익힌 문장 · 다음 장(열렸으면) | 홈
 function chEnd(c){applyUI();ST.end[c.id]=1;save();const j=CHS.indexOf(c),nc=CHS.slice(j+1).find(chOpen);
  $('edT').textContent=t('chN',c.n)+' · '+c.name_ja;$('edH').textContent=t('chEnd',c.n);$('edReps').textContent=repsOf();
- $('edStory').textContent=(c.story&&c.story.close)||'';
+ $('edStory').textContent=(c.story&&c.story.close)||'';$('edNext').textContent=c.story&&c.story.next||'';
  $('edSents').innerHTML=c.ks.filter(learned).map(k=>'<li>'+line(ITEMS[k].B,'me')+'</li>').join('');
  $('edList').textContent=nc?t('nextCh'):t('toHome');$('edList').onclick=()=>nc?enterCh(nc):home();show('end')}
 function fail(k){applyUI();$('flRetry').onclick=()=>play(k);$('flList').onclick=()=>chapter(chOf(k),k);show('fail')}

@@ -120,3 +120,9 @@ html[lang=ja] .ryHow li>span{text-wrap:balance}
 .koLvUp[hidden]{display:none}
 .koStoryEnd{margin:0 0 8px;font-size:15px;line-height:1.7;color:var(--txt);max-width:340px;text-align:left}
 .koStoryEnd:empty{display:none}
+/* 12-24 1권 2~8장: 이야기 머리(hook) · 장 끝 다음 장 예고 · 말씨 칩(합쇼 = かしこまり · 반말 = タメ口) · 묻는 말 이름표 */
+.koHook{display:block;font-size:24px;line-height:1.45;font-weight:800;color:var(--me);margin-bottom:4px}
+.koStoryNext{margin:0 0 8px;font-size:14px;line-height:1.65;color:var(--sub);max-width:340px;text-align:left}
+.koStoryNext:empty{display:none}
+.koSty{display:inline-block;vertical-align:middle;margin-left:6px;padding:1px 7px;border-radius:8px;background:var(--sf2);font:700 11px/1.5 var(--ff);font-style:normal;color:var(--sub)}
+.koL.me i{color:var(--me)}
