@@ -779,3 +779,7 @@ button.hVol::after{content:"";position:absolute;inset:-16px -8px}   /* 누르는
 .pText small.pNg{display:block;margin-top:10px;font:700 15px/1.35 var(--ff);color:var(--sub)}
 .sRow[hidden]{display:none}
 #home .hChap{align-self:stretch;line-height:52px}
+/* 12-24 일본어 줄은 말 덩어리에서만 바뀜(모르는 브라우저는 전처럼) */
+#home .jp,#pkSheet .jp,#lv .jp{word-break:auto-phrase}
+/* 12-23 사내 업무 책 줄 */
+.volTabs .vtHj.on small{color:var(--ink)}

@@ -92,8 +92,8 @@ const bedSrc=(D,g)=>g==='drill'||g==='drilltech'?'../drill/'+(BEDQ==='new'&&D.fi
 //  곡은 자르지 않고 그대로 한 번에(마디 = 칸 · p = 곡 시각) → 이어 붙인 소리를 따로 만들지 않음(direct · 메모리)
 const BCQ=Q.get('bc');let BCP=null;
 /* 12-24 다른 무대의 쌓기 곡: LIVE.bcKeys = () => 프라미스({'<열쇠>_bc': 자료}) 가 있으면 그것만 읽고, 그 열쇠는 drillKeys 가 있어도 켬 */
-let BCX={};const bcAll=()=>BCP||(BCP=LIVE.bcKeys?LIVE.bcKeys().then(m=>BCX=m||{}).catch(()=>{BCP=null;return {}}):Promise.all(['../drill/bc_all.json','../drill/ps_bc.json','../drill/ad_bc.json'].map((u,i)=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.keys||{}).catch(()=>{if(!i)BCP=null;return {}}))).then(a=>Object.assign({},...a)));   /* 12-22 특별 권 · 시편 = 소리 담당 ps_bc.json(같은 꼴 · 열쇠 ps-0N-0M_bc · 반주 하나 hymn) 을 덧붙임 */
-const bcOff=key=>!/^(ps|adu?)-/.test(key)&&(BCQ==='0'||LIVE.drillKeys&&!BCX[key+'_bc']||BEDQ==='old'||(BEDQ==='s5b'||BEDQ==='s5btech')&&BEDK[key]||['a','old'].includes(Q.get('ui')));   /* 시편(ps-)은 쌓기 곡뿐(옛 대화 곡 · 연습 곡 없음) → 늘 켬 */
+let BCX={};const bcAll=()=>BCP||(BCP=LIVE.bcKeys?LIVE.bcKeys().then(m=>BCX=m||{}).catch(()=>{BCP=null;return {}}):Promise.all(['../drill/bc_all.json','../drill/ps_bc.json','../drill/ad_bc.json','../drill/biz_bc.json'].map((u,i)=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.keys||{}).catch(()=>{if(!i)BCP=null;return {}}))).then(a=>Object.assign({},...a)));   /* 12-22 특별 권 · 시편 = 소리 담당 ps_bc.json(같은 꼴 · 열쇠 ps-0N-0M_bc · 반주 하나 hymn) 을 덧붙임 */
+const bcOff=key=>!/^(ps|adu?|biz)-/.test(key)&&(BCQ==='0'||LIVE.drillKeys&&!BCX[key+'_bc']||BEDQ==='old'||(BEDQ==='s5b'||BEDQ==='s5btech')&&BEDK[key]||['a','old'].includes(Q.get('ui')));   /* 시편(ps-)은 쌓기 곡뿐(옛 대화 곡 · 연습 곡 없음) → 늘 켬 */
 const bcOk=D=>D&&D.mode==='backchain'&&Array.isArray(D.cells)&&D.cells.length&&D.files&&D.files.basshouse?D:null;
 const bcKey=async key=>LIVE.bcKeys&&!await bcAll()||bcOff(key)?null:bcOk((await bcAll())[key+'_bc']);
 // 12-22 ⑦ · ① core 가 바로 읽는 값(홈 · 지도 · 고르기 시간 · 간지 글): LIVE.boot 가 bcLoad 를 기다림
@@ -401,7 +401,7 @@ LIVE.reg('rally',{async run(stage,o){
    lit=null;ckOn=-2;bk=''}
   const SVN=TM&&!!(LIVE.bcTn(o.key)||{}).sv;   /* 위쪽 구름에도 원어민 소리가 있는 곡(12-24) */
   const lab=g=>!g?['','',' ']:g.pause?['ps','잠깐 쉬어요 ♪','hint']:SVN&&g.bc&&g.who==='me'?['sv'+(g.ask?'q':g.ans?'a':''),g.ask?'같이 물어요':g.ans?'같이 대답해요':g.cell<6?'치지 말고 같이 말해요':'같이 말해요','me up']:g.rest?(g.swap?['rs','역할 바꿔요'+(g.nxb&&g.nxb.ask?' · 이번엔 내가 물어요':''),TM&&g.nxw==='me'?'me up':g.nxw]:g.nxb?lab(g.nxb):['','',' ']):g.bc?(g.who==='pa'?['bl','<i class="ic">'+ICO.ear+'</i>원어민 · '+(TM?(g.auto?'들어요':'동전이 오면 톡'):(TR?'들으며':'듣고')+' 톡'),'pa']:[g.ask?'bq':g.ans?'ba':g.mic?'bm':'bs',(g.mic?'<i class="bcMic"></i>':'')+(g.ask?XR.bcAsk||'나 · 물어요':g.ans?XR.bcAns||'나 · 대답해요':TM?(g.cell<6?'나 · 치지 말고 말해요':'나 · 말해요'):'나 · 말하며 톡'),TM?'me up':'me']):g.kind==='tut'?['t',RUN?'이제 직접 · '+(TR?TR.tx(o.key).HOP:'장애물 앞에서 톡'):'따라 쳐 보기 · 공이 원에 닿을 때 톡',g.w]   /* 12-22 ⑨ 쉼 칸 = 다음 차례 색 · 주고받기 말하기 칸 = 물어요/대답해요 · ⑧ 첫 말하기 칸만 연두 마이크 점 깜빡 */:g.who==='pa'?(g.kind==='listen'?['pl','<i class="ic">'+ICO.ear+'</i>'+PN+' · 들어요','pa']:['ph',PN+' · 톡','pa'])
-   :g.who==='me'?(g.kind==='listen'?['ml','<i class="ic">'+ICO.ear+'</i>'+MT+' · 들어요','me']:['mh'+(g.hide?'x':''),MT+' · 말하며 톡'+(g.hide?' · 일본어 없이':''),'me']):['','',' '];
+   :g.who==='me'?(g.kind==='listen'?['ml','<i class="ic">'+ICO.ear+'</i>'+MT+' · 들어요','me']:['mh'+(g.hide?'x':''),MT+' · 말하며 톡'+(g.hide?LIVE.hideTx||' · 일본어 없이':''),'me']):['','',' '];
   // 불티(딱만): 고리 위로 작은 연두 점 4개가 위쪽 부채꼴(−135° ~ −45°)로 튀었다 사라짐(280ms · 퍼지는 원 아님)
   // 타겟 원 깨짐(25차): 조각(원 색 · 5×2.5px)이 위 · 옆으로 튀었다 떨어지며 사라짐(320ms) — 퍼지는 원 · 모이는 원 아님
   //  26차: 조각 4px · 위쪽 빈 곳으로 40~50px(−155° ~ −25° · 글씨 쪽 아래로는 안 감) · 떨어짐은 조금만(원 높이 위에서 사라짐) · 420ms
@@ -467,6 +467,9 @@ LIVE.reg('rally',{async run(stage,o){
     const it=inst.get(g);if(it!==lit){if(lit){lit.el.classList.remove('cur');if(BC)lit.el.classList.add('past');lit.ks.forEach(c=>c.classList.remove('on'));if(lit.st>=0&&lit.kk[lit.st]){const k=lit.kk[lit.st];k.style.transform=k.style.visibility='';k.classList.remove('st')}lit.st=-1}lit=it;ckOn=-2;if(it)it.el.classList.add('cur')}
     if(it){let ci=-1;it.ck.forEach((c,i)=>{if(now>=g.a+c[1]*E-.1)ci=i});if(now>g.a+(g.vend||it.len)+.12)ci=-1;if(ci!==ckOn){ckOn=ci;it.ks.forEach((c,i)=>c.classList.toggle('on',i===ci))}
      if(TM)it.ck.forEach((c,i)=>{const T=TR.KT[c[0]];it.gl[i].forEach((e,n)=>{const v=now>=g.a+c[1]*E+T[n]-.02;if(e._l!==v){e._l=v;e.classList.toggle('l',v)}})});   /* 노래방: 글자마다 제 소리가 나는 때 켜짐 */
+     }
+    if(TM&&nx&&inst.get(nx)){const it=inst.get(nx),c=it.ck[0],T=c&&TR.KT[c[0]];if(T&&T[0]<0)it.gl[0].forEach((e,n)=>{if(T[n]<0&&!e._l&&now>=nx.a+c[1]*E+T[n]-.02){e._l=true;e.classList.add('l')}})}   /* 다음 칸 박보다 앞서는 약한 첫소리(영어) · 일본어 곡엔 없음 */
+    if(it){
      // 26차 뜻 붙잡기: 소리 나는 덩어리(머리 ~ 다음 덩어리 머리 · 끝 덩어리는 목소리 끝 0.12초 뒤까지)의 뜻은 왼쪽으로 잘려도 화면 왼쪽 14px 에 붙어 통째로 · 다음 덩어리 뜻과 겹치면 그때 사라짐
      if(per&&!TM){let si=-1;it.ck.forEach((c,i)=>{if(now>=g.a+c[1]*E)si=i});if(si===it.ck.length-1&&now>g.a+(g.vend||it.len)+.12)si=-1;
       const cam0=W0*ANC-(now-t0)*SPD;for(const s2 of new Set([it.st,si])){if(s2<0||!it.kk[s2])continue;const kel=it.kk[s2];let dx=0,hid=false;
@@ -536,7 +539,7 @@ LIVE.reg('rally',{async run(stage,o){
    vis(on){box.hidden=!on;this.on=on;if(on){setState(null,'','');glw=0;bk='';sig=''}},
    on:false}}
  // 화면 고르기(12-21): 일본어 무대 = D안 기본 · ?ui=a 시안 A · ?ui=old 옛 화면 · ?ui=flow(옛 링크) = D. 영어판(LIVE.drillKeys 가 있는 무대 · ?ui=ko|ja 는 그쪽 설명 언어)은 시안 A 기본 · LIVE.rallyUI='D' 로 D.
- const UIQ=Q.get('ui'),UIM=UIQ==='old'?'old':LIVE.drillKeys?(LIVE.rallyUI==='D'?'D':'A'):UIQ==='a'?'A':UIQ==='run'?'R':UIQ==='d'||UIQ==='flow'?'D':P.bc?'R':'D';   /* 12-21 리드: 2권 2장 기본 = run(장애물 넘기) · 12-22 밤: bc 곡이면 모든 장 run · ?ui=d 원 깨기 · bc 아닌 곡은 D */
+ const UIQ=Q.get('ui'),UIM=UIQ==='old'?'old':LIVE.drillKeys&&!(P.bc&&BCX[o.key+'_bc'])?(LIVE.rallyUI==='D'?'D':'A'):UIQ==='a'?'A':UIQ==='run'?'R':UIQ==='d'||UIQ==='flow'?'D':P.bc?'R':'D';   /* 12-21 리드: 2권 2장 기본 = run(장애물 넘기) · 12-22 밤: bc 곡이면 모든 장 run · ?ui=d 원 깨기 · bc 아닌 곡은 D */
  if(UIK){A=UIM==='D'||UIM==='R'?makeD(UIK,UIM==='R'):makeA(UIK);A.vis(true);R.ui=UIM}else R.ui='old';
  const BCR=!!(P.bc&&A&&A.run);let tutMiss=0,tutGot=0,tutWait=null,tutSkip=false,skipEl=null;Object.defineProperty(R,'tutWait',{get:()=>!!tutWait});   /* 12-22 ④ bc 따라 쳐 보기: 놓친 수 · 기다림 · 「그냥 시작」 */
  const skipOn=()=>{if(skipEl)return;skipEl=document.createElement('button');skipEl.type='button';skipEl.className='btnSub bcSkip';skipEl.textContent='그냥 시작';
