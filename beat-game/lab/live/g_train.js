@@ -6,10 +6,11 @@
      첫소리 사이가 NEAR2 초보다 가까운 덩어리는 턱 없이 이어짐. 곡 하나에 공 5개 · 한 문장에서 많아야 하나 · 다 쓰면 「공을 다 썼어요」(멈춤과 다시 걸기는 g_rally.js). */
 (function(){'use strict';
 const Q=new URLSearchParams(location.search).get('train'),R=11.25,GAP=6,LAGN=.15,LAGB=-.04,NEAR2=.45,PAD=19,LIP=14,LIPW=14,LIVES=5,BACK=5,HOP=16;
-const on=k=>Q==='0'?false:Q==='1'||/^duo-n4-0[25]-0[1-4]$/.test(k);
+// 12-24 2권 모든 장: 글자 시각 · 낱말 동전 · 높은 동전 · 적 · 글자 크기 = 곡 자료 bc_all.json 의 tn(onbeat/tn.py 가 셈). tn 이 있는 곡 = 박 판
+const tn=k=>LIVE.bcTn&&LIVE.bcTn(k),on=k=>Q==='0'?false:Q==='1'||!!tn(k)||/^duo-n4-0[25]-0[1-4]$/.test(k);
 // 「박 판」(12-23 사용자 「박에 탭핑하는 것이 제일 중요 · 박에 맞출 필요가 없으면 장애물 넘기 게임이고 음악은 배경일 뿐」): 지금은 2권 2장 첫 곡만. ?beat=1/0
 //  12-24 듣기 중심: 원어민 칸은 공이 저절로 튀고 기차를 넘음 · 내 차례에 구문 첫소리(4분 박)만 침 · 박에 맞은 톡에만 공이 뜀 · 벗어난 톡 = 안 뜀 + 「빨라요/늦어요」 + 연속 끊김
-const BQ=new URLSearchParams(location.search).get('beat'),beat=k=>BQ==='0'?false:on(k)&&(BQ==='1'||k==='duo-n4-02-01');
+const BQ=new URLSearchParams(location.search).get('beat'),beat=k=>BQ==='0'?false:!!tn(k);
 // 12-24 저녁(사용자 「혼자 기차를 뛰어올라가네 · 정확한 손맛이 없어 · 리듬 천국 영상을 봐」 → 영상을 틀어 재 봄 · 문서 RHYTHM_FEEL_2026-12-24.md):
 //  ① 안 누르면 공은 아무것도 안 함(원어민 기차는 위 선로로 지나감) ② 기차 머리가 닿는 때 = 치는 박(LAGB) ③ 톡 = 한 장 만에 기차 위로 튀고 그 뒤는 중력 ④ 「땡」 한 박 앞(g_rally.js) · 그때 공이 웅크림 ⑤ 판정 글 없이 소리와 몸짓으로(빨라요/늦어요만)
 // 12-24 밤(사용자 「원하는 박에 내가 탭핑을 할테니 그 박에 맞게끔 아래 기차를 배치해봐」 → 「박 정하기」 화면에서 두 번 침 · 143번 · 157번): 원어민이 말하는 동안 매 박에 치고 · 내 차례(소리 없음)에는 안 치고 말함 · 처음 두 칸은 듣기만 · 두 번 다 박보다 58ms 이름(흔들림 32 · 42ms)
@@ -17,15 +18,10 @@ const BQ=new URLSearchParams(location.search).get('beat'),beat=k=>BQ==='0'?false
 //  12-25 밤(사용자 「바닥에 기차는 없어도 될 것 같아」 → 「구름의 아주 시작 부분, 구문 발화 시작점에 동전을 심어 놓고 점프해서 치도록 · 맞추면 동전이 위로 튀어오르고 그 동전이 내 점수」): 치는 자리 = 원어민 구문의 첫소리 하나씩 · 처음 두 칸은 듣기만
 //  12-24(사용자 「코치라노 · 세이카츠 각각 시작 위치에 동전」 · 「구름 속 대사는 음원과 거의 같은 순서로 · 노래방 정도의 정확도」): KT = 덩어리 → 글자마다 [구문 첫소리부터 그 글자 모음이 울리는 때(초)] (음원을 재서 씀 · 한자는 첫 읽는 소리)
 //   · KW = 덩어리 안에서 뒤 낱말이 시작하는 [칸 자리(8분), 글자 번호] — 生(せ .470초) · 日(に .468초)가 둘째 박(.473초)과 0.005초 안
-const KT={'どうですか':[.011,.075,.167,.25,.352],'こちらの生活は':[.013,.143,.206,.316,.47,.621,.79],'わかってきました':[.008,.156,.24,.322,.456,.553,.638,.753],'だんだん日本語が':[.001,.143,.253,.393,.468,.613,.8,.92]},
- KW={'こちらの生活は':[[2,4]],'だんだん日本語が':[[2,4]]};
-//  12-24 낮(사용자 「간혹 아주 위 구름에도 동전 · 이중 점프로 닿게 · 에너지는 시간이 지나면 차고 다 차면 두 번」 · 「바닥에 간혹 적군이 기어 나오고 뛰어넘거나 밟으면 점수」)
-//   HI = 칸 → 위 하늘로 올릴 덩어리 번호(그 동전은 덤 · 판정 없이 공이 닿으면 3점 · 놓쳐도 하트 그대로) · EN = 칸 → 적이 오는 박 자리(8분) — 그 박에 톡 하면 내려오며 밟고(2점), 조금 늦으면 뛰어넘음
-//   새 구문이 처음 나오는 두 칸에는 안 넣음 · 둘 사이는 4초 넘게(검수: 새 말을 들을 때 방해)
-const HI={7:1,22:1,25:1,31:0,46:1,49:1,56:1,60:1},EN={12:6,16:6,34:4,40:6,43:6,51:12},hiOf=c=>c.kind==='L'&&HI[c.i];
-const beats=(key,c)=>c.kind!=='L'||c.i<2?[]:c.ck.filter((k,i)=>hiOf(c)!==i).flatMap(k=>[k[1],...(KW[k[0]]||[]).map(w=>k[1]+w[0])]);
+let KT={},KW={},HI={},EN={},FJ=30,TZ={J:30,spd:300};const use=k=>{const d=tn(k);if(d){KT=d.kt;KW=d.kw;HI=d.hi;EN=d.en;FJ=d.FJ;TZ={J:d.J,spd:d.spd}}},hiOf=c=>c.kind==='L'&&HI[c.i];
+const beats=(key,c)=>c.kind!=='L'||c.i<2?[]:c.ck.filter((k,i)=>hiOf(c)!==i).flatMap(k=>[k[1],...(KW[k[0]]||[]).filter(w=>w[0]!=null).map(w=>k[1]+w[0])]);
 // 글자 가운데 자리(px · 첫 글자 = 0): 낱말 첫 글자만 소리 자리(= 동전 바로 위) · 낱말 안은 붙여 씀(12-24 사용자 「니혼고는 니에 동전만 · 단어는 묶어 줘 · 음절을 다 잘라 놓을 필요 없어」)
-const FJ=30,spots=(txt,spd)=>{let a=0,x=0;return [...txt].map((c,i)=>{const w=(KW[txt]||[]).find(w=>w[1]===i);if(w){a=i;x=w[0]*.236593*spd}return x+(i-a)*FJ})};
+const spots=(txt,spd)=>{let a=0,x=0;return [...txt].map((c,i)=>{const w=(KW[txt]||[]).find(w=>w[1]===i);if(w){x=Math.max(x+(i-a)*FJ,KT[txt][i]*spd);a=i}return x+(i-a)*FJ})};
 //  12-25(사용자 「점프가 너무 낮고 무거워 · 기차 앞에서만 높이 뛰는 것도 어색해」): 점프는 하나뿐 — 언제 눌러도 높이 JH 가 같음. 그래서 아래 기차를 낮게(HB) · 살고 깨짐은 높이가 아니라 박 판정으로만
 //  12-25 밤(사용자 「뛰어오르는 반응이 느려 · 여전히 무겁게 느껴져」 · 「기차 위에 장애물은 없애죠」): 오름 UT 초(전 0.22) · 꼭대기에서 떠 있다가 DT 초에 내려옴 · 떠 있을 때 · 깨진 동안 누른 톡에도 바로 뜀 · 굴뚝 · 신호등 없앰
 const JH=72,UT=.11,DT=.27,GD=2*JH/DT/DT;
@@ -41,8 +37,8 @@ const joined=(snd,i)=>i>0&&snd[i]-snd[i-1]<NEAR2;                // 앞 덩어�
 const size=(sets,J0)=>{const fit=(J,spd)=>sets.every(([ck,snd])=>{let x=0;return ck.every((c,i)=>{const j=!i||joined(snd,i),at=(snd[i]-snd[0])*spd,ok=j||x<=at;if(!j)x=at;x+=c.length*J+PAD+GAP;return ok})});
  for(const [spd,min] of [[240,28],[300,24]])for(let J=J0;J>=min;J--)if(fit(J,spd))return {J,spd};return {J:24,spd:300}};
 // 칸 자리(base = 칸 시작 자리): 첫 칸과 턱 있는 칸의 머리 = 제 첫소리 + LAG 에 공 오른쪽 끝에 닿음 · 앞 칸은 그 머리까지 늘여 이어 붙임 · 턱 없는 칸은 바로 뒤에
-const lay=(base,snd,ks,spd,bt)=>{if(bt)return snd.map((x,i)=>{const j=ks[i].firstChild,gs=[...j.querySelectorAll('.rdG')],p=spots(j.textContent,spd),full=CX+p[p.length-1]+FJ/2+14,room=i+1<snd.length?(snd[i+1]-x)*spd-4:1e9;
-  gs.forEach((e,n)=>{e.style.left=(CX+p[n]-FJ/2).toFixed(1)+'px'});j.style.width=Math.min(full,room).toFixed(1)+'px';j.classList.toggle('nr',full+18>room);return base+(x+NT0)*spd-CX});const LAG=bt?0:LAGN;const xs=[];ks.forEach(k=>{k.firstChild.style.minWidth=''});
+const lay=(base,snd,ks,spd,bt)=>{if(bt)return snd.map((x,i)=>{const j=ks[i].firstChild,gs=[...j.querySelectorAll('.rdG')],p=spots(j.textContent,spd),full=CX+p[p.length-1]+TZ.J/2+14,room=i+1<snd.length?(snd[i+1]-x)*spd-4:1e9;
+  gs.forEach((e,n)=>{e.style.left=(CX+p[n]-TZ.J/2).toFixed(1)+'px'});j.style.width=Math.min(full,room).toFixed(1)+'px';j.classList.toggle('nr',full+18>room);return base+(x+NT0)*spd-CX});const LAG=bt?0:LAGN;const xs=[];ks.forEach(k=>{k.firstChild.style.minWidth=''});
  ks.forEach((k,i)=>{const e=i?xs[i-1]+ks[i-1].getBoundingClientRect().width+GAP:-1e9,x=i&&joined(snd,i)?e:Math.max(e,base+(snd[i]+LAG)*spd+R);
   if(i&&x>e+.5)ks[i-1].firstChild.style.minWidth=(x-GAP-xs[i-1]).toFixed(1)+'px';xs.push(x)});return xs};
 // 공: v = {segs, inst, B(4분), ball, bb, bu, box, view, anc, H(), sparks, vib, out()} · tap(t) 톡 · hit(n) 그 톡이 맞은 음 · frame(now)
@@ -186,5 +182,5 @@ function make(v){
    const k=gone?'b':S.x.toFixed(1)+','+h.toFixed(1);if(k===last)return;last=k;ball.style.visibility=gone?'hidden':'visible';if(gone)return;
    ball.style.transform='translate('+S.x.toFixed(2)+'px,'+(-h).toFixed(2)+'px)';bu.style.transform='rotate('+(S.x/R*57.3%360).toFixed(1)+'deg)'}}}
 const TX={WHEN:'발판을 밟을 때',HOW:'공이 발판을 밟을 때 톡!<br>글자 기차를 뛰어넘어요',HOP:'발판에서 톡!',TIP:'공이 발판을 밟을 때 톡!',DEMO:'이렇게 뛰어넘어요'},TB={WHEN:'동전이 공 위에 올 때',HOW:'동전이 공 위에 오면 톡!<br>내 차례엔 말만 해요<small>하트 5개 · 동전 2개를 놓치면 하트 1개가 사라져요</small>',HEART:'놓치거나 부딪히면 하트 반 칸 · 10번이면 끝',BACK:'5번 연달아! 하트 +1',OUT:'동전을 놓치거나 적에 부딪히면 하트 반 칸<br>5번 연달아 맞히면 하트 하나가 돌아와요',HOP:'동전이 공 위에 오면 톡',TIP:'동전이 공 위에 오면 톡',DEMO:''};
-LIVE.train={BUG,on,beat,beats,hiOf,FJ,KT,LAGB,tx:k=>beat(k)?TB:TX,css,size,lay,sound,joined,make};
+LIVE.train={BUG,on,beat,beats,hiOf,use,get KT(){return KT},get TZ(){return TZ},LAGB,tx:k=>beat(k)?TB:TX,css,size,lay,sound,joined,make};
 })();
