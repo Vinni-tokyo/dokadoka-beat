@@ -11,7 +11,7 @@
 (function(){'use strict';
 const L=window.LIVE,$=id=>document.getElementById(id),esc=L.esc,KEY='dkbeat.ad.unit',here=((document.currentScript&&document.currentScript.src)||'').replace(/[^/]*$/,'');
 if(/[?&]reset=1/.test(((performance.getEntriesByType('navigation')[0])||{}).name||''))try{localStorage.removeItem(KEY)}catch(e){}
-let U=[];const UP=fetch(here+'ad_units.json?v=3').then(r=>r.json()).then(j=>{U=j.units||[];return U}).catch(()=>{U=[];return U});
+let U=[];const UP=fetch(here+'ad_units.json?v=6').then(r=>r.json()).then(j=>{U=j.units||[];return U}).catch(()=>{U=[];return U});
 let P={v:1,u:{},d:{},w:{},pen:0,how:0,rc:{}};try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.v===1&&v.u&&v.d)P=Object.assign(P,v)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const pg=u=>{const x=P.u[u.id]||(P.u[u.id]={});x.d=x.d||{};x.tk=x.tk||{};return x};
@@ -64,8 +64,8 @@ function curUnit(){const c=U.find(u=>u.id===P.cur);if(c&&begun(c)&&!doneU(c))ret
 const recapNext=u=>{const nx=U[U.indexOf(u)+1];return !!(nx&&!P.rc[nx.id]&&!passed(nx,0)&&begun(u))};
 function list(box,cntEl){if(!U.length){box.innerHTML='<p class="auWait">불러오는 중…</p>';UP.then(()=>{if(U.length)list(box,cntEl);else box.innerHTML='<p class="auWait">자료를 못 받았어요 · 다시 열어 주세요</p>'});return}
  cntEl.textContent='끝낸 단원 '+U.filter(doneU).length+'/'+U.length;const now=curUnit(),st=stepOf(now);
- box.innerHTML='<button type="button" class="adHero" data-u="'+now.id+'"><small>광고로 배우는 일본어</small><b>'+esc(now.t)+'</b><em>'+(begun(now)&&st>=0?'이어서 · '+esc(STEPS[st].n)+' ›':'▶ 광고 보기 · '+vSec(now)+'초')+'</em></button>'
-  +U.map((u,j)=>{const d=doneU(u),tot=STEPS.reduce((a,s)=>a+secOf(u,s.k),0);return '<button type="button" class="adRow'+(d?' dn':'')+'" data-u="'+u.id+'"><i>'+(j+1)+'</i><span><b>'+esc(u.t)+'</b><small>대화 '+u.lines.length+'줄 · 낱말 '+u.words.length+' · '+mins(tot)+'</small></span><u>'+(d?'✓':STEPS.map((s,i)=>'<s class="'+(passed(u,i)?'on':'')+'"></s>').join(''))+'</u></button>'}).join('')}
+ box.innerHTML='<button type="button" class="adHero" data-u="'+now.id+'"><small>광고로 배우는 일본어</small><b>'+esc(now.t)+'</b><em>'+(begun(now)&&st>=0?'이어서 · '+esc(STEPS[st].n)+' ›':'▶ 광고 보기 · '+vSec(now)+'초')+'</em></button><div class="adGs">'+[...new Set(U.map(u=>u.g))].map(g=>'<button type="button" data-g="'+esc(g)+'">'+esc(g)+'</button>').join('')+'</div>'
+  +U.map((u,j)=>{const d=doneU(u),tot=STEPS.reduce((a,s)=>a+secOf(u,s.k),0);return (u.g&&u.g!==(U[j-1]||{}).g?'<h3 class="adG" data-g="'+esc(u.g)+'">'+esc(u.g)+'</h3>':'')+'<button type="button" class="adRow'+(d?' dn':'')+'" data-u="'+u.id+'"><i>'+(j+1)+'</i><span><b>'+esc(u.t)+'</b><small>'+esc(u.s||'')+' · '+mins(tot).replace(' ','\u00a0')+'</small></span><u>'+(d?'✓':STEPS.map((s,i)=>'<s class="'+(passed(u,i)?'on':'')+'"></s>').join(''))+'</u></button>'}).join('')}
 /* 골라서 하기 첫 화면(1 · 2권 · 시편 탭) 맨 위 입구 한 줄 — core pickOpen 이 부름 */
 const ent=()=>'<button type="button" class="adEnt"><span><b>광고로 배우는 일본어</b><small>특별 권 · 광고 '+(U.length||8)+'편 · 대화 그대로</small></span><i aria-hidden="true">›</i></button>';
 /* 12-23 사용자 「홈에도 입구 둬」: 홈 큰 단추(#hGo) 밑 한 줄 — 하던 단원이 있으면 「이어서」(누르면 그 단원) · 없으면 단원 목록(골라서 하기 광고 탭) · 첫날 꼴(F)엔 안 보임
@@ -75,7 +75,7 @@ function homeEnt(F){const g=$('hGo');if(!g)return;let e=$('hAd');if(!e){e=docume
  e.hidden=!!F;if(F)return;const u=U.length?curUnit():null,st=u?stepOf(u):-1;
  e.innerHTML='<span class="hAdT">광고로 배우기</span><span class="hAdS">'+(u&&begun(u)&&st>=0?esc(u.t)+' · 이어서':u&&U.some(begun)&&!doneU(u)?'다음 · '+esc(u.t):'광고 '+(U.length||8)+'편 · 대화 그대로')+'</span><i aria-hidden="true">›</i>';
  if(!U.length)UP.then(()=>{if(U.length&&!e.hidden)homeEnt(F)})}
-document.addEventListener('click',e=>{if(e.target.closest('#pkBody .adEnt'))return L.pick.open(4);const b=e.target.closest('#pkBody [data-u]');if(!b)return;const u=U.find(x=>x.id===b.dataset.u);if(u)open(u)});
+document.addEventListener('click',e=>{if(e.target.closest('#pkBody .adEnt'))return L.pick.open(4);const gb=e.target.closest('#pkBody .adGs [data-g]');if(gb){for(const h of document.querySelectorAll('#pkBody .adG'))if(h.dataset.g===gb.dataset.g)h.scrollIntoView({block:'start',behavior:'smooth'});return}const b=e.target.closest('#pkBody [data-u]');if(!b)return;const u=U.find(x=>x.id===b.dataset.u);if(u)open(u)});
 function open(u){P.cur=u.id;save();begun(u)?chap(u):go(u,stepOf(u))}
 
 /* ── 뒤로 · 나가기 ── 단원에 들어오면 기록 한 칸(폰 뒤로 = 단원 화면 → 목록 · 앱 밖으로 안 나감) */
@@ -124,7 +124,7 @@ const sc=(u,i,n,names)=>({scene:u.t,i,n,names});
 const RUNS={
  /* ② 주요 낱말: 낱말 익히기 판(낱말 카드 저절로 넘김 · 뜻 맞히기) · 문장 말해 보기는 빼고(③ ~ ⑥ 에서) */
  async words(u,i){const ws=newWords(u);if(!ws.length)return 'skip';
-  const c0=u.core.find(c=>c.k&&L.item(c.k))||null;if(!c0)return 'fail';const k=c0.k;
+  const c0=u.core.find(c=>c.k&&L.item(c.k)),k=c0?c0.k:lineId(u,u.core[0].ln-1);if(!c0)sentOf(u,k);
   const W=ws.map((w,j)=>({i:j,jp:w.jp,kana:w.rd,ko:w.ko,rd:w.snd,x:null,l:null,no:null,audio:wordId(u,u.words.indexOf(w))}));
   const r=await mod('words',{key:k,item:L.item(k),sent:L.sent(k),prev:[],day:1,pilot:{words:true,calm:true},single:true,mode:'words',words:W,noSay:true,tag:'이 광고의 낱말'},sc(u,i,1,['주요 낱말']));
   if(!r)return null;const a=(r.words||{}).rec||{};cnt({hear:r.reps,say:(a.n||0)-(a.quiet||0)});if(!r.reps)return 'fail';for(const w of ws)P.w[w.jp]=u.id;save();return r},
@@ -214,9 +214,9 @@ function verdict(r,l,asr,did){const a=L.asr;if(!r.spoke)return {cls:'none',t:'�
  return c.all?{cls:'ok',t:'✓ 다 알아들었어요',marks:c.marks}:c.n?{cls:'part',t:l.ck.length+'덩어리 중 '+c.n+'개 알아들었어요',marks:c.marks}:{cls:'part',t:'잘 못 알아들었어요 · 괜찮아요',marks:c.marks}}
 /* 화면 켜 두기(쓰기 판): pwa.js dkWake 가 있으면 그것 · 없으면 Wake Lock 직접 */
 let WL=null;const wake=on=>{try{if(window.dkWake)return window.dkWake(on?1:0);if(on&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{WL=w}).catch(()=>{});else if(!on&&WL){WL.release();WL=null}}catch(e){}};
-/* 대화 줄 목록(누가 · 일본어 · 읽기 · 뜻) — o = {rd, ko, me(내 역할 이름)} · 줄마다 .auLn[data-i] */
-const roleCls=(u,who)=>u.roles.indexOf(who)===0?'r0':'r1';
-const lines=(u,o)=>{o=o||{};return u.lines.map((l,i)=>'<div class="auLn '+roleCls(u,l.who)+(o.me===l.who?' me':'')+'" data-i="'+i+'"><small>'+esc(o.me?(o.me===l.who?'나 · '+l.who:l.who):l.who)+'</small><b class="jp" lang="ja">'+esc(l.jp)+'</b>'+(o.rd?'<span class="auRd jp" lang="ja">'+esc(l.rd)+'</span>':'')+(o.ko?'<em>'+esc(l.ko)+'</em>':'')+'</div>').join('')};
+/* 대화 줄 목록(누가 · 일본어 · 읽기 · 뜻) — o = {rd, snd(한글 소리), ko, me(내 역할 이름)} · 줄마다 .auLn[data-i] */
+const roleCls=(u,who)=>'r'+Math.max(0,Math.min(2,u.roles.indexOf(who)));
+const lines=(u,o)=>{o=o||{};return u.lines.map((l,i)=>'<div class="auLn '+roleCls(u,l.who)+(o.me===l.who?' me':'')+'" data-i="'+i+'"><small>'+esc(o.me?(o.me===l.who?'나 · '+l.who:l.who):l.who)+'</small><b class="jp" lang="ja">'+esc(l.jp)+'</b>'+(o.rd?'<span class="auRd jp" lang="ja">'+esc(l.rd)+'</span>':'')+(o.snd?'<span class="auSn">'+esc(l.snd)+'</span>':'')+(o.ko?'<em>'+esc(l.ko)+'</em>':'')+'</div>').join('')};
 /* 줄들을 차례로 우리 목소리로(소리 시계 기준 · 줄 사이 0.5초) · 소리가 나는 줄이 켜지고 보이게 굴림 → 튼 수(그만두면 -1) */
 async function playAll(stage,box,bufs,js){const A=stage.audio;let n=0,t=A.ctx.currentTime+.35;
  for(const j of js){const h=A.playBuf(bufs[j],{when:t});n++;const e=box.querySelector('.auLn[data-i="'+j+'"]');if(!await stage.at(t+(L.lat.out||0)))return -1;

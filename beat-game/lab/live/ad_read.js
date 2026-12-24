@@ -14,7 +14,7 @@ L.reg('adRead',{async run(stage,o){const D=L.adu,u=o.u,A=stage.audio,W=stage.win
  try{
   await mic.open();if(stage.aborted)return;
   for(let ps=0;ps<2;ps++){dbg.pass=ps;
-   root.innerHTML='<p class="auHd">'+(ps?'두 번째 · 일본어 글만 보고':'첫 번 · 읽기와 뜻을 보며')+'<small>켜진 줄을 소리 내어 읽어요 · '+(ps+1)+' / 2</small></p><div class="auList">'+D.lines(u,ps?{}:{rd:true,ko:true})+'</div>';
+   root.innerHTML='<p class="auHd">'+(ps?'두 번째 · 일본어 글만 보고':'첫 번 · 읽기와 뜻을 보며')+'<small>켜진 줄을 소리 내어 읽어요 · '+(ps+1)+' / 2</small></p><div class="auList">'+D.lines(u,ps?{}:{rd:true,snd:true,ko:true})+'</div>';
    const box=root.querySelector('.auList');
    box.onclick=ev=>{const e=ev.target.closest('.auLn');if(!e||dbg.ph==='rec'||dbg.ph==='load')return;const k=+e.dataset.i;if(RP)RP.stop();A.stop&&A.stop();   /* 12-23 사용자: 문장 칸을 누르면 그 줄 원어민 한 번 더(녹음 중엔 안 받음) */
     const h=A.playBuf(bufs[k],{when:A.ctx.currentTime+.05});res.reps++;RP=h;e.classList.add('snd');h.end.then(()=>{e.classList.remove('snd');if(RP===h)RP=null})};

@@ -9,7 +9,7 @@
 const L=window.LIVE,esc=L.esc,SPK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
 const ASK=5,MORE=20,here=((document.currentScript&&document.currentScript.src)||'').replace(/[^/]*$/,'');
 /* 12-23 사용자 「쓰기에도 한자 보여 줘」: 글 밑에 한자마다 훈음 칩(「最 가장 최」 · 정자가 다르면 (最) · 국자는 「일본 글자 · 뜻」) — 낱말 카드와 같은 자료(hanja_ko.json)·같은 생김새(.wdHj .hjC) · 쓰기라 3자 제한 없이 다 · 못 받으면 칩 없음 */
-let HJ=null;const hjReady=fetch(here+'hanja_ko.json?v=3').then(r=>r.ok?r.json():null).catch(()=>null);
+let HJ=null;const hjReady=fetch(here+'hanja_ko.json?v=4').then(r=>r.ok?r.json():null).catch(()=>null);
 const hjChips=t=>{if(!HJ||!t)return '';const cs=[];for(const ch of t)if(/[\u3400-\u9fff]/.test(ch)&&HJ.c[ch]&&!cs.includes(ch))cs.push(ch);if(!cs.length)return '';
  return '<span class="wdHj auHj">'+cs.map(ch=>{const v=HJ.c[ch];return '<span class="hjC"><b class="jp" lang="ja">'+esc(ch)+'</b> '+(v[3]?'일본 글자 · '+esc(v[0]):esc(v[0]+' '+v[1])+(v[2]?' ('+esc(v[2])+')':''))+'</span>'}).join('')+'</span>'};
 L.reg('adWrite',{async run(stage,o){const D=L.adu,u=o.u,A=stage.audio,W=stage.win.parentNode,dbg=L._dbg.adw={ph:'load',c:-1,log:[]};

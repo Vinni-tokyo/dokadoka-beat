@@ -83,7 +83,7 @@ L.kanaKo=kanaKo;
    칩 줄 끝 = 자료의 문구 줄 그대로(다리 · 숙자훈 · 일본어 뜻 메모). 한자 3자 넘으면 3자 + 「…」. 자료 hanja_ko.json(표현 담당 hunum · word_hanja 에서 필요한 칸만) · 못 받으면 칩 없음
    한국인 · 일본어 학습일 때만(?lang= 이 ja 아닌 판은 자료를 안 받음) */
 const HJON=!/[?&]lang=(?!ja(&|$))/.test(location.search),HJMAX=3;
-const hjReady=HJON?fetch(here+'hanja_ko.json?v=3').then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
+const hjReady=HJON?fetch(here+'hanja_ko.json?v=4').then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
 let HJ=null;
 const hjHtml=t=>{if(!HJ||!t)return '';const x=HJ.w[t]||HJ.w[t.replace(/[、。，,.？?！!\s]+$/,'')]||[],ov=x[3]||{},cs=[];for(const ch of t)if(/[\u3400-\u9fff]/.test(ch)&&HJ.c[ch]&&!cs.includes(ch))cs.push(ch);if(!cs.length)return '';
  const J=s=>'<b class="jp" lang="ja">'+esc(s)+'</b>';

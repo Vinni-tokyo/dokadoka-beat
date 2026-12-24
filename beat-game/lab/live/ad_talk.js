@@ -9,13 +9,13 @@ const L=window.LIVE,esc=L.esc;
 L.reg('adTalk',{async run(stage,o){const D=L.adu,u=o.u,A=stage.audio,W=stage.win.parentNode,N=u.lines.length,dbg=L._dbg.adt={ph:'load',i:-1,me:''};
  const bufs=await Promise.all(u.lines.map((l,i)=>A.load(D.lineId(u,i))));if(stage.aborted)return;
  const cw={};for(const c of u.core){const w=u.lines[c.ln-1].who;cw[w]=(cw[w]||0)+1}
- const first=u.roles.slice().sort((a,b)=>(cw[b]||0)-(cw[a]||0))[0],ME=o.swap?u.roles.find(r=>r!==first):first,OT=u.roles.find(r=>r!==ME);dbg.me=ME;
+ const first=u.roles.slice().sort((a,b)=>(cw[b]||0)-(cw[a]||0))[0],nl=r=>u.lines.filter(l=>l.who===r).length,ME=o.swap?u.roles.filter(r=>r!==first).sort((a,b)=>nl(b)-nl(a))[0]:first,OTS=u.roles.filter(r=>r!==ME),two=OTS.length>1,OT=two?'두 사람':OTS[0];dbg.me=ME;   /* 12-25 검수: 세 사람 단원 — 바꾼 역할 = 남은 사람 중 줄이 가장 많은 사람 · 상대는 둘 */
  W.classList.add('auOn');const root=document.createElement('div');root.className='au auTk';stage.win.append(root);
  const foot=stage.foot;foot.innerHTML='<p class="auMic" style="visibility:hidden"><i></i><span></span></p><button type="button" class="btnMain lock"></button>';const go=foot.lastChild,mi=foot.firstChild,mt=mi.lastChild,mb=mi.firstChild;
  const micLine=(t,cls)=>{mi.style.visibility=t?'':'hidden';mi.className='auMic'+(cls?' '+cls:'');mt.textContent=t||''};   /* 12-23 검수 🔴: 줄 자리는 늘 비워 둠(생기며 대화 칸이 줄어 내 말풍선이 가려지던 것) */
  const mic=D.Mic(stage),res={ok:true,reps:0,said:0,rows:[]},isMe=l=>l.who===ME;
- const head=()=>'<div class="auRole"><span class="auRc me '+D.roleCls(u,ME)+'"><small>나</small>'+esc(ME)+'</span><span class="auRc ot '+D.roleCls(u,OT)+'"><small>상대</small>'+esc(OT)+'</span><b class="auTurn"></b></div>';
- const turn=(w,t)=>{const r=root.querySelector('.auRole');r.dataset.on=w||'';r.querySelector('.auTurn').textContent=t||''};
+ const head=()=>'<div class="auRole"><span class="auRc me '+D.roleCls(u,ME)+'"><small>나</small>'+esc(ME)+'</span>'+OTS.map(r=>'<span class="auRc ot '+D.roleCls(u,r)+'" data-w="'+esc(r)+'">'+(two?'':'<small>상대</small>')+esc(r)+'</span>').join('')+'<b class="auTurn"></b></div>';
+ const turn=(w,t,who)=>{const r=root.querySelector('.auRole');r.dataset.on=w||'';for(const e of r.querySelectorAll('.ot'))e.classList.toggle('sp',!who||e.dataset.w===who);r.querySelector('.auTurn').textContent=t||''};
  /* 역할 바꿔서(힌트 없음)라도 리듬으로 연습 안 한 긴 줄은 첫 덩어리를 보여 줌(나머지는 ○) · 짧은 줄 · 연습한 줄은 「?」 */
  const long=(l,j)=>!(o.drill&&o.drill.has(j))&&l.ck.length>1&&[...l.jp.replace(/[、。！？!?…\s]/g,'')].length>=8;
  const ck1=l=>'<span class="hk">'+esc(l.ck[0].jp)+'</span> '+l.ck.slice(1).map(c=>'<span class="hk"><i>'+'○'.repeat(Math.max(1,Math.min(5,[...c.jp.replace(/[、。！？!?]/g,'')].length)))+'</i></span>').join(' ');
@@ -23,7 +23,7 @@ L.reg('adTalk',{async run(stage,o){const D=L.adu,u=o.u,A=stage.audio,W=stage.win
  try{
   /* 시작: 역할 알림 + 상대 말 미리 듣기(뜻 같이) */
   dbg.ph='card';const ots=u.lines.map((l,i)=>i).filter(i=>!isMe(u.lines[i]));
-  root.innerHTML=head()+'<p class="auHd">'+(o.swap?'역할을 바꿔요 · 이번엔 힌트 없이':'나는 「'+esc(ME)+'」')+'<small>먼저 '+esc(OT)+'의 말 '+ots.length+'줄을 뜻과 함께 들어요</small></p><div class="auList pre">'+D.lines(u,{ko:true,me:ME})+'</div>';
+  root.innerHTML=head()+'<p class="auHd">'+(o.swap?'이번엔 나는 「'+esc(ME)+'」':'나는 「'+esc(ME)+'」')+'<small>'+(o.swap?'역할을 바꿔요 · 힌트는 줄어요<br>':'')+'먼저 '+(two?'다른 ':'')+esc(OT)+'의 말 '+ots.length+'줄을 뜻과 함께 들어요</small></p><div class="auList pre">'+D.lines(u,{ko:true,me:ME})+'</div>';
   for(const e of root.querySelectorAll('.auList.pre .auLn.me'))e.hidden=true;turn('ot',esc(OT)+'의 말 미리 듣기');
   if(!await D.press(stage,go,'▶ '+esc(OT)+'의 말 듣기'))return;go.classList.add('lock');
   await mic.open();if(stage.aborted)return;dbg.ph='pre';
@@ -35,7 +35,7 @@ L.reg('adTalk',{async run(stage,o){const D=L.adu,u=o.u,A=stage.audio,W=stage.win
   for(let j=0;j<N;j++){const l=u.lines[j],e=box.querySelector('.auLn[data-i="'+j+'"]'),last=j===N-1;dbg.i=j;e.hidden=false;
    for(const x of box.querySelectorAll('.auLn.now'))x.classList.remove('now');e.classList.add('now');e.scrollIntoView({block:'end',behavior:'smooth'});
    go.classList.add('lock');go.textContent=last?'다 했어요 ›':'다음 ›';
-   if(!isMe(l)){dbg.ph='ot';turn('ot',esc(OT)+' 차례');micLine('');const h=A.playBuf(bufs[j],{when:A.ctx.currentTime+.35});res.reps++;e.classList.add('snd');await h.end;if(stage.aborted)return;e.classList.remove('snd');
+   if(!isMe(l)){dbg.ph='ot';turn('ot',l.who+' 차례',l.who);micLine('');const h=A.playBuf(bufs[j],{when:A.ctx.currentTime+.35});res.reps++;e.classList.add('snd');await h.end;if(stage.aborted)return;e.classList.remove('snd');
     if(last){turn('','');if(!await D.press(stage,go))return}else await stage.wait(.35);continue}
    /* 내 차례: 글은 숨기고 뜻(+ 힌트) */
    dbg.ph='me';turn('me','내 차례 · 말해요');const b=e.querySelector('b.jp'),full=b.innerHTML;e.classList.add('hide');b.innerHTML=o.hint?hint(l):long(l,j)?ck1(l):'<span class="q">?</span>';
