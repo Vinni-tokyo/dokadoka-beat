@@ -382,6 +382,7 @@ function sfx(name,when,k){ctx();
  else if(name==='bell'){fire(tone('sine',1661,1661,.2,.26,when),A.voice);fire(tone('sine',3322,3322,.09,.1,when),A.voice)}
  else if(name==='pop'){const f=TOK[(k||0)%TOK.length];fire(tone('sine',f,f,.2,.34,when),A.voice);fire(tone('sine',f*3.93,f*3.93,.06,.13,when),A.voice);hiss(.015,.08,when,A.voice,7000)}   /* 12-25 사용자 「효과음이 너무 탁해」: 맑은 나무 건반 소리 · 곡의 조(올림다단조) 다섯 음에서 한 줄 안에 차례로 오름 */
  else if(name==='pops'){const f=TOK[(k||0)%TOK.length];fire(tone('sine',f,f,.12,.22,when),A.voice)}
+ else if(name==='crack'){const t=Math.max(when||0,A.ctx.currentTime),g=k||1;hiss(.03,.26*g,t,A.voice,1800);hiss(.05,.2*g,t+.028,A.voice,3200);hiss(.09,.11*g,t+.06,A.voice,5200)}   /* 12-25 머리 위 상자가 깨지는 소리: 「빠」 뒤에 잔 조각 둘(톡 음과 함께 남 · k = 세기) */
  else if(name==='whiff')hiss(.05,.07,when,A.voice,5000);
  else if(name==='stamp'){fire(tone('sine',110,42,.2,1,when),A.fx);hiss(.07,.5,when,A.fx,1200)}}
 LIVE.audio={get ctx(){return ctx()},load,env,playBuf};LIVE.sfx=sfx;

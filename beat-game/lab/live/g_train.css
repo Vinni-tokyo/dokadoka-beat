@@ -58,18 +58,20 @@
 .bt .raLbl.me{top:calc(var(--raLy) + 23px + var(--rdT) + var(--raJ,34px)*1.12 + 48px)}   /* 내 차례 글은 내 선로 밑 · 원어민 글은 위 선로 위 */
 .bt .tnJ{top:calc(var(--raLy) + 23px + var(--rdT) + var(--raJ,34px)*1.12 + 40px)}
 .bt .tnJ.bell{top:calc(var(--raLy) + 23px + var(--rdT) - 36px);left:calc(28% - 38px);font-size:20px;color:var(--me)}
-.tnHi{position:absolute;width:13px;height:4px;margin-top:-2px;border-radius:2px;background:var(--me);transform-origin:0 50%;z-index:4;pointer-events:none}
-.tnHi.w{background:#fff}
 .bt .rdBall b{scale:1.25}   /* 공 30px(부딪히는 셈은 그대로) */
 .tnP[hidden]{display:none}
-/* 신호등 = 공에서 한 박 거리 */
-.tnS{position:absolute;top:calc(var(--rdT) - 26px);width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#33402a}
-.tnS::after{content:"";position:absolute;left:6px;top:14px;width:2px;height:calc(var(--raJ,34px)*1.12 + 25px);background:#33402a}
+/* 기차 위에서 놓친 공 */
+.tnFall{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#fff;z-index:4;pointer-events:none}
 
 /* 12-24 밤: 위 선로 = 말(원어민 보라 · 나 연두) · 아래 선로 = 치는 박마다 한 칸(글 없음) */
 .tnBt{position:absolute;left:0;top:calc(var(--rdT) - 66px + var(--raJ,34px)*1.12 - 12px)}   /* 낮은 기차 = 높이 25(바퀴까지) */
 .tn .tnBt .rdCk+.rdCk::before{top:12px}
-.tn .tnBt .lip .rdJ::before{top:-9.5px;height:9.5px;border-radius:5px 5px 0 0}
 .tn .rdS .tnBt .rdJ{display:block;height:20px;margin:0;padding:0;line-height:0;border-radius:8px 8px 5px 5px;box-sizing:border-box;background:#313c19;border-color:var(--me)}
 .bt .raLbl.me.up{top:var(--raLy)}
 .bt .rdTip{top:calc(var(--raLy) + 23px + var(--rdT) + var(--raJ,34px)*1.12 + 84px);font:700 18px/1.2 var(--ff);color:var(--txt)}
+/* 머리 위 상자: 밑 = 땅 위 80px(tnBt 윗변 = 땅 위 25 → 80 + 34 − 25 = 89) */
+.tnX{position:absolute;top:-89px;width:34px;height:34px;margin-left:-17px;box-sizing:border-box;border:3px solid #c8ff3e;border-radius:8px;background:linear-gradient(#c8ff3e,#c8ff3e) 50% 50%/3px 100% no-repeat,linear-gradient(#c8ff3e,#c8ff3e) 50% 50%/100% 3px no-repeat,#5d7a1c}
+.tnX.br{visibility:hidden}
+.tnXf{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:12px;background:#fff;z-index:5;pointer-events:none}
+.tnXp{position:absolute;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:3px;background:var(--me);z-index:5;pointer-events:none}
+.tnXp.w{background:#fff;width:9px;height:9px}

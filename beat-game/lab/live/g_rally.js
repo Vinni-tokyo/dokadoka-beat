@@ -574,7 +574,7 @@ LIVE.reg('rally',{async run(stage,o){
   d.animate([{opacity:1},{opacity:0}],{duration:180,easing:'ease-out'}).onfinish=()=>d.remove()};
  stage.tapZone(playEl,ev0=>{
   if(view==='ask'||held)return;
-  if(tutWait){const {n}=tutWait,g=tutCur;tutWait=null;tutGot++;tutMiss=0;watch();tapsAll++;retime(g,g.a+hnow()+.02-n.T);g.fed=true;n.k='perfect';n.dt=0;n.end=true;if(A.trn){A.trn.tap(n.T);A.trn.hit(n,g);}kick(g.a);stage.sfx(A.beat?'pop':'perfect');edge(1);vib(18);return}   /* 12-22 ④ 기다려 준 장애물: 친 순간부터 다시 흐름(박도 그 자리에서) */
+  if(tutWait){const {n}=tutWait,g=tutCur;tutWait=null;tutGot++;tutMiss=0;watch();tapsAll++;retime(g,g.a+hnow()+.02-n.T);g.fed=true;n.k='perfect';n.dt=0;n.end=true;if(A.trn){A.trn.tap(n.T);A.trn.hit(n,g);}kick(g.a);stage.sfx(A.beat?'pop':'perfect');if(A.beat)stage.sfx('crack');edge(1);vib(18);return}   /* 12-22 ④ 기다려 준 장애물: 친 순간부터 다시 흐름(박도 그 자리에서) */
   watch();const ev={t:ev0.t+sh,raw:ev0.raw+sh},dz=!!(A&&A.D);if(!dz)spot(ev0.x,ev0.y);   /* D안: 누른 자리 번쩍은 음에 붙은 탭만(아래) */
   tapLog.push(ev.t+LAT.offset());if(A&&A.trn&&!A.beat)A.trn.tap(ev.t);   /* 글자 기차: 언제 톡 해도 뜀 */
   const quick=ev.t-lastT<.1;lastT=ev.t;                                    /* 0.1초 안 겹쳐 친 것만 「천천히」(8분 두 점을 ±40ms 로 쳐도 사이는 0.15초를 넘음) */
@@ -591,7 +591,7 @@ LIVE.reg('rally',{async run(stage,o){
   n.k=k;n.dt=dt;n.raw=ev.raw;n.bias=dt+LIVE.lat.offset();
   if(A){if(!n.el){const g=segs.find(x=>x.notes&&x.notes.includes(n));if(g)A.early(g)}}
   else if(!(n.el&&n.el.isConnected)){const g=segs.find(x=>x.notes&&x.notes.includes(n));if(g&&g!==laneSeg)buildLane(g)}   /* 다음 마디 첫 음을 박 줄이 바뀌기 전에(일찍) 쳐도 그 점이 바로 반응하게 */
-  if(A&&A.beat){{const q=live.filter(m=>m.T<=n.T).sort((a,b)=>b.T-a.T);let r=0;while(q[r+1]&&q[r].T-q[r+1].T<2.05*B)r++;stage.sfx(k==='perfect'?'pop':'pops',0,r)}A.trn.tap(ev.t)}else stage.sfx(k==='perfect'?'perfect':'hit');edge(k==='perfect'?1:.7);feel(n,k,quick);
+  if(A&&A.beat){{const q=live.filter(m=>m.T<=n.T).sort((a,b)=>b.T-a.T);let r=0;while(q[r+1]&&q[r].T-q[r+1].T<2.05*B)r++;stage.sfx(k==='perfect'?'pop':'pops',0,r);stage.sfx('crack',0,k==='perfect'?1:.5)}A.trn.tap(ev.t)}else stage.sfx(k==='perfect'?'perfect':'hit');edge(k==='perfect'?1:.7);feel(n,k,quick);
   if(!n.tut)setCombo(quick?0:combo+1)},{wave:false});   // 물결은 원어민 소리만(탭 자국을 물결에 안 그림)
 
  // ── 그림(귀에 들리는 시계를 읽기만 함) ──
