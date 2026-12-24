@@ -85,7 +85,7 @@ const fillC=(x,hits)=>{const c=x.c.slice();
 const BEDN='dkbeat.lab.live.rallyBed';
 try{const nv=performance.getEntriesByType('navigation')[0];if(nv&&/[?&]reset=/.test(nv.name))localStorage.removeItem(BEDN)}catch(e){}
 const bedTurn=key=>{let m={};try{m=JSON.parse(localStorage.getItem(BEDN))||{}}catch(e){}const n=+m[key]||0;m[key]=n+1;try{localStorage.setItem(BEDN,JSON.stringify(m))}catch(e){}return n%2?'drilltech':'drill'};
-const bedSrc=(D,g)=>g==='drill'||g==='drilltech'?'../drill/'+(D.files[g==='drill'?'basshouse':'techhouse']||D.files.basshouse).replace(/\.mp3$/,''):'../bed_s5/'+BED[g].f;
+const bedSrc=(D,g)=>g==='drill'||g==='drilltech'?'../drill/'+(BEDQ==='new'&&D.files.fun||D.files[g==='drill'?'basshouse':'techhouse']||D.files.basshouse).replace(/\.mp3$/,''):'../bed_s5/'+BED[g].f;
 // 12-22 「뒤에서부터 쌓기」 곡(사용자 「맨 뒤 말뭉치 연습하고 바로 그 앞 말뭉치랑 합쳐서 … 조금씩 합쳐서 완전한 문장」): 2권 2장 기본(?bc=0 예전 연습 곡 · ?ui=a|old 도 예전 곡)
 //  12-22 밤(사용자 「이 게임 형태를 탭핑하면서 연습하는 단계에 모두 적용」): bc_all 에 열쇠가 있는 모든 장 기본 · ?bed=old 대화 곡 · 3장 ?bed=s5b|s5btech 앞 판은 그대로 이김
 //  박 자료 = lab/drill/bc_all.json keys['<열쇠>_bc'](작곡 담당 make_bc.py) · 칸 = 듣기(L · 원어민 소리 · 보라) ↔ 말하기(S · 같은 길이 반주만 · 연두) · 칸마다 그 단계에 소리 나는 덩어리만(ck) · 탭 = L 은 hd · S 는 c
@@ -233,7 +233,7 @@ LIVE.reg('rally',{async run(stage,o){
  // 소리를 받는 동안의 탭도 바로 보이게(본 탭 받기는 곡 자료가 온 뒤에 걸림)
  const playEl=document.getElementById('play')||stage.win,early=()=>{flash.animate([{opacity:.6},{opacity:0}],{duration:160,easing:'ease-out'});paint('곧 시작해요')};
  playEl.addEventListener('pointerdown',early);
- let resync=()=>{},e,song,gNow='',D=null;try{if(ctx.state!=='running')await Promise.race([ctx.resume().catch(()=>{}),stage.wait(.5)]);const bcD=await bcKey(o.key);gNow=bcD?(BEDQ==='bass'||BEDQ==='s5b'?'drill':BEDQ==='tech'||BEDQ==='s5btech'?'drilltech':bcD.files.techhouse?'turn':'drill'):await bedOf(o.key);   /* bc 장르 = ?bed 규칙(없으면 판마다 번갈아) */if(gNow){uiAll();D=bcD||(await drillAll())[o.key];if(gNow==='turn')gNow=bedTurn(o.key);song=await stage.audio.load(bedSrc(D,gNow))}else{e=(await dat())[o.key];if(!e)throw new Error('곡 자료 없음: '+o.key);song=await stage.audio.load('../../'+e.src.replace(/\.mp3$/,''))}}catch(err){playEl.removeEventListener('pointerdown',early);if(stage.aborted)return;throw err}
+ let resync=()=>{},e,song,gNow='',D=null;try{if(ctx.state!=='running')await Promise.race([ctx.resume().catch(()=>{}),stage.wait(.5)]);const bcD=await bcKey(o.key);gNow=bcD?(BEDQ==='bass'||BEDQ==='s5b'||BEDQ==='new'?'drill':BEDQ==='tech'||BEDQ==='s5btech'?'drilltech':bcD.files.techhouse?'turn':'drill'):await bedOf(o.key);   /* bc 장르 = ?bed 규칙(없으면 판마다 번갈아) */if(gNow){uiAll();D=bcD||(await drillAll())[o.key];if(gNow==='turn')gNow=bedTurn(o.key);song=await stage.audio.load(bedSrc(D,gNow))}else{e=(await dat())[o.key];if(!e)throw new Error('곡 자료 없음: '+o.key);song=await stage.audio.load('../../'+e.src.replace(/\.mp3$/,''))}}catch(err){playEl.removeEventListener('pointerdown',early);if(stage.aborted)return;throw err}
  playEl.removeEventListener('pointerdown',early);paint(stS);
  if(stage.aborted)return;
  // 출력 지연을 여기서 한 번 다시 읽어 둠: 소리 장치를 막 만든 직후(홈 · 박 맞추기에서 돌아와 바로 들어온 판)에는 0 으로 읽혀서, 그대로 두면 모든 탭이 그만큼 「늦은 탭」이 되어 창 밖으로 나간다
