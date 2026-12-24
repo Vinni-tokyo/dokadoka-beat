@@ -21,14 +21,16 @@ const BQ=new URLSearchParams(location.search).get('beat'),beat=k=>BQ==='0'?false
 let KT={},KW={},HI={},EN={},FJ=30,TZ={J:30,spd:300};const use=k=>{const d=tn(k);if(d){KT=d.kt;KW=d.kw;HI=d.hi;EN=d.en;FJ=d.FJ;TZ={J:d.J,spd:d.spd}}},hiOf=c=>c.kind==='L'&&HI[c.i];
 const beats=(key,c)=>c.kind!=='L'||c.i<2?[]:c.ck.filter((k,i)=>hiOf(c)!==i).flatMap(k=>[k[1],...(KW[k[0]]||[]).filter(w=>w[0]!=null).map(w=>k[1]+w[0])]);
 // 글자 가운데 자리(px · 첫 글자 = 0): 낱말 첫 글자만 소리 자리(= 동전 바로 위) · 낱말 안은 붙여 씀(12-24 사용자 「니혼고는 니에 동전만 · 단어는 묶어 줘 · 음절을 다 잘라 놓을 필요 없어」)
-const spots=(txt,spd)=>{let a=0,x=0;return [...txt].map((c,i)=>{const w=(KW[txt]||[]).find(w=>w[1]===i);if(w){x=Math.max(x+(i-a)*FJ,KT[txt][i]*spd);a=i}return x+(i-a)*FJ})};
+const kt0=t=>Math.min(0,(KT[t]||[0])[0]);   /* 첫 글자가 박보다 앞서는 말(영어의 약한 첫소리)만 음수 · 일본어 곡은 늘 0 */
+const spots=(txt,spd)=>{const k0=kt0(txt);let a=0,x=0;return [...txt].map((c,i)=>{const w=(KW[txt]||[]).find(w=>w[1]===i);if(w){x=Math.max(x+(i-a)*FJ,(KT[txt][i]-k0)*spd);a=i}return x+(i-a)*FJ})};
 //  12-25(사용자 「점프가 너무 낮고 무거워 · 기차 앞에서만 높이 뛰는 것도 어색해」): 점프는 하나뿐 — 언제 눌러도 높이 JH 가 같음. 그래서 아래 기차를 낮게(HB) · 살고 깨짐은 높이가 아니라 박 판정으로만
 //  12-25 밤(사용자 「뛰어오르는 반응이 느려 · 여전히 무겁게 느껴져」 · 「기차 위에 장애물은 없애죠」): 오름 UT 초(전 0.22) · 꼭대기에서 떠 있다가 DT 초에 내려옴 · 떠 있을 때 · 깨진 동안 누른 톡에도 바로 뜀 · 굴뚝 · 신호등 없앰
 const JH=72,UT=.11,DT=.27,GD=2*JH/DT/DT;
 //  동전: 구름 앞머리 아래쪽에 반쯤 박힘 · 그 구문 첫소리에 공 바로 위에 옴 · 동전 밑 = 땅 위 BX(뛴 공의 머리 97 보다 아래) · 구름 왼쪽 끝 = 동전 가운데에서 CX 앞
 const BX=84,BW=34,CX=26,NT0=.02,JH2=172,GD2=1500,HX=183,CHG=8,ENV=40,ENT=.33;   /* 이중 점프: 꼭대기 172 · 높은 동전 밑 = 땅 위 186 · 에너지 한 칸 = 8초 · 적은 땅보다 1초 40px 더 빨리 기어옴 · 적이 공에 닿는 때 = 박 + 0.33초 */
 const BUG='<svg viewBox="0 0 36 28" width="36" height="28"><path class="f1" d="M8 22v5M20 22v5"/><path class="f2" d="M14 22v5M27 22v5"/><path d="M10 7 6 2M17 6l0-5" class="an"/><path d="M3 23C3 11 9 5 17 5s16 6 16 18z" fill="#35c4d0"/><circle cx="10" cy="14" r="4" fill="#fff"/><circle cx="19" cy="14" r="4" fill="#fff"/><circle cx="9" cy="15" r="2" fill="#111"/><circle cx="18" cy="15" r="2" fill="#111"/></svg>';   /* NT0: 동전 · 글자 가운데가 공 위에 오는 때 = 소리 + 0.02초 */
-const css=()=>{if(document.getElementById('tnCss'))return;const l=document.createElement('link');l.id='tnCss';l.rel='stylesheet';l.href='g_train.css?v=15';document.head.append(l)};
+const DIR=((document.currentScript||{}).src||'').replace(/[^/]*$/,'');   /* 다른 무대(영어) 폴더에서 불러도 이 파일 옆의 css */
+const css=()=>{if(document.getElementById('tnCss'))return;const l=document.createElement('link');l.id='tnCss';l.rel='stylesheet';l.href=DIR+'g_train.css?v=15';document.head.append(l)};
 // 칸마다 첫소리(칸 시작부터 초) · 듣는 칸은 같은 단계 말하기 칸의 값
 const sound=(D,cell,E)=>{const c=D.cells[cell],s=c.kind==='L'&&D.cells.find(x=>x.kind==='S'&&x.who===c.who&&x.stage===c.stage)||c;return c.ck.map((k,i)=>k[1]*E+((s.heads&&s.heads[i]||{}).err_ms||0)/1000)};
 const joined=(snd,i)=>i>0&&snd[i]-snd[i-1]<NEAR2;                // 앞 덩어리에 턱 없이 붙는 칸
@@ -37,8 +39,8 @@ const joined=(snd,i)=>i>0&&snd[i]-snd[i-1]<NEAR2;                // 앞 덩어�
 const size=(sets,J0)=>{const fit=(J,spd)=>sets.every(([ck,snd])=>{let x=0;return ck.every((c,i)=>{const j=!i||joined(snd,i),at=(snd[i]-snd[0])*spd,ok=j||x<=at;if(!j)x=at;x+=c.length*J+PAD+GAP;return ok})});
  for(const [spd,min] of [[240,28],[300,24]])for(let J=J0;J>=min;J--)if(fit(J,spd))return {J,spd};return {J:24,spd:300}};
 // 칸 자리(base = 칸 시작 자리): 첫 칸과 턱 있는 칸의 머리 = 제 첫소리 + LAG 에 공 오른쪽 끝에 닿음 · 앞 칸은 그 머리까지 늘여 이어 붙임 · 턱 없는 칸은 바로 뒤에
-const lay=(base,snd,ks,spd,bt)=>{if(bt)return snd.map((x,i)=>{const j=ks[i].firstChild,gs=[...j.querySelectorAll('.rdG')],p=spots(j.textContent,spd),full=CX+p[p.length-1]+TZ.J/2+14,room=i+1<snd.length?(snd[i+1]-x)*spd-4:1e9;
-  gs.forEach((e,n)=>{e.style.left=(CX+p[n]-TZ.J/2).toFixed(1)+'px'});j.style.width=Math.min(full,room).toFixed(1)+'px';j.classList.toggle('nr',full+18>room);return base+(x+NT0)*spd-CX});const LAG=bt?0:LAGN;const xs=[];ks.forEach(k=>{k.firstChild.style.minWidth=''});
+const lay=(base,snd,ks,spd,bt)=>{if(bt)return snd.map((x,i)=>{const j=ks[i].firstChild,gs=[...j.querySelectorAll('.rdG')],p=spots(j.textContent,spd),full=CX+p[p.length-1]+TZ.J/2+14,k0=kt0(j.textContent),room=i+1<snd.length?(snd[i+1]+kt0(ks[i+1].firstChild.textContent)-x-k0)*spd-4:1e9;
+  gs.forEach((e,n)=>{e.style.left=(CX+p[n]-TZ.J/2).toFixed(1)+'px'});j.style.width=Math.min(full,room).toFixed(1)+'px';j.classList.toggle('nr',full+18>room);return base+(x+k0+NT0)*spd-CX});const LAG=bt?0:LAGN;const xs=[];ks.forEach(k=>{k.firstChild.style.minWidth=''});
  ks.forEach((k,i)=>{const e=i?xs[i-1]+ks[i-1].getBoundingClientRect().width+GAP:-1e9,x=i&&joined(snd,i)?e:Math.max(e,base+(snd[i]+LAG)*spd+R);
   if(i&&x>e+.5)ks[i-1].firstChild.style.minWidth=(x-GAP-xs[i-1]).toFixed(1)+'px';xs.push(x)});return xs};
 // 공: v = {segs, inst, B(4분), ball, bb, bu, box, view, anc, H(), sparks, vib, out()} · tap(t) 톡 · hit(n) 그 톡이 맞은 음 · frame(now)
@@ -182,5 +184,5 @@ function make(v){
    const k=gone?'b':S.x.toFixed(1)+','+h.toFixed(1);if(k===last)return;last=k;ball.style.visibility=gone?'hidden':'visible';if(gone)return;
    ball.style.transform='translate('+S.x.toFixed(2)+'px,'+(-h).toFixed(2)+'px)';bu.style.transform='rotate('+(S.x/R*57.3%360).toFixed(1)+'deg)'}}}
 const TX={WHEN:'발판을 밟을 때',HOW:'공이 발판을 밟을 때 톡!<br>글자 기차를 뛰어넘어요',HOP:'발판에서 톡!',TIP:'공이 발판을 밟을 때 톡!',DEMO:'이렇게 뛰어넘어요'},TB={WHEN:'동전이 공 위에 올 때',HOW:'동전이 공 위에 오면 톡!<br>위쪽 구름은 치지 말고 같이 말해요<small>하트 5개 · 동전 2개를 놓치면 하트 1개가 사라져요</small>',HEART:'놓치거나 부딪히면 하트 반 칸 · 10번이면 끝',BACK:'5번 연달아! 하트 +1',OUT:'동전을 놓치거나 적에 부딪히면 하트 반 칸<br>5번 연달아 맞히면 하트 하나가 돌아와요',HOP:'동전이 공 위에 오면 톡',TIP:'동전이 공 위에 오면 톡',DEMO:''};
-LIVE.train={BUG,on,beat,beats,hiOf,use,get KT(){return KT},get TZ(){return TZ},LAGB,tx:k=>beat(k)?TB:TX,css,size,lay,sound,joined,make};
+LIVE.train={BUG,on,beat,beats,hiOf,use,get KT(){return KT},get TZ(){return TZ},LAGB,tx:k=>Object.assign({},beat(k)?TB:TX,LIVE.trainTx),css,size,lay,sound,joined,make};
 })();
