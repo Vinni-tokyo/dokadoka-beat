@@ -190,3 +190,6 @@ html[lang=ja] .ryHow li>span{text-wrap:balance}
 .kvJa{font-size:22px;font-weight:800;line-height:1.4}
 .koRv .koL{align-items:center}
 .kyWho.me{color:var(--me)}
+/* 12-25 세 언어 첫 홈으로 가는 「言語」 단추 · 홈 맨 위 줄 오른쪽 끝 · 본편 .hLang 과 같은 꼴 */
+.hLang{flex:none;height:48px;margin-right:-6px;padding:0 6px;display:flex;align-items:center;gap:5px;font-size:14px;font-weight:700;color:var(--sub);text-decoration:none}
+.hLang svg{width:18px;height:18px}
