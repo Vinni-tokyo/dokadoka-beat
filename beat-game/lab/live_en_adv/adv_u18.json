@@ -1,0 +1,642 @@
+{
+ "v": "2026-12-23",
+ "lang": "en",
+ "level": "adv",
+ "learners": [
+  "ko",
+  "ja"
+ ],
+ "key": "adv_u18",
+ "target": "R",
+ "title": {
+  "ko": "집들이",
+  "ja": "引っ越し祝いのパーティー"
+ },
+ "scene": {
+  "ko": "드디어 집들이 날. 집을 찾아 준 레아, 동료 샘, 아래층 마커스, 니나가 왔어요. 다들 이사 이야기를 궁금해해요. 나는 고생담을 짧게 들려주고, 고마움으로 이야기를 맺어요.",
+  "ja": "ついに引っ越し祝いの日。部屋を見つけてくれたレア、同僚のサム、下の階のマーカス、ニナが来てくれました。みんな引っ越しの話を聞きたがります。わたしは苦労話を手短に話し、お礼で話を締めくくります。"
+ },
+ "who": {
+  "pa": {
+   "ko": "샘(동료)",
+   "ja": "サム（同僚）"
+  },
+  "me": {
+   "ko": "나",
+   "ja": "わたし"
+  }
+ },
+ "day_spots": {
+  "1": 8,
+  "2": 7
+ },
+ "day_order": {
+  "1": [
+   "adv-18-01-s1",
+   "adv-18-01-s3",
+   "adv-18-02-s1",
+   "adv-18-02-s3",
+   "adv-18-01-s2",
+   "adv-18-01-s4",
+   "adv-18-02-s2",
+   "adv-18-02-s4"
+  ],
+  "2": [
+   "adv-18-03-s1",
+   "adv-18-03-s3",
+   "adv-18-04-s1",
+   "adv-18-04-s3",
+   "adv-18-03-s2",
+   "adv-18-03-s4",
+   "adv-18-04-s2",
+   "adv-18-04-s4"
+  ]
+ },
+ "rules": {
+  "order": "같은 문장(same_line) 자리는 연달아 내지 않음 · day_order 는 간격 ≥ 2 로 짠 추천 순서",
+  "screen": "빈칸 문제에서 같은 문장의 다른 자리는 글로 보이지 않게(…) · F 맥락(상대 말)은 소리로만 · 글은 답한 뒤에"
+ },
+ "pairs": [
+  {
+   "key": "adv-18-01",
+   "day": 1,
+   "pa": {
+    "text": "Wow, this place turned out great. You must've worked so hard.",
+    "ko": "와, 집이 정말 멋지게 됐네요. 엄청 애쓰셨겠어요.",
+    "ja": "わあ、すてきなお部屋になりましたね。ずいぶん頑張ったんでしょうね。",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "Wow, this place turned out great.",
+      "stress": "WOW this PLACE TURNED OUT GREAT",
+      "head": "WOW",
+      "pickup": 0,
+      "syl": 6,
+      "ko": "와, 집이 정말 멋지게 됐네요",
+      "ja": "わあ、すてきなお部屋になりましたね"
+     },
+     {
+      "t": "You must've worked so hard.",
+      "stress": "you MUST'VE WORKED so HARD",
+      "head": "MUST'VE",
+      "pickup": 1,
+      "syl": 5,
+      "ko": "엄청 애쓰셨겠어요",
+      "ja": "ずいぶん頑張ったんでしょうね"
+     }
+    ],
+    "who": {
+     "ko": "레아(중개인)",
+     "ja": "レア（仲介業者）"
+    }
+   },
+   "me": {
+    "text": "Thanks, Lea. It's a long story, but it all worked out.",
+    "ko": "고마워요, 레아. 얘기하자면 긴데, 결국 다 잘 풀렸어요.",
+    "ja": "ありがとう、レア。話せば長いんですけど、結局ぜんぶうまくいきました。",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "Thanks, Lea.",
+      "stress": "THANKS LE-a",
+      "head": "THANKS",
+      "pickup": 0,
+      "syl": 3,
+      "ko": "고마워요, 레아",
+      "ja": "ありがとう、レア"
+     },
+     {
+      "t": "It's a long story,",
+      "stress": "it's a LONG STO-ry",
+      "head": "LONG",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "얘기하자면 긴데",
+      "ja": "話せば長いんですけど"
+     },
+     {
+      "t": "but it all worked out.",
+      "stress": "but it ALL WORKED OUT",
+      "head": "ALL",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "결국 다 잘 풀렸어요",
+      "ja": "結局ぜんぶうまくいきました"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-18-01-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "turned out",
+     "opts": [
+      "turned out",
+      "is turning out",
+      "turns out"
+     ],
+     "note": {
+      "ko": "turned out great → /tɝnd aʊt ɡreɪt/: -ed 의 d 가 out 에 붙어 /tɝndaʊt/, out 의 t 는 g 앞에서 막혀요. 「(결과가) ~하게 되다」.\n한국어 화자는 -ed 의 d 를 흘려 turns 와 못 가려요 — turns 면 /tɝnz/ 로 /z/ 가, is turning 이면 place 뒤 /ɪz/ 와 끝 /ɪŋ/ 이 들려요.",
+      "ja": "turned out great → /tɝnd aʊt ɡreɪt/：-edのdがoutにつき/tɝndaʊt/、outのtはgの前で止まります。「（結果が）〜になる」。\n日本語話者は語ごとに母音を足しがち — turnsなら/tɝnz/の/z/、is turningならplaceの後の/ɪz/と最後の/ɪŋ/が聞こえます。"
+     },
+     "same_line": [
+      "adv-18-01-s2"
+     ]
+    },
+    {
+     "id": "adv-18-01-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "must've",
+     "opts": [
+      "must've",
+      "should've",
+      "might've"
+     ],
+     "note": {
+      "ko": "You must've worked → /jə mʌstəv wɝkt/: 've 는 /əv/ 로 아주 약해 must 뒤 작은 /ə/ 하나로 들려요. 「(틀림없이) ~했겠다」(지난 일 짐작).\n한국어 화자는 /əv/ 를 놓쳐 must(지금 의무)로 들어요 — 끝은 셋 다 /əv/ 이니 앞 모음으로 가려요: must 는 /ʌ/ 와 /st/, should 는 /ʃʊ/, might 는 /aɪ/ 와 굴린 t.",
+      "ja": "You must've worked → /jə mʌstəv wɝkt/：'veは/əv/ととても弱く、mustの後の小さな/ə/一つに聞こえます。「（きっと）〜したに違いない」（過去の推量）。\n日本語話者は/əv/を聞き落としてmust（今の義務）と取りがち — 最後はどれも/əv/なので頭の母音で聞き分けます：mustは/ʌ/と/st/、shouldは/ʃʊ/、mightは/aɪ/とはじくt。"
+     },
+     "same_line": [
+      "adv-18-01-s1"
+     ]
+    },
+    {
+     "id": "adv-18-01-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "It's a long story",
+     "opts": [
+      "It's a long story",
+      "It was a long story",
+      "It's a long road"
+     ],
+     "note": {
+      "ko": "It's a long story → /ɪʦə lɔŋ stɔri/: it's 의 s 가 a 에 붙어 /ɪʦə/, LONG 이 머리예요. 「얘기하자면 길어요」 — 이야기를 꺼내는 말머리.\n한국어 화자는 첫 it's 를 흘려요 — was 면 /ɪt wəzə/ 로 /w/ 가, road 면 끝이 /roʊd/ 예요.",
+      "ja": "It's a long story → /ɪʦə lɔŋ stɔri/：it'sのsがaにつき/ɪʦə/、頭はLONG。「話せば長いんだけど」— 話を切り出す前置き。\n日本語話者は頭のit'sを聞き流しがち — wasなら/ɪt wəzə/の/w/、roadなら最後が/roʊd/です。"
+     },
+     "same_line": [
+      "adv-18-01-s4"
+     ]
+    },
+    {
+     "id": "adv-18-01-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "but it all",
+     "opts": [
+      "but it all",
+      "but they all",
+      "but it also"
+     ],
+     "note": {
+      "ko": "but it all worked out → /bʌɾɪɾɔl wɝkt aʊt/: but 과 it 의 t 가 둘 다 굴러 이어져요. 「(결국) 다 잘 풀렸다」 — 이야기를 맺는 말.\n한국어 화자는 but it 을 끊어 all 을 놓쳐요 — they 면 /ðeɪ/ 로 /ð/ 가, also 면 all 뒤 /soʊ/ 가 하나 더 들려요.",
+      "ja": "but it all worked out → /bʌɾɪɾɔl wɝkt aʊt/：butとitのtがどちらもはじいてつながります。「（結局）ぜんぶうまくいった」— 話を締める一言。\n日本語話者はbut itで区切ってallを聞き落としがち — theyなら/ðeɪ/の/ð/、alsoならallの後に/soʊ/が一つ多く聞こえます。"
+     },
+     "same_line": [
+      "adv-18-01-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-18-02",
+   "day": 1,
+   "pa": {
+    "text": "Wait, what happened to all those moving boxes?",
+    "ko": "잠깐, 그 이삿짐 상자들은 다 어떻게 됐어요?",
+    "ja": "ちょっと待って、あの段ボールの山はどうなったの？",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "Wait, what happened",
+      "stress": "WAIT what HAP-pened",
+      "head": "WAIT",
+      "pickup": 0,
+      "syl": 4,
+      "ko": "잠깐, 어떻게 됐어요?",
+      "ja": "ちょっと待って、どうなったの？"
+     },
+     {
+      "t": "to all those moving boxes?",
+      "stress": "to ALL those MOV-ing BOX-es",
+      "head": "ALL",
+      "pickup": 1,
+      "syl": 7,
+      "ko": "그 이삿짐 상자들은 다",
+      "ja": "あの段ボールの山は"
+     }
+    ],
+    "who": {
+     "ko": "샘(동료)",
+     "ja": "サム（同僚）"
+    }
+   },
+   "me": {
+    "text": "Long story short, I ended up keeping half of them.",
+    "ko": "한마디로, 결국 반은 남겨 두게 됐어요.",
+    "ja": "要するに、結局半分は取っておくことになって。",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "Long story short,",
+      "stress": "LONG STO-ry SHORT",
+      "head": "LONG",
+      "pickup": 0,
+      "syl": 4,
+      "ko": "한마디로",
+      "ja": "要するに"
+     },
+     {
+      "t": "I ended up keeping half of them.",
+      "stress": "I END-ed up KEEP-ing HALF of them",
+      "head": "END",
+      "pickup": 1,
+      "syl": 9,
+      "ko": "결국 반은 남겨 두게 됐어요",
+      "ja": "結局半分は取っておくことになって"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-18-02-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "what happened to",
+     "opts": [
+      "what happened to",
+      "what's happening to",
+      "what happens to"
+     ],
+     "note": {
+      "ko": "what happened to → /wʌt hæpənd tə/: what 의 t 는 h 앞에서 막히고, -ed 의 d 는 to 의 t 에 먹혀 /hæpən tə/ 로 들려요.\n한국어 화자는 -ed 를 못 들어 시제를 놓쳐요 — what's happening 이면 /s/ 와 끝 /ɪŋ/ 이, happens 면 끝 /z/ 가 to 앞에 남아요.",
+      "ja": "what happened to → /wʌt hæpənd tə/：whatのtはhの前で止まり、-edのdはtoのtに飲まれて/hæpən tə/に聞こえます。\n日本語話者は-edを聞き取れず時制を落としがち — what's happeningなら/s/と最後の/ɪŋ/、happensなら最後の/z/がtoの前に残ります。"
+     },
+     "same_line": [
+      "adv-18-02-s2"
+     ]
+    },
+    {
+     "id": "adv-18-02-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "all those",
+     "opts": [
+      "all those",
+      "all these",
+      "all your"
+     ],
+     "note": {
+      "ko": "all those moving boxes → /ɔl ðoʊz muːvɪŋ/: those 의 z 가 m 앞에서 약해지고 ALL 이 세요. those = 「(지난번 그) 상자들」.\n한국어 화자는 these 와 those 를 같은 「그것들」로 흘려요 — those 는 /oʊ/(오우), these 는 /iː/(이), your 는 /jɚ/ 로 th 가 없어요.",
+      "ja": "all those moving boxes → /ɔl ðoʊz muːvɪŋ/：thoseのzはmの前で弱まり、ALLが強い。those＝「（あのときの）箱」。\n日本語話者はtheseとthoseを同じ「それら」と聞き流しがち — thoseは/oʊ/、theseは/iː/、yourは/jɚ/でthがありません。"
+     },
+     "same_line": [
+      "adv-18-02-s1"
+     ]
+    },
+    {
+     "id": "adv-18-02-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "ended up",
+     "opts": [
+      "ended up",
+      "end up",
+      "wound up"
+     ],
+     "spiral_of": "adv_u01:end up",
+     "note": {
+      "ko": "I ended up keeping → /aɪ ɛndɪdʌp kiːpɪŋ/: 1-1 첫 대답의 꼴이에요. -ed 의 /ɪd/ 가 up 에 붙어 흘러요.\n한국어 화자는 약한 -ed 를 흘려 시제를 놓쳐요 — END 다음 짧은 /ɪd/ 하나가 있으면 ended 예요. wound 는 /waʊnd/ 로 첫 /w/ 가 들려요.",
+      "ja": "I ended up keeping → /aɪ ɛndɪdʌp kiːpɪŋ/：1-1の最初の返事の形です。-edの/ɪd/がupについて一続きに流れます。\n日本語話者は全部に母音を立てがち — ENDの後に短い/ɪd/が一つあればended。woundは/waʊnd/で頭の/w/が聞こえます。"
+     },
+     "same_line": [
+      "adv-18-02-s4"
+     ]
+    },
+    {
+     "id": "adv-18-02-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "half of them",
+     "opts": [
+      "half of them",
+      "half of those",
+      "half of it"
+     ],
+     "note": {
+      "ko": "half of them → /hæf əvəm/: of 는 /əv/, them 은 th 가 빠져 /əm/.\n한국어 화자는 them 의 th 를 찾다 놓쳐요 — those 면 /ðoʊz/ 로 th 와 /z/ 가 남고, it 이면 /ɪt/ 로 끝이 t 예요.",
+      "ja": "half of them → /hæf əvəm/：ofは/əv/、themはthが落ちて/əm/。\n日本語話者はthemのthを探して聞き逃しがち — thoseなら/ðoʊz/でthと/z/が残り、itなら/ɪt/で最後がtです。"
+     },
+     "same_line": [
+      "adv-18-02-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-18-03",
+   "day": 2,
+   "pa": {
+    "text": "Hey, I made it! Sorry, I must've lost track of time.",
+    "ko": "안녕, 나 왔어요! 미안해요, 시간 가는 줄 몰랐나 봐요.",
+    "ja": "やあ、来たよ！ ごめん、時間を忘れてたみたい。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Hey, I made it!",
+      "stress": "hey I MADE it",
+      "head": "MADE",
+      "pickup": 2,
+      "syl": 4,
+      "ko": "안녕, 나 왔어요!",
+      "ja": "やあ、来たよ！"
+     },
+     {
+      "t": "Sorry, I must've lost track of time.",
+      "stress": "SOR-ry I MUST'VE LOST TRACK of TIME",
+      "head": "SOR",
+      "pickup": 0,
+      "syl": 8,
+      "ko": "미안해요, 시간 가는 줄 몰랐나 봐요",
+      "ja": "ごめん、時間を忘れてたみたい"
+     }
+    ],
+    "who": {
+     "ko": "마커스(아래층 이웃)",
+     "ja": "マーカス（下の階の住人）"
+    }
+   },
+   "me": {
+    "text": "No worries, Marcus. Make yourself at home. There's food in the kitchen.",
+    "ko": "괜찮아요, 마커스. 편하게 있어요. 부엌에 먹을 거 있어요.",
+    "ja": "大丈夫、マーカス。くつろいでね。キッチンに食べ物あるよ。",
+    "syl": 16,
+    "chunks": [
+     {
+      "t": "No worries, Marcus.",
+      "stress": "no WOR-ries MAR-cus",
+      "head": "WOR",
+      "pickup": 1,
+      "syl": 5,
+      "ko": "괜찮아요, 마커스",
+      "ja": "大丈夫、マーカス"
+     },
+     {
+      "t": "Make yourself at home.",
+      "stress": "MAKE your-SELF at HOME",
+      "head": "MAKE",
+      "pickup": 0,
+      "syl": 5,
+      "ko": "편하게 있어요",
+      "ja": "くつろいでね"
+     },
+     {
+      "t": "There's food in the kitchen.",
+      "stress": "there's FOOD in the KITCH-en",
+      "head": "FOOD",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "부엌에 먹을 거 있어요",
+      "ja": "キッチンに食べ物あるよ"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-18-03-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "I made it",
+     "opts": [
+      "I made it",
+      "we made it",
+      "you made it"
+     ],
+     "spiral_of": "adv_u17:make it",
+     "note": {
+      "ko": "I made it! → /aɪ meɪdɪt/: made 의 d 가 it 에 붙어 /meɪdɪt/. 1-7 의 make it 을 도착한 사람이 써요 — 「나 왔어!」.\n한국어 화자는 첫 주어를 흘려요 — we 면 /wi/, you 면 /jə/ 로 시작하고, I 는 /aɪ/ 로 길어요.",
+      "ja": "I made it! → /aɪ meɪdɪt/：madeのdがitにつき/meɪdɪt/。1-7のmake itを着いた本人が使います — 「来たよ！」。\n日本語話者は頭の主語を聞き流しがち — weなら/wi/、youなら/jə/で始まり、Iは/aɪ/と長い。"
+     },
+     "same_line": [
+      "adv-18-03-s2"
+     ]
+    },
+    {
+     "id": "adv-18-03-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "I must've",
+     "opts": [
+      "I must've",
+      "I might've",
+      "I would've"
+     ],
+     "note": {
+      "ko": "I must've lost track → /aɪ mʌstəv lɔst træk/: must've 의 /əv/ 는 l 앞에서 아주 작아요. lost track of time = 「시간 가는 줄 몰랐다」.\n한국어 화자는 must've · might've · would've 의 앞 모음을 못 가려요 — must 는 /ʌ/ 와 /st/, might 는 /aɪ/ 와 굴린 t, would 는 /ʊ/ 와 /d/ 예요.",
+      "ja": "I must've lost track → /aɪ mʌstəv lɔst træk/：must'veの/əv/はlの前でとても小さい。lost track of time＝「時間を忘れていた」。\n日本語話者はmust've・might've・would'veの頭の母音を聞き分けにくい — mustは/ʌ/と/st/、mightは/aɪ/とはじくt、wouldは/ʊ/と/d/です。"
+     },
+     "same_line": [
+      "adv-18-03-s1"
+     ]
+    },
+    {
+     "id": "adv-18-03-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "There's food",
+     "opts": [
+      "There's food",
+      "There'll be food",
+      "We've got food"
+     ],
+     "note": {
+      "ko": "There's food → /ðɛrz fuːd/: there's 의 z 가 f 앞에서 /s/ 처럼 약해지고 FOOD 가 머리예요.\n한국어 화자는 there 를 길게 기다려 's 를 놓쳐요 — there'll be 면 /l/ 과 /b/ 가, we've got 이면 /wiv ɡɑt/ 으로 th 가 없어요.",
+      "ja": "There's food → /ðɛrz fuːd/：there'sのzがfの前で/s/のように弱まり、頭はFOOD。\n日本語話者はthereを長く待って'sを聞き落としがち — there'll beなら/l/と/b/、we've gotなら/wiv ɡɑt/でthがありません。"
+     },
+     "same_line": [
+      "adv-18-03-s4"
+     ]
+    },
+    {
+     "id": "adv-18-03-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "Make yourself at home",
+     "opts": [
+      "Make yourself at home",
+      "Make yourself home",
+      "Relax yourself"
+     ],
+     "note": {
+      "ko": "Make yourself at home → /meɪk jɚsɛlf ət hoʊm/: 「편하게 있어요(내 집처럼)」 — 손님 맞을 때 고정 표현. at 이 빠지면 안 돼요.\n한국어 「집처럼 있어」를 옮기면 at 이 빠진 Make yourself home 이 나와요 — 고정 표현이라 at 이 꼭 들어가요(Relax yourself 도 안 써요).",
+      "ja": "Make yourself at home → /meɪk jɚsɛlf ət hoʊm/：「くつろいでね（自分の家のように）」— お客を迎える決まり文句。atは落とせません。\n日本語の「リラックスして」からRelax yourselfにしがち — relaxは再帰形にしません（Just relaxなら言えます）。迎えの一言はMake yourself at home。"
+     },
+     "same_line": [
+      "adv-18-03-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-18-04",
+   "day": 2,
+   "pa": {
+    "text": "I'm so glad it all worked out. So, what are you up to next?",
+    "ko": "다 잘 풀려서 정말 다행이야. 그래서, 다음엔 뭐 할 거야?",
+    "ja": "ぜんぶうまくいって本当によかった。で、次は何するの？",
+    "syl": 14,
+    "chunks": [
+     {
+      "t": "I'm so glad it all worked out.",
+      "stress": "I'm SO GLAD it ALL WORKED OUT",
+      "head": "SO",
+      "pickup": 1,
+      "syl": 7,
+      "ko": "다 잘 풀려서 정말 다행이야",
+      "ja": "ぜんぶうまくいって本当によかった"
+     },
+     {
+      "t": "So, what are you up to next?",
+      "stress": "so WHAT are you UP to NEXT",
+      "head": "WHAT",
+      "pickup": 1,
+      "syl": 7,
+      "ko": "그래서, 다음엔 뭐 할 거야?",
+      "ja": "で、次は何するの？"
+     }
+    ],
+    "who": {
+     "ko": "니나(샘의 친구)",
+     "ja": "ニナ（サムの友だち）"
+    }
+   },
+   "me": {
+    "text": "Honestly? More of this. You guys made this city feel like home.",
+    "ko": "솔직히? 이런 거 더 많이. 너희 덕분에 이 도시가 집처럼 느껴져.",
+    "ja": "正直？ こういうのをもっと。みんなのおかげで、この街がわが家みたいに思えるよ。",
+    "syl": 15,
+    "chunks": [
+     {
+      "t": "Honestly? More of this.",
+      "stress": "HON-est-ly MORE of THIS",
+      "head": "HON",
+      "pickup": 0,
+      "syl": 6,
+      "ko": "솔직히? 이런 거 더 많이",
+      "ja": "正直？こういうのをもっと"
+     },
+     {
+      "t": "You guys made this city",
+      "stress": "you GUYS MADE this CIT-y",
+      "head": "GUYS",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "너희 덕분에 이 도시가",
+      "ja": "みんなのおかげでこの街が"
+     },
+     {
+      "t": "feel like home.",
+      "stress": "FEEL like HOME",
+      "head": "FEEL",
+      "pickup": 0,
+      "syl": 3,
+      "ko": "집처럼 느껴져",
+      "ja": "わが家みたいに思える"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-18-04-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "it all",
+     "opts": [
+      "it all",
+      "we all",
+      "they all"
+     ],
+     "note": {
+      "ko": "glad it all worked out → /ɡlæd ɪɾɔl wɝkt aʊt/: glad 의 d 가 it 에 붙고, it 의 t 가 굴러 all 과 이어져요. 1일째 내가 맺은 말을 니나가 받아 줘요.\n한국어 화자는 it 을 놓쳐 all 만 들어요 — we 면 /wiɔl/ 로 /w/ 가, they 면 /ðeɪɔl/ 로 /ð/ 와 /eɪ/ 가 들려요.",
+      "ja": "glad it all worked out → /ɡlæd ɪɾɔl wɝkt aʊt/：gladのdがitにつき、itのtがはじいてallとつながります。1日目にわたしが締めた言葉をニナが受けてくれます。\n日本語話者はitを聞き落としてallだけ聞きがち — weなら/wiɔl/の/w/、theyなら/ðeɪɔl/の/ð/と/eɪ/が聞こえます。"
+     },
+     "same_line": [
+      "adv-18-04-s2"
+     ]
+    },
+    {
+     "id": "adv-18-04-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "what are you",
+     "opts": [
+      "what are you",
+      "what are we",
+      "what are they"
+     ],
+     "note": {
+      "ko": "what are you up to → /wʌɾɚjə ʌp tə/: /wʌɾɚjə/ 가 한 덩어리, you 는 /jə/ 로 up 에 이어져요. 「(앞으로) 뭐 할 거야 · 요즘 뭐 해」.\n한국어 화자는 are you 를 따로 기다려요 — we 면 /wi/ 로 /w/ 가, they 면 /ðeɪ/ 로 /ð/ 가 들려요.",
+      "ja": "what are you up to → /wʌɾɚjə ʌp tə/：/wʌɾɚjə/が一かたまり、youは/jə/でupにつながります。「（これから）何するの・最近どう」。\n日本語話者はare youを別々に待ちがち — weなら/wi/の/w/、theyなら/ðeɪ/の/ð/が聞こえます。"
+     },
+     "same_line": [
+      "adv-18-04-s1"
+     ]
+    },
+    {
+     "id": "adv-18-04-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "More of this",
+     "opts": [
+      "More of this",
+      "More of that",
+      "Most of this"
+     ],
+     "note": {
+      "ko": "More of this → /mɔr əv ðɪs/: of 는 /əv/ 로 more 에 붙고 THIS 가 세요. 「(다른 것 말고) 이런 거 더」 — 지금 이 자리를 가리켜요.\n한국어 화자는 this 와 that 을 뜻으로만 골라요 — this 는 /ɪ/ 와 끝 /s/, that 은 /æ/ 와 끝 /t/, most 는 /moʊst/ 로 끝 /st/ 가 들려요.",
+      "ja": "More of this → /mɔr əv ðɪs/：ofは/əv/でmoreにつき、THISが強い。「（ほかでもなく）こういうのをもっと」— 今この場を指します。\n日本語話者はthisとthatを意味だけで選びがち — thisは/ɪ/と最後の/s/、thatは/æ/と最後の/t/、mostは/moʊst/で最後の/st/が聞こえます。"
+     },
+     "same_line": [
+      "adv-18-04-s4"
+     ]
+    },
+    {
+     "id": "adv-18-04-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "You guys made",
+     "opts": [
+      "You guys made",
+      "You all made",
+      "You guys helped make"
+     ],
+     "note": {
+      "ko": "You guys made this → /jə ɡaɪz meɪd ðɪs/: made 의 d 가 th 앞에서 막히기만 해요. 「너희가 ~하게 해 줬어」.\n한국어 화자는 끝 d 를 못 들어 make 와 헷갈려요 — you all 이면 /juɔl/ 로 guys 가 없고, helped make 면 /hɛlpt/ 가 하나 더 들려요.",
+      "ja": "You guys made this → /jə ɡaɪz meɪd ðɪs/：madeのdはthの前で止めるだけ。「みんなが〜にしてくれた」。\n日本語話者は最後のdを聞き取れずmakeと混同しがち — you allなら/juɔl/でguysがなく、helped makeなら/hɛlpt/が一つ多く聞こえます。"
+     },
+     "same_line": [
+      "adv-18-04-s3"
+     ]
+    }
+   ]
+  }
+ ]
+}

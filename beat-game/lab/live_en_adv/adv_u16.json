@@ -1,0 +1,599 @@
+{
+ "v": "2026-12-23",
+ "lang": "en",
+ "level": "adv",
+ "learners": [
+  "ko",
+  "ja"
+ ],
+ "key": "adv_u16",
+ "target": "R",
+ "title": {
+  "ko": "몸살 · 진료 예약 바꾸기",
+  "ja": "体調不良・診察の予約変更"
+ },
+ "scene": {
+  "ko": "이삿짐을 풀고 나니 몸살이 났어요. 동네 병원에 전화해 예약을 바꿔요. 접수 직원이 빠르게 불러 주는 날짜와 시각을 잘 들어야 해요.",
+  "ja": "荷ほどきが終わったら、体調を崩しました。近所のクリニックに電話して予約を変えます。受付の人が早口で言う日にちと時刻をしっかり聞き取らないといけません。"
+ },
+ "who": {
+  "pa": {
+   "ko": "접수 직원",
+   "ja": "受付スタッフ"
+  },
+  "me": {
+   "ko": "나",
+   "ja": "わたし"
+  }
+ },
+ "day_spots": {
+  "1": 7,
+  "2": 7
+ },
+ "day_order": {
+  "1": [
+   "adv-16-01-s2",
+   "adv-16-02-s1",
+   "adv-16-02-s3",
+   "adv-16-01-s1",
+   "adv-16-01-s3",
+   "adv-16-02-s2",
+   "adv-16-02-s4"
+  ],
+  "2": [
+   "adv-16-03-s1",
+   "adv-16-04-s1",
+   "adv-16-04-s3",
+   "adv-16-03-s2",
+   "adv-16-03-s3",
+   "adv-16-04-s2",
+   "adv-16-04-s4"
+  ]
+ },
+ "rules": {
+  "order": "같은 문장(same_line) 자리는 연달아 내지 않음 · day_order 는 간격 ≥ 2 로 짠 추천 순서",
+  "screen": "빈칸 문제에서 같은 문장의 다른 자리는 글로 보이지 않게(…) · F 맥락(상대 말)은 소리로만 · 글은 답한 뒤에"
+ },
+ "pairs": [
+  {
+   "key": "adv-16-01",
+   "day": 1,
+   "pa": {
+    "text": "Good morning, Eastlake Clinic. How can I help you?",
+    "ko": "안녕하세요, 이스트레이크 병원입니다. 무엇을 도와드릴까요?",
+    "ja": "おはようございます、イーストレイク・クリニックです。どうなさいましたか。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Good morning, Eastlake Clinic.",
+      "stress": "good MORN-ing EAST-lake CLIN-ic",
+      "head": "MORN",
+      "pickup": 1,
+      "syl": 7,
+      "ko": "안녕하세요, 이스트레이크 병원입니다",
+      "ja": "おはようございます、イーストレイク・クリニックです"
+     },
+     {
+      "t": "How can I help you?",
+      "stress": "HOW can I HELP you",
+      "head": "HOW",
+      "pickup": 0,
+      "syl": 5,
+      "ko": "무엇을 도와드릴까요?",
+      "ja": "どうなさいましたか"
+     }
+    ],
+    "who": {
+     "ko": "접수 직원",
+     "ja": "受付スタッフ"
+    }
+   },
+   "me": {
+    "text": "Hi. I've been feeling awful, so I need to move my appointment.",
+    "ko": "안녕하세요. 몸이 계속 안 좋아서 예약을 옮겨야 해요.",
+    "ja": "もしもし。ずっと具合が悪くて、予約を変えないといけないんです。",
+    "syl": 16,
+    "chunks": [
+     {
+      "t": "Hi. I've been feeling awful,",
+      "stress": "HI I've been FEEL-ing AW-ful",
+      "head": "HI",
+      "pickup": 0,
+      "syl": 7,
+      "ko": "안녕하세요. 몸이 계속 안 좋아서",
+      "ja": "もしもし。ずっと具合が悪くて"
+     },
+     {
+      "t": "so I need to move",
+      "stress": "so I NEED to MOVE",
+      "head": "NEED",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "옮겨야 해요",
+      "ja": "変えないといけないんです"
+     },
+     {
+      "t": "my appointment.",
+      "stress": "my ap-POINT-ment",
+      "head": "POINT",
+      "pickup": 2,
+      "syl": 4,
+      "ko": "예약을",
+      "ja": "予約を"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-16-01-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "How can I",
+     "opts": [
+      "How can I",
+      "How may I",
+      "What can I do to"
+     ],
+     "note": {
+      "ko": "How can I help → /haʊ kən aɪ hɛlp/: can 은 /kən/ 으로 아주 약하고, HOW 와 HELP 만 세요.\n한국어 화자는 can 을 또렷하게 기다려 놓쳐요 — may 는 /meɪ/ 로 /m/ 이, what can I do to 는 첫 /wʌt/ 과 /du tə/ 가 더 들려요.",
+      "ja": "How can I help → /haʊ kən aɪ hɛlp/：canは/kən/ととても弱く、強いのはHOWとHELPだけ。\n日本語話者はcanをはっきり待って聞き逃しがち — mayは/meɪ/の/m/、what can I do toは頭の/wʌt/と/du tə/が多く聞こえます。"
+     },
+     "same_line": []
+    },
+    {
+     "id": "adv-16-01-s2",
+     "side": "me",
+     "kind": "R",
+     "at": "I've been",
+     "opts": [
+      "I've been",
+      "I'm",
+      "I was"
+     ],
+     "note": {
+      "ko": "I've been feeling → /aɪv bɪn fiːlɪŋ/: 've 는 b 앞에서 /v/ 하나로 아주 짧고 been 은 /bɪn/ 으로 작아요. 「(요즘) 계속 ~해 왔다」.\n한국어 화자는 've 를 못 들어 I been 처럼 받아들여요 — been 의 /b/ 가 들리면 I've been, 없이 바로 feel 이면 I'm(/aɪm/) 이에요. I was 는 /wəz/ 가 들려요.",
+      "ja": "I've been feeling → /aɪv bɪn fiːlɪŋ/：'veはbの前で/v/一つととても短く、beenは/bɪn/と小さい。「（最近）ずっと〜している」。\n日本語話者は've beenを全部待ちがち — beenの/b/が聞こえればI've been、なしでfeelならI'm（/aɪm/）。I wasなら/wəz/が聞こえます。"
+     },
+     "same_line": [
+      "adv-16-01-s3"
+     ]
+    },
+    {
+     "id": "adv-16-01-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "need to",
+     "opts": [
+      "need to",
+      "want to",
+      "have to"
+     ],
+     "note": {
+      "ko": "need to move → /niːtə muːv/: need 의 d 와 to 의 t 가 하나로 이어져 /niːtə/ 예요.\n한국어 화자는 need 의 d 를 따로 기다려요 — want to 는 /wɑnə/ 로 t 가 없고, have to 는 /hæftə/ 로 /f/ 가 들려요.",
+      "ja": "need to move → /niːtə muːv/：needのdとtoのtが一つにつながり/niːtə/。\n日本語話者はneedのdを別に待ちがち — want toは/wɑnə/でtがなく、have toは/hæftə/で/f/が聞こえます。"
+     },
+     "same_line": [
+      "adv-16-01-s2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-16-02",
+   "day": 1,
+   "pa": {
+    "text": "Sorry to hear that. Can you come in Thursday at two-fifteen?",
+    "ko": "저런, 안됐네요. 목요일 두 시 십오 분에 오실 수 있어요?",
+    "ja": "それはおつらいですね。木曜の2時15分にお越しいただけますか。",
+    "syl": 15,
+    "chunks": [
+     {
+      "t": "Sorry to hear that.",
+      "stress": "SOR-ry to HEAR that",
+      "head": "SOR",
+      "pickup": 0,
+      "syl": 5,
+      "ko": "저런, 안됐네요",
+      "ja": "それはおつらいですね"
+     },
+     {
+      "t": "Can you come in Thursday at two-fifteen?",
+      "stress": "can you COME IN THURS-day at TWO fif-TEEN",
+      "head": "COME",
+      "pickup": 2,
+      "syl": 10,
+      "ko": "목요일 두 시 십오 분에 오실 수 있어요?",
+      "ja": "木曜の2時15分にお越しいただけますか"
+     }
+    ],
+    "who": {
+     "ko": "접수 직원",
+     "ja": "受付スタッフ"
+    }
+   },
+   "me": {
+    "text": "Thursday's tough. I was wondering if you had anything Friday.",
+    "ko": "목요일은 좀 어려워요. 혹시 금요일에 빈 시간 있을까요?",
+    "ja": "木曜はちょっと厳しくて。金曜に空きはないかなと思って。",
+    "syl": 16,
+    "chunks": [
+     {
+      "t": "Thursday's tough.",
+      "stress": "THURS-day's TOUGH",
+      "head": "THURS",
+      "pickup": 0,
+      "syl": 3,
+      "ko": "목요일은 좀 어려워요",
+      "ja": "木曜はちょっと厳しくて"
+     },
+     {
+      "t": "I was wondering if",
+      "stress": "I was WON-der-ing if",
+      "head": "WON",
+      "pickup": 2,
+      "syl": 6,
+      "ko": "혹시 ~있을까 해서요",
+      "ja": "〜ないかなと思って"
+     },
+     {
+      "t": "you had anything Friday.",
+      "stress": "you HAD AN-y-thing FRI-day",
+      "head": "HAD",
+      "pickup": 1,
+      "syl": 7,
+      "ko": "금요일에 빈 시간이",
+      "ja": "金曜に空きが"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-16-02-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "Can you",
+     "opts": [
+      "Can you",
+      "Could you",
+      "Can't you"
+     ],
+     "note": {
+      "ko": "Can you come in → /kənjə kʌm ɪn/: 묻는 말 첫 can 은 /kən/ 으로 아주 약하고 you 도 /jə/ 예요. COME 이 머리예요.\n한국어 화자는 can 을 세게 기다리다 can't 와 헷갈려요 — 약한 /kən/ 이면 can, 모음이 /æ/ 로 길고 /ʧ/ 가 붙으면 can't you(/kænʧə/), could 는 /kʊdʒə/ 예요.",
+      "ja": "Can you come in → /kənjə kʌm ɪn/：疑問文頭のcanは/kən/ととても弱く、youも/jə/。頭はCOME。\n日本語話者はcanを強く待ってcan'tと混同しがち — 弱い/kən/ならcan、母音が/æ/で長く/ʧ/がつけばcan't you（/kænʧə/）、couldは/kʊdʒə/です。"
+     },
+     "same_line": [
+      "adv-16-02-s2"
+     ]
+    },
+    {
+     "id": "adv-16-02-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "two-fifteen",
+     "opts": [
+      "two-fifteen",
+      "two-fifty",
+      "two-forty-five"
+     ],
+     "note": {
+      "ko": "two-fifteen → /tuː fɪfˈtiːn/: 15 는 끝 TEEN 에 힘이 가고 /n/ 으로 끝나요. 50 이면 앞 FIF 에 힘이 가고 끝이 /ti/(굴리면 /ɾi/) 예요.\n한국어 화자는 숫자를 글자로만 떠올려 teen 과 ty 를 못 가려요 — 끝이 길고 /n/ 이면 teen, 짧고 /i/ 면 ty 예요.",
+      "ja": "two-fifteen → /tuː fɪfˈtiːn/：15は最後のTEENに力が入り/n/で終わります。50なら頭のFIFに力が入り、最後は/ti/（はじけば/ɾi/）。\n日本語話者は数字を文字で思い浮かべてteenとtyを聞き分けられません — 最後が長く/n/ならteen、短く/i/ならtyです。"
+     },
+     "same_line": [
+      "adv-16-02-s1"
+     ]
+    },
+    {
+     "id": "adv-16-02-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "Thursday's tough",
+     "opts": [
+      "Thursday's tough",
+      "Thursday was tough",
+      "Thursday's out"
+     ],
+     "note": {
+      "ko": "Thursday's tough → /θɝzdeɪz tʌf/: 's(is) 는 /z/ 하나로 Thursday 끝에 붙어요. 「(그날은) 좀 어려워요」 — 거절을 짧고 부드럽게.\n한국어 화자는 's 를 소유로 들어요 — was 면 /wəz/ 가 하나 더 들리고, out 이면 /aʊt/ 로 끝이 t 예요.",
+      "ja": "Thursday's tough → /θɝzdeɪz tʌf/：'s（is）は/z/一つでThursdayの最後につきます。「（その日は）ちょっと厳しい」— 断りを短くやわらかく。\n日本語話者は'sを所有と取りがち — wasなら/wəz/が一つ多く、outなら/aʊt/で最後がtです。"
+     },
+     "same_line": [
+      "adv-16-02-s4"
+     ]
+    },
+    {
+     "id": "adv-16-02-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "I was wondering if",
+     "opts": [
+      "I was wondering if",
+      "I was hoping",
+      "I wonder if"
+     ],
+     "spiral_of": "adv_u15:I was wondering if",
+     "note": {
+      "ko": "I was wondering if you had → /aɪ wəz wʌndrɪŋ ɪf jə hæd/: 1-5 의 부탁 꼴 — 과거꼴이지만 지금 묻는 말이고, 그래서 뒤도 had 로 맞춰요.\n한국어 화자는 was 를 듣고 「예전 일」로 받아들여요 — I was hoping 이면 /hoʊpɪŋ/ 으로 /h/ 와 /p/ 가, I wonder 면 was 가 없어요.",
+      "ja": "I was wondering if you had → /aɪ wəz wʌndrɪŋ ɪf jə hæd/：1-5の頼み方 — 過去形でも今の問い合わせで、だから後ろもhadにそろえます。\n日本語話者はwasを「昔のこと」と取りがち — I was hopingなら/hoʊpɪŋ/の/h/と/p/、I wonderならwasがありません。"
+     },
+     "same_line": [
+      "adv-16-02-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-16-03",
+   "day": 2,
+   "pa": {
+    "text": "I can do eight-fifty, or nine-thirty if that works better.",
+    "ko": "여덟 시 오십 분이 되고요, 더 편하시면 아홉 시 반도 돼요.",
+    "ja": "8時50分か、ご都合がよければ9時半も空いています。",
+    "syl": 15,
+    "chunks": [
+     {
+      "t": "I can do eight-fifty,",
+      "stress": "I can DO EIGHT FIF-ty",
+      "head": "DO",
+      "pickup": 2,
+      "syl": 6,
+      "ko": "여덟 시 오십 분이 되고요",
+      "ja": "8時50分か"
+     },
+     {
+      "t": "or nine-thirty",
+      "stress": "or NINE THIR-ty",
+      "head": "NINE",
+      "pickup": 1,
+      "syl": 4,
+      "ko": "아홉 시 반도",
+      "ja": "9時半も"
+     },
+     {
+      "t": "if that works better.",
+      "stress": "if that WORKS BET-ter",
+      "head": "WORKS",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "더 편하시면",
+      "ja": "ご都合がよければ"
+     }
+    ],
+    "who": {
+     "ko": "접수 직원",
+     "ja": "受付スタッフ"
+    }
+   },
+   "me": {
+    "text": "The earlier one's great. I think I've come down with something.",
+    "ko": "이른 쪽이 좋아요. 뭔가 걸린 것 같아요.",
+    "ja": "早いほうでお願いします。何かにかかったみたいで。",
+    "syl": 14,
+    "chunks": [
+     {
+      "t": "The earlier one's great.",
+      "stress": "the EAR-li-er one's GREAT",
+      "head": "EAR",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "이른 쪽이 좋아요",
+      "ja": "早いほうでお願いします"
+     },
+     {
+      "t": "I think I've come down with something.",
+      "stress": "I THINK I've COME DOWN with SOME-thing",
+      "head": "THINK",
+      "pickup": 1,
+      "syl": 8,
+      "ko": "뭔가 걸린 것 같아요",
+      "ja": "何かにかかったみたいで"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-16-03-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "I can do",
+     "opts": [
+      "I can do",
+      "I've got",
+      "We have"
+     ],
+     "note": {
+      "ko": "I can do → /aɪ kən du/: 긍정 can 은 /kən/ 으로 약하고 DO 가 세요. 「(그 시각) 돼요 · 비어 있어요」.\n한국어 화자는 can 을 세게 기다려 can't 로 잘못 들어요 — 약하면 can 이에요. I've got 이면 /aɪv ɡɑt/ 로 /ɡ/ 가, we have 면 첫 /wi/ 와 /h/ 가 들려요.",
+      "ja": "I can do → /aɪ kən du/：肯定のcanは/kən/と弱く、DOが強い。「（その時刻なら）大丈夫・空いています」。\n日本語話者はcanを強く待ってcan'tと聞き違えがち — 弱ければcanです。I've gotなら/aɪv ɡɑt/の/ɡ/、we haveなら頭の/wi/と/h/が聞こえます。"
+     },
+     "same_line": [
+      "adv-16-03-s2"
+     ]
+    },
+    {
+     "id": "adv-16-03-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "eight-fifty",
+     "opts": [
+      "eight-fifty",
+      "eight-fifteen",
+      "eight-forty"
+     ],
+     "note": {
+      "ko": "eight-fifty → /eɪt ˈfɪfti/: 50 은 앞 FIF 에 힘이 가고 끝 -ty 는 짧은 /ti/ 예요. 앞 날의 two-fifteen(TEEN)과 견줘 보세요.\n한국어 화자는 teen 과 ty 를 같은 길이로 들어요 — 끝이 짧고 /i/ 로 끝나면 ty(50), 길고 /n/ 이면 teen(15) 이에요. forty 는 첫 /fɔr/ 이에요.",
+      "ja": "eight-fifty → /eɪt ˈfɪfti/：50は頭のFIFに力が入り、-tyは短い/ti/。前日のtwo-fifteen（TEEN）と比べてみてください。\n日本語話者はteenとtyを同じ長さで聞きがち — 短く/i/で終わればty（50）、長く/n/ならteen（15）。fortyは頭が/fɔr/です。"
+     },
+     "same_line": [
+      "adv-16-03-s1"
+     ]
+    },
+    {
+     "id": "adv-16-03-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "I've come",
+     "opts": [
+      "I've come",
+      "I'm coming",
+      "I came"
+     ],
+     "note": {
+      "ko": "I've come down with → /aɪv kʌm daʊn wɪð/: 've 는 k 앞에서 /v/ 하나로 아주 짧아요. come down with = 「(병에) 걸리다」.\n한국어 화자는 've 를 놓쳐요 — I'm coming 이면 끝 /ɪŋ/ 이 붙고, I came 이면 모음이 /eɪ/ 로 길어요.",
+      "ja": "I've come down with → /aɪv kʌm daʊn wɪð/：'veはkの前で/v/一つととても短い。come down with＝「（病気に）かかる」。\n日本語話者は've を聞き落としがち — I'm comingなら最後に/ɪŋ/、I cameなら母音が/eɪ/と長くなります。"
+     },
+     "same_line": []
+    }
+   ]
+  },
+  {
+   "key": "adv-16-04",
+   "day": 2,
+   "pa": {
+    "text": "Feel better. And can you bring your insurance card with you?",
+    "ko": "몸조리 잘하세요. 그리고 보험 카드 꼭 가지고 오세요.",
+    "ja": "お大事に。それと保険証をお持ちいただけますか。",
+    "syl": 14,
+    "chunks": [
+     {
+      "t": "Feel better.",
+      "stress": "FEEL BET-ter",
+      "head": "FEEL",
+      "pickup": 0,
+      "syl": 3,
+      "ko": "몸조리 잘하세요",
+      "ja": "お大事に"
+     },
+     {
+      "t": "And can you bring your insurance card with you?",
+      "stress": "and can you BRING your in-SUR-ance CARD WITH you",
+      "head": "BRING",
+      "pickup": 3,
+      "syl": 11,
+      "ko": "그리고 보험 카드 가지고 오실 수 있어요?",
+      "ja": "それと保険証をお持ちいただけますか"
+     }
+    ],
+    "who": {
+     "ko": "접수 직원",
+     "ja": "受付スタッフ"
+    }
+   },
+   "me": {
+    "text": "Will do. Thanks for fitting me in on such short notice.",
+    "ko": "그럴게요. 갑작스러운데 시간 내 주셔서 고마워요.",
+    "ja": "わかりました。急なのに入れていただいてありがとうございます。",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "Will do. Thanks for fitting me in",
+      "stress": "will DO THANKS for FIT-ting me IN",
+      "head": "DO",
+      "pickup": 1,
+      "syl": 8,
+      "ko": "그럴게요. 시간 내 주셔서 고마워요",
+      "ja": "わかりました。入れていただいてありがとうございます"
+     },
+     {
+      "t": "on such short notice.",
+      "stress": "on such SHORT NO-tice",
+      "head": "SHORT",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "갑작스러운데",
+      "ja": "急なのに"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-16-04-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "can you",
+     "opts": [
+      "can you",
+      "would you",
+      "will you"
+     ],
+     "note": {
+      "ko": "can you bring → /kənjə brɪŋ/: 부탁 속 can 도 /kən/ 으로 약해요. 앞 날의 Can you come in 과 같은 소리예요.\n한국어 화자는 첫 조동사를 흘려요 — would 면 /wʊdʒə/ 로 /w/ 와 /dʒ/ 가, will 이면 /wɪl/ 로 /l/ 이 들려요.",
+      "ja": "can you bring → /kənjə brɪŋ/：頼みのcanも/kən/と弱い。前日のCan you come inと同じ音です。\n日本語話者は頭の助動詞を聞き流しがち — wouldなら/wʊdʒə/の/w/と/dʒ/、willなら/wɪl/の/l/が聞こえます。"
+     },
+     "same_line": [
+      "adv-16-04-s2"
+     ]
+    },
+    {
+     "id": "adv-16-04-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "bring your",
+     "opts": [
+      "bring your",
+      "have your",
+      "grab your"
+     ],
+     "note": {
+      "ko": "bring your insurance → /brɪŋjɚ ɪnʃʊrəns/: your 는 /jɚ/ 로 bring 에 붙어요. 셋 다 원어민이 쓰는 말이라 동사 첫소리로만 가려요.\n한국어 화자는 약한 your 에 귀를 뺏겨 동사를 놓쳐요 — bring 은 /br/, have 는 /hæv/ 로 /h/, grab 은 /ɡr/ 로 시작해요.",
+      "ja": "bring your insurance → /brɪŋjɚ ɪnʃʊrəns/：yourは/jɚ/でbringにつきます。3つともネイティブが使う言い方なので、動詞の頭の音だけで聞き分けます。\n日本語話者は弱いyourに気を取られて動詞を聞き落としがち — bringは/br/、haveは/hæv/の/h/、grabは/ɡr/で始まります。"
+     },
+     "same_line": [
+      "adv-16-04-s1"
+     ]
+    },
+    {
+     "id": "adv-16-04-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "fitting me in",
+     "opts": [
+      "fitting me in",
+      "getting me in",
+      "squeezing me in"
+     ],
+     "note": {
+      "ko": "fitting me in → /fɪɾɪŋ mi ɪn/: fitting 의 tt 가 굴러 /fɪɾɪŋ/, me in 이 /miɪn/ 으로 이어져요. fit (someone) in = 「(바쁜 일정에) 끼워 넣어 주다」.\n한국어 화자는 fitting 을 「맞다」로만 알아 흘려요 — getting 은 /ɡɛɾɪŋ/ 으로 첫 /ɡ/ 가, squeezing 은 /skwiːzɪŋ/ 으로 /skw/ 가 들려요(셋 다 원어민이 쓰는 말 — 소리로만 가려요).",
+      "ja": "fitting me in → /fɪɾɪŋ mi ɪn/：fittingのttがはじいて/fɪɾɪŋ/、me inが/miɪn/とつながります。fit (someone) in＝「（忙しい予定に）入れてあげる」。\n日本語話者はfitを「合う」とだけ覚えていて聞き流しがち — gettingは頭の/ɡ/、squeezingは/skwiːzɪŋ/の/skw/が聞こえます（3つともネイティブが使う言い方 — 音だけで聞き分けます）。"
+     },
+     "same_line": [
+      "adv-16-04-s4"
+     ]
+    },
+    {
+     "id": "adv-16-04-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "on such",
+     "opts": [
+      "on such",
+      "in such",
+      "on very"
+     ],
+     "note": {
+      "ko": "on such short notice → /ɑn sʌʧ ʃɔrt noʊɾɪs/: such 의 ch 와 short 의 sh 가 붙어 /sʌʧʃ/. 「이렇게 갑작스러운데」.\n한국어 화자는 맨 앞 전치사를 흘려요 — in 이면 /ɪn/ 으로 모음이 /ɪ/, very 면 /vɛri/ 로 /v/ 가 들려요(영국에서는 at such short notice 도 흔히 써요).",
+      "ja": "on such short notice → /ɑn sʌʧ ʃɔrt noʊɾɪs/：suchのchとshortのshがくっついて/sʌʧʃ/。「こんな急なのに」。\n日本語話者は頭の前置詞を聞き流しがち — inなら/ɪn/で母音が/ɪ/、veryなら/vɛri/の/v/が聞こえます（イギリスではat such short noticeもよく使います）。"
+     },
+     "same_line": [
+      "adv-16-04-s3"
+     ]
+    }
+   ]
+  }
+ ]
+}

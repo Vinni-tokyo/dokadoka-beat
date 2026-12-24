@@ -1,0 +1,664 @@
+{
+ "v": "2026-12-23",
+ "lang": "en",
+ "level": "adv",
+ "learners": [
+  "ko",
+  "ja"
+ ],
+ "key": "adv_u27",
+ "target": "C",
+ "title": {
+  "ko": "발표 뒤 질의응답",
+  "ja": "発表後の質疑応答"
+ },
+ "scene": {
+  "ko": "출시 계획 발표가 끝나자 디렉터 조던이 질문을 이어 가요. 비용은 얼마인지, 무엇을 줄였는지, 더 낮출 수는 없는지. 나는 어림값을 말하고, 모르는 것은 인정하고, 언제까지 답하겠다고 약속해요.",
+  "ja": "ローンチ計画の発表が終わると、ディレクターのジョーダンが質問を重ねます。コストはいくらか、何を削ったか、もっと下げられないか。わたしは概算を答え、分からないことは認め、いつまでに答えるか約束します。"
+ },
+ "who": {
+  "pa": {
+   "ko": "조던(디렉터)",
+   "ja": "ジョーダン（ディレクター）"
+  },
+  "me": {
+   "ko": "나",
+   "ja": "わたし"
+  }
+ },
+ "day_spots": {
+  "1": 7,
+  "2": 7
+ },
+ "day_order": {
+  "1": [
+   "adv-27-01-s2",
+   "adv-27-02-s1",
+   "adv-27-02-s3",
+   "adv-27-01-s1",
+   "adv-27-01-s3",
+   "adv-27-02-s2",
+   "adv-27-02-s4"
+  ],
+  "2": [
+   "adv-27-03-s3",
+   "adv-27-03-s1",
+   "adv-27-04-s1",
+   "adv-27-03-s4",
+   "adv-27-03-s2",
+   "adv-27-04-s2",
+   "adv-27-03-s5",
+   "adv-27-04-s3"
+  ]
+ },
+ "rules": {
+  "order": "같은 문장(same_line) 자리는 연달아 내지 않음 · day_order 는 간격 ≥ 2 로 짠 추천 순서",
+  "screen": "빈칸 문제에서 같은 문장의 다른 자리는 글로 보이지 않게(…) · F 맥락(상대 말)은 소리로만 · 글은 답한 뒤에"
+ },
+ "pairs": [
+  {
+   "key": "adv-27-01",
+   "day": 1,
+   "pa": {
+    "text": "Great. Can you give us a ballpark, cost-wise?",
+    "ko": "좋아요. 비용은 대략 얼마쯤이에요?",
+    "ja": "いいね。コストはざっくりどれくらい？",
+    "syl": 10,
+    "chunks": [
+     {
+      "t": "Great.",
+      "stress": "GREAT",
+      "head": "GREAT",
+      "pickup": 0,
+      "syl": 1,
+      "ko": "좋아요",
+      "ja": "いいね"
+     },
+     {
+      "t": "Can you give us a ballpark,",
+      "stress": "can you GIVE us a BALL-park",
+      "head": "GIVE",
+      "pickup": 2,
+      "syl": 7,
+      "ko": "대략 얼마쯤이에요?",
+      "ja": "ざっくりどれくらい？"
+     },
+     {
+      "t": "cost-wise?",
+      "stress": "COST-wise",
+      "head": "COST",
+      "pickup": 0,
+      "syl": 2,
+      "ko": "비용은",
+      "ja": "コストは"
+     }
+    ],
+    "who": {
+     "ko": "조던(디렉터)",
+     "ja": "ジョーダン（ディレクター）"
+    }
+   },
+   "me": {
+    "text": "Off the top of my head, around two hundred K.",
+    "ko": "지금 바로 떠오르는 대로는 20만 달러쯤이요.",
+    "ja": "ぱっと思いつく範囲では、20万ドルくらいです。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Off the top of my head,",
+      "stress": "off the TOP of my HEAD",
+      "head": "TOP",
+      "pickup": 2,
+      "syl": 6,
+      "ko": "지금 바로 떠오르는 대로는",
+      "ja": "ぱっと思いつく範囲では"
+     },
+     {
+      "t": "around two hundred K.",
+      "stress": "a-ROUND TWO HUN-dred K",
+      "head": "ROUND",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "20만 달러쯤이요",
+      "ja": "20万ドルくらいです"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-27-01-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "a ballpark",
+     "opts": [
+      "a ballpark",
+      "a rough",
+      "a guideline"
+     ],
+     "opts_ko": [
+      "a ballpark",
+      "a rough",
+      "a ballgame"
+     ],
+     "opts_ja": [
+      "a ballpark",
+      "a guideline",
+      "a ballgame"
+     ],
+     "note": {
+      "ko": "a ballpark → /ə bɔlpɑrk/: a 는 /ə/ 로 작고 BALL 이 세요. 「대략의 숫자(어림값)」 — 야구장에서 온 말.\n한국어 「대략」을 옮겨 a rough 만 넣기 쉬워요 — rough 는 뒤에 낱말이 있어야 해요(a rough number). 한 낱말로 「대충 얼마」는 a ballpark (figure).",
+      "ja": "a ballpark → /ə bɔlpɑrk/：aは/ə/と小さく、BALLが強い。「ざっくりした数字」— 野球場から来た言い方。\n日本語の「目安」からa guidelineを入れがち — guidelineは「指針」。会議で「ざっくりいくら」はa ballpark (figure)。"
+     },
+     "same_line": []
+    },
+    {
+     "id": "adv-27-01-s2",
+     "side": "me",
+     "kind": "C",
+     "at": "Off",
+     "opts": [
+      "Off",
+      "Out of",
+      "On"
+     ],
+     "opts_ko": [
+      "Off",
+      "Out of",
+      "Over"
+     ],
+     "opts_ja": [
+      "Off",
+      "On",
+      "Over"
+     ],
+     "note": {
+      "ko": "Off the top of my head → /ɔf ðə tɑp əv maɪ hɛd/: off the 는 /ɔfðə/ 로 붙고 TOP · HEAD 가 세요. 「(자료 없이) 바로 떠오르는 대로」.\n한국어 화자는 모르면 말이 끊겨요 — 이 한마디로 시작하면 어림값을 말해도 돼요. 「머리에서 나오다」를 옮긴 out of 는 안 써요.",
+      "ja": "Off the top of my head → /ɔf ðə tɑp əv maɪ hɛd/：off theは/ɔfðə/とつながり、TOPとHEADが強い。「(資料なしで)ぱっと思いつく範囲で」。\n日本語の「頭の上で」をそのまま訳してOnにしがち — 前置詞はoff一つです。この一言で始めれば概算を言えます。"
+     },
+     "same_line": [
+      "adv-27-01-s3"
+     ]
+    },
+    {
+     "id": "adv-27-01-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "head",
+     "opts": [
+      "head",
+      "mind",
+      "brain"
+     ],
+     "note": {
+      "ko": "my head, → /maɪ hɛd/: 앞 덩어리의 끝이라 HEAD 가 세고 쉼표에서 잠깐 쉬어요.\n한국어 「생각나는 대로」에서 mind 를 넣기 쉬워요 — 이 관용구는 off the top of my head 로 굳어 있어요.",
+      "ja": "my head, → /maɪ hɛd/：前の固まりの終わりなのでHEADが強く、カンマで少し休みます。\n日本語の「思いつく」からmindを入れがち — この決まり文句はoff the top of my headで固定です。"
+     },
+     "same_line": [
+      "adv-27-01-s2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-27-02",
+   "day": 1,
+   "pa": {
+    "text": "That's way over budget. Did you scale back anything?",
+    "ko": "예산을 한참 넘네요. 줄인 건 있어요?",
+    "ja": "だいぶオーバーだね。何か削った？",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "That's way over budget.",
+      "stress": "that's WAY O-ver BUD-get",
+      "head": "WAY",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "예산을 한참 넘네요",
+      "ja": "予算をだいぶオーバーだね"
+     },
+     {
+      "t": "Did you scale back anything?",
+      "stress": "did you SCALE BACK AN-y-thing",
+      "head": "SCALE",
+      "pickup": 2,
+      "syl": 7,
+      "ko": "줄인 건 있어요?",
+      "ja": "何か削った？"
+     }
+    ],
+    "who": {
+     "ko": "조던(디렉터)",
+     "ja": "ジョーダン（ディレクター）"
+    }
+   },
+   "me": {
+    "text": "We did. Let me walk you through what we cut.",
+    "ko": "네. 뭘 뺐는지 차근차근 설명드릴게요.",
+    "ja": "はい。何を削ったか順を追ってご説明します。",
+    "syl": 10,
+    "chunks": [
+     {
+      "t": "We did.",
+      "stress": "we DID",
+      "head": "DID",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "네",
+      "ja": "はい"
+     },
+     {
+      "t": "Let me walk you through what we cut.",
+      "stress": "let me WALK you THROUGH what we CUT",
+      "head": "WALK",
+      "pickup": 2,
+      "syl": 8,
+      "ko": "뭘 뺐는지 차근차근 설명드릴게요",
+      "ja": "何を削ったか順を追ってご説明します"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-27-02-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "way",
+     "opts": [
+      "way",
+      "very",
+      "too"
+     ],
+     "opts_ko": [
+      "way",
+      "very",
+      "much"
+     ],
+     "opts_ja": [
+      "way",
+      "too",
+      "much"
+     ],
+     "spiral_of": "adv_u02:way over",
+     "note": {
+      "ko": "way over → /weɪ oʊvɚ/: way 와 over 가 /weɪoʊ/ 로 미끄러지듯 이어져요(2-1 단원 꼴). 「한참 넘다」.\n한국어 「너무 = very」를 넣기 쉬워요 — very 는 over 를 꾸미지 못해요. 「한참」은 way.",
+      "ja": "way over → /weɪ oʊvɚ/：wayとoverが/weɪoʊ/とすべるようにつながります（2-1の形）。「大幅に超えている」。\n日本語の「オーバーしすぎ」からtooを入れがち — too overとは言いません。「大幅に」はway。"
+     },
+     "same_line": [
+      "adv-27-02-s2"
+     ]
+    },
+    {
+     "id": "adv-27-02-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "scale",
+     "opts": [
+      "scale",
+      "reduce",
+      "shrink"
+     ],
+     "opts_ko": [
+      "scale",
+      "reduce",
+      "step"
+     ],
+     "opts_ja": [
+      "scale",
+      "shrink",
+      "step"
+     ],
+     "spiral_of": "adv_u23:scale back",
+     "note": {
+      "ko": "scale back anything → /skeɪl bæk ɛniθɪŋ/: back 의 k 가 anything 에 붙어 /bækɛni/(2-3 단원 짝).\n한국어 「줄이다 = reduce」를 넣기 쉬워요 — reduce 는 back 과 짝이 안 돼요. back 이 붙으면 scale.",
+      "ja": "scale back anything → /skeɪl bæk ɛniθɪŋ/：backのkがanythingにつき/bækɛni/（2-3の組み合わせ）。\n日本語の「縮小する」からshrinkを入れがち — shrink backは「たじろぐ」。範囲を絞るのはscale back。"
+     },
+     "same_line": [
+      "adv-27-02-s1"
+     ]
+    },
+    {
+     "id": "adv-27-02-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "walk",
+     "opts": [
+      "walk",
+      "explain",
+      "carry"
+     ],
+     "note": {
+      "ko": "walk you through → /wɔkjə θru/: walk 의 l 은 소리가 없고 k 가 you 에 붙어 /wɔkjə/. 「차근차근 설명하다」.\n한국어 「설명하다 = explain」을 넣기 쉬워요 — explain 은 사람을 목적어로 받지 않아요(explain it to you). 사람을 데리고 하나씩 짚어 가는 건 walk you through.",
+      "ja": "walk you through → /wɔkjə θru/：walkのlは発音せず、kがyouにつき/wɔkjə/。「順を追って説明する」。\n日本語の「説明する = explain」を入れがち — explainは人を目的語に取りません（explain it to you）。相手を連れて一つずつ見せるのはwalk you through。"
+     },
+     "same_line": [
+      "adv-27-02-s4"
+     ]
+    },
+    {
+     "id": "adv-27-02-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "through",
+     "opts": [
+      "through",
+      "over",
+      "around"
+     ],
+     "note": {
+      "ko": "through what we cut → /θru wʌt wi kʌt/: through 는 /θru/ 한 음절, th 는 혀끝을 이에 대요.\n한국어 화자는 「훑어보다」의 over 를 넣기 쉬워요 — walk 와 짝은 through(처음부터 끝까지 지나가기)예요.",
+      "ja": "through what we cut → /θru wʌt wi kʌt/：throughは/θru/の1音節、thは舌先を歯に当てます。\n日本語の「ざっと説明」からoverを入れがち — walkと組むのはthrough（最初から最後まで通る）です。"
+     },
+     "same_line": [
+      "adv-27-02-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-27-03",
+   "day": 2,
+   "pa": {
+    "text": "Got it. Is there any way to bring that number down?",
+    "ko": "알겠어요. 그 숫자를 낮출 방법은 없을까요?",
+    "ja": "なるほど。その数字を下げる手はない？",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "Got it.",
+      "stress": "GOT it",
+      "head": "GOT",
+      "pickup": 0,
+      "syl": 2,
+      "ko": "알겠어요",
+      "ja": "なるほど"
+     },
+     {
+      "t": "Is there any way",
+      "stress": "is there AN-y WAY",
+      "head": "AN",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "방법은 없을까요?",
+      "ja": "手はない？"
+     },
+     {
+      "t": "to bring that number down?",
+      "stress": "to BRING that NUM-ber DOWN",
+      "head": "BRING",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "그 숫자를 낮출",
+      "ja": "その数字を下げる"
+     }
+    ],
+    "who": {
+     "ko": "조던(디렉터)",
+     "ja": "ジョーダン（ディレクター）"
+    }
+   },
+   "me": {
+    "text": "That's a fair question. I'd have to check with finance.",
+    "ko": "일리 있는 질문이에요. 재무팀에 확인해 봐야 해요.",
+    "ja": "ごもっともな質問です。財務に確認しないといけません。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "That's a fair question.",
+      "stress": "that's a FAIR QUES-tion",
+      "head": "FAIR",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "일리 있는 질문이에요",
+      "ja": "ごもっともな質問です"
+     },
+     {
+      "t": "I'd have to check with finance.",
+      "stress": "I'd HAVE to CHECK with FI-nance",
+      "head": "HAVE",
+      "pickup": 1,
+      "syl": 7,
+      "ko": "재무팀에 확인해 봐야 해요",
+      "ja": "財務に確認しないといけません"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-27-03-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "bring",
+     "opts": [
+      "bring",
+      "lower",
+      "make"
+     ],
+     "note": {
+      "ko": "bring that number down → /brɪŋ ðæt nʌmbɚ daʊn/: bring 의 ng 와 that 의 th 가 이어지고 끝 DOWN 이 세요. 「(숫자를) 낮추다」.\n한국어 「낮추다 = lower」를 넣기 쉬워요 — lower 는 down 과 겹쳐요(lower the number 면 down 없이). down 이 붙으면 bring.",
+      "ja": "bring that number down → /brɪŋ ðæt nʌmbɚ daʊn/：bringのngとthatのthがつながり、最後のDOWNが強い。「(数字を)下げる」。\n日本語の「下げる = lower」を入れがち — lowerはdownと重なります（lower the numberならdownなし）。downが付くならbring。"
+     },
+     "same_line": [
+      "adv-27-03-s2"
+     ]
+    },
+    {
+     "id": "adv-27-03-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "down",
+     "opts": [
+      "down",
+      "low",
+      "under"
+     ],
+     "note": {
+      "ko": "number down? → /nʌmbɚ daʊn/: 문장 끝 DOWN 이 세고, 묻는 말이라 살짝 올라가요.\n한국어 「낮게」를 옮겨 low 를 넣기 쉬워요 — 「낮추다」는 동사와 짝인 down 이에요(bring down · cut down).",
+      "ja": "number down? → /nʌmbɚ daʊn/：文末のDOWNが強く、質問なので少し上がります。\n日本語の「低く」からlowを入れがち — 「下げる」は動詞と組むdownです（bring down・cut down）。"
+     },
+     "same_line": [
+      "adv-27-03-s1"
+     ]
+    },
+    {
+     "id": "adv-27-03-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "fair",
+     "opts": [
+      "fair",
+      "right",
+      "correct"
+     ],
+     "note": {
+      "ko": "That's a fair question → /ðæts ə fɛr kwɛstʃən/: a 는 /ə/ 로 작고 FAIR 가 세요. 「일리 있는 질문이에요」 — 어려운 질문을 받을 때 숨을 고르는 첫마디.\n한국어 「맞는 질문」을 옮겨 right 를 넣기 쉬워요 — a right question 은 안 써요. 인정하며 받는 말은 fair.",
+      "ja": "That's a fair question → /ðæts ə fɛr kwɛstʃən/：aは/ə/と小さく、FAIRが強い。「もっともな質問です」— 難しい質問を受けたときの最初の一言。\n日本語話者は分からないと言うのを避けて長くなりがち — まずfair questionで受け止めます。「正しい質問」のcorrectとは言いません。"
+     },
+     "same_line": [
+      "adv-27-03-s4",
+      "adv-27-03-s5"
+     ]
+    },
+    {
+     "id": "adv-27-03-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "with finance",
+     "opts": [
+      "with finance",
+      "to finance",
+      "at finance"
+     ],
+     "note": {
+      "ko": "check with finance → /tʃɛk wɪð faɪnæns/: with 의 th 는 f 앞에서 거의 안 들려 /wɪfaɪ/ 처럼.\n한국어 「재무팀에 확인하다」의 「에」를 to 로 옮기기 쉬워요 — 사람 · 부서에 물어 확인하는 건 check with.",
+      "ja": "check with finance → /tʃɛk wɪð faɪnæns/：withのthはfの前でほぼ聞こえず/wɪfaɪ/のように。\n日本語の「財務に確認する」の「に」からtoを入れがち — 人や部署に聞いて確かめるのはcheck with。"
+     },
+     "same_line": [
+      "adv-27-03-s3",
+      "adv-27-03-s5"
+     ]
+    },
+    {
+     "id": "adv-27-03-s5",
+     "side": "me",
+     "kind": "R",
+     "at": "I'd have to",
+     "opts": [
+      "I'd have to",
+      "I'd like to",
+      "I had to"
+     ],
+     "note": {
+      "ko": "I'd have to → /aɪd hæftə/: ’d 의 d 는 h 앞에서 막히기만 하고 have to 는 /hæftə/.\n한국어 화자는 ’d 를 놓쳐 I have to 로 들어요 — 막힌 d 뒤가 /hæftə/ 면 I'd have to(그러려면), /laɪk/ 면 I'd like to, d 없이 /hæd/ 가 또렷하면 I had(과거).",
+      "ja": "I'd have to → /aɪd hæftə/：’dのdはhの前で止めるだけ、have toは/hæftə/。\n日本語話者はIとhaveの間を区切って待ちがち — 止まったdの後が/hæftə/ならI'd have to（そうするなら）、/laɪk/ならI'd like to、dなしで/hæd/がはっきりならI had（過去）。"
+     },
+     "same_line": [
+      "adv-27-03-s3",
+      "adv-27-03-s4"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-27-04",
+   "day": 2,
+   "pa": {
+    "text": "Okay. Can you get back to us by Friday?",
+    "ko": "알겠어요. 금요일까지 다시 알려 줄 수 있어요?",
+    "ja": "わかった。金曜までに返事をもらえる？",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "Okay.",
+      "stress": "o-KAY",
+      "head": "KAY",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "알겠어요",
+      "ja": "わかった"
+     },
+     {
+      "t": "Can you get back to us by Friday?",
+      "stress": "can you get BACK to us by FRI-day",
+      "head": "BACK",
+      "pickup": 3,
+      "syl": 9,
+      "ko": "금요일까지 다시 알려 줄 수 있어요?",
+      "ja": "金曜までに返事をもらえる？"
+     }
+    ],
+    "who": {
+     "ko": "조던(디렉터)",
+     "ja": "ジョーダン（ディレクター）"
+    }
+   },
+   "me": {
+    "text": "Will do. Thanks for bearing with me on that.",
+    "ko": "그럴게요. 그 부분은 기다려 주셔서 고마워요.",
+    "ja": "承知しました。その件はお待ちいただきありがとうございます。",
+    "syl": 10,
+    "chunks": [
+     {
+      "t": "Will do.",
+      "stress": "will DO",
+      "head": "DO",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "그럴게요",
+      "ja": "承知しました"
+     },
+     {
+      "t": "Thanks for bearing with me on that.",
+      "stress": "THANKS for BEAR-ing with me on THAT",
+      "head": "THANKS",
+      "pickup": 0,
+      "syl": 8,
+      "ko": "그 부분은 기다려 주셔서 고마워요",
+      "ja": "その件はお待ちいただきありがとうございます"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-27-04-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "get",
+     "opts": [
+      "get",
+      "return",
+      "call"
+     ],
+     "opts_ko": [
+      "get",
+      "return",
+      "take"
+     ],
+     "opts_ja": [
+      "get",
+      "call",
+      "take"
+     ],
+     "spiral_of": "adv_u03:get back to you",
+     "note": {
+      "ko": "get back to us → /ɡɛʔ bæk tə əs/: get 의 t 는 b 앞에서 막히고 to us 는 /təs/ 처럼 작아요(2-2 단원 짝).\n한국어 「다시 돌아와 알려 주다」를 옮겨 return back 을 넣기 쉬워요 — return 은 back 과 겹쳐요. 답을 갖고 다시 연락하는 건 get back to.",
+      "ja": "get back to us → /ɡɛʔ bæk tə əs/：getのtはbの前で止まり、to usは/təs/のように小さい（2-2の組み合わせ）。\n日本語の「折り返し電話する」からcall back to usになりがち — callはcall us backの形。答えを持って改めて連絡するのはget back to。"
+     },
+     "same_line": [
+      "adv-27-04-s2"
+     ]
+    },
+    {
+     "id": "adv-27-04-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "by",
+     "opts": [
+      "by",
+      "until",
+      "within"
+     ],
+     "note": {
+      "ko": "by Friday → /baɪ fraɪdeɪ/: by 는 약하게 붙고 FRI 가 세요. 「금요일까지(그 안에 한 번)」.\n한국어 「~까지」를 until 로 옮기기 쉬워요 — until 은 「그때까지 계속」이에요. 마감까지 한 번 하는 일은 by.",
+      "ja": "by Friday → /baɪ fraɪdeɪ/：byは弱くつき、FRIが強い。「金曜までに(一度)」。\n日本語の「金曜日以内」からwithinを入れがち — withinは期間（within a week）に使います。期限までに一度するのはby（untilは「それまでずっと」）。"
+     },
+     "same_line": [
+      "adv-27-04-s1"
+     ]
+    },
+    {
+     "id": "adv-27-04-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "bearing",
+     "opts": [
+      "bearing",
+      "enduring",
+      "waiting"
+     ],
+     "note": {
+      "ko": "bearing with me → /bɛrɪŋ wɪð mi/: bearing 의 r 이 이어지고 with me 는 /wɪðmi/ 로 작아요. 「(기다려 주셔서) 양해해 주셔서」.\n한국어 「참아 주다」를 옮겨 enduring 을 넣기 쉬워요 — endure 는 고통을 견딜 때예요. 기다려 준 데 고마울 땐 bear with me.",
+      "ja": "bearing with me → /bɛrɪŋ wɪð mi/：bearingのrがつながり、with meは/wɪðmi/と小さい。「(待ってもらって)お付き合いいただいて」。\n日本語の「我慢する」からenduringを入れがち — endureは苦痛に耐えるとき。待ってくれたことへのお礼はbear with me。"
+     },
+     "same_line": []
+    }
+   ]
+  }
+ ]
+}

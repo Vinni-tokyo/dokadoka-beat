@@ -1,0 +1,646 @@
+{
+ "v": "2026-12-23",
+ "lang": "en",
+ "level": "adv",
+ "learners": [
+  "ko",
+  "ja"
+ ],
+ "key": "adv_u28",
+ "target": "R",
+ "title": {
+  "ko": "출시 뒤 — 회고와 축하",
+  "ja": "ローンチ後 — 振り返りとお祝い"
+ },
+ "scene": {
+  "ko": "출시하고 일주일, 팀장 레이철과 회고하는 자리예요. 레이철이 어땠는지 묻고, 나는 겸손하게 답하며 공을 돌려요. 다음엔 무엇을 다르게 할지도 말해요.",
+  "ja": "ローンチから1週間、上司レイチェルとの振り返り。レイチェルが手応えを聞き、わたしは控えめに答えて手柄を周りに返します。次は何を変えるかも話します。"
+ },
+ "who": {
+  "pa": {
+   "ko": "레이철(팀장)",
+   "ja": "レイチェル（上司）"
+  },
+  "me": {
+   "ko": "나",
+   "ja": "わたし"
+  }
+ },
+ "day_spots": {
+  "1": 7,
+  "2": 7
+ },
+ "day_order": {
+  "1": [
+   "adv-28-01-s1",
+   "adv-28-01-s3",
+   "adv-28-02-s1",
+   "adv-28-02-s3",
+   "adv-28-01-s2",
+   "adv-28-01-s4",
+   "adv-28-02-s2",
+   "adv-28-02-s4"
+  ],
+  "2": [
+   "adv-28-03-s1",
+   "adv-28-04-s1",
+   "adv-28-03-s4",
+   "adv-28-03-s2",
+   "adv-28-04-s2",
+   "adv-28-03-s5",
+   "adv-28-03-s3",
+   "adv-28-04-s3",
+   "adv-28-04-s4"
+  ]
+ },
+ "rules": {
+  "order": "같은 문장(same_line) 자리는 연달아 내지 않음 · day_order 는 간격 ≥ 2 로 짠 추천 순서",
+  "screen": "빈칸 문제에서 같은 문장의 다른 자리는 글로 보이지 않게(…) · F 맥락(상대 말)은 소리로만 · 글은 답한 뒤에"
+ },
+ "pairs": [
+  {
+   "key": "adv-28-01",
+   "day": 1,
+   "pa": {
+    "text": "So, we've been live for a week. How's it going?",
+    "ko": "출시한 지 일주일 됐네요. 어때요?",
+    "ja": "リリースから1週間だね。調子はどう？",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "So, we've been live for a week.",
+      "stress": "so we've been LIVE for a WEEK",
+      "head": "LIVE",
+      "pickup": 3,
+      "syl": 7,
+      "ko": "출시한 지 일주일 됐네요",
+      "ja": "リリースから1週間だね"
+     },
+     {
+      "t": "How's it going?",
+      "stress": "HOW'S it GO-ing",
+      "head": "HOW'S",
+      "pickup": 0,
+      "syl": 4,
+      "ko": "어때요?",
+      "ja": "調子はどう？"
+     }
+    ],
+    "who": {
+     "ko": "레이철(팀장)",
+     "ja": "レイチェル（上司）"
+    }
+   },
+   "me": {
+    "text": "Honestly? Better than I thought, but a lot of it was luck.",
+    "ko": "솔직히요? 생각보다 좋은데, 운이 따른 부분이 많아요.",
+    "ja": "正直？思ったより順調ですけど、運によるところも大きいです。",
+    "syl": 15,
+    "chunks": [
+     {
+      "t": "Honestly?",
+      "stress": "HON-est-ly",
+      "head": "HON",
+      "pickup": 0,
+      "syl": 3,
+      "ko": "솔직히요?",
+      "ja": "正直？"
+     },
+     {
+      "t": "Better than I thought,",
+      "stress": "BET-ter than I THOUGHT",
+      "head": "BET",
+      "pickup": 0,
+      "syl": 5,
+      "ko": "생각보다 좋은데",
+      "ja": "思ったより順調だけど"
+     },
+     {
+      "t": "but a lot of it was luck.",
+      "stress": "but a LOT of it was LUCK",
+      "head": "LOT",
+      "pickup": 2,
+      "syl": 7,
+      "ko": "운이 따른 부분이 많아요",
+      "ja": "運によるところも大きい"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-28-01-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "we've been",
+     "opts": [
+      "we've been",
+      "we were",
+      "we're"
+     ],
+     "note": {
+      "ko": "we've been live → /wiv bɪn laɪv/: ’ve 의 v 가 b 앞에서 거의 사라지고 been 은 /bɪn/ 으로 짧아요.\n한국어 화자는 작은 /bɪn/ 을 놓쳐 시제를 잘못 잡아요 — /bɪn/ 이 있으면 「~해 온」 we've been, /wɚ/ 면 we were, 둘 다 없으면 we're.",
+      "ja": "we've been live → /wiv bɪn laɪv/：’veのvはbの前でほぼ消え、beenは/bɪn/と短い。\n日本語話者は小さい/bɪn/を聞き落として時制を取り違えがち — /bɪn/があれば「ずっと〜」のwe've been、/wɚ/ならwe were、どちらもなければwe're。"
+     },
+     "same_line": [
+      "adv-28-01-s2"
+     ]
+    },
+    {
+     "id": "adv-28-01-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "How's it going",
+     "opts": [
+      "How's it going",
+      "How was it",
+      "How'd it go"
+     ],
+     "note": {
+      "ko": "How's it going → /haʊzɪt ɡoʊɪŋ/: how's 의 z 가 it 에 붙고 it 의 t 는 g 앞에서 막혀요.\n한국어 화자는 붙은 /zɪ/ 를 못 들어요 — /haʊzɪʔɡoʊɪŋ/ 이면 How's it going, /haʊwəzɪt/ 이면 How was it, /haʊdɪʔɡoʊ/ 면 How'd it go.",
+      "ja": "How's it going → /haʊzɪt ɡoʊɪŋ/：how'sのzがitにつき、itのtはgの前で止まります。\n日本語話者はhow'sの後に母音を足して区切りがち — /haʊzɪʔɡoʊɪŋ/ならHow's it going、/haʊwəzɪt/ならHow was it、/haʊdɪʔɡoʊ/ならHow'd it go。"
+     },
+     "same_line": [
+      "adv-28-01-s1"
+     ]
+    },
+    {
+     "id": "adv-28-01-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "than I thought",
+     "opts": [
+      "than I thought",
+      "than we thought",
+      "than they thought"
+     ],
+     "note": {
+      "ko": "than I thought → /ðənaɪ θɔt/: than 의 n 이 I 에 붙어 /ðənaɪ/.\n한국어 화자는 성과를 말 그대로 크게 받거나 겸손한 말을 흘려들어요 — 주어만 들으세요. /ðənaɪ/ 면 I, /ðənwi/ 면 we, /ðənðeɪ/ 면 they.",
+      "ja": "than I thought → /ðənaɪ θɔt/：thanのnがIにつき/ðənaɪ/。\n日本語話者はthanの後で区切って待ちがち — 主語だけを聞きます。/ðənaɪ/ならI、/ðənwi/ならwe、/ðənðeɪ/ならthey。"
+     },
+     "same_line": [
+      "adv-28-01-s4"
+     ]
+    },
+    {
+     "id": "adv-28-01-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "a lot of it",
+     "opts": [
+      "a lot of it",
+      "a lot",
+      "a little of it"
+     ],
+     "note": {
+      "ko": "a lot of it → /əlɑɾəvɪt/: lot 의 t 가 굴러 of 와 붙고, of it 은 /əvɪt/.\n한국어 화자는 「운이 많았다」를 말 그대로 받아 겸손한 말인 줄 몰라요 — 소리로는 /lɑɾə/ 면 a lot of it, of 없이 /lɑʔ/ 이면 a lot, /lɪɾəl/ 이면 a little of it.",
+      "ja": "a lot of it → /əlɑɾəvɪt/：lotのtがはじいてofとつながり、of itは/əvɪt/。\n日本語話者はa lot ofを1語ずつ区切って待ちがち — /lɑɾə/ならa lot of it、ofなしで/lɑʔ/ならa lot、/lɪɾəl/ならa little of it。"
+     },
+     "same_line": [
+      "adv-28-01-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-28-02",
+   "day": 1,
+   "pa": {
+    "text": "Don't sell yourself short. You pushed back when it mattered.",
+    "ko": "너무 겸손해하지 마요. 중요할 때 제대로 반대했잖아요.",
+    "ja": "謙遜しすぎだよ。肝心なときにちゃんと反対したでしょ。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Don't sell yourself short.",
+      "stress": "DON'T SELL your-SELF SHORT",
+      "head": "DON'T",
+      "pickup": 0,
+      "syl": 5,
+      "ko": "너무 겸손해하지 마요",
+      "ja": "謙遜しすぎだよ"
+     },
+     {
+      "t": "You pushed back when it mattered.",
+      "stress": "you PUSHED BACK when it MAT-tered",
+      "head": "PUSHED",
+      "pickup": 1,
+      "syl": 7,
+      "ko": "중요할 때 제대로 반대했잖아요",
+      "ja": "肝心なときにちゃんと反対した"
+     }
+    ],
+    "who": {
+     "ko": "레이철(팀장)",
+     "ja": "レイチェル（上司）"
+    }
+   },
+   "me": {
+    "text": "Thanks. I couldn't have done it without you.",
+    "ko": "고마워요. 팀장님 없이는 못 했을 거예요.",
+    "ja": "ありがとうございます。あなたなしではできませんでした。",
+    "syl": 10,
+    "chunks": [
+     {
+      "t": "Thanks.",
+      "stress": "THANKS",
+      "head": "THANKS",
+      "pickup": 0,
+      "syl": 1,
+      "ko": "고마워요",
+      "ja": "ありがとうございます"
+     },
+     {
+      "t": "I couldn't have done it without you.",
+      "stress": "I COULD-n't have DONE it with-OUT you",
+      "head": "COULD",
+      "pickup": 1,
+      "syl": 9,
+      "ko": "팀장님 없이는 못 했을 거예요",
+      "ja": "あなたなしではできませんでした"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-28-02-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "when it mattered",
+     "opts": [
+      "when it mattered",
+      "when it matters",
+      "when it counted"
+     ],
+     "note": {
+      "ko": "when it mattered → /wɛnɪt mæɾɚd/: when 의 n 이 it 에 붙고, mattered 의 tt 가 굴러 /mæɾɚd/.\n한국어 화자는 끝 -ed 를 흘려 시제를 놓쳐요 — /mæɾɚd/ 면 mattered, 끝이 /z/ 면 matters, /kaʊnɪd/ 면 counted.",
+      "ja": "when it mattered → /wɛnɪt mæɾɚd/：whenのnがitにつき、matteredのttがはじいて/mæɾɚd/。\n日本語話者は最後の-edを聞き流しがち — /mæɾɚd/ならmattered、最後が/z/ならmatters、/kaʊnɪd/ならcounted。"
+     },
+     "same_line": [
+      "adv-28-02-s2"
+     ]
+    },
+    {
+     "id": "adv-28-02-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "short",
+     "opts": [
+      "short",
+      "low",
+      "small"
+     ],
+     "note": {
+      "ko": "sell yourself short → /sɛl jɚsɛlf ʃɔrt/: yourself 의 your 는 /jɚ/ 로 작아요. 「자기를 깎아내리다 · 너무 겸손하다」.\n한국어 「낮추다 = low」를 넣기 쉬워요 — 이 관용구는 short 하나로 굳어 있어요. push back 은 여기선 「반대하다 · 맞서다」(2-1 의 「미루다」와 다른 뜻).",
+      "ja": "sell yourself short → /sɛl jɚsɛlf ʃɔrt/：yourselfのyourは/jɚ/と小さい。「自分を安売りする・謙遜しすぎる」。\n日本語話者は手柄を人に譲りすぎて自分の役割を言えないことが多い — 上司にこう言われたら素直に受けます。lowやsmallではなくshortで固定。push backはここでは「反対する」（2-1の「延期する」とは別の意味）。"
+     },
+     "same_line": [
+      "adv-28-02-s1"
+     ]
+    },
+    {
+     "id": "adv-28-02-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "couldn't have",
+     "opts": [
+      "couldn't have",
+      "could have",
+      "wouldn't have"
+     ],
+     "note": {
+      "ko": "I couldn't have done it → /aɪ kʊdn əv dʌnɪt/: couldn't 의 t 가 사라지고 have 는 /əv/ 로 줄어 /kʊdnəv/.\n한국어 화자는 /n/ 하나를 놓쳐 could have 로 들어요(뜻이 거꾸로) — d 뒤에 /n/ 이 울리면 couldn't, 바로 /əv/ 면 could have, /wʊ/ 로 시작하면 wouldn't.",
+      "ja": "I couldn't have done it → /aɪ kʊdn əv dʌnɪt/：couldn'tのtが消え、haveは/əv/に縮んで/kʊdnəv/。\n日本語話者は/n/一つを聞き落としてcould haveと取りがち（意味が逆）— dの後に/n/が響けばcouldn't、すぐ/əv/ならcould have、/wʊ/で始まればwouldn't。"
+     },
+     "same_line": [
+      "adv-28-02-s4"
+     ]
+    },
+    {
+     "id": "adv-28-02-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "without you",
+     "opts": [
+      "without you",
+      "without your help",
+      "without them"
+     ],
+     "note": {
+      "ko": "without you → /wɪðaʊtʃə/: without 의 t 와 you 가 합쳐 /tʃə/.\n한국어 화자는 공을 돌리는 말을 흘려들어요 — /aʊtʃə/ 로 끝나면 without you, 뒤에 /hɛlp/ 가 붙으면 without your help, /aʊðəm/ 이면 without them.",
+      "ja": "without you → /wɪðaʊtʃə/：withoutのtとyouが合わさって/tʃə/。\n日本語話者はwithoutのtに母音を足して区切りがち — /aʊtʃə/で終わればwithout you、後ろに/hɛlp/が付けばwithout your help、/aʊðəm/ならwithout them。"
+     },
+     "same_line": [
+      "adv-28-02-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-28-03",
+   "day": 2,
+   "pa": {
+    "text": "So, in hindsight, what should we have done differently?",
+    "ko": "돌이켜 보면, 우리가 뭘 다르게 했어야 했을까요?",
+    "ja": "振り返ってみて、何をどう変えるべきだったと思う？",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "So, in hindsight,",
+      "stress": "so in HIND-sight",
+      "head": "HIND",
+      "pickup": 2,
+      "syl": 4,
+      "ko": "돌이켜 보면",
+      "ja": "振り返ってみて"
+     },
+     {
+      "t": "what should we have done differently?",
+      "stress": "WHAT should we have DONE DIF-fer-ent-ly",
+      "head": "WHAT",
+      "pickup": 0,
+      "syl": 9,
+      "ko": "뭘 다르게 했어야 했을까요?",
+      "ja": "何を変えるべきだった？"
+     }
+    ],
+    "who": {
+     "ko": "레이철(팀장)",
+     "ja": "レイチェル（上司）"
+    }
+   },
+   "me": {
+    "text": "For one, we should've bought ourselves more time.",
+    "ko": "우선, 시간을 좀 더 벌어 뒀어야 했어요.",
+    "ja": "まず、もっと時間を稼いでおくべきでした。",
+    "syl": 10,
+    "chunks": [
+     {
+      "t": "For one,",
+      "stress": "for ONE",
+      "head": "ONE",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "우선",
+      "ja": "まず"
+     },
+     {
+      "t": "we should've bought ourselves more time.",
+      "stress": "we SHOULD-'ve BOUGHT our-SELVES MORE TIME",
+      "head": "SHOULD",
+      "pickup": 1,
+      "syl": 8,
+      "ko": "시간을 좀 더 벌어 뒀어야 했어요",
+      "ja": "もっと時間を稼いでおくべきでした"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-28-03-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "should we have",
+     "opts": [
+      "should we have",
+      "could we have",
+      "would we have"
+     ],
+     "note": {
+      "ko": "what should we have done → /wʌt ʃəd wi əv dʌn/: should 은 /ʃəd/, have 는 /əv/ 로 작아 /ʃədwiəv/ 로 흘러요.\n한국어 화자는 첫 자음을 흘려 should · could · would 를 못 가려요 — /ʃ/ 면 should, /k/ 면 could, /w/ 면 would.",
+      "ja": "what should we have done → /wʌt ʃəd wi əv dʌn/：shouldは/ʃəd/、haveは/əv/と小さく/ʃədwiəv/と流れます。\n日本語話者はshouldの後に母音を足して区切りがち — /ʃ/ならshould、/k/ならcould、/w/ならwould。"
+     },
+     "same_line": [
+      "adv-28-03-s2",
+      "adv-28-03-s3"
+     ]
+    },
+    {
+     "id": "adv-28-03-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "done differently",
+     "opts": [
+      "done differently",
+      "done better",
+      "done instead"
+     ],
+     "note": {
+      "ko": "done differently → /dʌn dɪfrəntli/: differently 는 빠르면 세 음절(/dɪfrəntli/).\n한국어 화자는 done 뒤를 흘려요 — /dɪf/ 면 differently, /bɛɾɚ/ 면 better, /ɪnstɛd/ 면 instead.",
+      "ja": "done differently → /dʌn dɪfrəntli/：differentlyは速いと3音節（/dɪfrəntli/）。\n日本語話者はdoneの後を聞き落としがち — /dɪf/ならdifferently、/bɛɾɚ/ならbetter、/ɪnstɛd/ならinstead。"
+     },
+     "same_line": [
+      "adv-28-03-s1",
+      "adv-28-03-s3"
+     ]
+    },
+    {
+     "id": "adv-28-03-s3",
+     "side": "pa",
+     "kind": "C",
+     "at": "hindsight",
+     "opts": [
+      "hindsight",
+      "afterthought",
+      "review"
+     ],
+     "note": {
+      "ko": "in hindsight → /ɪn haɪndsaɪt/: in 의 n 이 h 앞에서 이어지고 HIND 가 세요. 「돌이켜 보면」.\n한국어 화자는 in hindsight 를 몰라 looking back 하나로만 말해요 — 회고에서 자주 들어요. afterthought 는 「덧붙인 생각」이라 뜻이 달라요.",
+      "ja": "in hindsight → /ɪn haɪndsaɪt/：inのnがhの前でつながり、HINDが強い。「振り返ってみると」。\n日本語の「後から考えると」からafterthoughtを入れがち — afterthoughtは「付け足しの考え」で意味が違います。振り返りの定番はin hindsight。"
+     },
+     "same_line": [
+      "adv-28-03-s1",
+      "adv-28-03-s2"
+     ]
+    },
+    {
+     "id": "adv-28-03-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "should've",
+     "opts": [
+      "should've",
+      "could've",
+      "would've"
+     ],
+     "note": {
+      "ko": "we should've bought → /wi ʃʊɾəv bɔt/: should've 의 d 가 굴러 /ʃʊɾəv/, ’ve 는 /əv/ 하나로 작아요.\n한국어 화자는 첫 자음을 흘려 should · could · would 를 못 가려요 — /ʃ/ 면 should've(했어야), /k/ 면 could've(할 수도 있었다), /w/ 면 would've.",
+      "ja": "we should've bought → /wi ʃʊɾəv bɔt/：should'veのdがはじいて/ʃʊɾəv/、’veは/əv/一つと小さい。\n日本語話者はshould haveを4拍で待ちがち — 実際は/ʃʊɾəv/。/ʃ/ならshould've、/k/ならcould've、/w/ならwould've。"
+     },
+     "same_line": [
+      "adv-28-03-s5"
+     ]
+    },
+    {
+     "id": "adv-28-03-s5",
+     "side": "me",
+     "kind": "R",
+     "at": "bought ourselves",
+     "opts": [
+      "bought ourselves",
+      "bought us",
+      "bought them"
+     ],
+     "spiral_of": "adv_u23:buy some time",
+     "note": {
+      "ko": "bought ourselves → /bɔɾaʊɚsɛlvz/: bought 의 t 가 굴러 ourselves 에 붙어요(2-3 단원 buy some time).\n한국어 화자는 붙은 대명사를 흘려들어요 — /aʊɚsɛlvz/ 면 ourselves, /bɔɾəs/ 면 us, /bɔʔðəm/ 이면 them.",
+      "ja": "bought ourselves → /bɔɾaʊɚsɛlvz/：boughtのtがはじいてourselvesにつきます（2-3のbuy some time）。\n日本語話者はくっついた代名詞を聞き流しがち — /aʊɚsɛlvz/ならourselves、/bɔɾəs/ならus、/bɔʔðəm/ならthem。"
+     },
+     "same_line": [
+      "adv-28-03-s4"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-28-04",
+   "day": 2,
+   "pa": {
+    "text": "Agreed. There were a lot of moving parts, though.",
+    "ko": "맞아요. 그래도 얽힌 일이 정말 많았죠.",
+    "ja": "そうだね。でも、動く要素がとにかく多かったから。",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "Agreed.",
+      "stress": "a-GREED",
+      "head": "GREED",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "맞아요",
+      "ja": "そうだね"
+     },
+     {
+      "t": "There were a lot of moving parts, though.",
+      "stress": "there were a LOT of MOV-ing PARTS THOUGH",
+      "head": "LOT",
+      "pickup": 3,
+      "syl": 9,
+      "ko": "그래도 얽힌 일이 많았죠",
+      "ja": "でも動く要素が多かった"
+     }
+    ],
+    "who": {
+     "ko": "레이철(팀장)",
+     "ja": "レイチェル（上司）"
+    }
+   },
+   "me": {
+    "text": "True. But we've been through a lot together.",
+    "ko": "맞아요. 그래도 우리 함께 많은 걸 겪어 냈죠.",
+    "ja": "確かに。でも、みんなでいろいろ乗り越えてきましたね。",
+    "syl": 10,
+    "chunks": [
+     {
+      "t": "True.",
+      "stress": "TRUE",
+      "head": "TRUE",
+      "pickup": 0,
+      "syl": 1,
+      "ko": "맞아요",
+      "ja": "確かに"
+     },
+     {
+      "t": "But we've been through a lot together.",
+      "stress": "but we've been THROUGH a LOT to-GETH-er",
+      "head": "THROUGH",
+      "pickup": 3,
+      "syl": 9,
+      "ko": "그래도 함께 많은 걸 겪어 냈죠",
+      "ja": "でもみんなで乗り越えてきた"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-28-04-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "There were",
+     "opts": [
+      "There were",
+      "There'll be",
+      "We had"
+     ],
+     "note": {
+      "ko": "There were a lot → /ðɛr wɚ ə lɑt/: were 는 /wɚ/ 로 작아 there 에 붙어요.\n한국어 화자는 /w/ 를 놓쳐 시제를 못 잡아요 — /ðɛrwɚ/ 면 지난 일(were), /ðɛrəlbi/ 면 there'll be, 첫머리가 /wihæd/ 면 we had.",
+      "ja": "There were a lot → /ðɛr wɚ ə lɑt/：wereは/wɚ/と小さくthereにつきます。\n日本語話者は/w/を聞き落として時制を取り違えがち — /ðɛrwɚ/なら過去(were)、/ðɛrəlbi/ならthere'll be、頭が/wihæd/ならwe had。"
+     },
+     "same_line": [
+      "adv-28-04-s2",
+      "adv-28-04-s3"
+     ]
+    },
+    {
+     "id": "adv-28-04-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "a lot of",
+     "opts": [
+      "a lot of",
+      "a couple of",
+      "so many"
+     ],
+     "note": {
+      "ko": "a lot of moving parts → /əlɑɾə muːvɪŋ/: of 의 v 가 m 앞에서 빠져 /əlɑɾə/.\n한국어 화자는 of 를 찾다 놓쳐요 — of 는 /ə/ 하나예요. /lɑɾə/ 면 a lot of, /kʌpələ/ 면 a couple of, /soʊmɛni/ 면 so many.",
+      "ja": "a lot of moving parts → /əlɑɾə muːvɪŋ/：ofのvがmの前で落ちて/əlɑɾə/。\n日本語話者はofを1拍として待ちがち — ofは/ə/一つ。/lɑɾə/ならa lot of、/kʌpələ/ならa couple of、/soʊmɛni/ならso many。"
+     },
+     "same_line": [
+      "adv-28-04-s1",
+      "adv-28-04-s3"
+     ]
+    },
+    {
+     "id": "adv-28-04-s3",
+     "side": "pa",
+     "kind": "C",
+     "at": "moving",
+     "opts": [
+      "moving",
+      "mobile",
+      "motion"
+     ],
+     "note": {
+      "ko": "moving parts → /muːvɪŋ pɑrts/: MOV 와 PARTS 가 세요. 「(얽혀 돌아가는) 일이 많다」 — 기계 부품에서 온 말.\n한국어 「변수가 많다」를 옮길 말을 찾다 막혀요 — 회고에서는 a lot of moving parts 한 덩어리로. mobile parts 는 「휴대용 부품」이 돼요.",
+      "ja": "moving parts → /muːvɪŋ pɑrts/：MOVとPARTSが強い。「(絡み合って動く)要素が多い」— 機械の部品から来た言い方。\n日本語の「動く部分」からmobileを入れがち — mobile partsは「持ち運べる部品」。振り返りの定番はa lot of moving parts。"
+     },
+     "same_line": [
+      "adv-28-04-s1",
+      "adv-28-04-s2"
+     ]
+    },
+    {
+     "id": "adv-28-04-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "we've been through",
+     "opts": [
+      "we've been through",
+      "we went through",
+      "we've gone through"
+     ],
+     "note": {
+      "ko": "we've been through → /wiv bɪn θru/: ’ve 의 v 는 b 앞에서 거의 사라지고 been 이 짧게 through 에 붙어요.\n한국어 화자는 /bɪn/ 과 /wɛnt/ 를 못 가려요 — /bɪn/ 이면 we've been, /wɛnt/ 면 we went, /ɡɔn/ 이면 we've gone.",
+      "ja": "we've been through → /wiv bɪn θru/：’veのvはbの前でほぼ消え、beenが短くthroughにつきます。\n日本語話者は/bɪn/と/wɛnt/を聞き分けにくい — /bɪn/ならwe've been、/wɛnt/ならwe went、/ɡɔn/ならwe've gone。"
+     },
+     "same_line": []
+    }
+   ]
+  }
+ ]
+}

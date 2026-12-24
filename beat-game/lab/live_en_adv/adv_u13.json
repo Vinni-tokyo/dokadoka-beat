@@ -1,0 +1,661 @@
+{
+ "v": "2026-12-23",
+ "lang": "en",
+ "level": "adv",
+ "learners": [
+  "ko",
+  "ja"
+ ],
+ "key": "adv_u13",
+ "target": "R",
+ "title": {
+  "ko": "집 보러 가서",
+  "ja": "内見の日"
+ },
+ "scene": {
+  "ko": "레아와 약속한 날, 집을 보러 왔어요. 거실은 밝지만 수납이 걱정돼요. 나는 흠을 부드럽게 짚고, 바로 정하지 않고 하루 생각해 보기로 해요.",
+  "ja": "レアと約束した日、部屋を見に来ました。リビングは明るいけれど、収納が気になります。わたしは気になる点をやんわり伝え、すぐには決めずに一晩考えることにします。"
+ },
+ "who": {
+  "pa": {
+   "ko": "레아(중개인)",
+   "ja": "レア（仲介業者）"
+  },
+  "me": {
+   "ko": "나",
+   "ja": "わたし"
+  }
+ },
+ "day_spots": {
+  "1": 7,
+  "2": 7
+ },
+ "day_order": {
+  "1": [
+   "adv-13-01-s1",
+   "adv-13-01-s3",
+   "adv-13-02-s1",
+   "adv-13-02-s3",
+   "adv-13-01-s2",
+   "adv-13-01-s4",
+   "adv-13-02-s2",
+   "adv-13-02-s4"
+  ],
+  "2": [
+   "adv-13-03-s1",
+   "adv-13-03-s3",
+   "adv-13-04-s1",
+   "adv-13-04-s3",
+   "adv-13-03-s2",
+   "adv-13-03-s4",
+   "adv-13-04-s2",
+   "adv-13-04-s4"
+  ]
+ },
+ "rules": {
+  "order": "같은 문장(same_line) 자리는 연달아 내지 않음 · day_order 는 간격 ≥ 2 로 짠 추천 순서",
+  "screen": "빈칸 문제에서 같은 문장의 다른 자리는 글로 보이지 않게(…) · F 맥락(상대 말)은 소리로만 · 글은 답한 뒤에"
+ },
+ "pairs": [
+  {
+   "key": "adv-13-01",
+   "day": 1,
+   "pa": {
+    "text": "So this is the living room. It's kind of cozy, but it gets great light.",
+    "ko": "여기가 거실이에요. 좀 아담하긴 한데, 햇빛이 정말 잘 들어요.",
+    "ja": "ここがリビングです。ちょっとこぢんまりしてますけど、日当たりはすごくいいんですよ。",
+    "syl": 17,
+    "chunks": [
+     {
+      "t": "So this is the living room.",
+      "stress": "so THIS is the LIV-ing room",
+      "head": "THIS",
+      "pickup": 1,
+      "syl": 7,
+      "ko": "여기가 거실이에요",
+      "ja": "ここがリビングです"
+     },
+     {
+      "t": "It's kind of cozy,",
+      "stress": "it's KIND of CO-zy",
+      "head": "KIND",
+      "pickup": 1,
+      "syl": 5,
+      "ko": "좀 아담하긴 한데",
+      "ja": "ちょっとこぢんまりしてますけど"
+     },
+     {
+      "t": "but it gets great light.",
+      "stress": "but it GETS GREAT LIGHT",
+      "head": "GETS",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "햇빛이 정말 잘 들어요",
+      "ja": "日当たりはすごくいいです"
+     }
+    ],
+    "who": {
+     "ko": "레아(중개인)",
+     "ja": "レア（仲介業者）"
+    }
+   },
+   "me": {
+    "text": "Oh, I like it. Is there a lot of storage, though?",
+    "ko": "아, 마음에 들어요. 근데 수납공간은 많아요?",
+    "ja": "へえ、いいですね。でも収納は多いですか。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Oh, I like it.",
+      "stress": "oh I LIKE it",
+      "head": "LIKE",
+      "pickup": 2,
+      "syl": 4,
+      "ko": "아, 마음에 들어요",
+      "ja": "へえ、いいですね"
+     },
+     {
+      "t": "Is there a lot of storage, though?",
+      "stress": "is there a LOT of STOR-age THOUGH",
+      "head": "LOT",
+      "pickup": 3,
+      "syl": 8,
+      "ko": "근데 수납공간은 많아요?",
+      "ja": "でも収納は多いですか"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-13-01-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "kind of",
+     "opts": [
+      "kind of",
+      "pretty",
+      "quite"
+     ],
+     "note": {
+      "ko": "kind of cozy → /kaɪnə koʊzi/: of 는 /ə/ 하나로 줄고 kind 의 d 도 거의 빠져 붙어요. 여기서는 「종류」가 아니라 「좀 · 약간」이에요.\n한국어 화자는 kind 를 「종류」로 듣고 뒤 명사를 기다려요 — 형용사 앞 kind of 는 말을 부드럽게 깎는 말이에요. pretty 는 /prɪɾi/ 로 /pr/ 이, quite 는 /kw/ 로 시작해요.",
+      "ja": "kind of cozy → /kaɪnə koʊzi/：ofは/ə/一つに縮み、kindのdもほぼ落ちてくっつきます。ここでは「種類」ではなく「ちょっと・やや」。\n日本語話者はkind ofを4拍で待ちがち — 実際は2拍弱。prettyは/prɪɾi/の/pr/、quiteは/kw/で始まります。"
+     },
+     "same_line": [
+      "adv-13-01-s2"
+     ]
+    },
+    {
+     "id": "adv-13-01-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "but it gets",
+     "opts": [
+      "but it gets",
+      "but it has",
+      "but that gets"
+     ],
+     "note": {
+      "ko": "but it gets → /bʌɾɪɡɛts/: but 의 t 가 모음 앞에서 굴러 /ɾ/, it 의 t 는 g 앞에서 막히기만 해요. 한 덩어리예요.\n한국어 화자는 but · it 을 따로 닫아 끊어요 — it has 면 /ɪɾ hæz/ 로 /h/ 와 /z/ 가, that 이면 /ðæ/ 가 들려요.",
+      "ja": "but it gets → /bʌɾɪɡɛts/：butのtが母音の前ではじいて/ɾ/、itのtはgの前で止めるだけ。ひとかたまりです。\n日本語話者はbut・itに母音を足して区切りがち — it hasなら/ɪɾ hæz/で/h/と/z/、thatなら/ðæ/が聞こえます。"
+     },
+     "same_line": [
+      "adv-13-01-s1"
+     ]
+    },
+    {
+     "id": "adv-13-01-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "Is there a",
+     "opts": [
+      "Is there a",
+      "Has it got a",
+      "Does it have a"
+     ],
+     "note": {
+      "ko": "Is there a lot of → /ɪzðɛrə lɑɾəv/: is 의 z 와 there 의 th 가 붙어 /ɪzðɛ/, a 는 /ə/ 로 there 끝에 붙어요. 묻는 말 첫머리라 아주 약해요.\n한국어 화자는 첫 낱말을 크게 기다려요 — has it got 이면 /hæzɪ ɡɑɾə/ 로 /h/ 와 /ɡ/ 가, does it have 면 /dəzɪ hæv/ 로 /d/ 와 /h/ 가 들려요.",
+      "ja": "Is there a lot of → /ɪzðɛrə lɑɾəv/：isのzとthereのthがくっつき/ɪzðɛ/、aは/ə/でthereの最後につきます。疑問文の頭でとても弱い。\n日本語話者は頭の語を大きく待ちがち — has it gotなら/hæzɪ ɡɑɾə/の/h/と/ɡ/、does it haveなら/dəzɪ hæv/の/d/と/h/が聞こえます。"
+     },
+     "same_line": [
+      "adv-13-01-s4"
+     ]
+    },
+    {
+     "id": "adv-13-01-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "though",
+     "opts": [
+      "though",
+      "too",
+      "then"
+     ],
+     "note": {
+      "ko": "storage, though → /stɔrɪʤ ðoʊ/: 문장 끝 though 는 「그래도 · 근데」로 앞 말을 살짝 뒤집어요. 짧고 내려가요.\n한국어 화자는 끝의 짧은 낱말을 흘려들어요 — though 는 /ðoʊ/(오우), then 은 /ðɛn/(끝 n), too 는 /tuː/(t 로 시작)이에요.",
+      "ja": "storage, though → /stɔrɪʤ ðoʊ/：文末のthoughは「でも・とはいえ」で前の話を少しひっくり返します。短く下がります。\n日本語話者は文末の短い語を聞き流しがち — thoughは/ðoʊ/、thenは/ðɛn/（最後がn）、tooは/tuː/（頭がt）です。"
+     },
+     "same_line": [
+      "adv-13-01-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-13-02",
+   "day": 1,
+   "pa": {
+    "text": "Not a ton, honestly. You'd have to use the closet in the hall.",
+    "ko": "솔직히 많진 않아요. 복도 붙박이장을 쓰셔야 할 거예요.",
+    "ja": "正直、そんなに多くはないです。廊下のクローゼットを使うことになりますね。",
+    "syl": 16,
+    "chunks": [
+     {
+      "t": "Not a ton, honestly.",
+      "stress": "NOT a TON HON-est-ly",
+      "head": "NOT",
+      "pickup": 0,
+      "syl": 6,
+      "ko": "솔직히 많진 않아요",
+      "ja": "正直、多くはないです"
+     },
+     {
+      "t": "You'd have to use the closet",
+      "stress": "you'd HAVE to USE the CLOS-et",
+      "head": "HAVE",
+      "pickup": 1,
+      "syl": 7,
+      "ko": "붙박이장을 쓰셔야 할 거예요",
+      "ja": "クローゼットを使うことになります"
+     },
+     {
+      "t": "in the hall.",
+      "stress": "in the HALL",
+      "head": "HALL",
+      "pickup": 2,
+      "syl": 3,
+      "ko": "복도에 있는",
+      "ja": "廊下の"
+     }
+    ],
+    "who": {
+     "ko": "레아(중개인)",
+     "ja": "レア（仲介業者）"
+    }
+   },
+   "me": {
+    "text": "Hmm, okay. So it's sort of on the small side, then?",
+    "ko": "음, 그렇군요. 그럼 좀 작은 편이네요?",
+    "ja": "うーん、なるほど。じゃあ、ちょっと狭めってことですね。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Hmm, okay.",
+      "stress": "HMM o-KAY",
+      "head": "HMM",
+      "pickup": 0,
+      "syl": 3,
+      "ko": "음, 그렇군요",
+      "ja": "うーん、なるほど"
+     },
+     {
+      "t": "So it's sort of on the small side, then?",
+      "stress": "so it's SORT of on the SMALL SIDE THEN",
+      "head": "SORT",
+      "pickup": 2,
+      "syl": 9,
+      "ko": "그럼 좀 작은 편이네요?",
+      "ja": "じゃあちょっと狭めですね"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-13-02-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "Not a ton",
+     "opts": [
+      "Not a ton",
+      "Not at all",
+      "Not as much"
+     ],
+     "note": {
+      "ko": "Not a ton → /nɑɾə tʌn/: not 의 t 가 굴러 a 와 붙어  ton 은 짧은 /tʌn/ — 「많이(a ton of)」의 부정이에요.\n한국어 화자는 not a 를 at 으로 잘못 붙여 들어요 — at all 이면 /əɾɔl/ 로 끝이 /ɔl/, as much 면 /əz mʌʧ/ 로 /z/ 와 /ʧ/ 가 들려요.",
+      "ja": "Not a ton → /nɑɾə tʌn/：notのtがはじいてaとくっつきます。tonは短い/tʌn/ — 「たくさん（a ton of）」の否定です。\n日本語話者はnot aに母音を足して3拍で待ちがち — at allなら最後が/ɔl/、as muchなら/z/と/ʧ/が聞こえます。"
+     },
+     "same_line": [
+      "adv-13-02-s2"
+     ]
+    },
+    {
+     "id": "adv-13-02-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "You'd have to",
+     "opts": [
+      "You'd have to",
+      "You'd want to",
+      "You'd need to"
+     ],
+     "note": {
+      "ko": "You'd have to → /jud hæftə/: you'd 의 d 는 h 앞에서 거의 안 들리고 have to 는 v 가 f 로 바뀌어 /hæftə/ 예요.\n한국어 화자는 have to 를 두 낱말로 기다려 /hæftə/ 를 놓쳐요 — want to 는 /wɑnə/(t 없음), need to 는 /niːtə/ 예요.",
+      "ja": "You'd have to → /jud hæftə/：you'dのdはhの前でほぼ聞こえず、have toはvがfに変わって/hæftə/。\n日本語話者は2語で待って/hæftə/を聞き逃しがち — want toは/wɑnə/（tなし）、need toは/niːtə/です。"
+     },
+     "same_line": [
+      "adv-13-02-s1"
+     ]
+    },
+    {
+     "id": "adv-13-02-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "sort of",
+     "opts": [
+      "sort of",
+      "more",
+      "a bit"
+     ],
+     "note": {
+      "ko": "sort of on the → /sɔrɾə ɑnðə/: sort 의 t 가 굴러 of 와 붙고, of 는 /ə/ 하나예요.\n한국어 화자는 깎아 말하기 없이 small 만 들어요 — 원어민은 흠을 짚을 때 sort of 로 한 번 누그러뜨려요. more 는 /mɔr/, a bit 은 /əbɪʔ/ 로 첫 소리가 달라요.",
+      "ja": "sort of on the → /sɔrɾə ɑnðə/：sortのtがはじいてofとくっつき、ofは/ə/一つ。\n日本語話者は欠点を言うときa littleだけで済ませがち — ネイティブはsort ofでもう一段やわらげます。moreは/mɔr/、a bitは/əbɪʔ/で頭の音が違います。"
+     },
+     "same_line": [
+      "adv-13-02-s4"
+     ]
+    },
+    {
+     "id": "adv-13-02-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "on the small side",
+     "opts": [
+      "on the small side",
+      "a small side",
+      "at the small side"
+     ],
+     "opts_ko": [
+      "on the small side",
+      "a small side",
+      "at the small side"
+     ],
+     "opts_ja": [
+      "on the small side",
+      "small-ish side",
+      "in the small side"
+     ],
+     "note": {
+      "ko": "on the small side → /ɑnðə smɔl saɪd/: 「작은 편」 — 흠을 부드럽게 말하는 고정 표현(on the expensive side 도 같은 꼴).\n한국어 「작은 편」을 옮기면 a small side 가 나와요 — 「편」은 on the ... side 한 짝이에요. 전치사는 on 이에요(at 이 아님).",
+      "ja": "on the small side → /ɑnðə smɔl saɪd/：「小さめ・狭め」— 欠点をやわらかく言う決まった形（on the expensive sideも同じ）。\n日本語の「狭め」の「め」をそのまま足しがち — 「〜め」はon the ... sideで一組です。前置詞はonです（atではない）。"
+     },
+     "same_line": [
+      "adv-13-02-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-13-03",
+   "day": 2,
+   "pa": {
+    "text": "There's a gym downstairs, and the fridge comes with the place.",
+    "ko": "아래층에 헬스장이 있고, 냉장고는 집에 딸려 있어요.",
+    "ja": "下の階にジムがあって、冷蔵庫は部屋に付いてます。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "There's a gym downstairs,",
+      "stress": "there's a GYM down-STAIRS",
+      "head": "GYM",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "아래층에 헬스장이 있고",
+      "ja": "下の階にジムがあって"
+     },
+     {
+      "t": "and the fridge comes with the place.",
+      "stress": "and the FRIDGE COMES with the PLACE",
+      "head": "FRIDGE",
+      "pickup": 2,
+      "syl": 7,
+      "ko": "냉장고는 집에 딸려 있어요",
+      "ja": "冷蔵庫は部屋に付いてます"
+     }
+    ],
+    "who": {
+     "ko": "레아(중개인)",
+     "ja": "レア（仲介業者）"
+    }
+   },
+   "me": {
+    "text": "Okay. I'm in no rush, so I'll keep looking a little longer.",
+    "ko": "그렇군요. 급하진 않아서, 조금 더 찾아볼게요.",
+    "ja": "なるほど。急いではいないので、もう少し探してみます。",
+    "syl": 16,
+    "chunks": [
+     {
+      "t": "Okay. I'm in no rush,",
+      "stress": "o-KAY I'm in NO RUSH",
+      "head": "KAY",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "그렇군요. 급하진 않아서",
+      "ja": "なるほど。急いではいないので"
+     },
+     {
+      "t": "so I'll keep looking",
+      "stress": "so I'll KEEP LOOK-ing",
+      "head": "KEEP",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "계속 찾아볼게요",
+      "ja": "探し続けます"
+     },
+     {
+      "t": "a little longer.",
+      "stress": "a LIT-tle LON-ger",
+      "head": "LIT",
+      "pickup": 1,
+      "syl": 5,
+      "ko": "조금 더",
+      "ja": "もう少し"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-13-03-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "There's a",
+     "opts": [
+      "There's a",
+      "There used to be a",
+      "There'll be a"
+     ],
+     "note": {
+      "ko": "There's a gym → /ðɛrzə ʤɪm/: there's 의 z 가 a 에 붙어 /ðɛrzə/ 한 덩어리, 첫 강세는 GYM 이에요.\n한국어 화자는 there 를 길게 기다려요 — used to be 면 /juːstə bi/ 로 음절이 셋 늘고, there'll be 면 /ðɛrl bi/ 로 /l/ 과 /b/ 가 들려요.",
+      "ja": "There's a gym → /ðɛrzə ʤɪm/：there'sのzがaにつき/ðɛrzə/で一続き、最初の強勢はGYM。\n日本語話者はthereを長く待ちがち — used to beなら/juːstə bi/で3音節増え、there'll beなら/l/と/b/が聞こえます。"
+     },
+     "same_line": [
+      "adv-13-03-s2"
+     ]
+    },
+    {
+     "id": "adv-13-03-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "comes",
+     "opts": [
+      "comes",
+      "includes",
+      "attaches"
+     ],
+     "spiral_of": "adv_u12:come with",
+     "note": {
+      "ko": "comes with the place → /kʌmz wɪð ðə pleɪs/: 1-2 의 come with(딸려 오다) 그대로 — 주어가 물건(fridge)이에요.\n한국어 「포함되다」에서 includes with 를 넣기 쉬워요 — include 는 with 없이 The rent includes the fridge 꼴이에요.",
+      "ja": "comes with the place → /kʌmz wɪð ðə pleɪs/：1-2のcome with（付いてくる）そのまま — 主語が物（fridge）です。\n日本語の「付いている」からattaches withにしがち — attachは「添付・取り付け」で、物件に付いてくるのはcome with。"
+     },
+     "same_line": [
+      "adv-13-03-s1"
+     ]
+    },
+    {
+     "id": "adv-13-03-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "in no rush",
+     "opts": [
+      "in no rush",
+      "in a rush",
+      "in a bit of a rush"
+     ],
+     "spiral_of": "adv_u01:in no rush",
+     "note": {
+      "ko": "I'm in no rush → /aɪmɪn noʊ rʌʃ/: 1-1 과 같은 꼴 — I'm 의 m 이 in 에 붙고 센 것은 NO 하나예요.\na 와 no 를 같은 약한 말로 흘리면 뜻이 거꾸로 돼요 — /noʊ/ 는 길고 세고, a 는 /ə/, a bit of a 는 /əbɪɾəvə/ 로 음절이 늘어요.",
+      "ja": "I'm in no rush → /aɪmɪn noʊ rʌʃ/：1-1と同じ形 — I'mのmがinにつき、強いのはNOだけ。\naとnoを同じ小さな語として聞き流すと意味が逆に — /noʊ/は長く強く、aは/ə/、a bit of aは/əbɪɾəvə/で音節が増えます。"
+     },
+     "same_line": [
+      "adv-13-03-s4"
+     ]
+    },
+    {
+     "id": "adv-13-03-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "a little longer",
+     "opts": [
+      "a little longer",
+      "a lot longer",
+      "a little more"
+     ],
+     "note": {
+      "ko": "a little longer → /ə lɪɾl̩ lɔŋɡɚ/: a 는 /ə/, little 의 t 는 굴러 /lɪɾl̩/ 이라 짧아요.\n한국어 화자는 맨 앞 a 와 굴린 t 를 놓쳐요 — a lot 이면 /əlɑʔ/ 로 모음이 /ɑ/, more 면 끝이 /mɔr/ 예요.",
+      "ja": "a little longer → /ə lɪɾl̩ lɔŋɡɚ/：aは/ə/、littleのtははじいて/lɪɾl̩/と短い。\n日本語話者はlittleに母音を足して待ちがち — a lotなら母音が/ɑ/、moreなら最後が/mɔr/です。"
+     },
+     "same_line": [
+      "adv-13-03-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-13-04",
+   "day": 2,
+   "pa": {
+    "text": "Totally fair. Do you want to sleep on it and let me know?",
+    "ko": "충분히 그럴 만해요. 하루 생각해 보고 알려 주실래요?",
+    "ja": "もちろんです。一晩考えてから連絡してもらえますか。",
+    "syl": 15,
+    "chunks": [
+     {
+      "t": "Totally fair.",
+      "stress": "TO-tal-ly FAIR",
+      "head": "TO",
+      "pickup": 0,
+      "syl": 4,
+      "ko": "충분히 그럴 만해요",
+      "ja": "もちろんです"
+     },
+     {
+      "t": "Do you want to sleep on it",
+      "stress": "do you want to SLEEP ON it",
+      "head": "SLEEP",
+      "pickup": 4,
+      "syl": 7,
+      "ko": "하루 생각해 보실래요?",
+      "ja": "一晩考えますか"
+     },
+     {
+      "t": "and let me know?",
+      "stress": "and let me KNOW",
+      "head": "KNOW",
+      "pickup": 3,
+      "syl": 4,
+      "ko": "그리고 알려 주실래요?",
+      "ja": "それから連絡を"
+     }
+    ],
+    "who": {
+     "ko": "레아(중개인)",
+     "ja": "レア（仲介業者）"
+    }
+   },
+   "me": {
+    "text": "Yeah, I think I will. I kind of want to see two more places first.",
+    "ko": "네, 그럴게요. 사실 두 군데 더 먼저 보고 싶거든요.",
+    "ja": "はい、そうします。実はあと2件、先に見ておきたくて。",
+    "syl": 16,
+    "chunks": [
+     {
+      "t": "Yeah, I think I will.",
+      "stress": "YEAH I THINK I WILL",
+      "head": "YEAH",
+      "pickup": 0,
+      "syl": 5,
+      "ko": "네, 그럴게요",
+      "ja": "はい、そうします"
+     },
+     {
+      "t": "I kind of want to see two more places first.",
+      "stress": "I KIND of want to SEE TWO MORE PLAC-es FIRST",
+      "head": "KIND",
+      "pickup": 1,
+      "syl": 11,
+      "ko": "사실 두 군데 더 먼저 보고 싶어요",
+      "ja": "実はあと2件先に見ておきたくて"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-13-04-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "Do you want to",
+     "opts": [
+      "Do you want to",
+      "Don't you want to",
+      "Why don't you"
+     ],
+     "note": {
+      "ko": "Do you want to → /dəjə wɑnə/: do 는 /də/, you 는 /jə/, want to 는 t 가 빠져 /wɑnə/. 네 낱말이 세 음절쯤이에요.\n한국어 화자는 첫 do 를 놓쳐 부정을 못 잡아요 — don't 면 /doʊnʧə/ 로 /n/ 과 /ʧ/ 가, why don't you 면 첫 /waɪ/ 가 들리고 want 가 없어요.",
+      "ja": "Do you want to → /dəjə wɑnə/：doは/də/、youは/jə/、want toはtが落ちて/wɑnə/。4語が3音節ほど。\n日本語話者は4語を全部待ちがち — don'tなら/n/と/ʧ/、why don't youなら頭の/waɪ/が聞こえてwantがありません。"
+     },
+     "same_line": [
+      "adv-13-04-s2"
+     ]
+    },
+    {
+     "id": "adv-13-04-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "let me know",
+     "opts": [
+      "let me know",
+      "let us know",
+      "tell me"
+     ],
+     "note": {
+      "ko": "let me know → /lɛmi noʊ/: let 의 t 가 m 앞에서 사라져  KNOW 만 세요.\n한국어 화자는 let 의 t 를 찾다 me 를 놓쳐요 — us 면 /lɛɾəs/ 로 굴린 t 와 /s/ 가, tell 이면 첫 소리 /t/ 가 들려요.",
+      "ja": "let me know → /lɛmi noʊ/：letのtがmの前で消えます。強いのはKNOWだけ。\n日本語話者はtを立てて待ちがち — usならはじいたtと/s/、tellなら頭の/t/が聞こえます。"
+     },
+     "same_line": [
+      "adv-13-04-s1"
+     ]
+    },
+    {
+     "id": "adv-13-04-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "kind of",
+     "opts": [
+      "kind of",
+      "really",
+      "still"
+     ],
+     "note": {
+      "ko": "I kind of want to → /aɪ kaɪnə wɑnə/: of 는 /ə/ 로 want 앞에 붙고, want to 는 t 가 빠져 /wɑnə/. 「좀 ~하고 싶어서요」 하고 바람을 누그러뜨려요.\n한국어 화자는 kind of 를 「종류」로 들어 문장 짜임을 놓쳐요 — 동사 앞 kind of 도 「좀 · 사실」이에요. really 는 /rɪli/, still 은 /st/ 로 시작해요.",
+      "ja": "I kind of want to → /aɪ kaɪnə wɑnə/：ofは/ə/でwantの前につき、want toはtが落ちて/wɑnə/。「ちょっと〜したくて」と希望をやわらげます。\n日本語話者は断る理由を長く説明しがち — ネイティブはkind ofひとつで角を取ります。reallyは/rɪli/、stillは/st/で始まります。"
+     },
+     "same_line": [
+      "adv-13-04-s4"
+     ]
+    },
+    {
+     "id": "adv-13-04-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "want to",
+     "opts": [
+      "want to",
+      "need to",
+      "ought to"
+     ],
+     "note": {
+      "ko": "want to see → /wɑnə siː/: n 뒤 t 가 사라져 /wɑnə/. 글로는 want to 지만 소리는 wanna 예요.\n한국어 화자는 /t/ 를 찾다가 놓쳐요 — need to 는 /niːtə/ 로 t 가 남고, ought to 는 /ɔɾə/ 로 첫 모음이 /ɔ/ 예요.",
+      "ja": "want to see → /wɑnə siː/：nの後のtが消えて/wɑnə/。文字はwant toでも音はwannaです。\n日本語話者は/t/を探して聞き逃しがち — need toは/niːtə/でtが残り、ought toは/ɔɾə/で頭の母音が/ɔ/です。"
+     },
+     "same_line": [
+      "adv-13-04-s3"
+     ]
+    }
+   ]
+  }
+ ]
+}

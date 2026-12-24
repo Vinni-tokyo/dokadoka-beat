@@ -1,0 +1,661 @@
+{
+ "v": "2026-12-23",
+ "lang": "en",
+ "level": "adv",
+ "learners": [
+  "ko",
+  "ja"
+ ],
+ "key": "adv_u15",
+ "target": "R",
+ "title": {
+  "ko": "아래층 이웃",
+  "ja": "下の階の住人"
+ },
+ "scene": {
+  "ko": "새 집에 들어온 지 일주일. 밤마다 아래층에서 음악 소리가 올라와요. 계단에서 아래층 이웃 마커스를 만났어요. 나는 불편을 돌려 말하고, 사과는 웃으며 받아 줘요.",
+  "ja": "新しい部屋に入って一週間。毎晩、下の階から音楽が聞こえてきます。階段で下の階のマーカスに会いました。わたしは困っていることを遠回しに伝え、謝られたら笑って受け流します。"
+ },
+ "who": {
+  "pa": {
+   "ko": "마커스(아래층 이웃)",
+   "ja": "マーカス（下の階の住人）"
+  },
+  "me": {
+   "ko": "나",
+   "ja": "わたし"
+  }
+ },
+ "day_spots": {
+  "1": 8,
+  "2": 7
+ },
+ "day_order": {
+  "1": [
+   "adv-15-01-s1",
+   "adv-15-01-s3",
+   "adv-15-02-s1",
+   "adv-15-02-s3",
+   "adv-15-01-s2",
+   "adv-15-01-s4",
+   "adv-15-02-s2",
+   "adv-15-02-s4"
+  ],
+  "2": [
+   "adv-15-03-s1",
+   "adv-15-03-s3",
+   "adv-15-04-s1",
+   "adv-15-04-s3",
+   "adv-15-03-s2",
+   "adv-15-03-s4",
+   "adv-15-04-s2",
+   "adv-15-04-s4"
+  ]
+ },
+ "rules": {
+  "order": "같은 문장(same_line) 자리는 연달아 내지 않음 · day_order 는 간격 ≥ 2 로 짠 추천 순서",
+  "screen": "빈칸 문제에서 같은 문장의 다른 자리는 글로 보이지 않게(…) · F 맥락(상대 말)은 소리로만 · 글은 답한 뒤에"
+ },
+ "pairs": [
+  {
+   "key": "adv-15-01",
+   "day": 1,
+   "pa": {
+    "text": "Hey, I'm Marcus, from downstairs. Hope the music isn't too much.",
+    "ko": "안녕하세요, 아래층 마커스예요. 음악 소리가 너무 크진 않았으면 좋겠네요.",
+    "ja": "どうも、下の階のマーカスです。音楽、うるさすぎないといいんだけど。",
+    "syl": 15,
+    "chunks": [
+     {
+      "t": "Hey, I'm Marcus, from downstairs.",
+      "stress": "HEY I'm MAR-cus from DOWN-stairs",
+      "head": "HEY",
+      "pickup": 0,
+      "syl": 7,
+      "ko": "안녕하세요, 아래층 마커스예요",
+      "ja": "どうも、下の階のマーカスです"
+     },
+     {
+      "t": "Hope the music isn't too much.",
+      "stress": "HOPE the MU-sic IS-n't too MUCH",
+      "head": "HOPE",
+      "pickup": 0,
+      "syl": 8,
+      "ko": "음악 소리가 너무 크진 않았으면 좋겠네요",
+      "ja": "音楽、うるさすぎないといいんだけど"
+     }
+    ],
+    "who": {
+     "ko": "마커스(아래층 이웃)",
+     "ja": "マーカス（下の階の住人）"
+    }
+   },
+   "me": {
+    "text": "Well, kind of. I was wondering if you could keep it down.",
+    "ko": "음, 사실 좀요. 소리를 좀 줄여 주실 수 있을까 해서요.",
+    "ja": "うーん、ちょっと。音を少し小さくしてもらえないかなと思って。",
+    "syl": 14,
+    "chunks": [
+     {
+      "t": "Well, kind of.",
+      "stress": "well KIND of",
+      "head": "KIND",
+      "pickup": 1,
+      "syl": 3,
+      "ko": "음, 사실 좀요",
+      "ja": "うーん、ちょっと"
+     },
+     {
+      "t": "I was wondering if",
+      "stress": "I was WON-der-ing if",
+      "head": "WON",
+      "pickup": 2,
+      "syl": 6,
+      "ko": "~해 주실 수 있을까 해서요",
+      "ja": "〜してもらえないかなと思って"
+     },
+     {
+      "t": "you could keep it down.",
+      "stress": "you could KEEP it DOWN",
+      "head": "KEEP",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "소리를 좀 줄여 주시다",
+      "ja": "音を小さくしてもらう"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-15-01-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "Hope the",
+     "opts": [
+      "Hope the",
+      "Hope my",
+      "Hope our"
+     ],
+     "note": {
+      "ko": "Hope the music → /hoʊp ðə mjuːzɪk/: 주어 I 가 빠진 말이라 HOPE 가 머리예요. the 는 /ðə/ 로 아주 작아요.\n한국어 화자는 the 를 흘려들어요 — my 면 /maɪ/ 로 길고, our 면 /aʊr/ 로 th 소리 없이 모음부터 시작해요.",
+      "ja": "Hope the music → /hoʊp ðə mjuːzɪk/：主語のIが落ちた形でHOPEが頭。theは/ðə/とごく小さい。\n日本語話者はtheを聞き流しがち — myなら/maɪ/と長く、ourなら/aʊr/でthの音がなく母音から始まります。"
+     },
+     "same_line": [
+      "adv-15-01-s2"
+     ]
+    },
+    {
+     "id": "adv-15-01-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "isn't too",
+     "opts": [
+      "isn't too",
+      "wasn't too",
+      "isn't that"
+     ],
+     "note": {
+      "ko": "isn't too much → /ɪzn̩ tuː mʌʧ/: isn't 의 t 는 거의 사라져 /ɪzn̩/, 뒤 too 의 /t/ 가 대신 들려요.\n한국어 화자는 부정 t 를 찾다 놓쳐요 — wasn't 는 첫 /w/, that 은 /ðæt/ 로 /ð/ 가 들려요.",
+      "ja": "isn't too much → /ɪzn̩ tuː mʌʧ/：isn'tのtはほぼ消えて/ɪzn̩/、代わりに後ろのtooの/t/が聞こえます。\n日本語話者は否定のtを探して聞き逃しがち — wasn'tは頭の/w/、thatは/ðæt/で/ð/が聞こえます。"
+     },
+     "same_line": [
+      "adv-15-01-s1"
+     ]
+    },
+    {
+     "id": "adv-15-01-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "kind of",
+     "opts": [
+      "kind of",
+      "sort of",
+      "not really"
+     ],
+     "spiral_of": "adv_u13:kind of",
+     "note": {
+      "ko": "Well, kind of → /wɛl kaɪnə/: 1-3 에서 배운 깎아 말하기를 대답에 써요 — 「네」 대신 「음, 좀요」로 불편을 돌려 말해요.\n한국어 화자는 kind of 를 「종류」로 들어요 — 대답 끝 kind of 는 /kaɪnə/ 로 짧고 내려가요. sort 는 /s/, not really 는 /nɑt rɪli/ 예요.",
+      "ja": "Well, kind of → /wɛl kaɪnə/：1-3で学んだぼかしを返事に使います — 「はい」の代わりに「うーん、ちょっと」で遠回しに。\n日本語話者は返事を「Yes, a little」で済ませがち — 返事のkind ofは/kaɪnə/と短く下がります。sortは/s/、not reallyは/nɑt rɪli/です。"
+     },
+     "same_line": [
+      "adv-15-01-s4"
+     ]
+    },
+    {
+     "id": "adv-15-01-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "I was wondering if",
+     "opts": [
+      "I was wondering if",
+      "I was hoping",
+      "I wonder if"
+     ],
+     "note": {
+      "ko": "I was wondering if → /aɪ wəz wʌndrɪŋ ɪf/: was 는 /wəz/ 로 작고, wondering 은 /wʌndrɪŋ/ 두 음절처럼 줄어요. 과거꼴이지만 「지난 일」이 아니라 지금 부탁을 부드럽게 하는 말이에요.\n한국어 화자는 was 를 듣고 「예전에 궁금했다」로 오해해요 — I was hoping 이면 /hoʊpɪŋ/ 으로 /h/ 와 /p/ 가, I wonder 면 was 가 없고 끝이 /wʌndɚ ɪf/ 예요.",
+      "ja": "I was wondering if → /aɪ wəz wʌndrɪŋ ɪf/：wasは/wəz/と小さく、wonderingは/wʌndrɪŋ/と2音節ほどに。過去形でも「昔のこと」ではなく、今の頼みをやわらげる言い方です。\n日本語話者は頼みをcould you pleaseだけで言いがち — I was hopingなら/hoʊpɪŋ/の/h/と/p/、I wonderならwasがなく最後が/wʌndɚ ɪf/です。"
+     },
+     "same_line": [
+      "adv-15-01-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-15-02",
+   "day": 1,
+   "pa": {
+    "text": "Oh, man, I'm so sorry. Do you want me to move the speakers, too?",
+    "ko": "아, 이런, 정말 미안해요. 스피커도 옮겨 드릴까요?",
+    "ja": "うわ、本当にごめん。スピーカーも動かそうか？",
+    "syl": 16,
+    "chunks": [
+     {
+      "t": "Oh, man, I'm so sorry.",
+      "stress": "oh MAN I'm SO SOR-ry",
+      "head": "MAN",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "아, 이런, 정말 미안해요",
+      "ja": "うわ、本当にごめん"
+     },
+     {
+      "t": "Do you want me to move the speakers, too?",
+      "stress": "do you WANT me to MOVE the SPEAK-ers TOO",
+      "head": "WANT",
+      "pickup": 2,
+      "syl": 10,
+      "ko": "스피커도 옮겨 드릴까요?",
+      "ja": "スピーカーも動かそうか？"
+     }
+    ],
+    "who": {
+     "ko": "마커스(아래층 이웃)",
+     "ja": "マーカス（下の階の住人）"
+    }
+   },
+   "me": {
+    "text": "No, that's okay. It's just hard to deal with on weeknights.",
+    "ko": "아뇨, 괜찮아요. 그냥 평일 밤엔 좀 힘들어서요.",
+    "ja": "ううん、大丈夫。ただ平日の夜はちょっとつらくて。",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "No, that's okay.",
+      "stress": "NO that's o-KAY",
+      "head": "NO",
+      "pickup": 0,
+      "syl": 4,
+      "ko": "아뇨, 괜찮아요",
+      "ja": "ううん、大丈夫"
+     },
+     {
+      "t": "It's just hard to deal with",
+      "stress": "it's just HARD to DEAL with",
+      "head": "HARD",
+      "pickup": 2,
+      "syl": 6,
+      "ko": "그냥 견디기 힘들어서요",
+      "ja": "ただつらくて"
+     },
+     {
+      "t": "on weeknights.",
+      "stress": "on WEEK-nights",
+      "head": "WEEK",
+      "pickup": 1,
+      "syl": 3,
+      "ko": "평일 밤엔",
+      "ja": "平日の夜は"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-15-02-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "want me to",
+     "opts": [
+      "want me to",
+      "want to",
+      "want us to"
+     ],
+     "note": {
+      "ko": "Do you want me to → /dəjə wɑnmiːtə/: want 의 t 가 m 앞에서 사라져 /wɑnmi/, to 는 /tə/. 「제가 ~해 드릴까요」 하고 나서는 말이에요.\n한국어 화자는 me 를 놓쳐 「옮기고 싶어요?」로 거꾸로 들어요 — me 가 없으면 /wɑnə/ 로 짧고, us 면 /wɑnəs/ 로 /s/ 가 들려요.",
+      "ja": "Do you want me to → /dəjə wɑnmiːtə/：wantのtがmの前で消えて/wɑnmi/、toは/tə/。「（わたしが）〜しようか」と申し出る言い方。\n日本語話者はmeを聞き落とし「動かしたい？」と逆に取りがち — meがなければ/wɑnə/と短く、usなら/wɑnəs/の/s/が聞こえます。"
+     },
+     "same_line": [
+      "adv-15-02-s2"
+     ]
+    },
+    {
+     "id": "adv-15-02-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "move the",
+     "opts": [
+      "move the",
+      "move my",
+      "move those"
+     ],
+     "note": {
+      "ko": "move the speakers → /muːv ðə spiːkɚz/: v 와 the 의 th 가 붙어 /muːvðə/, the 는 거의 안 들려요.\n한국어 화자는 the 와 my 를 같은 약한 말로 흘려요 — my 는 /maɪ/ 로 길고, those 는 /ðoʊz/ 로 끝 z 가 s 에 붙어요.",
+      "ja": "move the speakers → /muːv ðə spiːkɚz/：vとtheのthがくっつき/muːvðə/、theはほぼ聞こえません。\n日本語話者はtheとmyを同じ小さな語として聞き流しがち — myは/maɪ/と長く、thoseは/ðoʊz/で最後のzがsにつきます。"
+     },
+     "same_line": [
+      "adv-15-02-s1"
+     ]
+    },
+    {
+     "id": "adv-15-02-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "that's okay",
+     "opts": [
+      "that's okay",
+      "I'm okay",
+      "that'd be okay"
+     ],
+     "note": {
+      "ko": "No, that's okay → /noʊ ðæts oʊkeɪ/: 제안을 부드럽게 사양하는 말 — 「괜찮아요(안 해도 돼요)」. that's 의 s 가 okay 에 붙어요.\n한국어 화자는 첫 낱말을 흘려 okay 만 들어요 — that's 는 /ðæ/ 로 시작하고, I'm 이면 /aɪm/ 의 m 이 들리며, that'd be 면 /ðæɾ bi/ 로 /b/ 가 하나 더 들려요.",
+      "ja": "No, that's okay → /noʊ ðæts oʊkeɪ/：申し出をやんわり断る言い方 — 「大丈夫（しなくていいよ）」。that'sのsがokayにつきます。\n日本語話者は頭の語を聞き流してokayだけ聞きがち — that'sは/ðæ/で始まり、I'mなら/aɪm/のmが聞こえ、that'd beなら/ðæɾ bi/で/b/が一つ多く聞こえます。"
+     },
+     "same_line": [
+      "adv-15-02-s4"
+     ]
+    },
+    {
+     "id": "adv-15-02-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "It's just",
+     "opts": [
+      "It's just",
+      "It was just",
+      "It's not"
+     ],
+     "note": {
+      "ko": "It's just hard to → /ɪʦ ʤʌs hɑrdə/: it's 의 s 와 just 의 j 가 붙고, just 의 t 는 h 앞에서 빠져요.\n한국어 화자는 just 를 「딱」으로만 알아 흘려요 — 여기서는 「그냥 ~해서요」로 불편을 작게 말해요. was 면 /wəz/ 가 하나 더, not 이면 /nɑt/ 로 뜻이 뒤집혀요.",
+      "ja": "It's just hard to → /ɪʦ ʤʌs hɑrdə/：it'sのsとjustのjがくっつき、justのtはhの前で落ちます。\n日本語話者はjustを「ちょうど」とだけ取りがち — ここでは「ただ〜で」と困りごとを小さく言います。wasなら/wəz/が一つ多く、notなら/nɑt/で意味が逆に。"
+     },
+     "same_line": [
+      "adv-15-02-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-15-03",
+   "day": 2,
+   "pa": {
+    "text": "Thanks for being cool about it. I have a lot of people over.",
+    "ko": "이해해 줘서 고마워요. 우리 집에 사람들이 자주 와서요.",
+    "ja": "大目に見てくれてありがとう。うち、よく人が来るんだよね。",
+    "syl": 17,
+    "chunks": [
+     {
+      "t": "Thanks for being cool about it.",
+      "stress": "THANKS for BE-ing COOL a-BOUT it",
+      "head": "THANKS",
+      "pickup": 0,
+      "syl": 8,
+      "ko": "이해해 줘서 고마워요",
+      "ja": "大目に見てくれてありがとう"
+     },
+     {
+      "t": "I have a lot of people over.",
+      "stress": "I HAVE a LOT of PEO-ple O-ver",
+      "head": "HAVE",
+      "pickup": 1,
+      "syl": 9,
+      "ko": "우리 집에 사람들이 자주 와서요",
+      "ja": "うち、よく人が来るんだよね"
+     }
+    ],
+    "who": {
+     "ko": "마커스(아래층 이웃)",
+     "ja": "マーカス（下の階の住人）"
+    }
+   },
+   "me": {
+    "text": "No big deal. Why don't you just give me a heads-up next time?",
+    "ko": "별일 아니에요. 다음엔 미리 귀띔해 주실래요?",
+    "ja": "気にしないで。次からは前もってひと声かけてくれる？",
+    "syl": 14,
+    "chunks": [
+     {
+      "t": "No big deal.",
+      "stress": "NO BIG DEAL",
+      "head": "NO",
+      "pickup": 0,
+      "syl": 3,
+      "ko": "별일 아니에요",
+      "ja": "気にしないで"
+     },
+     {
+      "t": "Why don't you just give me a heads-up",
+      "stress": "why DON'T you just GIVE me a HEADS-up",
+      "head": "DON'T",
+      "pickup": 1,
+      "syl": 9,
+      "ko": "미리 귀띔해 주실래요?",
+      "ja": "前もってひと声かけてくれる？"
+     },
+     {
+      "t": "next time?",
+      "stress": "NEXT TIME",
+      "head": "NEXT",
+      "pickup": 0,
+      "syl": 2,
+      "ko": "다음엔",
+      "ja": "次からは"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-15-03-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "I have a",
+     "opts": [
+      "I have a",
+      "I'll have a",
+      "We have a"
+     ],
+     "note": {
+      "ko": "I have a lot of → /aɪ hævə lɑɾəv/: have 의 v 가 a 에 붙어 /hævə/. 「늘 그래요」(현재)예요.\n한국어 화자는 첫 주어 · 조동사를 흘려요 — I'll 이면 /aɪl/ 로 /l/ 이, we 면 /wi/ 로 시작해요.",
+      "ja": "I have a lot of → /aɪ hævə lɑɾəv/：haveのvがaにつき/hævə/。「いつもそう」（現在）です。\n日本語話者は頭の主語・助動詞を聞き流しがち — I'llなら/aɪl/の/l/、weなら/wi/で始まります。"
+     },
+     "same_line": [
+      "adv-15-03-s2"
+     ]
+    },
+    {
+     "id": "adv-15-03-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "a lot of",
+     "opts": [
+      "a lot of",
+      "lots of",
+      "a lot more"
+     ],
+     "note": {
+      "ko": "a lot of people → /əlɑɾə piːpl̩/: lot 의 t 가 굴러 of 와 붙고, of 는 /ə/ 하나. 네 낱말이 거의 두 박이에요.\n한국어 화자는 맨 앞 a 를 놓쳐 lots of 와 못 가려요 — lots of 는 /lɑtsə/ 로 /ts/ 가, a lot more 는 /mɔr/ 가 들려요.",
+      "ja": "a lot of people → /əlɑɾə piːpl̩/：lotのtがはじいてofとくっつき、ofは/ə/一つ。ほぼ2拍です。\n日本語話者は4語を全部待ちがち — lots ofは/lɑtsə/の/ts/、a lot moreは/mɔr/が聞こえます。"
+     },
+     "same_line": [
+      "adv-15-03-s1"
+     ]
+    },
+    {
+     "id": "adv-15-03-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "Why don't you",
+     "opts": [
+      "Why don't you",
+      "Won't you",
+      "Can't you"
+     ],
+     "note": {
+      "ko": "Why don't you give → /waɪ doʊnʧə ɡɪv/: don't 의 t 와 you 가 붙어 /ʧə/, 「~하는 게 어때요」 하고 가볍게 권해요.\n한국어 화자는 「왜 안 해?」로 들어 따지는 말로 오해해요 — 이건 제안이에요. won't you 는 /woʊnʧə/ 로 why 가 없고, can't you 는 /kænʧə/ 로 /k/ 로 시작해요.",
+      "ja": "Why don't you give → /waɪ doʊnʧə ɡɪv/：don'tのtとyouがくっついて/ʧə/。「〜したらどう？」と軽く勧めます。\n日本語話者は「なぜしないの？」と責める意味に取りがち — これは提案です。won't youは/woʊnʧə/でwhyがなく、can't youは/kænʧə/で/k/から始まります。"
+     },
+     "same_line": [
+      "adv-15-03-s4"
+     ]
+    },
+    {
+     "id": "adv-15-03-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "No big deal",
+     "opts": [
+      "No big deal",
+      "No big matter",
+      "Don't mind"
+     ],
+     "opts_ko": [
+      "No big deal",
+      "No big matter",
+      "No large deal"
+     ],
+     "opts_ja": [
+      "No big deal",
+      "Don't mind",
+      "No large deal"
+     ],
+     "note": {
+      "ko": "No big deal → /noʊ bɪɡ diːl/: 상대 사과를 가볍게 받는 말 — 「별일 아니에요」. 세 낱말이 다 세요.\n한국어 「큰 문제 아니에요」를 옮기면 No big matter 가 나와요 — 고정 표현은 deal 이에요(관사 없이 No big deal).",
+      "ja": "No big deal → /noʊ bɪɡ diːl/：相手の謝罪を軽く受ける言い方 — 「大したことないよ」。3語とも強め。\n和製英語（ドンマイ）の感覚でDon't mindを言いがち — 英語のDon't mindは「（わたしは）構わない」で、慰めや謝罪の受け流しには使いません。"
+     },
+     "same_line": [
+      "adv-15-03-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-15-04",
+   "day": 2,
+   "pa": {
+    "text": "For sure. Do you want to come down for a drink sometime? I owe you one.",
+    "ko": "그럼요. 언제 내려와서 한잔할래요? 신세 졌으니까요.",
+    "ja": "もちろん。今度、下で一杯どう？ 借りができたし。",
+    "syl": 17,
+    "chunks": [
+     {
+      "t": "For sure.",
+      "stress": "for SURE",
+      "head": "SURE",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "그럼요",
+      "ja": "もちろん"
+     },
+     {
+      "t": "Do you want to come down for a drink sometime?",
+      "stress": "do you WANT to COME DOWN for a DRINK SOME-time",
+      "head": "WANT",
+      "pickup": 2,
+      "syl": 11,
+      "ko": "내려와서 한잔할래요?",
+      "ja": "下で一杯どう？"
+     },
+     {
+      "t": "I owe you one.",
+      "stress": "I OWE you ONE",
+      "head": "OWE",
+      "pickup": 1,
+      "syl": 4,
+      "ko": "신세 졌으니까요",
+      "ja": "借りができたし"
+     }
+    ],
+    "who": {
+     "ko": "마커스(아래층 이웃)",
+     "ja": "マーカス（下の階の住人）"
+    }
+   },
+   "me": {
+    "text": "Sure, I'd like that. Let me know what works for you.",
+    "ko": "좋죠. 언제가 좋은지 알려 주세요.",
+    "ja": "いいね。都合のいい日を教えて。",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "Sure, I'd like that.",
+      "stress": "SURE I'd LIKE that",
+      "head": "SURE",
+      "pickup": 0,
+      "syl": 4,
+      "ko": "좋죠",
+      "ja": "いいね"
+     },
+     {
+      "t": "Let me know what works for you.",
+      "stress": "let me KNOW what WORKS for you",
+      "head": "KNOW",
+      "pickup": 2,
+      "syl": 7,
+      "ko": "언제가 좋은지 알려 주세요",
+      "ja": "都合のいい日を教えて"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-15-04-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "Do you want to",
+     "opts": [
+      "Do you want to",
+      "Do you want me to",
+      "Don't you want to"
+     ],
+     "note": {
+      "ko": "Do you want to come → /dəjə wɑnə kʌm/: want to 가 /wɑnə/ 로 줄어 me 가 들어갈 틈이 없어요. 앞 날의 want me to 와 바로 견주는 자리예요.\n한국어 화자는 want 뒤 짧은 낱말 하나를 놓쳐요 — me 면 /wɑnmi/ 로 /m/ 이 들리고, don't 면 첫머리가 /doʊnʧə/ 예요.",
+      "ja": "Do you want to come → /dəjə wɑnə kʌm/：want toが/wɑnə/に縮み、meの入るすきまがありません。前日のwant me toと比べる場所です。\n日本語話者はwantの後の短い語一つを聞き落としがち — meなら/wɑnmi/の/m/、don'tなら頭が/doʊnʧə/です。"
+     },
+     "same_line": [
+      "adv-15-04-s2"
+     ]
+    },
+    {
+     "id": "adv-15-04-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "I owe you one",
+     "opts": [
+      "I owe you one",
+      "I owed you one",
+      "You owe me one"
+     ],
+     "note": {
+      "ko": "I owe you one → /aɪ oʊjə wʌn/: owe 와 you 가 /oʊjə/ 로 이어지고 ONE 이 세요. 「신세 한 번 졌어요」.\n한국어 화자는 owe 를 모르고 「오우」를 감탄사로 흘려요 — owed 면 /oʊdʒə/ 로 /dʒ/ 가, you owe me 면 첫 /jə/ 와 /mi/ 가 들려요.",
+      "ja": "I owe you one → /aɪ oʊjə wʌn/：oweとyouが/oʊjə/とつながり、ONEが強い。「一つ借りができた」。\n日本語話者はoweを知らず感嘆詞のように聞き流しがち — owedなら/oʊdʒə/の/dʒ/、you owe meなら頭の/jə/と/mi/が聞こえます。"
+     },
+     "same_line": [
+      "adv-15-04-s1"
+     ]
+    },
+    {
+     "id": "adv-15-04-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "Let me know",
+     "opts": [
+      "Let me know",
+      "Let us know",
+      "Let them know"
+     ],
+     "note": {
+      "ko": "Let me know → /lɛmi noʊ/: let 의 t 가 m 앞에서 사라져 /lɛmi/. KNOW 만 세요.\n한국어 화자는 let 의 t 를 찾다 me 를 놓쳐요 — us 면 /lɛɾəs/ 로 굴린 t 가, them 이면 /lɛɾəm/ 이에요.",
+      "ja": "Let me know → /lɛmi noʊ/：letのtがmの前で消えて/lɛmi/。強いのはKNOWだけ。\n日本語話者はtを立てて待ちmeを聞き逃しがち — usなら/lɛɾəs/のはじくt、themなら/lɛɾəm/です。"
+     },
+     "same_line": [
+      "adv-15-04-s4"
+     ]
+    },
+    {
+     "id": "adv-15-04-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "what works",
+     "opts": [
+      "what works",
+      "what worked",
+      "who works"
+     ],
+     "spiral_of": "adv_u12:work for",
+     "note": {
+      "ko": "what works for you → /wʌt wɝks fɚjə/: what 의 t 는 w 앞에서 막히기만 하고 WORKS 가 세요. 1-2 의 works for you 꼴이에요.\n한국어 화자는 첫 의문사를 흘려요 — worked 면 끝 /t/ 가 for 앞에 붙고, who 면 /huː/ 로 /h/ 가 들려요(when works 도 원어민이 쓰는 말이라 후보에서 뺐어요).",
+      "ja": "what works for you → /wʌt wɝks fɚjə/：whatのtはwの前で止めるだけで、WORKSが強い。1-2のworks for youの形です。\n日本語話者は頭の疑問詞を聞き流しがち — workedなら最後の/t/がforの前につき、whoなら/huː/の/h/が聞こえます（when worksもネイティブが使うので候補から外しました）。"
+     },
+     "same_line": [
+      "adv-15-04-s3"
+     ]
+    }
+   ]
+  }
+ ]
+}

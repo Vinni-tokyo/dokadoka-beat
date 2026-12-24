@@ -1,0 +1,643 @@
+{
+ "v": "2026-12-23",
+ "lang": "en",
+ "level": "adv",
+ "learners": [
+  "ko",
+  "ja"
+ ],
+ "key": "adv_u24",
+ "target": "R",
+ "title": {
+  "ko": "화상회의 — 소리가 끊길 때",
+  "ja": "オンライン会議 — 音声が途切れるとき"
+ },
+ "scene": {
+  "ko": "출시 일정을 맞추는 화상회의예요. 프리야가 회의를 열고, 고객사 알렉스도 들어와 있어요. 소리가 끊기고 음소거가 헷갈리는 사이에 나는 일정을 설명하고, 날짜를 다시 확인해요.",
+  "ja": "ローンチ日程をすり合わせるオンライン会議。プリヤが会議を開き、顧客のアレックスも入っています。音声が途切れたりミュートで混乱したりする中、わたしは日程を説明し、日付を確かめ直します。"
+ },
+ "who": {
+  "pa": {
+   "ko": "프리야(동료)",
+   "ja": "プリヤ（同僚）"
+  },
+  "me": {
+   "ko": "나",
+   "ja": "わたし"
+  }
+ },
+ "day_spots": {
+  "1": 7,
+  "2": 7
+ },
+ "day_order": {
+  "1": [
+   "adv-24-01-s1",
+   "adv-24-01-s3",
+   "adv-24-02-s1",
+   "adv-24-02-s3",
+   "adv-24-01-s2",
+   "adv-24-01-s4",
+   "adv-24-02-s2",
+   "adv-24-02-s4"
+  ],
+  "2": [
+   "adv-24-03-s3",
+   "adv-24-03-s1",
+   "adv-24-04-s1",
+   "adv-24-03-s4",
+   "adv-24-03-s2",
+   "adv-24-04-s2",
+   "adv-24-03-s5",
+   "adv-24-04-s3"
+  ]
+ },
+ "rules": {
+  "order": "같은 문장(same_line) 자리는 연달아 내지 않음 · day_order 는 간격 ≥ 2 로 짠 추천 순서",
+  "screen": "빈칸 문제에서 같은 문장의 다른 자리는 글로 보이지 않게(…) · F 맥락(상대 말)은 소리로만 · 글은 답한 뒤에"
+ },
+ "pairs": [
+  {
+   "key": "adv-24-01",
+   "day": 1,
+   "pa": {
+    "text": "Hi, everyone. Can you hear me, or am I on mute?",
+    "ko": "안녕하세요, 여러분. 제 목소리 들려요? 아니면 음소거인가요?",
+    "ja": "皆さん、どうも。聞こえてますか？それともミュートになってる？",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "Hi, everyone.",
+      "stress": "HI EV-ery-one",
+      "head": "HI",
+      "pickup": 0,
+      "syl": 4,
+      "ko": "안녕하세요, 여러분",
+      "ja": "皆さん、どうも"
+     },
+     {
+      "t": "Can you hear me,",
+      "stress": "can you HEAR me",
+      "head": "HEAR",
+      "pickup": 2,
+      "syl": 4,
+      "ko": "제 목소리 들려요?",
+      "ja": "聞こえてますか"
+     },
+     {
+      "t": "or am I on mute?",
+      "stress": "or am I on MUTE",
+      "head": "MUTE",
+      "pickup": 4,
+      "syl": 5,
+      "ko": "아니면 음소거인가요?",
+      "ja": "それともミュート？"
+     }
+    ],
+    "who": {
+     "ko": "프리야(동료)",
+     "ja": "プリヤ（同僚）"
+    }
+   },
+   "me": {
+    "text": "I can hear you, but you're kind of breaking up.",
+    "ko": "들리긴 하는데 소리가 좀 끊겨요.",
+    "ja": "聞こえるけど、ちょっと途切れてる。",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "I can hear you,",
+      "stress": "I can HEAR you",
+      "head": "HEAR",
+      "pickup": 2,
+      "syl": 4,
+      "ko": "들리긴 하는데",
+      "ja": "聞こえるけど"
+     },
+     {
+      "t": "but you're kind of breaking up.",
+      "stress": "but you're KIND of BREAK-ing UP",
+      "head": "KIND",
+      "pickup": 2,
+      "syl": 7,
+      "ko": "소리가 좀 끊겨요",
+      "ja": "ちょっと途切れてる"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-24-01-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "Can you",
+     "opts": [
+      "Can you",
+      "Can't you",
+      "Did you"
+     ],
+     "note": {
+      "ko": "Can you hear me → /kənjə hɪr mi/: 질문 첫머리 can 은 /kən/ 으로 약하고 you 와 붙어요.\n한국어 화자는 can 을 세게 기다려 /kæn/ 이 안 들리면 can't 로 들어요 — 약한 /kən/ 은 can, 모음이 /æ/ 로 세고 끝이 막히면 can't, /dɪdʒə/ 면 did you.",
+      "ja": "Can you hear me → /kənjə hɪr mi/：質問の頭のcanは/kən/と弱く、youとつながります。\n日本語話者はcanに母音を足して強く待ちがち — 弱い/kən/ならcan、母音が/æ/と強く終わりが止まればcan't、/dɪdʒə/ならdid you。"
+     },
+     "same_line": [
+      "adv-24-01-s2"
+     ]
+    },
+    {
+     "id": "adv-24-01-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "on mute",
+     "opts": [
+      "on mute",
+      "in mute",
+      "at mute"
+     ],
+     "note": {
+      "ko": "on mute → /ɑn mjuːt/: on 은 /ɑn/ 으로 작고 MUTE 가 세요. 「음소거 상태」.\n한국어 「음소거 중」의 「중」을 in 으로 옮기기 쉬워요 — 상태는 on 이에요(on mute · on hold · on speaker).",
+      "ja": "on mute → /ɑn mjuːt/：onは/ɑn/と小さく、MUTEが強い。「ミュート状態」。\n日本語の「ミュート中」の「中」からinを入れがち — 状態はonです（on mute・on hold・on speaker）。"
+     },
+     "same_line": [
+      "adv-24-01-s1"
+     ]
+    },
+    {
+     "id": "adv-24-01-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "can",
+     "opts": [
+      "can",
+      "can't",
+      "won't"
+     ],
+     "note": {
+      "ko": "I can hear → /aɪ kən hɪr/: 긍정문 can 은 /kən/ 으로 작고 HEAR 가 세요.\n한국어 화자는 can 과 can't 를 t 로 가르려 해요 — t 는 거의 안 들려요. can't 는 모음이 /æ/ 로 길고 세고, can 은 /kən/ 으로 묻혀요. /woʊn/ 이면 won't.",
+      "ja": "I can hear → /aɪ kən hɪr/：肯定文のcanは/kən/と小さく、HEARが強い。\n日本語話者はcanとcan'tをtで聞き分けようとしがち — tはほとんど聞こえません。can'tは母音が/æ/で長く強く、canは/kən/と埋もれます。/woʊn/ならwon't。"
+     },
+     "same_line": [
+      "adv-24-01-s4"
+     ]
+    },
+    {
+     "id": "adv-24-01-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "kind of",
+     "opts": [
+      "kind of",
+      "sort of",
+      "still"
+     ],
+     "note": {
+      "ko": "kind of breaking up → /kaɪnə breɪkɪŋ ʌp/: kind 의 d 와 of 의 v 가 빠져 /kaɪnə/ 두 음절.\n한국어 화자는 kind 를 「종류」로 들어요 — 여기선 「좀」으로 깎는 말이에요. /kaɪ/ 로 시작하면 kind of, /sɔr/ 면 sort of, /stɪl/ 이면 still.",
+      "ja": "kind of breaking up → /kaɪnə breɪkɪŋ ʌp/：kindのdとofのvが落ちて/kaɪnə/の2音節。\n日本語話者はkindとofを1語ずつ区切って待ちがち — 実際は/kaɪnə/。/kaɪ/で始まればkind of、/sɔr/ならsort of、/stɪl/ならstill。"
+     },
+     "same_line": [
+      "adv-24-01-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-24-02",
+   "day": 1,
+   "pa": {
+    "text": "Okay, go ahead. We can give you ten minutes.",
+    "ko": "좋아요, 시작하세요. 10분 드릴 수 있어요.",
+    "ja": "じゃあ、どうぞ。10分あげられます。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Okay, go ahead.",
+      "stress": "o-KAY go a-HEAD",
+      "head": "KAY",
+      "pickup": 1,
+      "syl": 5,
+      "ko": "좋아요, 시작하세요",
+      "ja": "じゃあ、どうぞ"
+     },
+     {
+      "t": "We can give you ten minutes.",
+      "stress": "we can GIVE you TEN MIN-utes",
+      "head": "GIVE",
+      "pickup": 2,
+      "syl": 7,
+      "ko": "10분 드릴 수 있어요",
+      "ja": "10分あげられます"
+     }
+    ],
+    "who": {
+     "ko": "프리야(동료)",
+     "ja": "プリヤ（同僚）"
+    }
+   },
+   "me": {
+    "text": "Thanks, Priya. Let me know if you can't see my slides.",
+    "ko": "고마워요, 프리야. 슬라이드가 안 보이면 말해 주세요.",
+    "ja": "ありがとう、プリヤ。スライドが見えなかったら言ってください。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Thanks, Priya.",
+      "stress": "THANKS PRI-ya",
+      "head": "THANKS",
+      "pickup": 0,
+      "syl": 3,
+      "ko": "고마워요, 프리야",
+      "ja": "ありがとう、プリヤ"
+     },
+     {
+      "t": "Let me know",
+      "stress": "let me KNOW",
+      "head": "KNOW",
+      "pickup": 2,
+      "syl": 3,
+      "ko": "말해 주세요",
+      "ja": "言ってください"
+     },
+     {
+      "t": "if you can't see my slides.",
+      "stress": "if you CAN'T SEE my SLIDES",
+      "head": "CAN'T",
+      "pickup": 2,
+      "syl": 6,
+      "ko": "슬라이드가 안 보이면",
+      "ja": "スライドが見えなかったら"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-24-02-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "go ahead",
+     "opts": [
+      "go ahead",
+      "go on ahead",
+      "go right ahead"
+     ],
+     "note": {
+      "ko": "go ahead → /ɡoʊwəhɛd/: go 끝 /oʊ/ 와 a- 사이에 /w/ 가 끼어 한 낱말처럼 이어져요.\n한국어 화자는 go 와 ahead 사이에 낱말이 더 있는지 못 들어요 — /ɡoʊwə/ 로 바로 붙으면 go ahead, /ɑn/ 이 끼면 go on ahead, /raɪt/ 면 go right ahead.",
+      "ja": "go ahead → /ɡoʊwəhɛd/：goの/oʊ/とa-の間に/w/が入り、一語のようにつながります。\n日本語話者はgoとaheadを切って聞きがち — /ɡoʊwə/とすぐつながればgo ahead、/ɑn/が入ればgo on ahead、/raɪt/ならgo right ahead。"
+     },
+     "same_line": [
+      "adv-24-02-s2"
+     ]
+    },
+    {
+     "id": "adv-24-02-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "can",
+     "opts": [
+      "can",
+      "can't",
+      "might"
+     ],
+     "note": {
+      "ko": "We can give you → /wi kən ɡɪvjə/: can 은 /kən/ 으로 작아 give 앞에 묻히고, give you 는 /ɡɪvjə/.\n한국어 화자는 작은 can 을 놓치고 「10분」만 들어요 — /kən/ 이면 can, /kæn/ 이 세고 끊기면 can't, /maɪʔ/ 면 might.",
+      "ja": "We can give you → /wi kən ɡɪvjə/：canは/kən/と小さくgiveの前に埋もれ、give youは/ɡɪvjə/。\n日本語話者は小さいcanを聞き落として「10分」だけ拾いがち — /kən/ならcan、/kæn/と強く切れればcan't、/maɪʔ/ならmight。"
+     },
+     "same_line": [
+      "adv-24-02-s1"
+     ]
+    },
+    {
+     "id": "adv-24-02-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "Let me",
+     "opts": [
+      "Let me",
+      "Let us",
+      "Let them"
+     ],
+     "note": {
+      "ko": "Let me know → /lɛmi noʊ/: let 의 t 가 사라지고 me 와 붙어 /lɛmi/.\n한국어 화자는 let 의 t 를 찾다 뒤를 놓쳐요 — /lɛmi/ 면 let me, /lɛɾəs/ 면 let us, /lɛɾəm/ 이면 let them.",
+      "ja": "Let me know → /lɛmi noʊ/：letのtが消えてmeとくっつき/lɛmi/。\n日本語話者はletの後に促音を入れて待ちがち — /lɛmi/ならlet me、/lɛɾəs/ならlet us、/lɛɾəm/ならlet them。"
+     },
+     "same_line": [
+      "adv-24-02-s4"
+     ]
+    },
+    {
+     "id": "adv-24-02-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "can't",
+     "opts": [
+      "can't",
+      "don't",
+      "won't"
+     ],
+     "note": {
+      "ko": "you can't see → /jə kæn(ʔ) si/: can't 의 t 는 s 앞에서 목에서 막히기만 해요. 대신 모음 /æ/ 가 세고 길어요.\n한국어 화자는 t 소리가 없으면 can 으로 들어요 — 부정은 t 가 아니라 세고 긴 /æ/ 와 짧은 막힘으로 알아요. 모음이 /oʊ/ 면 don't · won't(/d/ 와 /w/ 로 가름).",
+      "ja": "you can't see → /jə kæn(ʔ) si/：can'tのtはsの前で喉で止まるだけ。代わりに母音/æ/が強く長い。\n日本語話者はtが聞こえないとcanだと思いがち — 否定はtではなく、強く長い/æ/と短い止まりで分かります。母音が/oʊ/ならdon't・won't（/d/と/w/で区別）。"
+     },
+     "same_line": [
+      "adv-24-02-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-24-03",
+   "day": 2,
+   "pa": {
+    "text": "Sorry, what was that? Did you say April?",
+    "ko": "미안해요, 뭐라고 했어요? 4월이라고 했어요?",
+    "ja": "ごめん、今なんて？4月って言った？",
+    "syl": 10,
+    "chunks": [
+     {
+      "t": "Sorry, what was that?",
+      "stress": "SOR-ry WHAT was THAT",
+      "head": "SOR",
+      "pickup": 0,
+      "syl": 5,
+      "ko": "미안해요, 뭐라고 했어요?",
+      "ja": "ごめん、今なんて？"
+     },
+     {
+      "t": "Did you say April?",
+      "stress": "did you SAY A-pril",
+      "head": "SAY",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "4월이라고 했어요?",
+      "ja": "4月って言った？"
+     }
+    ],
+    "who": {
+     "ko": "프리야(동료)",
+     "ja": "プリヤ（同僚）"
+    }
+   },
+   "me": {
+    "text": "Yeah, mid-April. Sorry, I think I cut out.",
+    "ko": "네, 4월 중순요. 미안해요, 제 소리가 끊겼나 봐요.",
+    "ja": "うん、4月半ば。ごめん、こっちが途切れたみたい。",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "Yeah, mid-April.",
+      "stress": "YEAH mid-A-pril",
+      "head": "YEAH",
+      "pickup": 0,
+      "syl": 4,
+      "ko": "네, 4월 중순요",
+      "ja": "うん、4月半ば"
+     },
+     {
+      "t": "Sorry, I think I cut out.",
+      "stress": "SOR-ry I THINK I CUT OUT",
+      "head": "SOR",
+      "pickup": 0,
+      "syl": 7,
+      "ko": "미안해요, 제 소리가 끊겼나 봐요",
+      "ja": "ごめん、こっちが途切れたみたい"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-24-03-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "what was that",
+     "opts": [
+      "what was that",
+      "who was that",
+      "what was it"
+     ],
+     "note": {
+      "ko": "what was that → /wʌʔwəzðæt/: what 의 t 가 막히고 was 는 /wəz/ 로 작아요.\n한국어 화자는 작은 was 를 놓치고 첫 낱말 · 끝 낱말을 흘려요 — 첫머리 /wʌʔ/ 면 what, /hu/ 면 who, 끝이 /ðæt/ 이면 that, /ɪt/ 이면 it.",
+      "ja": "what was that → /wʌʔwəzðæt/：whatのtが止まり、wasは/wəz/と小さい。\n日本語話者はwasに母音を足して待ち、最初と最後の語を聞き流しがち — 頭が/wʌʔ/ならwhat、/hu/ならwho、最後が/ðæt/ならthat、/ɪt/ならit。"
+     },
+     "same_line": [
+      "adv-24-03-s2"
+     ]
+    },
+    {
+     "id": "adv-24-03-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "Did you say",
+     "opts": [
+      "Did you say",
+      "Did they say",
+      "Would you say"
+     ],
+     "note": {
+      "ko": "Did you say → /dɪdʒə seɪ/: did 의 d 와 you 가 합쳐 /dʒə/ 가 돼요.\n한국어 화자는 /dʒ/ 를 못 들어 Do you · Did they 와 헷갈려요 — /dɪdʒə/ 면 did you, /dɪdðeɪ/ 면 did they, /wʊdʒə/ 면 would you.",
+      "ja": "Did you say → /dɪdʒə seɪ/：didのdとyouが合わさって/dʒə/に。\n日本語話者はdidとyouを分けて待ちがち — /dɪdʒə/ならdid you、/dɪdðeɪ/ならdid they、/wʊdʒə/ならwould you。"
+     },
+     "same_line": [
+      "adv-24-03-s1"
+     ]
+    },
+    {
+     "id": "adv-24-03-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "mid-April",
+     "opts": [
+      "mid-April",
+      "in April",
+      "by April"
+     ],
+     "note": {
+      "ko": "Yeah, mid-April → /jɛ mɪdeɪprəl/: mid 의 d 가 April 에 붙어 /mɪdeɪ/ 로 이어져요.\n한국어 화자는 April 만 듣고 앞 작은 말을 놓쳐요 — d 가 넘어와 /mɪdeɪ/ 면 mid-April, /ɪneɪ/ 면 in April, /baɪeɪ/ 면 by April.",
+      "ja": "Yeah, mid-April → /jɛ mɪdeɪprəl/：midのdがAprilにつき/mɪdeɪ/とつながります。\n日本語話者はAprilだけ拾って前の小さい語を聞き落としがち — dが渡って/mɪdeɪ/ならmid-April、/ɪneɪ/ならin April、/baɪeɪ/ならby April。"
+     },
+     "same_line": [
+      "adv-24-03-s4",
+      "adv-24-03-s5"
+     ]
+    },
+    {
+     "id": "adv-24-03-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "I think I",
+     "opts": [
+      "I think I",
+      "I thought I",
+      "I think you"
+     ],
+     "note": {
+      "ko": "I think I cut out → /aɪ θɪŋkaɪ kʌɾaʊt/: think 의 k 가 뒤 I 에 붙고, cut out 도 t 가 굴러 이어져요.\n한국어 화자는 붙은 /kaɪ/ 를 못 듣고 think 만 들어요 — /θɪŋkaɪ/ 면 I think I, /θɔɾaɪ/ 면 I thought I, /θɪŋkjə/ 면 I think you.",
+      "ja": "I think I cut out → /aɪ θɪŋkaɪ kʌɾaʊt/：thinkのkが後ろのIにつき、cut outもtがはじいてつながります。\n日本語話者はthinkの後に母音を足して区切りがち — /θɪŋkaɪ/ならI think I、/θɔɾaɪ/ならI thought I、/θɪŋkjə/ならI think you。"
+     },
+     "same_line": [
+      "adv-24-03-s3",
+      "adv-24-03-s5"
+     ]
+    },
+    {
+     "id": "adv-24-03-s5",
+     "side": "me",
+     "kind": "C",
+     "at": "cut out",
+     "opts": [
+      "cut out",
+      "broke out",
+      "wore out"
+     ],
+     "note": {
+      "ko": "cut out → /kʌɾaʊt/: t 가 굴러 out 에 붙어요. 화상회의에서 「(소리가) 끊기다」.\n한국어 「끊어지다 = break」에서 broke out 을 넣기 쉬워요 — break out 은 「터지다 · 빠져나가다」예요. 소리가 끊기면 cut out(계속 끊기면 breaking up).",
+      "ja": "cut out → /kʌɾaʊt/：tがはじいてoutにつきます。オンライン会議で「(音声が)途切れる」。\n日本語の「途切れる」からbroke outを入れがち — break outは「勃発する・脱出する」。音が切れるのはcut out（途切れ続けるならbreaking up）。"
+     },
+     "same_line": [
+      "adv-24-03-s3",
+      "adv-24-03-s4"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-24-04",
+   "day": 2,
+   "pa": {
+    "text": "Alex has to drop at two. Do you think we can wrap up by then?",
+    "ko": "알렉스가 2시에 나가야 해요. 그 전에 마무리할 수 있을까요?",
+    "ja": "アレックスが2時に抜けないといけないんだ。それまでに終われそう？",
+    "syl": 16,
+    "chunks": [
+     {
+      "t": "Alex has to drop at two.",
+      "stress": "AL-ex has to DROP at TWO",
+      "head": "AL",
+      "pickup": 0,
+      "syl": 7,
+      "ko": "알렉스가 2시에 나가야 해요",
+      "ja": "アレックスが2時に抜ける"
+     },
+     {
+      "t": "Do you think we can wrap up by then?",
+      "stress": "do you THINK we can WRAP UP by THEN",
+      "head": "THINK",
+      "pickup": 2,
+      "syl": 9,
+      "ko": "그 전에 마무리할 수 있을까요?",
+      "ja": "それまでに終われそう？"
+     }
+    ],
+    "who": {
+     "ko": "프리야(동료)",
+     "ja": "プリヤ（同僚）"
+    }
+   },
+   "me": {
+    "text": "Yeah, we can. I'll get back to you on pricing, Alex.",
+    "ko": "네, 할 수 있어요. 알렉스, 가격은 다시 연락드릴게요.",
+    "ja": "はい、大丈夫です。アレックス、価格については改めてご連絡します。",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "Yeah, we can.",
+      "stress": "YEAH we CAN",
+      "head": "YEAH",
+      "pickup": 0,
+      "syl": 3,
+      "ko": "네, 할 수 있어요",
+      "ja": "はい、大丈夫です"
+     },
+     {
+      "t": "I'll get back to you on pricing,",
+      "stress": "I'll get BACK to you on PRIC-ing",
+      "head": "BACK",
+      "pickup": 2,
+      "syl": 8,
+      "ko": "가격은 다시 연락드릴게요",
+      "ja": "価格は改めてご連絡します"
+     },
+     {
+      "t": "Alex.",
+      "stress": "AL-ex",
+      "head": "AL",
+      "pickup": 0,
+      "syl": 2,
+      "ko": "알렉스",
+      "ja": "アレックス"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-24-04-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "Do you think",
+     "opts": [
+      "Do you think",
+      "Do they think",
+      "Don't you think"
+     ],
+     "spiral_of": "adv_u02:Do you think",
+     "note": {
+      "ko": "Do you think → /dʒə θɪŋk/: do 와 you 가 /dʒə/ 하나로 줄어요(2-1 단원 꼴).\n한국어 화자는 첫머리를 크게 기다려 they 의 /ðeɪ/ 나 don't 의 /doʊn/ 을 못 가려요 — /dʒə/ 하나면 Do you, /doʊntʃə/ 면 Don't you.",
+      "ja": "Do you think → /dʒə θɪŋk/：doとyouが/dʒə/一つに縮みます（2-1の形）。\n日本語話者は2拍で待ちがち — /dʒə/一つならDo you、/ðeɪ/ならDo they、/doʊntʃə/ならDon't you。"
+     },
+     "same_line": [
+      "adv-24-04-s2"
+     ]
+    },
+    {
+     "id": "adv-24-04-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "can",
+     "opts": [
+      "can",
+      "will",
+      "should"
+     ],
+     "note": {
+      "ko": "we can wrap up → /wi kən ræpʌp/: can 은 /kən/ 으로 작고, wrap 의 p 가 up 에 붙어요.\n한국어 화자는 /kən/ 을 can't 로 바꿔 들어요 — 약하게 /kən/ 으로 묻히면 can, /wəl/ 이면 will, /ʃʊd/ 면 should.",
+      "ja": "we can wrap up → /wi kən ræpʌp/：canは/kən/と小さく、wrapのpがupにつきます。\n日本語話者は/kən/を強く言い直して待ちがち — 弱く/kən/と埋もれればcan、/wəl/ならwill、/ʃʊd/ならshould。"
+     },
+     "same_line": [
+      "adv-24-04-s1"
+     ]
+    },
+    {
+     "id": "adv-24-04-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "back to you",
+     "opts": [
+      "back to you",
+      "back to them",
+      "back at you"
+     ],
+     "spiral_of": "adv_u03:get back to you",
+     "note": {
+      "ko": "get back to you → /ɡɛʔ bæk tə jə/: get 의 t 가 막히고 to you 는 /təjə/ 로 작아요(2-2 단원 짝).\n한국어 화자는 끝 대명사를 흘려들어 you · them 을 못 가려요 — /təjə/ 면 to you, /təðəm/ 이면 to them, /ætʃə/ 면 at you.",
+      "ja": "get back to you → /ɡɛʔ bæk tə jə/：getのtが止まり、to youは/təjə/と小さい（2-2の組み合わせ）。\n日本語話者は文末の代名詞を聞き流しがち — /təjə/ならto you、/təðəm/ならto them、/ætʃə/ならat you。"
+     },
+     "same_line": []
+    }
+   ]
+  }
+ ]
+}

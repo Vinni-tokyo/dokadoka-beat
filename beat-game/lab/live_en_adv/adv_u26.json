@@ -1,0 +1,612 @@
+{
+ "v": "2026-12-23",
+ "lang": "en",
+ "level": "adv",
+ "learners": [
+  "ko",
+  "ja"
+ ],
+ "key": "adv_u26",
+ "target": "R",
+ "title": {
+  "ko": "피드백 주고받기",
+  "ja": "フィードバックのやりとり"
+ },
+ "scene": {
+  "ko": "신입 톰이 첫 발표 자료를 들고 왔어요. 나는 잘한 점을 먼저 말하고, 고칠 점은 부드럽게 권해요. 톰은 피드백을 받아들이고, 프리야에게도 보여 주기로 해요.",
+  "ja": "新人のトムが初めての発表資料を持ってきました。わたしは良い点を先に伝え、直す点はやわらかく勧めます。トムはフィードバックを受け止め、プリヤにも見てもらうことにします。"
+ },
+ "who": {
+  "pa": {
+   "ko": "톰(신입)",
+   "ja": "トム（新人）"
+  },
+  "me": {
+   "ko": "나",
+   "ja": "わたし"
+  }
+ },
+ "day_spots": {
+  "1": 7,
+  "2": 7
+ },
+ "day_order": {
+  "1": [
+   "adv-26-01-s3",
+   "adv-26-01-s1",
+   "adv-26-02-s2",
+   "adv-26-01-s4",
+   "adv-26-01-s2",
+   "adv-26-02-s1",
+   "adv-26-01-s5",
+   "adv-26-02-s3"
+  ],
+  "2": [
+   "adv-26-03-s1",
+   "adv-26-03-s3",
+   "adv-26-04-s2",
+   "adv-26-03-s2",
+   "adv-26-03-s4",
+   "adv-26-04-s1",
+   "adv-26-04-s3"
+  ]
+ },
+ "rules": {
+  "order": "같은 문장(same_line) 자리는 연달아 내지 않음 · day_order 는 간격 ≥ 2 로 짠 추천 순서",
+  "screen": "빈칸 문제에서 같은 문장의 다른 자리는 글로 보이지 않게(…) · F 맥락(상대 말)은 소리로만 · 글은 답한 뒤에"
+ },
+ "pairs": [
+  {
+   "key": "adv-26-01",
+   "day": 1,
+   "pa": {
+    "text": "I was wondering if you could look over my deck.",
+    "ko": "혹시 제 발표 자료 좀 봐 주실 수 있을까요?",
+    "ja": "もしよければ、僕の資料に目を通してもらえませんか？",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "I was wondering if",
+      "stress": "I was WON-der-ing if",
+      "head": "WON",
+      "pickup": 2,
+      "syl": 6,
+      "ko": "혹시 ~해 주실 수 있을까 해서요",
+      "ja": "もしよければ〜かなと"
+     },
+     {
+      "t": "you could look over my deck.",
+      "stress": "you could LOOK O-ver my DECK",
+      "head": "LOOK",
+      "pickup": 2,
+      "syl": 7,
+      "ko": "제 자료 좀 봐 주실 수",
+      "ja": "僕の資料に目を通して"
+     }
+    ],
+    "who": {
+     "ko": "톰(신입)",
+     "ja": "トム（新人）"
+    }
+   },
+   "me": {
+    "text": "I skimmed it already. It's on the right track, but it's kind of long.",
+    "ko": "벌써 훑어봤어요. 방향은 잘 잡았는데, 좀 길어요.",
+    "ja": "もうざっと見たよ。方向性はいいけど、ちょっと長いかな。",
+    "syl": 16,
+    "chunks": [
+     {
+      "t": "I skimmed it already.",
+      "stress": "I SKIMMED it al-READ-y",
+      "head": "SKIMMED",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "벌써 훑어봤어요",
+      "ja": "もうざっと見たよ"
+     },
+     {
+      "t": "It's on the right track,",
+      "stress": "it's on the RIGHT TRACK",
+      "head": "RIGHT",
+      "pickup": 3,
+      "syl": 5,
+      "ko": "방향은 잘 잡았는데",
+      "ja": "方向性はいいけど"
+     },
+     {
+      "t": "but it's kind of long.",
+      "stress": "but it's KIND of LONG",
+      "head": "KIND",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "좀 길어요",
+      "ja": "ちょっと長いかな"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-26-01-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "I was wondering if",
+     "opts": [
+      "I was wondering if",
+      "I wonder if",
+      "I was hoping"
+     ],
+     "note": {
+      "ko": "I was wondering if → /aɪ wəz wʌndərɪŋ ɪf/: was 는 /wəz/ 로 아주 작고 WON 만 세요. 과거꼴이지만 「혹시 ~해 주실 수 있을까요」 하는 지금의 부탁이에요.\n한국어 화자는 was 를 듣고 지난 일로 받아들여요 — 부탁 신호예요. /wəz/ 가 있으면 I was wondering, 없으면 I wonder, /hoʊpɪŋ/ 이면 I was hoping.",
+      "ja": "I was wondering if → /aɪ wəz wʌndərɪŋ ɪf/：wasは/wəz/とごく小さく、WONだけが強い。過去形ですが「〜していただけませんか」という今のお願いです。\n日本語話者はお願いをcould you pleaseだけで済ませがち — これも定番の頼み方。/wəz/があればI was wondering、なければI wonder、/hoʊpɪŋ/ならI was hoping。"
+     },
+     "same_line": [
+      "adv-26-01-s2"
+     ]
+    },
+    {
+     "id": "adv-26-01-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "look over",
+     "opts": [
+      "look over",
+      "look at",
+      "look through"
+     ],
+     "note": {
+      "ko": "look over my deck → /lʊkoʊvɚ maɪ dɛk/: look 의 k 가 over 에 붙어 /lʊkoʊ/. 「(자료를) 훑어봐 주다」.\n한국어 화자는 붙은 /koʊ/ 를 놓쳐 look at 과 헷갈려요 — /koʊvɚ/ 면 over, /kæt/ 면 at, /θru/ 면 through.",
+      "ja": "look over my deck → /lʊkoʊvɚ maɪ dɛk/：lookのkがoverにつき/lʊkoʊ/。「(資料に)目を通す」。\n日本語話者はlookの後に母音を足して区切りがち — /koʊvɚ/ならover、/kæt/ならat、/θru/ならthrough。"
+     },
+     "same_line": [
+      "adv-26-01-s1"
+     ]
+    },
+    {
+     "id": "adv-26-01-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "track",
+     "opts": [
+      "track",
+      "way",
+      "line"
+     ],
+     "note": {
+      "ko": "on the right track → /ɑnðə raɪt træk/: on the 는 /ɑnðə/ 로 붙고 RIGHT · TRACK 이 세요. 「방향은 잘 잡았다」.\n한국어 「올바른 방향」을 옮겨 on the right way 라 하기 쉬워요 — 칭찬하며 고칠 점을 꺼내는 고정 표현은 on the right track.",
+      "ja": "on the right track → /ɑnðə raɪt træk/：on theは/ɑnðə/とつながり、RIGHTとTRACKが強い。「方向性はいい」。\n日本語の「正しい方向」からon the right wayと言いがち — 褒めてから直す点に入る決まり文句はon the right track。"
+     },
+     "same_line": [
+      "adv-26-01-s4",
+      "adv-26-01-s5"
+     ]
+    },
+    {
+     "id": "adv-26-01-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "but it's",
+     "opts": [
+      "but it's",
+      "but it gets",
+      "but that's"
+     ],
+     "note": {
+      "ko": "but it's → /bəɾɪts/: but 의 t 가 굴러 it's 에 붙어 /bəɾɪts/ 한 덩어리.\n한국어 화자는 붙은 /ɾɪ/ 를 못 들어 시제를 놓쳐요 — /bəɾɪts/ 면 it's, /ɪtɡɛts/ 면 it gets, /ðæts/ 면 that's.",
+      "ja": "but it's → /bəɾɪts/：butのtがはじいてit'sにつき、/bəɾɪts/ひとかたまりに。\n日本語話者はbutの後に母音を足して区切りがち — /bəɾɪts/ならit's、/ɪtɡɛts/ならit gets、/ðæts/ならthat's。"
+     },
+     "same_line": [
+      "adv-26-01-s3",
+      "adv-26-01-s5"
+     ]
+    },
+    {
+     "id": "adv-26-01-s5",
+     "side": "me",
+     "kind": "R",
+     "at": "kind of",
+     "opts": [
+      "kind of",
+      "sort of",
+      "a bit"
+     ],
+     "note": {
+      "ko": "kind of long → /kaɪnə lɔŋ/: kind 의 d 와 of 의 v 가 빠져 /kaɪnə/. 「좀 · 약간」 깎아 말하기.\n한국어 화자는 「길어요」를 바로 말해 세게 들려요 — kind of 로 깎는 게 피드백 말투예요. /kaɪ/ 면 kind of, /sɔr/ 면 sort of, /əbɪt/ 이면 a bit.",
+      "ja": "kind of long → /kaɪnə lɔŋ/：kindのdとofのvが落ちて/kaɪnə/。「ちょっと」とぼかす言い方。\n日本語話者は「a little」一つでぼかしがち — kind ofもよく使います。/kaɪ/ならkind of、/sɔr/ならsort of、/əbɪt/ならa bit。"
+     },
+     "same_line": [
+      "adv-26-01-s3",
+      "adv-26-01-s4"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-26-02",
+   "day": 1,
+   "pa": {
+    "text": "Got it. Do you want me to cut a few slides?",
+    "ko": "알겠어요. 슬라이드 몇 장 뺄까요?",
+    "ja": "なるほど。スライドを何枚か削りましょうか？",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "Got it.",
+      "stress": "GOT it",
+      "head": "GOT",
+      "pickup": 0,
+      "syl": 2,
+      "ko": "알겠어요",
+      "ja": "なるほど"
+     },
+     {
+      "t": "Do you want me to cut a few slides?",
+      "stress": "do you WANT me to CUT a FEW SLIDES",
+      "head": "WANT",
+      "pickup": 2,
+      "syl": 9,
+      "ko": "슬라이드 몇 장 뺄까요?",
+      "ja": "スライドを何枚か削りましょうか"
+     }
+    ],
+    "who": {
+     "ko": "톰(신입)",
+     "ja": "トム（新人）"
+    }
+   },
+   "me": {
+    "text": "Maybe a couple of them. You might want to merge some of the others.",
+    "ko": "두어 장 정도요. 나머지 몇 장은 합치는 게 좋겠어요.",
+    "ja": "2、3枚かな。ほかの何枚かはまとめたほうがいいかも。",
+    "syl": 17,
+    "chunks": [
+     {
+      "t": "Maybe a couple of them.",
+      "stress": "MAY-be a COU-ple of them",
+      "head": "MAY",
+      "pickup": 0,
+      "syl": 7,
+      "ko": "두어 장 정도요",
+      "ja": "2、3枚かな"
+     },
+     {
+      "t": "You might want to merge",
+      "stress": "you MIGHT want to MERGE",
+      "head": "MIGHT",
+      "pickup": 1,
+      "syl": 5,
+      "ko": "합치는 게 좋겠어요",
+      "ja": "まとめたほうがいいかも"
+     },
+     {
+      "t": "some of the others.",
+      "stress": "SOME of the OTH-ers",
+      "head": "SOME",
+      "pickup": 0,
+      "syl": 5,
+      "ko": "나머지 몇 장은",
+      "ja": "ほかの何枚かは"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-26-02-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "Do you want me to",
+     "opts": [
+      "Do you want me to",
+      "Do you want to",
+      "Would you like me to"
+     ],
+     "note": {
+      "ko": "Do you want me to → /dʒə wɑn mi tə/: want 의 t 가 사라지고 me 가 짧게 끼어요.\n한국어 화자는 want me to 의 me 를 놓쳐요 — /wɑnmi/ 면 「제가 ~할까요」(want me to), /wɑnə/ 면 「~할래요」(want to), /wʊdʒəlaɪk/ 로 길면 Would you like.",
+      "ja": "Do you want me to → /dʒə wɑn mi tə/：wantのtが消えてmeが短く入ります。\n日本語話者はwant me toのmeを聞き落としがち — /wɑnmi/なら「僕が〜しましょうか」(want me to)、/wɑnə/なら「〜したい？」(want to)、/wʊdʒəlaɪk/と長ければWould you like。"
+     },
+     "same_line": []
+    },
+    {
+     "id": "adv-26-02-s2",
+     "side": "me",
+     "kind": "R",
+     "at": "a couple of",
+     "opts": [
+      "a couple of",
+      "a lot of",
+      "a bunch of"
+     ],
+     "note": {
+      "ko": "a couple of them → /ə kʌpələ ðəm/: of 의 v 가 빠져 /kʌpələ/. 「두어 개」.\n한국어 화자는 couple 을 「한 쌍(둘)」로만 들어요 — 대화에선 「두어 개 · 몇 개」예요. /kʌpələ/ 면 a couple of, /lɑɾə/ 면 a lot of, /bʌntʃə/ 면 a bunch of.",
+      "ja": "a couple of them → /ə kʌpələ ðəm/：ofのvが落ちて/kʌpələ/。「2、3個」。\n日本語話者はcouple ofを1語ずつ区切って待ちがち — 実際は/kʌpələ/。/kʌpələ/ならa couple of、/lɑɾə/ならa lot of、/bʌntʃə/ならa bunch of。"
+     },
+     "same_line": [
+      "adv-26-02-s3"
+     ]
+    },
+    {
+     "id": "adv-26-02-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "might want to",
+     "opts": [
+      "might want to",
+      "might not want to",
+      "don't have to"
+     ],
+     "note": {
+      "ko": "might want to → /maɪʔ wɑnə/: might 의 t 는 막히기만 하고 want to 는 /wɑnə/.\n한국어 화자는 might 를 「할 수도」로 들어 넘겨요 — 피드백에서 might want to 는 「~하는 게 좋겠어요」라는 권고예요. /maɪʔ wɑnə/ 면 might want to, /nɑʔ/ 이 끼면 might not, /doʊn hæftə/ 면 don't have to.",
+      "ja": "might want to → /maɪʔ wɑnə/：mightのtは止めるだけ、want toは/wɑnə/。\n日本語話者は遠回しな言い方には慣れていても、この縮んだ音を聞き取れないことが多い — might want toは「〜したほうがいい」という勧め。/maɪʔ wɑnə/ならmight want to、/nɑʔ/が入ればmight not、/doʊn hæftə/ならdon't have to。"
+     },
+     "same_line": [
+      "adv-26-02-s2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-26-03",
+   "day": 2,
+   "pa": {
+    "text": "Thanks, that helps. Should I run it by Priya, too?",
+    "ko": "고마워요, 도움 돼요. 프리야한테도 보여 줄까요?",
+    "ja": "助かります。プリヤさんにも見てもらったほうがいいですか？",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "Thanks, that helps.",
+      "stress": "THANKS that HELPS",
+      "head": "THANKS",
+      "pickup": 0,
+      "syl": 3,
+      "ko": "고마워요, 도움 돼요",
+      "ja": "助かります"
+     },
+     {
+      "t": "Should I run it by Priya, too?",
+      "stress": "should I RUN it by PRI-ya TOO",
+      "head": "RUN",
+      "pickup": 2,
+      "syl": 8,
+      "ko": "프리야한테도 보여 줄까요?",
+      "ja": "プリヤさんにも見てもらったほうがいい？"
+     }
+    ],
+    "who": {
+     "ko": "톰(신입)",
+     "ja": "トム（新人）"
+    }
+   },
+   "me": {
+    "text": "Definitely. She's sort of the expert on pricing.",
+    "ko": "그럼요. 가격 쪽은 프리야가 거의 전문가예요.",
+    "ja": "ぜひ。価格のことは彼女がいわば専門家だから。",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "Definitely.",
+      "stress": "DEF-i-nite-ly",
+      "head": "DEF",
+      "pickup": 0,
+      "syl": 4,
+      "ko": "그럼요",
+      "ja": "ぜひ"
+     },
+     {
+      "t": "She's sort of the expert on pricing.",
+      "stress": "she's SORT of the EX-pert on PRIC-ing",
+      "head": "SORT",
+      "pickup": 1,
+      "syl": 9,
+      "ko": "가격 쪽은 거의 전문가예요",
+      "ja": "価格はいわば専門家"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-26-03-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "run it by",
+     "opts": [
+      "run it by",
+      "run it past",
+      "send it to"
+     ],
+     "spiral_of": "adv_u03:run it by",
+     "note": {
+      "ko": "run it by → /rʌnɪt baɪ/: run 의 n 이 it 에 붙고 it 의 t 는 b 앞에서 막혀요(2-2 단원 짝).\n한국어 화자는 끝 대명사 it 을 흘려들어요 — /rʌnɪt/ 이면 it, 끝이 /baɪ/ 면 by, /pæst/ 면 past, /sɛndɪt/ 로 시작하면 send it to.",
+      "ja": "run it by → /rʌnɪt baɪ/：runのnがitにつき、itのtはbの前で止まります（2-2の組み合わせ）。\n日本語話者は弱いitを聞き流しがち — /rʌnɪt/ならit、最後が/baɪ/ならby、/pæst/ならpast、/sɛndɪt/で始まればsend it to。"
+     },
+     "same_line": [
+      "adv-26-03-s2"
+     ]
+    },
+    {
+     "id": "adv-26-03-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "Should I",
+     "opts": [
+      "Should I",
+      "Could I",
+      "Should we"
+     ],
+     "note": {
+      "ko": "Should I → /ʃʊdaɪ/: should 의 d 가 I 에 붙어 /ʃʊdaɪ/ 한 덩어리.\n한국어 화자는 첫 자음을 흘려 should · could 를 못 가려요 — /ʃ/ 면 should, /k/ 면 could, 뒤가 /wi/ 면 we.",
+      "ja": "Should I → /ʃʊdaɪ/：shouldのdがIにつき/ʃʊdaɪ/ひとかたまり。\n日本語話者はshouldの後に母音を足して区切りがち — /ʃ/ならshould、/k/ならcould、後ろが/wi/ならwe。"
+     },
+     "same_line": [
+      "adv-26-03-s1"
+     ]
+    },
+    {
+     "id": "adv-26-03-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "She's",
+     "opts": [
+      "She's",
+      "She was",
+      "She'd be"
+     ],
+     "note": {
+      "ko": "She's sort of → /ʃiz sɔrɾəv/: she's 의 /z/ 가 sort 에 붙어 /ʃizsɔr/.\n한국어 화자는 작은 /z/ 를 놓쳐 시제를 못 잡아요 — /ʃiz/ 하나면 she's, /ʃiwəz/ 면 she was, /ʃidbi/ 면 she'd be.",
+      "ja": "She's sort of → /ʃiz sɔrɾəv/：she'sの/z/がsortにつき/ʃizsɔr/。\n日本語話者は小さい/z/を聞き落としがち — /ʃiz/一つならshe's、/ʃiwəz/ならshe was、/ʃidbi/ならshe'd be。"
+     },
+     "same_line": [
+      "adv-26-03-s4"
+     ]
+    },
+    {
+     "id": "adv-26-03-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "sort of the",
+     "opts": [
+      "sort of the",
+      "kind of the",
+      "more or less the"
+     ],
+     "note": {
+      "ko": "sort of the expert → /sɔrɾə ði ɛkspɚt/: sort 의 t 가 굴러 of 와 붙고, the 는 모음 앞이라 /ði/.\n한국어 화자는 sort 를 「종류」로 들어요 — 「거의 · 말하자면」 깎는 말이에요. /sɔrɾə/ 면 sort of, /kaɪnə/ 면 kind of, /mɔrɚlɛs/ 면 more or less.",
+      "ja": "sort of the expert → /sɔrɾə ði ɛkspɚt/：sortのtがはじいてofとつながり、theは母音の前なので/ði/。\n日本語話者はsortを「種類」と取りがち — 「いわば」とぼかす言い方です。/sɔrɾə/ならsort of、/kaɪnə/ならkind of、/mɔrɚlɛs/ならmore or less。"
+     },
+     "same_line": [
+      "adv-26-03-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-26-04",
+   "day": 2,
+   "pa": {
+    "text": "I guess I just didn't want to cut corners.",
+    "ko": "그냥 대충 줄이고 싶지 않았나 봐요.",
+    "ja": "たぶん、手を抜きたくなかったんだと思います。",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "I guess",
+      "stress": "I GUESS",
+      "head": "GUESS",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "~였나 봐요",
+      "ja": "たぶん〜と思います"
+     },
+     {
+      "t": "I just didn't want to cut corners.",
+      "stress": "I just DID-n't want to CUT COR-ners",
+      "head": "DID",
+      "pickup": 2,
+      "syl": 9,
+      "ko": "그냥 대충 하고 싶지 않았어요",
+      "ja": "手を抜きたくなかった"
+     }
+    ],
+    "who": {
+     "ko": "톰(신입)",
+     "ja": "トム（新人）"
+    }
+   },
+   "me": {
+    "text": "Fair enough. Let me know when you've got a new draft.",
+    "ko": "그럴 만해요. 새 초안 나오면 알려 줘요.",
+    "ja": "なるほどね。新しい案ができたら教えて。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Fair enough.",
+      "stress": "FAIR e-NOUGH",
+      "head": "FAIR",
+      "pickup": 0,
+      "syl": 3,
+      "ko": "그럴 만해요",
+      "ja": "なるほどね"
+     },
+     {
+      "t": "Let me know when you've got a new draft.",
+      "stress": "let me KNOW when you've GOT a NEW DRAFT",
+      "head": "KNOW",
+      "pickup": 2,
+      "syl": 9,
+      "ko": "새 초안 나오면 알려 줘요",
+      "ja": "新しい案ができたら教えて"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-26-04-s1",
+     "side": "pa",
+     "kind": "R",
+     "at": "didn't want to",
+     "opts": [
+      "didn't want to",
+      "wasn't trying to",
+      "didn't mean to"
+     ],
+     "note": {
+      "ko": "I didn't want to → /aɪ dɪdn wɑnə/: didn't 의 t 가 사라져 /dɪdn/, want to 는 /wɑnə/(cut corners 는 2-3 단원 짝).\n한국어 화자는 didn't 의 t 를 찾다 시제를 놓쳐요 — /dɪdn wɑnə/ 면 didn't want to, /wʌzn traɪnə/ 면 wasn't trying to, /miːnə/ 면 mean to.",
+      "ja": "I didn't want to → /aɪ dɪdn wɑnə/：didn'tのtが消えて/dɪdn/、want toは/wɑnə/（cut cornersは2-3の組み合わせ）。\n日本語話者はdidn'tに母音を足して3拍で待ちがち — /dɪdn wɑnə/ならdidn't want to、/wʌzn traɪnə/ならwasn't trying to、/miːnə/ならmean to。"
+     },
+     "same_line": []
+    },
+    {
+     "id": "adv-26-04-s2",
+     "side": "me",
+     "kind": "R",
+     "at": "Let me",
+     "opts": [
+      "Let me",
+      "Let us",
+      "Let them"
+     ],
+     "note": {
+      "ko": "Let me know → /lɛmi noʊ/: let 의 t 가 사라져 /lɛmi/.\n한국어 화자는 let 뒤 대명사를 흘려들어요 — /lɛmi/ 면 me, /lɛɾəs/ 면 us, /lɛɾəm/ 이면 them.",
+      "ja": "Let me know → /lɛmi noʊ/：letのtが消えて/lɛmi/。\n日本語話者はletの後の代名詞を聞き流しがち — /lɛmi/ならme、/lɛɾəs/ならus、/lɛɾəm/ならthem。"
+     },
+     "same_line": [
+      "adv-26-04-s3"
+     ]
+    },
+    {
+     "id": "adv-26-04-s3",
+     "side": "me",
+     "kind": "R",
+     "at": "when you've got",
+     "opts": [
+      "when you've got",
+      "when you get",
+      "once you've got"
+     ],
+     "note": {
+      "ko": "when you've got → /wɛnjəv ɡɑɾ/: you've 의 v 는 g 앞에서 거의 안 들리고 got 의 t 가 굴러 a 에 붙어요.\n한국어 화자는 got 과 get 을 못 가려요 — 모음이 /ɑ/ 면 you've got, /ɛ/ 면 you get, 첫머리가 /wʌns/ 면 once.",
+      "ja": "when you've got → /wɛnjəv ɡɑɾ/：you'veのvはgの前でほとんど聞こえず、gotのtがはじいてaにつきます。\n日本語話者はgotとgetを聞き分けにくい — 母音が/ɑ/ならyou've got、/ɛ/ならyou get、頭が/wʌns/ならonce。"
+     },
+     "same_line": [
+      "adv-26-04-s2"
+     ]
+    }
+   ]
+  }
+ ]
+}

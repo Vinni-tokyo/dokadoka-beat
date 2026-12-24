@@ -1,0 +1,684 @@
+{
+ "v": "2026-12-23",
+ "lang": "en",
+ "level": "adv",
+ "learners": [
+  "ko",
+  "ja"
+ ],
+ "key": "adv_u23",
+ "target": "C",
+ "title": {
+  "ko": "팀장 1:1 — 일정 밀기 설득",
+  "ja": "上司との1on1 — 日程延期の説得"
+ },
+ "scene": {
+  "ko": "팀장 레이철과 1:1 시간이에요. 출시를 미루자는 내 메모를 읽은 레이철이 까닭을 묻고, 나는 근거를 대며 설득해요. 범위를 줄이자는 대안에는 조건을 달고, 고객사 알렉스에게 어떻게 알릴지까지 정해요.",
+  "ja": "上司レイチェルとの1on1。ローンチを延ばしたいというわたしのメモを読んだレイチェルが理由を聞き、わたしは根拠を挙げて説得します。範囲を縮める案には条件をつけ、顧客のアレックスにどう伝えるかまで決めます。"
+ },
+ "who": {
+  "pa": {
+   "ko": "레이철(팀장)",
+   "ja": "レイチェル（上司）"
+  },
+  "me": {
+   "ko": "나",
+   "ja": "わたし"
+  }
+ },
+ "day_spots": {
+  "1": 7,
+  "2": 7
+ },
+ "day_order": {
+  "1": [
+   "adv-23-01-s1",
+   "adv-23-01-s3",
+   "adv-23-02-s1",
+   "adv-23-01-s2",
+   "adv-23-01-s4",
+   "adv-23-02-s2",
+   "adv-23-02-s3"
+  ],
+  "2": [
+   "adv-23-03-s1",
+   "adv-23-04-s1",
+   "adv-23-04-s3",
+   "adv-23-03-s2",
+   "adv-23-03-s3",
+   "adv-23-04-s2",
+   "adv-23-04-s4"
+  ]
+ },
+ "rules": {
+  "order": "같은 문장(same_line) 자리는 연달아 내지 않음 · day_order 는 간격 ≥ 2 로 짠 추천 순서",
+  "screen": "빈칸 문제에서 같은 문장의 다른 자리는 글로 보이지 않게(…) · F 맥락(상대 말)은 소리로만 · 글은 답한 뒤에"
+ },
+ "pairs": [
+  {
+   "key": "adv-23-01",
+   "day": 1,
+   "pa": {
+    "text": "I read your note. You want to push the launch back?",
+    "ko": "메모 봤어요. 출시를 미루고 싶다고요?",
+    "ja": "メモ読んだよ。ローンチを後ろにずらしたいって？",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "I read your note.",
+      "stress": "I READ your NOTE",
+      "head": "READ",
+      "pickup": 1,
+      "syl": 4,
+      "ko": "메모 봤어요",
+      "ja": "メモ読んだよ"
+     },
+     {
+      "t": "You want to push the launch back?",
+      "stress": "you WANT to PUSH the LAUNCH BACK",
+      "head": "WANT",
+      "pickup": 1,
+      "syl": 7,
+      "ko": "출시를 미루고 싶다고요?",
+      "ja": "ローンチを後ろにずらしたいって？"
+     }
+    ],
+    "who": {
+     "ko": "레이철(팀장)",
+     "ja": "レイチェル（上司）"
+    }
+   },
+   "me": {
+    "text": "Short of cutting corners, we need to buy some time.",
+    "ko": "대충 넘어가지 않으려면 시간을 좀 벌어야 해요.",
+    "ja": "手を抜かないなら、時間を稼ぐしかありません。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Short of cutting corners,",
+      "stress": "SHORT of CUT-ting COR-ners",
+      "head": "SHORT",
+      "pickup": 0,
+      "syl": 6,
+      "ko": "대충 넘어가지 않으려면",
+      "ja": "手を抜かないなら"
+     },
+     {
+      "t": "we need to buy some time.",
+      "stress": "we NEED to BUY some TIME",
+      "head": "NEED",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "시간을 좀 벌어야 해요",
+      "ja": "時間を稼ぐしかない"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-23-01-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "push",
+     "opts": [
+      "push",
+      "delay",
+      "postpone"
+     ],
+     "opts_ko": [
+      "push",
+      "delay",
+      "take"
+     ],
+     "opts_ja": [
+      "push",
+      "postpone",
+      "take"
+     ],
+     "spiral_of": "adv_u02:push back",
+     "note": {
+      "ko": "push the launch back → /pʊʃ ðə lɔntʃ bæk/: push 와 the 가 붙고 힘은 LAUNCH · BACK 에. 「날짜를 뒤로 밀다」(2-1 단원 짝).\n한국어 「미루다 = delay」를 넣기 쉬워요 — delay 는 back 과 짝이 안 돼요(delay the launch 면 back 없이). back 이 붙으면 push.",
+      "ja": "push the launch back → /pʊʃ ðə lɔntʃ bæk/：pushとtheがつながり、強いのはLAUNCHとBACK。「日程を後ろへずらす」（2-1の組み合わせ）。\n日本語の「延期する」から辞書の訳語postponeを入れがち — postponeはbackと組みません（postpone the launchならbackなし）。backが付くならpush。"
+     },
+     "same_line": [
+      "adv-23-01-s2"
+     ]
+    },
+    {
+     "id": "adv-23-01-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "back",
+     "opts": [
+      "back",
+      "behind",
+      "away"
+     ],
+     "note": {
+      "ko": "launch back → /lɔntʃ bæk/: 문장 끝 back 이 세고, 되묻는 말이라 올라가요.\n한국어 「뒤로」를 옮겨 behind 를 넣기 쉬워요 — behind 는 「뒤처진」 자리예요. 날짜를 미는 짝은 push … back.",
+      "ja": "launch back → /lɔntʃ bæk/：文末のbackが強く、聞き返しなので上がります。\n日本語の「後ろに」からbehindを入れがち — behindは「遅れている」位置。日程をずらすのはpush … back。"
+     },
+     "same_line": [
+      "adv-23-01-s1"
+     ]
+    },
+    {
+     "id": "adv-23-01-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "corners",
+     "opts": [
+      "corners",
+      "shortcuts",
+      "edges"
+     ],
+     "note": {
+      "ko": "cutting corners → /kʌɾɪŋ kɔrnɚz/: cutting 의 t 가 굴러 /kʌɾɪŋ/. 「(품질 · 절차를) 대충 하다」.\n한국어 「편법 · 지름길」에서 shortcuts 를 넣기 쉬워요 — shortcuts 는 take 와 짝이에요(take shortcuts). cut 과 짝은 corners.",
+      "ja": "cutting corners → /kʌɾɪŋ kɔrnɚz/：cuttingのtがはじいて/kʌɾɪŋ/。「(品質や手順で)手を抜く」。\n日本語の「近道」からshortcutsを入れがち — shortcutsはtake（take shortcuts）と組みます。cutと組むのはcorners（角を切る＝手を抜く）。"
+     },
+     "same_line": [
+      "adv-23-01-s4"
+     ]
+    },
+    {
+     "id": "adv-23-01-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "buy",
+     "opts": [
+      "buy",
+      "earn",
+      "borrow"
+     ],
+     "note": {
+      "ko": "buy some time → /baɪ səm taɪm/: some 은 /səm/ 으로 작고 BUY · TIME 이 세요. 「시간을 벌다」.\n한국어 「벌다 = earn」을 옮겨 earn some time 이라 하기 쉬워요 — earn 은 돈 · 신뢰를 벌 때예요. 시간은 buy.",
+      "ja": "buy some time → /baɪ səm taɪm/：someは/səm/と小さく、BUYとTIMEが強い。「時間を稼ぐ」。\n日本語の「稼ぐ = earn」からearn some timeと言いがち — earnはお金や信頼。時間はbuyです。"
+     },
+     "same_line": [
+      "adv-23-01-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-23-02",
+   "day": 1,
+   "pa": {
+    "text": "What if we scale back the scope, and lock in the date?",
+    "ko": "범위를 줄이고 날짜는 확정하면 어때요?",
+    "ja": "スコープを縮小して、日程は確定させるのはどう？",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "What if we scale back the scope,",
+      "stress": "what if we SCALE BACK the SCOPE",
+      "head": "SCALE",
+      "pickup": 3,
+      "syl": 7,
+      "ko": "범위를 줄이면 어때요",
+      "ja": "スコープを縮小したら"
+     },
+     {
+      "t": "and lock in the date?",
+      "stress": "and LOCK IN the DATE",
+      "head": "LOCK",
+      "pickup": 1,
+      "syl": 5,
+      "ko": "날짜는 확정하고",
+      "ja": "日程は確定させて"
+     }
+    ],
+    "who": {
+     "ko": "레이철(팀장)",
+     "ja": "レイチェル（上司）"
+    }
+   },
+   "me": {
+    "text": "We could. But we've committed to the dashboard.",
+    "ko": "그럴 수도 있죠. 그런데 대시보드는 하기로 약속했어요.",
+    "ja": "それもできます。でもダッシュボードは約束済みなんです。",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "We could.",
+      "stress": "we COULD",
+      "head": "COULD",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "그럴 수도 있죠",
+      "ja": "それもできます"
+     },
+     {
+      "t": "But we've committed to the dashboard.",
+      "stress": "but we've com-MIT-ted to the DASH-board",
+      "head": "MIT",
+      "pickup": 3,
+      "syl": 9,
+      "ko": "그런데 대시보드는 약속했어요",
+      "ja": "でもダッシュボードは約束済み"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-23-02-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "scale",
+     "opts": [
+      "scale",
+      "reduce",
+      "shrink"
+     ],
+     "opts_ko": [
+      "scale",
+      "reduce",
+      "step"
+     ],
+     "opts_ja": [
+      "scale",
+      "shrink",
+      "step"
+     ],
+     "note": {
+      "ko": "scale back the scope → /skeɪl bæk ðə skoʊp/: scale 의 l 이 어둡게 back 으로 넘어가요. 「범위를 줄이다」.\n한국어 「줄이다 = reduce」를 넣기 쉬워요 — reduce 는 back 과 짝이 안 돼요(reduce the scope 면 back 없이). back 이 붙으면 scale.",
+      "ja": "scale back the scope → /skeɪl bæk ðə skoʊp/：scaleのlが暗くbackへつながります。「範囲を縮小する」。\n日本語の「縮小する」からshrinkを入れがち — shrink backは「たじろぐ」で、目的語を取りません。範囲を絞るのはscale back。"
+     },
+     "same_line": [
+      "adv-23-02-s2"
+     ]
+    },
+    {
+     "id": "adv-23-02-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "lock",
+     "opts": [
+      "lock",
+      "fix",
+      "decide"
+     ],
+     "opts_ko": [
+      "lock",
+      "fix",
+      "close"
+     ],
+     "opts_ja": [
+      "lock",
+      "decide",
+      "close"
+     ],
+     "spiral_of": "adv_u03:lock in",
+     "note": {
+      "ko": "lock in the date → /lɑkɪn ðə deɪt/: lock 의 k 가 in 에 붙어 한 낱말처럼. 「(날짜를) 확정해 두다」(2-2 단원 짝).\n한국어 「고정하다 = fix」를 넣기 쉬워요 — fix 는 in 과 짝이 안 돼요. 확정해 붙들어 두는 건 lock in.",
+      "ja": "lock in the date → /lɑkɪn ðə deɪt/：lockのkがinにつき一語のように。「(日程を)確定させる」（2-2の組み合わせ）。\n日本語の「決める」からdecideを入れがち — decide inとは言いません。確定して押さえるのはlock in。"
+     },
+     "same_line": [
+      "adv-23-02-s1"
+     ]
+    },
+    {
+     "id": "adv-23-02-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "committed",
+     "opts": [
+      "committed",
+      "guaranteed",
+      "promised"
+     ],
+     "opts_ko": [
+      "committed",
+      "guaranteed",
+      "devoted"
+     ],
+     "opts_ja": [
+      "committed",
+      "promised",
+      "devoted"
+     ],
+     "spiral_of": "adv_u03:commit to",
+     "note": {
+      "ko": "committed to → /kəmɪɾɪd tə/: com- 은 /kə/ 로 약하고 -tted 의 t 가 굴러요. 「~하기로 확약하다」(2-2 단원 짝).\n한국어 「보장하다」에서 guaranteed 를 넣기 쉬워요 — guarantee 는 to 를 받지 않아요. 「~을 하기로 약속했다」는 committed to.",
+      "ja": "committed to → /kəmɪɾɪd tə/：com-は/kə/と弱く、-ttedのtがはじきます。「〜すると確約している」（2-2の組み合わせ）。\n日本語の「約束した」からpromisedを入れがち — promiseは前置詞toを挟みません（promised the dashboard）。toが続くならcommitted。"
+     },
+     "same_line": []
+    }
+   ]
+  },
+  {
+   "key": "adv-23-03",
+   "day": 2,
+   "pa": {
+    "text": "Make the case to Jordan, and I'll back you up.",
+    "ko": "조던에게 근거를 대서 설득해 봐요. 내가 뒤를 받쳐 줄게요.",
+    "ja": "ジョーダンに必要性を訴えて。わたしが後押しするから。",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "Make the case to Jordan,",
+      "stress": "MAKE the CASE to JOR-dan",
+      "head": "MAKE",
+      "pickup": 0,
+      "syl": 6,
+      "ko": "조던에게 설득해 봐요",
+      "ja": "ジョーダンに訴えて"
+     },
+     {
+      "t": "and I'll back you up.",
+      "stress": "and I'll BACK you UP",
+      "head": "BACK",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "내가 뒤를 받쳐 줄게요",
+      "ja": "後押しするから"
+     }
+    ],
+    "who": {
+     "ko": "레이철(팀장)",
+     "ja": "レイチェル（上司）"
+    }
+   },
+   "me": {
+    "text": "Thanks. I'll pull the numbers, and set up a meeting.",
+    "ko": "고마워요. 수치를 뽑아서 회의를 잡을게요.",
+    "ja": "ありがとうございます。数字をまとめて、ミーティングを設定します。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Thanks. I'll pull the numbers,",
+      "stress": "THANKS I'll PULL the NUM-bers",
+      "head": "THANKS",
+      "pickup": 0,
+      "syl": 6,
+      "ko": "고마워요, 수치를 뽑아서",
+      "ja": "ありがとう、数字をまとめて"
+     },
+     {
+      "t": "and set up a meeting.",
+      "stress": "and SET UP a MEET-ing",
+      "head": "SET",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "회의를 잡을게요",
+      "ja": "ミーティングを設定します"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-23-03-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "case",
+     "opts": [
+      "case",
+      "ground",
+      "reason"
+     ],
+     "opts_ko": [
+      "case",
+      "ground",
+      "cause"
+     ],
+     "opts_ja": [
+      "case",
+      "reason",
+      "cause"
+     ],
+     "note": {
+      "ko": "make the case to → /meɪk ðə keɪs tə/: the 는 /ðə/ 로 작고 MAKE · CASE 가 세요. 「(누구에게) 근거를 들어 설득하다」.\n한국어 「근거」를 옮겨 ground 를 넣기 쉬워요 — ground 는 on the grounds that 꼴이에요. 설득하는 짝은 make the case.",
+      "ja": "make the case to → /meɪk ðə keɪs tə/：theは/ðə/と小さく、MAKEとCASEが強い。「(誰かに)根拠を示して訴える」。\n日本語の「理由を説明する」からreasonを入れがち — make the reasonとは言いません。説得の組み合わせはmake the case。"
+     },
+     "same_line": [
+      "adv-23-03-s2"
+     ]
+    },
+    {
+     "id": "adv-23-03-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "back",
+     "opts": [
+      "back",
+      "support",
+      "follow"
+     ],
+     "opts_ko": [
+      "back",
+      "support",
+      "keep"
+     ],
+     "opts_ja": [
+      "back",
+      "follow",
+      "keep"
+     ],
+     "note": {
+      "ko": "back you up → /bækjə ʌp/: back 의 k 가 you 에 붙고 you 는 /jə/. 「뒤를 받쳐 주다 · 편들어 주다」.\n한국어 「지원하다 = support」를 넣기 쉬워요 — support 는 up 과 짝이 안 돼요(I'll support you 면 up 없이). up 이 붙으면 back.",
+      "ja": "back you up → /bækjə ʌp/：backのkがyouにつき、youは/jə/。「後ろ盾になる・味方する」。\n日本語の「フォローする」からfollowを入れがち — follow you upは「支える」の意味になりません。後押しはback you up。"
+     },
+     "same_line": [
+      "adv-23-03-s1"
+     ]
+    },
+    {
+     "id": "adv-23-03-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "set",
+     "opts": [
+      "set",
+      "make",
+      "open"
+     ],
+     "opts_ko": [
+      "set",
+      "make",
+      "give"
+     ],
+     "opts_ja": [
+      "set",
+      "open",
+      "give"
+     ],
+     "note": {
+      "ko": "set up a meeting → /sɛɾʌpə miːɾɪŋ/: set 의 t 가 굴러 up 에 붙고, up a 도 /ʌpə/ 로 이어져요.\n한국어 「회의를 만들다」에서 make 를 넣기 쉬워요 — make up a meeting 은 「회의를 지어내다」예요. 일정 잡기는 set up.",
+      "ja": "set up a meeting → /sɛɾʌpə miːɾɪŋ/：setのtがはじいてupにつき、up aも/ʌpə/とつながります。\n日本語の「会議を開く」からopenを入れがち — 予定を入れるのはset up。open up a meetingとは言いません。"
+     },
+     "same_line": []
+    }
+   ]
+  },
+  {
+   "key": "adv-23-04",
+   "day": 2,
+   "pa": {
+    "text": "Alex is kind of counting on March. Can you break it to them?",
+    "ko": "알렉스 쪽은 3월을 꽤 기대하고 있어요. 그쪽에 잘 말해 줄래요?",
+    "ja": "アレックスのところは3月を当てにしてるんだ。きみからうまく伝えてくれる？",
+    "syl": 15,
+    "chunks": [
+     {
+      "t": "Alex is kind of counting on March.",
+      "stress": "AL-ex is KIND of COUNT-ing on MARCH",
+      "head": "AL",
+      "pickup": 0,
+      "syl": 9,
+      "ko": "알렉스 쪽은 3월을 꽤 기대하고 있어요",
+      "ja": "アレックスは3月を当てにしてる"
+     },
+     {
+      "t": "Can you break it to them?",
+      "stress": "can you BREAK it to them",
+      "head": "BREAK",
+      "pickup": 2,
+      "syl": 6,
+      "ko": "그쪽에 잘 말해 줄래요?",
+      "ja": "うまく伝えてくれる？"
+     }
+    ],
+    "who": {
+     "ko": "레이철(팀장)",
+     "ja": "レイチェル（上司）"
+    }
+   },
+   "me": {
+    "text": "Sure. Let's move the beta up, so they get something early.",
+    "ko": "그럴게요. 베타를 앞당겨서 먼저 뭔가 받아 보게 하죠.",
+    "ja": "はい。ベータを前倒しして、先に何か届けましょう。",
+    "syl": 14,
+    "chunks": [
+     {
+      "t": "Sure.",
+      "stress": "SURE",
+      "head": "SURE",
+      "pickup": 0,
+      "syl": 1,
+      "ko": "그럴게요",
+      "ja": "はい"
+     },
+     {
+      "t": "Let's move the beta up,",
+      "stress": "let's MOVE the BE-ta UP",
+      "head": "MOVE",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "베타를 앞당겨서",
+      "ja": "ベータを前倒しして"
+     },
+     {
+      "t": "so they get something early.",
+      "stress": "so they GET SOME-thing EAR-ly",
+      "head": "GET",
+      "pickup": 2,
+      "syl": 7,
+      "ko": "먼저 뭔가 받아 보게 하죠",
+      "ja": "先に何か届けましょう"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-23-04-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "counting",
+     "opts": [
+      "counting",
+      "believing",
+      "expecting"
+     ],
+     "opts_ko": [
+      "counting",
+      "believing",
+      "hoping"
+     ],
+     "opts_ja": [
+      "counting",
+      "expecting",
+      "hoping"
+     ],
+     "note": {
+      "ko": "counting on March → /kaʊnɪŋ ɑn mɑrtʃ/: counting 의 t 는 n 뒤에서 거의 빠져 /kaʊnɪŋ/. 「~을 믿고 기대다」.\n한국어 「믿다 = believe」를 넣기 쉬워요 — believe on 이라 하지 않아요. 일정에 기대는 건 counting on.",
+      "ja": "counting on March → /kaʊnɪŋ ɑn mɑrtʃ/：countingのtはnの後でほぼ落ちて/kaʊnɪŋ/。「〜を当てにする」。\n日本語の「期待する」からexpectingを入れがち — expect onとは言いません。当てにするのはcount on。"
+     },
+     "same_line": [
+      "adv-23-04-s2"
+     ]
+    },
+    {
+     "id": "adv-23-04-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "break",
+     "opts": [
+      "break",
+      "inform",
+      "notify"
+     ],
+     "opts_ko": [
+      "break",
+      "inform",
+      "crack"
+     ],
+     "opts_ja": [
+      "break",
+      "notify",
+      "crack"
+     ],
+     "note": {
+      "ko": "break it to them → /breɪkɪt tə ðəm/: break 의 k 가 it 에 붙고 to them 은 /təðəm/ 으로 작아요. 「(안 좋은 소식을) 조심스레 알리다」 · them 은 알렉스 쪽(단수 they).\n한국어 「알리다 = inform」을 넣기 쉬워요 — inform 은 사람을 목적어로 받아요(inform them). it 을 받고 to 가 붙으면 break.",
+      "ja": "break it to them → /breɪkɪt tə ðəm/：breakのkがitにつき、to themは/təðəm/と小さい。「(悪い知らせを)切り出して伝える」。\n日本語の「通知する」からnotifyを入れがち — notifyは人を目的語に取ります（notify them）。悪い知らせを切り出す決まった形はbreak it to。"
+     },
+     "same_line": [
+      "adv-23-04-s1"
+     ]
+    },
+    {
+     "id": "adv-23-04-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "move",
+     "opts": [
+      "move",
+      "advance",
+      "raise"
+     ],
+     "opts_ko": [
+      "move",
+      "advance",
+      "lift"
+     ],
+     "opts_ja": [
+      "move",
+      "raise",
+      "lift"
+     ],
+     "spiral_of": "adv_u03:bring forward",
+     "note": {
+      "ko": "move the beta up → /muːv ðə beɪɾə ʌp/: beta 의 t 가 굴러 /beɪɾə/ 가 up 에 이어져요. 「(일정을) 앞당기다」 — 미국 직장 말(영국은 bring ... forward · 2-2 단원 짝).\n한국어 사전의 「앞당기다 = advance」를 넣기 쉬워요 — advance 는 up 과 짝이 안 돼요(advance the date 면 up 없이). up 이 붙으면 move.",
+      "ja": "move the beta up → /muːv ðə beɪɾə ʌp/：betaのtがはじいて/beɪɾə/がupへつながります。「(日程を)前倒しする」— 米国の職場の言い方（英国ではbring ... forward・2-2の組み合わせ）。\n日本語の「(日程を)上げる」からraiseを入れがち — raise the beta upとは言いません。前倒しはmove ... up。"
+     },
+     "same_line": [
+      "adv-23-04-s4"
+     ]
+    },
+    {
+     "id": "adv-23-04-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "up",
+     "opts": [
+      "up",
+      "front",
+      "before"
+     ],
+     "note": {
+      "ko": "beta up, → /beɪɾə ʌp/: up 이 세고 쉼표 앞에서 잠깐 멈춰요. 미는 쪽은 push ... back, 당기는 쪽은 move ... up.\n한국어 「앞으로」를 옮겨 front 를 넣기 쉬워요 — 날짜에는 「위」 쪽 up 을 써요.",
+      "ja": "beta up, → /beɪɾə ʌp/：upが強く、カンマの前で少し止まります。遅らせるのはpush ... back、早めるのはmove ... up。\n日本語の「前へ」からfrontを入れがち — 日程を早めるときは「上」のupを使います。"
+     },
+     "same_line": [
+      "adv-23-04-s3"
+     ]
+    }
+   ]
+  }
+ ]
+}

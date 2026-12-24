@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8">
+<html lang="ko" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b10">
 <title>Dokadoka Beat · English Advanced</title>
@@ -15,17 +15,20 @@
 <link rel="stylesheet" id="ryCss" href="../live/g_rally.css?v=72">
 <link rel="stylesheet" href="../live_en/en.css?v=3">
 <link rel="stylesheet" id="pkCss" href="g_pick.css?v=3">
-<link rel="stylesheet" href="adv.css?v=3">
+<link rel="stylesheet" href="adv.css?v=4">
 <script src="../../pwa.js?v=2"></script></head><body>
 <div id="app">
 
  <!-- 홈: 첫날 = 약속 한 줄 + 큰 ▶ 하나 · 2일째부터 = 오늘 반복 · 오늘 한 줄 · 「오늘 · 12분」 + 「짧게 5분」 · 아래 띠 3칸 -->
  <section id="home" class="scr">
   <header class="enTop"><b lang="en">Dokadoka Beat · English</b><span class="hUi"><button type="button" data-ui="ko" lang="ko">한국어</button><button type="button" data-ui="ja" lang="ja">日本語</button></span></header>
-  <div class="hFirst"><p class="hPromise" data-t="promise"></p><p class="hPromiseS" data-t="promiseS"></p></div>
+  <div class="hFirst"><p class="hHook" id="hHook" hidden></p><p class="hPromise" data-t="promise"></p><p class="hPromiseS" data-t="promiseS"></p></div>
+  <div class="avVol hmVol" id="hVol" hidden></div>
   <div class="hDay"><span class="hRepsL" data-t="reps"></span><b id="hReps">0</b><p id="hLine"></p></div>
+  <div class="hMap" id="hMap" role="button" tabindex="0" hidden></div>
+  <button type="button" class="hStory" id="hStory" hidden></button>
   <p class="hSave" id="hSave" data-t="hSave" hidden></p>
-  <div class="hBtns"><button class="btnMain" id="hGo" type="button"></button><button class="btnSub" id="hShort" type="button" data-t="short" hidden></button></div>
+  <div class="hBtns"><button class="btnMain" id="hGo" type="button"></button><button class="btnSub" id="hShort" type="button" data-t="short" hidden></button><button class="hWork" id="hWork" type="button" hidden></button></div>
  </section>
 
  <!-- 판 사이 한 장: 다음에 손이 할 일(1.6초 · 누르면 바로) -->
@@ -58,6 +61,12 @@
  <section id="pkS" class="scr"><header class="enTop"><b data-t="pkT"></b></header><div class="rWrap" id="pkBody"></div></section>
  <section id="rec" class="scr"><header class="enTop"><b data-t="recT"></b></header><div class="rWrap" id="recBody"></div></section>
 
+ <!-- 12-24 2권: 지도(단원 6칸 + 권 무대) · 이야기 한 쪽씩 · 결과 뒤 축하(단원 끝 · 권 맺음 · 레벨업) · 내 표현 노트 (adv_map.js) -->
+ <section id="amap" class="scr"><header class="enTop"><button class="pill" id="amX" type="button" data-ta="close">‹</button><b data-t="mapGo"></b><span class="amLv" id="amLv"></span></header><div class="rWrap" id="amBody"></div></section>
+ <section id="ast" class="scr"><header class="enTop"><b id="asHead"></b><button class="pill" id="asX" type="button" data-ta="close">✕</button></header><div class="rWrap stWrap" id="asBody"></div><p class="asDots" id="asDots" aria-hidden="true"></p><div class="enBtns"><button class="btnMain" id="asGo" type="button"></button></div></section>
+ <section id="alv" class="scr"><div class="rWrap alWrap" id="alBody"></div><div class="enBtns"><button class="btnMain" id="alGo" type="button" data-t="next"></button></div></section>
+ <section id="anote" class="scr"><header class="enTop"><button class="pill" id="anX" type="button" data-ta="close">‹</button><b id="anT"></b><span></span></header><div class="rWrap" id="anBody"></div></section>
+
  <nav class="tabs" id="advTabs" hidden>
   <button type="button" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-t="tToday"></span></button>
   <button type="button" data-go="pkS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-t="tPick"></span></button>
@@ -65,8 +74,13 @@
  </nav>
 </div>
 <script src="../live/core.js?v=48"></script>
+<script src="../live/g_train.js?v=21"></script>
 <script src="../live/g_rally.js?v=107"></script>
-<script src="adv.js?v=3"></script>
+<script src="adv_map.js?v=1"></script>
+<script src="adv.js?v=5"></script>
 <script src="../live/g_intro.js?v=3"></script>
 <script src="g_pick.js?v=3"></script>
+<script src="train_en.js?v=4"></script>
+<script src="words_en.js?v=1"></script>
+<script src="backup_en.js?v=1"></script>
 </body></html>

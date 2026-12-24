@@ -1,0 +1,739 @@
+{
+ "v": "2026-12-23",
+ "lang": "en",
+ "level": "adv",
+ "learners": [
+  "ko",
+  "ja"
+ ],
+ "key": "adv_u12",
+ "target": "C",
+ "title": {
+  "ko": "집 보기 약속 전화",
+  "ja": "内見の予約の電話"
+ },
+ "scene": {
+  "ko": "이사가 틀어진 뒤, 나는 새 집을 찾아요. 마음에 드는 집을 올린 중개인 레아에게 메시지를 남겼더니 전화가 왔어요. 집을 보러 갈 약속을 잡고, 주차가 되는지도 물어봐요.",
+  "ja": "引っ越しがだめになったあと、わたしは新しい部屋を探しています。気になる物件を出していた仲介業者のレアに伝言を残したら、電話がかかってきました。内見の約束を取りつけ、駐車場があるかも聞いてみます。"
+ },
+ "who": {
+  "pa": {
+   "ko": "레아(중개인)",
+   "ja": "レア（仲介業者）"
+  },
+  "me": {
+   "ko": "나",
+   "ja": "わたし"
+  }
+ },
+ "day_spots": {
+  "1": 7,
+  "2": 7
+ },
+ "day_order": {
+  "1": [
+   "adv-12-01-s2",
+   "adv-12-02-s1",
+   "adv-12-02-s3",
+   "adv-12-01-s1",
+   "adv-12-01-s3",
+   "adv-12-02-s2",
+   "adv-12-02-s4"
+  ],
+  "2": [
+   "adv-12-03-s1",
+   "adv-12-03-s3",
+   "adv-12-04-s1",
+   "adv-12-04-s3",
+   "adv-12-03-s2",
+   "adv-12-03-s4",
+   "adv-12-04-s2",
+   "adv-12-04-s4"
+  ]
+ },
+ "rules": {
+  "order": "같은 문장(same_line) 자리는 연달아 내지 않음 · day_order 는 간격 ≥ 2 로 짠 추천 순서",
+  "screen": "빈칸 문제에서 같은 문장의 다른 자리는 글로 보이지 않게(…) · F 맥락(상대 말)은 소리로만 · 글은 답한 뒤에"
+ },
+ "pairs": [
+  {
+   "key": "adv-12-01",
+   "day": 1,
+   "pa": {
+    "text": "Hi, this is Lea, returning your call about the apartment.",
+    "ko": "안녕하세요, 레아예요. 집 문제로 전화 주셨던 거 다시 드려요.",
+    "ja": "こんにちは、レアです。お部屋の件でいただいたお電話の折り返しです。",
+    "syl": 16,
+    "chunks": [
+     {
+      "t": "Hi, this is Lea,",
+      "stress": "HI this is LE-a",
+      "head": "HI",
+      "pickup": 0,
+      "syl": 5,
+      "ko": "안녕하세요, 레아예요",
+      "ja": "こんにちは、レアです"
+     },
+     {
+      "t": "returning your call about the apartment.",
+      "stress": "re-TURN-ing your CALL a-bout the a-PART-ment",
+      "head": "TURN",
+      "pickup": 1,
+      "syl": 11,
+      "ko": "집 문제로 주신 전화에 다시 드려요",
+      "ja": "お部屋の件のお電話の折り返しです"
+     }
+    ],
+    "who": {
+     "ko": "레아(중개인)",
+     "ja": "レア（仲介業者）"
+    }
+   },
+   "me": {
+    "text": "Great, thanks. I'd love to set up a showing, if that works for you.",
+    "ko": "좋아요, 고마워요. 집 보러 갈 약속을 잡고 싶은데, 괜찮으세요?",
+    "ja": "ありがとうございます。内見の予約をしたいのですが、ご都合いかがですか。",
+    "syl": 15,
+    "chunks": [
+     {
+      "t": "Great, thanks.",
+      "stress": "GREAT THANKS",
+      "head": "GREAT",
+      "pickup": 0,
+      "syl": 2,
+      "ko": "좋아요, 고마워요",
+      "ja": "ありがとうございます"
+     },
+     {
+      "t": "I'd love to set up a showing,",
+      "stress": "I'd LOVE to set UP a SHOW-ing",
+      "head": "LOVE",
+      "pickup": 1,
+      "syl": 8,
+      "ko": "집 보러 갈 약속을 잡고 싶어요",
+      "ja": "内見の予約をしたいです"
+     },
+     {
+      "t": "if that works for you.",
+      "stress": "if that WORKS for you",
+      "head": "WORKS",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "괜찮으시면요",
+      "ja": "ご都合がよければ"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-12-01-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "returning",
+     "opts": [
+      "returning",
+      "giving",
+      "receiving"
+     ],
+     "opts_ko": [
+      "returning",
+      "giving",
+      "replying"
+     ],
+     "opts_ja": [
+      "returning",
+      "receiving",
+      "replying"
+     ],
+     "note": {
+      "ko": "returning your call → /rɪtɝnɪŋjɚ kɔl/: re- 는 /rɪ/ 로 작고 TURN 만 세요. your 는 /jɚ/ 로 call 에 붙어요. 「받은 전화에 다시 걸다」.\n한국어 「전화를 주다」에서 giving 을 넣기 쉬워요 — give 는 give you a call 꼴로만 쓰고, 받은 전화에 답해 거는 건 return your call 이에요(reply 는 to 가 있어야 하고 글에 씀).",
+      "ja": "returning your call → /rɪtɝnɪŋjɚ kɔl/：re-は/rɪ/と小さく、強いのはTURNだけ。yourは/jɚ/でcallにつきます。「もらった電話にかけ直す」。\n日本語の「お電話を受けて」からreceivingを入れがち — receiveは受け取るだけ。もらった電話にかけ直すのはreturn your callです（replyはtoが要り、主に書き言葉）。"
+     },
+     "same_line": []
+    },
+    {
+     "id": "adv-12-01-s2",
+     "side": "me",
+     "kind": "C",
+     "at": "set",
+     "opts": [
+      "set",
+      "make",
+      "take"
+     ],
+     "opts_ko": [
+      "set",
+      "make",
+      "put"
+     ],
+     "opts_ja": [
+      "set",
+      "take",
+      "put"
+     ],
+     "note": {
+      "ko": "set up a showing → /sɛɾʌpə ʃoʊɪŋ/: set 의 t 가 up 앞에서 굴러 /sɛɾʌp/, up 의 p 는 a 에 붙어요. 「(집 보기 · 회의) 약속을 잡다」.\n한국어 「약속을 만들다」 느낌으로 make 를 넣기 쉬워요 — make up 은 「지어내다 · 화장」이라 뜻이 달라져요. 날짜를 잡아 마련하는 건 set up.",
+      "ja": "set up a showing → /sɛɾʌpə ʃoʊɪŋ/：setのtがupの前ではじいて/sɛɾʌp/、upのpはaにつきます。「（内見・会議の）予約を取りつける」。\n日本語の「アポを取る」からtakeを入れがち — take upは「（趣味などを）始める」で意味が違います。日時を決めて段取りするのはset up。"
+     },
+     "same_line": [
+      "adv-12-01-s3"
+     ]
+    },
+    {
+     "id": "adv-12-01-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "works",
+     "opts": [
+      "works",
+      "matches",
+      "fits"
+     ],
+     "opts_ko": [
+      "works",
+      "matches",
+      "serves"
+     ],
+     "opts_ja": [
+      "works",
+      "fits",
+      "serves"
+     ],
+     "note": {
+      "ko": "if that works for you → /ɪf ðæt wɝks fɚjə/: WORKS 만 세고 for you 는 /fɚjə/ 로 작아요. 「그쪽 사정에 괜찮다면」.\n한국어 「(시간이) 맞다」를 옮기면 matches 가 나와요 — match 는 색 · 짝이 맞을 때 말이에요. 일정이 괜찮은지는 works for you.",
+      "ja": "if that works for you → /ɪf ðæt wɝks fɚjə/：強いのはWORKSだけで、for youは/fɚjə/と小さく。「そちらの都合がよければ」。\n日本語の「都合が合う」の「合う」からfitsを入れがち — fitはサイズや枠に収まる話で、fits for youとは言いません。予定が大丈夫かはworks for you。"
+     },
+     "same_line": [
+      "adv-12-01-s2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-12-02",
+   "day": 1,
+   "pa": {
+    "text": "Sure. I'll pencil you in for Thursday, but places like this go fast.",
+    "ko": "그럼요. 일단 목요일로 적어 둘게요. 근데 이런 집은 금방 나가요.",
+    "ja": "もちろん。とりあえず木曜で入れておきますね。ただ、こういう物件はすぐ決まりますよ。",
+    "syl": 16,
+    "chunks": [
+     {
+      "t": "Sure.",
+      "stress": "SURE",
+      "head": "SURE",
+      "pickup": 0,
+      "syl": 1,
+      "ko": "그럼요",
+      "ja": "もちろん"
+     },
+     {
+      "t": "I'll pencil you in for Thursday,",
+      "stress": "I'll PEN-cil you IN for THURS-day",
+      "head": "PEN",
+      "pickup": 1,
+      "syl": 8,
+      "ko": "일단 목요일로 적어 둘게요",
+      "ja": "とりあえず木曜で入れておきます"
+     },
+     {
+      "t": "but places like this go fast.",
+      "stress": "but PLAC-es like THIS go FAST",
+      "head": "PLAC",
+      "pickup": 1,
+      "syl": 7,
+      "ko": "근데 이런 집은 금방 나가요",
+      "ja": "ただ、こういう物件はすぐ決まります"
+     }
+    ],
+    "who": {
+     "ko": "레아(중개인)",
+     "ja": "レア（仲介業者）"
+    }
+   },
+   "me": {
+    "text": "Does it come with parking, or would I have to find my own?",
+    "ko": "주차 자리도 딸려 있어요, 아니면 제가 따로 구해야 해요?",
+    "ja": "駐車場は付いていますか。それとも自分で探さないといけませんか。",
+    "syl": 14,
+    "chunks": [
+     {
+      "t": "Does it come with parking,",
+      "stress": "does it COME with PARK-ing",
+      "head": "COME",
+      "pickup": 2,
+      "syl": 6,
+      "ko": "주차 자리도 딸려 있어요?",
+      "ja": "駐車場は付いていますか"
+     },
+     {
+      "t": "or would I have to find my own?",
+      "stress": "or would I HAVE to FIND my OWN",
+      "head": "HAVE",
+      "pickup": 3,
+      "syl": 8,
+      "ko": "아니면 제가 따로 구해야 해요?",
+      "ja": "それとも自分で探さないといけませんか"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-12-02-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "pencil",
+     "opts": [
+      "pencil",
+      "mark",
+      "enter"
+     ],
+     "opts_ko": [
+      "pencil",
+      "mark",
+      "note"
+     ],
+     "opts_ja": [
+      "pencil",
+      "enter",
+      "note"
+     ],
+     "note": {
+      "ko": "pencil you in → /pɛnsl̩ jə ɪn/: -cil 은 모음 없이 /sl̩/, you 는 /jə/ 로 작고 in 에 힘이 조금 실려요. 「(바뀔 수 있게) 일단 적어 두다」.\n한국어 「표시해 두다 · 적어 두다」를 옮기면 mark you in 이 나와요 — mark 는 in 과 짝이 안 돼요. 일정에 잠정으로 넣는 건 pencil (someone) in.",
+      "ja": "pencil you in → /pɛnsl̩ jə ɪn/：-cilは母音なしの/sl̩/、youは/jə/と小さく、inに少し力が乗ります。「（変更ありで）とりあえず予定に入れる」。\n日本語の「予定に入れる」からenterを入れがち — enter you inとは言いません。仮で予定に入れるのはpencil (someone) in（鉛筆なら消せる、という感覚）。"
+     },
+     "same_line": [
+      "adv-12-02-s2"
+     ]
+    },
+    {
+     "id": "adv-12-02-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "go",
+     "opts": [
+      "go",
+      "leave",
+      "end"
+     ],
+     "opts_ko": [
+      "go",
+      "leave",
+      "run"
+     ],
+     "opts_ja": [
+      "go",
+      "end",
+      "run"
+     ],
+     "note": {
+      "ko": "go fast → /ɡoʊ fæst/: places like this 뒤에서 go 는 짧고 FAST 가 세요. 「(집 · 물건이) 금방 나가다 · 팔리다」.\n한국어 「집이 나가다」에서 leave 를 넣기 쉬워요 — leave 는 사람이 떠나는 말이고, run fast 는 사람 · 기계가 빨리 달리는 말이에요(move fast 는 원어민도 쓰니 후보에서 뺐어요). 매물이 금방 빠지는 건 go fast(또는 get snapped up).",
+      "ja": "go fast → /ɡoʊ fæst/：places like thisの後でgoは短く、FASTが強い。「（物件・品物が）すぐなくなる・決まる」。\n日本語の「すぐ終わる・なくなる」からendを入れがち — endは出来事が終わる話、run fastは人・機械が速く走る話です（move fastはネイティブも使うので候補から外しました）。物件がすぐ埋まるのはgo fast（get snapped upとも）。"
+     },
+     "same_line": [
+      "adv-12-02-s1"
+     ]
+    },
+    {
+     "id": "adv-12-02-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "come",
+     "opts": [
+      "come",
+      "include",
+      "attach"
+     ],
+     "opts_ko": [
+      "come",
+      "include",
+      "bring"
+     ],
+     "opts_ja": [
+      "come",
+      "attach",
+      "bring"
+     ],
+     "note": {
+      "ko": "come with parking → /kʌm wɪð pɑrkɪŋ/: with 의 th 는 p 앞에서 거의 안 들리고 come‿with 가 붙어요. 「(집 · 상품에) 딸려 오다」.\n한국어 「포함되다」를 옮기면 include with 가 나와요 — include 는 Does it include parking? 꼴이라 with 와 안 써요. 딸려 오는 건 come with.",
+      "ja": "come with parking → /kʌm wɪð pɑrkɪŋ/：withのthはpの前でほぼ聞こえず、come‿withがくっつきます。「（物件・商品に）付いてくる」。\n日本語の「付いている」からattachを入れがち — attach withは「添付する」で物件には使いません。付いてくるのはcome with。"
+     },
+     "same_line": [
+      "adv-12-02-s4"
+     ]
+    },
+    {
+     "id": "adv-12-02-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "own",
+     "opts": [
+      "own",
+      "one",
+      "private"
+     ],
+     "opts_ko": [
+      "own",
+      "one",
+      "private"
+     ],
+     "opts_ja": [
+      "own",
+      "one",
+      "personal"
+     ],
+     "note": {
+      "ko": "find my own → /faɪnd maɪ oʊn/: find 의 d 는 m 앞에서 거의 사라지고, 끝 OWN 이 세요. my own = 「내 것(따로)」.\n한국어 「따로 · 개인」에서 private 를 넣기 쉬워요 — private 는 뒤에 명사(private parking)가 있어야 하고, my one 은 안 써요. 명사 없이 「내 것」은 my own.",
+      "ja": "find my own → /faɪnd maɪ oʊn/：findのdはmの前でほぼ消え、最後のOWNが強い。my own =「自分のもの（自前）」。\n日本語の「個人で・自前で」からpersonalを入れがち — personalは後ろに名詞（personal space）が要り、my oneとも言いません。名詞なしで「自分の」はmy own。"
+     },
+     "same_line": [
+      "adv-12-02-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-12-03",
+   "day": 2,
+   "pa": {
+    "text": "Yes, parking's included, and the owner's supposed to repaint.",
+    "ko": "네, 주차는 포함이고요, 집주인이 페인트도 새로 칠하기로 했어요.",
+    "ja": "はい、駐車場込みです。それに大家さんが塗り直すことになっています。",
+    "syl": 15,
+    "chunks": [
+     {
+      "t": "Yes, parking's included,",
+      "stress": "YES PARK-ing's in-CLUD-ed",
+      "head": "YES",
+      "pickup": 0,
+      "syl": 6,
+      "ko": "네, 주차는 포함이고요",
+      "ja": "はい、駐車場込みです"
+     },
+     {
+      "t": "and the owner's supposed to repaint.",
+      "stress": "and the OWN-er's sup-POSED to re-PAINT",
+      "head": "OWN",
+      "pickup": 2,
+      "syl": 9,
+      "ko": "집주인이 새로 칠하기로 했어요",
+      "ja": "大家さんが塗り直すことになっています"
+     }
+    ],
+    "who": {
+     "ko": "레아(중개인)",
+     "ja": "レア（仲介業者）"
+    }
+   },
+   "me": {
+    "text": "Oh, good. Would it be okay to bring a friend along?",
+    "ko": "아, 잘됐네요. 친구를 데려가도 괜찮을까요?",
+    "ja": "よかった。友だちを連れて行ってもいいですか。",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "Oh, good.",
+      "stress": "oh GOOD",
+      "head": "GOOD",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "아, 잘됐네요",
+      "ja": "よかった"
+     },
+     {
+      "t": "Would it be okay",
+      "stress": "would it be o-KAY",
+      "head": "KAY",
+      "pickup": 4,
+      "syl": 5,
+      "ko": "괜찮을까요?",
+      "ja": "いいですか"
+     },
+     {
+      "t": "to bring a friend along?",
+      "stress": "to BRING a FRIEND a-LONG",
+      "head": "BRING",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "친구를 데려가도",
+      "ja": "友だちを連れて行っても"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-12-03-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "included",
+     "opts": [
+      "included",
+      "contained",
+      "involved"
+     ],
+     "note": {
+      "ko": "parking's included → /pɑrkɪŋz ɪnkluːdɪd/: parking's 의 z 가 in- 에 붙고 CLUD 가 세요. 「(값에) 포함돼 있다」.\n한국어 「들어 있다」에서 contained 를 넣기 쉬워요 — contain 은 그릇 · 상자 안에 든 것이에요. 집세 · 값에 들어 있는 건 included.",
+      "ja": "parking's included → /pɑrkɪŋz ɪnkluːdɪd/：parking'sのzがin-につき、CLUDが強い。「（料金に）込みになっている」。\n日本語の「中に入っている」からcontainedを入れがち — containは容器の中身の話。料金に込みならincluded。"
+     },
+     "same_line": [
+      "adv-12-03-s2"
+     ]
+    },
+    {
+     "id": "adv-12-03-s2",
+     "side": "pa",
+     "kind": "R",
+     "at": "supposed to",
+     "opts": [
+      "supposed to",
+      "going to",
+      "about to"
+     ],
+     "spiral_of": "adv_u01:supposed to",
+     "note": {
+      "ko": "supposed to → /səpoʊstə/: su- 는 /sə/ 로 거의 안 들리고 -ed 의 d 는 뒤 t 에 먹혀요. owner's 의 z 와 붙어 흘러요.\n1-1 의 weren't you supposed to 와 같은 꼴이에요 — 주어가 바뀌어도 귀에 남는 건 POSE 하나예요.",
+      "ja": "supposed to → /səpoʊstə/：su-は/sə/でほぼ聞こえず、-edのdは後ろのtに飲まれます。owner'sのzとくっついて流れます。\n1-1のweren't you supposed toと同じ形 — 主語が変わっても耳に残るのはPOSEだけです。"
+     },
+     "same_line": [
+      "adv-12-03-s1"
+     ]
+    },
+    {
+     "id": "adv-12-03-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "Would it be okay",
+     "opts": [
+      "Would it be okay",
+      "Is it okay for you",
+      "Is it no problem"
+     ],
+     "opts_ko": [
+      "Would it be okay",
+      "Is it okay for you",
+      "Would you be okay"
+     ],
+     "opts_ja": [
+      "Would it be okay",
+      "Is it no problem",
+      "Would you be okay"
+     ],
+     "note": {
+      "ko": "Would it be okay to → /wʊɾɪbi oʊkeɪ tə/: would it 의 d 가 굴러 /wʊɾɪ/, be 는 작고 KAY 만 세요. 「~해도 될까요」(허락 묻기).\n한국어 「괜찮으세요?」를 옮기면 Is it okay for you to 가 나와요 — 그러면 「당신이 데려와도 되나」로 주어가 바뀌어요. 내가 해도 되는지는 Would it be okay to.",
+      "ja": "Would it be okay to → /wʊɾɪbi oʊkeɪ tə/：would itのdがはじいて/wʊɾɪ/、beは小さく、KAYだけが強い。「〜してもいいですか」（許可）。\n日本語の「問題ないですか」をそのまま訳すとIs it no problemになりがち — 英語ではそう言いません。自分がしていいかはWould it be okay to。"
+     },
+     "same_line": [
+      "adv-12-03-s4"
+     ]
+    },
+    {
+     "id": "adv-12-03-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "along",
+     "opts": [
+      "along",
+      "together",
+      "over"
+     ],
+     "note": {
+      "ko": "bring a friend along → /brɪŋə frɛnd əlɔŋ/: a 는 /ə/ 로 bring 에 붙고, along 의 a- 도 /ə/ 라 LONG 만 세요. 「(누구를) 데리고 가다」.\n한국어 「같이 데려가다」에서 together 를 넣기 쉬워요 — bring ... together 는 「(여럿을) 한데 모으다」, bring ... over 는 「(우리 집에) 데려오다」예요. 함께 따라가게 하는 건 bring ... along.",
+      "ja": "bring a friend along → /brɪŋə frɛnd əlɔŋ/：aは/ə/でbringにつき、alongのa-も/ə/なので強いのはLONGだけ。「（人を）連れて行く」。\n日本語の「一緒に」からtogetherを入れがち — bring ... togetherは「（複数を）一つに集める」、bring ... overは「（自分の家に）連れて来る」。同行させるのはbring ... along。"
+     },
+     "same_line": [
+      "adv-12-03-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-12-04",
+   "day": 2,
+   "pa": {
+    "text": "Of course. Fair warning, though: it won't be on the market long.",
+    "ko": "물론이죠. 미리 말씀드리는데, 오래 안 남아 있을 거예요.",
+    "ja": "もちろんです。先に言っておくと、長くは残っていないと思います。",
+    "syl": 14,
+    "chunks": [
+     {
+      "t": "Of course.",
+      "stress": "of COURSE",
+      "head": "COURSE",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "물론이죠",
+      "ja": "もちろんです"
+     },
+     {
+      "t": "Fair warning, though:",
+      "stress": "FAIR WARN-ing THOUGH",
+      "head": "FAIR",
+      "pickup": 0,
+      "syl": 4,
+      "ko": "미리 말씀드리는데",
+      "ja": "先に言っておくと"
+     },
+     {
+      "t": "it won't be on the market long.",
+      "stress": "it WON'T be on the MAR-ket LONG",
+      "head": "WON'T",
+      "pickup": 1,
+      "syl": 8,
+      "ko": "오래 안 남아 있을 거예요",
+      "ja": "長くは残っていないでしょう"
+     }
+    ],
+    "who": {
+     "ko": "레아(중개인)",
+     "ja": "レア（仲介業者）"
+    }
+   },
+   "me": {
+    "text": "Sounds good. I'll have my paperwork ready, just in case.",
+    "ko": "알겠어요. 혹시 모르니 서류를 챙겨 둘게요.",
+    "ja": "わかりました。念のため書類を用意しておきます。",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "Sounds good.",
+      "stress": "sounds GOOD",
+      "head": "GOOD",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "알겠어요",
+      "ja": "わかりました"
+     },
+     {
+      "t": "I'll have my paperwork ready, just in case.",
+      "stress": "I'll HAVE my PA-per-work READ-y just in CASE",
+      "head": "HAVE",
+      "pickup": 1,
+      "syl": 11,
+      "ko": "혹시 모르니 서류를 챙겨 둘게요",
+      "ja": "念のため書類を用意しておきます"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-12-04-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "Fair warning",
+     "opts": [
+      "Fair warning",
+      "Advance notice",
+      "Prior notice"
+     ],
+     "opts_ko": [
+      "Fair warning",
+      "Advance notice",
+      "Honest warning"
+     ],
+     "opts_ja": [
+      "Fair warning",
+      "Prior notice",
+      "Honest warning"
+     ],
+     "note": {
+      "ko": "Fair warning → /fɛr wɔrnɪŋ/: 두 낱말 다 세지만 FAIR 가 머리예요. 「(나중에 탓하지 않게) 미리 알려 두는데」 — 말 앞에 붙이는 고정 표현.\n한국어 「미리 말씀드리면」을 옮기면 advance notice 가 나와요 — 그건 「사전 통지(서)」라는 명사라 말머리로 안 써요. 말머리는 Fair warning.",
+      "ja": "Fair warning → /fɛr wɔrnɪŋ/：どちらも強めですが頭はFAIR。「（あとで困らないよう）先に言っておくと」— 話の頭に置く決まり文句。\n日本語の「事前にお伝えすると」からprior noticeを入れがち — それは「事前通知」という名詞で、話の頭には置きません。前置きはFair warning。"
+     },
+     "same_line": [
+      "adv-12-04-s2"
+     ]
+    },
+    {
+     "id": "adv-12-04-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "on the market",
+     "opts": [
+      "on the market",
+      "in the market",
+      "at the market"
+     ],
+     "note": {
+      "ko": "on the market → /ɑnðə mɑrkɪt/: on the 는 /ɑnðə/ 한 덩어리, MAR 만 세요. 「(집 · 물건이) 매물로 나와 있다」.\n한국어 「시장에」를 옮기면 in the market 이 나와요 — be in the market (for) 는 「(사람이) 살 생각이 있다」예요. 매물로 나와 있는 건 on the market.",
+      "ja": "on the market → /ɑnðə mɑrkɪt/：on theは/ɑnðə/で一続き、強いのはMARだけ。「（物件・品物が）売りに出ている」。\n日本語の「市場の中に」からin the marketを入れがち — be in the market (for)は「（人が）買うつもりがある」。売りに出ているのはon the market。"
+     },
+     "same_line": [
+      "adv-12-04-s1"
+     ]
+    },
+    {
+     "id": "adv-12-04-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "have",
+     "opts": [
+      "have",
+      "make",
+      "prepare"
+     ],
+     "opts_ko": [
+      "have",
+      "make",
+      "prepare"
+     ],
+     "opts_ja": [
+      "have",
+      "make",
+      "set"
+     ],
+     "note": {
+      "ko": "have my paperwork ready → /hæv maɪ peɪpɚwɝk rɛdi/: have 는 짧고 PA 와 READ 가 세요. have + 물건 + ready = 「~을 준비해 두다」.\n한국어 「준비되게 만들다」에서 make 를 넣기 쉬워요 — make ... ready 는 거의 안 쓰고, prepare 는 ready 와 겹쳐요. 챙겨 두는 건 have ... ready.",
+      "ja": "have my paperwork ready → /hæv maɪ peɪpɚwɝk rɛdi/：haveは短く、PAとREADが強い。have＋物＋ready＝「〜を用意しておく」。\n日本語の「用意した状態にする」からmakeやsetを入れがち — make/set ... readyとはふつう言いません。用意しておくのはhave ... ready。"
+     },
+     "same_line": [
+      "adv-12-04-s4"
+     ]
+    },
+    {
+     "id": "adv-12-04-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "just in case",
+     "opts": [
+      "just in case",
+      "in case of",
+      "by any chance"
+     ],
+     "opts_ko": [
+      "just in case",
+      "in case of",
+      "by any chance"
+     ],
+     "opts_ja": [
+      "just in case",
+      "in case of",
+      "for safety"
+     ],
+     "note": {
+      "ko": "just in case → /ʤʌs ɪn keɪs/: just 의 t 가 빠져 /ʤʌsɪn/ 으로 붙고 CASE 만 세요. 문장 끝에 놓아 「혹시 모르니」.\n한국어 「혹시」를 옮기면 by any chance 가 나와요 — by any chance 는 「혹시 ~예요?」 하고 물을 때만 써요. 대비해 둔다는 뜻은 just in case.",
+      "ja": "just in case → /ʤʌs ɪn keɪs/：justのtが落ちて/ʤʌsɪn/とくっつき、強いのはCASEだけ。文末で「念のため」。\n日本語の「安全のために」からfor safetyを入れがち — 安全装置などの話になります。備えておく「念のため」はjust in case。"
+     },
+     "same_line": [
+      "adv-12-04-s3"
+     ]
+    }
+   ]
+  }
+ ]
+}

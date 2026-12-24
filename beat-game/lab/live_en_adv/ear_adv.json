@@ -1,0 +1,911 @@
+{
+ "v": "2026-12-24",
+ "_doc": "귀 재 보기 세 벌(A = 첫날 · B = 공부한 날 7일째 · C = 30일째). 게임이 읽는 꼴은 벌마다 {spots:[자리 id 12개]}(adv.js · adv_ear_<벌>.json) — 이 파일의 sets.<벌>.spots 를 그대로 떼어 쓰면 됨. 첫날은 짝수 자리 6개만 냄(adv.js j%2===0) → 짝수 자리 = R 4 + C 2 로 짬. 소리 = 그 자리 줄의 문장 소리(<쌍>_ps · _ms) · C 의 나 줄 자리는 앞 상대 줄 소리도(mkQ ctx) — 새 문장 · 새 소리 0. 세 벌은 같은 꼴 칸 12개에 서로 다른 문장(같은 꼴 · 다른 문장 · 쌍이 세 벌 통틀어 한 번씩). 찍기 선 4/12.",
+ "chance": "4/12",
+ "rules": {
+  "pick": "R = 받아쓰기 확인(build · vol1 · vol2 asr) 에서 갈림 O 이고 정렬 점수 차 ≥ 5 인 자리만 · C = 단원 짝말 자리 · 고르기 연습 쌍(adv-02-04) 뺌",
+  "A": "첫날 바로 배우는 두 쌍(adv-01-01 · adv-01-02) 뺌",
+  "B": "기본 길로 7일째까지 배우는 단원(1-1 · 1-2 · 1-3 · 1-4) 뺌 → 아직 안 배운 문장으로 잼",
+  "C": "30일째면 대부분 배운 뒤라 외운 문장이 섞임(피할 수 없음 · 아래 확인 못 한 것)",
+  "mix": "벌마다 R 8(칸 r1~r8 하나씩 · 어려움 2) + C 4(c1~c4) · 1권 6±1 · Andrew 6 / Emma 6",
+  "tier": "정렬 점수 차(정답 − 가장 가까운 오답 · nats): hard < 15 ≤ mid < 30 ≤ easy · 기계 잣대(원어민 귀 아님)"
+ },
+ "slots": [
+  {
+   "id": "r1",
+   "name": "r1 약한 can",
+   "tests_ko": "문장 속 약한 can /kən/(could · can't · will 과 가름)"
+  },
+  {
+   "id": "r2",
+   "name": "r2 want (me) to",
+   "tests_ko": "want me to 의 me · Do you want to 의 짜임"
+  },
+  {
+   "id": "r3",
+   "name": "r3 kind of · sort of",
+   "tests_ko": "kind of · sort of 의 of → /ə/"
+  },
+  {
+   "id": "r4",
+   "name": "r4 've + 자음",
+   "tests_ko": "'ve 가 자음 앞에서 거의 안 들림(I've got · we've been)"
+  },
+  {
+   "id": "r5",
+   "name": "r5 조동사 + have",
+   "tests_ko": "must've · couldn't have · should we have(have → /əv/)"
+  },
+  {
+   "id": "r6",
+   "name": "r6 자음 + 모음 이음",
+   "tests_ko": "자음 끝 + 모음 시작이 붙음(ended up · look over)"
+  },
+  {
+   "id": "r7",
+   "name": "r7 a lot of",
+   "tests_ko": "a lot of · a couple of 의 of → /ə/"
+  },
+  {
+   "id": "r8",
+   "name": "r8 약한 대명사 · 관사",
+   "tests_ko": "약하게 붙는 it · them · all 고르기"
+  },
+  {
+   "id": "c1",
+   "name": "c1 works (for)",
+   "tests_ko": "짝말 works (for you · for me)"
+  },
+  {
+   "id": "c2",
+   "name": "c2 on us · on me",
+   "tests_ko": "짝말 on us · on me(책임 · 내가 냄)"
+  },
+  {
+   "id": "c3",
+   "name": "c3 back (get back to · push back)",
+   "tests_ko": "짝말 back(get back to · push … back)"
+  },
+  {
+   "id": "c4",
+   "name": "c4 2권 구동사 동사",
+   "tests_ko": "짝말 구동사의 동사(scale back · lock in)"
+  }
+ ],
+ "sets": {
+  "A": {
+   "spots": [
+    "adv-16-02-s1",
+    "adv-15-04-s1",
+    "adv-24-01-s4",
+    "adv-28-04-s4",
+    "adv-14-04-s3",
+    "adv-25-03-s3",
+    "adv-18-03-s2",
+    "adv-18-02-s3",
+    "adv-28-01-s4",
+    "adv-01-03-s4",
+    "adv-03-01-s4",
+    "adv-23-02-s1"
+   ],
+   "first_day": [
+    "adv-16-02-s1",
+    "adv-24-01-s4",
+    "adv-14-04-s3",
+    "adv-18-03-s2",
+    "adv-28-01-s4",
+    "adv-03-01-s4"
+   ],
+   "items": [
+    {
+     "id": "adv-16-02-s1",
+     "slot": "r1",
+     "kind": "R",
+     "form": "Can you",
+     "pair": "adv-16-02",
+     "side": "pa",
+     "clip": "adv-16-02_ps",
+     "ctx_clip": null,
+     "vol": 1,
+     "unit": "adv_u16",
+     "voice": "Andrew",
+     "opts": [
+      "Can you",
+      "Could you",
+      "Can't you"
+     ],
+     "asr_rival": "Can't you",
+     "asr_margin": 11.75,
+     "tier": "hard"
+    },
+    {
+     "id": "adv-15-04-s1",
+     "slot": "r2",
+     "kind": "R",
+     "form": "Do you want to",
+     "pair": "adv-15-04",
+     "side": "pa",
+     "clip": "adv-15-04_ps",
+     "ctx_clip": null,
+     "vol": 1,
+     "unit": "adv_u15",
+     "voice": "Andrew",
+     "opts": [
+      "Do you want to",
+      "Do you want me to",
+      "Don't you want to"
+     ],
+     "asr_rival": "Do you want me to",
+     "asr_margin": 19.61,
+     "tier": "mid"
+    },
+    {
+     "id": "adv-24-01-s4",
+     "slot": "r3",
+     "kind": "R",
+     "form": "kind of",
+     "pair": "adv-24-01",
+     "side": "me",
+     "clip": "adv-24-01_ms",
+     "ctx_clip": null,
+     "vol": 2,
+     "unit": "adv_u24",
+     "voice": "Andrew",
+     "opts": [
+      "kind of",
+      "sort of",
+      "still"
+     ],
+     "asr_rival": "sort of",
+     "asr_margin": 50.51,
+     "tier": "easy"
+    },
+    {
+     "id": "adv-28-04-s4",
+     "slot": "r4",
+     "kind": "R",
+     "form": "we've been through",
+     "pair": "adv-28-04",
+     "side": "me",
+     "clip": "adv-28-04_ms",
+     "ctx_clip": null,
+     "vol": 2,
+     "unit": "adv_u28",
+     "voice": "Andrew",
+     "opts": [
+      "we've been through",
+      "we went through",
+      "we've gone through"
+     ],
+     "asr_rival": "we've gone through",
+     "asr_margin": 37.2,
+     "tier": "easy"
+    },
+    {
+     "id": "adv-14-04-s3",
+     "slot": "c1",
+     "kind": "C",
+     "form": "works",
+     "pair": "adv-14-04",
+     "side": "me",
+     "clip": "adv-14-04_ms",
+     "ctx_clip": "adv-14-04_ps",
+     "vol": 1,
+     "unit": "adv_u14",
+     "voice": "Emma",
+     "opts": [
+      "works",
+      "matches",
+      "fits"
+     ],
+     "asr_rival": "fits",
+     "asr_margin": 44.07,
+     "tier": null
+    },
+    {
+     "id": "adv-25-03-s3",
+     "slot": "c2",
+     "kind": "C",
+     "form": "on us",
+     "pair": "adv-25-03",
+     "side": "me",
+     "clip": "adv-25-03_ms",
+     "ctx_clip": "adv-25-03_ps",
+     "vol": 2,
+     "unit": "adv_u25",
+     "voice": "Emma",
+     "opts": [
+      "on us",
+      "at us",
+      "by us"
+     ],
+     "asr_rival": "at us",
+     "asr_margin": 11.24,
+     "tier": null
+    },
+    {
+     "id": "adv-18-03-s2",
+     "slot": "r5",
+     "kind": "R",
+     "form": "I must've",
+     "pair": "adv-18-03",
+     "side": "pa",
+     "clip": "adv-18-03_ps",
+     "ctx_clip": null,
+     "vol": 1,
+     "unit": "adv_u18",
+     "voice": "Andrew",
+     "opts": [
+      "I must've",
+      "I might've",
+      "I would've"
+     ],
+     "asr_rival": "I might've",
+     "asr_margin": 37.05,
+     "tier": "easy"
+    },
+    {
+     "id": "adv-18-02-s3",
+     "slot": "r6",
+     "kind": "R",
+     "form": "ended up",
+     "pair": "adv-18-02",
+     "side": "me",
+     "clip": "adv-18-02_ms",
+     "ctx_clip": null,
+     "vol": 1,
+     "unit": "adv_u18",
+     "voice": "Emma",
+     "opts": [
+      "ended up",
+      "end up",
+      "wound up"
+     ],
+     "asr_rival": "end up",
+     "asr_margin": 14.26,
+     "tier": "hard"
+    },
+    {
+     "id": "adv-28-01-s4",
+     "slot": "r7",
+     "kind": "R",
+     "form": "a lot of it",
+     "pair": "adv-28-01",
+     "side": "me",
+     "clip": "adv-28-01_ms",
+     "ctx_clip": null,
+     "vol": 2,
+     "unit": "adv_u28",
+     "voice": "Andrew",
+     "opts": [
+      "a lot of it",
+      "a lot",
+      "a little of it"
+     ],
+     "asr_rival": "a lot",
+     "asr_margin": 25.98,
+     "tier": "mid"
+    },
+    {
+     "id": "adv-01-03-s4",
+     "slot": "r8",
+     "kind": "R",
+     "form": "of them",
+     "pair": "adv-01-03",
+     "side": "me",
+     "clip": "adv-01-03_ms",
+     "ctx_clip": null,
+     "vol": 1,
+     "unit": "adv_u01",
+     "voice": "Emma",
+     "opts": [
+      "of them",
+      "of her",
+      "of you"
+     ],
+     "asr_rival": "of her",
+     "asr_margin": 16.41,
+     "tier": "mid"
+    },
+    {
+     "id": "adv-03-01-s4",
+     "slot": "c3",
+     "kind": "C",
+     "form": "get",
+     "pair": "adv-03-01",
+     "side": "me",
+     "clip": "adv-03-01_ms",
+     "ctx_clip": "adv-03-01_ps",
+     "vol": 2,
+     "unit": "adv_u03",
+     "voice": "Emma",
+     "opts": [
+      "get",
+      "reach",
+      "call"
+     ],
+     "asr_rival": "take",
+     "asr_margin": 39.2,
+     "tier": null
+    },
+    {
+     "id": "adv-23-02-s1",
+     "slot": "c4",
+     "kind": "C",
+     "form": "scale",
+     "pair": "adv-23-02",
+     "side": "pa",
+     "clip": "adv-23-02_ps",
+     "ctx_clip": null,
+     "vol": 2,
+     "unit": "adv_u23",
+     "voice": "Emma",
+     "opts": [
+      "scale",
+      "reduce",
+      "shrink"
+     ],
+     "asr_rival": "step",
+     "asr_margin": 13.33,
+     "tier": null
+    }
+   ]
+  },
+  "B": {
+   "spots": [
+    "adv-24-04-s2",
+    "adv-15-02-s1",
+    "adv-15-01-s3",
+    "adv-26-04-s3",
+    "adv-17-02-s3",
+    "adv-17-04-s2",
+    "adv-18-01-s2",
+    "adv-26-01-s2",
+    "adv-15-03-s2",
+    "adv-18-04-s1",
+    "adv-27-04-s1",
+    "adv-03-02-s3"
+   ],
+   "first_day": [
+    "adv-24-04-s2",
+    "adv-15-01-s3",
+    "adv-17-02-s3",
+    "adv-18-01-s2",
+    "adv-15-03-s2",
+    "adv-27-04-s1"
+   ],
+   "items": [
+    {
+     "id": "adv-24-04-s2",
+     "slot": "r1",
+     "kind": "R",
+     "form": "can",
+     "pair": "adv-24-04",
+     "side": "pa",
+     "clip": "adv-24-04_ps",
+     "ctx_clip": null,
+     "vol": 2,
+     "unit": "adv_u24",
+     "voice": "Emma",
+     "opts": [
+      "can",
+      "will",
+      "should"
+     ],
+     "asr_rival": "can't",
+     "asr_margin": 12.02,
+     "tier": "hard"
+    },
+    {
+     "id": "adv-15-02-s1",
+     "slot": "r2",
+     "kind": "R",
+     "form": "want me to",
+     "pair": "adv-15-02",
+     "side": "pa",
+     "clip": "adv-15-02_ps",
+     "ctx_clip": null,
+     "vol": 1,
+     "unit": "adv_u15",
+     "voice": "Andrew",
+     "opts": [
+      "want me to",
+      "want to",
+      "want us to"
+     ],
+     "asr_rival": "want to",
+     "asr_margin": 10.13,
+     "tier": "hard"
+    },
+    {
+     "id": "adv-15-01-s3",
+     "slot": "r3",
+     "kind": "R",
+     "form": "kind of",
+     "pair": "adv-15-01",
+     "side": "me",
+     "clip": "adv-15-01_ms",
+     "ctx_clip": null,
+     "vol": 1,
+     "unit": "adv_u15",
+     "voice": "Emma",
+     "opts": [
+      "kind of",
+      "sort of",
+      "not really"
+     ],
+     "asr_rival": "sort of",
+     "asr_margin": 46.98,
+     "tier": "easy"
+    },
+    {
+     "id": "adv-26-04-s3",
+     "slot": "r4",
+     "kind": "R",
+     "form": "when you've got",
+     "pair": "adv-26-04",
+     "side": "me",
+     "clip": "adv-26-04_ms",
+     "ctx_clip": null,
+     "vol": 2,
+     "unit": "adv_u26",
+     "voice": "Emma",
+     "opts": [
+      "when you've got",
+      "when you get",
+      "once you've got"
+     ],
+     "asr_rival": "when you get",
+     "asr_margin": 21.66,
+     "tier": "mid"
+    },
+    {
+     "id": "adv-17-02-s3",
+     "slot": "c1",
+     "kind": "C",
+     "form": "works",
+     "pair": "adv-17-02",
+     "side": "me",
+     "clip": "adv-17-02_ms",
+     "ctx_clip": "adv-17-02_ps",
+     "vol": 1,
+     "unit": "adv_u17",
+     "voice": "Andrew",
+     "opts": [
+      "works",
+      "matches",
+      "serves"
+     ],
+     "asr_rival": "serves",
+     "asr_margin": 44.87,
+     "tier": null
+    },
+    {
+     "id": "adv-17-04-s2",
+     "slot": "c2",
+     "kind": "C",
+     "form": "on me",
+     "pair": "adv-17-04",
+     "side": "me",
+     "clip": "adv-17-04_ms",
+     "ctx_clip": "adv-17-04_ps",
+     "vol": 1,
+     "unit": "adv_u17",
+     "voice": "Andrew",
+     "opts": [
+      "on me",
+      "by me",
+      "to me"
+     ],
+     "asr_rival": "to me",
+     "asr_margin": 19.35,
+     "tier": null
+    },
+    {
+     "id": "adv-18-01-s2",
+     "slot": "r5",
+     "kind": "R",
+     "form": "must've",
+     "pair": "adv-18-01",
+     "side": "pa",
+     "clip": "adv-18-01_ps",
+     "ctx_clip": null,
+     "vol": 1,
+     "unit": "adv_u18",
+     "voice": "Emma",
+     "opts": [
+      "must've",
+      "should've",
+      "might've"
+     ],
+     "asr_rival": "might've",
+     "asr_margin": 40.58,
+     "tier": "easy"
+    },
+    {
+     "id": "adv-26-01-s2",
+     "slot": "r6",
+     "kind": "R",
+     "form": "look over",
+     "pair": "adv-26-01",
+     "side": "pa",
+     "clip": "adv-26-01_ps",
+     "ctx_clip": null,
+     "vol": 2,
+     "unit": "adv_u26",
+     "voice": "Andrew",
+     "opts": [
+      "look over",
+      "look at",
+      "look through"
+     ],
+     "asr_rival": "look at",
+     "asr_margin": 34.61,
+     "tier": "easy"
+    },
+    {
+     "id": "adv-15-03-s2",
+     "slot": "r7",
+     "kind": "R",
+     "form": "a lot of",
+     "pair": "adv-15-03",
+     "side": "pa",
+     "clip": "adv-15-03_ps",
+     "ctx_clip": null,
+     "vol": 1,
+     "unit": "adv_u15",
+     "voice": "Andrew",
+     "opts": [
+      "a lot of",
+      "lots of",
+      "a lot more"
+     ],
+     "asr_rival": "lots of",
+     "asr_margin": 19.01,
+     "tier": "mid"
+    },
+    {
+     "id": "adv-18-04-s1",
+     "slot": "r8",
+     "kind": "R",
+     "form": "it all",
+     "pair": "adv-18-04",
+     "side": "pa",
+     "clip": "adv-18-04_ps",
+     "ctx_clip": null,
+     "vol": 1,
+     "unit": "adv_u18",
+     "voice": "Emma",
+     "opts": [
+      "it all",
+      "we all",
+      "they all"
+     ],
+     "asr_rival": "we all",
+     "asr_margin": 24.0,
+     "tier": "mid"
+    },
+    {
+     "id": "adv-27-04-s1",
+     "slot": "c3",
+     "kind": "C",
+     "form": "get",
+     "pair": "adv-27-04",
+     "side": "pa",
+     "clip": "adv-27-04_ps",
+     "ctx_clip": null,
+     "vol": 2,
+     "unit": "adv_u27",
+     "voice": "Andrew",
+     "opts": [
+      "get",
+      "return",
+      "call"
+     ],
+     "asr_rival": "take",
+     "asr_margin": 47.24,
+     "tier": null
+    },
+    {
+     "id": "adv-03-02-s3",
+     "slot": "c4",
+     "kind": "C",
+     "form": "lock",
+     "pair": "adv-03-02",
+     "side": "me",
+     "clip": "adv-03-02_ms",
+     "ctx_clip": "adv-03-02_ps",
+     "vol": 2,
+     "unit": "adv_u03",
+     "voice": "Emma",
+     "opts": [
+      "lock",
+      "fix",
+      "decide"
+     ],
+     "asr_rival": "close",
+     "asr_margin": 33.21,
+     "tier": null
+    }
+   ]
+  },
+  "C": {
+   "spots": [
+    "adv-16-04-s1",
+    "adv-13-04-s1",
+    "adv-13-02-s3",
+    "adv-02-01-s2",
+    "adv-12-01-s3",
+    "adv-14-02-s1",
+    "adv-28-02-s3",
+    "adv-01-01-s2",
+    "adv-26-02-s2",
+    "adv-02-02-s4",
+    "adv-23-01-s2",
+    "adv-27-02-s2"
+   ],
+   "first_day": [
+    "adv-16-04-s1",
+    "adv-13-02-s3",
+    "adv-12-01-s3",
+    "adv-28-02-s3",
+    "adv-26-02-s2",
+    "adv-23-01-s2"
+   ],
+   "items": [
+    {
+     "id": "adv-16-04-s1",
+     "slot": "r1",
+     "kind": "R",
+     "form": "can you",
+     "pair": "adv-16-04",
+     "side": "pa",
+     "clip": "adv-16-04_ps",
+     "ctx_clip": null,
+     "vol": 1,
+     "unit": "adv_u16",
+     "voice": "Andrew",
+     "opts": [
+      "can you",
+      "would you",
+      "will you"
+     ],
+     "asr_rival": "will you",
+     "asr_margin": 49.76,
+     "tier": "easy"
+    },
+    {
+     "id": "adv-13-04-s1",
+     "slot": "r2",
+     "kind": "R",
+     "form": "Do you want to",
+     "pair": "adv-13-04",
+     "side": "pa",
+     "clip": "adv-13-04_ps",
+     "ctx_clip": null,
+     "vol": 1,
+     "unit": "adv_u13",
+     "voice": "Emma",
+     "opts": [
+      "Do you want to",
+      "Don't you want to",
+      "Why don't you"
+     ],
+     "asr_rival": "Don't you want to",
+     "asr_margin": 23.7,
+     "tier": "mid"
+    },
+    {
+     "id": "adv-13-02-s3",
+     "slot": "r3",
+     "kind": "R",
+     "form": "sort of",
+     "pair": "adv-13-02",
+     "side": "me",
+     "clip": "adv-13-02_ms",
+     "ctx_clip": null,
+     "vol": 1,
+     "unit": "adv_u13",
+     "voice": "Andrew",
+     "opts": [
+      "sort of",
+      "more",
+      "a bit"
+     ],
+     "asr_rival": "more",
+     "asr_margin": 17.58,
+     "tier": "mid"
+    },
+    {
+     "id": "adv-02-01-s2",
+     "slot": "r4",
+     "kind": "R",
+     "form": "I've got to",
+     "pair": "adv-02-01",
+     "side": "me",
+     "clip": "adv-02-01_ms",
+     "ctx_clip": null,
+     "vol": 2,
+     "unit": "adv_u02",
+     "voice": "Emma",
+     "opts": [
+      "I've got to",
+      "I get to",
+      "I have to"
+     ],
+     "asr_rival": "I get to",
+     "asr_margin": 21.5,
+     "tier": "mid"
+    },
+    {
+     "id": "adv-12-01-s3",
+     "slot": "c1",
+     "kind": "C",
+     "form": "works",
+     "pair": "adv-12-01",
+     "side": "me",
+     "clip": "adv-12-01_ms",
+     "ctx_clip": "adv-12-01_ps",
+     "vol": 1,
+     "unit": "adv_u12",
+     "voice": "Andrew",
+     "opts": [
+      "works",
+      "matches",
+      "fits"
+     ],
+     "asr_rival": "fits",
+     "asr_margin": 43.07,
+     "tier": null
+    },
+    {
+     "id": "adv-14-02-s1",
+     "slot": "c2",
+     "kind": "C",
+     "form": "on us",
+     "pair": "adv-14-02",
+     "side": "pa",
+     "clip": "adv-14-02_ps",
+     "ctx_clip": null,
+     "vol": 1,
+     "unit": "adv_u14",
+     "voice": "Andrew",
+     "opts": [
+      "on us",
+      "for us",
+      "to us"
+     ],
+     "asr_rival": "to us",
+     "asr_margin": 14.62,
+     "tier": null
+    },
+    {
+     "id": "adv-28-02-s3",
+     "slot": "r5",
+     "kind": "R",
+     "form": "couldn't have",
+     "pair": "adv-28-02",
+     "side": "me",
+     "clip": "adv-28-02_ms",
+     "ctx_clip": null,
+     "vol": 2,
+     "unit": "adv_u28",
+     "voice": "Andrew",
+     "opts": [
+      "couldn't have",
+      "could have",
+      "wouldn't have"
+     ],
+     "asr_rival": "could have",
+     "asr_margin": 8.2,
+     "tier": "hard"
+    },
+    {
+     "id": "adv-01-01-s2",
+     "slot": "r6",
+     "kind": "R",
+     "form": "ended up",
+     "pair": "adv-01-01",
+     "side": "me",
+     "clip": "adv-01-01_ms",
+     "ctx_clip": null,
+     "vol": 1,
+     "unit": "adv_u01",
+     "voice": "Emma",
+     "opts": [
+      "ended up",
+      "end up",
+      "wound up"
+     ],
+     "asr_rival": "end up",
+     "asr_margin": 12.47,
+     "tier": "hard"
+    },
+    {
+     "id": "adv-26-02-s2",
+     "slot": "r7",
+     "kind": "R",
+     "form": "a couple of",
+     "pair": "adv-26-02",
+     "side": "me",
+     "clip": "adv-26-02_ms",
+     "ctx_clip": null,
+     "vol": 2,
+     "unit": "adv_u26",
+     "voice": "Emma",
+     "opts": [
+      "a couple of",
+      "a lot of",
+      "a bunch of"
+     ],
+     "asr_rival": "a lot of",
+     "asr_margin": 47.56,
+     "tier": "easy"
+    },
+    {
+     "id": "adv-02-02-s4",
+     "slot": "r8",
+     "kind": "R",
+     "form": "read it",
+     "pair": "adv-02-02",
+     "side": "me",
+     "clip": "adv-02-02_ms",
+     "ctx_clip": null,
+     "vol": 2,
+     "unit": "adv_u02",
+     "voice": "Emma",
+     "opts": [
+      "read it",
+      "read them",
+      "read one"
+     ],
+     "asr_rival": "read one",
+     "asr_margin": 32.76,
+     "tier": "easy"
+    },
+    {
+     "id": "adv-23-01-s2",
+     "slot": "c3",
+     "kind": "C",
+     "form": "back",
+     "pair": "adv-23-01",
+     "side": "pa",
+     "clip": "adv-23-01_ps",
+     "ctx_clip": null,
+     "vol": 2,
+     "unit": "adv_u23",
+     "voice": "Emma",
+     "opts": [
+      "back",
+      "behind",
+      "away"
+     ],
+     "asr_rival": "away",
+     "asr_margin": 41.61,
+     "tier": null
+    },
+    {
+     "id": "adv-27-02-s2",
+     "slot": "c4",
+     "kind": "C",
+     "form": "scale",
+     "pair": "adv-27-02",
+     "side": "pa",
+     "clip": "adv-27-02_ps",
+     "ctx_clip": null,
+     "vol": 2,
+     "unit": "adv_u27",
+     "voice": "Andrew",
+     "opts": [
+      "scale",
+      "reduce",
+      "shrink"
+     ],
+     "asr_rival": "step",
+     "asr_margin": 18.52,
+     "tier": null
+    }
+   ]
+  }
+ }
+}

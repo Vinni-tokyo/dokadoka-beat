@@ -1,0 +1,652 @@
+{
+ "v": "2026-12-23",
+ "lang": "en",
+ "level": "adv",
+ "learners": [
+  "ko",
+  "ja"
+ ],
+ "key": "adv_u25",
+ "target": "C",
+ "title": {
+  "ko": "실수 보고와 사과",
+  "ja": "ミスの報告とおわび"
+ },
+ "scene": {
+  "ko": "베타 업데이트에 문제가 생겨 고객사 알렉스의 팀이 곤란해졌어요. 나는 전화로 나쁜 소식부터 꺼내고, 책임을 인정하고, 대책과 다음 연락을 약속해요.",
+  "ja": "ベータのアップデートに不具合が出て、顧客アレックスのチームが困っています。わたしは電話で悪い知らせから切り出し、責任を認め、対策と次の連絡を約束します。"
+ },
+ "who": {
+  "pa": {
+   "ko": "알렉스(고객사)",
+   "ja": "アレックス（顧客）"
+  },
+  "me": {
+   "ko": "나",
+   "ja": "わたし"
+  }
+ },
+ "day_spots": {
+  "1": 7,
+  "2": 7
+ },
+ "day_order": {
+  "1": [
+   "adv-25-01-s2",
+   "adv-25-02-s1",
+   "adv-25-02-s3",
+   "adv-25-01-s1",
+   "adv-25-01-s3",
+   "adv-25-02-s2",
+   "adv-25-02-s4"
+  ],
+  "2": [
+   "adv-25-03-s1",
+   "adv-25-03-s3",
+   "adv-25-04-s1",
+   "adv-25-04-s3",
+   "adv-25-03-s2",
+   "adv-25-03-s4",
+   "adv-25-04-s2",
+   "adv-25-04-s4"
+  ]
+ },
+ "rules": {
+  "order": "같은 문장(same_line) 자리는 연달아 내지 않음 · day_order 는 간격 ≥ 2 로 짠 추천 순서",
+  "screen": "빈칸 문제에서 같은 문장의 다른 자리는 글로 보이지 않게(…) · F 맥락(상대 말)은 소리로만 · 글은 답한 뒤에"
+ },
+ "pairs": [
+  {
+   "key": "adv-25-01",
+   "day": 1,
+   "pa": {
+    "text": "Hey, got your message. You wanted to flag something?",
+    "ko": "네, 메시지 받았어요. 알려 줄 문제가 있다고요?",
+    "ja": "どうも、メッセージ見ました。何か知らせたいことがあるって？",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Hey, got your message.",
+      "stress": "HEY got your MES-sage",
+      "head": "HEY",
+      "pickup": 0,
+      "syl": 5,
+      "ko": "네, 메시지 받았어요",
+      "ja": "メッセージ見ました"
+     },
+     {
+      "t": "You wanted to flag something?",
+      "stress": "you WANT-ed to FLAG SOME-thing",
+      "head": "WANT",
+      "pickup": 1,
+      "syl": 7,
+      "ko": "알려 줄 게 있다고요?",
+      "ja": "何か知らせたいって？"
+     }
+    ],
+    "who": {
+     "ko": "알렉스(고객사)",
+     "ja": "アレックス（顧客）"
+    }
+   },
+   "me": {
+    "text": "Yeah, I'll be upfront with you: we dropped the ball.",
+    "ko": "네, 솔직하게 말씀드릴게요. 저희가 실수했어요.",
+    "ja": "はい、率直に申し上げます。こちらのミスです。",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "Yeah, I'll be upfront with you:",
+      "stress": "YEAH I'll be up-FRONT with you",
+      "head": "YEAH",
+      "pickup": 0,
+      "syl": 7,
+      "ko": "네, 솔직하게 말씀드릴게요",
+      "ja": "はい、率直に申し上げます"
+     },
+     {
+      "t": "we dropped the ball.",
+      "stress": "we DROPPED the BALL",
+      "head": "DROPPED",
+      "pickup": 1,
+      "syl": 4,
+      "ko": "저희가 실수했어요",
+      "ja": "こちらのミスです"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-25-01-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "flag",
+     "opts": [
+      "flag",
+      "point",
+      "indicate"
+     ],
+     "opts_ko": [
+      "flag",
+      "point",
+      "wave"
+     ],
+     "opts_ja": [
+      "flag",
+      "indicate",
+      "wave"
+     ],
+     "note": {
+      "ko": "flag something → /flæɡ sʌmθɪŋ/: g 가 s 앞에서 짧게 막히고 FLAG 가 세요. 「(문제를) 짚어 알리다」.\n한국어 「지적하다 = point」를 넣기 쉬워요 — point 는 out 이 있어야 해요(point something out). 하나로 「짚어 알리다」는 flag.",
+      "ja": "flag something → /flæɡ sʌmθɪŋ/：gはsの前で短く止まり、FLAGが強い。「(問題を)指摘して知らせる」。\n日本語の「指摘する」から辞書の訳語indicateを入れがち — indicateは「示す」。問題を知らせる決まった言い方はflag。"
+     },
+     "same_line": []
+    },
+    {
+     "id": "adv-25-01-s2",
+     "side": "me",
+     "kind": "C",
+     "at": "upfront",
+     "opts": [
+      "upfront",
+      "forward",
+      "ahead"
+     ],
+     "note": {
+      "ko": "be upfront with you → /bi ʌpfrʌnt wɪð jə/: with you 는 /wɪðjə/ 로 작아요. 「숨기지 않고 먼저 말하다」.\n한국어 화자는 사과 앞에 까닭부터 늘어놓아요 — I'll be upfront 로 나쁜 소식부터. 「앞」을 옮긴 forward 는 「주제넘은」이 돼요.",
+      "ja": "be upfront with you → /bi ʌpfrʌnt wɪð jə/：with youは/wɪðjə/と小さい。「隠さず先に言う」。\n日本語話者はおわびを何重にも重ねがち — I'll be upfrontで悪い知らせを先に。「前」を訳したforwardは「出しゃばりな」の意味になります。"
+     },
+     "same_line": [
+      "adv-25-01-s3"
+     ]
+    },
+    {
+     "id": "adv-25-01-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "dropped",
+     "opts": [
+      "dropped",
+      "missed",
+      "threw"
+     ],
+     "note": {
+      "ko": "dropped the ball → /drɑpt ðə bɔl/: -ed 는 /t/ 로 짧고 the 앞에서 거의 안 들려요. 「(맡은 일을) 놓쳐 실수하다」.\n한국어 「놓치다 = miss」를 넣기 쉬워요 — missed the ball 은 관용구가 아니에요. 책임을 인정하는 고정 표현은 dropped the ball.",
+      "ja": "dropped the ball → /drɑpt ðə bɔl/：-edは/t/と短く、theの前でほぼ聞こえません。「(任された仕事で)しくじる」。\n日本語の「ミスった」からmissedを入れがち — missed the ballは決まり文句ではありません。責任を認める定番はdropped the ball。"
+     },
+     "same_line": [
+      "adv-25-01-s2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-25-02",
+   "day": 1,
+   "pa": {
+    "text": "Okay. Have you gotten to the bottom of it?",
+    "ko": "그렇군요. 원인은 밝혀냈어요?",
+    "ja": "そうですか。原因は突き止めましたか？",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Okay.",
+      "stress": "o-KAY",
+      "head": "KAY",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "그렇군요",
+      "ja": "そうですか"
+     },
+     {
+      "t": "Have you gotten to the bottom of it?",
+      "stress": "have you GOT-ten to the BOT-tom of it",
+      "head": "GOT",
+      "pickup": 2,
+      "syl": 10,
+      "ko": "원인은 밝혀냈어요?",
+      "ja": "原因は突き止めましたか？"
+     }
+    ],
+    "who": {
+     "ko": "알렉스(고객사)",
+     "ja": "アレックス（顧客）"
+    }
+   },
+   "me": {
+    "text": "Almost. We've rolled back the update for now.",
+    "ko": "거의요. 일단 업데이트는 되돌려 놨어요.",
+    "ja": "ほぼです。ひとまずアップデートは元に戻しました。",
+    "syl": 10,
+    "chunks": [
+     {
+      "t": "Almost.",
+      "stress": "AL-most",
+      "head": "AL",
+      "pickup": 0,
+      "syl": 2,
+      "ko": "거의요",
+      "ja": "ほぼです"
+     },
+     {
+      "t": "We've rolled back the update",
+      "stress": "we've ROLLED BACK the UP-date",
+      "head": "ROLLED",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "업데이트는 되돌려 놨어요",
+      "ja": "アップデートは元に戻しました"
+     },
+     {
+      "t": "for now.",
+      "stress": "for NOW",
+      "head": "NOW",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "일단",
+      "ja": "ひとまず"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-25-02-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "gotten",
+     "opts": [
+      "gotten",
+      "reached",
+      "arrived"
+     ],
+     "opts_ko": [
+      "gotten",
+      "reached",
+      "come"
+     ],
+     "opts_ja": [
+      "gotten",
+      "arrived",
+      "come"
+     ],
+     "note": {
+      "ko": "gotten to the bottom → /ɡɑʔn tə ðə bɑɾəm/: gotten 의 tt 는 목에서 막히고 n 으로 넘어가요. 「(원인을) 끝까지 밝혀내다」.\n한국어 「도달하다 = reach」를 넣기 쉬워요 — reach 는 to 없이 바로 받아요. to 가 있으면 get(gotten) to the bottom of.",
+      "ja": "gotten to the bottom → /ɡɑʔn tə ðə bɑɾəm/：gottenのttは喉で止まりnへ抜けます。「(原因を)突き止める」。\n日本語の「たどり着く」からarrivedを入れがち — arrive to the bottomとは言いません。突き止めるのはget (gotten) to the bottom of。"
+     },
+     "same_line": [
+      "adv-25-02-s2"
+     ]
+    },
+    {
+     "id": "adv-25-02-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "bottom",
+     "opts": [
+      "bottom",
+      "base",
+      "floor"
+     ],
+     "note": {
+      "ko": "the bottom of it → /ðə bɑɾəm əvɪt/: bottom 의 tt 가 굴러 /bɑɾəm/, of it 은 /əvɪt/ 로 붙어요.\n한국어 「근본 · 바탕」에서 base 를 넣기 쉬워요 — 원인을 끝까지 파는 짝은 the bottom of 하나예요.",
+      "ja": "the bottom of it → /ðə bɑɾəm əvɪt/：bottomのttがはじいて/bɑɾəm/、of itは/əvɪt/とつながります。\n日本語の「根本・土台」からbaseを入れがち — 原因を突き止める組み合わせはthe bottom ofだけです。"
+     },
+     "same_line": [
+      "adv-25-02-s1"
+     ]
+    },
+    {
+     "id": "adv-25-02-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "rolled",
+     "opts": [
+      "rolled",
+      "returned",
+      "spun"
+     ],
+     "note": {
+      "ko": "rolled back the update → /roʊld bæk ði ʌpdeɪt/: rolled 의 d 가 b 앞에서 거의 사라지고, the 는 모음 앞이라 /ði/.\n한국어 「되돌리다 = return」을 넣기 쉬워요 — return 은 back 과 겹쳐 안 써요. 업데이트를 이전 판으로 돌리는 짝은 roll back.",
+      "ja": "rolled back the update → /roʊld bæk ði ʌpdeɪt/：rolledのdはbの前でほぼ消え、theは母音の前なので/ði/。\n日本語の「戻す = return」を入れがち — returnはbackと重ねて使いません。アップデートを前の版に戻すのはroll back。"
+     },
+     "same_line": [
+      "adv-25-02-s4"
+     ]
+    },
+    {
+     "id": "adv-25-02-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "for now",
+     "opts": [
+      "for now",
+      "until now",
+      "by now"
+     ],
+     "note": {
+      "ko": "for now → /fɚ naʊ/: for 는 /fɚ/ 로 작고 NOW 가 세요. 「일단 · 당장은」.\n한국어 「지금까지」와 「일단」을 섞어 until now 를 넣기 쉬워요 — until now 는 「지금까지는」이라 뜻이 거꾸로예요. 임시 조치는 for now.",
+      "ja": "for now → /fɚ naʊ/：forは/fɚ/と小さく、NOWが強い。「ひとまず・当面は」。\n日本語の「今まで」と「とりあえず」を混ぜてuntil nowを入れがち — until nowは「今までは」で意味が逆。仮の手当てはfor now。"
+     },
+     "same_line": [
+      "adv-25-02-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-25-03",
+   "day": 2,
+   "pa": {
+    "text": "Thanks for owning it. So what happens from here?",
+    "ko": "책임 있게 말해 줘서 고마워요. 그럼 이제 어떻게 되나요?",
+    "ja": "認めてくれてありがとう。で、ここからどうなりますか？",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "Thanks for owning it.",
+      "stress": "THANKS for OWN-ing it",
+      "head": "THANKS",
+      "pickup": 0,
+      "syl": 5,
+      "ko": "책임 있게 말해 줘서 고마워요",
+      "ja": "認めてくれてありがとう"
+     },
+     {
+      "t": "So what happens from here?",
+      "stress": "so WHAT HAP-pens from HERE",
+      "head": "WHAT",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "그럼 이제 어떻게 되나요?",
+      "ja": "で、ここからどうなりますか？"
+     }
+    ],
+    "who": {
+     "ko": "알렉스(고객사)",
+     "ja": "アレックス（顧客）"
+    }
+   },
+   "me": {
+    "text": "That's on us to fix. We're taking steps to tighten up testing.",
+    "ko": "저희가 고쳐야 할 일이에요. 테스트를 강화하는 조치를 하고 있어요.",
+    "ja": "こちらで直すべきことです。テストを強化する手を打っています。",
+    "syl": 15,
+    "chunks": [
+     {
+      "t": "That's on us to fix.",
+      "stress": "that's on US to FIX",
+      "head": "US",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "저희가 고쳐야 할 일이에요",
+      "ja": "こちらで直すべきことです"
+     },
+     {
+      "t": "We're taking steps",
+      "stress": "we're TAK-ing STEPS",
+      "head": "TAK",
+      "pickup": 1,
+      "syl": 4,
+      "ko": "조치를 하고 있어요",
+      "ja": "手を打っています"
+     },
+     {
+      "t": "to tighten up testing.",
+      "stress": "to TIGHT-en UP TEST-ing",
+      "head": "TIGHT",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "테스트를 강화하는",
+      "ja": "テストを強化する"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-25-03-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "owning",
+     "opts": [
+      "owning",
+      "bearing",
+      "holding"
+     ],
+     "note": {
+      "ko": "owning it → /oʊnɪŋ ɪt/: owning 의 ng 가 it 에 붙어 /oʊnɪŋɪt/. 「(잘못을) 내 것으로 인정하다」.\n한국어 「책임을 지다 = bear」를 옮겨 bearing 을 넣기 쉬워요 — bear it 은 「참다」예요. 잘못을 인정하는 건 own it.",
+      "ja": "owning it → /oʊnɪŋ ɪt/：owningのngがitにつき/oʊnɪŋɪt/。「(過ちを)自分のものとして認める」。\n日本語の「責任を負う」からbearingを入れがち — bear itは「耐える」。過ちを認めるのはown it。"
+     },
+     "same_line": [
+      "adv-25-03-s2"
+     ]
+    },
+    {
+     "id": "adv-25-03-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "from here",
+     "opts": [
+      "from here",
+      "from then",
+      "since here"
+     ],
+     "note": {
+      "ko": "from here → /frəm hɪr/: from 은 /frəm/ 으로 작고 HERE 가 세요. 「여기서부터(다음 단계)」.\n한국어 「그다음부터」를 옮겨 from then 을 넣기 쉬워요 — from then 은 지난 일의 「그때부터」예요(from then on). 「이제 어떻게」는 what happens from here.",
+      "ja": "from here → /frəm hɪr/：fromは/frəm/と小さく、HEREが強い。「ここから(次の段階)」。\n日本語の「それから」からfrom thenを入れがち — from thenは過去の「その時から」(from then on)。「この先どうなる」はwhat happens from here。"
+     },
+     "same_line": [
+      "adv-25-03-s1"
+     ]
+    },
+    {
+     "id": "adv-25-03-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "on us",
+     "opts": [
+      "on us",
+      "at us",
+      "by us"
+     ],
+     "note": {
+      "ko": "That's on us → /ðæts ɑn ʌs/: on us 는 /ɑnʌs/ 로 붙고 US 가 세요. 「저희가 할 일이에요 · 저희 탓이에요」.\n한국어 화자는 사과 앞에 까닭부터 대요 — 먼저 That's on us (to fix) 한마디. (for us to fix 도 말은 되지만 사과의 고정 표현은 on us.)",
+      "ja": "That's on us → /ðæts ɑn ʌs/：on usは/ɑnʌs/とくっつき、USが強い。「こちらの責任・こちらでやること」。\n日本語話者はおわびを重ねて長くしがち — That's on us (to fix)の一言で十分。（for us to fixも言えますが、おわびの定番はon us。）"
+     },
+     "same_line": [
+      "adv-25-03-s4"
+     ]
+    },
+    {
+     "id": "adv-25-03-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "steps",
+     "opts": [
+      "steps",
+      "countermeasures",
+      "moves"
+     ],
+     "note": {
+      "ko": "taking steps to → /teɪkɪŋ stɛps tə/: steps 의 s 와 to 의 t 가 붙어 /stɛpstə/. 「조치를 하다 · 손을 쓰다」.\n한국어 「대책」을 옮긴 countermeasures 는 틀린 말은 아니지만 군사 · 보안 쪽 말이라 이 자리에선 안 써요. 업무에서 「손을 쓰다」는 take steps.",
+      "ja": "taking steps to → /teɪkɪŋ stɛps tə/：stepsのsとtoのtがくっついて/stɛpstə/。「手を打つ」。\n日本語の「対策を取る」からcountermeasuresを入れがち — 誤りではないものの軍事・セキュリティ寄りの語で、ここでは使いません。仕事で「手を打つ」はtake steps。"
+     },
+     "same_line": [
+      "adv-25-03-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-25-04",
+   "day": 2,
+   "pa": {
+    "text": "Just keep us posted, and loop in our ops team.",
+    "ko": "계속 진행 상황 알려 주시고, 저희 운영팀도 넣어 주세요.",
+    "ja": "随時知らせてください。あと、うちの運用チームも入れてください。",
+    "syl": 11,
+    "chunks": [
+     {
+      "t": "Just keep us posted,",
+      "stress": "just KEEP us POST-ed",
+      "head": "KEEP",
+      "pickup": 1,
+      "syl": 5,
+      "ko": "계속 알려 주시고",
+      "ja": "随時知らせてください"
+     },
+     {
+      "t": "and loop in our ops team.",
+      "stress": "and LOOP in our OPS TEAM",
+      "head": "LOOP",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "저희 운영팀도 넣어 주세요",
+      "ja": "うちの運用チームも入れてください"
+     }
+    ],
+    "who": {
+     "ko": "알렉스(고객사)",
+     "ja": "アレックス（顧客）"
+    }
+   },
+   "me": {
+    "text": "Will do. I'll circle back once it's been fixed.",
+    "ko": "그럴게요. 고쳐지면 다시 연락드릴게요.",
+    "ja": "承知しました。直り次第、改めてご連絡します。",
+    "syl": 10,
+    "chunks": [
+     {
+      "t": "Will do.",
+      "stress": "will DO",
+      "head": "DO",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "그럴게요",
+      "ja": "承知しました"
+     },
+     {
+      "t": "I'll circle back once it's been fixed.",
+      "stress": "I'll CIR-cle BACK once it's been FIXED",
+      "head": "CIR",
+      "pickup": 1,
+      "syl": 8,
+      "ko": "고쳐지면 다시 연락드릴게요",
+      "ja": "直り次第、改めてご連絡します"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-25-04-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "posted",
+     "opts": [
+      "posted",
+      "known",
+      "contacted"
+     ],
+     "opts_ko": [
+      "posted",
+      "known",
+      "noticed"
+     ],
+     "opts_ja": [
+      "posted",
+      "contacted",
+      "noticed"
+     ],
+     "spiral_of": "adv_u03:keep posted",
+     "note": {
+      "ko": "keep us posted → /kiːpəs poʊstɪd/: keep 의 p 가 us 에 붙어요(2-2 단원 짝).\n한국어 「알려 주다」에서 let us know 를 늘여 known 을 넣기 쉬워요 — keep us known 은 안 써요. 계속 소식 주기는 keep us posted.",
+      "ja": "keep us posted → /kiːpəs poʊstɪd/：keepのpがusにつきます（2-2の組み合わせ）。\n日本語の「連絡を取り合う」からcontactedを入れがち — keep us contactedとは言いません。随時知らせるのはkeep us posted。"
+     },
+     "same_line": [
+      "adv-25-04-s2"
+     ]
+    },
+    {
+     "id": "adv-25-04-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "loop",
+     "opts": [
+      "loop",
+      "include",
+      "involve"
+     ],
+     "opts_ko": [
+      "loop",
+      "include",
+      "wrap"
+     ],
+     "opts_ja": [
+      "loop",
+      "involve",
+      "wrap"
+     ],
+     "spiral_of": "adv_u03:in the loop",
+     "note": {
+      "ko": "loop in our ops team → /luːp ɪn aʊɚ/: loop 의 p 가 in 에 붙어 /luːpɪn/. 「(정보 흐름에) 넣다」(2-2 in the loop 과 같은 뿌리).\n한국어 「포함하다 = include」를 넣기 쉬워요 — include 는 in 을 뒤에 두지 않아요. 사람을 정보 흐름에 넣는 건 loop in.",
+      "ja": "loop in our ops team → /luːp ɪn aʊɚ/：loopのpがinにつき/luːpɪn/。「(情報の流れに)入れる」（2-2のin the loopと同じ根）。\n日本語の「巻き込む」からinvolveを入れがち — involve inの後に人を置く形は使いません。情報共有に入れるのはloop in。"
+     },
+     "same_line": [
+      "adv-25-04-s1"
+     ]
+    },
+    {
+     "id": "adv-25-04-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "circle",
+     "opts": [
+      "circle",
+      "return",
+      "spin"
+     ],
+     "note": {
+      "ko": "circle back → /sɝkəl bæk/: circle 의 l 이 어둡게 back 으로 넘어가요. 「(나중에) 다시 연락하다 · 다시 다루다」.\n한국어 「다시 돌아오다」를 옮겨 return back 이라 하기 쉬워요 — return 은 back 과 겹쳐요. 업무에서 다시 챙기는 건 circle back.",
+      "ja": "circle back → /sɝkəl bæk/：circleのlが暗くbackへつながります。「(後で)改めて連絡する・取り上げ直す」。\n日本語の「戻ってくる」からreturn backと言いがち — returnとbackは重なります。仕事で改めて取り上げるのはcircle back。"
+     },
+     "same_line": [
+      "adv-25-04-s4"
+     ]
+    },
+    {
+     "id": "adv-25-04-s4",
+     "side": "me",
+     "kind": "R",
+     "at": "it's been",
+     "opts": [
+      "it's been",
+      "it was",
+      "it gets"
+     ],
+     "note": {
+      "ko": "once it's been fixed → /wʌns ɪts bɪn fɪkst/: it's been 은 /ɪtsbɪn/ 으로 붙고 been 은 /bɪn/ 으로 짧아요.\n한국어 화자는 작은 been 을 놓쳐요 — /ɪts bɪn/ 이면 it's been(고쳐진 뒤), /ɪt wəz/ 면 it was, /ɪt ɡɛts/ 면 it gets.",
+      "ja": "once it's been fixed → /wʌns ɪts bɪn fɪkst/：it's beenは/ɪtsbɪn/とくっつき、beenは/bɪn/と短い。\n日本語話者は小さいbeenを聞き落としがち — /ɪts bɪn/ならit's been（直った後）、/ɪt wəz/ならit was、/ɪt ɡɛts/ならit gets。"
+     },
+     "same_line": [
+      "adv-25-04-s3"
+     ]
+    }
+   ]
+  }
+ ]
+}

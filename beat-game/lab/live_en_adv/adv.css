@@ -138,3 +138,87 @@ body.advTut .raJ,body.advTut .raKo{visibility:hidden}
 body.advTut .raBox::after{position:absolute;left:0;right:0;top:calc(var(--raLy,120px) + 150px);text-align:center;font-size:20px;font-weight:800;color:var(--sub)}
 html[lang=ko] body.advTut .raBox::after{content:'지금은 박만'}
 html[lang=ja] body.advTut .raBox::after{content:'いまはビートだけ'}
+/* 12-24 2권: 권 고르기 한 줄 · 지도 · 이야기 · 축하 · 짝말 익히기 · 내 표현 노트 · 기록 받기 (그림 · 글자 꼴은 ../live/live.css 의 .nd · .stCh · .lvUp · .bkPg 를 그대로) */
+.avVol{flex:none;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 16px}
+.avVol::-webkit-scrollbar{display:none}
+.avVol[hidden]{display:none}
+.avVol button{flex:none;height:44px;padding:0 16px;border-radius:22px;background:var(--sf2);color:var(--sub);font-size:15px;font-weight:700;white-space:nowrap}
+.avVol button b{font-weight:800}
+.avVol button.on{background:var(--txt);color:var(--ink)}
+.pkVol{padding:0}
+.hHook{white-space:pre-line;font-size:18px;line-height:1.5;font-weight:600;color:var(--voice);word-break:keep-all}
+.hHook[hidden]{display:none}
+html[lang=ja] .hHook{word-break:normal;line-break:strict}
+.hMap{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 16px 8px;padding:12px 14px;min-height:56px;border-radius:16px;background:var(--sf);border:1px solid var(--line);text-align:left;cursor:pointer}
+.hMap[hidden]{display:none}
+.hMap .hmT{flex:1 1 100%;font-size:15px;font-weight:700;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hMap .hmT small{color:var(--sub);font-size:14px}
+.hMap .mapG{flex:1}
+.hMap .nd{pointer-events:none;width:20px;height:20px}
+.hMap .nd.show{width:24px;height:24px}
+.hMap em{font-style:normal;font-size:15px;font-weight:700;color:var(--me)}
+.hStory,.hWork{flex:none;align-self:center;min-height:48px;padding:0 16px;background:none;color:var(--voice);font-size:16px;font-weight:700}
+.hStory{margin-bottom:4px}
+.hStory[hidden],.hWork[hidden]{display:none}
+.hWork{color:var(--sub);font-size:15px}
+/* 지도 */
+.amLv{font-size:15px;font-weight:800;color:var(--me);white-space:nowrap}
+#amap .enTop b{flex:1}
+.amLg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--sub)}
+.amLg span{display:flex;align-items:center;gap:6px}
+.amLg .nd{width:12px;height:12px;border-width:1.5px}
+.amLg .nd.show{width:14px;height:14px}
+.amV{margin-top:10px;font-size:17px;font-weight:800;color:var(--txt)}
+.amU{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;background:var(--sf);border:1px solid var(--line)}
+.amU .amT{font-size:16px;font-weight:700;line-height:1.35}
+.amU .amT small{color:var(--sub);font-size:14px;margin-right:4px}
+.amU .amT em{font-style:normal;font-size:13px;font-weight:700;color:var(--dim);margin-left:6px}
+.amU.soon{opacity:.5}
+.amU .mapG{gap:14px}
+.amU .mapG .nd{width:26px;height:26px}
+.amU .mapG .nd.show{width:30px;height:30px}
+.amU .mapG .nd:not(:disabled){cursor:pointer}
+.amVS{flex-direction:row;align-items:center;justify-content:space-between;background:none;border-style:dashed}
+.amVS .mapG .nd.show{width:34px;height:34px}
+/* 이야기 */
+.stWrap{justify-content:center;gap:16px}
+.stOne{font-size:19px}
+.asDots{flex:none;display:flex;justify-content:center;gap:6px;min-height:10px;margin:0}
+.asDots i{width:7px;height:7px;border-radius:50%;background:var(--sf2)}
+.asDots i.on{background:var(--txt)}
+#ast .enTop b{flex:1;font-size:15px;color:var(--sub)}
+/* 결과 뒤 축하 */
+.alWrap{justify-content:center;gap:18px}
+.avClose{align-items:center;text-align:center}
+.avClose .rStamp{margin-bottom:6px}
+/* 결과 · 노트: 진한 도장(익힘) */
+.rMk i.deep,.pgSeal i.deep{color:var(--seal);font-weight:800}
+.anL1{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:#ffd27a14;border:1px solid #ffd27a44;font-size:16px;line-height:1.5;color:var(--txt);word-break:keep-all}
+.anL1 i{font-style:normal;font-size:14px;font-weight:800;color:#ffd27a}
+.anW{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:var(--sf)}
+.anW>b{font-size:15px;font-weight:800;color:var(--sub)}
+.anW p{display:flex;flex-direction:column;gap:1px}
+.anW p b{font-size:18px}.anW p small{font-size:15px;color:var(--sub)}
+#anote .enTop b{flex:1}
+/* 기록: 레벨 · 귀 오름 · 기록 받기 */
+.recLvBar{display:block;height:10px;border-radius:5px;background:var(--sf2);overflow:hidden}
+.recLvBar u{display:block;height:100%;background:var(--me);border-radius:5px}
+.recUp{font-size:16px;font-weight:800;color:var(--me)}
+.recBk{display:flex;gap:8px}
+.recBk .btnSub{flex:1;min-width:0;height:52px;font-size:15px}
+.recBkN{min-height:20px;font-size:15px;color:var(--sub);text-align:center}
+.bkup{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:#000a}
+.bkup .qBox{width:100%;max-width:360px}
+.bkRow{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+/* 짝말 익히기(words_en.js · 단추 없음 · 저절로 넘김) */
+.pw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px 20px calc(var(--band) + 16px);font-family:var(--ff)}
+.pwN{font-size:15px;font-weight:700;color:var(--sub)}
+.pwCard{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 18px;border-radius:20px;background:var(--sf);border:2px solid transparent;text-align:center;transition:border-color .12s}
+.pwCard b{font-size:30px;line-height:1.25;font-weight:800}
+.pwMean{font-size:18px;color:var(--txt)}
+.pwMean:empty{display:none}
+.pwNote{font-size:15px;color:var(--sub);line-height:1.45;word-break:keep-all}
+.pwCard.on{border-color:var(--voice)}
+.pwCard.say{border-color:var(--me)}
+.pwBar{width:100%;height:6px;border-radius:3px;background:var(--sf2);overflow:hidden}
+.pwBar i{display:block;height:100%;background:var(--me);transform:scaleX(0);transform-origin:0 50%}

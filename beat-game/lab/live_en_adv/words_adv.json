@@ -1,0 +1,218 @@
+{
+ "v": "2026-12-24",
+ "_doc": "짝말 익히기(C 단원 첫날 · 자동 넘김 · 30초). t = 그 단원 쌍 글에서 그대로 뗀 조각(화면 글의 부분 글). pair · side = 어느 줄에서 뗐는지. note = 모국어에서 옮겨 와 틀리기 쉬운 곳 한 줄. chunk = t 가 든 덩어리 번호(소리 = 덩어리 조각 voice_sep/<쌍>_<ps|ms>_c<번호>.mp3 · 없으면 문장 소리에서 자름) — check_extra.py 가 채워 확인.",
+ "c_units": [
+  "adv_u12",
+  "adv_u14",
+  "adv_u17",
+  "adv_u03",
+  "adv_u23",
+  "adv_u25",
+  "adv_u27"
+ ],
+ "units": {
+  "adv_u12": [
+   {
+    "t": "set up a showing",
+    "pair": "adv-12-01",
+    "side": "me",
+    "ko": "집 보기 약속을 잡다",
+    "ja": "内見の予約を入れる",
+    "note_ko": "「약속을 잡다」를 옮겨 make a showing 으로 하기 쉬워요 — make 는 appointment 와 짝이고, showing · meeting 은 set up.",
+    "note_ja": "「アポを取る」から take an appointment / take a showing にしがち — 予約は make an appointment、内見や会議は set up です。"
+   },
+   {
+    "t": "if that works for you",
+    "pair": "adv-12-01",
+    "side": "me",
+    "ko": "그쪽 사정이 괜찮다면",
+    "ja": "そちらのご都合がよければ",
+    "note_ko": "「시간이 맞다」를 옮겨 if that matches for you 로 하기 쉬워요 — 「그 안이 괜찮으냐」는 works for you.",
+    "note_ja": "「都合が合う」から if that fits for you にしがち — fit は fit your schedule の形なら自然ですが、for you と組むのは work です。"
+   },
+   {
+    "t": "come with parking",
+    "pair": "adv-12-02",
+    "side": "me",
+    "ko": "주차 공간이 딸려 있다",
+    "ja": "駐車場が付いている",
+    "note_ko": "「딸려 있다」를 attach 로 옮기기 쉬워요 — attach 는 「붙이다 · 첨부하다」, 집에 딸린 것은 come with.",
+    "note_ja": "「付いている」から attach を使いがち — attach は「取りつける・添付する」で、物件に付くのは come with。"
+   }
+  ],
+  "adv_u14": [
+   {
+    "t": "supposed to show up",
+    "pair": "adv-14-01",
+    "side": "me",
+    "ko": "오기로 되어 있다",
+    "ja": "来ることになっている",
+    "note_ko": "「나타나다」를 옮겨 appear 를 쓰기 쉬워요 — 약속한 때에 오는 건 show up.",
+    "note_ja": "「現れる」から appear を使いがち — 約束どおりに来るのは show up です。"
+   },
+   {
+    "t": "deal with it personally",
+    "pair": "adv-14-03",
+    "side": "pa",
+    "ko": "제가 직접 처리하겠다",
+    "ja": "私が直接対応する",
+    "note_ko": "「처리하다」를 process 로 옮기기 쉬워요 — process 는 서류 · 자료를 처리할 때 말이에요.",
+    "note_ja": "「対応する」を correspond to にしがち — correspond は「一致する・やりとりする」です。"
+   },
+   {
+    "t": "make it up to you",
+    "pair": "adv-14-04",
+    "side": "pa",
+    "ko": "(폐를 끼친 만큼) 보상해 드리다",
+    "ja": "(迷惑をかけた分の)埋め合わせをする",
+    "note_ko": "make up for 뒤에는 「일」, make it up to 뒤에는 「사람」 — for 와 to 를 섞기 쉬워요.",
+    "note_ja": "埋め合わせの相手が人なら make it up to you、出来事なら make up for it — for と to を取り違えがち。"
+   }
+  ],
+  "adv_u17": [
+   {
+    "t": "Can you make it",
+    "pair": "adv-17-01",
+    "side": "pa",
+    "ko": "올 수 있어요?",
+    "ja": "来られる?",
+    "note_ko": "「올 수 있어요?」를 Can you come? 으로만 하기 쉬워요 — 틀리진 않지만 「시간 · 사정이 되느냐」는 make it, 뒤에 장소 · 모임이 오면 make it to.",
+    "note_ja": "「来られる?」を Can you come? だけで済ませがち — 間違いではないが「都合がつく?」の含みは make it、場所が続くなら make it to です。"
+   },
+   {
+    "t": "take a rain check",
+    "pair": "adv-17-01",
+    "side": "me",
+    "ko": "다음 기회로 미루다",
+    "ja": "今回は遠慮して、また今度にする",
+    "note_ko": "거절을 I can't 로 끝내면 차갑게 들려요 — rain check 는 「다음엔 꼭」까지 한마디에 담아요.",
+    "note_ja": "断りを遠回しにしすぎて意味がぼやけがち — rain check なら「今回は無理、でもまた誘って」が一言です。"
+   },
+   {
+    "t": "help yourself to a drink",
+    "pair": "adv-17-03",
+    "side": "pa",
+    "ko": "음료는 편하게 가져다 드세요",
+    "ja": "飲み物はご自由にどうぞ",
+    "note_ko": "「드세요」를 Please drink 로 하면 시키는 말처럼 들려요 — 권할 땐 help yourself to(to 를 빼먹기 쉬움).",
+    "note_ja": "「ご自由にどうぞ」を Please drink freely にしがち — 決まり文句は help yourself to で、to を落としやすい。"
+   }
+  ],
+  "adv_u03": [
+   {
+    "t": "run it by my manager",
+    "pair": "adv-03-01",
+    "side": "me",
+    "ko": "팀장님께 한번 물어보다(의견 · 승인을 구하다)",
+    "ja": "上司に一度確認してみる",
+    "note_ko": "「확인받다」를 confirm with my manager 로 해도 맞지만 그건 사실 확인 — 안을 보여 주고 OK 를 구하는 건 run it by(run it past 도 씀).",
+    "note_ja": "「相談する」は consult my manager でも正しいがやや硬い — 案を見せて意見をもらうのは run it by(run it past も使う)。"
+   },
+   {
+    "t": "lock in the order",
+    "pair": "adv-03-02",
+    "side": "me",
+    "ko": "주문을 확정하다",
+    "ja": "注文を確定させる",
+    "note_ko": "회사 말 「픽스하다」에서 fix the order 로 하기 쉬워요 — order 와 만나면 「고치다」로 들려요(fix a date 는 됨). 「더는 안 바꾸게 굳힌다」는 lock in.",
+    "note_ja": "職場の「フィックスする」から fix the order にしがち — order と組むと「直す」に聞こえやすい(fix a date は可)。「もう動かさない」なら lock in。"
+   },
+   {
+    "t": "keep you in the loop",
+    "pair": "adv-03-04",
+    "side": "me",
+    "ko": "계속 소식을 알려 드리다",
+    "ja": "引き続き情報を共有する",
+    "note_ko": "「계속 알려 드릴게요」를 I'll keep informing you 로 하기 쉬워요 — 딱딱해요. 업무 말은 keep you in the loop(the 를 빼먹지 않기).",
+    "note_ja": "「共有します」から I'll share you にしがち — share は人を直接目的語にとれません(share it with you)。決まった形は keep you in the loop。"
+   }
+  ],
+  "adv_u23": [
+   {
+    "t": "buy some time",
+    "pair": "adv-23-01",
+    "side": "me",
+    "ko": "시간을 벌다",
+    "ja": "時間を稼ぐ",
+    "note_ko": "「시간을 벌다」를 그대로 옮겨 earn time 으로 하기 쉬워요 — 영어는 시간을 「사요」(buy).",
+    "note_ja": "「時間を稼ぐ」から earn time にしがち — 英語では時間を「買う」(buy)と言います。"
+   },
+   {
+    "t": "cutting corners",
+    "pair": "adv-23-01",
+    "side": "me",
+    "ko": "(품질을 깎아) 대충 하기",
+    "ja": "手を抜くこと",
+    "note_ko": "한국어엔 단 · 복수 구별이 없어 cut the corner 처럼 쓰기 쉬워요 — 「날림으로 하다」는 늘 cut corners(복수 · 관사 없음).",
+    "note_ja": "日本語には単数・複数の区別がなく cut the corner としがち — 「手を抜く」は常に cut corners(複数・無冠詞)。"
+   },
+   {
+    "t": "scale back the scope",
+    "pair": "adv-23-02",
+    "side": "pa",
+    "ko": "범위를 줄이다",
+    "ja": "範囲を縮小する",
+    "note_ko": "「줄이다」를 reduce the scope 로만 하기 쉬워요 — 맞는 말이지만 「처음 계획에서 한 단계 물린다」는 느낌은 scale back(scale down 도 됨).",
+    "note_ja": "「縮小する」を reduce the scope だけで済ませがち — 正しいが、「当初の計画から一段引く」含みは scale back(scale down も可)。"
+   }
+  ],
+  "adv_u25": [
+   {
+    "t": "we dropped the ball",
+    "pair": "adv-25-01",
+    "side": "me",
+    "ko": "저희가 일을 그르쳤어요(저희 쪽 실수예요)",
+    "ja": "こちらの落ち度です",
+    "note_ko": "사과 앞에 까닭부터 늘어놓기 쉬워요 — we dropped the ball 한마디로 먼저 책임을 인정해요.",
+    "note_ja": "おわびを何重にも重ねがち — we dropped the ball の一言で、まず責任を認めます。"
+   },
+   {
+    "t": "gotten to the bottom of it",
+    "pair": "adv-25-02",
+    "side": "pa",
+    "ko": "원인을 끝까지 밝혀내다",
+    "ja": "原因を突き止める",
+    "note_ko": "「원인을 찾았어요?」를 Did you find the cause? 로만 하기 쉬워요 — 틀리진 않지만 「끝까지 캐냈느냐」는 get to the bottom of(gotten 은 미국식).",
+    "note_ja": "「原因はわかりましたか」を Did you find the cause? で済ませがち — 誤りではないが「根本まで突き止めた」は get to the bottom of(gotten は米語)。"
+   },
+   {
+    "t": "taking steps",
+    "pair": "adv-25-03",
+    "side": "me",
+    "ko": "조치를 취하고 있다",
+    "ja": "対策を講じている",
+    "note_ko": "「대책」을 countermeasures 로 옮기기 쉬워요 — 틀리진 않지만 군사 · 보안 느낌이라, 평소 업무 말은 take steps.",
+    "note_ja": "「対策を取る」を take countermeasures にしがち — 誤りではないが硬く軍事・セキュリティ寄りで、ふだんの職場では take steps。"
+   }
+  ],
+  "adv_u27": [
+   {
+    "t": "give us a ballpark",
+    "pair": "adv-27-01",
+    "side": "pa",
+    "ko": "대략 얼마인지 말하다",
+    "ja": "ざっくりした数字を言う",
+    "note_ko": "「대략 얼마」를 about how much 로만 묻기 쉬워요 — 어림값을 달라고 할 땐 a ballpark(a 를 빼먹지 않기 · ballpark figure 도 됨).",
+    "note_ja": "「ざっくりいくら」を about how much で済ませがち — 概算を求めるなら a ballpark(a を落とさない・ballpark figure も可)。"
+   },
+   {
+    "t": "Off the top of my head",
+    "pair": "adv-27-01",
+    "side": "me",
+    "ko": "지금 떠오르는 대로 말하면",
+    "ja": "ぱっと思いつく範囲で言うと",
+    "note_ko": "top 을 보고 On 을 넣기 쉬워요 — 짝은 Off(Out of my head 는 「제정신이 아닌」).",
+    "note_ja": "「頭のてっぺんから」と考えて From や On にしがち — 前置詞は Off(Out of my head は「正気でない」)。"
+   },
+   {
+    "t": "walk you through",
+    "pair": "adv-27-02",
+    "side": "me",
+    "ko": "차근차근 설명하다",
+    "ja": "順を追って説明する",
+    "note_ko": "「설명할게요」를 explain you 로 하기 쉬워요 — explain 은 사람을 바로 받지 못해요(explain to you).",
+    "note_ja": "「説明します」を explain you にしがち — explain は人を直接目的語にとれません(explain to you)。"
+   }
+  ]
+ }
+}

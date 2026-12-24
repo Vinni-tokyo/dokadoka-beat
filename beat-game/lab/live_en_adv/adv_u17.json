@@ -1,0 +1,751 @@
+{
+ "v": "2026-12-23",
+ "lang": "en",
+ "level": "adv",
+ "learners": [
+  "ko",
+  "ja"
+ ],
+ "key": "adv_u17",
+ "target": "C",
+ "title": {
+  "ko": "저녁 초대",
+  "ja": "ディナーのお誘い"
+ },
+ "scene": {
+  "ko": "샘의 친구 니나가 금요일 저녁에 초대했어요. 그날은 선약이 있어 정중히 사양하고 다른 날을 잡아요. 일요일, 니나네 집에 손님으로 가서 고마움을 전해요.",
+  "ja": "サムの友だちのニナが、金曜の夜に招待してくれました。その日は先約があるので丁寧に断り、別の日にします。日曜、ニナの家にお客として行き、お礼を伝えます。"
+ },
+ "who": {
+  "pa": {
+   "ko": "니나(샘의 친구)",
+   "ja": "ニナ（サムの友だち）"
+  },
+  "me": {
+   "ko": "나",
+   "ja": "わたし"
+  }
+ },
+ "day_spots": {
+  "1": 8,
+  "2": 7
+ },
+ "day_order": {
+  "1": [
+   "adv-17-01-s1",
+   "adv-17-01-s3",
+   "adv-17-02-s1",
+   "adv-17-02-s3",
+   "adv-17-01-s2",
+   "adv-17-01-s4",
+   "adv-17-02-s2",
+   "adv-17-02-s4"
+  ],
+  "2": [
+   "adv-17-03-s1",
+   "adv-17-03-s3",
+   "adv-17-04-s2",
+   "adv-17-03-s2",
+   "adv-17-03-s4",
+   "adv-17-04-s1",
+   "adv-17-04-s3"
+  ]
+ },
+ "rules": {
+  "order": "같은 문장(same_line) 자리는 연달아 내지 않음 · day_order 는 간격 ≥ 2 로 짠 추천 순서",
+  "screen": "빈칸 문제에서 같은 문장의 다른 자리는 글로 보이지 않게(…) · F 맥락(상대 말)은 소리로만 · 글은 답한 뒤에"
+ },
+ "pairs": [
+  {
+   "key": "adv-17-01",
+   "day": 1,
+   "pa": {
+    "text": "Hey! I'm throwing a little dinner party Friday. Can you make it?",
+    "ko": "안녕! 금요일에 조촐하게 저녁 모임을 하는데, 올 수 있어?",
+    "ja": "ねえ！ 金曜にちょっとしたディナーパーティーをするんだけど、来られる？",
+    "syl": 17,
+    "chunks": [
+     {
+      "t": "Hey! I'm throwing a little dinner party Friday.",
+      "stress": "HEY I'm THROW-ing a LIT-tle DIN-ner PAR-ty FRI-day",
+      "head": "HEY",
+      "pickup": 0,
+      "syl": 13,
+      "ko": "안녕! 금요일에 조촐하게 저녁 모임을 하는데",
+      "ja": "ねえ！金曜にちょっとしたディナーパーティーをするんだけど"
+     },
+     {
+      "t": "Can you make it?",
+      "stress": "can you MAKE it",
+      "head": "MAKE",
+      "pickup": 2,
+      "syl": 4,
+      "ko": "올 수 있어?",
+      "ja": "来られる？"
+     }
+    ],
+    "who": {
+     "ko": "니나(샘의 친구)",
+     "ja": "ニナ（サムの友だち）"
+    }
+   },
+   "me": {
+    "text": "Oh, I'd love to, but I'm tied up that night. Can I take a rain check?",
+    "ko": "아, 정말 가고 싶은데 그날은 일이 있어. 다음에 가도 될까?",
+    "ja": "わあ、行きたいんだけど、その日は手が離せなくて。また今度でもいい？",
+    "syl": 16,
+    "chunks": [
+     {
+      "t": "Oh, I'd love to,",
+      "stress": "oh I'd LOVE to",
+      "head": "LOVE",
+      "pickup": 2,
+      "syl": 4,
+      "ko": "아, 정말 가고 싶은데",
+      "ja": "わあ、行きたいんだけど"
+     },
+     {
+      "t": "but I'm tied up that night.",
+      "stress": "but I'm TIED UP that NIGHT",
+      "head": "TIED",
+      "pickup": 2,
+      "syl": 6,
+      "ko": "그날 밤은 일이 있어",
+      "ja": "その夜は手が離せなくて"
+     },
+     {
+      "t": "Can I take a rain check?",
+      "stress": "can I TAKE a RAIN CHECK",
+      "head": "TAKE",
+      "pickup": 2,
+      "syl": 6,
+      "ko": "다음에 가도 될까?",
+      "ja": "また今度でもいい？"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-17-01-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "throwing",
+     "opts": [
+      "throwing",
+      "opening",
+      "raising"
+     ],
+     "opts_ko": [
+      "throwing",
+      "opening",
+      "raising"
+     ],
+     "opts_ja": [
+      "throwing",
+      "opening",
+      "setting"
+     ],
+     "note": {
+      "ko": "throwing a little dinner party → /θroʊɪŋ ə lɪɾl̩ dɪnɚ pɑrɾi/: -ing 뒤 a 는 /ə/ 로 붙고 little · party 의 t 는 굴러요. throw a party = 「파티를 열다」.\n한국어 「파티를 열다」를 옮기면 opening 이 나와요 — open 은 가게 · 행사의 문을 「여는」 말이에요. 집에서 모임을 여는 건 throw (또는 have · host).",
+      "ja": "throwing a little dinner party → /θroʊɪŋ ə lɪɾl̩ dɪnɚ pɑrɾi/：-ingの後のaは/ə/でつき、little・partyのtははじきます。throw a party＝「パーティーを開く」。\n日本語の「パーティーを開く」からopeningにしがち — openは店・催しを「開ける」言い方。家で集まりを開くのはthrow（haveやhostとも）。"
+     },
+     "same_line": [
+      "adv-17-01-s2"
+     ]
+    },
+    {
+     "id": "adv-17-01-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "make",
+     "opts": [
+      "make",
+      "get",
+      "come"
+     ],
+     "note": {
+      "ko": "Can you make it? → /kənjə meɪkɪt/: can 은 /kən/, make 의 k 가 it 에 붙어 /meɪkɪt/. make it = 「(모임에) 올 수 있다 · 시간 맞춰 가다」.\n한국어 「올 수 있어?」를 옮기면 Can you come it 이 나와요 — come 은 it 을 받지 않아요(Can you come? 은 됨). Can you get it? 은 「알아들었어? · 받을 수 있어?」예요. 모임에 오는 건 make it.",
+      "ja": "Can you make it? → /kənjə meɪkɪt/：canは/kən/、makeのkがitにつき/meɪkɪt/。make it＝「（集まりに）来られる・間に合う」。\n日本語の「来られる？」からcome itにしがち — comeはitを取りません（Can you come?なら可）。Can you get it?は「わかる？・取れる？」。集まりに来られるかはmake it。"
+     },
+     "same_line": [
+      "adv-17-01-s1"
+     ]
+    },
+    {
+     "id": "adv-17-01-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "tied up",
+     "opts": [
+      "tied up",
+      "busy up",
+      "full-handed"
+     ],
+     "opts_ko": [
+      "tied up",
+      "busy up",
+      "tied on"
+     ],
+     "opts_ja": [
+      "tied up",
+      "full-handed",
+      "tied on"
+     ],
+     "note": {
+      "ko": "I'm tied up → /aɪm taɪdʌp/: tied 의 d 가 up 에 붙어 /taɪdʌp/ 한 낱말처럼 들려요. 「(일 · 약속으로) 꼼짝 못 한다 · 바쁘다」.\n한국어 「바쁘다」를 옮기면 busy up 이 나와요 — busy 는 up 과 짝이 없어요. 「묶여 있다」는 tied up.",
+      "ja": "I'm tied up → /aɪm taɪdʌp/：tiedのdがupにつき/taɪdʌp/と一語のよう。「（用事で）手が離せない・ふさがっている」。\n日本語の「手がふさがっている」からfull-handedにしがち — そういう語はありません（my hands are fullなら言えます）。予定で動けないのはtied up。"
+     },
+     "same_line": [
+      "adv-17-01-s4"
+     ]
+    },
+    {
+     "id": "adv-17-01-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "rain",
+     "opts": [
+      "rain",
+      "later",
+      "next"
+     ],
+     "opts_ko": [
+      "rain",
+      "later",
+      "return"
+     ],
+     "opts_ja": [
+      "rain",
+      "next",
+      "return"
+     ],
+     "note": {
+      "ko": "take a rain check → /teɪkə reɪn ʧɛk/: take 의 k 가 a 에 붙고, RAIN 과 CHECK 둘 다 세요. 「(이번엔 못 가니) 다음 기회로 미루다」 — 비로 경기가 취소되면 주던 표에서 온 말.\n한국어 「나중에」를 옮기면 a later check 가 나와요 — 고정 표현이라 rain 만 들어가요.",
+      "ja": "take a rain check → /teɪkə reɪn ʧɛk/：takeのkがaにつき、RAINとCHECKがどちらも強い。「（今回は無理なので）また今度にする」— 雨で試合が中止のとき渡す券から来た言い方。\n日本語の「次の機会に」からa next checkにしがち — 決まった表現なのでrainしか入りません。"
+     },
+     "same_line": [
+      "adv-17-01-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-17-02",
+   "day": 1,
+   "pa": {
+    "text": "No big deal. We could push it to Sunday, if that's easier.",
+    "ko": "괜찮아. 더 편하면 일요일로 미뤄도 돼.",
+    "ja": "気にしないで。そのほうが楽なら、日曜にずらしてもいいよ。",
+    "syl": 15,
+    "chunks": [
+     {
+      "t": "No big deal.",
+      "stress": "NO BIG DEAL",
+      "head": "NO",
+      "pickup": 0,
+      "syl": 3,
+      "ko": "괜찮아",
+      "ja": "気にしないで"
+     },
+     {
+      "t": "We could push it to Sunday, if that's easier.",
+      "stress": "we could PUSH it to SUN-day if that's EAS-i-er",
+      "head": "PUSH",
+      "pickup": 2,
+      "syl": 12,
+      "ko": "더 편하면 일요일로 미뤄도 돼",
+      "ja": "そのほうが楽なら日曜にずらしてもいいよ"
+     }
+    ],
+    "who": {
+     "ko": "니나(샘의 친구)",
+     "ja": "ニナ（サムの友だち）"
+    }
+   },
+   "me": {
+    "text": "Sunday works. Let me bring dessert to make up for Friday.",
+    "ko": "일요일 좋아. 금요일 못 간 대신 디저트는 내가 가져갈게.",
+    "ja": "日曜なら大丈夫。金曜の埋め合わせに、デザートを持っていくね。",
+    "syl": 14,
+    "chunks": [
+     {
+      "t": "Sunday works.",
+      "stress": "SUN-day WORKS",
+      "head": "SUN",
+      "pickup": 0,
+      "syl": 3,
+      "ko": "일요일 좋아",
+      "ja": "日曜なら大丈夫"
+     },
+     {
+      "t": "Let me bring dessert",
+      "stress": "let me BRING des-SERT",
+      "head": "BRING",
+      "pickup": 2,
+      "syl": 5,
+      "ko": "디저트는 내가 가져갈게",
+      "ja": "デザートを持っていくね"
+     },
+     {
+      "t": "to make up for Friday.",
+      "stress": "to MAKE UP for FRI-day",
+      "head": "MAKE",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "금요일 못 간 대신",
+      "ja": "金曜の埋め合わせに"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-17-02-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "No big deal",
+     "opts": [
+      "No big deal",
+      "No big matter",
+      "Don't mind"
+     ],
+     "opts_ko": [
+      "No big deal",
+      "No big matter",
+      "No large deal"
+     ],
+     "opts_ja": [
+      "No big deal",
+      "Don't mind",
+      "No large deal"
+     ],
+     "spiral_of": "adv_u15:no big deal",
+     "note": {
+      "ko": "No big deal → /noʊ bɪɡ diːl/: 1-5 에서 내가 쓴 말을 이번엔 니나가 써요 — 거절을 가볍게 받는 말.\n한국어 「큰 문제 아니야」를 옮기면 No big matter 가 나와요 — 고정 표현은 deal 이고, big 을 large 로 바꾸지도 않아요.",
+      "ja": "No big deal → /noʊ bɪɡ diːl/：1-5でわたしが使った言い方を今度はニナが使います — 断りを軽く受け流す一言。\n和製英語（ドンマイ）の感覚でDon't mindにしがち — 英語のDon't mindは「（わたしは）構わない」で、相手を気づかう一言にはなりません。"
+     },
+     "same_line": [
+      "adv-17-02-s2"
+     ]
+    },
+    {
+     "id": "adv-17-02-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "push",
+     "opts": [
+      "push",
+      "pull",
+      "extend"
+     ],
+     "note": {
+      "ko": "push it to Sunday → /pʊʃɪt tə sʌndeɪ/: push 의 sh 가 it 에 붙고, to 는 /tə/ 로 작아요. 「(날짜를) 뒤로 미루다」.\n한국어 「늘리다 · 연장하다」에서 extend 를 넣기 쉬워요 — extend 는 기간을 「길게」 하는 말이에요. 날짜를 옮기는 건 push (back). pull 은 앞으로 당기는 쪽이에요.",
+      "ja": "push it to Sunday → /pʊʃɪt tə sʌndeɪ/：pushのshがitにつき、toは/tə/と小さく。「（日にちを）後ろにずらす」。\n日本語の「延ばす」からextendにしがち — extendは期間を「長く」すること。日にちを動かすのはpush (back)。pullは前に引き寄せる方です。"
+     },
+     "same_line": [
+      "adv-17-02-s1"
+     ]
+    },
+    {
+     "id": "adv-17-02-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "works",
+     "opts": [
+      "works",
+      "matches",
+      "serves"
+     ],
+     "spiral_of": "adv_u12:work for",
+     "note": {
+      "ko": "Sunday works → /sʌndeɪ wɝks/: 1-2 · 1-4 의 works 를 주어 없이 날짜만 앞에 — 「일요일 괜찮아」.\n한국어 「(날이) 맞다」에서 matches 를 넣기 쉬워요 — 일정이 괜찮다는 말은 늘 works 예요.",
+      "ja": "Sunday works → /sʌndeɪ wɝks/：1-2・1-4のworksを日にちだけ前に置いて — 「日曜なら大丈夫」。\n日本語の「都合が合う」の「合う」からmatchesにしがち — 予定が大丈夫という言い方はいつもworksです。"
+     },
+     "same_line": [
+      "adv-17-02-s4"
+     ]
+    },
+    {
+     "id": "adv-17-02-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "make up for",
+     "opts": [
+      "make up for",
+      "pay back",
+      "fill in for"
+     ],
+     "opts_ko": [
+      "make up for",
+      "pay back",
+      "make up to"
+     ],
+     "opts_ja": [
+      "make up for",
+      "fill in for",
+      "make up to"
+     ],
+     "spiral_of": "adv_u14:make up for",
+     "note": {
+      "ko": "to make up for Friday → /tə meɪkʌp fɚ fraɪdeɪ/: 1-4 에서 이삿짐 업체가 쓴 말을 이번엔 내가 — 거절한 미안함을 디저트로 메워요.\n한국어 「갚다」를 옮기면 pay back 이 나와요 — pay back 은 돈 · 복수에 쓰는 말이에요. 미안함을 메우는 건 make up for.",
+      "ja": "to make up for Friday → /tə meɪkʌp fɚ fraɪdeɪ/：1-4で引っ越し業者が使った言い方を今度はわたしが — 断ったおわびをデザートで埋め合わせます。\n日本語の「穴を埋める」からfill in forにしがち — fill in forは「（人の）代わりを務める」。埋め合わせはmake up for。"
+     },
+     "same_line": [
+      "adv-17-02-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-17-03",
+   "day": 2,
+   "pa": {
+    "text": "You made it! Come on in, and help yourself to a drink.",
+    "ko": "왔구나! 어서 들어와, 마실 거 편하게 갖다 마셔.",
+    "ja": "来てくれたんだ！ 入って入って、飲み物は好きに取ってね。",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "You made it! Come on in,",
+      "stress": "you MADE it COME on IN",
+      "head": "MADE",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "왔구나! 어서 들어와",
+      "ja": "来てくれたんだ！入って入って"
+     },
+     {
+      "t": "and help yourself to a drink.",
+      "stress": "and HELP your-SELF to a DRINK",
+      "head": "HELP",
+      "pickup": 1,
+      "syl": 7,
+      "ko": "마실 거 편하게 갖다 마셔",
+      "ja": "飲み物は好きに取ってね"
+     }
+    ],
+    "who": {
+     "ko": "니나(샘의 친구)",
+     "ja": "ニナ（サムの友だち）"
+    }
+   },
+   "me": {
+    "text": "Thanks for having me. I brought dessert, as promised.",
+    "ko": "초대해 줘서 고마워. 약속한 디저트 가져왔어.",
+    "ja": "呼んでくれてありがとう。約束どおりデザート持ってきたよ。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Thanks for having me.",
+      "stress": "THANKS for HAV-ing me",
+      "head": "THANKS",
+      "pickup": 0,
+      "syl": 5,
+      "ko": "초대해 줘서 고마워",
+      "ja": "呼んでくれてありがとう"
+     },
+     {
+      "t": "I brought dessert,",
+      "stress": "I BROUGHT des-SERT",
+      "head": "BROUGHT",
+      "pickup": 1,
+      "syl": 4,
+      "ko": "디저트 가져왔어",
+      "ja": "デザート持ってきたよ"
+     },
+     {
+      "t": "as promised.",
+      "stress": "as PROM-ised",
+      "head": "PROM",
+      "pickup": 1,
+      "syl": 3,
+      "ko": "약속한 대로",
+      "ja": "約束どおり"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-17-03-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "made",
+     "opts": [
+      "made",
+      "came",
+      "arrived"
+     ],
+     "opts_ko": [
+      "made",
+      "came",
+      "had"
+     ],
+     "opts_ja": [
+      "made",
+      "arrived",
+      "had"
+     ],
+     "note": {
+      "ko": "You made it! → /jə meɪdɪt/: made 의 d 가 it 에 붙어 /meɪdɪt/. 앞 날의 make it(올 수 있다)이 과거로 — 「(결국) 왔구나!」 하고 반기는 말.\n한국어 「왔구나」를 옮기면 You came it 이 나와요 — came 은 it 을 받지 않아요. 반가운 도착은 You made it!",
+      "ja": "You made it! → /jə meɪdɪt/：madeのdがitにつき/meɪdɪt/。前日のmake it（来られる）の過去形 — 「来てくれたんだ！」と迎える一言。\n日本語の「着いた」からarrived itにしがち — arriveはitを取りません。歓迎の一言はYou made it!"
+     },
+     "same_line": [
+      "adv-17-03-s2"
+     ]
+    },
+    {
+     "id": "adv-17-03-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "help",
+     "opts": [
+      "help",
+      "eat",
+      "enjoy"
+     ],
+     "opts_ko": [
+      "help",
+      "eat",
+      "take"
+     ],
+     "opts_ja": [
+      "help",
+      "enjoy",
+      "take"
+     ],
+     "note": {
+      "ko": "help yourself to a drink → /hɛlp jɚsɛlf tə ə drɪŋk/: your- 는 /jɚ/ 로 작고 SELF 가 세요. 「(음식 등을) 마음대로 갖다 드세요」.\n한국어 「편하게 먹어」를 옮기면 eat yourself 가 나와요 — eat yourself 는 「자기를 먹다」가 돼요. 손님에게 권할 땐 help yourself (to ...).",
+      "ja": "help yourself to a drink → /hɛlp jɚsɛlf tə ə drɪŋk/：your-は/jɚ/と小さく、SELFが強い。「（食べ物などを）ご自由にどうぞ」。\n日本語の「楽しんでね」からenjoy yourself toにしがち — enjoy yourselfはtoと組みません。どうぞ取って、はhelp yourself (to ...)。"
+     },
+     "same_line": [
+      "adv-17-03-s1"
+     ]
+    },
+    {
+     "id": "adv-17-03-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "brought",
+     "opts": [
+      "brought",
+      "took",
+      "carried"
+     ],
+     "opts_ko": [
+      "brought",
+      "took",
+      "carried"
+     ],
+     "opts_ja": [
+      "brought",
+      "carried",
+      "took"
+     ],
+     "note": {
+      "ko": "I brought dessert → /aɪ brɔt dɪzɝt/: brought 의 t 는 d 앞에서 거의 안 터져요. bring = 「(말하는 사람 쪽으로) 가져오다」.\n한국어 「가져가다」에서 took 을 넣기 쉬워요 — 상대 집에 도착해서는 상대 쪽으로 온 것이라 brought 예요. took 은 「(다른 곳으로) 가져갔다」.",
+      "ja": "I brought dessert → /aɪ brɔt dɪzɝt/：broughtのtはdの前でほとんど破裂しません。bring＝「（相手・話し手の所へ）持って来る」。\n日本語の「運んできた」からcarriedにしがち — carryは「運ぶ（重さ・移動）」が中心。手みやげを持って来たのはbrought。"
+     },
+     "same_line": [
+      "adv-17-03-s4"
+     ]
+    },
+    {
+     "id": "adv-17-03-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "as",
+     "opts": [
+      "as",
+      "by",
+      "for"
+     ],
+     "opts_ko": [
+      "as",
+      "by",
+      "for"
+     ],
+     "opts_ja": [
+      "as",
+      "by",
+      "with"
+     ],
+     "note": {
+      "ko": "as promised → /əz prɑmɪst/: as 는 /əz/ 로 작고 PROM 이 세요. -ised 는 /ɪst/ 로 끝나요. 「약속한 대로」.\n한국어 「약속에 따라」를 옮기면 by promised 가 나와요 — 「~대로」는 as 한 낱말이에요(as planned · as usual 도 같은 꼴).",
+      "ja": "as promised → /əz prɑmɪst/：asは/əz/と小さく、PROMが強い。-isedは/ɪst/で終わります。「約束どおり」。\n日本語の「約束とともに」からwith promisedにしがち — 「〜どおり」はas一語です（as planned・as usualも同じ形）。"
+     },
+     "same_line": [
+      "adv-17-03-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-17-04",
+   "day": 2,
+   "pa": {
+    "text": "Leaving already? Well, don't be a stranger, okay?",
+    "ko": "벌써 가? 그럼 자주 놀러 와, 알았지?",
+    "ja": "もう帰るの？ じゃあ、またちょくちょく顔を出してね。",
+    "syl": 13,
+    "chunks": [
+     {
+      "t": "Leaving already?",
+      "stress": "LEAV-ing al-READ-y",
+      "head": "LEAV",
+      "pickup": 0,
+      "syl": 5,
+      "ko": "벌써 가?",
+      "ja": "もう帰るの？"
+     },
+     {
+      "t": "Well, don't be a stranger, okay?",
+      "stress": "well DON'T be a STRAN-ger o-KAY",
+      "head": "DON'T",
+      "pickup": 1,
+      "syl": 8,
+      "ko": "그럼 자주 놀러 와, 알았지?",
+      "ja": "じゃあ、またちょくちょく顔を出してね"
+     }
+    ],
+    "who": {
+     "ko": "니나(샘의 친구)",
+     "ja": "ニナ（サムの友だち）"
+    }
+   },
+   "me": {
+    "text": "I won't. Next time, dinner's on me, and I won't take no for an answer.",
+    "ko": "그럴게. 다음엔 저녁 내가 살게. 싫다고 해도 소용없어.",
+    "ja": "うん。次はわたしがごちそうするね。断ってもだめだよ。",
+    "syl": 17,
+    "chunks": [
+     {
+      "t": "I won't.",
+      "stress": "I WON'T",
+      "head": "WON'T",
+      "pickup": 1,
+      "syl": 2,
+      "ko": "그럴게",
+      "ja": "うん"
+     },
+     {
+      "t": "Next time, dinner's on me,",
+      "stress": "NEXT TIME DIN-ner's ON ME",
+      "head": "NEXT",
+      "pickup": 0,
+      "syl": 6,
+      "ko": "다음엔 저녁 내가 살게",
+      "ja": "次はわたしがごちそうするね"
+     },
+     {
+      "t": "and I won't take no for an answer.",
+      "stress": "and I WON'T TAKE NO for an AN-swer",
+      "head": "WON'T",
+      "pickup": 2,
+      "syl": 9,
+      "ko": "싫다고 해도 소용없어",
+      "ja": "断ってもだめだよ"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-17-04-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "stranger",
+     "opts": [
+      "stranger",
+      "guest",
+      "visitor"
+     ],
+     "opts_ko": [
+      "stranger",
+      "guest",
+      "visitor"
+     ],
+     "opts_ja": [
+      "stranger",
+      "guest",
+      "foreigner"
+     ],
+     "note": {
+      "ko": "don't be a stranger → /doʊn bi ə streɪnʤɚ/: don't 의 t 는 b 앞에서 빠지고, be a 는 /biə/ 로 이어져요. 「(앞으로도) 자주 연락하고 들러」 — 헤어질 때 하는 고정 표현.\n한국어 「손님처럼 굴지 마」에서 guest 를 넣기 쉬워요 — 헤어질 때의 고정 표현은 stranger 예요.",
+      "ja": "don't be a stranger → /doʊn bi ə streɪnʤɚ/：don'tのtはbの前で落ち、be aは/biə/とつながります。「（これからも）ちょくちょく連絡してね」— 別れ際の決まり文句。\n日本語の「お客さん扱いしないで」からguestにしがち — 別れ際の決まり文句はstrangerです。"
+     },
+     "same_line": []
+    },
+    {
+     "id": "adv-17-04-s2",
+     "side": "me",
+     "kind": "C",
+     "at": "on me",
+     "opts": [
+      "on me",
+      "by me",
+      "to me"
+     ],
+     "opts_ko": [
+      "on me",
+      "by me",
+      "from me"
+     ],
+     "opts_ja": [
+      "on me",
+      "to me",
+      "from me"
+     ],
+     "note": {
+      "ko": "dinner's on me → /dɪnɚz ɑn mi/: dinner's 의 z 가 on 에 붙고 ON 과 ME 가 둘 다 세요. 「(밥값은) 내가 낼게」.\n한국어 「내가 살게」를 옮기면 by me 가 나와요 — 값을 내 쪽에 「얹는」 느낌이라 on me 예요(It's on me · Drinks are on me).",
+      "ja": "dinner's on me → /dɪnɚz ɑn mi/：dinner'sのzがonにつき、ONとMEがどちらも強い。「（食事代は）わたし持ちね」。\n日本語の「わたしに（任せて）」からto meにしがち — お代を自分に「のせる」感覚でon meです（It's on me・Drinks are on me）。"
+     },
+     "same_line": [
+      "adv-17-04-s3"
+     ]
+    },
+    {
+     "id": "adv-17-04-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "no",
+     "opts": [
+      "no",
+      "it",
+      "refusal"
+     ],
+     "opts_ko": [
+      "no",
+      "it",
+      "refusal"
+     ],
+     "opts_ja": [
+      "no",
+      "refusal",
+      "nothing"
+     ],
+     "note": {
+      "ko": "I won't take no for an answer → /aɪ woʊn teɪk noʊ fɚrən ænsɚ/: won't 의 t 는 t 앞에서 하나로 합쳐지고, for an 은 /fɚrən/ 으로 붙어요. 「싫다는 말은 안 받을 거야(꼭 그렇게 할 거야)」.\n한국어 「거절」을 낱말로 옮기면 refusal 이 나와요 — 고정 표현이라 맨 no 가 들어가요.",
+      "ja": "I won't take no for an answer → /aɪ woʊn teɪk noʊ fɚrən ænsɚ/：won'tのtは後ろのtと一つになり、for anは/fɚrən/とつながります。「断りは受けつけない（絶対そうするから）」。\n日本語の「お断り」を名詞でrefusalにしがち — 決まった表現なので、ただのnoが入ります。"
+     },
+     "same_line": [
+      "adv-17-04-s2"
+     ]
+    }
+   ]
+  }
+ ]
+}

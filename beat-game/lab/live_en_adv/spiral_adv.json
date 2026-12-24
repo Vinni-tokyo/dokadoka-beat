@@ -1,0 +1,827 @@
+{
+ "v": "2026-12-24",
+ "_doc": "나선(같은 권 앞 단원 꼴이 새 문장에 다시 나옴 · 설계 12-25 §4-5). 단원마다 items: form = 꼴 · from_* = 앞 단원에서 처음 나온 곳(from_at 은 그 줄 글의 부분 글) · to_pair/to_side/at = 이 단원에서 다시 나온 곳(at 은 그 줄 글의 부분 글) · spot = 그 자리가 표적 문제면 자리 id(없으면 글 속에만) · rel: same(같은 꼴) · variant(활용 · 주어만 다름) · family(같은 소리 꼴의 다른 낱말) · shift(같은 꼴 · 뜻 바뀜) · swap(같은 뜻 · 다른 짝으로 바꿔 씀). 단원 자료 spots[].spiral_of(빌더가 넣은 것)는 모두 여기 들어 있음(check_extra.py 확인). 권 사이는 세지 않음(cross 칸에 덤으로만).",
+ "units": {
+  "adv_u12": {
+   "items": [
+    {
+     "form": "supposed to",
+     "from_unit": "adv_u01",
+     "from_pair": "adv-01-02",
+     "from_side": "pa",
+     "from_at": "supposed to",
+     "to_pair": "adv-12-03",
+     "to_side": "pa",
+     "at": "supposed to",
+     "spot": "adv-12-03-s2",
+     "rel": "variant",
+     "note_ko": "1-1 「weren't you supposed to」 → 집주인이 주어"
+    }
+   ],
+   "missing": [
+    "end up(1-2 글에 없음)"
+   ]
+  },
+  "adv_u13": {
+   "items": [
+    {
+     "form": "in no rush",
+     "from_unit": "adv_u01",
+     "from_pair": "adv-01-04",
+     "from_side": "me",
+     "from_at": "in no rush",
+     "to_pair": "adv-13-03",
+     "to_side": "me",
+     "at": "in no rush",
+     "spot": "adv-13-03-s3",
+     "rel": "same",
+     "note_ko": "같은 말을 집 고르기에서"
+    },
+    {
+     "form": "come with",
+     "from_unit": "adv_u12",
+     "from_pair": "adv-12-02",
+     "from_side": "me",
+     "from_at": "come with",
+     "to_pair": "adv-13-03",
+     "to_side": "pa",
+     "at": "comes with",
+     "spot": "adv-13-03-s2",
+     "rel": "variant",
+     "note_ko": "주차 → 냉장고"
+    },
+    {
+     "form": "looking",
+     "from_unit": "adv_u01",
+     "from_pair": "adv-01-04",
+     "from_side": "pa",
+     "from_at": "looking again",
+     "to_pair": "adv-13-03",
+     "to_side": "me",
+     "at": "keep looking",
+     "spot": null,
+     "rel": "variant",
+     "note_ko": "start looking again → keep looking"
+    },
+    {
+     "form": "honestly",
+     "from_unit": "adv_u01",
+     "from_pair": "adv-01-04",
+     "from_side": "me",
+     "from_at": "Honestly",
+     "to_pair": "adv-13-02",
+     "to_side": "pa",
+     "at": "honestly",
+     "spot": null,
+     "rel": "same",
+     "note_ko": "문장 끝 덧말로"
+    }
+   ]
+  },
+  "adv_u14": {
+   "items": [
+    {
+     "form": "supposed to",
+     "from_unit": "adv_u01",
+     "from_pair": "adv-01-02",
+     "from_side": "pa",
+     "from_at": "supposed to",
+     "to_pair": "adv-14-01",
+     "to_side": "me",
+     "at": "supposed to show up",
+     "spot": null,
+     "rel": "variant",
+     "note_ko": "were + supposed to(불만)"
+    },
+    {
+     "form": "works for",
+     "from_unit": "adv_u12",
+     "from_pair": "adv-12-01",
+     "from_side": "me",
+     "from_at": "works for you",
+     "to_pair": "adv-14-04",
+     "to_side": "me",
+     "at": "works for me",
+     "spot": "adv-14-04-s3",
+     "rel": "variant",
+     "note_ko": "for you → for me"
+    }
+   ],
+   "missing": [
+    "at the last minute(1-4 글에 없음)"
+   ]
+  },
+  "adv_u15": {
+   "items": [
+    {
+     "form": "kind of",
+     "from_unit": "adv_u13",
+     "from_pair": "adv-13-01",
+     "from_side": "pa",
+     "from_at": "kind of",
+     "to_pair": "adv-15-01",
+     "to_side": "me",
+     "at": "kind of",
+     "spot": "adv-15-01-s3",
+     "rel": "same",
+     "note_ko": "혼자 선 대답 「Well, kind of.」"
+    },
+    {
+     "form": "a lot of",
+     "from_unit": "adv_u13",
+     "from_pair": "adv-13-01",
+     "from_side": "me",
+     "from_at": "a lot of",
+     "to_pair": "adv-15-03",
+     "to_side": "pa",
+     "at": "a lot of",
+     "spot": "adv-15-03-s2",
+     "rel": "same",
+     "note_ko": ""
+    },
+    {
+     "form": "let me know",
+     "from_unit": "adv_u13",
+     "from_pair": "adv-13-04",
+     "from_side": "pa",
+     "from_at": "let me know",
+     "to_pair": "adv-15-04",
+     "to_side": "me",
+     "at": "Let me know",
+     "spot": "adv-15-04-s3",
+     "rel": "same",
+     "note_ko": "상대 줄 → 내 줄"
+    },
+    {
+     "form": "Do you want to",
+     "from_unit": "adv_u13",
+     "from_pair": "adv-13-04",
+     "from_side": "pa",
+     "from_at": "Do you want to",
+     "to_pair": "adv-15-04",
+     "to_side": "pa",
+     "at": "Do you want to",
+     "spot": "adv-15-04-s1",
+     "rel": "same",
+     "note_ko": ""
+    },
+    {
+     "form": "works for",
+     "from_unit": "adv_u12",
+     "from_pair": "adv-12-01",
+     "from_side": "me",
+     "from_at": "works for you",
+     "to_pair": "adv-15-04",
+     "to_side": "me",
+     "at": "what works for you",
+     "spot": "adv-15-04-s4",
+     "rel": "variant",
+     "note_ko": "if that works → what works"
+    },
+    {
+     "form": "deal with",
+     "from_unit": "adv_u14",
+     "from_pair": "adv-14-03",
+     "from_side": "pa",
+     "from_at": "deal with it",
+     "to_pair": "adv-15-02",
+     "to_side": "me",
+     "at": "deal with",
+     "spot": null,
+     "rel": "variant",
+     "note_ko": "처리하다 → 견디다"
+    }
+   ]
+  },
+  "adv_u16": {
+   "items": [
+    {
+     "form": "I was wondering if",
+     "from_unit": "adv_u15",
+     "from_pair": "adv-15-01",
+     "from_side": "me",
+     "from_at": "I was wondering if",
+     "to_pair": "adv-16-02",
+     "to_side": "me",
+     "at": "I was wondering if",
+     "spot": "adv-16-02-s4",
+     "rel": "same",
+     "note_ko": "이웃 부탁 → 병원 전화"
+    },
+    {
+     "form": "Can you",
+     "from_unit": "adv_u14",
+     "from_pair": "adv-14-02",
+     "from_side": "me",
+     "from_at": "Can you",
+     "to_pair": "adv-16-02",
+     "to_side": "pa",
+     "at": "Can you",
+     "spot": "adv-16-02-s1",
+     "rel": "same",
+     "note_ko": "약한 can"
+    },
+    {
+     "form": "works",
+     "from_unit": "adv_u12",
+     "from_pair": "adv-12-01",
+     "from_side": "me",
+     "from_at": "works for you",
+     "to_pair": "adv-16-03",
+     "to_side": "pa",
+     "at": "works better",
+     "spot": null,
+     "rel": "variant",
+     "note_ko": "works for you → works better"
+    }
+   ],
+   "missing": [
+    "set up(1-6 글에 없음)"
+   ]
+  },
+  "adv_u17": {
+   "items": [
+    {
+     "form": "no big deal",
+     "from_unit": "adv_u15",
+     "from_pair": "adv-15-03",
+     "from_side": "me",
+     "from_at": "No big deal",
+     "to_pair": "adv-17-02",
+     "to_side": "pa",
+     "at": "No big deal",
+     "spot": "adv-17-02-s1",
+     "rel": "same",
+     "note_ko": "내 줄 → 상대 줄"
+    },
+    {
+     "form": "works",
+     "from_unit": "adv_u12",
+     "from_pair": "adv-12-01",
+     "from_side": "me",
+     "from_at": "works for you",
+     "to_pair": "adv-17-02",
+     "to_side": "me",
+     "at": "Sunday works",
+     "spot": "adv-17-02-s3",
+     "rel": "variant",
+     "note_ko": "요일이 주어"
+    },
+    {
+     "form": "make up for",
+     "from_unit": "adv_u14",
+     "from_pair": "adv-14-02",
+     "from_side": "pa",
+     "from_at": "make up for",
+     "to_pair": "adv-17-02",
+     "to_side": "me",
+     "at": "make up for",
+     "spot": "adv-17-02-s4",
+     "rel": "same",
+     "note_ko": "업체가 → 내가"
+    },
+    {
+     "form": "I'd love to",
+     "from_unit": "adv_u12",
+     "from_pair": "adv-12-01",
+     "from_side": "me",
+     "from_at": "I'd love to",
+     "to_pair": "adv-17-01",
+     "to_side": "me",
+     "at": "I'd love to",
+     "spot": null,
+     "rel": "same",
+     "note_ko": "'d 가 거의 안 들림(받아쓰기 ✗ · 글 속만)"
+    },
+    {
+     "form": "Can you",
+     "from_unit": "adv_u16",
+     "from_pair": "adv-16-02",
+     "from_side": "pa",
+     "from_at": "Can you",
+     "to_pair": "adv-17-01",
+     "to_side": "pa",
+     "at": "Can you",
+     "spot": null,
+     "rel": "same",
+     "note_ko": ""
+    }
+   ]
+  },
+  "adv_u18": {
+   "items": [
+    {
+     "form": "ended up",
+     "from_unit": "adv_u01",
+     "from_pair": "adv-01-01",
+     "from_side": "me",
+     "from_at": "ended up",
+     "to_pair": "adv-18-02",
+     "to_side": "me",
+     "at": "ended up",
+     "spot": "adv-18-02-s3",
+     "rel": "same",
+     "note_ko": "권 처음과 끝"
+    },
+    {
+     "form": "of them",
+     "from_unit": "adv_u01",
+     "from_pair": "adv-01-03",
+     "from_side": "me",
+     "from_at": "of them",
+     "to_pair": "adv-18-02",
+     "to_side": "me",
+     "at": "half of them",
+     "spot": "adv-18-02-s4",
+     "rel": "same",
+     "note_ko": ""
+    },
+    {
+     "form": "made it",
+     "from_unit": "adv_u17",
+     "from_pair": "adv-17-03",
+     "from_side": "pa",
+     "from_at": "You made it",
+     "to_pair": "adv-18-03",
+     "to_side": "pa",
+     "at": "I made it",
+     "spot": "adv-18-03-s1",
+     "rel": "variant",
+     "note_ko": "손님이 주어"
+    },
+    {
+     "form": "There's",
+     "from_unit": "adv_u13",
+     "from_pair": "adv-13-03",
+     "from_side": "pa",
+     "from_at": "There's a",
+     "to_pair": "adv-18-03",
+     "to_side": "me",
+     "at": "There's food",
+     "spot": "adv-18-03-s3",
+     "rel": "variant",
+     "note_ko": "There's + 명사"
+    },
+    {
+     "form": "honestly",
+     "from_unit": "adv_u01",
+     "from_pair": "adv-01-04",
+     "from_side": "me",
+     "from_at": "Honestly",
+     "to_pair": "adv-18-04",
+     "to_side": "me",
+     "at": "Honestly",
+     "spot": null,
+     "rel": "same",
+     "note_ko": ""
+    }
+   ],
+   "missing": [
+    "fall through · sleep on it(1-8 글에 없음)"
+   ]
+  },
+  "adv_u03": {
+   "items": [
+    {
+     "form": "get back to",
+     "from_unit": "adv_u02",
+     "from_pair": "adv-02-02",
+     "from_side": "pa",
+     "from_at": "get back to you",
+     "to_pair": "adv-03-01",
+     "to_side": "me",
+     "at": "get back to you",
+     "spot": "adv-03-01-s4",
+     "rel": "same",
+     "note_ko": "고객이 → 내가"
+    },
+    {
+     "form": "We're",
+     "from_unit": "adv_u02",
+     "from_pair": "adv-02-03",
+     "from_side": "me",
+     "from_at": "We're running",
+     "to_pair": "adv-03-01",
+     "to_side": "pa",
+     "at": "We're on",
+     "spot": null,
+     "rel": "family",
+     "note_ko": "We're(We were 와 가름)"
+    }
+   ],
+   "cross": [],
+   "missing": [
+    "push back ↔ bring forward(뜻 대비 · 꼴 다시 나옴 아님)"
+   ]
+  },
+  "adv_u23": {
+   "items": [
+    {
+     "form": "push … back",
+     "from_unit": "adv_u02",
+     "from_pair": "adv-02-04",
+     "from_side": "pa",
+     "from_at": "push it back",
+     "to_pair": "adv-23-01",
+     "to_side": "pa",
+     "at": "push the launch back",
+     "spot": "adv-23-01-s1",
+     "rel": "variant",
+     "note_ko": "it → the launch"
+    },
+    {
+     "form": "lock in",
+     "from_unit": "adv_u03",
+     "from_pair": "adv-03-02",
+     "from_side": "me",
+     "from_at": "lock in",
+     "to_pair": "adv-23-02",
+     "to_side": "pa",
+     "at": "lock in",
+     "spot": "adv-23-02-s2",
+     "rel": "same",
+     "note_ko": "주문 → 날짜"
+    },
+    {
+     "form": "commit to",
+     "from_unit": "adv_u03",
+     "from_pair": "adv-03-03",
+     "from_side": "me",
+     "from_at": "commit to",
+     "to_pair": "adv-23-02",
+     "to_side": "me",
+     "at": "committed to",
+     "spot": "adv-23-02-s3",
+     "rel": "variant",
+     "note_ko": ""
+    },
+    {
+     "form": "want to",
+     "from_unit": "adv_u02",
+     "from_pair": "adv-02-01",
+     "from_side": "pa",
+     "from_at": "want to",
+     "to_pair": "adv-23-01",
+     "to_side": "pa",
+     "at": "want to",
+     "spot": null,
+     "rel": "same",
+     "note_ko": ""
+    },
+    {
+     "form": "bring … forward → move … up",
+     "from_unit": "adv_u03",
+     "from_pair": "adv-03-03",
+     "from_side": "pa",
+     "from_at": "bring the delivery forward",
+     "to_pair": "adv-23-04",
+     "to_side": "me",
+     "at": "move the beta up",
+     "spot": "adv-23-04-s3",
+     "rel": "swap",
+     "note_ko": "영국 말 → 미국 말(같은 뜻)"
+    }
+   ]
+  },
+  "adv_u24": {
+   "items": [
+    {
+     "form": "Do you think",
+     "from_unit": "adv_u02",
+     "from_pair": "adv-02-04",
+     "from_side": "pa",
+     "from_at": "Do you think",
+     "to_pair": "adv-24-04",
+     "to_side": "pa",
+     "at": "Do you think",
+     "spot": "adv-24-04-s1",
+     "rel": "same",
+     "note_ko": ""
+    },
+    {
+     "form": "get back to you",
+     "from_unit": "adv_u03",
+     "from_pair": "adv-03-01",
+     "from_side": "me",
+     "from_at": "get back to you",
+     "to_pair": "adv-24-04",
+     "to_side": "me",
+     "at": "get back to you",
+     "spot": "adv-24-04-s3",
+     "rel": "same",
+     "note_ko": "짝말 → 연음 자리"
+    },
+    {
+     "form": "Let me",
+     "from_unit": "adv_u03",
+     "from_pair": "adv-03-01",
+     "from_side": "me",
+     "from_at": "Let me",
+     "to_pair": "adv-24-02",
+     "to_side": "me",
+     "at": "Let me know",
+     "spot": "adv-24-02-s3",
+     "rel": "same",
+     "note_ko": ""
+    },
+    {
+     "form": "kind of",
+     "from_unit": "adv_u23",
+     "from_pair": "adv-23-04",
+     "from_side": "pa",
+     "from_at": "kind of",
+     "to_pair": "adv-24-01",
+     "to_side": "me",
+     "at": "kind of",
+     "spot": "adv-24-01-s4",
+     "rel": "same",
+     "note_ko": ""
+    }
+   ],
+   "missing": [
+    "buy some time(2-4 글에 없음)"
+   ]
+  },
+  "adv_u25": {
+   "items": [
+    {
+     "form": "keep us posted",
+     "from_unit": "adv_u03",
+     "from_pair": "adv-03-04",
+     "from_side": "pa",
+     "from_at": "keep us posted",
+     "to_pair": "adv-25-04",
+     "to_side": "pa",
+     "at": "keep us posted",
+     "spot": "adv-25-04-s1",
+     "rel": "same",
+     "note_ko": "거래처 → 고객사"
+    },
+    {
+     "form": "in the loop → loop in",
+     "from_unit": "adv_u03",
+     "from_pair": "adv-03-04",
+     "from_side": "me",
+     "from_at": "in the loop",
+     "to_pair": "adv-25-04",
+     "to_side": "pa",
+     "at": "loop in",
+     "spot": "adv-25-04-s2",
+     "rel": "variant",
+     "note_ko": "명사 → 동사"
+    },
+    {
+     "form": "Will do",
+     "from_unit": "adv_u03",
+     "from_pair": "adv-03-04",
+     "from_side": "me",
+     "from_at": "Will do",
+     "to_pair": "adv-25-04",
+     "to_side": "me",
+     "at": "Will do",
+     "spot": null,
+     "rel": "same",
+     "note_ko": ""
+    }
+   ],
+   "cross": [
+    "on us(1권 1-4 「That's on us」 → adv-25-03 me)"
+   ],
+   "missing": [
+    "circle back(2-4 글에 없어 2-5 가 처음)"
+   ]
+  },
+  "adv_u26": {
+   "items": [
+    {
+     "form": "run it by",
+     "from_unit": "adv_u03",
+     "from_pair": "adv-03-01",
+     "from_side": "me",
+     "from_at": "run it by",
+     "to_pair": "adv-26-03",
+     "to_side": "pa",
+     "at": "run it by",
+     "spot": "adv-26-03-s1",
+     "rel": "same",
+     "note_ko": "짝말 → 연음 자리"
+    },
+    {
+     "form": "cut corners",
+     "from_unit": "adv_u23",
+     "from_pair": "adv-23-01",
+     "from_side": "me",
+     "from_at": "cutting corners",
+     "to_pair": "adv-26-04",
+     "to_side": "pa",
+     "at": "cut corners",
+     "spot": null,
+     "rel": "variant",
+     "note_ko": ""
+    },
+    {
+     "form": "kind of",
+     "from_unit": "adv_u24",
+     "from_pair": "adv-24-01",
+     "from_side": "me",
+     "from_at": "kind of",
+     "to_pair": "adv-26-01",
+     "to_side": "me",
+     "at": "kind of",
+     "spot": "adv-26-01-s5",
+     "rel": "same",
+     "note_ko": ""
+    },
+    {
+     "form": "Let me know",
+     "from_unit": "adv_u24",
+     "from_pair": "adv-24-02",
+     "from_side": "me",
+     "from_at": "Let me know",
+     "to_pair": "adv-26-04",
+     "to_side": "me",
+     "at": "Let me know",
+     "spot": "adv-26-04-s2",
+     "rel": "same",
+     "note_ko": ""
+    },
+    {
+     "form": "want to",
+     "from_unit": "adv_u02",
+     "from_pair": "adv-02-01",
+     "from_side": "pa",
+     "from_at": "want to",
+     "to_pair": "adv-26-02",
+     "to_side": "me",
+     "at": "might want to",
+     "spot": "adv-26-02-s3",
+     "rel": "family",
+     "note_ko": "want to → might want to(권고)"
+    },
+    {
+     "form": "Fair enough",
+     "from_unit": "adv_u03",
+     "from_pair": "adv-03-04",
+     "from_side": "pa",
+     "from_at": "Fair enough",
+     "to_pair": "adv-26-04",
+     "to_side": "me",
+     "at": "Fair enough",
+     "spot": null,
+     "rel": "same",
+     "note_ko": ""
+    }
+   ],
+   "cross": [
+    "I was wondering if(1권 1-5 → adv-26-01-s1)"
+   ],
+   "missing": [
+    "flag(2-6 글에 없음)"
+   ]
+  },
+  "adv_u27": {
+   "items": [
+    {
+     "form": "way over",
+     "from_unit": "adv_u02",
+     "from_pair": "adv-02-03",
+     "from_side": "pa",
+     "from_at": "way over",
+     "to_pair": "adv-27-02",
+     "to_side": "pa",
+     "at": "way over",
+     "spot": "adv-27-02-s1",
+     "rel": "same",
+     "note_ko": "회의 시간 → 예산"
+    },
+    {
+     "form": "scale back",
+     "from_unit": "adv_u23",
+     "from_pair": "adv-23-02",
+     "from_side": "pa",
+     "from_at": "scale back",
+     "to_pair": "adv-27-02",
+     "to_side": "pa",
+     "at": "scale back",
+     "spot": "adv-27-02-s2",
+     "rel": "same",
+     "note_ko": ""
+    },
+    {
+     "form": "get back to",
+     "from_unit": "adv_u03",
+     "from_pair": "adv-03-01",
+     "from_side": "me",
+     "from_at": "get back to you",
+     "to_pair": "adv-27-04",
+     "to_side": "pa",
+     "at": "get back to us",
+     "spot": "adv-27-04-s1",
+     "rel": "variant",
+     "note_ko": "you → us"
+    },
+    {
+     "form": "Will do",
+     "from_unit": "adv_u03",
+     "from_pair": "adv-03-04",
+     "from_side": "me",
+     "from_at": "Will do",
+     "to_pair": "adv-27-04",
+     "to_side": "me",
+     "at": "Will do",
+     "spot": null,
+     "rel": "same",
+     "note_ko": ""
+    },
+    {
+     "form": "Let me",
+     "from_unit": "adv_u03",
+     "from_pair": "adv-03-01",
+     "from_side": "me",
+     "from_at": "Let me",
+     "to_pair": "adv-27-02",
+     "to_side": "me",
+     "at": "Let me walk",
+     "spot": null,
+     "rel": "same",
+     "note_ko": ""
+    },
+    {
+     "form": "Can you",
+     "from_unit": "adv_u24",
+     "from_pair": "adv-24-01",
+     "from_side": "pa",
+     "from_at": "Can you",
+     "to_pair": "adv-27-01",
+     "to_side": "pa",
+     "at": "Can you",
+     "spot": null,
+     "rel": "same",
+     "note_ko": "약한 can"
+    }
+   ],
+   "missing": [
+    "get to the bottom of(2-7 글에 없음)"
+   ]
+  },
+  "adv_u28": {
+   "items": [
+    {
+     "form": "buy … time",
+     "from_unit": "adv_u23",
+     "from_pair": "adv-23-01",
+     "from_side": "me",
+     "from_at": "buy some time",
+     "to_pair": "adv-28-03",
+     "to_side": "me",
+     "at": "bought ourselves more time",
+     "spot": "adv-28-03-s5",
+     "rel": "variant",
+     "note_ko": "some → ourselves more"
+    },
+    {
+     "form": "push back",
+     "from_unit": "adv_u23",
+     "from_pair": "adv-23-01",
+     "from_side": "pa",
+     "from_at": "push the launch back",
+     "to_pair": "adv-28-02",
+     "to_side": "pa",
+     "at": "pushed back",
+     "spot": null,
+     "rel": "shift",
+     "note_ko": "미루다 → 반대 의견을 내다"
+    },
+    {
+     "form": "honestly",
+     "from_unit": "adv_u02",
+     "from_pair": "adv-02-03",
+     "from_side": "pa",
+     "from_at": "honestly",
+     "to_pair": "adv-28-01",
+     "to_side": "me",
+     "at": "Honestly",
+     "spot": null,
+     "rel": "same",
+     "note_ko": ""
+    },
+    {
+     "form": "could've → should've",
+     "from_unit": "adv_u02",
+     "from_pair": "adv-02-03",
+     "from_side": "pa",
+     "from_at": "Could've",
+     "to_pair": "adv-28-03",
+     "to_side": "me",
+     "at": "should've",
+     "spot": "adv-28-03-s4",
+     "rel": "family",
+     "note_ko": "조동사 + 've(받아쓰기 ✗: could've 와 안 갈림)"
+    }
+   ],
+   "missing": [
+    "lock in · bring forward · drop the ball(2-8 글에 없음)"
+   ]
+  }
+ }
+}

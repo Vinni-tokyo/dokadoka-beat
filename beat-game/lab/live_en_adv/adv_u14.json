@@ -1,0 +1,699 @@
+{
+ "v": "2026-12-23",
+ "lang": "en",
+ "level": "adv",
+ "learners": [
+  "ko",
+  "ja"
+ ],
+ "key": "adv_u14",
+ "target": "C",
+ "title": {
+  "ko": "이삿날 문제",
+  "ja": "引っ越し当日のトラブル"
+ },
+ "scene": {
+  "ko": "드디어 이삿날. 그런데 아침 여덟 시에 온다던 이삿짐 업체가 늦는다고 케빈이 전화했어요. 나는 정오까지 집을 비워야 해요. 화는 나지만, 단호하고 공손하게 해결을 요구해요.",
+  "ja": "いよいよ引っ越しの日。ところが朝8時に来るはずの引っ越し業者が遅れると、ケビンから電話です。わたしは正午までに部屋を空けなければなりません。腹は立つけれど、きっぱり、でも丁寧に対応を求めます。"
+ },
+ "who": {
+  "pa": {
+   "ko": "케빈(이삿짐 업체)",
+   "ja": "ケビン（引っ越し業者）"
+  },
+  "me": {
+   "ko": "나",
+   "ja": "わたし"
+  }
+ },
+ "day_spots": {
+  "1": 7,
+  "2": 7
+ },
+ "day_order": {
+  "1": [
+   "adv-14-01-s2",
+   "adv-14-02-s1",
+   "adv-14-02-s3",
+   "adv-14-01-s1",
+   "adv-14-01-s3",
+   "adv-14-02-s2",
+   "adv-14-02-s4"
+  ],
+  "2": [
+   "adv-14-03-s2",
+   "adv-14-04-s1",
+   "adv-14-04-s3",
+   "adv-14-03-s1",
+   "adv-14-03-s3",
+   "adv-14-04-s2",
+   "adv-14-04-s4"
+  ]
+ },
+ "rules": {
+  "order": "같은 문장(same_line) 자리는 연달아 내지 않음 · day_order 는 간격 ≥ 2 로 짠 추천 순서",
+  "screen": "빈칸 문제에서 같은 문장의 다른 자리는 글로 보이지 않게(…) · F 맥락(상대 말)은 소리로만 · 글은 답한 뒤에"
+ },
+ "pairs": [
+  {
+   "key": "adv-14-01",
+   "day": 1,
+   "pa": {
+    "text": "Hi, it's Kevin from Swift. I'm afraid our crew is running behind.",
+    "ko": "안녕하세요, 스위프트의 케빈입니다. 죄송하지만 저희 팀이 좀 늦어지고 있어요.",
+    "ja": "もしもし、スウィフトのケビンです。申し訳ないのですが、うちの作業班が遅れていまして。",
+    "syl": 16,
+    "chunks": [
+     {
+      "t": "Hi, it's Kevin from Swift.",
+      "stress": "HI it's KEV-in from SWIFT",
+      "head": "HI",
+      "pickup": 0,
+      "syl": 6,
+      "ko": "안녕하세요, 스위프트의 케빈입니다",
+      "ja": "スウィフトのケビンです"
+     },
+     {
+      "t": "I'm afraid our crew is running behind.",
+      "stress": "I'm a-FRAID our CREW is RUN-ning be-HIND",
+      "head": "FRAID",
+      "pickup": 2,
+      "syl": 10,
+      "ko": "죄송하지만 저희 팀이 늦어지고 있어요",
+      "ja": "申し訳ないのですが、作業班が遅れています"
+     }
+    ],
+    "who": {
+     "ko": "케빈(이삿짐 업체)",
+     "ja": "ケビン（引っ越し業者）"
+    }
+   },
+   "me": {
+    "text": "Running behind? They were supposed to show up at eight on the dot.",
+    "ko": "늦어진다고요? 여덟 시 정각에 오기로 했잖아요.",
+    "ja": "遅れてる？ 8時ちょうどに来ることになってましたよね。",
+    "syl": 16,
+    "chunks": [
+     {
+      "t": "Running behind?",
+      "stress": "RUN-ning be-HIND",
+      "head": "RUN",
+      "pickup": 0,
+      "syl": 4,
+      "ko": "늦어진다고요?",
+      "ja": "遅れてる？"
+     },
+     {
+      "t": "They were supposed to show up",
+      "stress": "they were sup-POSED to SHOW UP",
+      "head": "POSED",
+      "pickup": 3,
+      "syl": 7,
+      "ko": "오기로 했잖아요",
+      "ja": "来ることになってましたよね"
+     },
+     {
+      "t": "at eight on the dot.",
+      "stress": "at EIGHT on the DOT",
+      "head": "EIGHT",
+      "pickup": 1,
+      "syl": 5,
+      "ko": "여덟 시 정각에",
+      "ja": "8時ちょうどに"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-14-01-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "running",
+     "opts": [
+      "running",
+      "going",
+      "delaying"
+     ],
+     "opts_ko": [
+      "running",
+      "going",
+      "being"
+     ],
+     "opts_ja": [
+      "running",
+      "delaying",
+      "going"
+     ],
+     "note": {
+      "ko": "running behind → /rʌnɪŋ bɪhaɪnd/: -ing 의 ŋ 이 be- 에 붙고 HIND 가 세요. 「(일정보다) 늦어지고 있다」.\n한국어 「늦게 가고 있다」에서 going behind 를 넣기 쉬워요 — go behind 는 「뒤로 돌아가다 · 몰래 하다」예요. 일정이 밀리는 건 run behind(또는 run late).",
+      "ja": "running behind → /rʌnɪŋ bɪhaɪnd/：-ingのŋがbe-につき、HINDが強い。「（予定より）遅れている」。\n日本語の「遅延している」からdelaying behindにしがち — delayは「遅らせる」で、behindとは組みません。予定が押しているのはrun behind（run lateとも）。"
+     },
+     "same_line": []
+    },
+    {
+     "id": "adv-14-01-s2",
+     "side": "me",
+     "kind": "C",
+     "at": "show",
+     "opts": [
+      "show",
+      "appear",
+      "arrive"
+     ],
+     "opts_ko": [
+      "show",
+      "appear",
+      "reach"
+     ],
+     "opts_ja": [
+      "show",
+      "arrive",
+      "reach"
+     ],
+     "note": {
+      "ko": "show up → /ʃoʊʌp/: show 끝 /oʊ/ 가 up 에 바로 이어져 한 낱말처럼 들려요. 「(약속한 곳에) 나타나다 · 오다」.\n한국어 「나타나다」를 옮기면 appear 가 나와요 — appear 는 up 과 짝이 안 되고 「(모습이) 보이다」예요. 사람이 약속대로 오는 건 show up.",
+      "ja": "show up → /ʃoʊʌp/：showの/oʊ/がupにそのままつながり一語のよう。「（約束の場所に）現れる・来る」。\n日本語の「到着する」からarriveを入れがち — arrive upとは言いません。約束どおり来るのはshow up。"
+     },
+     "same_line": [
+      "adv-14-01-s3"
+     ]
+    },
+    {
+     "id": "adv-14-01-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "dot",
+     "opts": [
+      "dot",
+      "point",
+      "time"
+     ],
+     "note": {
+      "ko": "on the dot → /ɑnðə dɑt/: on the 는 /ɑnðə/ 로 붙고 DOT 만 세요. 「정각에」 — 시각 뒤에 붙여요.\n한국어 「정각」의 「각(점)」에서 point 를 넣기 쉬워요 — on the point 는 안 써요. 정각은 on the dot(또는 sharp).",
+      "ja": "on the dot → /ɑnðə dɑt/：on theは/ɑnðə/とくっつき、強いのはDOTだけ。「ちょうどに」— 時刻の後ろに置きます。\n日本語の「ちょうど○時」の「点」の感覚でpointを入れがち — on the pointとは言いません。ちょうどはon the dot（sharpとも）。"
+     },
+     "same_line": [
+      "adv-14-01-s2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-14-02",
+   "day": 1,
+   "pa": {
+    "text": "That's on us, and I'm sorry. We'll make up for it, I promise.",
+    "ko": "저희 잘못이에요, 죄송합니다. 꼭 보상해 드릴게요.",
+    "ja": "こちらの落ち度です、すみません。必ず埋め合わせします。",
+    "syl": 15,
+    "chunks": [
+     {
+      "t": "That's on us, and I'm sorry.",
+      "stress": "that's ON US and I'm SOR-ry",
+      "head": "ON",
+      "pickup": 1,
+      "syl": 7,
+      "ko": "저희 잘못이에요, 죄송합니다",
+      "ja": "こちらの落ち度です、すみません"
+     },
+     {
+      "t": "We'll make up for it, I promise.",
+      "stress": "we'll MAKE UP for it I PROM-ise",
+      "head": "MAKE",
+      "pickup": 1,
+      "syl": 8,
+      "ko": "꼭 보상해 드릴게요",
+      "ja": "必ず埋め合わせします"
+     }
+    ],
+    "who": {
+     "ko": "케빈(이삿짐 업체)",
+     "ja": "ケビン（引っ越し業者）"
+    }
+   },
+   "me": {
+    "text": "Okay, but I've got to be out by noon. Can you still make that work?",
+    "ko": "알겠어요. 근데 저는 정오까지 집을 비워야 해요. 그래도 맞춰 주실 수 있어요?",
+    "ja": "わかりました。でも正午までに出なきゃいけないんです。それでも間に合わせてもらえますか。",
+    "syl": 16,
+    "chunks": [
+     {
+      "t": "Okay, but I've got to be out by noon.",
+      "stress": "o-KAY but I've GOT to be OUT by NOON",
+      "head": "KAY",
+      "pickup": 1,
+      "syl": 10,
+      "ko": "알겠어요. 근데 저는 정오까지 비워야 해요",
+      "ja": "わかりました。でも正午までに出なきゃいけないんです"
+     },
+     {
+      "t": "Can you still make that work?",
+      "stress": "can you STILL MAKE that WORK",
+      "head": "STILL",
+      "pickup": 2,
+      "syl": 6,
+      "ko": "그래도 맞춰 주실 수 있어요?",
+      "ja": "それでも間に合わせてもらえますか"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-14-02-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "on us",
+     "opts": [
+      "on us",
+      "for us",
+      "to us"
+     ],
+     "opts_ko": [
+      "on us",
+      "for us",
+      "by us"
+     ],
+     "opts_ja": [
+      "on us",
+      "to us",
+      "by us"
+     ],
+     "note": {
+      "ko": "That's on us → /ðæts ɑnəs/: on 과 us 가 /ɑnəs/ 로 붙어요. 「(그 일은) 우리 책임이에요」 — 짧게 잘못을 인정하는 말.\n한국어 「우리 탓」에서 for us 를 넣기 쉬워요 — That's for us 는 「우리 몫(우리 것)」이에요. 책임을 지는 건 on us.",
+      "ja": "That's on us → /ðæts ɑnəs/：onとusが/ɑnəs/とくっつきます。「（それは）うちの責任です」— 短く非を認める言い方。\n日本語の「こちらに対して」からto usにしがち — That's to usとは言いません。責任を負うのはon us。"
+     },
+     "same_line": [
+      "adv-14-02-s2"
+     ]
+    },
+    {
+     "id": "adv-14-02-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "up for",
+     "opts": [
+      "up for",
+      "up to",
+      "back for"
+     ],
+     "note": {
+      "ko": "make up for it → /meɪkʌp fɚrɪt/: make 의 k 가 up 에 붙고, for it 은 /fɚrɪt/ 로 작아요. 「(잘못을) 보상하다 · 만회하다」.\n한국어 「~에게 갚다」에서 up to 를 넣기 쉬워요 — 사람에게는 make it up to you, 잘못 자체에는 make up for it 이에요.",
+      "ja": "make up for it → /meɪkʌp fɚrɪt/：makeのkがupにつき、for itは/fɚrɪt/と小さく。「（失敗を）埋め合わせる」。\n日本語の「〜に対して」からup toを入れがち — 人にはmake it up to you、失敗そのものにはmake up for itです。"
+     },
+     "same_line": [
+      "adv-14-02-s1"
+     ]
+    },
+    {
+     "id": "adv-14-02-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "by",
+     "opts": [
+      "by",
+      "until",
+      "within"
+     ],
+     "note": {
+      "ko": "out by noon → /aʊt baɪ nuːn/: out 의 t 는 b 앞에서 막히기만 하고 NOON 이 세요. by = 「(늦어도) ~까지」(마감).\n한국어 「~까지」를 옮기면 until 이 나와요 — until 은 「~까지 계속」이라 out until noon 은 「정오까지 나가 있다」가 돼요. 마감은 by.",
+      "ja": "out by noon → /aʊt baɪ nuːn/：outのtはbの前で止めるだけで、NOONが強い。by＝「（遅くとも）〜までに」（期限）。\n日本語の「まで」をuntilにしがち — untilは「〜までずっと」で、out until noonは「正午までずっと外にいる」になります。期限はby。"
+     },
+     "same_line": [
+      "adv-14-02-s4"
+     ]
+    },
+    {
+     "id": "adv-14-02-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "make",
+     "opts": [
+      "make",
+      "let",
+      "get"
+     ],
+     "opts_ko": [
+      "make",
+      "let",
+      "put"
+     ],
+     "opts_ja": [
+      "make",
+      "get",
+      "let"
+     ],
+     "note": {
+      "ko": "make that work → /meɪk ðæt wɝk/: that 의 t 는 w 앞에서 막히고 MAKE 와 WORK 가 세요. 「(어떻게든) 되게 하다 · 맞추다」.\n한국어 「되게 하다」를 옮기면 let that work 가 나와요 — let 은 「그냥 두다」예요. 애써 되게 만드는 건 make ... work.",
+      "ja": "make that work → /meɪk ðæt wɝk/：thatのtはwの前で止まり、MAKEとWORKが強い。「（なんとか）うまくいかせる・間に合わせる」。\n日本語の「〜させる」からget that workにしがち — getならget that working（動かす）。予定をなんとか成立させるのはmake ... work。"
+     },
+     "same_line": [
+      "adv-14-02-s3"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-14-03",
+   "day": 2,
+   "pa": {
+    "text": "I just heard the crew scratched your table. I'll deal with it personally.",
+    "ko": "방금 들었는데 저희 팀이 식탁을 긁었다면서요. 제가 직접 처리할게요.",
+    "ja": "作業班がテーブルに傷をつけたと今聞きました。わたしが責任を持って対応します。",
+    "syl": 17,
+    "chunks": [
+     {
+      "t": "I just heard the crew scratched your table.",
+      "stress": "I just HEARD the CREW SCRATCHED your TA-ble",
+      "head": "HEARD",
+      "pickup": 2,
+      "syl": 9,
+      "ko": "방금 들었는데 팀이 식탁을 긁었다면서요",
+      "ja": "作業班がテーブルに傷をつけたと今聞きました"
+     },
+     {
+      "t": "I'll deal with it personally.",
+      "stress": "I'll DEAL with it PER-son-al-ly",
+      "head": "DEAL",
+      "pickup": 1,
+      "syl": 8,
+      "ko": "제가 직접 처리할게요",
+      "ja": "わたしが責任を持って対応します"
+     }
+    ],
+    "who": {
+     "ko": "케빈(이삿짐 업체)",
+     "ja": "ケビン（引っ越し業者）"
+    }
+   },
+   "me": {
+    "text": "Thanks. Could you put that in writing, just to be safe?",
+    "ko": "고마워요. 혹시 모르니 그걸 글로 남겨 주실 수 있어요?",
+    "ja": "ありがとう。念のため、それを書面でもらえますか。",
+    "syl": 12,
+    "chunks": [
+     {
+      "t": "Thanks.",
+      "stress": "THANKS",
+      "head": "THANKS",
+      "pickup": 0,
+      "syl": 1,
+      "ko": "고마워요",
+      "ja": "ありがとう"
+     },
+     {
+      "t": "Could you put that in writing,",
+      "stress": "could you PUT that in WRIT-ing",
+      "head": "PUT",
+      "pickup": 2,
+      "syl": 7,
+      "ko": "그걸 글로 남겨 주실 수 있어요?",
+      "ja": "それを書面でもらえますか"
+     },
+     {
+      "t": "just to be safe?",
+      "stress": "just to be SAFE",
+      "head": "SAFE",
+      "pickup": 3,
+      "syl": 4,
+      "ko": "혹시 모르니",
+      "ja": "念のため"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-14-03-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "deal",
+     "opts": [
+      "deal",
+      "process",
+      "correspond"
+     ],
+     "opts_ko": [
+      "deal",
+      "process",
+      "treat"
+     ],
+     "opts_ja": [
+      "deal",
+      "correspond",
+      "treat"
+     ],
+     "note": {
+      "ko": "deal with it → /diːl wɪðɪt/: deal 의 l 이 with 에 이어지고 with it 은 /wɪðɪt/ 로 작아요. 「(문제를) 처리하다 · 해결하다」.\n한국어 「처리하다」를 옮기면 process 가 나와요 — process 는 서류 · 주문을 「처리(접수)」하는 말이라 with 와 안 써요. 문제를 맡아 푸는 건 deal with.",
+      "ja": "deal with it → /diːl wɪðɪt/：dealのlがwithにつながり、with itは/wɪðɪt/と小さく。「（問題に）対応する・片をつける」。\n日本語の「対応する」を辞書どおりcorrespond withにしがち — correspond withは「一致する・文通する」。問題に対応するのはdeal with。"
+     },
+     "same_line": []
+    },
+    {
+     "id": "adv-14-03-s2",
+     "side": "me",
+     "kind": "C",
+     "at": "put",
+     "opts": [
+      "put",
+      "make",
+      "take"
+     ],
+     "opts_ko": [
+      "put",
+      "make",
+      "leave"
+     ],
+     "opts_ja": [
+      "put",
+      "take",
+      "make"
+     ],
+     "note": {
+      "ko": "put that in writing → /pʊɾ ðæɾɪn raɪɾɪŋ/: put 의 t 는 that 앞에서 막히고, that in 은 굴러 /ðæɾɪn/. 「글로(문서로) 남기다」.\n한국어 「글로 남기다」에서 leave 를 넣기 쉬워요 — leave ... in writing 은 안 써요. 문서로 해 두는 건 put ... in writing.",
+      "ja": "put that in writing → /pʊɾ ðæɾɪn raɪɾɪŋ/：putのtはthatの前で止まり、that inははじいて/ðæɾɪn/。「書面にする」。\n日本語の「書面を取る」からtakeを入れがち — take that in writingとは言いません。書面にしてもらうのはput ... in writing。"
+     },
+     "same_line": [
+      "adv-14-03-s3"
+     ]
+    },
+    {
+     "id": "adv-14-03-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "in writing",
+     "opts": [
+      "in writing",
+      "on writing",
+      "by writing"
+     ],
+     "opts_ko": [
+      "in writing",
+      "on writing",
+      "as a document"
+     ],
+     "opts_ja": [
+      "in writing",
+      "by writing",
+      "on writing"
+     ],
+     "note": {
+      "ko": "in writing → /ɪn raɪɾɪŋ/: writing 의 t 는 모음 사이라 굴러 /raɪɾɪŋ/. 관사 없이 in writing 한 덩어리예요.\n한국어 「종이 위에」 느낌으로 on writing 을 넣기 쉬워요 — on 은 on paper 일 때만이고, 「서면으로」는 in writing 이에요.",
+      "ja": "in writing → /ɪn raɪɾɪŋ/：writingのtは母音の間ではじいて/raɪɾɪŋ/。冠詞なしのin writingで一かたまり。\n日本語の「書面によって」からby writingにしがち — 「書面で」はin writingという決まった形です。"
+     },
+     "same_line": [
+      "adv-14-03-s2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "adv-14-04",
+   "day": 2,
+   "pa": {
+    "text": "Absolutely. And to make it up to you, we'll take fifty bucks off.",
+    "ko": "물론이죠. 그리고 보상으로 50달러 빼 드릴게요.",
+    "ja": "もちろんです。それと埋め合わせに、50ドル引かせていただきます。",
+    "syl": 17,
+    "chunks": [
+     {
+      "t": "Absolutely.",
+      "stress": "AB-so-LUTE-ly",
+      "head": "AB",
+      "pickup": 0,
+      "syl": 4,
+      "ko": "물론이죠",
+      "ja": "もちろんです"
+     },
+     {
+      "t": "And to make it up to you,",
+      "stress": "and to MAKE it UP to you",
+      "head": "MAKE",
+      "pickup": 2,
+      "syl": 7,
+      "ko": "그리고 보상으로",
+      "ja": "それと埋め合わせに"
+     },
+     {
+      "t": "we'll take fifty bucks off.",
+      "stress": "we'll TAKE FIF-ty BUCKS OFF",
+      "head": "TAKE",
+      "pickup": 1,
+      "syl": 6,
+      "ko": "50달러 빼 드릴게요",
+      "ja": "50ドル引きます"
+     }
+    ],
+    "who": {
+     "ko": "케빈(이삿짐 업체)",
+     "ja": "ケビン（引っ越し業者）"
+    }
+   },
+   "me": {
+    "text": "That works for me. Just make sure it doesn't happen again.",
+    "ko": "그럼 됐어요. 다시는 이런 일 없게만 해 주세요.",
+    "ja": "それで結構です。二度とないようにだけお願いします。",
+    "syl": 14,
+    "chunks": [
+     {
+      "t": "That works for me.",
+      "stress": "that WORKS for me",
+      "head": "WORKS",
+      "pickup": 1,
+      "syl": 4,
+      "ko": "그럼 됐어요",
+      "ja": "それで結構です"
+     },
+     {
+      "t": "Just make sure it doesn't happen again.",
+      "stress": "just make SURE it DOES-n't HAP-pen a-GAIN",
+      "head": "SURE",
+      "pickup": 2,
+      "syl": 10,
+      "ko": "다시는 이런 일 없게만 해 주세요",
+      "ja": "二度とないようにだけお願いします"
+     }
+    ],
+    "who": {
+     "ko": "나",
+     "ja": "わたし"
+    }
+   },
+   "spots": [
+    {
+     "id": "adv-14-04-s1",
+     "side": "pa",
+     "kind": "C",
+     "at": "up to",
+     "opts": [
+      "up to",
+      "up for",
+      "back to"
+     ],
+     "note": {
+      "ko": "make it up to you → /meɪkɪɾʌp tə jə/: make 의 k 가 it 에, it 의 t 가 굴러 up 에 붙어요. to you 는 /təjə/ 로 작아요. 「(당신에게) 보상하다」.\n앞 날의 make up for it(잘못 자체를 메우다)과 짝이에요 — 사람이 오면 make it up to (someone), 잘못이 오면 make up for (it). make it up for you 는 안 써요.",
+      "ja": "make it up to you → /meɪkɪɾʌp tə jə/：makeのkがitに、itのtがはじいてupにつきます。to youは/təjə/と小さく。「（あなたに）埋め合わせする」。\n前日のmake up for it（失敗そのものを埋める）と対です — 人が来ればmake it up to (someone)、失敗が来ればmake up for (it)。make it up for youとは言いません。"
+     },
+     "same_line": [
+      "adv-14-04-s2"
+     ]
+    },
+    {
+     "id": "adv-14-04-s2",
+     "side": "pa",
+     "kind": "C",
+     "at": "off",
+     "opts": [
+      "off",
+      "down",
+      "out"
+     ],
+     "opts_ko": [
+      "off",
+      "down",
+      "away"
+     ],
+     "opts_ja": [
+      "off",
+      "out",
+      "down"
+     ],
+     "note": {
+      "ko": "take fifty bucks off → /teɪk fɪfti bʌks ɔf/: fifty 의 t 는 약하게 굴러 /fɪfɾi/, bucks 의 s 가 off 에 붙어요. 「(값에서) 빼 주다 · 깎아 주다」.\n한국어 「요금을 내려 주다」에서 down 을 넣기 쉬워요 — take down 은 「내려놓다 · 받아 적다」예요. 값에서 빼는 건 take ... off.",
+      "ja": "take fifty bucks off → /teɪk fɪfti bʌks ɔf/：fiftyのtは弱くはじいて/fɪfɾi/、bucksのsがoffにつきます。「（値段から）引く」。\n日本語の「差し引く」の「引く」からoutにしがち — take outは「取り出す・連れ出す」。値引きはtake ... off。"
+     },
+     "same_line": [
+      "adv-14-04-s1"
+     ]
+    },
+    {
+     "id": "adv-14-04-s3",
+     "side": "me",
+     "kind": "C",
+     "at": "works",
+     "opts": [
+      "works",
+      "matches",
+      "fits"
+     ],
+     "opts_ko": [
+      "works",
+      "matches",
+      "serves"
+     ],
+     "opts_ja": [
+      "works",
+      "fits",
+      "serves"
+     ],
+     "spiral_of": "adv_u12:work for",
+     "note": {
+      "ko": "That works for me → /ðæt wɝks fɚmi/: 1-2 의 works for you 를 내 쪽으로 — 「저는 그걸로 괜찮아요」. for me 는 /fɚmi/ 로 작아요.\n한국어 「(조건이) 맞다」에서 matches 를 넣기 쉬워요 — 제안을 받아들일 땐 That works for me.",
+      "ja": "That works for me → /ðæt wɝks fɚmi/：1-2のworks for youを自分の側で — 「わたしはそれで大丈夫です」。for meは/fɚmi/と小さく。\n日本語の「条件が合う」からfitsにしがち — 提案を受け入れるときはThat works for me。"
+     },
+     "same_line": [
+      "adv-14-04-s4"
+     ]
+    },
+    {
+     "id": "adv-14-04-s4",
+     "side": "me",
+     "kind": "C",
+     "at": "sure",
+     "opts": [
+      "sure",
+      "safe",
+      "clear"
+     ],
+     "opts_ko": [
+      "sure",
+      "safe",
+      "clear"
+     ],
+     "opts_ja": [
+      "sure",
+      "safe",
+      "check"
+     ],
+     "note": {
+      "ko": "make sure it → /meɪk ʃʊrɪt/: make 의 k 가 sure 앞에서 막히고, sure it 은 /ʃʊrɪt/ 로 이어져요. 「반드시 ~하게 하다」.\n한국어 「확실히 하다」에서 make clear 를 넣기 쉬워요 — make clear 는 「분명히 말하다」예요. 일이 그렇게 되도록 챙기는 건 make sure.",
+      "ja": "make sure it → /meɪk ʃʊrɪt/：makeのkはsureの前で止まり、sure itは/ʃʊrɪt/とつながります。「必ず〜するようにする」。\n日本語の「チェックする」からmake checkにしがち — そうは言いません。そうなるよう気をつけるのはmake sure。"
+     },
+     "same_line": [
+      "adv-14-04-s3"
+     ]
+    }
+   ]
+  }
+ ]
+}
