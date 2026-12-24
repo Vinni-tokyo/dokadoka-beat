@@ -20,7 +20,7 @@
    돌려줌: { ok, win, first:[{key, kind:'listen', q, ok, firstTry}], n, of, hearts, missed, call, resp, taps, score, log } */
 (function(){'use strict';
 const L=window.LIVE,esc=L.esc;
-if(!document.getElementById('pkCss')){const l=document.createElement('link');l.id='pkCss';l.rel='stylesheet';l.href='g_pick.css?v=3';document.head.append(l)}
+if(!document.getElementById('pkCss')){const l=document.createElement('link');l.id='pkCss';l.rel='stylesheet';l.href='g_pick.css?v=4';document.head.append(l)}
 const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 // 문장 글: 빈칸(at) · 같은 문장 다른 자리(mask) → … · show 면 모두 보임(빈칸 자리는 정답 글을 칠함)
 function lineHtml(q,show){const s=q.text,marks=[];
@@ -48,9 +48,12 @@ L.reg('pick',{async run(stage,o){
  const drawMeter=()=>{if(scored)meter.innerHTML='<span class="pkHp" aria-label="♥'+R.hearts+'">'+'<i class="on">♥</i>'.repeat(R.hearts)+'<i>♥</i>'.repeat(Math.max(0,H0-R.hearts))+'</span><b>'+R.n+' / '+need+'</b>';
   else if(ear)meter.innerHTML='<b>'+Math.max(1,Math.min(seenQ.size,o.qs.length))+' / '+o.qs.length+'</b>';else meter.textContent=''};
  function gray(x,y){const r=stage.win.getBoundingClientRect(),d=document.createElement('i');d.className='pkGray';d.style.left=(x-r.left)+'px';d.style.top=(y-r.top)+'px';stage.win.append(d);setTimeout(()=>d.remove(),700)}
- function setQ(q){who.textContent=q.who||'';root.classList.remove('rv','cOk','cNg');
+ function setQ(q){who.textContent=q.who||'';root.classList.remove('rv','cOk','cNg','nt');
   line.innerHTML=rev&&q.kind==='R'?'<span class="pkNo">'+esc(t('noText'))+'</span>':lineHtml(q,false);mean.textContent='';note.textContent='';
-  optsEl.innerHTML=q.opts.map((x,i)=>'<div class="pkO" data-i="'+i+'"><b lang="en">'+esc(x)+'</b></div>').join('');drawMeter()}
+  optsEl.innerHTML=q.opts.map((x,i)=>'<div class="pkO" data-i="'+i+'"><b lang="en">'+esc(x)+'</b></div>').join('');drawMeter();
+  if(rev&&q.kind==='R'){const rb=document.createElement('button');rb.type='button';rb.className='pkRe';rb.innerHTML='<i aria-hidden="true">▶</i>'+esc(t('replay'));line.append(rb);   /* 12-25 검수: 글 없는 귀 확인 — 빈 위쪽에 큰 「다시 듣기」(고르는 동안만 · 박 시계와 따로 바로 소리) */
+   rb.addEventListener('pointerdown',async ev=>{ev.stopPropagation();ev.preventDefault();if(phase!=='pick'||!cur||cur.q!==q||cur.pick!=null||rb.disabled)return;rb.disabled=true;
+    try{const c=await q.clip();if(stage.aborted)return;R.call++;const h=stage.audio.playBuf(c.buf,{when:ctx.currentTime,off:c.off,len:c.len,fade:.05});if(h&&h.end)await h.end}catch(e){}rb.disabled=false})}}
  const paint=()=>{if(!cur||!cur.q)return;const q=cur.q;[...optsEl.children].forEach((b,i)=>{b.classList.toggle('pick',cur.pick===i);
   if(cur.done){b.classList.toggle('ok',i===q.ans&&(!ear||cur.pick===i));b.classList.toggle('ng',cur.pick===i&&i!==q.ans)}})};
  function reveal(show){cur.done=true;paint();if(!show)return;const q=cur.q;root.classList.add('rv');line.innerHTML=lineHtml(q,true);mean.textContent=q.mean||'';note.textContent=cur.pick===q.ans?'':q.note||''}   /* 맞히면 뜻 한 줄만 · 틀리면 풀이 쪽지 */
@@ -78,7 +81,7 @@ L.reg('pick',{async run(stage,o){
   cur.pick=i;cur.tapPos=Math.max(posAt(e.t),cur.p0);R.resp++;
   // 손맛: 누른 칸이 켜지는 박(두 바퀴 × 2박) 가운데 가장 가까운 박과 비교 — 켜지기 조금 전(−30ms)에 눌러도 그 칸의 박으로 셈
   const bt=[0,1,6,7].map(x=>T(cur.p0+2*i+x)).reduce((a,c)=>Math.abs(e.t-c)<Math.abs(e.t-a)?c:a),dt=e.t-bt,k0=L.judge(dt),k=k0==='perfect'||k0==='good'?k0:'early';
-  if(k==='perfect'||k==='good'){stage.judge(L.JUDGE_KO[k],k);stage.sfx(k==='perfect'?'perfect':'hit');R.taps++;R.score+=k==='perfect'?100:60}else{stage.sfx('hit');R.score+=10}
+  if((k==='perfect'||k==='good')&&i===cur.q.ans){stage.judge(L.JUDGE_KO[k],k);stage.sfx(k==='perfect'?'perfect':'hit');R.taps++;R.score+=k==='perfect'?100:60}else{stage.sfx('hit');R.score+=10}
   R.log.push({q:cur.q.id,t:e.t,raw:e.raw,beatT:bt,dt,lit:on,pick:i,kb,ans:cur.q.ans,k});paint()});
  // 켜진 후보(그림 시계 = stage.now · 바뀌는 순간 = 그 박) · --pf = 켜진 2박 안 진행(0~1)
  let raf=0;const lit=()=>{raf=requestAnimationFrame(lit);if(!cur||!cur.q)return;const p=posAt(stage.now())-cur.p0,on=phase==='pick'&&cur.pick==null&&p>=0&&p<12?Math.floor(p/2)%3:-1;
@@ -109,9 +112,10 @@ L.reg('pick',{async run(stage,o){
   const nq=queue[0]||fill[0];if(nq){nq.clip();if(nq.ctx)nq.ctx()}   // 다음 문제 소리 미리 받기
   if(!await wait(n0-.08))break;
   cur={q,p0:n0+lead,pick:null,lit:-1,done:false,tapPos:0};setQ(q);const firstTime=!seenQ.has(q.id);seenQ.add(q.id);
-  phase='listen';stage.state(isC&&!q.ctx?'pick':'listen',t(isC?(q.ctx?'ctx':'read'):rev?'listenNo':'listen'));hint.textContent='';
+  phase='listen';stage.state(isC&&!q.ctx?'pick':'listen',t(isC?(q.ctx?'ctx':'read'):rev?'listenNo':'listen'));hint.textContent=t('lockHint');root.classList.add('lock');   /* 12-25 검수: 듣는 동안 후보가 눌릴 것처럼 보였음 → 흐리게 + 자물쇠 */
   if(!await wait(cur.p0))break;
-  phase='pick';stage.state('pick',t(isC?'askC':'askR'));stage.timer(12*B);hint.textContent=t('hint');
+  phase='pick';root.classList.remove('lock');stage.state('pick',t(isC?'askC':'askR'));stage.timer(12*B);
+  hint.textContent=t(!ear&&L.seen&&!L.seen('pickGuide')?'hintGuide':'hint');if(L.seen)L.seen('pickGuide',1);   /* 처음 한 번: 불빛 = 박 길잡이(정답 아님) */
   // 고를 때까지(늦어도 p0+10) — 그때까지 안 골랐으면 정답 칸을 p0+12 에 미리 예약(놓침 · 막판 톡 모두 이 칸이 되짚기)
   if(!await pollUntil(cur.p0+10,()=>cur.pick!=null))break;
   let tail=null;
@@ -130,10 +134,10 @@ L.reg('pick',{async run(stage,o){
    else{await tail;nx=cur.p0+20}
    reveal(true);say();
    // 12-23 재검수: 틀린 문제의 풀이 쪽지는 읽을 만큼(글 길이로 5~12초) 둠 · 「다음」 으로 바로 넘김(멈춰서 누르게 하지는 않음)
-   if(!ear&&!ok&&cq.note&&!stage.aborted){const hold=Math.min(12,Math.max(5,2+cq.note.length/14)),nEnd=posAt(ctx.currentTime+hold);phase='note';
+   if(!ear&&!ok&&cq.note&&!stage.aborted){const hold=Math.min(12,Math.max(5,2+cq.note.length/14)),nEnd=posAt(ctx.currentTime+hold);phase='note';root.classList.add('nt');
     const nb=document.createElement('button');nb.type='button';nb.className='pkNext';nb.textContent=t('next');root.append(nb);let go=false;noteGo=()=>{go=true};
     nb.addEventListener('pointerdown',ev=>{ev.stopPropagation();ev.preventDefault();go=true});
-    const okW=await pollUntil(nEnd,()=>go);nb.remove();noteGo=null;if(!okW)break;nx=Math.max(nx,Math.ceil((posAt(ctx.currentTime)+2)/4)*4)}
+    const okW=await pollUntil(nEnd,()=>go);nb.remove();noteGo=null;root.classList.remove('nt');if(!okW)break;nx=Math.max(nx,Math.ceil((posAt(ctx.currentTime)+2)/4)*4)}
    if(prac&&!ok&&!retried){retried=true;queue.unshift(reshuffle(cq))}
    await sched(nx)}
   if(!await wait(n0-.08))break}

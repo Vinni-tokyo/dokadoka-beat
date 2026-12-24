@@ -40,3 +40,18 @@ html[lang=ja] .pkMean,html[lang=ja] .pkNote{line-break:strict}
 /* 12-23 재검수: 풀이 쪽지 읽는 동안 「다음」 */
 .pkNext{position:absolute;z-index:7;left:12px;right:12px;bottom:12px;height:60px;border-radius:18px;background:var(--me);color:var(--ink);font-size:20px;font-weight:800}
 .pkNote{font-size:17px}
+/* 12-25 검수: 듣는 동안 = 흐림 + 자물쇠(아직 못 누름) · 글 없는 귀 확인 = 큰 「다시 듣기」 · 틀린 풀이 쪽지 = 띠를 아래로 내리고 쪽지를 넓게 */
+.pk.lock .pkO{opacity:.35;border-style:dashed}
+.pk.lock .pkO::after{content:"";position:absolute;right:14px;top:50%;width:14px;height:11px;margin-top:-2px;border-radius:2px;background:var(--sub)}
+.pk.lock .pkO::before{content:"";position:absolute;right:16px;top:50%;width:6px;height:8px;margin-top:-10px;border:2px solid var(--sub);border-bottom:0;border-radius:6px 6px 0 0}
+.pkRe{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:96px;margin-top:18px;border-radius:22px;background:var(--sf);border:2px solid var(--voice);color:var(--txt);font-size:22px;font-weight:800;font-family:var(--ff)}
+.pkRe i{font-style:normal;font-size:26px;color:var(--voice)}
+.pkRe:disabled{opacity:.5}
+.pk.lock .pkRe{opacity:.4}
+#win:has(.pk.nt) #band{top:calc(100% - 286px)}
+.pk.nt .pkSay{height:calc(100% - 286px)}
+.pk.nt .pkOpts{top:calc(100% - 214px);bottom:84px}
+.pk.nt .pkO:not(.ok):not(.ng){display:none}
+.pk.nt .pkO{max-height:56px}
+.pk.nt .pkO b{font-size:20px}
+.pk.nt .pkHint{display:none}

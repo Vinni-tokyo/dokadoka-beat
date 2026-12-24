@@ -8,7 +8,7 @@ const BASE = 'http://127.0.0.1:' + process.env.PORT + '/beat-game/lab/live_en_ad
   const errs = []; pg.on('pageerror', e => errs.push('pageerror ' + e.stack)); pg.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push('console.' + m.type() + ' ' + m.text().slice(0, 200)); });
   pg.on('response', r => { if (r.status() >= 400) errs.push('http ' + r.status() + ' ' + r.url()); });
   await pg.goto(BASE + '?reset=1&ui=' + ui); await pg.waitForFunction(() => document.body.dataset.ready);
-  await pg.evaluate(() => { const S = LIVE_ADV.st; S.sd = ['2026-12-20']; S.seen = { rally: 1, pick: 1, tut: 1 }; for (const k in LIVE_ADV.pairs) S.pairs[k] = { born: 0, date: '2026-12-20' }; localStorage.setItem('dkbeat.en.adv', JSON.stringify(S)); });
+  await pg.evaluate(() => { const S = LIVE_ADV.st; S.sd = ['2026-12-20']; S.seen = { rally: 1, pick: 1, tut: 1, r14: 1 }; for (const k in LIVE_ADV.pairs) S.pairs[k] = { born: 0, date: '2026-12-20' }; localStorage.setItem('dkbeat.en.adv', JSON.stringify(S)); });
   await pg.goto(BASE + '?ui=' + ui); await pg.waitForFunction(() => document.body.dataset.ready);
   const keys = await pg.evaluate(() => Object.keys(LIVE_ADV.pairs)); const out = [];
   for (const k of keys) {

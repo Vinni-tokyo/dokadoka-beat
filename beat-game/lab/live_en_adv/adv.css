@@ -222,3 +222,20 @@ html[lang=ja] .hHook{word-break:normal;line-break:strict}
 .pwCard.say{border-color:var(--me)}
 .pwBar{width:100%;height:6px;border-radius:3px;background:var(--sf2);overflow:hidden}
 .pwBar i{display:block;height:100%;background:var(--me);transform:scaleX(0);transform-origin:0 50%}
+/* 12-25 첫 사용자 검수 */
+.enBack{flex:1;min-width:0;height:48px;display:flex;align-items:center;font-size:15px;font-weight:800;color:var(--sub);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#home.r0 .hRepsL,#home.r0 #hReps{display:none}
+#home.r0 #hLine{font-size:21px}
+#anote .pgSeal i{color:#3f6b00;border-color:#3f6b00}   /* 말함 · 익힘 = 칭찬 빛(빨강은 틀림으로 읽힘) */
+#anote .pgSeal i.deep{background:#3f6b001a}
+/* 짝말 익히기: 위 = 짝말 · 뜻(상태 띠 위) · 아래 = 풀이 · 막대(띠 아래) — 띠가 글을 가리지 않게 */
+.pw{justify-content:flex-start;padding:0}
+.pwTop{position:absolute;left:16px;right:16px;top:0;height:var(--say);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.pwBot{position:absolute;left:20px;right:20px;top:calc(var(--say) + var(--band) + 16px);bottom:16px;display:flex;flex-direction:column;gap:14px}
+.pwBot .pwNote{font-size:17px;line-height:1.55;color:var(--txt);text-align:center}
+.pwBot .pwNote:empty{display:none}
+/* 장면 이어 듣기: 마지막 줄이 아래 띠에 안 가리게(띠 높이 + 여유) */
+.rl.all{padding-bottom:calc(var(--band) + 24px)}
+.rl.all .rlPad{height:calc(var(--band) + 120px)}
+.enBack{font-size:14px;letter-spacing:-.2px;margin-right:6px}   /* 390px 에서 「English」 가 안 잘리게 */
+#hLine{word-break:keep-all}

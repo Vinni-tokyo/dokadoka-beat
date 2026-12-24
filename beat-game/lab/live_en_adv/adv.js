@@ -22,7 +22,7 @@ const L=window.LIVE,Q=new URLSearchParams(location.search),$=id=>document.getEle
 const SK='dkbeat.en.adv',HANGUL=/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]/,IV=[1,3,7,21,60];
 const VOLS={1:['adv_u01','adv_u12','adv_u13','adv_u14','adv_u15','adv_u16','adv_u17','adv_u18'],2:['adv_u02','adv_u03','adv_u23','adv_u24','adv_u25','adv_u26','adv_u27','adv_u28']};
 const UNITS=[...VOLS[1],...VOLS[2]];
-const PRAC='adv-02-04-s3';                                                        // 고르기 연습 1문제(채점 없음 · 귀 재 보기에 안 냄)
+const PRACS={1:'adv-01-04-s1',2:'adv-02-04-s3'};                                   // 고르기 연습 1문제(채점 없음 · 귀 재 보기에 안 냄) · 12-25 검수: 고른 권의 문장(1권 = U1 넷째 쌍 · 귀 재 보기 세 벌에 없음)
 if(Q.get('reset'))try{localStorage.removeItem(SK)}catch(e){}
 const fresh=()=>({v:1,ui:null,sd:[],days:{},spots:{},pairs:{},sent:{},ear:[],seen:{},units:{},vol:1,nodes:{},vols:{},chEnd:{},volEnd:{},lvSeen:0,lvSnap:{},story:{u:{},v:{},due:0},moved:{}});
 let ST=(()=>{try{const v=JSON.parse(localStorage.getItem(SK));if(v&&v.v===1&&Array.isArray(v.sd)){const o=Object.assign(fresh(),v);o.story=Object.assign({u:{},v:{},due:0},o.story);return o}}catch(e){}return fresh()})();
@@ -33,7 +33,7 @@ const qui=Q.get('ui');let UI=qui==='ko'||qui==='ja'?qui:ST.ui==='ko'||ST.ui==='j
 const T={
  ko:{promise:'원어민 빠르기에서 안 들리던 영어가 들리고 입에 붙어요',promiseS:'박에 맞춰 듣고 · 고르고 · 따라 말하는 하루 #분',start:'시작',startS:'첫 소리까지 3초',
   reps:'오늘 반복',today:'오늘 · #분',cont:'이어서 하기',more:'복습 더 하기 · 2분',short:'짧게 #분',hTwo:'지난 말 #개 먼저 · 그다음 새 대화 #쌍',
-  hNew:'오늘 장면 · #',hBack:'다시 왔어요 · #분',hSlow:'밀린 복습이 많아서 오늘 새 말은 한 쌍만 해요',hAll:'지금 열린 장면을 다 배웠어요 · 오늘은 복습만',hDone:'오늘 할 일 끝 · 내일 또 만나요',hSave:'이 브라우저는 기록을 남기지 못해요 · 판은 그대로 돼요',
+  hNew:'오늘 장면 · #',hBack:'#일 만이에요 · 오늘은 지난 말 #개 다시 · 새 대화는 내일',hBack0:'#일 만이에요 · 오늘은 지난 말 다시 · 새 대화는 내일',hSlow:'밀린 복습이 많아서 오늘 새 말은 한 쌍만 해요',hAll:'지금 열린 장면을 다 배웠어요 · 오늘은 복습만',hDone:'오늘 할 일 끝 · 내일 또 만나요',hSave:'이 브라우저는 기록을 남기지 못해요 · 판은 그대로 돼요',
   tToday:'오늘',tPick:'골라서',tRec:'내 기록',
   listen:'듣기',listenNo:'듣기 · 글 없이',ctx:'앞 말 듣기',read:'빈칸을 읽어요',askR:'들린 말은?',askC:'알맞은 말은?',hint:'들린 말을 톡 · 박에 맞추면 보너스',hintEar:'들린 말을 톡',
   early:'다 듣고 나서 톡',stuck:'소리가 멈췄어요 · 다시',ok:'맞아요',ng:'이 말이에요',missed:'이 말이에요 · 나중에 한 번 더',noText:'글 없이 들어요',eOk:'맞음',eNg:'틀림',eMiss:'안 고름',
@@ -50,7 +50,7 @@ const T={
   noSnd:'소리를 못 받았어요',noSndS:'인터넷 연결을 확인하고 다시 눌러 주세요',retry:'다시',home:'처음으로',howU:'밑줄 = 세게 · 여기서 톡',md:(m,d)=>m+'월 '+d+'일'},
  ja:{promise:'ネイティブの速さで聞きとれなかった英語が、聞こえて口になじむ',promiseS:'ビートに合わせて聞く・選ぶ・まねして言う 1日#分',start:'スタート',startS:'3秒で最初の音',
   reps:'今日のくり返し',today:'今日 · #分',cont:'つづきから',more:'もっと復習 · 2分',short:'短く#分',hTwo:'前のことば#問から · そのあと新しい会話#組',
-  hNew:'今日の場面 · #',hBack:'おかえりなさい · #分',hSlow:'復習がたまっているので、今日の新しい会話は1つだけ',hAll:'いまある場面を全部学びました · 今日は復習だけ',hDone:'今日の分はおわり · また明日',hSave:'このブラウザは記録を残せません · プレイはそのままできます',
+  hNew:'今日の場面 · #',hBack:'#日ぶりです · 今日は前のことば#問をもう一度 · 新しい会話は明日',hBack0:'#日ぶりです · 今日は前のことばをもう一度 · 新しい会話は明日',hSlow:'復習がたまっているので、今日の新しい会話は1つだけ',hAll:'いまある場面を全部学びました · 今日は復習だけ',hDone:'今日の分はおわり · また明日',hSave:'このブラウザは記録を残せません · プレイはそのままできます',
   tToday:'今日',tPick:'選んで',tRec:'記録',
   listen:'聞く',listenNo:'聞く · 文字なし',ctx:'前のことばを聞く',read:'空欄を読む',askR:'聞こえたのは？',askC:'合うことばは？',hint:'聞こえたことばをタップ · ビートでボーナス',hintEar:'聞こえたことばをタップ',
   early:'聞きおわってからタップ',stuck:'音が止まりました · もう一度',ok:'正解',ng:'正解はこれ',missed:'正解はこれ · あとでもう一回',noText:'文字なしで聞く',eOk:'正解',eNg:'不正解',eMiss:'選ばず',
@@ -70,7 +70,7 @@ Object.assign(T.ko,{vol1:'실생활',vol2:'비즈니스',volN:'#권',lvN:'레벨
  stNext:'다음 ›',stGo:'시작 ›',stEnd:'홈으로',stRead:'이야기',voiceOf:'# 목소리 듣기',chEnd:'# 끝',noteOpen:'내 표현 노트 펼치기',chNext:'다음 단원 열림',volLast:'이 권의 마지막 단원까지 왔어요',volStamp:'한 권 끝!',
  lvFrom:'레벨 # →',lvWord:'레벨',lvToNext:'다음까지 #점',lvGot:'이번에 늘어난 말',deep:'익힘',noteT:'내 표현 노트',noteNone:'배운 단원이 생기면 여기에 쌓여요',noteL1:'헷갈리기 쉬운 것',noteWords:'짝말',
  pwListen:'짝말 · 들어요',pwSay:'따라 말해요',sn_words:'짝말 익히기',nWords:'짝말 익히기 · 듣고 따라 말해요',sn_stack:'구문 쌓기',nStack:'구문 쌓기 · 동전이 공 위에 오면 톡',sn_volStage:'권 무대',nVolStage:'권 무대 · 한 권을 이어 듣고 고르기',sn_story:'이야기',
- hWork:'일 영어부터 시작 ›',stReadBtn:'이야기 이어 읽기 ›',pkStack:'구문 쌓기',pkRole:'역할 대화',recNote:'내 표현 노트',recMoved:'새 문장에서 알아들은 앞 꼴',earUp:'처음보다 +# · 확실히 올랐어요',
+ hWork:'일 영어부터 시작 ›',stReadBtn:'이야기 이어 읽기 ›',pkStack:'구문 쌓기',pkRole:'역할 대화',noteBtn:'내 표현 노트',otherLang:'다른 언어 고르기',ord:['첫 번째 대화','두 번째 대화','세 번째 대화'],pkShort:'짧게 따라 말하기',lockHint:'듣는 중 · 다 듣고 나서 골라요',hintGuide:'불빛은 박 길잡이예요(정답 아님) · 들린 말을 톡',recMoved:'새 문장에서 알아들은 앞 꼴',earUp:'처음보다 +# · 확실히 올랐어요',
  bkGive:'기록 파일로 받기',bkPut:'기록 되살리기',bkSay:'#일 · 문장 #개',bkNone:'아직 받을 기록이 없어요',bkShared:'받았어요 · 녹음은 안 들어가요',bkSaved:'다운로드 폴더에 있어요 · 폰 바꿀 때 써요',bkBad:'기록 파일이 아니에요',
  bkNewer:'더 새로운 앱에서 받은 파일이에요 · 앱을 새로 연 뒤 다시 해 주세요',bkBroken:'파일이 망가졌어요',bkNo:'그만두기',bkYes:'바꾸기',bkKeep:'지금 기록은 그대로예요',bkQ:'이 기록으로 바꿀까요?',bkFile:'이 파일 · #',bkNow:'지금',
  bkLess:'지금 기록이 더 많아요. 바꾸면 지금 것은 사라져요.',bkFull:'저장할 자리가 모자라요'});
@@ -78,7 +78,7 @@ Object.assign(T.ja,{vol1:'暮らし',vol2:'ビジネス',volN:'#巻',lvN:'レベ
  stNext:'次へ ›',stGo:'はじめる ›',stEnd:'ホームへ',stRead:'ストーリー',voiceOf:'#の声を聞く',chEnd:'# おわり',noteOpen:'わたしの表現ノートを開く',chNext:'次のユニット',volLast:'この巻の最後のユニットまで来ました',volStamp:'1巻おわり！',
  lvFrom:'レベル # →',lvWord:'レベル',lvToNext:'次まで#点',lvGot:'今回ふえたことば',deep:'身についた',noteT:'わたしの表現ノート',noteNone:'学んだユニットがここにたまります',noteL1:'まちがえやすいところ',noteWords:'コロケーション',
  pwListen:'コロケーション · 聞いて',pwSay:'まねして言って',sn_words:'コロケーション練習',nWords:'コロケーション練習 · 聞いてまねして言う',sn_stack:'フレーズ積み上げ',nStack:'フレーズ積み上げ · コインがボールの上に来たらタップ',sn_volStage:'巻の舞台',nVolStage:'巻の舞台 · 1巻を通して聞いて選ぶ',sn_story:'ストーリー',
- hWork:'仕事の英語から始める ›',stReadBtn:'ストーリーのつづきを読む ›',pkStack:'フレーズ積み上げ',pkRole:'ロールプレイ',recNote:'わたしの表現ノート',recMoved:'新しい文で聞きとれた前の形',earUp:'最初より +# · はっきり上がりました',
+ hWork:'仕事の英語から始める ›',stReadBtn:'ストーリーのつづきを読む ›',pkStack:'フレーズ積み上げ',pkRole:'ロールプレイ',noteBtn:'わたしの表現ノート',otherLang:'ほかの言語をえらぶ',ord:['1つ目の会話','2つ目の会話','3つ目の会話'],pkShort:'短くまねして言う',lockHint:'聞いている間 · 聞きおわってから選ぶ',hintGuide:'光はビートの目安(正解ではない) · 聞こえたことばをタップ',recMoved:'新しい文で聞きとれた前の形',earUp:'最初より +# · はっきり上がりました',
  bkGive:'記録をファイルに保存',bkPut:'記録をもどす',bkSay:'#日 · 文#つ',bkNone:'まだ保存する記録がありません',bkShared:'保存しました · 録音は入りません',bkSaved:'ダウンロードフォルダにあります · 機種変更のときに使います',bkBad:'記録ファイルではありません',
  bkNewer:'新しいアプリで作ったファイルです · アプリを開き直してから試してください',bkBroken:'ファイルがこわれています',bkNo:'やめる',bkYes:'置きかえる',bkKeep:'いまの記録はそのままです',bkQ:'この記録に置きかえますか？',bkFile:'このファイル · #',bkNow:'いま',
  bkLess:'いまの記録のほうが多いです。置きかえるといまの記録は消えます。',bkFull:'保存する場所が足りません'});
@@ -267,12 +267,13 @@ function mkQ(id){const s=SPOT[id],p=PAIR[s.pair],ln=p[s.side],o0=(UI==='ko'?s.op
 // 다음 새 쌍: 아직 안 배운 첫 쌍과 같은 단원 · 같은 날 몫에서 n 개
 //  12-24 2권: 고른 권(ST.vol · 기본 1권)에서 먼저 · 그 권을 다 했으면 다른 권 · 소리가 아직 없는 쌍(준비 중)은 건너뜀
 const curVol=()=>ST.vol===2?2:1;
+const prac=()=>PRACS[curVol()];
 const volOf=k=>UN[PAIR[k].u].vol;
 function nextPairs(n){const v=curVol(),ok=k=>!ST.pairs[k]&&playable(k);const f=PKEYS.find(k=>ok(k)&&volOf(k)===v)||PKEYS.find(ok);if(!f)return [];const p=PAIR[f];return PKEYS.filter(k=>ok(k)&&PAIR[k].u===p.u&&PAIR[k].day===p.day).slice(0,n)}
 const volReady=v=>{const ks=UN.filter(u=>u.vol===v).flatMap(u=>u.pairs.map(p=>p.key));return ks.length>0&&ks.every(k=>ST.pairs[k])};   // 권 무대 = 그 권의 모든 쌍을 배운 뒤
 // 귀 재 보기 벌: ear_adv.json(표현 담당 · {A:[자리 id…]} · {A:{spots:[…]}} · {sets:{A:…}} 어느 꼴이든) → 없거나 비면 A 만 단원 R 자리 12개로 대신(같은 문장 하나씩 · 고르기 연습 자리 뺌 · 소리 있는 쌍만)
 let EAR={};
-function earFallback(){const ids=[];for(const u of UN.filter(u=>u.target==='R'))for(const p of u.pairs){if(!playable(p.key))continue;for(const side of ['pa','me']){const s=p.spots.find(s=>s.side===side&&s.id!==PRAC);if(s)ids.push(s.id)}}return spread(ids.slice(0,12))}
+function earFallback(){const ids=[];for(const u of UN.filter(u=>u.target==='R'))for(const p of u.pairs){if(!playable(p.key))continue;for(const side of ['pa','me']){const s=p.spots.find(s=>s.side===side&&!Object.values(PRACS).includes(s.id));if(s)ids.push(s.id)}}return spread(ids.slice(0,12))}
 function earLoad(j){const S=j&&(j.sets||j)||{};for(const x of ['A','B','C']){const v=S[x],ids=Array.isArray(v)?v:v&&Array.isArray(v.spots)?v.spots:[];
   const ok=ids.map(i=>typeof i==='string'?i:i&&i.id).filter(i=>SPOT[i]&&playable(SPOT[i].pair));if(ok.length&&ok.length===ids.length)EAR[x]=ok}}   /* 벌은 12개가 다 소리가 있을 때만(같은 꼴 · 다른 문장 비교라 빠지면 점수를 못 견줌) · 아니면 A 는 대신 벌 */
 // 표현 담당 자료(없거나 비어도 돎): 이야기 · 짝말 · 나선
@@ -324,7 +325,7 @@ function owedRole(){const L0=lastSd(),d=L0&&ST.days[L0];if(!d||d.kind!=='short'|
 // 걸리는 시간(초 · 12-23 실측 기준 · 판 하나씩) → 홈 단추 · 판 사이 한 장
 function estStep(st){const sd=sdIdx();switch(st.type){case 'tut':return 15;case 'prac':return 15;case 'ear':return st.n?8*st.n+8:105;case 'intro':return 38;case 'rally':return estRally(st);
  case 'target':return st.need===4?55:75;case 'role':return 10+15*(Array.isArray(st.ks)?st.ks.length:1);case 'review':return Math.min(st.limit||180,12+9*Math.min(st.max||99,st.all?learned().length:dueList(sd).length));
- case 'relisten':return 35;case 'stage':return 100;case 'story':return 15;case 'words':return 4*Math.max(1,wordsOf(UN[st.u],st.ks).length)+6;
+ case 'relisten':return 35;case 'stage':return 100;case 'story':return 15;case 'words':return wordsOf(UN[st.u],st.ks).reduce((a,w)=>a+2+Math.max(2.5,Math.min(12,((w.note||'').length+(w.mean||'').length)/14)),0)+3;   /* words_en.js 머무는 시간과 같은 셈 */
  case 'volStage':return 3.4*2*UN.filter(u=>u.vol===st.v).reduce((a,u)=>a+u.pairs.length,0)+80;default:return 20}}
 /* 리듬 단계 = 쌓기 곡 길이(곡마다 + 10초) · 없으면 14칸 곡 63초 */
 const estRally=st=>{const sk=!st.plain&&st.k&&st.k!=='auto'&&!(st.half&&hasDrill(st.k))?songsOf(st.k):[];return sk.length?sk.reduce((a,x)=>a+EN_TRAIN.sec(x),0):63};
@@ -373,7 +374,7 @@ async function runStep(st,i,n){const sd=sdIdx(),m=meta(i,n);let r;
    if(!r&&!mine){res=null;break}if(r&&r.error){res='fail';break}addReps(0,got);TUTGOOD=good;if(good>=2||tries>=3)break}}
   finally{TUTNOW=false;CURS=null;document.body.classList.remove('advTut')}
   if(res==='ok'){ST.seen.tut=1;save()}return res}
- if(st.type==='prac'){r=await L._runMod('pick',{mode:'practice',qs:[mkQ(PRAC)],t:tpick('practice')},m);if(!r)return null;if(r.error)return 'fail';addReps(r.call,r.resp);ST.seen.pick=1;save();return 'ok'}
+ if(st.type==='prac'){r=await L._runMod('pick',{mode:'practice',qs:[mkQ(prac())],t:tpick('practice')},m);if(!r)return null;if(r.error)return 'fail';addReps(r.call,r.resp);ST.seen.pick=1;save();return 'ok'}
  if(st.type==='ear'){const all=EAR[st.set]||[],ids=st.n?all.filter((_,j)=>j%2===0).slice(0,st.n):all;r=await L._runMod('pick',{mode:'ear',qs:spread(ids).map(mkQ),t:tpick('ear')},m);if(!r)return null;if(r.error)return 'fail';addReps(r.call,r.resp);
   ST.ear.push({set:st.set,date:today(),sd,n:r.n,of:r.of});stat('ear',{set:st.set,n:r.n,of:r.of});return 'ok'}
  if(st.type==='review'){const ids=st.all?spread(shuffle(learned())):spread(dueList(sd));if(!ids.length)return 'ok';
@@ -383,16 +384,16 @@ async function runStep(st,i,n){const sd=sdIdx(),m=meta(i,n);let r;
   if(!hasRhythm(st.k)){learn([st.k],sd);ST.pairs[st.k].last=sd;save()}return 'ok'}   /* 리듬 곡이 없는 쌍은 첫 듣기로 배움 */
  if(st.type==='story'){await X.unitStory(UN[st.u],st.k);return 'ok'}
  if(st.type==='words'){const items=wordsOf(UN[st.u],st.ks);if(!items.length)return 'ok';r=await L._runMod('pairWords',{items,t},m);if(!r)return null;if(r.error)return 'fail';addReps(r.call,r.resp);return 'ok'}
- if(st.type==='rally'){let k=st.k;if(k==='auto'){const w=WRONG.map(id=>SPOT[id].pair).filter(hasRhythm);k=w[0]||Object.keys(ST.pairs).filter(hasRhythm).sort((a,b)=>(ST.pairs[a].last||0)-(ST.pairs[b].last||0))[0];if(!k)return 'ok';st.k=k}
+ if(st.type==='rally'){autoK(st);const k=st.k;if(!k||k==='auto')return 'ok';
   const s=SENT[k],hq=Q.get('how'),sk=st.plain||st.half&&hasDrill(k)?[]:songsOf(k),howO=hq!=null?hq==='1':!ST.seen.rally;
   if(sk.length){let call=0,resp=0,taps=0,of=0;   /* 쌓기 곡(구름 · 동전) — 나눈 쌍은 곡 둘을 차례로 */
    for(const x of sk){CURS=s;r=await L._runMod('rally',{key:x,item:{},sent:s,mode:'practice',prev:[],day:1,pilot:{calm:true},how:howO,stack:true},m);CURS=null;
     if(!r)return null;if(r.error||!r.ok)return 'fail';call+=r.reps|0;resp+=r.taps|0;taps+=r.taps|0;of+=r.of|0}
    addReps(call,resp);ST.seen.rally=1;ST.seen.stack=1;learn([k],sd);ST.pairs[k].last=sd;const rs=dayRec().stats.rally||{};rs[k]={taps,of,stack:1};stat('rally',rs);return 'ok'}
   if(!hasDrill(k)){learn([k],sd);return 'ok'}
-  CURS=s;r=await L._runMod('rally',{key:k,item:{},sent:s,mode:'practice',prev:[],day:1,pilot:{calm:true},how:howO},m);CURS=null;
+  CURS=s;r=await L._runMod('rally',{key:k,item:{},sent:s,mode:'practice',prev:[],day:1,pilot:{calm:true},how:hq!=null?hq==='1':!ST.seen.r14},m);CURS=null;   /* 12-25 검수: 짧은 곡(14칸)은 쌓기 곡과 꼴이 달라 처음 열 때 하는 법을 따로 */
   if(!r)return null;if(r.error||!r.ok)return 'fail';const P=L._rally&&L._rally.plan,plays=r.again?2:1,lis=P?P.bars.filter(b=>b.kind==='listen'&&(b.who==='pa'||b.who==='me')).length:0;
-  addReps(lis*plays,r.sayAlong|0);ST.seen.rally=1;learn([k],sd);ST.pairs[k].last=sd;const rs=dayRec().stats.rally||{};rs[k]={taps:r.taps|0,of:r.of|0};stat('rally',rs);return 'ok'}
+  addReps(lis*plays,r.sayAlong|0);ST.seen.rally=1;ST.seen.r14=1;learn([k],sd);ST.pairs[k].last=sd;const rs=dayRec().stats.rally||{};rs[k]={taps:r.taps|0,of:r.of|0};stat('rally',rs);return 'ok'}
  if(st.type==='target'){let ids,kind;
   const tq=targetQs(st);ids=tq.ids;const fill=tq.fill.map(mkQ);if(!ids.length&&!fill.length)return 'ok';
   r=await L._runMod('pick',{mode:'target',qs:ids.map(mkQ),fill,hearts:st.hearts||3,need:st.need||5,t:tpick('target')},m);if(!r)return null;if(r.error)return 'fail';addReps(r.call,r.resp);
@@ -415,6 +416,12 @@ async function runStep(st,i,n){const sd=sdIdx(),m=meta(i,n);let r;
   if(r.win){ST.vols[st.v]=today();save()}stat('volStage',{n:r.n,of:r.of,win:r.win,v:st.v});LOSE=r.first.filter(f=>!f.ok).map(f=>f.key).filter((x,j,a)=>a.indexOf(x)===j).slice(-3);return r.win||r.hearts>0||r.stuck?'ok':'lose'}
  return 'ok'}
 
+/* 쉬고 온 날 「틀린 쌍 리듬」: 어느 쌍을 할지 판 사이 한 장 전에 정함(카드 이름 · 시간이 실제 판과 같게 · 12-25 검수) */
+function autoK(st){if(st.type!=='rally'||st.k!=='auto')return;const w=WRONG.map(id=>SPOT[id].pair).filter(hasRhythm);
+ const k=w[0]||Object.keys(ST.pairs).filter(hasRhythm).sort((a,b)=>(ST.pairs[a].last||0)-(ST.pairs[b].last||0))[0];if(k)st.k=k}
+/* 같은 날 같은 판이 둘 이상이면(첫 듣기 · 리듬) 몇 번째 대화인지 · 장면 이름 — 「✓ 구문 쌓기 → 구문 쌓기」 처럼 같아 보이지 않게 */
+function ordOf(S,j){const x=S[j];if(!x||!['intro','rally'].includes(x.type))return '';const same=S.filter(y=>y.type===x.type);if(same.length<2)return '';
+ const n=same.indexOf(x),u=PAIR[x.k]?UN[PAIR[x.k].u]:null;return (t('ord')[n]||String(n+1))+(u?' · '+u.title[UI]:'')}
 // ── 판 사이 한 장(다음에 손이 할 일 · 1.6초 · 누르면 바로) ──
 const NXI={pick:'<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="5" rx="2.5" fill="currentColor"/><rect x="4" y="11.5" width="20" height="5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="19" width="20" height="5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
  tap:'<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="4.5" fill="currentColor"/><circle cx="14" cy="14" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
@@ -426,8 +433,8 @@ function nxOf(st){const u=st.ks&&st.ks.length&&PAIR[st.ks[0]]?UN[PAIR[st.ks[0]].
 // 판 사이 한 장: ✓ 방금 끝난 것 → 다음 것 · 걸리는 시간(누르면 바로)
 const snOf=st=>{if(!st)return '';const c=st.type==='target'&&(st.ks&&st.ks.length&&PAIR[st.ks[0]]&&UN[PAIR[st.ks[0]].u].target==='C'||st.from==='wrong'&&WRONG[0]&&SPOT[WRONG[0]].kind==='C');return t(c?'sn_targetC':isStack(st)?'sn_stack':'sn_'+st.type)};
 const isStack=st=>st.type==='rally'&&!st.plain&&st.k&&st.k!=='auto'&&!(st.half&&hasDrill(st.k))&&songsOf(st.k).length>0;
-function card(st,prev){const [ic,a,b]=nxOf(st),hb=st.type==='allHeard';$('nxIc').innerHTML=NXI[ic];$('nxA').textContent=a;
- $('nxD').textContent=st.owed?t('owedD'):prev?'✓ '+snOf(prev):'';$('nxB').textContent=hb?'':(b?b+' · ':'')+dur(estStep(st));show('nx');
+function card(st,prev,oc,op){autoK(st);if(prev)autoK(prev);   /* 앞 판이 'auto' 리듬이면 실제로 돈 곡 이름(구문 쌓기)으로 */const [ic,a,b0]=nxOf(st),hb=st.type==='allHeard',b=oc||b0;$('nxIc').innerHTML=NXI[ic];$('nxA').textContent=a;
+ $('nxD').textContent=st.owed?t('owedD'):prev?'✓ '+snOf(prev)+(op?' · '+op.split(' · ')[0]:''):'';$('nxB').textContent=hb?'':(b?b+' · ':'')+dur(estStep(st));show('nx');
  return new Promise(r=>{let done=false;const go=()=>{if(done)return;done=true;$('nx').onpointerdown=null;r()};$('nx').onpointerdown=go;setTimeout(go,hb?1500:b?3000:2000)})}
 
 // ── 하루 돌리기 ──
@@ -443,7 +450,7 @@ async function runDay(kind){if(RUNNING)return;RUNNING=true;HOLD=L.today();try{
   if(S[i].type==='story'){await runStep(S[i],0,0);d.done[i]=1;d.skip[i]=1;save();continue}   /* 이야기 한 쪽 = 그 자체가 화면(판 사이 한 장 · 진행 칸 없음) */
   const vis=S.map((x,j)=>x.type==='story'?false:j<i?!d.skip[j]:j===i||!stepEmpty(x)),vi=vis.slice(0,i).filter(Boolean).length,vn=vis.filter(Boolean).length;
   const nj=S.findIndex((x,j)=>j>i&&!d.done[j]&&x.type!=='story'&&!stepEmpty(x));NEXTST=nj>=0?S[nj]:null;   /* 첫 듣기 「다음」 단추가 실제 다음 단계를 말하게 */
-  await card(S[i],prev);let r=await runStep(S[i],vi,vn);NEXTST=null;
+  await card(S[i],prev,ordOf(S,i),prev?ordOf(S,S.indexOf(prev)):'');let r=await runStep(S[i],vi,vn);NEXTST=null;
   while(r==='lose'||r==='fail'){const a=r==='lose'?await askLose():await ask(t('noSnd'),t('retry'),t('skip'));if(a!=='again'){r='ok';break}r=await runStep(S[i],vi,vn)}
   if(r===null){home();return}d.done[i]=1;prev=S[i];save()}
  d.finished=1;if(d.kind==='first'&&!ST.story.v[curVol()])ST.story.due=1;save();result()}finally{RUNNING=false}}   /* 첫 판 뒤 홈 「이야기 이어 읽기」 */
@@ -518,7 +525,7 @@ L.reg('allListen',{async run(stage,o){const t=o.t,R={ok:true,first:[],call:0};co
 // ── 화면 ──
 const show=id=>{for(const s of document.querySelectorAll('.scr'))s.classList.toggle('on',s.id===id);const tb=!!ST.sd.length&&['home','pkS','rec'].includes(id);$('advTabs').hidden=!tb;$('app').classList.toggle('tb',tb);   /* 첫날 꼴엔 아래 띠 없음 */
  for(const b of $('advTabs').querySelectorAll('button'))b.classList.toggle('on',b.dataset.go===id)};
-function applyUI(){document.documentElement.lang=UI;for(const e of document.querySelectorAll('[data-t]'))e.textContent=e.dataset.t==='promiseS'?t('promiseS',minOf(estPlan(planDay('day')))):e.dataset.t==='short'?t('short',minOf(estPlan(planDay('short')))):t(e.dataset.t);for(const e of document.querySelectorAll('[data-ta]'))e.setAttribute('aria-label',t(e.dataset.ta))}
+function applyUI(){document.documentElement.lang=UI;{const a=$('hLangA');if(a){a.href='../start/index.html?intro=0&ui='+UI;a.setAttribute('aria-label',t('otherLang'))}}   /* 12-25 세 언어 첫 화면으로(이 무대 기록 dkbeat.en.adv · sd 그대로) */for(const e of document.querySelectorAll('[data-t]'))e.textContent=e.dataset.t==='promiseS'?t('promiseS',minOf(estPlan(planDay('day')))):e.dataset.t==='short'?t('short',minOf(estPlan(planDay('short')))):t(e.dataset.t);for(const e of document.querySelectorAll('[data-ta]'))e.setAttribute('aria-label',t(e.dataset.ta))}
 function setUI(u){UI=u;ST.ui=u;save();build();partChunks();applyUI();home()}
 const unitOfToday=()=>{const p=dayRec().plan,st=p&&p.steps.find(s=>s.ks&&s.ks.length);return st&&PAIR[st.ks[0]]?UN[PAIR[st.ks[0]].u]:PAIR[nextPairs(1)[0]]?UN[PAIR[nextPairs(1)[0]].u]:null};
 /* 12-24 2권 홈: 첫날 = 권 이야기 한 줄(hook) · ▶ 하나 · 「일 영어부터」 작은 줄(2권 바로) / 2일째부터 = 권 한 줄 고르기 · 지금 단원 6칸(누르면 지도) · (첫 판 뒤) 이야기 이어 읽기 */
@@ -533,10 +540,10 @@ function home(){HOLD=null;stopPlay();applyUI();const first=!ST.sd.length,d=ST.da
  const ml=X.homeLine();$('hMap').innerHTML=ml;$('hMap').hidden=!ml;$('hMap').onclick=()=>X.mapOpen();
  $('hStory').textContent=t('stReadBtn');$('hStory').onclick=()=>X.firstStory().then(home);
  const L0=lastSd(),gap=L0?dnum(today())-dnum(L0):0,np=nextPairs(2),u=unitOfToday(),owe=dueList(sdIdx()).length;
- $('hReps').textContent=repsOf();
+ $('hReps').textContent=repsOf();$('home').classList.toggle('r0',!repsOf());   /* 12-25 검수: 시작 전 「0」 이 가장 큰 글이 되지 않게 */
  const pl=fin||started?null:planDay('day'),mins=pl?minOf(estPlan(pl)):2,npl=pl?pl.steps.filter(x=>x.type==='intro').length:0;
  const owed=pl&&pl.steps[0]&&pl.steps[0].owed;
- $('hLine').textContent=owed?(u?t('hNew',u.title[UI])+'\n':'')+t('owedH'):fin?t('hDone'):started?(u?t('hNew',u.title[UI]):''):gap>=2&&learned().length?t('hBack',mins):owe>32?t('hSlow'):np.length&&u?t('hNew',u.title[UI])+(owe&&npl?'\n'+t('hTwo',owe,npl):''):t('hAll');
+ $('hLine').textContent=owed?(u?t('hNew',u.title[UI])+'\n':'')+t('owedH'):fin?t('hDone'):started?(u?t('hNew',u.title[UI]):''):gap>=2&&learned().length?(owe?t('hBack',gap,owe):t('hBack0',gap)):owe>32?t('hSlow'):np.length&&u?t('hNew',u.title[UI])+(owe&&npl?'\n'+t('hTwo',owe,npl):''):t('hAll');
  $('hGo').innerHTML=esc(fin?t('more'):started?t('cont'):t('today',mins));$('hGo').onclick=()=>runDay(fin?'more':'day');
  $('hShort').hidden=!!(fin||started||gap>=2&&learned().length||!np.length);$('hShort').onclick=()=>runDay('short');
  show('home')}
@@ -579,7 +586,7 @@ function record(){HOLD=null;stopPlay();applyUI();const pts=ST.ear.slice(),sents=
  $('recBody').insertAdjacentHTML('afterbegin','<div class="rCard recLv"><div class="rEarH"><b>'+esc(t('lvN',lv))+'</b><span>'+(X.toNext(P)!=null?esc(t('lvToNext',X.toNext(P))):'')+'</span></div><i class="recLvBar"><u style="width:'+Math.round(X.bar(P)*100)+'%"></u></i></div>');
  if(up>=4)$('recBody').querySelector('.rCard:nth-child(2)').insertAdjacentHTML('beforeend','<p class="recUp">'+esc(t('earUp',up))+'</p>');
  $('recBody').insertAdjacentHTML('beforeend',(mv?'<div class="rCard"><div class="rEarH"><b>'+esc(t('recMoved'))+'</b><span><em>'+mv+'</em></span></div></div>':'')
-  +'<button type="button" class="pkGo" id="recNoteB"><span>'+esc(t('recNote'))+'</span><em>›</em></button>'
+  +'<button type="button" class="pkGo" id="recNoteB"><span>'+esc(t('noteBtn'))+'</span><em>›</em></button>'
   +'<div class="recBk"><button type="button" class="btnSub" id="rGetE">'+esc(t('bkGive'))+'</button><button type="button" class="btnSub" id="rPutE">'+esc(t('bkPut'))+'</button></div><p class="recBkN" id="rBkN" aria-live="polite"></p>');
  $('recNoteB').onclick=()=>X.noteOpen(null);const nt=x=>{$('rBkN').textContent=x};
  $('rGetE').onclick=()=>L.advBackup&&L.advBackup.give(nt);$('rPutE').onclick=()=>L.advBackup&&L.advBackup.pick(nt);
@@ -592,8 +599,8 @@ function pickScr(){HOLD=null;stopPlay();applyUI();const ks=Object.keys(ST.pairs)
    for(const u of us){const lk=u.pairs.filter(p=>ST.pairs[p.key]);h+='<b class="pkU"><small>'+esc(u.lab)+'</small> '+esc(u.title[UI])+'</b>';
     h+='<button type="button" class="pkGo" data-a="target" data-u="'+u.key+'"><span>'+esc(t(u.target==='C'?'pkPickC':'pkPickR'))+'</span><em>▶</em></button>';
     h+='<button type="button" class="pkGo" data-a="role" data-u="'+u.key+'"><span>'+esc(t('pkRole'))+'</span><em>▶</em></button>';
-    for(const p of lk){if(songsOf(p.key).length)h+='<button type="button" class="pkGo" data-a="stack" data-k="'+p.key+'"><span>'+esc(t('pkStack'))+'<small lang="en">'+esc(p.me.text)+'</small></span><em>▶</em></button>';
-     if(hasDrill(p.key))h+='<button type="button" class="pkGo" data-a="rally" data-k="'+p.key+'"><span>'+esc(t('pkRally'))+'<small lang="en">'+esc(p.me.text)+'</small></span><em>▶</em></button>'}}}}
+    for(const p of lk){if(songsOf(p.key).length)h+='<button type="button" class="pkGo" data-a="stack" data-k="'+p.key+'"><span>'+esc(t('pkStack')+' · '+dur(estRally({type:'rally',k:p.key})))+'<small lang="en">'+esc(p.me.text)+'</small></span><em>▶</em></button>';
+     if(hasDrill(p.key))h+='<button type="button" class="pkGo" data-a="rally" data-k="'+p.key+'"><span>'+esc(songsOf(p.key).length?t('pkShort')+' · '+dur(63):t('pkRally'))+'<small lang="en">'+esc(p.me.text)+'</small></span><em>▶</em></button>'}}}}
  $('pkBody').innerHTML=h;show('pkS');const el=$('pkV'+curVol());if(el&&document.querySelector('#pkV1,#pkV2')!==el)el.scrollIntoView({block:'start'})}
 async function freeRun(st){if(RUNNING)return;RUNNING=true;HOLD=L.today();try{if(!ST.sd.includes(today())){ST.sd.push(today());ST.sd.sort();save()}await card(st);const r=await runStep(st,0,0);if(r==='fail'){await ask(t('noSnd'),t('retry'),t('home'))}}finally{RUNNING=false}pickScr()}
 $('pkBody').onclick=e=>{const vb=e.target.closest('[data-vol]');if(vb){setVol(+vb.dataset.vol);return pickScr()}const b=e.target.closest('.pkGo');if(!b)return;const a=b.dataset.a;
