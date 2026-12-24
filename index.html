@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>도카도카 비트</title>
-<meta http-equiv="refresh" content="0; url=beat-game/lab/live/index.html">
-<script>location.replace('beat-game/lab/live/index.html' + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=beat-game/lab/start/index.html">
+<script>/* 꼬리가 붙은 옛 링크(?only= · ?day= …)는 일본어 무대로, 그냥 열면 세 언어 첫 화면으로 */
+location.replace('beat-game/lab/' + (location.search ? 'live' : 'start') + '/index.html' + location.search + location.hash);</script>
 </head>
 <body style="background:#1d1624;color:#fff;font-family:sans-serif;text-align:center;padding-top:40vh">
-<a href="beat-game/lab/live/index.html" style="color:#ffd76a">도카도카 비트 열기</a>
+<a href="beat-game/lab/start/index.html" style="color:#ffd76a">도카도카 비트 열기</a>
 </body>
 </html>

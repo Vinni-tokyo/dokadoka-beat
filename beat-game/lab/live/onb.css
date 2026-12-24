@@ -175,3 +175,7 @@ a.rcRow{color:inherit;text-decoration:none}
 .hEnd .eT{display:contents}
 .hEnd .eT b{flex:1 0 100%;font-size:18px}
 .hEnd .eT span{flex:1;min-width:0}
+
+/* 12-25 세 언어 첫 화면(../start/)으로 */
+.hLang{flex:none;margin-left:auto;height:48px;padding:0 6px;display:flex;align-items:center;gap:5px;font-size:14px;font-weight:700;color:var(--sub);text-decoration:none}
+.hLang svg{width:18px;height:18px}
