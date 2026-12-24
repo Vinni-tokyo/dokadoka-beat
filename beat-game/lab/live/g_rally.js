@@ -395,7 +395,7 @@ LIVE.reg('rally',{async run(stage,o){
     PT.forEach((p,i)=>{if(!p.tg)return;const z=PT[i+1];p.at=z?p.t+(z.t-p.t)/3:p.t+E/3;p.ox=z?p.x+(z.x-p.x)/3:p.x+E*SPD/3;   /* 27차: 꼭대기 → 호의 앞 1/3(그 자리 공 높이 ≈ 32px · 8분 호 ≈ 21px > 장애물 16px) */p.n.at=p.at;if(p.n.el)p.n.el.style.left=p.ox.toFixed(1)+'px'});
     if(!gnd.isConnected)view.prepend(gnd)}   /* 땅 선 = 띠 창에 고정(고른 선이라 흘러도 같아 보임 · 긴 요소 안 만듦) */
    lit=null;ckOn=-2;bk=''}
-  const lab=g=>!g?['','',' ']:g.rest?(g.swap?['rs','역할 바꿔요'+(g.nxb&&g.nxb.ask?' · 이번엔 내가 물어요':''),TM&&g.nxw==='me'?'me up':g.nxw]:g.nxb?lab(g.nxb):['','',' ']):g.bc?(g.who==='pa'?['bl','<i class="ic">'+ICO.ear+'</i>원어민 · '+(TM?(g.auto?'들어요':''+(TM?'상자가 오면 톡':'들으며 톡톡')+''):(TR?'들으며':'듣고')+' 톡'),'pa']:[g.ask?'bq':g.ans?'ba':g.mic?'bm':'bs',(g.mic?'<i class="bcMic"></i>':'')+(g.ask?XR.bcAsk||'나 · 물어요':g.ans?XR.bcAns||'나 · 대답해요':TM?(g.cell<6?'나 · 치지 말고 말해요':'나 · 말해요'):'나 · 말하며 톡'),TM?'me up':'me']):g.kind==='tut'?['t',RUN?'이제 직접 · '+(TR?TR.tx(o.key).HOP:'장애물 앞에서 톡'):'따라 쳐 보기 · 공이 원에 닿을 때 톡',g.w]   /* 12-22 ⑨ 쉼 칸 = 다음 차례 색 · 주고받기 말하기 칸 = 물어요/대답해요 · ⑧ 첫 말하기 칸만 연두 마이크 점 깜빡 */:g.who==='pa'?(g.kind==='listen'?['pl','<i class="ic">'+ICO.ear+'</i>'+PN+' · 들어요','pa']:['ph',PN+' · 톡','pa'])
+  const lab=g=>!g?['','',' ']:g.rest?(g.swap?['rs','역할 바꿔요'+(g.nxb&&g.nxb.ask?' · 이번엔 내가 물어요':''),TM&&g.nxw==='me'?'me up':g.nxw]:g.nxb?lab(g.nxb):['','',' ']):g.bc?(g.who==='pa'?['bl','<i class="ic">'+ICO.ear+'</i>원어민 · '+(TM?(g.auto?'들어요':'동전이 오면 톡'):(TR?'들으며':'듣고')+' 톡'),'pa']:[g.ask?'bq':g.ans?'ba':g.mic?'bm':'bs',(g.mic?'<i class="bcMic"></i>':'')+(g.ask?XR.bcAsk||'나 · 물어요':g.ans?XR.bcAns||'나 · 대답해요':TM?(g.cell<6?'나 · 치지 말고 말해요':'나 · 말해요'):'나 · 말하며 톡'),TM?'me up':'me']):g.kind==='tut'?['t',RUN?'이제 직접 · '+(TR?TR.tx(o.key).HOP:'장애물 앞에서 톡'):'따라 쳐 보기 · 공이 원에 닿을 때 톡',g.w]   /* 12-22 ⑨ 쉼 칸 = 다음 차례 색 · 주고받기 말하기 칸 = 물어요/대답해요 · ⑧ 첫 말하기 칸만 연두 마이크 점 깜빡 */:g.who==='pa'?(g.kind==='listen'?['pl','<i class="ic">'+ICO.ear+'</i>'+PN+' · 들어요','pa']:['ph',PN+' · 톡','pa'])
    :g.who==='me'?(g.kind==='listen'?['ml','<i class="ic">'+ICO.ear+'</i>'+MT+' · 들어요','me']:['mh'+(g.hide?'x':''),MT+' · 말하며 톡'+(g.hide?' · 일본어 없이':''),'me']):['','',' '];
   // 불티(딱만): 고리 위로 작은 연두 점 4개가 위쪽 부채꼴(−135° ~ −45°)로 튀었다 사라짐(280ms · 퍼지는 원 아님)
   // 타겟 원 깨짐(25차): 조각(원 색 · 5×2.5px)이 위 · 옆으로 튀었다 떨어지며 사라짐(320ms) — 퍼지는 원 · 모이는 원 아님
@@ -458,7 +458,7 @@ LIVE.reg('rally',{async run(stage,o){
     const it=inst.get(g);if(it!==lit){if(lit){lit.el.classList.remove('cur');if(BC)lit.el.classList.add('past');lit.ks.forEach(c=>c.classList.remove('on'));if(lit.st>=0&&lit.kk[lit.st]){const k=lit.kk[lit.st];k.style.transform=k.style.visibility='';k.classList.remove('st')}lit.st=-1}lit=it;ckOn=-2;if(it)it.el.classList.add('cur')}
     if(it){let ci=-1;it.ck.forEach((c,i)=>{if(now>=g.a+c[1]*E-.1)ci=i});if(now>g.a+(g.vend||it.len)+.12)ci=-1;if(ci!==ckOn){ckOn=ci;it.ks.forEach((c,i)=>c.classList.toggle('on',i===ci))}
      // 26차 뜻 붙잡기: 소리 나는 덩어리(머리 ~ 다음 덩어리 머리 · 끝 덩어리는 목소리 끝 0.12초 뒤까지)의 뜻은 왼쪽으로 잘려도 화면 왼쪽 14px 에 붙어 통째로 · 다음 덩어리 뜻과 겹치면 그때 사라짐
-     if(per){let si=-1;it.ck.forEach((c,i)=>{if(now>=g.a+c[1]*E)si=i});if(si===it.ck.length-1&&now>g.a+(g.vend||it.len)+.12)si=-1;
+     if(per&&!TM){let si=-1;it.ck.forEach((c,i)=>{if(now>=g.a+c[1]*E)si=i});if(si===it.ck.length-1&&now>g.a+(g.vend||it.len)+.12)si=-1;
       const cam0=W0*ANC-(now-t0)*SPD;for(const s2 of new Set([it.st,si])){if(s2<0||!it.kk[s2])continue;const kel=it.kk[s2];let dx=0,hid=false;
        if(s2===si){const L=cam0+it.xs[s2];if(L<14){dx=14-L;if(s2+1<it.xs.length&&14+it.kw[s2]+8>cam0+it.xs[s2+1])hid=true}}
        const tf=dx?'translateX('+dx.toFixed(1)+'px)':'';if(kel.style.transform!==tf)kel.style.transform=tf;kel.classList.toggle('st',!!dx);const vv=hid?'hidden':'';if(kel.style.visibility!==vv)kel.style.visibility=vv}
@@ -625,7 +625,7 @@ LIVE.reg('rally',{async run(stage,o){
   root.dataset.view=view;root.dataset.who=seg.who;root.dataset.tw=seg.w||'';root.classList.toggle('hide',!!seg.hide);
   const fin=seg.who==='end',tl=fin||A?tally():null,low=fin&&tl.got<P.taps/2;
   root.classList.toggle('fin',pil&&fin);if(pil&&fin)endEl.textContent=tl.got?'익히기 끝 · '+tl.got+'번 쳤어요':'익히기 끝';   /* 단계 이름(박에 맞춰 익히기)은 위 줄에 있으니 「익히기 끝」만 · 전체 이름은 375 에서 넘침(390px) */
-  if(A)return A.show(seg,fin,A.beat?(tl.got?P.taps+'번 중 '+tl.got+'번 맞았어요':'다음엔 쿵에 맞춰 톡'):low&&plays<2?(tl.got?'박에 맞춰 '+tl.got+'번':'이번엔 듣기만 했어요'):pil||P.bc?'익히기 끝 · '+(tl.got?'박에 맞춰 '+tl.got+'번':'다음엔 박에 맞춰 톡'):!low?'잘했어요':tl.got?'박이 아직 낯설어요':'이번엔 듣기만 했어요');
+  if(A)return A.show(seg,fin,A.beat?(tl.got?'동전 '+P.taps+'개 중 '+tl.got+'개를 모았어요':'다음엔 쿵에 맞춰 톡'):low&&plays<2?(tl.got?'박에 맞춰 '+tl.got+'번':'이번엔 듣기만 했어요'):pil||P.bc?'익히기 끝 · '+(tl.got?'박에 맞춰 '+tl.got+'번':'다음엔 박에 맞춰 톡'):!low?'잘했어요':tl.got?'박이 아직 낯설어요':'이번엔 듣기만 했어요');
   if(pil)return showPil(seg,tut,fin);
   guide.textContent=tut?'막대가 점에 닿을 때 화면 어디든 톡 · 점수는 안 매겨요':'';   /* 치는 칸은 띠가 · 듣는 칸은 예고 줄이 같은 말을 함(12-21 같은 말 두 번 뺌) */
   if(view==='hit')setState('tap',tut?'톡':seg.who==='pa'?'상대 말 따라 · 톡':MT+' · 톡',tut?tutSub(seg):seg.hide?'글 없이':'');   /* 12-19 검수 Y1: 띠 글 하나로 누구 말인지 · 오른쪽 작은 글은 판정 한 줄 자리 */

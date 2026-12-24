@@ -50,7 +50,7 @@
 .tnOut button{width:240px}
 /* 박 판(12-25): 위 = 말소리 조각구름(원어민 보라 · 나 연두) · 아래 = 공과 상자 */
 .rdBox.bt{--rdT:230px}
-.bt .rdS{top:66px}
+.bt .rdS{top:calc(var(--rdT) + var(--raJ,34px)*1.12 - 84px - 39px - var(--raJ,34px)*1.12)}   /* 구름 밑 = 땅 위 97(뛴 공의 머리) · 구름 키 = 글 줄 + 39 */
 .bt .rdBall b{transition:transform .07s ease-out}
 .bt .rdBall.rdy b{transform:scale(1.05,.95)}
 .bt .tnJ{top:calc(var(--raLy) + 19px + 23px + var(--rdT) + var(--raJ,34px)*1.12 + 62px)}
@@ -59,27 +59,30 @@
 .bt .rdBall b{scale:1.25}   /* 공 30px(부딪히는 셈은 그대로) */
 .tnP[hidden]{display:none}
 
-.tnBt{position:absolute;left:0;top:calc(var(--rdT) - 66px + var(--raJ,34px)*1.12 - 12px)}   /* 상자 자리의 기준 = 땅 위 25 */
+.tnBt{position:absolute;left:0;top:calc(var(--raJ,34px)*1.12 + 39px + 72px);z-index:2}   /* 동전 자리의 기준 = 땅 위 25 */
 .bt .raLbl.me.up{top:var(--raLy)}
 .bt .rdTip{top:calc(var(--raLy) + 23px + var(--rdT) + var(--raJ,34px)*1.12 + 84px);font:700 18px/1.2 var(--ff);color:var(--txt)}
-/* 머리 위 상자: 밑 = 땅 위 80px(tnBt 윗변 = 땅 위 25 → 80 + 34 − 25 = 89) */
-.tnX{position:absolute;top:-89px;width:34px;height:34px;margin-left:-17px;box-sizing:border-box;border:3px solid #ffcf3f;border-radius:8px;background:linear-gradient(#ffcf3f,#ffcf3f) 50% 50%/3px 100% no-repeat,linear-gradient(#ffcf3f,#ffcf3f) 50% 50%/100% 3px no-repeat,#8a6510;transition:opacity .2s}   /* 노랑 = 치는 것(연두 = 내가 말하는 것과 안 섞이게) */
+/* 구름 앞머리에 박힌 동전: 밑 = 땅 위 84 */
+.tnX,.tnCo,.tnC.sc i{border-radius:50%;box-sizing:border-box;border:3px solid #ffe28a;background:linear-gradient(#a8730a,#a8730a) 50% 50%/4px 13px no-repeat,#ffc52e}
+.tnX{position:absolute;top:-93px;width:34px;height:34px;margin-left:-17px;transition:opacity .2s}
 .tnX.br{visibility:hidden}
-.tnXf{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:12px;background:#fff;z-index:5;pointer-events:none}
-.tnXp{position:absolute;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:3px;background:#ffcf3f;z-index:5;pointer-events:none}
-.tnXp.w{background:#fff;width:9px;height:9px}
-.tnX.no{border-color:#4a4a5c;background:#1c1c26;transform:translateY(78px) rotate(14deg);opacity:0;transition:transform .42s ease-in,opacity .42s ease-in,background .1s}
+.tnX.no{border-color:#5a5a6c;background:#3a3a48}
+.tnCo{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:6;pointer-events:none}
+.tnC.sc{left:26px;top:14px;display:flex;align-items:center;gap:7px;font-size:24px}
+.tnC.sc i{width:22px;height:22px;border-width:2px;background-size:3px 9px,auto}
 /* 말소리 조각구름(12-25 사용자 「기차가 아니라 말소리 구름 · 뭉개뭉개 말고 조각구름」): 납작한 몸 + 위로 작은 봉우리 둘 + 떨어져 나온 조각 둘 · 테두리 · 바퀴 · 이음쇠 없음 */
-.bt.tn .rdS .rdJ{--cl:#2b2647;border:0;border-radius:24px 24px 18px 22px;background:var(--cl);padding:8px 18px}
+.bt.tn .rdS .rdJ{--cl:#2b2647;border:0;border-radius:26px 26px 20px 24px;background:var(--cl);margin:0;padding:7px 18px 32px 46px}
+.bt.tn .rdK{margin:-31px 0 0 46px;font-size:18px;z-index:1}   /* 뜻도 구름 안에 · 구름과 함께 흘러감 */
 .bt.tn .rdS.me .rdJ{--cl:#2a3416}
 .bt.tn .rdS.cur.pa .rdCk.on .rdJ{--cl:#4c4088;background:var(--cl)}
 .bt.tn .rdS.cur.me .rdCk.on .rdJ{--cl:#4c6118;background:var(--cl)}
 .bt.tn .rdCk+.rdCk::before{display:none}
 .bt.tn .rdJ::before{content:"";position:absolute;z-index:-1;left:20%;top:-14px;width:40px;height:34px;border-radius:50%;background:var(--cl);box-shadow:32px 5px 0 -3px var(--cl),-22px 9px 0 -7px var(--cl)}
 .bt.tn .rdJ::after{left:auto;right:-17px;bottom:9px;width:13px;height:8px;border-radius:8px;background:var(--cl);box-shadow:-6px 10px 0 -1px var(--cl),9px -9px 0 -2px var(--cl)}
-.bt.tn .rdCk:nth-child(even) .rdJ{border-radius:22px 24px 24px 17px}
+.bt.tn .rdCk:nth-child(even) .rdJ{border-radius:24px 26px 26px 20px}
 .bt.tn .rdCk:nth-child(even) .rdJ::before{left:auto;right:20%;box-shadow:-34px 6px 0 -5px var(--cl),22px 10px 0 -8px var(--cl)}
 /* 남은 기회 = 하트(박 판) */
 .tnL.ht{transform-origin:100% 50%}
 .tnL.ht i{width:22px;height:20px;border-radius:0;border:0;background:#fff;clip-path:path('M11 19C4 13 1 10 1 6a5 5 0 0 1 10-2a5 5 0 0 1 10 2c0 4-3 7-10 13z')}
 .tnL.ht i.x{border:0;background:#3a3a48}
+@media (max-width:380px){.bt.tn .rdS .rdJ{padding-left:41px;padding-right:9px}.bt.tn .rdK{margin-left:41px}.bt.tn .rdJ::after{display:none}}   /* 작은 폰: 이웃 구름이 안 겹치게 */
