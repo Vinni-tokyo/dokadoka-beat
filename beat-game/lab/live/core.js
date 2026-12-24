@@ -563,7 +563,8 @@ function makeStage(){
    zone.addEventListener('pointerdown',down);window.addEventListener('keydown',key);
    S.off.push(()=>{zone.removeEventListener('pointerdown',down);window.removeEventListener('keydown',key)})},
   wait(sec){return new Promise(r=>{if(S.aborted)return r(false);const w=()=>r(!S.aborted);wake.push(w);later(w,sec*1000)})},
-  async at(t){while(!S.aborted&&A.ctx.currentTime<t)await stage.wait(Math.max(.005,Math.min(.25,t-A.ctx.currentTime)));return !S.aborted},
+  /* 12-25: 소리 장치가 저절로 서면(전화 · 다른 앱) 1초 뒤 깨워 보고, 안 깨면 보통 시계로 남은 시간만큼만 더 기다림 → 화면이 끝없이 서 있지 않게. 멈춤(HOLD) 중에는 wait 가 서 있어 안 셈 */
+  async at(t){let c=A.ctx.currentTime,q=0;while(!S.aborted&&A.ctx.currentTime<t){const d=Math.max(.005,Math.min(.25,t-A.ctx.currentTime));await stage.wait(d);const n=A.ctx.currentTime;if(n>c){c=n;q=0}else if((q+=d)>1){if(!HOLD&&A.ctx.state!=='running')A.ctx.resume().catch(()=>{});if(q>1+Math.max(.5,t-c))break}}return !S.aborted},
   // 마이크: 곡 도중에 열면 블루투스가 통화 모드로 바뀌어 지연이 흔들릴 수 있음 → 말할 판에서만 열 것
   mic:{async open(){if(S.mic)return true;try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}});
      if(S.dead){st.getTracks().forEach(t=>t.stop());return false}
