@@ -98,3 +98,6 @@
 .auAns .auMore1{color:var(--sub);font-size:13px;margin-top:2px}   /* ③ 틀렸을 때 「끝에 한 번 더」 */
 .wd .wdTag.ad{font-family:var(--ff);font-size:13px}   /* ② 이 광고의 낱말 i/n(도트 글꼴 아님) */
 #foot .auMic.rec{min-height:30px;padding:0}   /* ⑥ 🔴: result.css 의 .rec{min-height:48px} 가 녹음 줄에 걸려 18px 커지며 대화 칸이 줄던 것 */
+/* 12-24 출처 줄(영상 바로 밑 · 작게 · 원본 링크) */
+.avSrc{flex:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px;margin:6px 0 0;font-size:12px;line-height:1.4;color:var(--sub)}.avSrc[hidden]{display:none}.avSrc b{font-weight:700;color:var(--tx,#fff)}.avSrc a{color:var(--sub);text-decoration:underline;white-space:nowrap}
+.avSrc small{flex-basis:100%;font-size:11px}

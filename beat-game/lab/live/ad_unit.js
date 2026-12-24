@@ -11,7 +11,7 @@
 (function(){'use strict';
 const L=window.LIVE,$=id=>document.getElementById(id),esc=L.esc,KEY='dkbeat.ad.unit',here=((document.currentScript&&document.currentScript.src)||'').replace(/[^/]*$/,'');
 if(/[?&]reset=1/.test(((performance.getEntriesByType('navigation')[0])||{}).name||''))try{localStorage.removeItem(KEY)}catch(e){}
-let U=[];const UP=fetch(here+'ad_units.json?v=2').then(r=>r.json()).then(j=>{U=j.units||[];return U}).catch(()=>{U=[];return U});
+let U=[];const UP=fetch(here+'ad_units.json?v=3').then(r=>r.json()).then(j=>{U=j.units||[];return U}).catch(()=>{U=[];return U});
 let P={v:1,u:{},d:{},w:{},pen:0,how:0,rc:{}};try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.v===1&&v.u&&v.d)P=Object.assign(P,v)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const pg=u=>{const x=P.u[u.id]||(P.u[u.id]={});x.d=x.d||{};x.tk=x.tk||{};return x};
@@ -152,7 +152,7 @@ async function recap(u,pv){if(!await need(pv.core.map(c=>c.a||lineId(pv,c.ln-1))
 
 /* ── 영상 ── 1 = 끝까지(또는 80% 넘게) 봄 · 2 = 건너뜀(✓ 없음 · 다음 칸으로는 넘어감) */
 let YTP=null,PL=null,TM=0,WD=0,TOK=0;
-const noCC=p=>{try{p.unloadModule('captions')}catch(e){}};   /* ① 그냥 보기: 재생기의 자막 기능만 끔 */
+/* 12-24 상품화 점검: 문서에 없는 재생기 조작(unloadModule 자막 끄기)은 뺌 — ① 그냥 보기는 문서에 있는 cc_load_policy:0 으로 자막을 기본으로 안 켬(사용자가 켜면 켜짐) */
 const api=()=>YTP||(YTP=new Promise((ok,no)=>{if(window.YT&&YT.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{s.remove();no(new Error('api'))};document.head.append(s)}).catch(e=>{YTP=null;throw e}));
 function stop(){TOK++;clearInterval(TM);clearTimeout(WD);if(PL){try{PL.destroy()}catch(e){}PL=null}const b=$('avBox');if(b)b.innerHTML=''}
 function video(u,i,resume){stop();const my=TOK,two=STEPS[i].k==='v2',a=u.from||0,b=u.to||0,len=vSec(u);let ended=false,far=resume||0;
@@ -161,6 +161,8 @@ function video(u,i,resume){stop();const my=TOK,two=STEPS[i].k==='v2',a=u.from||0
  $('avT').textContent=two?'다시 보기 · 아는 말이 들리나요?':'먼저 그냥 봐요';
  $('avLow').innerHTML=(two?'<div class="avL">'+u.lines.map((l,j)=>'<div class="avS" data-i="'+j+'"><small>'+esc(l.who)+'</small><b class="jp" lang="ja">'+esc(l.jp)+'</b><em>'+esc(l.ko)+'</em></div>').join('')+'</div>':'<p class="avQ">못 알아들어도 괜찮아요<small>대화 '+u.lines.length+'줄 · 다 보면 낱말부터 배워요</small></p>')
   +'<p class="avE" id="avE" hidden></p><button type="button" class="btnSub" id="avN">건너뛰기 ›</button>';
+ /* 12-24 상품화 점검: 출처 표기 — 광고주 · 광고 이름 · 공식 채널 원본(유튜브에서 열림) · 영상 바로 밑 한 줄 */
+ const sr=u.src;$('avSrc').innerHTML=sr?'<span>광고 <b lang="ja">'+esc(sr.brand)+'</b> 「<span lang="ja">'+esc(sr.title)+'</span>」</span><a href="https://www.youtube.com/watch?v='+encodeURIComponent(u.v)+'" target="_blank" rel="noopener">'+esc(sr.ch)+' 공식 채널 ↗</a><small>영상은 유튜브가 재생해요 · <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 약관</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a></small>':'';$('avSrc').hidden=!sr;
  $('avN').onclick=leave;$('avX').onclick=()=>{stop();chap(u)};enter(u);L._ad.show('adv');
  const main=t=>{const e=$('avN');e.className='btnMain';e.textContent=t};
  const cover=(t,btn,fn)=>{clearTimeout(WD);clearInterval(TM);if(PL){try{PL.destroy()}catch(e){}PL=null}$('avBox').innerHTML='<div class="avF"><p>'+t+'</p>'+(btn?'<button type="button" class="lnkB">'+btn+'</button>':'')+'</div>';const q=$('avBox').querySelector('button');if(q)q.onclick=fn;const e=$('avE');if(e)e.hidden=true};
@@ -171,12 +173,14 @@ function video(u,i,resume){stop();const my=TOK,two=STEPS[i].k==='v2',a=u.from||0
  const slow=on=>{const e=$('avE');if(!e||my!==TOK)return;e.hidden=!on;e.textContent='영상이 끊겨요 · 넘어가도 돼요'};
  $('avBox').innerHTML='<div id="avP"></div>';WD=setTimeout(()=>{const e=$('avE');if(my===TOK&&e){e.textContent='영상을 불러오고 있어요…';e.hidden=false}WD=setTimeout(fail,9500)},2500);
  if(navigator.onLine===false){fail();return}
- const pv={playsinline:1,rel:0,autoplay:1,origin:location.origin,hl:'ko'};{const s=resume?Math.floor(resume):a;if(s)pv.start=s;if(b)pv.end=b}
+ const pv={playsinline:1,rel:0,autoplay:1,origin:location.origin,hl:'ko'};if(!two)pv.cc_load_policy=0;{const s=resume?Math.floor(resume):a;if(s)pv.start=s;if(b)pv.end=b}
  api().then(()=>{if(my!==TOK)return;
   PL=new YT.Player('avP',{host:'https://www.youtube-nocookie.com',videoId:u.v,width:'100%',height:'100%',playerVars:pv,events:{
-   onReady(e){if(my!==TOK)return;clearTimeout(WD);slow(false);if(!two)noCC(e.target);L._dbg.adv={ready:true,st:-1}},
-   onError(e){if(L._dbg)L._dbg.adv=Object.assign(L._dbg.adv||{},{err:e.data});fail()},
-   onStateChange(e){if(my!==TOK)return;(L._dbg.adv=L._dbg.adv||{}).st=e.data;clearTimeout(WD);slow(false);if(!two&&e.data===1)noCC(e.target);
+   onReady(e){if(my!==TOK)return;clearTimeout(WD);slow(false);L._dbg.adv={ready:true,st:-1}},
+   onError(e){if(L._dbg)L._dbg.adv=Object.assign(L._dbg.adv||{},{err:e.data});if(my!==TOK)return;
+    if([100,101,150].includes(e.data)){ended=true;cover('이 광고는 지금 볼 수 없어요');const q=$('avLow').querySelector('.avQ');if(q)q.innerHTML='광고주가 영상을 내렸거나 다른 곳에서 못 보게 막았어요<small>대사 공부는 그대로 할 수 있어요</small>';main('영상 없이 다음으로 ›');return}   /* 12-24: 다시 열기를 권하지 않음 */
+    fail()},
+   onStateChange(e){if(my!==TOK)return;(L._dbg.adv=L._dbg.adv||{}).st=e.data;clearTimeout(WD);slow(false);
     if(e.data===3)WD=setTimeout(()=>slow(true),10000);
     if(e.data===0&&!ended){ended=true;far=Math.max(far,b||a+len);lit(u,-1);   /* 🟢 끝나면 곧바로 재생기를 덮음(다른 영상 그림이 안 보이게) */
      cover('다 봤어요');const q=$('avLow').querySelector('.avQ');if(q)q.innerHTML='이제 이 광고의 낱말을 배워요<small>낱말 '+newWords(u).length+'개 · '+mins(secOf(u,'words'))+'</small>';main('다 봤어요 ›')}}}})}).catch(fail);
