@@ -14,10 +14,12 @@ const BQ=new URLSearchParams(location.search).get('beat'),beat=k=>BQ==='0'?false
 //  ① 안 누르면 공은 아무것도 안 함(원어민 기차는 위 선로로 지나감) ② 기차 머리가 닿는 때 = 치는 박(LAGB) ③ 톡 = 한 장 만에 기차 위로 튀고 그 뒤는 중력 ④ 「땡」 한 박 앞(g_rally.js) · 그때 공이 웅크림 ⑤ 판정 글 없이 소리와 몸짓으로(빨라요/늦어요만)
 // 12-24 밤(사용자 「원하는 박에 내가 탭핑을 할테니 그 박에 맞게끔 아래 기차를 배치해봐」 → 「박 정하기」 화면에서 두 번 침 · 143번 · 157번): 원어민이 말하는 동안 매 박에 치고 · 내 차례(소리 없음)에는 안 치고 말함 · 처음 두 칸은 듣기만 · 두 번 다 박보다 58ms 이름(흔들림 32 · 42ms)
 //  → 아래 선로 = 치는 박마다 기차 한 칸(글 없음) · 위 선로 = 말(원어민 보라 · 나 연두) · 기차 머리는 박보다 0.04초 먼저 닿음(LAGB) · TAPS = 말하는 사람+단계 → 칸 처음부터 칠 박 수(두 기록에서 절반 넘게 친 박)
-const TAPS={'duo-n4-02-01':{A1:4,A2:3,A3:3,B1:2,B2:3,B3:4,skip:2}};
-const beats=(key,c)=>{const T=TAPS[key];return !T||c.kind!=='L'||c.i<T.skip?0:T[c.who+c.stage]||0};
-const IDLE=14;   /* 헛손질 높이(px) */
-const css=()=>{if(document.getElementById('tnCss'))return;const l=document.createElement('link');l.id='tnCss';l.rel='stylesheet';l.href='g_train.css?v=8';document.head.append(l)};
+//  12-25(사용자 「내가 탭한 박자를 그대로 반영하면 안 되고 참고해서 너가 적절히 변화도 줘봐」): 칸 번호 → 치는 자리(8분 칸 · 0 = 칸 첫 박). 구문 머리는 늘 침 · 원어민이 잇달아 두 번 말하는 두 칸은 같은 리듬(첫 번째에 익히고 두 번째에 맞힘) · 엇박(0 · 3 · 6)은 32초 뒤부터 · 이웃 사이는 늘 한 박 넘게
+const PAT={'duo-n4-02-01':{3:[0,2,4],4:[0,2,4],6:[0,2,4,6],7:[0,2,4,6],9:[0,2],10:[0,2],12:[0,2,4],13:[0,2,4],15:[0,3,6],16:[0,3,6],18:[0,4,6],19:[0,4,6],21:[0,2,4,6],22:[0,2,4,6],24:[0,4],25:[0,4],27:[0,3,6],28:[0,3,6],30:[0,4],31:[0,4],33:[0,3,6],34:[0,3,6],36:[0,2,4],37:[0,2,4],39:[0,3,6],40:[0,3,6],42:[0,4,6],43:[0,4,6],45:[0,3,6],46:[0,3,6],48:[0,3,6,8],49:[0,3,6,8],51:[0,3,6,9],52:[0,3,6,9],54:[0,2,4],55:[0,3,6,9],56:[0,2,4,6],60:[0,3,6,8]}};
+const beats=(key,c)=>(PAT[key]||{})[c.i]||[];
+//  12-25(사용자 「점프가 너무 낮고 무거워 · 기차 앞에서만 높이 뛰는 것도 어색해」): 점프는 하나뿐 — 언제 눌러도 높이 JH · 떠 있는 시간 FT 가 같음(중력도 하나). 그래서 아래 기차를 낮게(HB) · 살고 깨짐은 높이가 아니라 박 판정으로만
+const JH=66,FT=.44,HB=25,LB=8;
+const css=()=>{if(document.getElementById('tnCss'))return;const l=document.createElement('link');l.id='tnCss';l.rel='stylesheet';l.href='g_train.css?v=9';document.head.append(l)};
 // 칸마다 첫소리(칸 시작부터 초) · 듣는 칸은 같은 단계 말하기 칸의 값
 const sound=(D,cell,E)=>{const c=D.cells[cell],s=c.kind==='L'&&D.cells.find(x=>x.kind==='S'&&x.who===c.who&&x.stage===c.stage)||c;return c.ck.map((k,i)=>k[1]*E+((s.heads&&s.heads[i]||{}).err_ms||0)/1000)};
 const joined=(snd,i)=>i>0&&snd[i]-snd[i-1]<NEAR2;                // 앞 덩어리에 턱 없이 붙는 칸
@@ -32,7 +34,7 @@ const lay=(base,snd,ks,spd,bt)=>{const LAG=bt?0:LAGN;const xs=[];ks.forEach(k=>{
 // 공: v = {segs, inst, B(4분), ball, bb, bu, box, view, anc, H(), sparks, vib, out()} · tap(t) 톡 · hit(n) 그 톡이 맞은 음 · frame(now)
 function make(v){
  const I=g=>{const it=v.inst.get(g);return it&&it.bt||it};   /* 박 판의 부딪히는 칸 = 아래 선로의 박 칸(it.bt) */
- const {B,ball,bb,bu,box,view}=v,BT=!!v.beat,LAG=BT?LAGB:LAGN,E=B/2,UP=66,LOW=40,D1=.2,D2=.16,G2=2*LOW/D2/D2;let G1=BT?3400:2*UP/D1/D1;   /* 땅에서 뜀 = 높이 66 · 0.4초(지붕 48 을 겨우 넘음) · 지붕에서 = 40 · 0.32초 — 발판보다 0.15초 넘게 일찍 뛰면 기차가 닿기 전에 내려와 부딪힘(12-23 사용자 「너무 높이 뛰어 멀리서 탭해도 되니 박자에 맞출 필요가 없다」) */
+ const {B,ball,bb,bu,box,view}=v,BT=!!v.beat,LAG=BT?LAGB:LAGN,E=B/2,UP=66,LOW=40,D1=.2,D2=.16,G2=2*LOW/D2/D2;let G1=BT?8*JH/FT/FT:2*UP/D1/D1;if(BT)v.H=()=>HB;const LP=BT?LB:LIP,got=n=>BT&&n.k&&n.k!=='miss';   /* 땅에서 뜀 = 높이 66 · 0.4초(지붕 48 을 겨우 넘음) · 지붕에서 = 40 · 0.32초 — 발판보다 0.15초 넘게 일찍 뛰면 기차가 닿기 전에 내려와 부딪힘(12-23 사용자 「너무 높이 뛰어 멀리서 탭해도 되니 박자에 맞출 필요가 없다」) */
  let S,cells=[],K=[],W=[],NT=[],TT=[],pulse=-1,rdy=false,warm=null,offT=-1e9,taps=[],soft=new Set(),last='',t0=0,SPD=200,life=LIVES,free=false,lost=new Set(),gaveOut=false,lastTap=-9,mash=false;
  // 공 밑 글(박 판) : 놓쳤어요 · 「땡」
  const J=(tx,cls,ms)=>{const e=document.createElement('b');e.className='tnJ '+cls;e.textContent=tx;for(const o of box.querySelectorAll('.tnJ.'+cls))o.remove();box.append(e);e.animate([{opacity:1},{opacity:1,offset:.7},{opacity:0}],{duration:ms}).onfinish=()=>e.remove()};let bells=0;
@@ -48,7 +50,7 @@ function make(v){
  function build(t0_,spd){t0=t0_;SPD=spd;if(BT)post.style.left=(view.clientWidth*v.anc+R+(B+LAG)*SPD).toFixed(1)+'px';cells=[];K=[];let pT=-9;
   for(const g of v.segs){const it=I(g);if(!it||!g.notes||!g.notes.length||g.auto)continue;
    const F=it.xs,end=F[F.length-1]+it.ws[F.length-1],C={g,it,F:F[0],end,A:g.a+it.snd[0]+LAG,te:t0+(end+R)/SPD,lips:[]};
-   F.forEach((f,i)=>{const A=g.a+it.snd[i]+LAG,j=joined(it.snd,i),n=BT?g.notes[i]:g.notes.find(n=>n.ci===i),run=BT&&n&&n.T-pT<1.5*B,lip=BT?run:!!i;if(BT){if(n)pT=n.T;it.ks[i].classList.toggle('lip',!!run)}if(lip&&!j)C.lips.push(f);if(!j&&n)K.push({t:A,F:f,lip,run,n,C,i})});
+   F.forEach((f,i)=>{const A=g.a+it.snd[i]+LAG,j=!BT&&joined(it.snd,i),n=BT?g.notes[i]:g.notes.find(n=>n.ci===i),run=BT&&n&&n.T-pT<2.05*B,lip=BT?run:!!i;if(BT){if(n)pT=n.T;it.ks[i].classList.toggle('lip',!!run)}if(lip&&!j)C.lips.push(f);if(!j&&n)K.push({t:A,F:f,lip,run,n,C,i})});
    cells.push(C)}
   // 박 자리 W: 치는 음마다 하나(발판 · g_rally.js) + 나머지 4분 박(땅 위 작은 점 · 치는 음에서 0.6박 안은 뺌) — 공은 W 마다 바닥에 닿음(12-23 사용자 「리듬에 맞춰 탭핑하는 느낌이 없어」)
   W=[];const ns=[];for(const g of v.segs)if(!g.auto)for(const n of g.notes||[])ns.push(n.T);
@@ -61,31 +63,26 @@ function make(v){
  // R-.01 = 앞머리에 막 닿은 순간의 셈 오차를 「올라탐」으로 안 봄(안 눌렀는데 저절로 올라타던 것)
  // 공 밑의 높이(둥근 공이 네모 모서리를 타고 넘는 꼴까지)
  function floor(x){const H=v.H();let f=0;const r=(l,z,top)=>{const d=x<l?l-x:x>z?x-z:0;if(d<R-.01)f=Math.max(f,top-R+Math.sqrt(R*R-d*d))};
-  for(const C of cells)if(x>C.F-R&&x<C.end+R){r(C.F,C.end,H);for(const l of C.lips)r(l,l+LIPW,H+LIP)}return f}
+  for(const C of cells)if(x>C.F-R&&x<C.end+R){r(C.F,C.end,H);for(const l of C.lips)r(l,l+LIPW,H+LP)}return f}
  const at=t=>path(t)+S.o*Math.exp(-(t-S.ot)/.09);              // 눌렸다 풀린 만큼은 0.09초로 따라잡음
  const air=(t,h,vy,g)=>{S.y={t,h,v:vy,g}};
  const yAt=t=>{const y=S.y,d=t-y.t;return y.h+y.v*d-y.g*d*d/2};
  const carAt=x=>{for(const C of cells)if(x>=C.F-R&&x<=C.end+R){let i=0;C.it.xs.forEach((f,j)=>{if(x>=f-R)i=j});return C.it.ks[i].firstChild}return null};
- // 박 판의 뜀: 중력은 늘 G1 · 떠 있는 동안 = fly 박(늦게 친 톡은 그만큼 짧게 → 내려앉는 때는 같음) · 적어도 넘을 높이 + 6px
- function bounce(t,soft){S.buf=false;S.bt=-9;S.dj=S.d||0;S.s=t;
-  if(soft){if(!S.y||S.y.soft){const b0=floor(path(t));air(t,Math.max(S.h,b0+14),Math.sqrt(2*G1*IDLE),G1);S.y.soft=1;bb.animate([{transform:'translateY(10px) scale(.75,1.6)'},{transform:'none'}],{duration:110,easing:'ease-out'})}return}   /* 헛손질도 누르자마자 튐(한 장 만에 14px + 14px · 기차는 못 넘음) */
-  let i=0;while(i<NT.length-1&&Math.abs(NT[i+1]-t)<=Math.abs(NT[i]-t))i++;
-  const kn=K.find(k=>Math.abs(k.n.T-NT[i])<.02),h0=S.h,h=Math.max(h0,kn?v.H()+(kn.lip?LIP:0)+2:h0);
-  air(t,h,G1*.5*B/2,G1);const up=h-h0;S.dj=0;   /* 한 장 만에 지붕 위로(길게 늘어난 잔상) → 그 뒤는 중력으로 반 박쯤 떠 있다 내려앉음 */
-  bb.animate([{transform:'translateY('+(up/1.35).toFixed(0)+'px) scale(.62,'+(1+up/30).toFixed(2)+')'},{transform:'translateY('+(up/2.7).toFixed(0)+'px) scale(.7,'+(1+up/60).toFixed(2)+')',offset:.18},{transform:'scale(.86,1.2)',offset:.36},{transform:'none'}],{duration:180,easing:'linear'});
-  const c=kn&&I(kn.C.g);if(c)c.ks[kn.i].firstChild.animate([{transform:'translateY(5px) scaleY(.8)'},{transform:'translateY(-2px) scaleY(1.05)',offset:.5},{transform:'none'}],{duration:200,easing:'ease-out'});
-  view.animate([{transform:'translateY(3px)'},{transform:'translateY(-1px)',offset:.5},{transform:'none'}],{duration:110})}
+ // 박 판의 뜀: 맞든 빗나가든 똑같은 점프 하나. 떠 있을 때 맞은 톡은 같은 꼭대기까지만 다시 오름
+ function bounce(t,soft){S.buf=false;S.bt=-9;S.dj=0;S.s=t;if(soft&&S.y&&!S.y.off)return;
+  const h0=S.h,top=((S.y?floor(path(t)):h0)>=HB-1?HB:0)+JH;air(t,h0,Math.sqrt(2*G1*Math.max(8,top-h0)),G1);S.y.top=top;
+  bb.animate([{transform:'scale(.9,1.14)'},{transform:'scale(.97,1.05)',offset:.5},{transform:'none'}],{duration:200,easing:'ease-out'})}
  function jump(t,soft){if(BT)return bounce(t,soft);const H=v.H(),up=S.h>=H-R&&!(S.pr&&!S.pr.lip);S.buf=false;S.bt=-9;S.dj=S.d||0;up?air(t,S.h,2*LOW/D2,G2):air(t,S.h,2*UP/D1,G1);S.s=t;
   bb.animate([{transform:'scale(1.2,.78)'},{transform:'scale(.88,1.14)',offset:.35},{transform:'none'}],{duration:190,easing:'ease-out'})}
- function land(t,x,f){S.y=null;S.h=f;S.l=t;bb.animate([{transform:'scale(1.22,.76)'},{transform:'none'}],{duration:110,easing:'ease-out'});const c=f>R&&carAt(x);
+ function land(t,x,f){S.y=null;S.h=f;S.l=t;bb.animate(BT?[{transform:'scale(1.1,.9)'},{transform:'scale(.97,1.04)',offset:.55},{transform:'none'}]:[{transform:'scale(1.22,.76)'},{transform:'none'}],{duration:BT?150:110,easing:'ease-out'});const c=f>R&&carAt(x);
   if(c){c.animate([{transform:'none'},{transform:'translateY(2px) scaleY(.95)',offset:.3},{transform:'none'}],{duration:170,easing:'ease-out'});
    if(S.pop){const p=S.pop;S.pop=null;const it=v.inst.get(p.g);if(it&&p.n.k==='perfect'&&!p.n.multi)v.sparks({parentNode:it.el,style:{left:x.toFixed(1)}})}}
   if(S.buf||t-S.bt<.15)jump(t)}
- function burst(k,t){const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,X0=view.clientWidth*v.anc+S.x-(t-t0)*SPD,Y0=ball.offsetTop+R-S.h;
+ function burst(k,t){k.n.bst=k.n.T;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,X0=view.clientWidth*v.anc+S.x-(t-t0)*SPD,Y0=ball.offsetTop+R-S.h;
   for(let i=0;i<9;i++){const d=document.createElement('i'),a=(-205+115*i/8)*Math.PI/180,r=44+(i*13)%30,cx=Math.cos(a),sy=Math.sin(a);d.className='tnFr'+(i%2?' b':'');d.style.left=X0+'px';d.style.top=Y0+'px';view.append(d);
    d.animate([{transform:'none',opacity:1},{transform:'translate('+cx*r+'px,'+sy*r+'px) rotate('+i*70+'deg)',opacity:1,offset:.5},{transform:'translate('+cx*r*1.25+'px,'+(sy*r+26)+'px) rotate('+i*130+'deg)',opacity:0}],{duration:500,easing:'ease-out'}).onfinish=()=>d.remove()}
   if(!calm)box.animate([{transform:'translateX(-5px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:170});v.vib(40);
-  const g=k.C.g,cnt=g.kind!=='tut'&&!free&&!lost.has(g)&&!(BT&&v.segs.filter(x=>x.who==='pa'&&x.notes&&x.notes.length).indexOf(g)<6);   /* 박 판: 처음 여섯 칸은 몸 풀기(공이 안 줄어듦) */
+  const g=k.C.g,nx=v.segs[v.segs.indexOf(g)+1],cnt=!(BT&&nx&&nx.who==='pa'&&nx.notes&&nx.notes.length===g.notes.length)&&g.kind!=='tut'   /* 박 판: 같은 리듬 두 번 중 첫 번째는 익히는 칸(공이 안 줄어듦) */&&!free&&!lost.has(g)&&!(BT&&v.segs.filter(x=>x.who==='pa'&&x.notes&&x.notes.length).indexOf(g)<6);   /* 박 판: 처음 여섯 칸은 몸 풀기(공이 안 줄어듦) */
   if(LIVE._rally.blog)(LIVE._rally.clog=LIVE._rally.clog||[]).push({burst:1,t,T:k.n.T,k:k.n.k||null,multi:!!k.n.multi,cnt});
   if(BT&&performance.now()-offT>1600){offT=performance.now();J('놓쳤어요','no',700)}Object.assign(S,{gone:t,ge:BT?t+.2:Math.max(t+.6,k.C.te+.03),pr:null,y:null,o:0,safe:g,buf:false,h:0});
   if(!cnt)return;lost.add(g);life--;paint();if(life===LIVES-2)v.tip();if(life<=0&&!gaveOut){gaveOut=true;setTimeout(()=>v.out(),650)}}
@@ -93,11 +90,11 @@ function make(v){
  function go(t,wake){if(S.gone!=null){if(t<S.ge&&!LIVE._rally.tutWait||BT&&!wake&&!LIVE._rally.tutWait&&floor(path(t))>2)return;S.gone=null;   /* 박 판: 새 공은 땅에만 저절로 나옴 · 기차 위에는 맞은 톡으로만(「혼자 기차를 뛰어올라가네」) */const x=path(t),f=floor(x);S.x=x;S.h=f;if(BT){S.safe=null;bb.animate([{transform:'scale(0)'},{transform:'none'}],{duration:110,easing:'ease-out'})}else if(!LIVE._rally.tutWait){S.h=f+100;air(t,S.h,-60,G1)}}
   if(S.pr){S.x=Math.min(S.x+1e3,S.pr.F-R,path(t))}else S.x=at(t);
   const f=floor(S.x);
-  if(S.y){let h=yAt(t);const vy=S.y.v-S.y.g*(t-S.y.t);if(h<=f){if(vy<=0)land(t,S.x,f);else S.h=f}
+  if(S.y){let h=yAt(t);const vy=S.y.v-S.y.g*(t-S.y.t);if(h<=f){if(vy<=0)land(t,S.x,f);else if(BT&&S.y.top>f+4)S.h=f,(tp=>{air(t,f,Math.sqrt(2*G1*(tp-f)),G1);S.y.top=tp})(S.y.top);else S.h=f}
     else{S.h=h;if(S.y.g===G2&&vy<0&&h<v.H()-2)air(t,h,vy,G1)}}
   else if(S.h-f>4){air(t,S.h,0,G1);S.y.off=1}else S.h=f;
-  if(S.pr){const k=S.pr,n=k.n,top=v.H()+(k.lip?LIP:0);
-   if(S.h+R>=top){S.pr=null;S.o=S.x-path(t);S.ot=t}
+  if(S.pr){const k=S.pr,n=k.n,top=v.H()+(k.lip?LP:0);
+   if(S.h+R>=top||got(n)){S.pr=null;S.o=S.x-path(t);S.ot=t}
    else if(n.k==='miss'||n.multi&&!S.y)burst(k,t);
    else if(clean(n)&&!S.y)jump(t)}}
  function step(now){
@@ -105,10 +102,11 @@ function make(v){
   const ev=K.filter(k=>k.t>S.t&&k.t<=now).map(k=>({t:k.t,k})).concat(taps.filter(t=>t<=now).map(t=>({t:Math.max(t,S.t),tap:1,soft:soft.delete(t)}))).sort((a,b)=>a.t-b.t);taps=taps.filter(t=>t>now);
   for(const e of ev){go(e.t,e.tap&&!e.soft);
    if(e.tap){if(S.gone==null&&(BT||!S.y||S.y.off))jump(e.t,e.soft);else if(!BT){S.air=true;if(!mash)S.bt=e.t}continue}   /* 내려앉기 0.15초 앞까지의 톡은 내려앉자마자 뜀 · 기차 끝에서 떨어지는 중(off)이면 그 자리에서 바로 뜀 */
-   const k=e.k,ok=S.gone!=null||S.safe===k.C.g||S.h+R>=v.H()+(k.lip?LIP:0);
+   const k=e.k,ok=S.gone!=null||S.safe===k.C.g||S.h+R>=v.H()+(k.lip?LP:0)||got(k.n);
    if(LIVE._rally.blog)(LIVE._rally.clog=LIVE._rally.clog||[]).push({A:k.t,snd:k.C.g.a+k.C.it.snd[k.i],T:k.n.T,i:k.i,who:k.C.g.who,ok,h:S.h,gone:S.gone!=null||S.safe===k.C.g,touch:k.F-(k.t-t0)*SPD-R-(S.x-(k.t-t0)*SPD)});
    if(!ok)S.pr=k}
-  go(now);S.t=now}
+  go(now);S.t=now;
+  if(BT&&S.gone==null)for(const k of K)if(k.n.k==='miss'&&k.n.bst!==k.n.T&&now-k.n.T<.6){k.n.bst=k.n.T;burst(k,now);break}}   /* 박 판: 박을 놓치면 떠 있어도 깨짐 */
  // 통통(그림에만 더함 · S.h 와 살고 깨짐은 그대로): 땅에서도 지붕에서도 박 자리마다 닿음 · 높이 HOP. 기차 앞머리 · 턱 · 기차 끝이 걸린 사이는 안 뜀
  function hop(t){let i=W.length-1;while(i>=0&&W[i].t>t)i--;if(i<0||!W[i+1])return 0;let a=W[i].t,b=W[i+1].t;
   if(BT)return 0;   /* 박 판: 안 누르면 안 뜀 */
@@ -134,7 +132,7 @@ function make(v){
   frame(now){step(now);
    if(BT){const z=K.find(k=>now>=k.n.T-B&&now<k.n.T-B+.1);if(z&&lit!==z.n.T){lit=z.n.T;post.animate([{background:'#fff',boxShadow:'0 0 22px 6px #c8ff3e',transform:'scale(1.9)'},{background:'#c8ff3e',boxShadow:'0 0 12px 2px #c8ff3e',transform:'scale(1.2)',offset:.3},{background:'#c8ff3e',transform:'none',offset:.95},{background:'#33402a',transform:'none'}],{duration:B*1000})}}
    if(BT){const m=v.segs.filter(x=>x.who==='pa'&&x.notes&&x.notes.length)[6],w=!m||now<m.a-4*B;if(w!==warm){warm=w;lf.style.visibility=w?'hidden':'';if(!w)lf.animate([{transform:'scale(1.4)'},{transform:'none'}],{duration:300})}}   /* 몸 풀기(처음 세 번) 동안은 남은 공을 안 보임 */
-   if(BT){let i=W.length-1;while(i>=0&&W[i].t>now)i--;if(i!==pulse){pulse=i;const l=view.querySelector('.rnG');if(l&&i>=0&&now-W[i].t<.1){l.animate([{background:'#fff',transform:'scaleY(2)'},{transform:'none'}],{duration:220,easing:'ease-out'});if(!S.y&&!rdy)bb.animate([{transform:'scale(1.12,.88)'},{transform:'none'}],{duration:200,easing:'ease-out'})}}   /* 쿵 하는 박마다 땅 선이 번쩍 · 공은 제자리에서 끄덕 */
+   if(BT){let i=W.length-1;while(i>=0&&W[i].t>now)i--;if(i!==pulse){pulse=i;const l=view.querySelector('.rnG');if(l&&i>=0&&now-W[i].t<.1){l.animate([{background:'#fff',transform:'scaleY(2)'},{transform:'none'}],{duration:220,easing:'ease-out'});if(!S.y&&!rdy)bb.animate([{transform:'scale(1.05,.95)'},{transform:'none'}],{duration:200,easing:'ease-out'})}}   /* 쿵 하는 박마다 땅 선이 번쩍 · 공은 제자리에서 끄덕 */
    const q=K.some(k=>!k.n.k&&now>=k.n.T-B&&now<k.n.T+.14)&&!S.y&&S.gone==null;if(q!==rdy){rdy=q;ball.classList.toggle('rdy',q);if(q&&bells<8&&K.some(k=>!k.run&&now>=k.n.T-B&&now<k.n.T)){bells++;J('준비','bell',420)}}}   /* 「땡」부터 칠 때까지 웅크림 */
    const gone=S.gone!=null;let h=S.h;
    S.d=!gone&&!S.y&&!S.pr&&(h<.5||h>=v.H()-.5&&h<v.H()+.5)?hop(now):0;h+=S.d+(S.dj?S.dj*Math.exp(-(now-S.s)/.05):0);

@@ -372,16 +372,17 @@ function tone(type,f0,f1,dur,vol,when){const c=ctx(),t=Math.max(when||0,c.curren
 function fire(x,dest){x.g.connect(dest);x.o.start(x.t);x.o.stop(x.t+x.dur+.02)}
 function hiss(dur,vol,when,dest,hp){const c=ctx(),t=Math.max(when||0,c.currentTime),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
  s.buffer=A.noise;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(dest);s.start(t);s.stop(t+dur+.02)}
-function sfx(name,when){ctx();
+const TOK=[659.3,830.6,987.8,1108.7,987.8,830.6];   /* 미 · 솔# · 시 · 도# · 시 · 솔# */
+function sfx(name,when,k){ctx();
  if(name==='tick')fire(tone('square',1760,1760,.03,.25,when),A.fx);
  else if(name==='hit')fire(tone('triangle',260,130,.09,.8,when),A.fx);
  else if(name==='perfect'){const t=Math.max(when||0,A.ctx.currentTime);fire(tone('square',880,880,.05,.3,t),A.fx);fire(tone('square',1320,1320,.08,.3,t+.05),A.fx)}
  else if(name==='clap'||name==='clap2'){hiss(.08,.5,when,A.fx,1400);fire(tone('triangle',name==='clap2'?330:220,name==='clap2'?165:110,.07,.6,when),A.fx)}   /* 12-23 박 판: 박마다 치는 손뼉 소리(clap2 = 말 첫소리 박) */
  /* 12-24 박 판(리듬 천국 영상에서 잰 것): 땡 = 치기 꼭 한 박 앞 신호 · pop = 딱 맞은 톡(음악보다 훨씬 크게) · pops = 조금 벗어난 톡(둔한 소리) · whiff = 헛손질 */
- else if(name==='bell'){fire(tone('sine',1568,1568,.2,.34,when),A.voice);fire(tone('sine',2637,2637,.11,.16,when),A.voice)}
- else if(name==='pop'){hiss(.04,.16,when,A.voice,900);fire(tone('triangle',620,150,.09,.34,when),A.voice)}
- else if(name==='pops'){hiss(.03,.2,when,A.voice,900);fire(tone('triangle',300,140,.07,.45,when),A.voice)}
- else if(name==='whiff')hiss(.07,.12,when,A.voice,2500);
+ else if(name==='bell'){fire(tone('sine',1661,1661,.2,.26,when),A.voice);fire(tone('sine',3322,3322,.09,.1,when),A.voice)}
+ else if(name==='pop'){const f=TOK[(k||0)%TOK.length];fire(tone('sine',f,f,.2,.34,when),A.voice);fire(tone('sine',f*3.93,f*3.93,.06,.13,when),A.voice);hiss(.015,.08,when,A.voice,7000)}   /* 12-25 사용자 「효과음이 너무 탁해」: 맑은 나무 건반 소리 · 곡의 조(올림다단조) 다섯 음에서 한 줄 안에 차례로 오름 */
+ else if(name==='pops'){const f=TOK[(k||0)%TOK.length];fire(tone('sine',f,f,.12,.22,when),A.voice)}
+ else if(name==='whiff')hiss(.05,.07,when,A.voice,5000);
  else if(name==='stamp'){fire(tone('sine',110,42,.2,1,when),A.fx);hiss(.07,.5,when,A.fx,1200)}}
 LIVE.audio={get ctx(){return ctx()},load,env,playBuf};LIVE.sfx=sfx;
 
