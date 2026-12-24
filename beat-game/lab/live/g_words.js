@@ -32,7 +32,7 @@
      · 모아 보기 = 「N개 다 말했어요 ✓」 + 줄마다 ▶ 하나(원어민 → 내 소리) · 「못 한 것만 한 번 더」 · 「뜻 맞히기 ›」 · 처음 한 번 안내 셋(once1) · 녹음 중 마이크 테두리만 */
 (function(){'use strict';
 const L=window.LIVE,esc=L.esc,here=((document.currentScript&&document.currentScript.src)||'').replace(/[^/]*$/,'');
-{const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_words.css?v=18';document.head.append(k)}
+{const k=document.createElement('link');k.rel='stylesheet';k.href=here+'g_words.css?v=19';document.head.append(k)}
 const AUTO=/[?&]auto=1/.test(location.search);
 const asrReady=new Promise(r=>{if(L.asr)return r();const s=document.createElement('script');s.src=here+'asr.js?v=24';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
 const SPK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';

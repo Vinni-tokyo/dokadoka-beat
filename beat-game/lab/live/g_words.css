@@ -236,3 +236,5 @@
 .wdSay[data-fit="6"] .wdR{display:none}
 .wdSay[data-fit="6"] .wdK{font-size:18px}
 @media (max-height:700px){.wdOpts{gap:6px}.wdOpts button{height:44px;font-size:17px}.wdOpts+.wdNote{margin-top:6px;font-size:13px}.wdRec.hasHint .wdRl{display:none}.wdRec.hasHint .wdPair button{height:40px}}   /* 12-23 검수: 360×640 에서 띠 밑으로 들어가거나 아래가 잘리지 않게(「말해요」는 띠에도 있음) */
+@media (min-height:701px) and (max-height:800px){.wdOpts{gap:8px}.wdOpts button{height:52px}}   /* 12-25: 360×740 에서 정답을 고른 뒤 첫 보기가 띠 밑으로 · 셋째가 아래로 잘리지 않게 */
+.wdOpts:has(button.ok)+.wdNote{display:none}   /* 이미 고른 뒤에는 필요 없는 글 */
