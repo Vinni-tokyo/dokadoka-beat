@@ -42,16 +42,21 @@ function mapOpen(){const v=I.curVol(),c=cur(),body=$('amBody');$('amLv').textCon
  body.innerHTML=h;I.show('amap');
  const el=v===2&&$('amV2');body.scrollTop=el?Math.max(0,el.offsetTop-body.offsetTop-8):0}   /* 1권은 맨 위(권 고르기 · 그림 풀이가 보이게) */
 $('amBody').onclick=async e=>{const vb=e.target.closest('#amVol [data-vol]');if(vb){I.setVol(+vb.dataset.vol);return mapOpen()}
- const b=e.target.closest('.nd[data-n]');if(!b||b.disabled)return;const n=JSON.parse(b.dataset.n),u=I.UN.find(x=>x.key===n.u),st=S();let steps;
+ const b=e.target.closest('.nd[data-n]');if(!b||b.disabled)return;await runNode(JSON.parse(b.dataset.n));mapOpen()};
+async function runNode(n){const u=I.UN.find(x=>x.key===n.u),st=S();let steps;
  if(n.t==='new'){const rh=I.hasRhythm(n.k);steps=st.pairs[n.k]?[rh?{type:'rally',k:n.k}:{type:'intro',k:n.k},{type:'target',ks:[n.k]}]:[{type:'intro',k:n.k},...(rh?[{type:'rally',k:n.k}]:[]),{type:'target',ks:[n.k]}]}
  else if(n.t==='mix')steps=[{type:'target',ks:day1(u).filter(k=>st.pairs[k]),mix:u.key}];
  else if(n.t==='show')steps=[{type:'stage',u:I.UN.indexOf(u)}];
  else steps=[{type:'volStage',v:n.v}];
- if(u)I.setVol(u.vol);else I.setVol(n.v);await I.runSeq(steps);await milestone();mapOpen()};
+ if(u)I.setVol(u.vol);else I.setVol(n.v);await I.runSeq(steps);await milestone()}
 $('amX').onclick=()=>I.home();
-// 홈 한 줄: 지금 단원 6칸(누르면 지도)
-function homeLine(){const c=cur(),u=c&&c.u||I.UN.find(x=>x.vol===I.curVol());if(!u)return '';
- return '<span class="hmT"><small>'+esc(t('volN',u.vol)+' · '+u.lab)+'</small> '+esc(u.title[I.UI])+'</span><span class="mapG">'+nodes(u).map(n=>glyph(n,c&&n.t===c.t&&n.k===c.k&&n.u===c.u)).join('')+'</span><em>'+esc(t('mapGo'))+' ›</em>'}
+// 12-25 홈 목차: 고른 권의 단원 8줄(한국어·일본어 판처럼) · 줄을 누르면 그 단원의 다음 판 · 맨 아래 「지도 ›」
+function homeLine(){const c=cur(),v=I.curVol();
+ return I.UN.filter(u=>u.vol===v).map(u=>{const ok=ks(u).some(I.playable);
+  return '<button type="button" class="hmU'+(c&&c.u===u?' now':'')+(ok?'':' soon')+'" data-u="'+esc(u.key)+'"><span class="hmT"><small>'+esc(u.lab)+'</small> '+esc(u.title[I.UI])+'</span><span class="mapG" aria-hidden="true">'+nodes(u).map(n=>glyph(n,c&&n.t===c.t&&n.k===c.k&&n.u===c.u).replace(/^<button type="button"/,'<i').replace(/ disabled>|>/,'>').replace(/<\/button>$/,'</i>')).join('')+'</span></button>'}).join('')   /* 줄이 단추라 동그라미는 그림(<i>) · 단추 안 단추 금지 */
+  +'<button type="button" class="hmMap">'+esc(t('mapGo'))+' ›</button>'}
+async function homeTap(e){const r=e.target.closest('.hmU');if(!r)return mapOpen();const u=I.UN.find(x=>x.key===r.dataset.u),n=u&&nodes(u).find(n=>!done(n)&&can(n));
+ if(!n)return mapOpen();await runNode({t:n.t,k:n.k||null,u:u.key});I.home()}
 
 // ── 이야기 넘김(한 쪽씩 · 「다음 ›」) ──
 function pages(list,head){if(!list.length)return Promise.resolve();let i=0;const body=$('asBody');$('asHead').textContent=head||'';
@@ -117,5 +122,5 @@ function noteOpen(key,wait){const body=$('anBody'),st=S();I.stopPlay();
  return wait?new Promise(r=>{NOTE_DONE=r}):Promise.resolve()}
 $('anBody').onclick=e=>{const sp=e.target.closest('.bkSp');if(sp)return noteOpen(sp.dataset.u);const d=e.target.closest('.pgDl');if(d){const a=d.closest('.bkPg');I.playKey(a.dataset.k,d.dataset.w,d)}};
 $('anX').onclick=()=>{I.stopPlay();if(NOTE_DONE){const r=NOTE_DONE;NOTE_DONE=null;return r()}if($('anBody').querySelector('.bkPg,.anL1,.anW'))return noteOpen(null);I.record()};
-return {xp,level,bar:lvBar,toNext:P=>{const l=lvOf(P);return l<LV.length?LV[l]-P:null},mapOpen,homeLine,milestone,unitStory,firstStory,noteOpen,deep,rankK,cur}};
+return {xp,level,bar:lvBar,toNext:P=>{const l=lvOf(P);return l<LV.length?LV[l]-P:null},mapOpen,homeLine,homeTap,milestone,unitStory,firstStory,noteOpen,deep,rankK,cur}};
 })();

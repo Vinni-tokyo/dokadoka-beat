@@ -537,7 +537,7 @@ function home(){HOLD=null;stopPlay();applyUI();const first=!ST.sd.length,d=ST.da
  $('hVol').hidden=first||!!(started&&!fin);$('hMap').hidden=first;$('hStory').hidden=first||!ST.story.due;
  if(first){$('hGo').innerHTML=esc(t('start'))+'<small>'+esc(t('startS'))+'</small>';$('hGo').onclick=()=>runDay('day');$('hWork').textContent=t('hWork');$('hWork').onclick=()=>{setVol(2);runDay('day')};show('home');return}
  $('hVol').innerHTML=volChips(curVol());$('hVol').onclick=e=>{const b=e.target.closest('[data-vol]');if(!b)return;setVol(+b.dataset.vol);home()};
- const ml=X.homeLine();$('hMap').innerHTML=ml;$('hMap').hidden=!ml;$('hMap').onclick=()=>X.mapOpen();
+ const ml=X.homeLine();$('hMap').innerHTML=ml;$('hMap').hidden=!ml;$('hMap').onclick=X.homeTap;
  $('hStory').textContent=t('stReadBtn');$('hStory').onclick=()=>X.firstStory().then(home);
  const L0=lastSd(),gap=L0?dnum(today())-dnum(L0):0,np=nextPairs(2),u=unitOfToday(),owe=dueList(sdIdx()).length;
  $('hReps').textContent=repsOf();$('home').classList.toggle('r0',!repsOf());   /* 12-25 검수: 시작 전 「0」 이 가장 큰 글이 되지 않게 */

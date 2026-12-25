@@ -149,14 +149,29 @@ html[lang=ja] body.advTut .raBox::after{content:'いまはビートだけ'}
 .hHook{white-space:pre-line;font-size:18px;line-height:1.5;font-weight:600;color:var(--voice);word-break:keep-all}
 .hHook[hidden]{display:none}
 html[lang=ja] .hHook{word-break:normal;line-break:strict}
-.hMap{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 16px 8px;padding:12px 14px;min-height:56px;border-radius:16px;background:var(--sf);border:1px solid var(--line);text-align:left;cursor:pointer}
+/* 12-25 홈 목차(한국어·일본어 판처럼): 오늘 반복 한 줄 → 시작 단추 → 권 고르기 → 단원 8줄(이 칸만 굴림) */
+#home:not(.first) .hDay{order:1;flex:none;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:2px 10px;padding:4px 20px 6px;text-align:left}
+#home:not(.first) #hReps{font-size:34px}
+#home:not(.first) #hLine{flex:1 1 100%;margin-top:0;font-size:16px}
+#home.r0:not(.first) #hLine{font-size:17px}
+#home:not(.first) .hStory{order:2}
+#home:not(.first) .hSave{order:3}
+#home:not(.first) .hBtns{order:4;padding:4px 16px 10px}
+#home:not(.first) .hBtns .btnMain{height:64px}
+#home:not(.first) .hBtns .btnSub{height:48px}
+#home:not(.first) .hmVol{order:5}
+#home:not(.first) .hMap{order:6}
+.hMap{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px 16px 12px}
 .hMap[hidden]{display:none}
-.hMap .hmT{flex:1 1 100%;font-size:15px;font-weight:700;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hMap .hmT small{color:var(--sub);font-size:14px}
-.hMap .mapG{flex:1}
-.hMap .nd{pointer-events:none;width:20px;height:20px}
-.hMap .nd.show{width:24px;height:24px}
-.hMap em{font-style:normal;font-size:15px;font-weight:700;color:var(--me)}
+.hmU{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;padding:12px 14px;border-radius:16px;background:var(--sf);border:1px solid var(--line);text-align:left;color:var(--txt);cursor:pointer}
+.hmU.now{border:2px solid var(--me);padding:11px 13px}
+.hmU.soon{opacity:.5}
+.hmU .hmT{font-size:16px;font-weight:700;line-height:1.35}
+.hmU .hmT small{color:var(--sub);font-size:14px;margin-right:4px}
+.hmU .mapG{gap:12px}
+.hmU .nd{pointer-events:none;width:20px;height:20px}
+.hmU .nd.show{width:24px;height:24px}
+.hmMap{flex:none;align-self:center;min-height:48px;padding:0 18px;font-size:15px;font-weight:700;color:var(--me)}
 .hStory,.hWork{flex:none;align-self:center;min-height:48px;padding:0 16px;background:none;color:var(--voice);font-size:16px;font-weight:700}
 .hStory{margin-bottom:4px}
 .hStory[hidden],.hWork[hidden]{display:none}
