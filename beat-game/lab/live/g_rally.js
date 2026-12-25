@@ -23,7 +23,7 @@
 const PRE=.12,NEAR=LIVE.JUDGE.near,LAT=LIVE.lat,esc=LIVE.esc,Q=new URLSearchParams(location.search);
 // 박에 묶인 움직임(12-19): 박 튕김 120ms(재생 막대는 아래 step)
 const BOUNCE_S=.12;
-if(!document.getElementById('ryCss')){const l=document.createElement('link');l.id='ryCss';l.rel='stylesheet';l.href='g_rally.css?v=72';document.head.append(l)}
+if(!document.getElementById('ryCss')){const l=document.createElement('link');l.id='ryCss';l.rel='stylesheet';l.href='g_rally.css?v=73';document.head.append(l)}
 const svg=p=>'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const ICO={ear:svg('<path d="M9 19.5c0 3 2 4.5 4 4.5 3.5 0 3.5-4 6-6 1.6-1.3 3-3.3 3-6.5a8 8 0 0 0-16 0"/><path d="M10.5 11.5a3.5 3.5 0 0 1 7 0c0 2-2 2.5-2 4.5"/>'),
  say:svg('<path d="M5 8h15a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-8l-5 4v-4H5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z" transform="translate(1 0)"/><path d="M27 10v8M30 12v4"/>')};
@@ -213,12 +213,13 @@ LIVE.reg('rally',{async run(stage,o){
  //    → 0.5초 넘게 안 흐르면 그동안은 화면 시계(performance.now)로 이어 감(sh = 그렇게 이어 간 만큼 · 내 시각 = ctx 시각 + sh). 다시 흐르면 소리를 지금 자리에 맞춰 다시 건다.
  //    멈춤(held · 「그만할까요?」가 떠 있는 동안)에는 내 시계가 선다. 박 점 · 고리 · 판정 · 기다림은 모두 cnow()/hnow() 만 읽는다.
  const TMG=!!(LIVE.train&&LIVE.train.beat(o.key)&&Q.get('ui')!=='old');LIVE.lat.game(TMG);
- const ctx=stage.audio.ctx;let sh=0,wP=performance.now()/1000,wC=ctx.currentTime,stuck=0,good=0,dead=false,held=false,cH=0,phase='load';
+ const ctx=stage.audio.ctx;let sh=0,wP=performance.now()/1000,wC=ctx.currentTime,stuck=0,still=0,good=0,dead=false,held=false,cH=0,phase='load';
  function watch(){const p=performance.now()/1000,c=ctx.currentTime,dp=p-wP,dc=c-wC;wP=p;wC=c;
-  if(held){sh=cH-c;return}
+  if(held){sh=cH-c;still=0;return}
   if(dp<=0)return;
-  if(dc<dp*.5){good=0;stuck+=dp;if(stuck>=.5){dead=true;sh+=Math.max(0,Math.min(dp,.1)-dc)}}   /* 화면이 얼었던 긴 빈틈(탭을 떠났다 옴)은 0.1초만 셈 */
-  else{stuck=0;if(dead&&(good+=dp)>=.3){dead=false;resync()}}}                          /* 0.3초 이어서 잘 흐를 때 「다시 흐른다」로 봄(오락가락할 때 소리를 자꾸 다시 걸지 않게) */
+  if(dc<dp*.5){good=0;stuck+=dp;if(!document.hidden&&(still+=Math.min(dp,.25))>5){still=0;stage.stuck();return}   /* 5초 내내 소리가 없으면 화면만 이어 가지 않고 「다시 하기」 */
+   if(stuck>=.5){dead=true;sh+=Math.max(0,Math.min(dp,.1)-dc)}}   /* 화면이 얼었던 긴 빈틈(탭을 떠났다 옴)은 0.1초만 셈 */
+  else{stuck=still=0;if(dead&&(good+=dp)>=.3){dead=false;resync()}}}                          /* 0.3초 이어서 잘 흐를 때 「다시 흐른다」로 봄(오락가락할 때 소리를 자꾸 다시 걸지 않게) */
  const cnow=()=>{watch();return ctx.currentTime+sh};                       // 소리가 나가는 시각(내 시각)
  const hnow=()=>{watch();return stage.now()+sh};                           // 귀에 들리는 지금(출력 지연 · 내 탭 쏠림을 뺀 것)
  const atT=async f=>{for(;;){const d=f()-cnow();if(d<=0&&!held)return !stage.aborted;if(!await stage.wait(Math.max(.005,Math.min(.25,held?.1:d))))return false}};

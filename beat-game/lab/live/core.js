@@ -563,8 +563,9 @@ function makeStage(){
    zone.addEventListener('pointerdown',down);window.addEventListener('keydown',key);
    S.off.push(()=>{zone.removeEventListener('pointerdown',down);window.removeEventListener('keydown',key)})},
   wait(sec){return new Promise(r=>{if(S.aborted)return r(false);const w=()=>r(!S.aborted);wake.push(w);later(w,sec*1000)})},
-  /* 12-25: 소리 장치가 저절로 서면(전화 · 다른 앱) 1초 뒤 깨워 보고, 안 깨면 보통 시계로 남은 시간만큼만 더 기다림 → 화면이 끝없이 서 있지 않게. 멈춤(HOLD) 중에는 wait 가 서 있어 안 셈 */
-  async at(t){let c=A.ctx.currentTime,q=0;while(!S.aborted&&A.ctx.currentTime<t){const d=Math.max(.005,Math.min(.25,t-A.ctx.currentTime));await stage.wait(d);const n=A.ctx.currentTime;if(n>c){c=n;q=0}else if((q+=d)>1){if(!HOLD&&A.ctx.state!=='running')A.ctx.resume().catch(()=>{});if(q>1+Math.max(.5,t-c))break}}return !S.aborted},
+  /* 소리 장치가 저절로 서면(전화 · 다른 앱) 1초 뒤 깨워 보고, 4초가 지나도 안 흐르면 판을 멈추고 「다시 하기」(runMod) — 못 들은 판이 진도 · 도장에 들어가지 않게. 멈춤(HOLD) 중과 다른 화면을 보는 동안은 안 셈 */
+  async at(t){let c=A.ctx.currentTime,q=0;while(!S.aborted&&A.ctx.currentTime<t){const d=Math.max(.005,Math.min(.25,t-A.ctx.currentTime));await stage.wait(d);const n=A.ctx.currentTime;if(n>c||document.hidden){c=n;q=0}else if((q+=d)>1){if(!HOLD&&A.ctx.state!=='running')A.ctx.resume().catch(()=>{});if(q>4)stage.stuck()}}return !S.aborted},
+  stuck(){if(S.dead||S.aborted||S.paused)return;S.stuck=true;out.abort()},
   // 마이크: 곡 도중에 열면 블루투스가 통화 모드로 바뀌어 지연이 흔들릴 수 있음 → 말할 판에서만 열 것
   mic:{async open(){if(S.mic)return true;try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}});
      if(S.dead){st.getTracks().forEach(t=>t.stop());return false}
@@ -574,7 +575,7 @@ function makeStage(){
    level:()=>S.mic?S.mic.lv:0,
    close(){if(S.mic){S.mic.st.getTracks().forEach(t=>t.stop());S.mic=null}}}};
  let abortR;const abortP=new Promise(r=>abortR=r);
- return {stage,abortP,
+ const out={stage,abortP,
   /* 멈춤(N4): 소리 장치를 통째로 세움 → 예약한 소리 · 박 · 시계가 함께 섰다가 그 자리에서 이어짐. 타이머 · 움직임도 세움 */
   pause(){if(S.dead||S.aborted||S.paused)return;S.paused=true;HOLD=true;S.pt=performance.now();if(A.ctx)A.ctx.suspend();
    for(const o of S.timers){clearTimeout(o.id);o.ms=Math.max(0,o.ms-(S.pt-o.t0))}
@@ -587,9 +588,16 @@ function makeStage(){
   abort(){if(S.dead||S.aborted)return;if(S.paused)unhold();S.aborted=true;stage.audio.stop();beat.stop();wake.forEach(w=>w());abortR(null)},
   finish(){LAT.game(false);stage.audio.stop();beat.stop();stage.mic.close();stage.glow(null);stage.dots(0,-1);stage.judge('');stage.line('');
    S.dead=true;clearTimeout(S.jt);judgeEl0.textContent='';if(S.band)S.band.remove();win.classList.remove('gTurn','hasBand');footEl.hidden=true;footEl.textContent='';botEl.hidden=true;S.off.forEach(f=>f());S.timers.forEach(o=>clearTimeout(o.id));if(S.paused)unhold();wave.destroy();el.remove()},
-  get aborted(){return S.aborted}}}
+  get aborted(){return S.aborted},get stuck(){return S.stuck}};
+ return out}
 
-async function runMod(name,opts,meta){
+// 소리가 멈춘 판: 세지 않고 물음 → 다시 하기(누른 손으로 소리 장치를 깨움 · 그래도 안 흐르면 새로 만듦) / 그만하기
+const stuckAsk=()=>new Promise(ok=>{const T=/ja/.test(document.documentElement.lang)?['音が止まりました','この回は記録されません','やめる','もう一度']:['소리가 멈췄어요','이 판은 기록되지 않아요','그만하기','다시 하기'];
+ const e=document.createElement('div');e.id='stuck';e.style.cssText='position:absolute;inset:0;z-index:20;background:#0b0b10cc;display:flex;align-items:flex-end;padding:0 16px 28px';e.innerHTML='<div class="qBox"><b>'+T[0]+'</b><span>'+T[1]+'</span><div class="qRow"><button type="button" class="btnSub">'+T[2]+'</button><button type="button" class="btnMain">'+T[3]+'</button></div></div>';$('quit').after(e);
+ const [no,yes]=e.querySelectorAll('button');no.onclick=()=>{e.remove();ok(false)};
+ yes.onclick=async()=>{yes.disabled=true;const c=ctx(),t=c.currentTime;await new Promise(r=>setTimeout(r,500));if(c.currentTime===t){c.close().catch(()=>{});A.ctx=null;ctx()}e.remove();ok(true)}});
+async function runMod(name,opts,meta){for(;;){const r=await runOnce(name,opts,meta);if(!r||!r.stuck)return r;if(!await stuckAsk())return null}}
+async function runOnce(name,opts,meta){
  const mod=MODS[name];if(!mod)throw new Error('등록 안 된 판: '+name);
  show('play');$('tScene').textContent=meta.scene||'';
  $('tProg').innerHTML=Array.from({length:meta.n||0},(_,i)=>'<i class="'+(i<meta.i?'done':i===meta.i?'now':'')+'"></i>').join('')+(meta.names?'<b>'+esc(meta.names[meta.i]||'')+'</b>':'');
@@ -600,7 +608,7 @@ async function runMod(name,opts,meta){
  try{res=await Promise.race([Promise.resolve().then(()=>mod.run(S.stage,opts)),S.abortP])}
  catch(e){if(!LEAVING&&!S.aborted)console.error('['+name+']',e);res={ok:false,first:[],error:String(e)}}   /* 다른 화면으로 떠나는 중에 끊긴 내려받기는 오류로 안 침 */
  S.finish();CUR=null;$('quit').hidden=true;$('tFeel').hidden=true;
- return S.aborted?null:(res||{ok:false,first:[]})}
+ return S.stuck?{stuck:true}:S.aborted?null:(res||{ok:false,first:[]})}
 LIVE._runMod=runMod;Object.defineProperty(LIVE,'_cur',{get:()=>CUR});   /* 12-21 영어판(lab/live_en) 입구가 boot 없이 판 하나만 돌리고 ✕ 로 멈출 때 씀 · 일본어 무대는 안 씀 */
 
 /* 본 적 있나: 넘김 화면 종류('p.rally' …) · 오늘 말 소개('intro'). LIVE.seen(k) 읽기 · LIVE.seen(k,true) 적기(저장 칸 seen:{}) */

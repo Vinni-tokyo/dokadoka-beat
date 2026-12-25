@@ -267,4 +267,5 @@
 .bcMic{flex:none;width:9px;height:9px;border-radius:50%;background:var(--me);animation:bcMic .9s ease-in-out infinite alternate}   /* 첫 말하기 칸만 · 녹음 아님 = 연두(빨강 녹음 점과 구별) */
 @keyframes bcMic{from{opacity:1}to{opacity:.15}}
 .bcSkip{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:5}
+.ryHow1 small{display:block;margin-top:20px;font:600 16px/1.4 var(--ff);color:var(--sub)}
 .ryHow1{margin:0;text-align:center;font:700 22px/1.35 var(--ff);color:var(--txt);word-break:keep-all}

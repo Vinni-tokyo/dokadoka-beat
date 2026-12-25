@@ -122,7 +122,6 @@ body:has(.rdBox.bt:not([hidden])) #tProg{display:none}
 .tnN.br svg{transform:scale(1.25,.22);opacity:0;transition:transform .07s ease-out,opacity .18s .16s}
 .tnPf{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;pointer-events:none}
 .tnPl{position:absolute;font:800 24px/1 var(--ff);color:#ffc52e;z-index:6;pointer-events:none}
-.ryHow1 small{display:block;margin-top:20px;font:600 16px/1.4 var(--ff);color:var(--sub)}
 .bt~.tnOut p{text-align:center;line-height:1.6}
 /* 높은 동전 표시: 밑에 두 겹 화살표(에너지 막대와 같은 그림) = 두 번 뛰기 */
 .tnX.hi::after{content:"";position:absolute;left:50%;top:38px;width:18px;height:20px;margin-left:-9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath d='M2 8l5-5 5 5M2 14l5-5 5 5' fill='none' stroke='%23c8ff3e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50%/contain no-repeat;animation:tnU .47s infinite alternate ease-in-out}
