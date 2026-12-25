@@ -188,10 +188,12 @@ HJ.boot=()=>{
   if(HJ.play&&HJ.play.key&&HJ.play.key(e))return;
   if(e.key==='Enter'){const b=v.querySelector('.btnMain:not([disabled])');if(b){e.preventDefault();b.click()}}});
 /* 12-22 라이브 무대 「특별 권 · 천자문」에서 옴(?from=live · 탭 동안 sessionStorage 로 유지): 홈 맨 위 「‹ 라이브 무대」 · 홈에서 뒤로 = 라이브 무대 */
- let fl=HJ.Q.get('from')==='live';try{if(fl)sessionStorage.setItem('dkhj.from','live');else fl=sessionStorage.getItem('dkhj.from')==='live'}catch(e){}
- HJ.fromLive=fl;
- const LIVE='lab/live/index.html',toLive=()=>{location.href=LIVE};
- if(fl)for(const b of document.querySelectorAll('.toLive')){b.hidden=false;b.onclick=toLive}
+/* 12-25 세 언어 첫 화면(lab/start)에서 옴(?from=start): 같은 자리에 「‹ 홈」 · 홈에서 뒤로 = 첫 화면 */
+ const FR={live:'lab/live/index.html',start:'lab/start/index.html?intro=0'};let fr=HJ.Q.get('from');
+ try{if(FR[fr])sessionStorage.setItem('dkhj.from',fr);else fr=sessionStorage.getItem('dkhj.from')}catch(e){}
+ const fl=!!FR[fr];HJ.fromLive=fr==='live';
+ const toLive=()=>{location.href=FR[fr]};
+ if(fl)for(const b of document.querySelectorAll('.toLive')){if(fr==='start')b.textContent='‹ 홈';b.hidden=false;b.onclick=toLive}
  {const back=()=>{const so=$('sheetOv');if(so&&!so.hidden){HJ.sheet(null);return 'done'}
    if(HJ.kana&&HJ.kana.state){HJ.kana.back();return 'done'}   /* 가나의 뿌리: 배우기 → 표 → 닫기 */
    if(HJ.auto&&HJ.auto.state){HJ.auto.close();return 'done'}   /* 자동 듣기 화면이 떠 있으면 그것만 닫음 */
