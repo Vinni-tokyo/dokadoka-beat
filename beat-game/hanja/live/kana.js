@@ -1,7 +1,7 @@
 /* 한자 라이브 · 가나의 뿌리(히라가나 · 가타카나가 나온 한자) — 12-23 사용자 「어원이 되는 한자 모음도 따로 학습」
    부르기: HJ.kana.open('h'|'k')  · 주소 꼬리 ?kana=h|k 로 바로 열기 · 입구 = 골라서 「따로 익히기」(pick.js)
    자료: hanja/kana_root.json {h:[48], k:[48]} — 도구 docs cjm_tools/kana/build.py
-     글자 = {k 가나, r 소리 이름(kn2_<r>.mp3), o 한자, h 훈음, a 훈음 소리 이름, n 덧말, g:[{p 한자 쪽 점열, j 이음 구간, q 가나 획 점열}], d:[안 쓰는 한자 획]}
+     글자 = {k 가나, r 소리 이름(kn3_<r>.mp3), o 한자, h 훈음, a 훈음 소리 이름, n 덧말, g:[{p 한자 쪽 점열, j 이음 구간, q 가나 획 점열}], d:[안 쓰는 한자 획]}
    흐름: 표(10행) → 한 행 배우기(훈음 소리 → 한자 획이 가나로 바뀜 → 가나 소리 · 저절로 넘어감) → 맞히기(한자→가나 · 가나→한자 · 틀리면 뒤에서 한 번 더) → 행 끝 → 다음 행
    기억: localStorage dkhj.kana = {h:[끝낸 행], k:[…]} — 장부(도장)는 건드리지 않음 */
 (function(){
@@ -57,7 +57,7 @@ async function learn(r,i){A.at='learn';A.r=r;A.i=i;S.ctx();const cs=row(A.s,r);l
  const q=frame(`${rowNm(A.s,r)} 배우기`,NM[A.s],`<div class="kSay"><div class="kBig"></div><div class="kLn"></div><div class="kNote"></div></div>
   <div class="kRow">${cs.map((c,j)=>`<button data-i="${j}" aria-label="${esc(c.k)}">${han(c,7)}<span lang="ja">${esc(c.k)}</span></button>`).join('')}</div>
   <div class="kCtl"><button class="playB"></button><button class="btnIn">맞혀 보기 ›</button></div>`);
- for(const c of cs){S.prefetch(au(c.a));S.prefetch(au('kn2_'+c.r))}
+ for(const c of cs){S.prefetch(au(c.a));S.prefetch(au('kn3_'+c.r))}
  const show=()=>{const c=cs[A.i];q('.kBig').style.color='';q('.kBig').innerHTML=han(c);
   q('.kLn').innerHTML=`<span>${esc(c.h)}</span><span class="t off"><span class="ar">→</span></span><span class="a t off" lang="ja">${esc(c.k)}<small lang="ko">${esc(kr(c))}</small></span>`;
   q('.kNote').textContent=c.n||'';
@@ -69,8 +69,8 @@ async function learn(r,i){A.at='learn';A.r=r;A.i=i;S.ctx();const cs=row(A.s,r);l
    await HJ.sleep(Math.max(150,900-(performance.now()-t0)));if(!ok())return;
    if(!await morph(q('.kBig'),c,ok))return;
    A.el.querySelectorAll('.kLn .t').forEach(x=>x.classList.remove('off'));
-   await S.play(au('kn2_'+c.r),{cancel});if(!ok())return;await HJ.sleep(500);if(!ok())return;
-   await S.play(au('kn2_'+c.r),{cancel});if(!ok())return;await HJ.sleep(c.n?1600:800);if(!ok())return;
+   await S.play(au('kn3_'+c.r),{cancel});if(!ok())return;await HJ.sleep(500);if(!ok())return;
+   await S.play(au('kn3_'+c.r),{cancel});if(!ok())return;await HJ.sleep(c.n?1600:800);if(!ok())return;
    if(A.i>=cs.length-1){q('.kNote').innerHTML='<b>이제 맞혀 봐요</b>';await HJ.sleep(1300);if(!ok())return;return quiz(r)}
    A.i++}};
  q('.playB').onclick=()=>{S.ctx();play=!play;if(play)run();else{halt();btn()}};
@@ -91,13 +91,13 @@ async function quiz(r){halt();A.at='quiz';A.r=r;S.ctx();const cs=row(A.s,r),ok=f
    <div class="kOpt">${op.map((x,j)=>`<button data-j="${j}">${m==='k'?`<span lang="ja">${esc(x.k)}</span>`:`${han(x)}<small>${esc(x.h)}</small>`}</button>`).join('')}</div>`);
   if(m==='o')q('.kBig').style.color='var(--voice)';
   hook({ans:op.indexOf(c),m});
-  if(m==='k')S.play(au(c.a),{cancel});else S.play(au('kn2_'+c.r),{cancel});
+  if(m==='k')S.play(au(c.a),{cancel});else S.play(au('kn3_'+c.r),{cancel});
   const miss=await new Promise(res=>{let bad=0;q('.kOpt').onclick=e=>{const b=e.target.closest('[data-j]');if(!b||b.classList.contains('no'))return;
     if(op[+b.dataset.j]===c){b.classList.add('ok');q('.kOpt').onclick=null;HJ.SFX.ok();HJ.vib(12);res(bad)}else{bad=1;q('.kAsk').textContent='뒤에서 한 번 더 나와요';b.classList.add('no');HJ.SFX.ng();HJ.vib([20,40,20])}}});
   if(!ok())return;
   if(m==='o'){q('.kBig').style.color='';q('.kBig').innerHTML=han(c);await HJ.sleep(250);if(!ok())return}
   if(!await morph(q('.kBig'),c,ok))return;
-  await S.play(au('kn2_'+c.r),{cancel});if(!ok())return;await HJ.sleep(450);if(!ok())return;
+  await S.play(au('kn3_'+c.r),{cancel});if(!ok())return;await HJ.sleep(450);if(!ok())return;
   if(miss)Q.push({c,m});else done++}
  end(r)}
 
