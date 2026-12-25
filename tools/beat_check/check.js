@@ -78,12 +78,25 @@ async function smoke(br, pg) {
   await p.goto(URL_(pg)); await p.waitForTimeout(1200);
   // 설치 때 받기(5.8MB · 91개)를 11쪽이 한꺼번에 하면 바쁜 기계에선 5~7초 걸림(12-05 재어 봄) → 15초까지 기다림
   // 12-10 45초로: 설치 목록이 438개(9.3MB · 천자문 자료)로 늘어 여러 세션이 함께 점검을 돌리면 15초 안에 다 못 받음(sw=none · 게임 문제 아님 · 다 받으면 붙음)
-  const sw = await p.evaluate(() => Promise.race([navigator.serviceWorker ? navigator.serviceWorker.ready.then(r => r.active ? r.active.state : 'none') : 'none', new Promise(r => setTimeout(() => r('none'), 45000))]));
+  // 12-23 받는 중이면 더 기다림: 목록 680개 × 14쪽(쪽마다 새 저장소라 따로 받음)을 장면 고정과 함께 받으면 부하가 클 때 45초도 모자람(14쪽 모두 sw=none)
+  //   → 45초 안에 안 붙어도 등록이 받는 중(installing)이면 모두 합쳐 180초까지 기다림 · 등록이 아예 없거나 그 뒤에도 안 붙으면 실패(그때의 상태를 남김)
+  const t1 = Date.now();
+  const sw = await p.evaluate(async () => {
+    if (!navigator.serviceWorker) return 'none(no api)';
+    const end = performance.now() + 180000, rd = navigator.serviceWorker.ready.then(r => r.active ? r.active.state : 'none');
+    const st = async () => { const g = await navigator.serviceWorker.getRegistration(); return !g ? 'none(no reg)' : g.installing ? 'none(installing)' : g.waiting ? 'none(waiting)' : 'none'; };
+    for (let lim = 45000; ; lim = 15000) {
+      const v = await Promise.race([rd, new Promise(r => setTimeout(() => r(null), Math.max(0, Math.min(lim, end - performance.now()))))]);
+      if (v) return v;
+      const s = await st(); if (s !== 'none(installing)' || performance.now() >= end) return s;
+    }
+  });
+  const swS = ((Date.now() - t1) / 1000).toFixed(0);
   const w = await p.evaluate(() => document.documentElement.scrollWidth);
   if (w > 390) f.push(`가로 넘침 ${w}>390`);
-  if (pg.sw && sw === 'none') f.push('서비스 워커 안 붙음');
+  if (pg.sw && /^none/.test(sw)) f.push(`서비스 워커 안 붙음 ${sw} · ${swS}초 기다림`);
   errs.forEach(e => f.push(e));
-  add('smoke', pg.name, f, `sw=${sw}`, f.length ? await shot(p, `smoke_${pg.name}`) : '');
+  add('smoke', pg.name, f, `sw=${sw} ${swS}초`, f.length ? await shot(p, `smoke_${pg.name}`) : '');
   await ctx.close();
 }
 // ── quick ①-2 미리 받기 목록: precache.json(설치 때 받기 · 여정 소리)이 지금 파일과 맞는지 — 낡으면 make_precache.py 로 다시 만든다
@@ -160,7 +173,14 @@ async function shots(br, pg) {
     if (s.ready || pg.shotReady) { const ok = await p.waitForFunction(() => window.SHOT_READY === 1, null, { timeout: 15000 }).then(() => 1, () => 0); if (!ok) { f.push(`${tag} 준비 신호(SHOT_READY) 안 옴`); await ctx.close(); continue; } }
     else if (s.on) { const ok = await p.waitForSelector(s.on, { state: 'attached', timeout: 15000 }).then(() => 1, () => 0); if (!ok) { f.push(`${tag} 장면이 15초 안에 안 뜸(${s.on})`); await ctx.close(); continue; } await p.waitForTimeout(200); }   // on = 장면이 떴다는 표시(SHOT_READY 가 없는 페이지 · 바쁜 기계에서 곡 목록이 늦게 읽힘)
     else await p.waitForTimeout(400);
-    for (const [w, h] of SIZES) { await p.setViewportSize({ width: w, height: h }); await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); await p.waitForTimeout(60); n++;
+    // settle(12-23): 늦게 시작하는 움직임(결과 도장 #rstamp = 결과 뜬 뒤 ≈1.35초에 opacity 0 → scale(3)→1 · 220ms WAAPI)이 끝난 뒤에 잰다.
+    //   움직이는 동안은 box() 의 인라인 transform 이 애니메이션에 져서 3배 상자로 재여 겹침이 거짓으로 남(바쁜 기계에서 9크기 훑기가 그 순간에 걸림)
+    //   = settle 선택자가 있으면 그 요소가 보이고(opacity>0) · 장면 안 유한 애니메이션이 모두 끝날 때까지 · 상한 8초(넘기면 경고만 남기고 잼)
+    const calm = s.settle ? () => p.evaluate(async ({ root, sel }) => { const R = document.querySelector(root), end = performance.now() + 8000;
+      const busy = () => { const e = document.querySelector(sel); if (e && +getComputedStyle(e).opacity === 0) return true; return !!R && R.getAnimations({ subtree: true }).some(a => a.playState === 'running' && a.effect && a.effect.getComputedTiming().endTime !== Infinity); };
+      while (busy()) { if (performance.now() > end) return false; await new Promise(r => setTimeout(r, 30)); } return true; }, { root: s.root, sel: s.settle }) : async () => true;
+    const calmOk = await calm(); if (!calmOk) wn.push(`${tag} 움직임이 8초 안에 안 끝남(${s.settle}) · 그대로 잼`);
+    for (const [w, h] of SIZES) { await p.setViewportSize({ width: w, height: h }); await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); await p.waitForTimeout(60); if (calmOk) await calm(); n++;
       const m = await measureShot(p, s.root, s.play ? '#pad' : null); if (s.play) m.push(...(await measure(p, pg)).out);   // 판 화면 장면: 패드 글·표현 칸 점검도 함께
       const mm = [...new Set(m)].filter(x => !ign.some(r => r.test(x)));
       if (mm.length) { const sh = await shot(p, `shot_${pg.name}_${s.q}_${(qx || 'def').replace(/\W+/g, '_')}_${w}x${h}`); mm.forEach(x => F.push(`${tag} ${w}x${h} ${x}${sh ? ' → ' + sh : ''}`)); } }
@@ -169,9 +189,20 @@ async function shots(br, pg) {
   const info = `${pg.shots.map(s => s.q).join('·')} × ${qsAll.map(x => x || '기본').join('·')} × 9크기 = ${n}화면`;
   add('shots', pg.name, f, info + (wn.length ? ` · 경고 ${wn.length}개(막지 않음)` : '')); if (wn.length) R[R.length - 1].warns = wn;   // 경고 장면의 문제는 알리기만(오류·장면 안 뜸은 막음)
 }
+// 소리 시계(actx.currentTime)만 기다리는 시험이 끝없이 서지 않게: 제한 시간이 지나면 그때 상태를 적고 새 창으로 한 번만 다시(12-25 · 드물게 15분 시간 초과)
+async function guard(name, pg, sec, run) {
+  for (let i = 0; i < 2; i++) {
+    let cur = null, tm; const late = new Promise(r => { tm = setTimeout(() => r('late'), sec * 1000); });
+    const job = run(p => { cur = p; }), v = await Promise.race([job, late]); clearTimeout(tm); if (v !== 'late') return v;
+    job.catch(() => {});
+    const st = cur && await Promise.race([cur.evaluate(() => { const c = typeof actx !== 'undefined' && actx; return `소리 ${c ? c.state + ' ' + c.currentTime.toFixed(2) : '없음'} · 재생 ${typeof playing !== 'undefined' && !!playing} · 보임 ${document.visibilityState}`; }).catch(e => String(e.message).slice(0, 80)), new Promise(r => setTimeout(() => r('쪽이 답 없음'), 3000))]);
+    console.log(`멈춤   ${name} ${pg.name} ${sec}초 넘음(${i + 1}번째) · ${st}`); if (cur) await cur.context().close().catch(() => {});
+  }
+  add(name, pg.name, [`${sec}초 안에 두 번 다 안 끝남(소리 시계 멈춤?)`]); return null;
+}
 // ── full ① 판정 오차: 지연 보정 0 · 음표 시각에 합성 탭 → (엔진 판정 오차 − 실제로 쏜 늦음)
-async function timing(br, pg) {
-  const { ctx, p, errs } = await openGame(br, pg, 390, 844); const f = [];
+async function timing(br, pg, got) {
+  const { ctx, p, errs } = await openGame(br, pg, 390, 844); got(p); const f = [];
   const song = await pickSong(p, pg.song);
   const r = await p.evaluate(async name => {
     V.A = 0; V.autoFit = 0; askedCal = true; showPlay(); start(); while (!playing) await new Promise(r => setTimeout(r, 10));
@@ -193,10 +224,10 @@ async function timing(br, pg) {
 }
 // ── full ①-2 늦은 탭(12-04 · 웹 세션 late.cjs 방식): 사람이 「들린 박」에 일정하게 늦게 침(지연 보정 A=0 · 자동 맞춤 켬)
 //   → 두 반복 안에 A 가 늦음 근처로 옮겨지고, 그 뒤 반복은 놓친 칸 없이 · 마지막 반복은 모두 perfect 여야(늦은 탭이 다음 음표에 붙어 칸이 한 칸씩 밀리던 고장)
-async function lateTap(br, pg, LATE) {
+async function lateTap(br, pg, LATE, got) {
   const ctx = await br.newContext(ctxOpt(390, 844));
   await ctx.addInitScript(() => { localStorage.setItem('dkbeat.feel.cur', '"bt"'); localStorage.setItem('dkbeat.feel.bt', JSON.stringify({ feelVer: 2, A: 0, autoFit: 1, Asrc: 'manual' })); });
-  const p = await ctx.newPage(); const errs = watchErrors(p); const f = [];
+  const p = await ctx.newPage(); got(p); const errs = watchErrors(p); const f = [];
   await p.goto(URL_(pg));
   await p.waitForFunction(() => typeof SONGS !== 'undefined' && SONGS.length > 0 && typeof info === 'function', null, { timeout: 20000 });
   if (pg.pre) { await p.evaluate(ex => (0, eval)(ex), pg.pre); await p.waitForFunction(() => SONGS.length > 0, null, { timeout: 20000 }); }
@@ -295,11 +326,12 @@ async function longpress(br, pg) {
   // 레이아웃·연기 시험은 함께(시계와 무관) · 판정 시험은 하나씩(부하가 오차를 거짓으로 키움)
   listCheck();
   await Promise.all([...(MODE === 'full' ? [require('./offline_check.js')(br, { ROOT, add, ctxOpt, OUT })] : []),   // 인터넷 없이 여정(실제 1분 곡 · 판정 시험보다 먼저 · 부하에 둔감)
-    ...PAGES.map(pg => smoke(br, pg)), ...games.map(pg => layout(br, pg)), ...(process.env.NOSHOT ? [] : PAGES.filter(p => p.shots).map(pg => shots(br, pg)))]);   // noshot = 장면 고정 뺌(작업 중 빠른 확인)
+    (async () => { const Q = [...PAGES.map(pg => () => smoke(br, pg)), ...(process.env.NOSHOT ? [] : PAGES.filter(p => p.shots).map(pg => () => shots(br, pg))), ...games.map(pg => () => layout(br, pg))];   // noshot = 장면 고정 뺌(작업 중 빠른 확인)
+      await Promise.all(Array.from({ length: 8 }, async () => { while (Q.length) await Q.shift()(); })); })()]);   // 12-25 한 번에 8개씩(한꺼번에 42개면 바쁜 기계에서 서비스 워커가 늦게 붙어 거짓 실패)
   let jmax = null;
   if (MODE === 'full') {
-    for (const pg of games) { const m = await timing(br, pg); jmax = Math.max(jmax || 0, m); }
-    await Promise.all(games.filter(g => g.late).flatMap(pg => [300, 480].map(L => lateTap(br, pg, L))));   // 늦음 허용 폭이 커서(±수십 ms) 함께 돌려도 됨
+    for (const pg of games) { const m = await guard('timing', pg, 60, got => timing(br, pg, got)); jmax = Math.max(jmax || 0, m); }
+    await Promise.all(games.filter(g => g.late).flatMap(pg => [300, 480].map(L => guard('late', pg, 150, got => lateTap(br, pg, L, got)))));   // 늦음 허용 폭이 커서(±수십 ms) 함께 돌려도 됨
     for (const pg of games.filter(g => g.hold)) { await hold(br, pg); await holdEdge(br, pg); }
     await Promise.all([...games.map(pg => resizePlay(br, pg)), ...games.map(pg => longpress(br, pg))]);
     await require('./power_check.js')(br, { BASE, add, watchErrors, ctxOpt, LIM });   // ⚡ power.js(게임 파일과 떼어 시험대로)
@@ -310,6 +342,7 @@ async function longpress(br, pg) {
   if (process.env.NOSHOT) console.log(`생략   장면 고정(noshot): ${PAGES.filter(p => p.shots).map(p => p.name).join(' · ')} — 공개 전에는 noshot 없이 돌리세요`);
   const sec = ((Date.now() - t0) / 1000).toFixed(0), bad = R.filter(r => !r.ok), nf = R.reduce((a, r) => a + r.fails.length, 0);
   for (const r of R) { console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.check.padEnd(9)} ${r.page.padEnd(9)} ${r.info}`); r.fails.slice(0, +(process.env.SHOW || 8)).forEach(x => console.log('       - ' + x)); (r.warns || []).slice(0, +(process.env.SHOW || 8)).forEach(x => console.log('       ! ' + x)); if (r.fails.length > +(process.env.SHOW || 8)) console.log(`       … 외 ${r.fails.length - +(process.env.SHOW || 8)}개`); if (r.shot) console.log('       스크린샷 ' + r.shot); }
+  try { fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(R, null, 1)); } catch (e) {}   // [12-23] 줄 수 제한 없이 실패·경고 전부
   const cnt = re => R.reduce((a, r) => a + r.fails.filter(x => re.test(x)).length, 0);
   console.log(`${bad.length ? 'FAIL' : 'PASS'} ${MODE}${process.env.NOSHOT ? '(noshot)' : ''} · 시험 ${R.length - bad.length}/${R.length} 통과 · 겹침 ${cnt(/겹침/)} · 넘침 ${cnt(/넘침|화면 밖|잘림/)} · 오류 ${cnt(/^(pageerror|console)|pageerror:|console:/)}${jmax !== null ? ` · 판정 오차 최대 ${jmax.toFixed(1)}ms` : ''} · ${sec}초${bad.length ? ` · 스크린샷 ${OUT}` : ''}`);
   process.exit(bad.length ? 1 : 0);

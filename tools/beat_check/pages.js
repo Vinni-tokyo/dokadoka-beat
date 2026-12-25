@@ -11,7 +11,7 @@
 // stageMin   = [무대 상자, 화면 높이 비율] 판 화면에서 무대가 이보다 작으면 실패(12-04 야구 무대가 200px 로 줄었던 고장)
 // pre        = 페이지를 연 뒤 먼저 돌릴 식(예: 언어 고르기 setLang('en'))
 // popVisual  = 판정 팝이 패드 크기에 맞춰 줄어 그려지는 페이지(겹침을 그려진 상자로 잼 · 아니면 레이아웃 상자)
-// shots      = ?shot= 장면 고정 주소로 띄워 잴 화면 [{ q: 주소 값, root: 화면 상자, play: 판 화면이면 패드·표현 칸도, qs: 이 장면만 쓸 덧붙일 주소, warn: 알리기만, ready: SHOT_READY 기다림, on: 이 선택자가 생길 때까지 기다림, ignore: 뺄 겹침(정규식) }]
+// shots      = ?shot= 장면 고정 주소로 띄워 잴 화면 [{ q: 주소 값, root: 화면 상자, play: 판 화면이면 패드·표현 칸도, qs: 이 장면만 쓸 덧붙일 주소, warn: 알리기만, ready: SHOT_READY 기다림, on: 이 선택자가 생길 때까지 기다림, ignore: 뺄 겹침(정규식), settle: 이 요소가 보이고 장면 안 움직임이 다 끝난 뒤 잼(결과 도장처럼 늦게 시작하는 움직임 · 상한 8초) }]
 // shotQs     = 장면마다 바꿔 볼 덧붙일 주소(빈 값 = 기본 · 'set=…' · 'song=…') · shotReady = window.SHOT_READY===1 을 기다린 뒤 잼 · shotWarn = 장면 문제를 경고로만(시험판)
 module.exports = [
   { name: 'beat',     file: 'beat-game/index.html',    game: true, sw: true, hold: true, late: true,
@@ -89,14 +89,14 @@ module.exports = [
       // [st56] 점수판(move=1): 경기 중 · 매치 포인트(마지막 랠리) · 실점 순간 · 상대 2연속(GOOD 도 OK) · 지친 상대 · 결과 승·패
       ...['score', 'score_mp', 'score_lose', 'score_gk', 'score_tired'].map(k => 'face_rk_' + k)
         .map(q => ({ q, root: '#playv', play: true, ready: true, qs: ['move=1'] })),
-      ...['score_res_w', 'score_res_l'].map(k => ({ q: 'face_rk_' + k, root: '#result', ready: true, qs: ['move=1'], ignore: ['겹침 \\.sub×#rbig'] })),
+      ...['score_res_w', 'score_res_l'].map(k => ({ q: 'face_rk_' + k, root: '#result', ready: true, settle: '#rstamp', qs: ['move=1'], ignore: ['겹침 \\.sub×#rbig'] })),
       // [st58] 상대가 미리 지킴: 같은 쪽 끝으로 두 번 보낸 뒤 쉬는 마디에 상대가 그쪽으로 한 걸음 치우쳐 선 모습
       { q: 'face_rk_lean', root: '#playv', play: true, ready: true, qs: ['move=1'] },
       // [st57] 연습장(꼬리 practice=1): 칩 고르기(친 뒤 오차 숫자) · 불꽃볼(꾹! + 손가락) · 섞기(자연 친구·개구리·찬스)
       // [st58] 연습장 공 빠르기: 느린 공(높은 로브) · 빠른 공(낮은 드라이브)이 날아오는 중
       ...['practice_pick', 'practice_pw', 'practice_mix', 'practice_lob', 'practice_drive'].map(k => ({ q: 'face_rk_' + k, root: '#playv', play: true, ready: true, qs: ['practice=1', 'practice=1&lang=en'] })),
-      ...['res', 'res0'].map(k => ({ q: 'face_rk_critter_' + k, root: '#result', ready: true, qs: ['move=1'], ignore: ['겹침 \\.sub×#rbig'] })),
-      { q: 'face_res', root: '#result', ready: true, qs: [''], ignore: ['겹침 \\.sub×#rbig'] }],   // 결과 화면의 64px 큰 숫자 글자 상자가 윗줄을 4px 넘는 것(마주 보기와 무관 · 그림은 안 겹침)
+      ...['res', 'res0'].map(k => ({ q: 'face_rk_critter_' + k, root: '#result', ready: true, settle: '#rstamp', qs: ['move=1'], ignore: ['겹침 \\.sub×#rbig'] })),
+      { q: 'face_res', root: '#result', ready: true, settle: '#rstamp', qs: [''], ignore: ['겹침 \\.sub×#rbig'] }],   // 결과 화면의 64px 큰 숫자 글자 상자가 윗줄을 4px 넘는 것(마주 보기와 무관 · 그림은 안 겹침)
     shotQs: ['', 'set=n4-gr-inyou', 'lang=en'] },   // 기본(유키와 보낸 토요일) · 10곡 세트 · 영어 화면(12-05)
   // [st46] 랠리 = 모든 곡의 기본 놀이(꼬리 없이 연 stage.html): 판 화면(한 곡 · 반납구) + 장면 고정 — 여정 곡 치는 중 · 여정 곡 듣기 마디 · 보스 곡 · 다시 들를 곳 판 · 한 곡만(식당) · 한 곡만 끝마디 · 결과
   { name: 'stage_rl', file: 'beat-game/stage.html',    game: true, sw: true,
@@ -104,7 +104,7 @@ module.exports = [
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
     pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구',
     shots: [...['rlj', 'rljc', 'rlboss', 'rldue', 'rlone', 'rlend'].map(q => ({ q, root: '#playv', play: true, ready: true, qs: ['', 'move=0'] })),   // [st60] 기본 = 뛰는 랠리(점수판·달리기) · 예전 모양은 move=0
-      { q: 'rlres', root: '#result', ready: true, qs: ['', 'move=0'], ignore: ['겹침 \\.sub×#rbig'] }] },   // 결과 화면 큰 숫자 글자 상자(face_res 와 같은 까닭)
+      { q: 'rlres', root: '#result', ready: true, settle: '#rstamp', qs: ['', 'move=0'], ignore: ['겹침 \\.sub×#rbig'] }] },   // 결과 화면 큰 숫자 글자 상자(face_res 와 같은 까닭)
   { name: 'v10',      file: 'beat-game/v10.html',      game: true, sw: true, hold: true, late: true,   // 새 판 시험(웹 세션 · 4막) — 상자 id 는 본편과 같음 · 4막 장면 고정 주소는 아직 없음
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],

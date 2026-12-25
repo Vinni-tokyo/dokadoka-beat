@@ -28,15 +28,18 @@ if [ -x "$ROOT/tools/audio_push.sh" ]; then
   NEW=$(AUDIO_DIR="$AUDIO_DIR" "$ROOT/tools/audio_push.sh" --dry | grep -cE '^(journey|lab|main)  ' || true)
   [ "${NEW:-0}" -gt 0 ] && echo "! 음원 폴더에 없는(또는 다른) mp3 ${NEW}개 — 점검·사이트에 안 들림 · 올리려면: tools/audio_push.sh"
 fi
-# 빈 포트 찾기 → 서버(최대 10분 뒤 스스로 꺼짐)
+# 빈 포트 찾기 → 서버(최대 27분 뒤 스스로 꺼짐)
 PORT=$(python3 -c "import socket;s=socket.socket();s.bind(('127.0.0.1',0));print(s.getsockname()[1]);s.close()")
 export PORT
-( cd "$ROOT" && exec timeout 1200 python3 -m http.server "$PORT" --bind 127.0.0.1 >/dev/null 2>&1 ) &
+( cd "$ROOT" && exec timeout 1600 python3 -m http.server "$PORT" --bind 127.0.0.1 >/dev/null 2>&1 ) &
 SRV=$!
 trap 'kill $SRV 2>/dev/null; wait $SRV 2>/dev/null' EXIT
 for i in $(seq 1 50); do curl -s -o /dev/null "http://127.0.0.1:$PORT/beat-game/index.html" && break; sleep 0.1; done
 echo "점검: $MODE${NOSHOT:+ · 장면 고정 뺌} · 폴더 $ROOT · 포트 $PORT"
-timeout 900 node "$HERE/check.js" "$MODE"
-CODE=$?
-[ $CODE -eq 124 ] && echo "FAIL 시간 초과(15분)"
+# [12-23] 전체 로그를 파일로 남김(바깥에서 tail 로 자르면 실패 원인이 사라지던 것) · 실패 줄 전부는 results.json
+mkdir -p "$OUT"; LOG="$OUT/run.log"
+timeout 1500 node "$HERE/check.js" "$MODE" 2>&1 | tee "$LOG"
+CODE=${PIPESTATUS[0]}
+[ $CODE -eq 124 ] && echo "FAIL 시간 초과(25분)" | tee -a "$LOG"
+echo "전체 로그: $LOG"
 exit $CODE
