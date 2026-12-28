@@ -89,7 +89,7 @@ function walk(n){
 let D=null,SENT={},KEYS=[],CURS=null;
 const side=(k,w,p)=>({jp:p.text,ko:p[UI]||'',kana:'',sound:'',audio:'en:'+k+':'+w,chunks:p.chunks.map((c,i)=>({jp:c.t,ko:c[UI]||'',kana:'',sound:'',audio:'en:'+k+':'+w+':'+i,head:c.head||'',stress:c.stress||'',syl:c.syl||1,pickup:c.pickup||0,note:''}))});
 function build(){SENT={};for(const d of D.dialogs)SENT[d.key]={key:d.key,scene:{id:D.chapter.id,name:D.chapter.title[UI]},role:d.pa.who[UI],pa:side(d.key,'pa',d.pa),me:side(d.key,'me',d.me)};KEYS=D.dialogs.map(d=>d.key)}
-L.sent=k=>SENT[k]||null;L.item=()=>({});
+L.sent=k=>SENT[k]||null;L.item=()=>({});L.extra=()=>Promise.resolve({});   /* 12-28 덧자료(일본어 무대 extra*.json)는 이 판에 없음 — 안 바꾸면 g_rally 가 이 폴더에서 찾다 404 */
 L.ko=(k,w)=>{const s=SENT[k];return s?s[w==='pa'?'pa':'me'].ko:''};
 L.koChunks=(k,w)=>{const s=SENT[k];return s?s[w==='pa'?'pa':'me'].chunks.map(c=>c.ko):[]};
 L.tag=()=>null;L.roleName=k=>SENT[k]?SENT[k].role:'';
