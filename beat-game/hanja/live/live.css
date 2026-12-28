@@ -12,6 +12,7 @@
  --hjS:"Hanja Kana","Hanja Myeongjo","Noto Serif CJK KR","Noto Serif KR","Source Han Serif K",serif;
  --sayH:300px;--bigK:150px;--heroK:60px;--heroW:72px;--heroH:76px}
 @media (max-height:740px){:root{--sayH:224px;--bigK:120px;--heroK:52px;--heroW:64px;--heroH:66px}}
+@media (max-height:600px){:root{--sayH:170px;--bigK:84px}}   /* 12-28 아주 작은 폰(320×568): 만나기 아래 단추가 잘리지 않게 */
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);font-family:var(--ff);color:var(--txt);overscroll-behavior:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 body{overflow:hidden}
@@ -165,6 +166,7 @@ button:disabled{cursor:default}
 .wd .hj{font-size:19px;color:var(--sub)}
 .wd .jp{font-size:19px}
 .wd em{font-style:normal;color:var(--sub);font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis}
+.wd.two2{display:grid;grid-template-columns:58px auto minmax(0,1fr) auto;row-gap:4px}.wd.two2 em{overflow:visible;white-space:normal;word-break:keep-all;line-height:1.3}.wd .mn{grid-column:2/-1;white-space:normal;line-height:1.35}   /* 12-28 뜻은 둘째 줄(360px 에서 480장이 잘렸음) */
 .wd .tg{flex:none;margin-left:auto;font-size:12px;font-weight:800;color:var(--voice);border:1.5px solid #9d8cff88;border-radius:8px;padding:1px 6px}
 .wnote{font-size:14px;color:var(--sub);font-weight:600;padding:0 4px;line-height:1.4}
 .ctl{margin-top:auto;display:grid;grid-template-columns:64px 1fr;gap:12px;flex:none}

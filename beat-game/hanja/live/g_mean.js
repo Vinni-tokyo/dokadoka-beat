@@ -4,8 +4,9 @@
          고유명사(PROP · ans 에 name/prop 칸이 생기면 그것도) · 훈과 같은 말(윤 = 윤달)은 정답으로 안 씀
          → 만나기 낱말을 못 쓰면 다른 ans 중 hanja/mean_ok.json(국립국어원 어휘 등급에 있고 동음이의 아님 · make_mean_ok.py)에 든 것만 · 없으면 뺌
    오답: 같은 소리(두음 ㄴ/ㄹ/ㅇ 같게 봄) 다른 글자 낱말 — 그 글자 자료 dis 먼저, 2개가 안 되면 다른 글자 dis 의 같은 소리 낱말로 채움
-         같은 훈 · 그 글자가 든 낱말 · 정답 낱말과 같은 글은 뺌 → 그래도 2개가 안 되면 그 글자는 뜻 판에서 뺌
-         (빠진 글자는 판을 끝내면 뜻 도장을 조용히 찍음 — 묻지 못하는 도장 때문에 은이 막히지 않게 · 결과 「새 도장」 수에는 안 셈)
+         같은 훈 · 그 글자가 든 낱말 · 정답 낱말과 같은 글은 뺌
+         12-28 그래도 2개가 안 되면(日 · 月 · 生 처럼 같은 소리 글자가 적은 308자) 다른 소리 낱말로 채움 — 전에는 글자를 통째로 뺐음
+         한국 낱말이 없는 글자만 뜻 판에서 뺌 (빠진 글자는 판을 끝내면 뜻 도장을 조용히 찍음 — 묻지 못하는 도장 때문에 은이 막히지 않게 · 결과 「새 도장」 수에는 안 셈)
    간지 예시: HJ.games.mean.ex(R) → {c, ws:[{w,ok}], n:문제 수} = 실제 첫 문제(글자 · 낱말 셋 · 순서) — shell 이 간지 앞에 부르고 c 를 ctx.lead 로 넘김 → 틀이 맨 앞에 냄 · 판은 같은 계획을 씀
    후보 밑에 한자는 안 씀(spell 과 같음 · 한자를 보면 뜻 없이 맞힘) */
 (function(){
@@ -37,6 +38,8 @@ function src(c,X){
  const take=w=>{if(!w||!w.w||seen.has(w.w)||words.has(w.w)||w.k===c.k||has(c,w))return;
   if(!same(eumOf(w),c.eum)||hunOf(w)===c.hun)return;seen.add(w.w);dis.push(w)};
  (m.dis||[]).forEach(take);if(dis.length<2)(X.pool[lead(c.eum)]||[]).forEach(take);
+ if(dis.length<2){const far=w=>{if(dis.length>3||!w||!w.w||seen.has(w.w)||words.has(w.w)||w.k===c.k||has(c,w)||hunOf(w)===c.hun)return;seen.add(w.w);dis.push(w)};
+  (m.dis||[]).forEach(far);if(dis.length<2)HJ.shuf(X.easy).forEach(far)}
  return dis.length>=2?{first,alt:ok.filter(w=>w!==first),dis}:null}
 const cand=(c,a,ds)=>HJ.shuf([{t:a.w,ok:1,han:a.han,k:c.k},...ds.map(w=>({t:w.w,han:w.han,k:w.k,hun:w.hun}))]);
 
@@ -51,7 +54,7 @@ function plan(chars,extra,X){
 /* 자료: 뜻 판 보기(core HJ.mean) + 같은 소리 낱말 모음(모든 dis · 두음 맞춘 소리별) + 바꿀 낱말 허용 목록 */
 let XP=null;const data=()=>XP||(XP=Promise.all([HJ.mean(),HJ.getJ('hanja/mean_ok.json')]).then(([M,O])=>{
  const pool={},seen=new Set();for(const id in M.m)for(const w of (M.m[id].dis||[])){if(!w||!w.w||seen.has(w.w))continue;seen.add(w.w);(pool[lead(eumOf(w))]||(pool[lead(eumOf(w))]=[])).push(w)}
- return {m:M.m,pool,ok:new Set((O&&O.han)||[])}}));
+ const ok=new Set((O&&O.han)||[]);return {m:M.m,pool,ok,easy:[].concat(...Object.values(pool)).filter(w=>ok.has(w.han))}}));
 const owedOf=R=>R.o&&R.o.review?[]:(R.owe||[]).filter(c=>!(HJ.L.S.c[c.id]||{}).mean);   /* shell extraOf(R,'mean') 와 같은 셈 */
 
 HJ.games.mean=async function(ctx){
