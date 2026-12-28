@@ -420,7 +420,7 @@ canvas.wave{display:block;width:100%}
 .nd.now{box-shadow:0 0 0 3px #c8ff3e55}
 .nd.show.now{background:#c8ff3e99}
 .nd:disabled{cursor:default}
-#map{position:absolute;inset:0;z-index:20;background:#0b0b10d9;display:flex;align-items:flex-end;padding:16px}
+#map{position:absolute;inset:0;z-index:30;background:#0b0b10d9;display:flex;align-items:flex-end;padding:16px}
 .mapBox{max-height:80%;overflow:hidden;gap:10px}
 .mapBox .row b{font-size:17px}
 .mapX{height:40px;font-size:14px}
@@ -507,7 +507,7 @@ canvas.wave{display:block;width:100%}
 .bkBody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:12px}
 .bkSum{font-size:13px;color:var(--sub);padding:2px 4px 4px}
 .bkSum b{color:var(--txt)}
-.bkSp{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:10px;text-align:left;padding:14px 14px 16px;border-radius:14px;background:var(--sf);border:1px solid var(--line);overflow:hidden}
+.bkSp{flex:none;position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:10px;text-align:left;padding:14px 14px 16px;border-radius:14px;background:var(--sf);border:1px solid var(--line);overflow:hidden}
 .bkSp small{font:700 12px/1 var(--ffDot);color:var(--me)}
 .bkSp b{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bkSp em{font-style:normal;font-size:13px;color:var(--sub);white-space:nowrap}

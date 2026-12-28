@@ -7,7 +7,7 @@
      화면: 홈 → 넘김 → 판(무대 껍데기) → 결과 카드 → 홈
      시험 꼬리: ?day=N(오늘 + N일) · ?reset=1(기록 지움) · ?only=rally|answer|sing|result[&mode=check|main|quiet|voice](그 판만 돌림)
      게임 담당은 core.js 맨 위 주석(게임 모듈 인터페이스)만 보면 됩니다. -->
-<link rel="stylesheet" href="live.css?v=7">
+<link rel="stylesheet" href="live.css?v=8">
 <link rel="stylesheet" href="g_intro.css?v=2">
 <link rel="stylesheet" href="onb.css?v=8">
 <link rel="stylesheet" href="ad.css?v=9">
@@ -90,7 +90,6 @@
    <button type="button" class="sRow" id="sAsr"><span>내 말 알아듣기<small id="sAsrS">약 50MB 한 번 받기 · 소리는 폰 안에만</small></span><i id="sAsrV">끔</i></button>
    <button type="button" class="btnSub" id="sClose">닫기</button></div></div>
   <!-- 지도 전체(12-18): 장 8개가 세로로 · 잠긴 장은 이름만 · 지나온 칸은 눌러 다시 하기(점은 처음 한 번만) -->
-  <div id="map" hidden><div class="qBox mapBox"><div class="row"><b>지도</b><button type="button" class="btnSub mapX" id="mapX">닫기</button></div><p class="mapLg" aria-hidden="true"><span><i class="nd full"></i>소리 냄까지</span><span><i class="nd half"></i>알아들음</span><span><i class="nd"></i>아직</span><span><i class="nd mix"></i>섞어 묻기</span><span><i class="nd show"></i>장면 무대</span></p><div class="mapList" id="mapList"></div></div></div>
   <div class="hEnd" id="hEnd" hidden><div class="eT"><b id="hEndT"></b><span id="hEndS"></span></div><button type="button" class="eMore" id="hEndMore">한 판 더 ›</button></div>
  </section>
 
@@ -201,6 +200,7 @@
  </section>
 
  <!-- 판 고르기 한 장(골라서 하기 · 지도 칸 · 무작위가 같이 씀) -->
+ <div id="map" hidden><div class="qBox mapBox"><div class="row"><b>지도</b><button type="button" class="btnSub mapX" id="mapX">닫기</button></div><p class="mapLg" aria-hidden="true"><span><i class="nd full"></i>소리 냄까지</span><span><i class="nd half"></i>알아들음</span><span><i class="nd"></i>아직</span><span><i class="nd mix"></i>섞어 묻기</span><span><i class="nd show"></i>장면 무대</span></p><div class="mapList" id="mapList"></div></div></div>
  <div id="pkSheet" hidden><div class="qBox pkBox">
   <div class="pkGrab" aria-hidden="true"></div><button type="button" class="pkX" id="pkClose" aria-label="닫기">✕</button>
   <small class="pkWhy" id="pkWhy"></small><b class="jp" lang="ja" id="pkJp"></b><span id="pkKo"></span>
