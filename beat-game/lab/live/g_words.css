@@ -182,8 +182,8 @@
 .wdAgain{align-self:center;height:48px;padding:0 24px;border-radius:24px;font:700 16px/1 var(--ff);color:var(--txt);box-shadow:inset 0 0 0 1.5px var(--line)}
 @media (max-height:700px){.wdSum{gap:10px;padding:14px 12px 12px}.wdSumL{gap:8px}.wdSw b{font-size:22px}.wdSr{padding:8px 8px 8px 12px}.wdPl{width:48px;height:48px}.wdSumH{font-size:20px}}
 /* 12-25 낱말 7개 이상 + 낮은 화면 = 칸을 낮춰 한 화면에 모두(밀기는 그래도 넘칠 때만) */
-@media (max-height:800px){.wdSr:nth-last-child(n+7),.wdSr:nth-last-child(n+7)~.wdSr{padding:5px 8px 5px 14px}.wdSr:nth-last-child(n+7) .wdSw,.wdSr:nth-last-child(n+7)~.wdSr .wdSw{gap:0}.wdSr:nth-last-child(n+7) .wdSw b,.wdSr:nth-last-child(n+7)~.wdSr .wdSw b{font-size:22px}.wdSr:nth-last-child(n+7) .wdPl,.wdSr:nth-last-child(n+7)~.wdSr .wdPl{width:44px;height:44px}}
-@media (max-height:700px){.wdSr:nth-last-child(n+7),.wdSr:nth-last-child(n+7)~.wdSr{padding:3px 8px 3px 12px}.wdSr:nth-last-child(n+7) .wdSw b,.wdSr:nth-last-child(n+7)~.wdSr .wdSw b{font-size:20px}.wdSr:nth-last-child(n+7) .wdSw small,.wdSr:nth-last-child(n+7)~.wdSr .wdSw small{font-size:13px}}
+@media (max-height:890px){.wdSr:nth-last-child(n+7),.wdSr:nth-last-child(n+7)~.wdSr{padding:5px 8px 5px 14px}.wdSr:nth-last-child(n+7) .wdSw,.wdSr:nth-last-child(n+7)~.wdSr .wdSw{gap:0}.wdSr:nth-last-child(n+7) .wdSw b,.wdSr:nth-last-child(n+7)~.wdSr .wdSw b{font-size:22px}.wdSr:nth-last-child(n+7) .wdPl,.wdSr:nth-last-child(n+7)~.wdSr .wdPl{width:44px;height:44px}}
+@media (max-height:731px){.wdSr:nth-last-child(n+7),.wdSr:nth-last-child(n+7)~.wdSr{padding:2px 8px 2px 12px}.wdSr:nth-last-child(n+7) .wdSw b,.wdSr:nth-last-child(n+7)~.wdSr .wdSw b{font-size:20px}.wdSr:nth-last-child(n+7) .wdSw small,.wdSr:nth-last-child(n+7)~.wdSr .wdSw small{font-size:13px}}
 @media (max-height:700px){.wdRec.hasHint .wdMicB{width:64px;height:64px}.wdRec.hasHint .wdMicB svg{width:28px;height:28px}.wdRec.hasHint{gap:4px}}   /* 처음 한 번 안내 줄이 낄 때 375×667 넘침 막이 */
 /* 12-21 시안 B 판정 화면(S9 두 문장 말해 보기 · asr_ui/SPEC.md §7 · 부품은 asr.css): 상태 띠 · 물결 없음 · 말 판이 띠 자리까지 · 할 일 한 줄 · 손 자리 = 도구 줄(원어민 ▶ · 마이크 · 내 소리 ▶) */
 #win.wdTl #band{display:none}
