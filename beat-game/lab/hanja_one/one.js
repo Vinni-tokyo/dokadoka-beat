@@ -4,12 +4,13 @@
 (async function () {
   const app = document.getElementById('app'), $ = s => app.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
   const ph = p => { document.body.dataset.ph = p; };
-  const D = await (await fetch('data.json?v=51')).json(), Q = new URLSearchParams(location.search);
+  const D = await (await fetch('data.json?v=52')).json(), Q = new URLSearchParams(location.search);
   /* 이어 외우기(?b=3): 두 권의 글자를 다시 엮은 조합 · mix 의 say = 끝에 나오는 잇는 문장([글자낱말] · / = 줄바꿈) */
   const ALL = Object.fromEntries(D.books.flatMap(b => b.sets.flat()).map(c => [c.k, c]));
   D.books.push({name: '이어 외우기', sets: D.mix.map(m => Object.assign([...m.k].map(k => ALL[k]), {key: 'm' + m.k, say: m.say}))});
   const keyOf = q => q.key || q[0].id;
-  let B = D.books[Q.get('b') - 1] ? Q.get('b') - 1 : 0, SETS = D.books[B].sets, C;   /* 지금 묶음의 글자 */
+  let B = D.books[Q.get('b') - 1] ? Q.get('b') - 1 : Q.get('s') ? 0 : 2,   /* 그냥 열면 이어 외우기 · ?s=2 만 있으면 예전 링크대로 천자문 */
+    SETS = D.books[B].sets, C;   /* 지금 묶음의 글자 */
   const KEY = 'hanjaOne.done', done = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };   /* 끝낸 묶음(첫 글자 id · 조합은 m+글자들) */
 
   /* 소리: 첫 손짓 전에는 못 내므로 밀린 소리를 첫 톡에서 냄 */
@@ -105,7 +106,7 @@
     await Promise.race([document.fonts.load('40px "Hanja Kyo"', SETS.flat().map(c => c.k).join('')), sleep(1500)]);
     app.className = 'home';
     app.innerHTML = `<h1>${D.title}</h1>`
-      + (D.books[1].sets.length ? `<div class="books">${D.books.map((b, i) => `<button data-v="b${i}"${i === B ? ' class="on"' : ''}>${b.name}</button>`).join('')}</div>` : '')
+      + (D.books[1].sets.length ? `<div class="books">${[2, 0, 1].map(i => `<button data-v="b${i}"${i === B ? ' class="on"' : ''}>${D.books[i].name}</button>`).join('')}</div>` : '')
       + (nx < 0 ? '' : `<button class="nx" data-v="${nx}"><span>${ok.includes(true) ? '이어서' : '시작'}<i>${nx + 1}</i></span><div>${ks(SETS[nx])}</div></button>`)
       + `<div class="sets">${SETS.map((q, i) => `<button class="set${ok[i] ? ' ok1' : ''}" data-v="${i}"><i>${ok[i] ? '✓' : i + 1}</i><div>${ks(q)}</div></button>`).join('')}</div>`;
     app.scrollTop = 0; ph('home');
