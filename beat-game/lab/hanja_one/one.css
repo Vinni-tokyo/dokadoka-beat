@@ -1,7 +1,7 @@
 /* 한 글자 한 그림(시안) — 글꼴 이름 · 파일은 그림 판(hanja_picture/pic.css)과 같음 */
 @font-face{font-family:Pret;font-weight:600;font-display:swap;src:url(https://vinni-tokyo.github.io/dokadoka-beat/beat-game/fonts/pretendard/Pretendard-SemiBold.woff2) format("woff2")}
 @font-face{font-family:Pret;font-weight:800;font-display:swap;src:url(https://vinni-tokyo.github.io/dokadoka-beat/beat-game/fonts/pretendard/Pretendard-ExtraBold.woff2) format("woff2")}
-:root{--paper:#ece3cf;--paper2:#f6f0e1;--ink:#2a2622;--ink2:#6b635a;--line:#b9ae98;--p1:#c9432f;--p2:#56678a;--p3:#7b9468;
+:root{--paper:#ece3cf;--paper2:#f6f0e1;--ink:#2a2622;--ink2:#6b635a;--line:#b9ae98;--p1:#c9432f;--p2:#56678a;--p3:#7b9468;--p4:#b8862b;
  --hj:"Hanja Kyo","Hanja Myeongjo","Noto Serif CJK KR","Noto Serif KR",serif;
  --S:min(100vw - 40px,100dvh - 372px,380px);--C:clamp(76px,12vh,100px)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -25,9 +25,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .stage .f{transition:opacity .55s}
 text{font-family:var(--hj);font-weight:600;fill:var(--ink);text-anchor:middle}
 
-.parts{flex:none;height:32px;display:flex;align-items:center;gap:8px;font-size:16px;color:var(--line)}
+.two{--S:min(100vw - 40px,100dvh - 408px,380px)}
+.parts{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 7px;max-width:100%;font-size:16px;color:var(--line)}
+.parts:has(div:nth-child(4)){max-width:260px}
+.parts div{display:flex;align-items:center;gap:7px}
 .parts span{display:flex;align-items:center;gap:5px;height:32px;padding:0 11px;border:1.5px solid var(--line);border-radius:16px;color:var(--ink2);transition:background .3s,color .3s,border-color .3s}
-.parts .k{font-size:20px}
+.parts svg{width:24px;height:22px}
+.parts svg *{vector-effect:non-scaling-stroke;stroke-width:2.2px}
+.parts svg [stroke]:not([stroke=none]){stroke:currentColor}
+.parts svg [fill]:not([fill=none]){fill:currentColor}
 .parts .on{color:#fff;background:var(--c);border-color:var(--c)}
 .line{flex:none;font-size:20px;line-height:29px;word-break:keep-all}
 @media (min-height:760px){.line{font-size:23px;line-height:34px}}
@@ -45,17 +51,30 @@ text{font-family:var(--hj);font-weight:600;fill:var(--ink);text-anchor:middle}
 /* 되새김 */
 .ask{flex:none;height:44px;font-size:22px;font-weight:800;line-height:44px}
 .ask .k{font-size:34px;margin-right:10px;vertical-align:-4px}
-.pick{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:380px;margin-bottom:6vh}
+.pick{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;width:100%;max-width:380px;margin-bottom:6vh}
 .pick button{height:84px;font-size:52px;background:var(--paper2);border:2px solid var(--ink);border-radius:14px}
 .pick .x{opacity:.28;animation:sh .24s linear}
 .pick .o{background:var(--ink);color:var(--paper2)}
 @keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
 /* 끝 */
-.end{justify-content:center!important;gap:24px;cursor:default!important}
+.end{position:relative;justify-content:center!important;gap:24px;cursor:default!important}
 .ok{font-size:20px}
 .ok b{font-size:34px;font-weight:800;margin-left:8px}
 .four{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:340px}
 .four div{padding:16px 0 12px;background:var(--paper2);border-radius:16px;font-size:18px;font-weight:800}
+.four div:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
 .four .k{display:block;font-size:76px;margin-bottom:10px}
+.end .back{left:6px;top:2px}
+.bt{display:flex;gap:10px}
 .re{height:50px;padding:0 30px;border-radius:25px;background:var(--ink);color:var(--paper2);font-size:17px;font-weight:800}
+.re.w{background:none;color:var(--ink);border:2px solid var(--ink)}
+
+/* 묶음 고르기 */
+.home{justify-content:center!important;gap:min(14px,1.7vh);cursor:default!important}
+h1{font-size:22px;font-weight:800;line-height:40px}
+.set{position:relative;flex:none;display:flex;align-items:center;justify-content:space-evenly;width:100%;max-width:380px;height:min(108px,15vh);padding:0 34px 0 10px;background:var(--paper2);border:2px solid var(--ink);border-radius:18px}
+.set .k{font-size:min(54px,8vh)}
+.set::after{content:"›";position:absolute;right:14px;font-size:24px;color:var(--ink2)}
+.set.ok1{border-color:var(--line)}
+.set.ok1::after{content:"✓";right:10px;width:24px;height:24px;border-radius:50%;background:var(--p3);color:#fff;font-size:15px;line-height:24px}

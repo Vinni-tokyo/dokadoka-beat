@@ -1,9 +1,11 @@
-/* 한 글자 한 그림(시안): 글자마다 이야기(장면) → 톡/자동 → 조각이 하나씩 꼴로 → 글자 → 톡 → 다음 글자 · 네 글자 뒤 그림 보고 고르기 4문제 → 끝
-   자료 data.json — parts 차례 = 그림 조각 p1 · p2 · p3 · g = 꼴 위에 겹치는 글자 [가운데 x, 밑줄 y, 크기](360 눈금) */
+/* 한 글자 한 그림(시안): 묶음 고르기(4자쯤 · ?s=2 면 바로 그 묶음) → 글자마다 이야기(장면) → 톡/자동 → 조각이 하나씩 꼴로 → 글자 → 톡 → 다음 글자 · 네 글자 뒤 그림 보고 고르기 4문제 → 끝(다음 묶음)
+   자료 data.json — sets 의 한 줄 = 한 묶음(보통 4자 · 글자를 빼도 됨) · parts 차례 = 그림 조각 p1 ~ p4 · g = 꼴 위에 겹치는 글자 [가운데 x, 밑줄 y, 크기](360 눈금) */
 (async function () {
   const app = document.getElementById('app'), $ = s => app.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
   const ph = p => { document.body.dataset.ph = p; };
-  const D = await (await fetch('data.json?v=1')).json(), C = D.chars;
+  const D = await (await fetch('data.json?v=3')).json(), SETS = D.sets;
+  let C;   /* 지금 묶음의 글자 */
+  const KEY = 'hanjaOne.done', done = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };   /* 끝낸 묶음(첫 글자 id) */
 
   /* 소리: 첫 손짓 전에는 못 내므로 밀린 소리를 첫 톡에서 냄 */
   const ac = new (window.AudioContext || window.webkitAudioContext)(), BUF = {}; let cur = null, late = null;
@@ -31,16 +33,23 @@
   /* 조각 id(bg · p1 …)를 꼴로 / 장면으로 */
   const toShape = (id, on) => { see($('#a_' + id), !on); see($('#b_' + id), on); };
   const ids = c => ['bg', ...c.parts.map((_, i) => 'p' + (i + 1))];
+  /* 조각 알약의 그림: 희귀 조각은 글꼴에 없는 폰이 많아, 모든 조각을 꼴(_2.svg)의 그 조각으로 그림 */
+  const mini = async c => {
+    const el = [...app.querySelectorAll('.parts svg')], d = document.createElement('div'); d.innerHTML = await svg(c, 2);
+    el.forEach((m, i) => { m.append(...d.querySelector('#b_p' + (i + 1)).childNodes); const b = m.getBBox(), k = Math.max(b.width / 24, b.height / 20) * 1.5; m.setAttribute('viewBox', [b.x - k, b.y - k, b.width + 2 * k, b.height + 2 * k].join(' ')); });
+  };
+  const choose = async sel => { const v = await new Promise(r => app.querySelectorAll(sel).forEach((b, i) => { b.onclick = () => r(b.dataset.v || i); })); await sleep(0); return v; };   /* sleep(0): 이 톡이 다음 화면까지 넘기지 않게 */
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   async function letter(n) {
     const c = C[n];
-    app.innerHTML = dots(n, n > 0)
+    app.innerHTML = dots(n, true)
       + `<div class="hd"><b class="k">${c.k}</b><div><div class="hn">${c.hun} ${c.eum}</div><span class="tag">${D.tag}</span></div></div>` + await stage(c)
-      + `<div class="parts">${c.parts.map((p, i) => `<span style="--c:var(--p${i + 1})"><b class="k">${p[0]}</b>${p[1]}</span>`).join('+')}</div>`
+      + `<div class="parts">${c.parts.map((p, i) => `<div>${i ? '+' : ''}<span style="--c:var(--p${i + 1})"><svg></svg>${p[1]}</span></div>`).join('')}</div>`
       + `<p class="line">${c.line.join('<br>')}</p>`
       + `<div class="row"><div class="c"><img alt="" src="${url(c, 1)}"></div><u>→</u><div class="c"><img alt="" src="${url(c, 2)}"></div><u>→</u><div class="c">${glyph(c)}</div></div><div class="hint">톡</div>`;
-    const g = $('.stage').lastElementChild, row = [...$('.row').children], chip = $('.parts').children, cell = k => row.slice(0, k * 2 + 1).forEach(e => e.classList.add('on'));
+    await mini(c); app.className = $('.parts').offsetHeight > 40 ? 'two' : '';   /* 알약이 두 줄이면 그림을 그만큼 줄임 */
+    const g = $('.stage').lastElementChild, row = [...$('.row').children], chip = app.querySelectorAll('.parts span'), cell = k => row.slice(0, k * 2 + 1).forEach(e => e.classList.add('on'));
     ids(c).forEach(id => toShape(id, false)); see(g, false);
     ph('story'); play(c.id);
     if (await wait(4500) === 'back') return -1;
@@ -68,14 +77,25 @@
     return first;
   }
 
-  C.forEach(c => { svg(c, 1); svg(c, 2); buf(c.id); });
-  await Promise.race([document.fonts.load('40px "Hanja Kyo"', C.map(c => c.k + c.parts.map(p => p[0]).join('')).join('')), sleep(1500)]);
-  for (;;) {
+  /* 한 묶음 → 다음에 열 묶음 번호(-1 = 묶음 고르기) */
+  async function set(s) {
+    C = SETS[s]; C.forEach(c => { svg(c, 1); svg(c, 2); buf(c.id); });
+    for (let n = 0; n < C.length;) { n += await letter(n); if (n < 0) return -1; }
     app.className = '';
-    for (let n = 0; n < C.length;) n += await letter(n);
     let ok = 0, n = 0; for (const c of shuffle(C)) ok += await quiz(c, n++);
+    try { localStorage.setItem(KEY, JSON.stringify([...new Set([...done(), C[0].id])])); } catch (e) {}
     app.className = 'end';
-    app.innerHTML = `<div class="ok">바로 맞힌 글자<b>${ok} / ${C.length}</b></div><div class="four">${C.map(c => `<div><b class="k">${c.k}</b>${c.hun} ${c.eum}</div>`).join('')}</div><button class="re">처음부터</button>`;
-    ph('end'); await new Promise(r => { $('.re').onclick = e => { e.stopPropagation(); r(); }; });   /* 이 톡이 첫 글자까지 넘기지 않게 */
+    app.innerHTML = `<button class="back" data-v="-1" aria-label="묶음 고르기">‹</button><div class="ok">바로 맞힌 글자<b>${ok} / ${C.length}</b></div><div class="four">${C.map(c => `<div><b class="k">${c.k}</b>${c.hun} ${c.eum}</div>`).join('')}</div>`
+      + `<div class="bt">${SETS[s + 1] ? `<button class="re" data-v="${s + 1}">다음 묶음 ›</button>` : ''}<button class="re w" data-v="${s}">처음부터</button></div>`;
+    ph('end'); return +await choose('button');
   }
+  async function home() {
+    const d = done(); app.className = 'home';
+    app.innerHTML = `<h1>${D.title}</h1>` + SETS.map(q => `<button class="set${d.includes(q[0].id) ? ' ok1' : ''}">${q.map(c => `<b class="k">${c.k}</b>`).join('')}</button>`).join('');
+    ph('home'); return choose('.set');
+  }
+
+  await Promise.race([document.fonts.load('40px "Hanja Kyo"', SETS.flat().map(c => c.k).join('')), sleep(1500)]);
+  let s = new URLSearchParams(location.search).get('s') - 1;
+  for (;;) s = SETS[s] ? await set(s) : await home();
 })();
