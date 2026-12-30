@@ -1,0 +1,34 @@
+{
+ "id": "cjm_d57_p113",
+ "ver": 2,
+ "title": "놀란 짐승들",
+ "note": "한자(천자문) 그림 판 샘플 2 · 기획서 HANJA_PICTURE_STAGE_v1_samples2 §3 · 꼴은 pic/README.md · 좌표 · 움직임 값은 그림 담당이 준 값(12-30) · 글자 칸은 짐승 발밑 · 훈음·뜻은 cjm_day57.json(c897~c904 · g225 · g226) 값 · 첫 구 = 네 짐승에 이름(톡 4번) · 둘째 구 = 같은 짐승을 다시 톡 → 움직임 + 글자(앉는 자리 1번)",
+ "view": [390, 520],
+ "scene": "pic/scene_cjm_d57_p113.svg",
+ "audio": "https://vinni-tokyo.github.io/dokadoka-beat-audio-main/beat-game/",
+ "spots": {
+  "donkey": {"box": [36, 60, 142, 160], "seat": [[70, 183], [110, 183]], "moves": [{"do": "rotate", "deg": -14, "origin": [62, 158]}]},
+  "mule": {"box": [240, 52, 352, 174], "seat": [[290, 198], [330, 198]], "moves": [{"do": "move", "dx": 0, "dy": -34}, {"do": "scale", "el": "mule_shadow", "sx": 0.6, "origin": [296, 173]}]},
+  "calf": {"box": [22, 372, 122, 468], "seat": [[125, 490], [165, 490]], "moves": [{"do": "path", "path": "M0 0Q75 -60 150 0"}, {"do": "move", "el": "calf_shadow", "dx": 150, "dy": 0}]},
+  "bull": {"box": [22, 212, 166, 324], "seat": [[75, 347], [115, 347]], "moves": [{"do": "move", "dx": 100, "dy": 0}]}
+ },
+ "chars": {
+  "c897": {"k": "驢", "hun": "나귀", "eum": "려", "more": "당나귀"},
+  "c898": {"k": "騾", "hun": "노새", "eum": "라"},
+  "c899": {"k": "犢", "hun": "송아지", "eum": "독"},
+  "c900": {"k": "特", "hun": "소", "eum": "특", "more": "여기서는 황소"},
+  "c901": {"k": "駭", "hun": "놀랄", "eum": "해"},
+  "c902": {"k": "躍", "hun": "뛸", "eum": "약"},
+  "c903": {"k": "超", "hun": "뛰어넘을", "eum": "초"},
+  "c904": {"k": "驤", "hun": "달릴", "eum": "양", "more": "머리 들고 내닫다"}
+ },
+ "gu": [
+  {"id": "g225", "han": "驢騾犢特", "eum": "여라독특", "ko": "나귀 · 노새 · 송아지 · 황소가", "items": [{"spot": "donkey", "ch": ["c897"]}, {"spot": "mule", "ch": ["c898"]}, {"spot": "calf", "ch": ["c899"]}, {"spot": "bull", "ch": ["c900"]}]},
+  {"id": "g226", "han": "駭躍超驤", "eum": "해약초양", "ko": "놀라 뛰고 뛰어넘으며 내달린다", "items": [{"spot": "donkey", "ch": ["c901"]}, {"spot": "mule", "ch": ["c902"]}, {"spot": "calf", "ch": ["c903"]}, {"spot": "bull", "ch": ["c904"]}]}
+ ],
+ "cards": [
+  {"ch": "c897", "tag": "조각 맞춤", "hold": 2000, "m": ["pic/morph_ryeo_1.svg", "pic/morph_ryeo_2.svg"], "parts": [["馬", "말", "뜻 조각"], ["盧", "로", "소리 조각"]], "line": "말 무리라서 馬, 소리는 盧(로)에서 와서 驢", "line2": "이 장면의 驢 · 騾 · 駭 · 驤 모두 馬가 붙어요"},
+  {"ch": "c900", "tag": "조각 맞춤", "hold": 2000, "m": ["pic/morph_teuk_1.svg", "pic/morph_teuk_2.svg"], "parts": [["牜", "소", "뜻 조각"], ["寺", "소리 조각", "옛 소리"]], "line": "소 조각 牜이 뜻, 特은 본디 수소", "line2": ["寺가 든 待(대)처럼 옛날엔 ㄷ 소리", "지금은 「특별할 특」으로 더 많이 써요 · 犢에도 牜"]},
+  {"ch": "c903", "tag": "조각 맞춤", "hold": 2000, "m": ["pic/morph_cho_1.svg", "pic/morph_cho_2.svg"], "parts": [["走", "달리다", "뜻 조각"], ["召", "소", "소리 조각"]], "line": "달리는 走에 소리 召(소)를 얹어, 뛰어넘는 超"}
+ ]
+}

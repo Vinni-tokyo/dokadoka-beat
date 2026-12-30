@@ -1,0 +1,34 @@
+{
+ "id": "cjm_d48_p95",
+ "ver": 2,
+ "title": "개울가 동산",
+ "note": "한자(천자문) 그림 판 샘플 2 · 기획서 HANJA_PICTURE_STAGE_v1_samples2 §2 · 꼴은 pic/README.md · 좌표 · 움직임 값은 그림 담당이 준 값(12-30) · 훈음·뜻은 cjm_day48.json(c753~c760 · g189 · g190) 값 · 자리별 1·3·1·3자(연꽃 · 풀은 두 단계로 움직임 at 1 · at 2)",
+ "view": [390, 520],
+ "scene": "pic/scene_cjm_d48_p95.svg",
+ "audio": "https://vinni-tokyo.github.io/dokadoka-beat-audio-main/beat-game/",
+ "spots": {
+  "canal": {"box": [190, 392, 386, 488], "seat": [[290, 372]]},
+  "lotus": {"box": [30, 352, 160, 464], "seat": [[55, 318], [95, 318], [135, 318]], "moves": [{"do": "fade", "el": "lotus_glow", "from": 0, "to": 1, "at": 1}, {"do": "scale", "el": "lotus_flower", "s": 1.25, "origin": [95, 414], "at": 2}]},
+  "garden": {"box": [228, 124, 386, 230], "seat": [[335, 252]]},
+  "grass": {"box": [28, 118, 162, 262], "seat": [[58, 92], [98, 92], [138, 92]], "moves": [{"do": "scale", "el": "grass_stem", "sy": 0.25, "origin": [95, 258], "rev": true, "at": 1}, {"do": "fade", "el": "grass_twigs", "from": 0, "to": 1, "at": 2}]}
+ },
+ "chars": {
+  "c753": {"k": "渠", "hun": "개천", "eum": "거", "more": "도랑 · 개울"},
+  "c754": {"k": "荷", "hun": "연꽃", "eum": "하"},
+  "c755": {"k": "的", "hun": "과녁", "eum": "적", "more": "여기서는 환히 빛나다"},
+  "c756": {"k": "歷", "hun": "지날", "eum": "력", "more": "여기서는 또렷하다"},
+  "c757": {"k": "園", "hun": "동산", "eum": "원"},
+  "c758": {"k": "莽", "hun": "풀", "eum": "망", "more": "우거진 풀"},
+  "c759": {"k": "抽", "hun": "뽑을", "eum": "추", "more": "여기서는 돋아나다"},
+  "c760": {"k": "條", "hun": "가지", "eum": "조"}
+ },
+ "gu": [
+  {"id": "g189", "han": "渠荷的歷", "eum": "거하적력", "ko": "개울의 연꽃은 또렷하게 빛나고", "items": [{"spot": "canal", "ch": ["c753"]}, {"spot": "lotus", "ch": ["c754", "c755", "c756"]}]},
+  {"id": "g190", "han": "園莽抽條", "eum": "원망추조", "ko": "동산의 풀은 가지를 뻗는다", "items": [{"spot": "garden", "ch": ["c757"]}, {"spot": "grass", "ch": ["c758", "c759", "c760"]}]}
+ ],
+ "cards": [
+  {"ch": "c754", "tag": "조각 맞춤", "hold": 2000, "m": ["pic/morph_ha_1.svg", "pic/morph_ha_2.svg"], "parts": [["艹", "풀", "뜻 조각"], ["何", "하", "소리 조각"]], "line": "풀 조각이 뜻, 何(하)가 소리를 알려 줘서 荷", "line2": "荷는 「멜 하」(짐을 지다)로도 써요"},
+  {"ch": "c757", "tag": "조각 맞춤", "hold": 2000, "m": ["pic/morph_won_1.svg", "pic/morph_won_2.svg"], "parts": [["囗", "에워쌈", "뜻 조각"], ["袁", "원", "소리 조각"]], "line": "울타리 囗 안에 소리 袁(원)을 넣으니 園"},
+  {"ch": "c758", "tag": "뜻 모음", "hold": 2000, "m": ["pic/morph_mang_1.svg", "pic/morph_mang_2.svg"], "parts": [["茻", "우거진 풀"], ["犬", "개"]], "line": "우거진 풀 茻 속으로 개가 쏙, 莽", "line2": "茻(망)이 소리도 알려 줘요"}
+ ]
+}

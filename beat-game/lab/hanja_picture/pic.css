@@ -23,7 +23,8 @@ body[data-ph="E"] #app{--sw:min(100vw,520px,calc((100dvh - 262px)*.75))}   /* ÎÅ
 #art,#art svg{display:block;width:100%;height:100%}
 #lay{position:absolute;inset:0;pointer-events:none}
 .pw{transition:transform .9s cubic-bezier(.45,0,.2,1),opacity .9s}
-.nt .pw{transition:none}
+.nt .pw,.nt .pc{transition:none!important}
+.pc{transition:fill .9s,stroke .9s}
 .pb{transform-box:fill-box;transform-origin:center}
 .pb.br{animation:br 2.4s ease-in-out infinite}
 .pb.br1{animation:br1 1.8s ease-in-out infinite}
@@ -82,8 +83,9 @@ body[data-ph="E"] #app{--sw:min(100vw,520px,calc((100dvh - 262px)*.75))}   /* ÎÅ
 .end .g2 .han i{font-style:normal;color:var(--red);text-decoration:underline dotted var(--red) 2px;text-underline-offset:5px}
 .end .g2 .eum{font-size:14px;font-weight:600;color:var(--ink2)}
 .end .g2 .ko{font-size:15px;font-weight:800;margin-top:3px}
-.end .bt{display:flex;gap:10px;margin-top:2px}
-.end .re{height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:22px;font-size:15px;font-weight:800;white-space:nowrap}
+.end .bt{display:flex;gap:8px;margin-top:2px}
+.end .re{height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:22px;font-size:14px;font-weight:800;white-space:nowrap}
+.end .re.nx{border-width:1.5px;font-weight:600}
 .end .re.m{background:var(--ink);color:var(--paper2)}
 
 /* Í∏ÄÏûê Ìïú Ïû• */
@@ -108,5 +110,5 @@ body[data-ph="E"] #app{--sw:min(100vw,520px,calc((100dvh - 262px)*.75))}   /* ÎÅ
 #card .parts u{text-decoration:none;color:var(--line);margin:0 2px}
 #card .ln{flex:none;min-height:54px;max-width:320px;font-size:19px;font-weight:800;line-height:27px;word-break:keep-all;opacity:0;transition:opacity .3s}
 #card .ln b{font-family:var(--hjS);font-size:22px}
-#card .l2{flex:none;height:22px;font-size:15px;font-weight:600;line-height:22px;color:var(--red);opacity:0;transition:opacity .3s}
+#card .l2{flex:none;min-height:22px;font-size:15px;font-weight:600;line-height:22px;color:var(--red);opacity:0;transition:opacity .3s}
 #card .parts.on,#card .ln.on,#card .l2.on{opacity:1}
