@@ -15,10 +15,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .top i.on{background:var(--ink)}
 .back{position:absolute;left:-10px;top:-4px;width:44px;height:44px;font-size:28px;line-height:40px;color:var(--ink2)}
 
-.hd{flex:none;height:72px;display:flex;align-items:center;gap:16px;text-align:left}
+.hd{flex:none;position:relative;height:72px;display:flex;align-items:center;gap:16px;text-align:left}
 .hd .k{font-size:70px}
 .hd .hn{font-size:27px;font-weight:800;line-height:34px}
+.h2{margin-right:8px;font-size:16px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.ask .h2,.four .h2{margin:0 0 0 8px;font-size:15px}
 .tag{display:inline-block;padding:0 9px;border:1.5px solid var(--ink2);border-radius:11px;font-size:13px;line-height:19px;color:var(--ink2)}
+
+.jp{position:absolute;left:calc(100% + 16px);bottom:4px;font-size:12px;line-height:16px;color:var(--ink2);text-align:center;opacity:0;transition:opacity .4s}
+.jp .k{display:block;font-size:34px;color:var(--ink)}
+.jp.on{opacity:1}
 
 .stage{flex:none;position:relative;width:var(--S);height:var(--S);background:var(--paper2);border-radius:18px;overflow:hidden}
 .stage svg{position:absolute;inset:0;width:100%;height:100%}
@@ -71,10 +77,21 @@ text{font-family:var(--hj);font-weight:600;fill:var(--ink);text-anchor:middle}
 .re.w{background:none;color:var(--ink);border:2px solid var(--ink)}
 
 /* 묶음 고르기 */
-.home{justify-content:center!important;gap:min(14px,1.7vh);cursor:default!important}
-h1{font-size:22px;font-weight:800;line-height:40px}
-.set{position:relative;flex:none;display:flex;align-items:center;justify-content:space-evenly;width:100%;max-width:380px;height:min(108px,15vh);padding:0 34px 0 10px;background:var(--paper2);border:2px solid var(--ink);border-radius:18px}
-.set .k{font-size:min(54px,8vh)}
-.set::after{content:"›";position:absolute;right:14px;font-size:24px;color:var(--ink2)}
-.set.ok1{border-color:var(--line)}
-.set.ok1::after{content:"✓";right:10px;width:24px;height:24px;border-radius:50%;background:var(--p3);color:#fff;font-size:15px;line-height:24px}
+.home{display:block!important;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom))!important;cursor:default!important}
+h1{font-size:20px;font-weight:800;line-height:44px}
+.home i{display:inline-block;min-width:22px;height:22px;border-radius:11px;background:var(--ink2);color:var(--paper2);font-size:13px;font-style:normal;font-weight:800;line-height:22px}
+.home button{display:block;width:100%;background:var(--paper2);border-radius:16px}
+.home button div{display:flex;justify-content:space-evenly}
+.home .books{display:flex;gap:8px;margin-bottom:14px}
+.home .books button{height:44px;border:1.5px solid var(--line);font-size:16px;font-weight:800;color:var(--ink2)}
+.home .books .on{background:var(--ink);border-color:var(--ink);color:var(--paper2)}
+.nx{padding:12px 8px 18px;border:2.5px solid var(--ink)}
+.nx span{display:block;margin-bottom:10px;font-size:17px;font-weight:800;line-height:22px}
+.nx i{margin-left:7px;background:var(--p1);vertical-align:top}
+.nx .k{font-size:min(66px,17vw)}
+.sets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.set{padding:8px 6px 12px;border:1.5px solid var(--line)!important}
+.set i{margin-bottom:6px}
+.set .k{font-size:min(33px,8.6vw)}
+.ok1 i{background:var(--p3)}
+.ok1 .k{color:var(--ink2)}
