@@ -4,7 +4,7 @@
 (async function () {
   const app = document.getElementById('app'), $ = s => app.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
   const ph = p => { document.body.dataset.ph = p; };
-  const D = await (await fetch('data.json?v=74')).json(), Q = new URLSearchParams(location.search);
+  const D = await (await fetch('data.json?v=75')).json(), Q = new URLSearchParams(location.search);
   /* 이어 외우기(?b=3): 두 권의 글자를 다시 엮은 조합 · mix 의 say = 끝에 나오는 잇는 문장([글자낱말] · / = 줄바꿈) */
   const ALL = Object.fromEntries(D.books.flatMap(b => b.sets.flat()).map(c => [c.k, c]));
   D.books.push({name: '이어 외우기', sets: D.mix.map(m => Object.assign([...m.k].map(k => ALL[k]), {key: 'm' + m.k, say: m.say}))});
@@ -30,14 +30,22 @@
   /* 기다림: 시간이 되면 undefined · 톡이면 'tap' · 뒤로면 'back' (ms 0 = 톡만) */
   let sig = null;
   const wait = ms => new Promise(r => { const t = ms && setTimeout(r, ms); sig = v => { clearTimeout(t); sig = null; r(v); }; });
-  app.addEventListener('click', e => { if (sig) sig(e.target.closest('.back') ? 'back' : 'tap'); });
+  app.addEventListener('click', e => { if (sig) sig(e.target.closest('.back') ? 'back' : (e.target.closest('[data-g]') || {dataset: {g: 'tap'}}).dataset.g); });
+
+  /* 쭉 보기: 저절로 넘어가는 기다림 · 톡 = 멈춤/다시 · 'back' 'prev' 'next' 는 그대로 돌려줌 */
+  let hold = false; const setHold = v => { hold = v; document.body.classList.toggle('hold', v); };
+  const lull = async ms => { for (;;) { const t = performance.now(), v = await wait(hold ? 0 : Math.max(1, ms)); if (v !== 'tap') { if (v) setHold(false); return v; } if (!hold) ms -= performance.now() - t; setHold(!hold); } };
+  document.addEventListener('visibilitychange', () => { if ($('.ctl')) { if (document.hidden) { if (!hold && sig) sig('tap'); } else awake(); } });   /* 다른 앱으로 가면 멈춤 */
+  let lock = null; const awake = async () => { try { lock = await navigator.wakeLock.request('screen'); } catch (e) {} };   /* 보는 동안 화면이 안 꺼지게 */
+  const ico = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+  const ctl = `<div class="ctl"><button data-g="prev" aria-label="앞 글자">${ico('M6 5h2.5v14H6zM19 5v14L9.5 12z')}</button><button data-g="tap" class="pp" aria-label="멈춤 · 다시">${ico('M7 5h3.500v14H7zM13.500 5H17v14h-3.500z')}${ico('M8 4.500v15L20 12z')}</button><button data-g="next" aria-label="다음 글자">${ico('M15.500 5H18v14h-2.500zM5 5v14l9.500-7z')}</button></div>`;
 
   /* 그림: 장면(a_)과 꼴(b_)의 id 가 부딪치지 않게 앞말을 붙여 넣음 */
   const url = (c, n) => `pic/${c.pic}_${n}.svg`;
   const svgs = {}, svg = (c, n) => svgs[c.pic + n] || (svgs[c.pic + n] = fetch(url(c, n)).then(r => r.text()).then(t => {
     const p = n === 1 ? 'a_' : 'b_'; return t.slice(t.indexOf('<svg')).replace(/\bid="/g, `id="${p}`).replace(/url\(#/g, `url(#${p}`).replace(/href="#/g, `href="#${p}`); }));
   const glyph = c => `<svg viewBox="0 0 360 360"><text x="${c.g[0]}" y="${c.g[1]}" font-size="${c.g[2]}">${c.k}</text></svg>`;
-  const dots = (n, back) => `<div class="top">${back ? '<button class="back" aria-label="뒤로">‹</button>' : ''}${C.map((_, i) => `<i${i <= n ? ' class="on"' : ''}></i>`).join('')}</div>`;
+  const dots = (n, back, no) => `<div class="top">${back ? '<button class="back" aria-label="뒤로">‹</button>' : ''}${C.map((_, i) => `<i${i <= n ? ' class="on"' : ''}></i>`).join('')}${no ? `<span class="no">${no} / ${SETS.length}</span>` : ''}</div>`;
   const h2 = c => c.hun2 ? `<small class="h2">= ${c.hun2}</small>` : '';
   const stage = async c => `<div class="stage">${await svg(c, 1)}${await svg(c, 2)}${glyph(c)}</div>`;
   const see = (el, on) => { if (el) { el.classList.add('f'); el.style.opacity = on ? '' : 0; } };
@@ -49,26 +57,32 @@
     const el = [...app.querySelectorAll('.parts svg')], d = document.createElement('div'); d.innerHTML = await svg(c, 2);
     el.forEach((m, i) => { m.append(...d.querySelector('#b_p' + (i + 1)).childNodes); const b = m.getBBox(), k = Math.max(b.width / 24, b.height / 20) * 1.5; m.setAttribute('viewBox', [b.x - k, b.y - k, b.width + 2 * k, b.height + 2 * k].join(' ')); });
   };
-  const choose = async sel => { const v = await new Promise(r => app.querySelectorAll(sel).forEach((b, i) => { b.onclick = () => r(b.dataset.v || i); })); await sleep(0); return v; };   /* sleep(0): 이 톡이 다음 화면까지 넘기지 않게 */
+  let at = 0;   /* 고를 때 톡한 글자가 묶음의 몇째인지 */
+  const choose = async sel => { const v = await new Promise(r => app.querySelectorAll(sel).forEach((b, i) => { b.onclick = e => { at = e.target.dataset.n | 0; r(b.dataset.v || i); }; })); await sleep(0); return v; };   /* sleep(0): 이 톡이 다음 화면까지 넘기지 않게 */
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   const ahead = c => { if (c) { svg(c, 1); svg(c, 2); buf(c); } };   /* 미리 받기는 지금 글자와 다음 글자만 */
 
-  async function letter(n) {
-    const c = C[n]; ahead(c); ahead(C[n + 1]);
-    app.innerHTML = dots(n, true)
+  /* no = 쭉 보기의 묶음 번호(있으면 저절로 넘어가고 'back' · 'prev' · 'next' 를 돌려줌) */
+  async function letter(n, no) {
+    const c = C[n]; ahead(c); ahead(C[n + 1] || no && (SETS[no] || [])[0]);
+    app.innerHTML = dots(n, true, no)
       + `<div class="hd"><b class="k">${c.k}</b><div><div class="hn">${c.hun} ${c.eum}</div>${h2(c)}<span class="tag">${c.t}${c.q && !(c.hun2 && c.ja) ? ' · ' + c.q : ''}</span></div>${c.ja ? `<div class="jp">일본<b class="k" lang="ja">${c.ja}</b></div>` : ''}</div>` + await stage(c)
       + `<div class="parts">${c.parts.map((p, i) => `<div>${i ? '+' : ''}<span${p[2] ? ' class="snd"' : ''} style="--c:${c.col && c.col[i] || `var(--p${i + 1})`}"><svg></svg>${p[1]}</span></div>`).join('')}</div>`
       + `<p class="line">${c.line.join('<br>')}</p>`
-      + `<div class="row"><div class="c"><img alt="" src="${url(c, 1)}"></div><u>→</u><div class="c"><img alt="" src="${url(c, 2)}"></div><u>→</u><div class="c">${glyph(c)}</div></div><div class="hint">톡</div>`;
+      + (no ? ctl : `<div class="row"><div class="c"><img alt="" src="${url(c, 1)}"></div><u>→</u><div class="c"><img alt="" src="${url(c, 2)}"></div><u>→</u><div class="c">${glyph(c)}</div></div><div class="hint">톡</div>`);
+    ids(c).forEach(id => toShape(id, false)); see($('.stage').lastElementChild, false);   /* 자리를 재기 전에 감춰야 큰 글자가 비치지 않음 */
     await mini(c); app.className = $('.parts').offsetHeight > 40 ? 'two' : '';   /* 알약이 두 줄이면 그림을 그만큼 줄임 */
-    const g = $('.stage').lastElementChild, row = [...$('.row').children], chip = app.querySelectorAll('.parts span'), cell = k => row.slice(0, k * 2 + 1).forEach(e => e.classList.add('on'));
-    ids(c).forEach(id => toShape(id, false)); see(g, false);
+    const g = $('.stage').lastElementChild, row = [...app.querySelectorAll('.row>*')], chip = app.querySelectorAll('.parts span'), cell = k => row.slice(0, k * 2 + 1).forEach(e => e.classList.add('on'));
     ph('story'); play(c);
-    if (await wait(4500) === 'back') return -1;
-    ph('morph'); $('.hint').textContent = '';
+    if (no) { const r = await lull(4500); if (r) return r; } else if (await wait(4500) === 'back') return -1;
+    ph('morph'); if (!no) $('.hint').textContent = '';
     /* 배경 → 조각 하나씩(그 조각 설명에 불) → 글자 · 도중에 톡하면 끝 모습으로 */
     const acts = [() => { toShape('bg', true); cell(0); }, ...c.parts.map((_, i) => () => { toShape('p' + (i + 1), true); chip[i].classList.add('on'); }), () => cell(1), () => { see($('.stage').children[1], false); see(g, true); cell(2); }];
+    if (no) {
+      for (const act of acts) { act(); const r = await lull(850); if (r) return r; }
+      if (c.ja) $('.jp').classList.add('on'); ph('done'); play(c); return await lull(2200) || 'next';
+    }
     let skip = false;
     for (const act of acts) { act(); if (!skip) { const r = await wait(850); if (r === 'back') return -1; skip = r === 'tap'; } }
     await sleep(300);   /* 빠른 두 번 톡에 다음 글자로 넘어가지 않게 */
@@ -90,32 +104,61 @@
     return first;
   }
 
+  const load = async s => {
+    C = SETS[s]; await Promise.race([document.fonts.load('40px "Hanja Kyo"', C.map(c => c.k + (c.ja || '')).join('')), sleep(1500)]);
+    const keep = C.flatMap(c => [c.id, c.pic + 1, c.pic + 2]); [svgs, BUF].forEach(o => Object.keys(o).forEach(k => { if (!keep.includes(k)) delete o[k]; }));   /* 지난 묶음 것은 비움 */
+  };
+  const four = () => `<div class="four">${C.map(c => `<div><b class="k">${c.k}</b>${c.hun} ${c.eum}${h2(c)}</div>`).join('')}</div>`
+    + (C.jj ? `<div class="jj">${C.map(c => `<div><b class="k">${c.k}</b>${c.jj.join(' → ')}</div>`).join('')}</div>` : '')
+    + (C.say ? `<p class="say">${C.say.replace('/', '<br>').replace(/\[(.)(.+?)\]/gu, '<ruby>$2<rt class="k">$1</rt></ruby>')}</p>` : '');
+
+  /* 쭉 보기: s 묶음의 n 째 글자부터 권 끝까지 저절로(문제 없음) · 보던 자리는 권마다 기억 */
+  const RUN = 'hanjaOne.run', runs = () => { try { return JSON.parse(localStorage.getItem(RUN)) || {}; } catch (e) { return {}; } };
+  const mark = v => { try { localStorage.setItem(RUN, JSON.stringify({...runs(), [B]: v})); } catch (e) {} };
+  async function run(s, n) {
+    setHold(false); awake(); C = null; let r;
+    while (SETS[s]) {
+      if (C !== SETS[s]) await load(s);
+      if (n < 0) n = C.length - 1;
+      if (n < C.length) { mark([keyOf(C), n]); r = await letter(n, s + 1); }
+      else if (C.say || C.jj) { app.className = 'end'; app.innerHTML = '<button class="back" aria-label="뒤로">‹</button>' + four() + ctl; ph('say'); r = await lull(6000) || 'next'; }   /* 묶음 끝: 잇는 문장 */
+      else r = 'next';
+      if (r === 'back') break;
+      if (r === 'next') { if (++n > C.length) { s++; n = 0; } } else if (--n < 0) { if (s) s--; else n = 0; }
+    }
+    if (!SETS[s]) mark(null);
+    setHold(false); if (lock) lock.release().catch(() => {}); lock = null; app.className = ''; return !SETS[s];
+  }
+
   /* 한 묶음 → 다음에 열 묶음 번호(-1 = 묶음 고르기) */
   async function set(s) {
-    C = SETS[s]; await Promise.race([document.fonts.load('40px "Hanja Kyo"', C.map(c => c.k + (c.ja || '')).join('')), sleep(1500)]);
-    [svgs, BUF].forEach(o => Object.keys(o).forEach(k => delete o[k]));   /* 지난 묶음 것은 비움 */
+    await load(s);
     for (let n = 0; n < C.length;) { n += await letter(n); if (n < 0) return -1; }
     app.className = '';
     let ok = 0, n = 0; for (const c of shuffle(C)) ok += await quiz(c, n++);
     try { localStorage.setItem(KEY, JSON.stringify([...new Set([...done(), keyOf(C)])])); } catch (e) {}
     app.className = 'end';
-    app.innerHTML = `<button class="back" data-v="-1" aria-label="묶음 고르기">‹</button><div class="ok">바로 맞힌 글자<b>${ok} / ${C.length}</b></div><div class="four">${C.map(c => `<div><b class="k">${c.k}</b>${c.hun} ${c.eum}${h2(c)}</div>`).join('')}</div>`
-      + (C.jj ? `<div class="jj">${C.map(c => `<div><b class="k">${c.k}</b>${c.jj.join(' → ')}</div>`).join('')}</div>` : '')
-      + (C.say ? `<p class="say">${C.say.replace('/', '<br>').replace(/\[(.)(.+?)\]/gu, '<ruby>$2<rt class="k">$1</rt></ruby>')}</p>` : '')
+    app.innerHTML = `<button class="back" data-v="-1" aria-label="묶음 고르기">‹</button><div class="ok">바로 맞힌 글자<b>${ok} / ${C.length}</b></div>` + four()
       + `<div class="bt">${SETS[s + 1] ? `<button class="re" data-v="${s + 1}">다음 묶음 ›</button>` : ''}<button class="re w" data-v="${s}">처음부터</button></div>`;
     ph('end'); return +await choose('button');
   }
   /* 묶음 고르기: 맨 위에 다음에 할 묶음(안 끝낸 첫 묶음) 하나 크게 · 아래에 모든 묶음 2열 */
+  let from = false;   /* 쭉 보기의 시작할 곳을 고르는 중(글자를 톡하면 그 글자부터) */
   async function home() {
-    const d = done(), ok = SETS.map(q => d.includes(keyOf(q))), nx = ok.indexOf(false), ks = q => q.map(c => `<b class="k">${c.k}</b>`).join('');
+    const d = done(), ok = SETS.map(q => d.includes(keyOf(q))), nx = ok.indexOf(false), ks = (q, on) => q.map((c, j) => `<b class="k${j === on ? ' now' : ''}" data-n="${j}">${c.k}</b>`).join('');
+    const [rk, rn] = runs()[B] || [], ri = SETS.findIndex(q => keyOf(q) === rk);   /* 쭉 보기에서 보던 자리 */
     await Promise.race([document.fonts.load('40px "Hanja Kyo"', SETS.flat().map(c => c.k).join('')), sleep(1500)]);
     app.className = 'home';
-    app.innerHTML = `<h1>${D.title}</h1>`
+    app.innerHTML = (from ? '<button class="back" data-v="x" aria-label="뒤로">‹</button><h1>어디부터 볼까요?</h1>' : `<h1>${D.title}</h1>`)
       + (D.books[1].sets.length ? `<div class="books">${[2, 3, 0, 1].map(i => `<button data-v="b${i}"${i === B ? ' class="on"' : ''}>${D.books[i].name}</button>`).join('')}</div>` : '')
-      + (nx < 0 ? '' : `<button class="nx" data-v="${nx}"><span>${ok.includes(true) ? '이어서' : '시작'}<i>${nx + 1}</i></span><div>${ks(SETS[nx])}</div></button>`)
+      + (from ? ri < 0 ? '' : `<button class="nx" data-v="c"><span>보던 곳부터<i>${ri + 1}</i></span><div>${ks(SETS[ri], rn)}</div></button>` : '<button class="go" data-v="r">▶&#xFE0E; 쭉 보기</button>')
+      + (from || nx < 0 ? '' : `<button class="nx" data-v="${nx}"><span>${ok.includes(true) ? '이어서' : '시작'}<i>${nx + 1}</i></span><div>${ks(SETS[nx])}</div></button>`)
       + `<div class="sets">${SETS.map((q, i) => `${q.head || ''}<button class="set${ok[i] ? ' ok1' : ''}" data-v="${i}"><i>${ok[i] ? '✓' : i + 1}</i><div>${ks(q)}</div></button>`).join('')}</div>`;
     app.scrollTop = 0; ph('home');
-    const v = await choose('button'); if (v[0] !== 'b') return v;
+    const v = await choose('button');
+    if (v === 'r' || v === 'x') { from = v === 'r'; return -1; }
+    if (from && v[0] !== 'b') { if (await (v === 'c' ? run(ri, rn) : run(+v, at))) from = false; return -1; }
+    if (v[0] !== 'b') return v;
     B = +v[1]; SETS = D.books[B].sets; return -1;
   }
 
