@@ -36,6 +36,7 @@ text{font-family:var(--hj);font-weight:600;fill:var(--ink);text-anchor:middle}
 .parts:has(div:nth-child(4)){max-width:260px}
 .parts div{display:flex;align-items:center;gap:7px}
 .parts span{display:flex;align-items:center;gap:5px;height:32px;padding:0 11px;border:1.5px solid var(--line);border-radius:16px;color:var(--ink2);transition:background .3s,color .3s,border-color .3s}
+.parts .snd{border-style:dashed}
 .parts svg{width:24px;height:22px}
 .parts svg *{vector-effect:non-scaling-stroke;stroke-width:2.2px}
 .parts svg [stroke]:not([stroke=none]){stroke:currentColor}
@@ -87,8 +88,8 @@ h1{font-size:20px;font-weight:800;line-height:44px}
 .home i{display:inline-block;min-width:22px;height:22px;border-radius:11px;background:var(--ink2);color:var(--paper2);font-size:13px;font-style:normal;font-weight:800;line-height:22px}
 .home button{display:block;width:100%;background:var(--paper2);border-radius:16px}
 .home button div{display:flex;justify-content:space-evenly}
-.home .books{display:flex;gap:8px;margin-bottom:14px}
-.home .books button{height:44px;border:1.5px solid var(--line);font-size:16px;font-weight:800;color:var(--ink2)}
+.home .books{display:flex;gap:6px;margin-bottom:14px}
+.home .books button{height:44px;border:1.5px solid var(--line);font-size:min(15px,3.9vw);white-space:nowrap;font-weight:800;color:var(--ink2)}
 .home .books .on{background:var(--ink);border-color:var(--ink);color:var(--paper2)}
 .nx{padding:12px 8px 18px;border:2.5px solid var(--ink)}
 .nx span{display:block;margin-bottom:10px;font-size:17px;font-weight:800;line-height:22px}
@@ -98,5 +99,10 @@ h1{font-size:20px;font-weight:800;line-height:44px}
 .set{padding:8px 6px 12px;border:1.5px solid var(--line)!important}
 .set i{margin-bottom:6px}
 .set .k{font-size:min(33px,8.6vw)}
+.sets h2{grid-column:1/-1;margin-top:14px;font-size:19px;font-weight:800;line-height:30px;text-align:left}
+.sets h2:first-child{margin-top:0}
+.sets h2 span{margin-left:10px;font-size:15px;font-weight:600;color:var(--ink2)}
+.jj{font-size:16px;line-height:30px}
+.jj .k{font-size:22px;margin-right:8px;vertical-align:-2px}
 .ok1 i{background:var(--p3)}
 .ok1 .k{color:var(--ink2)}

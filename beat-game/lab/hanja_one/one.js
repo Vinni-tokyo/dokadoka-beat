@@ -1,13 +1,17 @@
 /* 한 글자 한 그림(시안): 권(천자문 · 상용한자)마다 묶음 고르기(4자쯤 · ?s=2 면 천자문 둘째 묶음 · ?b=2&s=1 이면 상용한자 첫 묶음) → 글자마다 이야기(장면) → 톡/자동 → 조각이 하나씩 꼴로 → 글자 → 톡 → 다음 글자 · 네 글자 뒤 그림 보고 고르기 4문제 → 끝(다음 묶음)
-   자료 data.json — books = 권 · sets 의 한 줄 = 한 묶음(보통 4자 · 글자를 빼도 됨) · parts 차례 = 그림 조각 p1 ~ p4 · g = 꼴 위에 겹치는 글자 [가운데 x, 밑줄 y, 크기](360 눈금) · col = 조각 색 예외(선택 · 조각 차례 · 빈 칸은 기본색) · hun2 = 요즘 말 훈(선택 · 작은 글씨 「= 기를」) · ja = 정자와 다른 일본 꼴(선택) · au = 소리 파일 이름(id 와 다를 때만)
+   자료 data.json — books = 권 · sets 의 한 줄 = 한 묶음(보통 4자 · 글자를 빼도 됨) · parts 차례 = 그림 조각 p1 ~ p4(셋째 칸 "s" = 소리 조각 · 장면에는 없고 꼴에만 있음) · g = 꼴 위에 겹치는 글자 [가운데 x, 밑줄 y, 크기](360 눈금) · col = 조각 색 예외(선택 · 조각 차례 · 빈 칸은 기본색) · hun2 = 요즘 말 훈(선택 · 작은 글씨 「= 기를」) · ja = 정자와 다른 일본 꼴(선택) · au = 소리 파일 이름(id 와 다를 때만)
    글자 더하기 = add_wave.py · 조합 고치기 = plan/mix.txt → add_mix.py · 확인 = check.js */
 (async function () {
   const app = document.getElementById('app'), $ = s => app.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
   const ph = p => { document.body.dataset.ph = p; };
-  const D = await (await fetch('data.json?v=52')).json(), Q = new URLSearchParams(location.search);
+  const D = await (await fetch('data.json?v=53')).json(), Q = new URLSearchParams(location.search);
   /* 이어 외우기(?b=3): 두 권의 글자를 다시 엮은 조합 · mix 의 say = 끝에 나오는 잇는 문장([글자낱말] · / = 줄바꿈) */
   const ALL = Object.fromEntries(D.books.flatMap(b => b.sets.flat()).map(c => [c.k, c]));
   D.books.push({name: '이어 외우기', sets: D.mix.map(m => Object.assign([...m.k].map(k => ALL[k]), {key: 'm' + m.k, say: m.say}))});
+  /* 종류별(?b=4): 글자마다 t(상형 · 지사 · 회의 · 형성 · 가차) · jj = 전주(뜻이 번진 차례) · 4자씩, 끝이 1~2자면 앞에서 나눠 받음 */
+  const KIND = [['상형', '모양을 그대로 본뜬 글자'], ['지사', '점과 선으로 가리킨 글자'], ['회의', '뜻 + 뜻'], ['형성', '뜻 + 소리'], ['가차', '소리만 빌린 글자'], ['전주', '뜻이 번진 글자']];
+  const cut = a => { const n = Math.ceil(a.length / 4), q = Array.from({length: n}, () => []); a.forEach((c, i) => q[Math.floor(i * n / a.length)].push(c)); return q; };
+  D.books.push({name: '종류별', sets: KIND.flatMap(([t, say]) => cut(Object.values(ALL).filter(c => t === '전주' ? c.jj : c.t === t)).map((q, i) => Object.assign(q, {key: 't' + t[0] + q.map(c => c.k).join(''), head: i ? '' : `<h2>${t}<span>${say}</span></h2>`, jj: t === '전주'})))});
   const keyOf = q => q.key || q[0].id;
   let B = D.books[Q.get('b') - 1] ? Q.get('b') - 1 : Q.get('s') ? 0 : 2,   /* 그냥 열면 이어 외우기 · ?s=2 만 있으면 예전 링크대로 천자문 */
     SETS = D.books[B].sets, C;   /* 지금 묶음의 글자 */
@@ -53,8 +57,8 @@
   async function letter(n) {
     const c = C[n]; ahead(c); ahead(C[n + 1]);
     app.innerHTML = dots(n, true)
-      + `<div class="hd"><b class="k">${c.k}</b><div><div class="hn">${c.hun} ${c.eum}</div>${h2(c)}<span class="tag">${D.tag}</span></div>${c.ja ? `<div class="jp">일본<b class="k" lang="ja">${c.ja}</b></div>` : ''}</div>` + await stage(c)
-      + `<div class="parts">${c.parts.map((p, i) => `<div>${i ? '+' : ''}<span style="--c:${c.col && c.col[i] || `var(--p${i + 1})`}"><svg></svg>${p[1]}</span></div>`).join('')}</div>`
+      + `<div class="hd"><b class="k">${c.k}</b><div><div class="hn">${c.hun} ${c.eum}</div>${h2(c)}<span class="tag">${c.t}${c.q && !(c.hun2 && c.ja) ? ' · ' + c.q : ''}</span></div>${c.ja ? `<div class="jp">일본<b class="k" lang="ja">${c.ja}</b></div>` : ''}</div>` + await stage(c)
+      + `<div class="parts">${c.parts.map((p, i) => `<div>${i ? '+' : ''}<span${p[2] ? ' class="snd"' : ''} style="--c:${c.col && c.col[i] || `var(--p${i + 1})`}"><svg></svg>${p[1]}</span></div>`).join('')}</div>`
       + `<p class="line">${c.line.join('<br>')}</p>`
       + `<div class="row"><div class="c"><img alt="" src="${url(c, 1)}"></div><u>→</u><div class="c"><img alt="" src="${url(c, 2)}"></div><u>→</u><div class="c">${glyph(c)}</div></div><div class="hint">톡</div>`;
     await mini(c); app.className = $('.parts').offsetHeight > 40 ? 'two' : '';   /* 알약이 두 줄이면 그림을 그만큼 줄임 */
@@ -96,6 +100,7 @@
     try { localStorage.setItem(KEY, JSON.stringify([...new Set([...done(), keyOf(C)])])); } catch (e) {}
     app.className = 'end';
     app.innerHTML = `<button class="back" data-v="-1" aria-label="묶음 고르기">‹</button><div class="ok">바로 맞힌 글자<b>${ok} / ${C.length}</b></div><div class="four">${C.map(c => `<div><b class="k">${c.k}</b>${c.hun} ${c.eum}${h2(c)}</div>`).join('')}</div>`
+      + (C.jj ? `<div class="jj">${C.map(c => `<div><b class="k">${c.k}</b>${c.jj.join(' → ')}</div>`).join('')}</div>` : '')
       + (C.say ? `<p class="say">${C.say.replace('/', '<br>').replace(/\[(.)(.+?)\]/gu, '<ruby>$2<rt class="k">$1</rt></ruby>')}</p>` : '')
       + `<div class="bt">${SETS[s + 1] ? `<button class="re" data-v="${s + 1}">다음 묶음 ›</button>` : ''}<button class="re w" data-v="${s}">처음부터</button></div>`;
     ph('end'); return +await choose('button');
@@ -106,9 +111,9 @@
     await Promise.race([document.fonts.load('40px "Hanja Kyo"', SETS.flat().map(c => c.k).join('')), sleep(1500)]);
     app.className = 'home';
     app.innerHTML = `<h1>${D.title}</h1>`
-      + (D.books[1].sets.length ? `<div class="books">${[2, 0, 1].map(i => `<button data-v="b${i}"${i === B ? ' class="on"' : ''}>${D.books[i].name}</button>`).join('')}</div>` : '')
+      + (D.books[1].sets.length ? `<div class="books">${[2, 3, 0, 1].map(i => `<button data-v="b${i}"${i === B ? ' class="on"' : ''}>${D.books[i].name}</button>`).join('')}</div>` : '')
       + (nx < 0 ? '' : `<button class="nx" data-v="${nx}"><span>${ok.includes(true) ? '이어서' : '시작'}<i>${nx + 1}</i></span><div>${ks(SETS[nx])}</div></button>`)
-      + `<div class="sets">${SETS.map((q, i) => `<button class="set${ok[i] ? ' ok1' : ''}" data-v="${i}"><i>${ok[i] ? '✓' : i + 1}</i><div>${ks(q)}</div></button>`).join('')}</div>`;
+      + `<div class="sets">${SETS.map((q, i) => `${q.head || ''}<button class="set${ok[i] ? ' ok1' : ''}" data-v="${i}"><i>${ok[i] ? '✓' : i + 1}</i><div>${ks(q)}</div></button>`).join('')}</div>`;
     app.scrollTop = 0; ph('home');
     const v = await choose('button'); if (v[0] !== 'b') return v;
     B = +v[1]; SETS = D.books[B].sets; return -1;
