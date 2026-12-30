@@ -4,7 +4,7 @@
 (async function () {
   const app = document.getElementById('app'), $ = s => app.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
   const ph = p => { document.body.dataset.ph = p; };
-  const D = await (await fetch('data.json?v=32')).json(), Q = new URLSearchParams(location.search);
+  const D = await (await fetch('data.json?v=38')).json(), Q = new URLSearchParams(location.search);
   let B = Q.get('b') === '2' && D.books[1].sets.length ? 1 : 0, SETS = D.books[B].sets, C;   /* 지금 묶음의 글자 */
   const KEY = 'hanjaOne.done', done = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };   /* 끝낸 묶음(첫 글자 id) */
 
