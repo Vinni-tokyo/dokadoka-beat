@@ -1,12 +1,16 @@
 /* 한 글자 한 그림(시안): 권(천자문 · 상용한자)마다 묶음 고르기(4자쯤 · ?s=2 면 천자문 둘째 묶음 · ?b=2&s=1 이면 상용한자 첫 묶음) → 글자마다 이야기(장면) → 톡/자동 → 조각이 하나씩 꼴로 → 글자 → 톡 → 다음 글자 · 네 글자 뒤 그림 보고 고르기 4문제 → 끝(다음 묶음)
    자료 data.json — books = 권 · sets 의 한 줄 = 한 묶음(보통 4자 · 글자를 빼도 됨) · parts 차례 = 그림 조각 p1 ~ p4 · g = 꼴 위에 겹치는 글자 [가운데 x, 밑줄 y, 크기](360 눈금) · col = 조각 색 예외(선택 · 조각 차례 · 빈 칸은 기본색) · hun2 = 요즘 말 훈(선택 · 작은 글씨 「= 기를」) · ja = 정자와 다른 일본 꼴(선택) · au = 소리 파일 이름(id 와 다를 때만)
-   글자 더하기 = add_wave.py · 확인 = check.js */
+   글자 더하기 = add_wave.py · 조합 고치기 = plan/mix.txt → add_mix.py · 확인 = check.js */
 (async function () {
   const app = document.getElementById('app'), $ = s => app.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
   const ph = p => { document.body.dataset.ph = p; };
-  const D = await (await fetch('data.json?v=49')).json(), Q = new URLSearchParams(location.search);
-  let B = Q.get('b') === '2' && D.books[1].sets.length ? 1 : 0, SETS = D.books[B].sets, C;   /* 지금 묶음의 글자 */
-  const KEY = 'hanjaOne.done', done = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };   /* 끝낸 묶음(첫 글자 id) */
+  const D = await (await fetch('data.json?v=50')).json(), Q = new URLSearchParams(location.search);
+  /* 이어 외우기(?b=3): 두 권의 글자를 다시 엮은 조합 · mix 의 say = 끝에 나오는 잇는 문장([글자낱말] · / = 줄바꿈) */
+  const ALL = Object.fromEntries(D.books.flatMap(b => b.sets.flat()).map(c => [c.k, c]));
+  D.books.push({name: '이어 외우기', sets: D.mix.map(m => Object.assign([...m.k].map(k => ALL[k]), {key: 'm' + m.k, say: m.say}))});
+  const keyOf = q => q.key || q[0].id;
+  let B = D.books[Q.get('b') - 1] ? Q.get('b') - 1 : 0, SETS = D.books[B].sets, C;   /* 지금 묶음의 글자 */
+  const KEY = 'hanjaOne.done', done = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };   /* 끝낸 묶음(첫 글자 id · 조합은 m+글자들) */
 
   /* 소리: 첫 손짓 전에는 못 내므로 밀린 소리를 첫 톡에서 냄 */
   const ac = new (window.AudioContext || window.webkitAudioContext)(), BUF = {}; let cur = null, late = null;
@@ -88,15 +92,16 @@
     for (let n = 0; n < C.length;) { n += await letter(n); if (n < 0) return -1; }
     app.className = '';
     let ok = 0, n = 0; for (const c of shuffle(C)) ok += await quiz(c, n++);
-    try { localStorage.setItem(KEY, JSON.stringify([...new Set([...done(), C[0].id])])); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify([...new Set([...done(), keyOf(C)])])); } catch (e) {}
     app.className = 'end';
     app.innerHTML = `<button class="back" data-v="-1" aria-label="묶음 고르기">‹</button><div class="ok">바로 맞힌 글자<b>${ok} / ${C.length}</b></div><div class="four">${C.map(c => `<div><b class="k">${c.k}</b>${c.hun} ${c.eum}${h2(c)}</div>`).join('')}</div>`
+      + (C.say ? `<p class="say">${C.say.replace('/', '<br>').replace(/\[(.)(.+?)\]/gu, '<ruby>$2<rt class="k">$1</rt></ruby>')}</p>` : '')
       + `<div class="bt">${SETS[s + 1] ? `<button class="re" data-v="${s + 1}">다음 묶음 ›</button>` : ''}<button class="re w" data-v="${s}">처음부터</button></div>`;
     ph('end'); return +await choose('button');
   }
   /* 묶음 고르기: 맨 위에 다음에 할 묶음(안 끝낸 첫 묶음) 하나 크게 · 아래에 모든 묶음 2열 */
   async function home() {
-    const d = done(), ok = SETS.map(q => d.includes(q[0].id)), nx = ok.indexOf(false), ks = q => q.map(c => `<b class="k">${c.k}</b>`).join('');
+    const d = done(), ok = SETS.map(q => d.includes(keyOf(q))), nx = ok.indexOf(false), ks = q => q.map(c => `<b class="k">${c.k}</b>`).join('');
     await Promise.race([document.fonts.load('40px "Hanja Kyo"', SETS.flat().map(c => c.k).join('')), sleep(1500)]);
     app.className = 'home';
     app.innerHTML = `<h1>${D.title}</h1>`

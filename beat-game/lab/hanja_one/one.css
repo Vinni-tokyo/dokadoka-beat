@@ -71,6 +71,11 @@ text{font-family:var(--hj);font-weight:600;fill:var(--ink);text-anchor:middle}
 .four div{padding:16px 0 12px;background:var(--paper2);border-radius:16px;font-size:18px;font-weight:800}
 .four div:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
 .four .k{display:block;font-size:76px;margin-bottom:10px}
+.say{font-size:21px;line-height:52px;word-break:keep-all}
+.say ruby{font-weight:800}
+.say rt{font-size:22px;font-weight:600;color:var(--p1)}
+.end:has(.say){gap:14px}
+.end:has(.say) .four .k{font-size:60px}
 .end .back{left:6px;top:2px}
 .bt{display:flex;gap:10px}
 .re{height:50px;padding:0 30px;border-radius:25px;background:var(--ink);color:var(--paper2);font-size:17px;font-weight:800}
