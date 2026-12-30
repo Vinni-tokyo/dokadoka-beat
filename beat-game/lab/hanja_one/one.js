@@ -4,7 +4,7 @@
 (async function () {
   const app = document.getElementById('app'), $ = s => app.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
   const ph = p => { document.body.dataset.ph = p; };
-  const D = await (await fetch('data.json?v=75')).json(), Q = new URLSearchParams(location.search);
+  const D = await (await fetch('data.json?v=76')).json(), Q = new URLSearchParams(location.search);
   /* 이어 외우기(?b=3): 두 권의 글자를 다시 엮은 조합 · mix 의 say = 끝에 나오는 잇는 문장([글자낱말] · / = 줄바꿈) */
   const ALL = Object.fromEntries(D.books.flatMap(b => b.sets.flat()).map(c => [c.k, c]));
   D.books.push({name: '이어 외우기', sets: D.mix.map(m => Object.assign([...m.k].map(k => ALL[k]), {key: 'm' + m.k, say: m.say}))});
@@ -34,11 +34,19 @@
 
   /* 쭉 보기: 저절로 넘어가는 기다림 · 톡 = 멈춤/다시 · 'back' 'prev' 'next' 는 그대로 돌려줌 */
   let hold = false; const setHold = v => { hold = v; document.body.classList.toggle('hold', v); };
-  const lull = async ms => { for (;;) { const t = performance.now(), v = await wait(hold ? 0 : Math.max(1, ms)); if (v !== 'tap') { if (v) setHold(false); return v; } if (!hold) ms -= performance.now() - t; setHold(!hold); } };
+  /* 빠르기: 단추를 누를 때마다 다음 것으로 · 폰에 기억 · 소리 빠르기는 그대로 */
+  const RATE = [1, 1.5, 2, .7]; let rate = 1; const setRate = v => { rate = RATE.includes(v) ? v : 1; document.body.style.setProperty('--v', rate); const b = $('.sp'); if (b) b.textContent = rate + '×'; };
+  try { setRate(+localStorage.getItem('hanjaOne.rate')); } catch (e) {}
+  const lull = async ms => { for (;;) {
+    const t = performance.now(), v = await wait(hold ? 0 : Math.max(1, ms / rate)); if (!v) return v;
+    if (!hold) ms -= (performance.now() - t) * rate;
+    if (v === 'speed') { setRate(RATE[(RATE.indexOf(rate) + 1) % RATE.length]); try { localStorage.setItem('hanjaOne.rate', rate); } catch (e) {} }
+    else if (v === 'tap') setHold(!hold); else { setHold(false); return v; }
+  } };
   document.addEventListener('visibilitychange', () => { if ($('.ctl')) { if (document.hidden) { if (!hold && sig) sig('tap'); } else awake(); } });   /* 다른 앱으로 가면 멈춤 */
   let lock = null; const awake = async () => { try { lock = await navigator.wakeLock.request('screen'); } catch (e) {} };   /* 보는 동안 화면이 안 꺼지게 */
   const ico = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
-  const ctl = `<div class="ctl"><button data-g="prev" aria-label="앞 글자">${ico('M6 5h2.5v14H6zM19 5v14L9.5 12z')}</button><button data-g="tap" class="pp" aria-label="멈춤 · 다시">${ico('M7 5h3.500v14H7zM13.500 5H17v14h-3.500z')}${ico('M8 4.500v15L20 12z')}</button><button data-g="next" aria-label="다음 글자">${ico('M15.500 5H18v14h-2.500zM5 5v14l9.500-7z')}</button></div>`;
+  const ctl = () => `<div class="ctl"><button data-g="speed" class="sp" aria-label="빠르기">${rate}×</button><button data-g="prev" aria-label="앞 글자">${ico('M6 5h2.5v14H6zM19 5v14L9.5 12z')}</button><button data-g="tap" class="pp" aria-label="멈춤 · 다시">${ico('M7 5h3.500v14H7zM13.500 5H17v14h-3.500z')}${ico('M8 4.500v15L20 12z')}</button><button data-g="next" aria-label="다음 글자">${ico('M15.500 5H18v14h-2.500zM5 5v14l9.500-7z')}</button></div>`;
 
   /* 그림: 장면(a_)과 꼴(b_)의 id 가 부딪치지 않게 앞말을 붙여 넣음 */
   const url = (c, n) => `pic/${c.pic}_${n}.svg`;
@@ -70,7 +78,7 @@
       + `<div class="hd"><b class="k">${c.k}</b><div><div class="hn">${c.hun} ${c.eum}</div>${h2(c)}<span class="tag">${c.t}${c.q && !(c.hun2 && c.ja) ? ' · ' + c.q : ''}</span></div>${c.ja ? `<div class="jp">일본<b class="k" lang="ja">${c.ja}</b></div>` : ''}</div>` + await stage(c)
       + `<div class="parts">${c.parts.map((p, i) => `<div>${i ? '+' : ''}<span${p[2] ? ' class="snd"' : ''} style="--c:${c.col && c.col[i] || `var(--p${i + 1})`}"><svg></svg>${p[1]}</span></div>`).join('')}</div>`
       + `<p class="line">${c.line.join('<br>')}</p>`
-      + (no ? ctl : `<div class="row"><div class="c"><img alt="" src="${url(c, 1)}"></div><u>→</u><div class="c"><img alt="" src="${url(c, 2)}"></div><u>→</u><div class="c">${glyph(c)}</div></div><div class="hint">톡</div>`);
+      + (no ? ctl() : `<div class="row"><div class="c"><img alt="" src="${url(c, 1)}"></div><u>→</u><div class="c"><img alt="" src="${url(c, 2)}"></div><u>→</u><div class="c">${glyph(c)}</div></div><div class="hint">톡</div>`);
     ids(c).forEach(id => toShape(id, false)); see($('.stage').lastElementChild, false);   /* 자리를 재기 전에 감춰야 큰 글자가 비치지 않음 */
     await mini(c); app.className = $('.parts').offsetHeight > 40 ? 'two' : '';   /* 알약이 두 줄이면 그림을 그만큼 줄임 */
     const g = $('.stage').lastElementChild, row = [...app.querySelectorAll('.row>*')], chip = app.querySelectorAll('.parts span'), cell = k => row.slice(0, k * 2 + 1).forEach(e => e.classList.add('on'));
@@ -121,7 +129,7 @@
       if (C !== SETS[s]) await load(s);
       if (n < 0) n = C.length - 1;
       if (n < C.length) { mark([keyOf(C), n]); r = await letter(n, s + 1); }
-      else if (C.say || C.jj) { app.className = 'end'; app.innerHTML = '<button class="back" aria-label="뒤로">‹</button>' + four() + ctl; ph('say'); r = await lull(6000) || 'next'; }   /* 묶음 끝: 잇는 문장 */
+      else if (C.say || C.jj) { app.className = 'end'; app.innerHTML = '<button class="back" aria-label="뒤로">‹</button>' + four() + ctl(); ph('say'); r = await lull(6000) || 'next'; }   /* 묶음 끝: 잇는 문장 */
       else r = 'next';
       if (r === 'back') break;
       if (r === 'next') { if (++n > C.length) { s++; n = 0; } } else if (--n < 0) { if (s) s--; else n = 0; }

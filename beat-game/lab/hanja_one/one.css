@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 
 .stage{flex:none;position:relative;width:var(--S);height:var(--S);background:var(--paper2);border-radius:18px;overflow:hidden}
 .stage svg{position:absolute;inset:0;width:100%;height:100%}
-.stage .f{transition:opacity .55s}
+.stage .f{transition:opacity calc(.55s / var(--v,1))}
 text{font-family:var(--hj);font-weight:600;fill:var(--ink);text-anchor:middle}
 
 .two{--S:min(100vw - 40px,100dvh - 408px,380px)}
@@ -109,7 +109,7 @@ h1{font-size:20px;font-weight:800;line-height:44px}
 
 /* 쭉 보기 */
 .no{position:absolute;right:0;top:8px;font-size:14px;line-height:20px;color:var(--ink2)}
-.ctl{flex:none;height:calc(var(--C) + 22px);display:flex;align-items:center;justify-content:center;gap:26px}
+.ctl{flex:none;height:calc(var(--C) + 22px);display:flex;align-items:center;justify-content:center;gap:13px;position:relative;width:100%}
 .ctl button{width:56px;height:56px;border-radius:50%;border:2px solid var(--ink)}
 .ctl .pp{width:72px;height:72px;background:var(--ink);color:var(--paper2)}
 .ctl svg{display:block;width:26px;height:26px;margin:auto;fill:currentColor}
@@ -120,3 +120,4 @@ h1{font-size:20px;font-weight:800;line-height:44px}
 .home .back{position:absolute;left:4px;top:4px;width:44px;height:44px;background:none}
 .home .go{height:54px;margin-bottom:14px;background:var(--p1);color:#fff;font-size:19px;font-weight:800}
 .nx .now{color:var(--p1)}
+.ctl .sp{position:absolute;left:0;width:46px;height:44px;border-radius:22px;border-width:1.5px;font-size:16px;font-weight:800}
