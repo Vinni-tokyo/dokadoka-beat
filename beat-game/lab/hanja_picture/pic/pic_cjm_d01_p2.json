@@ -1,0 +1,38 @@
+{
+ "id": "cjm_d01_p2",
+ "ver": 1,
+ "note": "한자(천자문) 그림 판 시안 자료 · 기획서 HANJA_PICTURE_STAGE_v1 §3 · 좌표는 장면 390×520 기준 · 훈음·뜻은 cjm_day01.json(c009~c016 · g3 · g4) 값",
+ "view": [390, 520],
+ "scene": "pic/scene_cjm_d01_p2.svg",
+ "audio": "https://vinni-tokyo.github.io/dokadoka-beat-audio-main/beat-game/",
+ "spots": {
+  "sun":   {"box": [250, 310, 350, 410], "seat": [[280, 288], [320, 288]], "move": {"name": "sink", "dx": 22, "dy": 40, "shadow": {"el": "tree_shadow", "origin": [124, 463], "sx": 2.6}}},
+  "moon":  {"box": [40, 200, 140, 300], "seat": [[70, 318], [110, 318]], "move": {"name": "wax", "el": "moon_mask", "dx": -80, "dy": -20}},
+  "stars": {"box": [171, 59, 355, 155], "seat": [[252, 170], [292, 170]], "move": {"name": "line", "from": [176, 132], "to": [332, 88]}},
+  "lodge": {"box": [36, 42, 147, 153], "seat": [[72, 162], [112, 162]], "move": {"name": "spread", "origin": [95, 150], "scale": 1.4}}
+ },
+ "chars": {
+  "c009": {"k": "日", "hun": "날", "eum": "일", "more": "여기서는 해", "audio": "hanja/audio/c009.mp3"},
+  "c010": {"k": "月", "hun": "달", "eum": "월", "audio": "hanja/audio/c010.mp3"},
+  "c011": {"k": "盈", "hun": "찰", "eum": "영", "more": "가득 찰", "audio": "hanja/audio/c011.mp3"},
+  "c012": {"k": "昃", "hun": "기울", "eum": "측", "audio": "hanja/audio/c012.mp3"},
+  "c013": {"k": "辰", "hun": "별", "eum": "진", "audio": "hanja/audio/c013.mp3"},
+  "c014": {"k": "宿", "hun": "잘", "eum": "숙", "more": "별자리 수", "audio": "hanja/audio/c014.mp3"},
+  "c015": {"k": "列", "hun": "벌릴", "eum": "렬", "more": "여기서는 줄짓다", "audio": "hanja/audio/c015.mp3"},
+  "c016": {"k": "張", "hun": "베풀", "eum": "장", "more": "여기서는 펼치다", "audio": "hanja/audio/c016.mp3"}
+ },
+ "gu": [
+  {"id": "g3", "han": "日月盈昃", "eum": "일월영측", "ko": "해와 달은 차고 기운다", "audio": "hanja/audio/g3.mp3",
+   "items": [{"n": "c009", "v": "c012", "spot": "sun"}, {"n": "c010", "v": "c011", "spot": "moon"}]},
+  {"id": "g4", "han": "辰宿列張", "eum": "진수열장", "ko": "별들이 줄지어 펼쳐져 있다", "audio": "hanja/audio/g4.mp3",
+   "items": [{"n": "c013", "v": "c015", "spot": "stars"}, {"n": "c014", "v": "c016", "spot": "lodge"}]}
+ ],
+ "cards": [
+  {"ch": "c009", "tag": "그림에서 온 글자", "m": ["pic/morph_il_1.svg", "pic/morph_il_2.svg"], "line": "둥근 해에 빛 한 점, 네모로 펴면 日"},
+  {"ch": "c010", "tag": "그림에서 온 글자", "m": ["pic/morph_wol_1.svg", "pic/morph_wol_2.svg"], "line": "기운 달을 세워 놓으니 月"},
+  {"ch": "c014", "tag": "외우는 이야기", "hold": 2000, "m": ["pic/morph_suk_1.svg", "pic/morph_suk_2.svg"],
+   "parts": [["宀", "집"], ["亻", "사람"], ["百", "돗자리", "본뜻 일백"]],
+   "line": "지붕 아래 사람이 자리에 누워 하룻밤, 별이 묵는 자리도 宿",
+   "line2": "별이 머무는 집 = 별자리"}
+ ]
+}
