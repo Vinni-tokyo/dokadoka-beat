@@ -4,7 +4,7 @@
 (async function () {
   const app = document.getElementById('app'), $ = s => app.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
   const ph = p => { document.body.dataset.ph = p; };
-  const D = await (await fetch('data.json?v=80')).json(), Q = new URLSearchParams(location.search);
+  const [D, JA] = await Promise.all(['data.json?v=137', 'ja.json?v=1'].map(async u => (await fetch(u)).json())), Q = new URLSearchParams(location.search);
   /* 이어 외우기(?b=3): 두 권의 글자를 다시 엮은 조합 · mix 의 say = 끝에 나오는 잇는 문장([글자낱말] · / = 줄바꿈) */
   const ALL = Object.fromEntries(D.books.flatMap(b => b.sets.flat()).map(c => [c.k, c]));
   D.books.push({name: '이어 외우기', sets: D.mix.map(m => Object.assign([...m.k].map(k => ALL[k]), {key: 'm' + m.k, say: m.say}))});
@@ -54,6 +54,10 @@
     const p = n === 1 ? 'a_' : 'b_'; return t.slice(t.indexOf('<svg')).replace(/\bid="/g, `id="${p}`).replace(/url\(#/g, `url(#${p}`).replace(/href="#/g, `href="#${p}`); }));
   const glyph = c => `<svg viewBox="0 0 360 360"><text x="${c.g[0]}" y="${c.g[1]}" font-size="${c.g[2]}">${c.k}</text></svg>`;
   const dots = (n, back, no) => `<div class="top">${back ? '<button class="back" aria-label="뒤로">‹</button>' : ''}${C.map((_, i) => `<i${i <= n ? ' class="on"' : ''}></i>`).join('')}${no ? `<span class="no">${no} / ${SETS.length}</span>` : ''}</div>`;
+  /* 일본어 읽기 줄: 음독 · 훈독 하나마다 톡하면 그 소리(카드는 안 넘어감) · 많으면 옆으로 밀어 봄 · 자료 ja.json(훈독 끝 글자 = 높낮이 번호) */
+  const yf = s => 'y/' + [...s.replace(/[\dx]$/, '')].map(x => x.codePointAt(0).toString(16)).join('') + (/[\dx]$/.test(s) ? '_' + s.slice(-1) : '');
+  const yomi = c => { const y = JA[c.k] || [[], []]; return `<div class="yo" lang="ja">${y.map((L, i) => L.length ? `<span class="y${i}"><i lang="ko">${i ? '훈독' : '음독'}</i>${L.map(s => `<button data-y="${yf(s)}">${s.replace(/[\dx]$/, '')}</button>`).join('')}</span>` : '').join('')}</div>`; };
+  app.addEventListener('click', e => { const b = e.target.closest('.yo'); if (!b) return; e.stopImmediatePropagation(); const y = e.target.closest('[data-y]'); if (y) { play({id: y.dataset.y}); y.classList.remove('hit'); void y.offsetWidth; y.classList.add('hit'); } }, true);
   const h2 = c => c.hun2 ? `<small class="h2">= ${c.hun2}</small>` : '';
   const stage = async c => `<div class="stage">${await svg(c, 1)}${await svg(c, 2)}${glyph(c)}</div>`;
   const see = (el, on) => { if (el) { el.classList.add('f'); el.style.opacity = on ? '' : 0; } };
@@ -75,7 +79,7 @@
   async function letter(n, no) {
     const c = C[n]; ahead(c); ahead(C[n + 1] || no && (SETS[no] || [])[0]);
     app.innerHTML = dots(n, true, no)
-      + `<div class="hd"><b class="k">${c.k}</b><div><div class="hn">${c.hun} ${c.eum}</div>${h2(c)}<span class="tag">${c.t}${c.q && !(c.hun2 && c.ja) ? ' · ' + c.q : ''}</span></div>${c.ja ? `<div class="jp">일본<b class="k" lang="ja">${c.ja}</b></div>` : ''}</div>` + await stage(c)
+      + `<div class="hd"><b class="k">${c.k}</b><div><div class="hn">${c.hun} ${c.eum}</div>${h2(c)}<span class="tag">${c.t}${c.q && !(c.hun2 && c.ja) ? ' · ' + c.q : ''}</span></div>${c.ja ? `<div class="jp">일본<b class="k" lang="ja">${c.ja}</b></div>` : ''}</div>` + yomi(c) + await stage(c)
       + `<div class="parts">${c.parts.map((p, i) => `<div>${i ? '+' : ''}<span${p[2] ? ' class="snd"' : ''} style="--c:${c.col && c.col[i] || `var(--p${i + 1})`}"><svg></svg>${p[1]}</span></div>`).join('')}</div>`
       + `<p class="line">${c.line.join('<br>')}</p>`
       + (no ? ctl() : `<div class="row"><div class="c"><img alt="" src="${url(c, 1)}"></div><u>→</u><div class="c"><img alt="" src="${url(c, 2)}"></div><u>→</u><div class="c">${glyph(c)}</div></div><div class="hint">톡</div>`);
