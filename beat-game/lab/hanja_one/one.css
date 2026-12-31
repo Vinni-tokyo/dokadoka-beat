@@ -3,7 +3,7 @@
 @font-face{font-family:Pret;font-weight:800;font-display:swap;src:url(https://vinni-tokyo.github.io/dokadoka-beat/beat-game/fonts/pretendard/Pretendard-ExtraBold.woff2) format("woff2")}
 :root{--paper:#ece3cf;--paper2:#f6f0e1;--ink:#2a2622;--ink2:#6b635a;--line:#b9ae98;--p1:#c9432f;--p2:#56678a;--p3:#7b9468;--p4:#b8862b;
  --hj:"Hanja Kyo","Hanja Myeongjo","Noto Serif CJK KR","Noto Serif KR",serif;
- --S:min(100vw - 40px,100dvh - 416px,380px);--C:clamp(76px,12vh,100px)}
+ --S:min(100vw - 40px,100dvh - 416px - var(--Y,0px),380px);--C:clamp(76px,12vh,100px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--paper);font-family:Pret,"Noto Sans CJK KR","Apple SD Gothic Neo",system-ui,sans-serif;font-weight:600;color:var(--ink);overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .stage .f{transition:opacity calc(.55s / var(--v,1))}
 text{font-family:var(--hj);fill:var(--ink);text-anchor:middle}
 
-.two{--S:min(100vw - 40px,100dvh - 452px,380px)}
+.two{--S:min(100vw - 40px,100dvh - 452px - var(--Y,0px),380px)}
 .parts{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 7px;max-width:100%;font-size:16px;color:var(--line)}
 .parts:has(div:nth-child(4)){max-width:260px}
 .parts div{display:flex;align-items:center;gap:7px}
@@ -126,14 +126,19 @@ h1{font-size:20px;font-weight:800;line-height:44px}
 .line em{font-style:normal;font-weight:800;color:var(--p1)}   /* 이야기 속에 든 글자의 소리 */
 
 /* 일본어 읽기(음독 · 훈독) — 톡하면 소리 */
-.yo{flex:none;display:flex;gap:14px;max-width:calc(100% + 32px);height:44px;margin:0 -16px;padding:0 16px;align-items:center;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x;cursor:default}
-.yo::-webkit-scrollbar{display:none}
+.yo{flex:none;display:flex;gap:14px;max-width:calc(100% + 32px);height:44px;margin:0 -16px;padding:0 16px;align-items:center;cursor:default}
 .yo span{flex:none;display:flex;align-items:center;gap:6px}
 .yo span:first-child{margin-left:auto}
 .yo span:last-child{margin-right:auto}
 .yo i{font-size:13px;font-style:normal;color:var(--ink2)}
 .yo button{position:relative;height:34px;padding:0 8px 0 10px;border-radius:17px;background:var(--paper2);border:1.5px solid var(--line);font:600 17px/30px "Hiragino Sans","Noto Sans CJK JP","Noto Sans JP",Pret,sans-serif;white-space:nowrap}
 .yo button::before{content:"";position:absolute;inset:-6px -3px}
-.yo button::after{content:"";display:inline-block;width:13px;height:13px;margin-left:5px;vertical-align:-1px;background:var(--ink2);-webkit-mask:var(--sp) center/contain no-repeat;mask:var(--sp) center/contain no-repeat;--sp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l6 5V4L7 9z'/%3E%3Cpath d='M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.yo button::after,.yo.many i::after{content:"";display:inline-block;width:13px;height:13px;margin-left:5px;vertical-align:-1px;background:var(--ink2);-webkit-mask:var(--sp) center/contain no-repeat;mask:var(--sp) center/contain no-repeat;--sp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l6 5V4L7 9z'/%3E%3Cpath d='M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.yo.many{flex-direction:column;height:auto;gap:4px;width:calc(100% + 32px);max-width:none}
+.yo.many span,.yo.many span:first-child,.yo.many span:last-child{max-width:100%;margin:0;flex-wrap:wrap;justify-content:center;gap:4px}
+.yo.many i{margin-right:2px}
+.yo.many button{height:30px;padding:0 9px;font-size:16px;line-height:26px}
+.yo.many button::before{inset:-2px}
+.yo.many button::after{display:none}
 .yo .hit{animation:yh .9s}
 @keyframes yh{0%,60%{background:var(--ink);color:var(--paper2);border-color:var(--ink)}}
