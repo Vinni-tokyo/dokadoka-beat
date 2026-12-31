@@ -77,12 +77,18 @@ text{font-family:var(--hj);fill:var(--ink);text-anchor:middle}
 .say{font-size:21px;line-height:52px;word-break:keep-all}
 .say ruby{font-weight:800}
 .say rt{font-size:22px;font-weight:400;color:var(--p1)}
+.sj{padding:6px 40px 8px 18px;border-radius:16px;background:var(--paper2);position:relative;max-width:100%;color:var(--ink);font:600 20px/38px "Hiragino Sans","Noto Sans CJK JP","Noto Sans JP",Pret,sans-serif;white-space:nowrap}
+.sj b{color:var(--p1);font-weight:700}
+.sj rt{font-size:10px;font-weight:400;color:var(--ink2)}
 .end:has(.say){gap:14px}
+@media (max-height:760px){.end:has(.sj){gap:10px}.end:has(.sj) .four{gap:8px}.end:has(.sj) .four div{padding:8px 0 8px;font-size:16px}.end:has(.sj) .four .k{font-size:44px!important;margin-bottom:4px}.end:has(.sj) .say{line-height:46px}.end:has(.sj) .sj{font-size:18px;line-height:34px}.end:has(.sj) .re{height:44px}}
 .end:has(.say) .four .k{font-size:60px}
 .end .back{left:6px;top:2px}
 .bt{display:flex;gap:10px}
 .re{height:50px;padding:0 30px;border-radius:25px;background:var(--ink);color:var(--paper2);font-size:17px;font-weight:800}
 .re.w{background:none;color:var(--ink);border:2px solid var(--ink)}
+
+@media (max-width:370px){.end:has(.sj) .sj{font-size:17px;padding:6px 34px 8px 12px}.sj::after{right:10px}}
 
 /* 묶음 고르기 */
 .home{display:block!important;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom))!important;cursor:default!important}
@@ -133,7 +139,8 @@ h1{font-size:20px;font-weight:800;line-height:44px}
 .yo i{font-size:13px;font-style:normal;color:var(--ink2)}
 .yo button{position:relative;height:34px;padding:0 8px 0 10px;border-radius:17px;background:var(--paper2);border:1.5px solid var(--line);font:600 17px/30px "Hiragino Sans","Noto Sans CJK JP","Noto Sans JP",Pret,sans-serif;white-space:nowrap}
 .yo button::before{content:"";position:absolute;inset:-6px -3px}
-.yo button::after,.yo.many i::after{content:"";display:inline-block;width:13px;height:13px;margin-left:5px;vertical-align:-1px;background:var(--ink2);-webkit-mask:var(--sp) center/contain no-repeat;mask:var(--sp) center/contain no-repeat;--sp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l6 5V4L7 9z'/%3E%3Cpath d='M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.sj::after,.yo button::after,.yo.many i::after{content:"";display:inline-block;width:13px;height:13px;margin-left:5px;vertical-align:-1px;background:var(--ink2);-webkit-mask:var(--sp) center/contain no-repeat;mask:var(--sp) center/contain no-repeat;--sp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l6 5V4L7 9z'/%3E%3Cpath d='M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.sj::after{position:absolute;right:14px;top:50%;width:16px;height:16px;margin:-8px 0 0}
 .yo.many{flex-direction:column;height:auto;gap:4px;width:calc(100% + 32px);max-width:none}
 .yo.many span,.yo.many span:first-child,.yo.many span:last-child{max-width:100%;margin:0;flex-wrap:wrap;justify-content:center;gap:4px}
 .yo.many i{margin-right:2px}

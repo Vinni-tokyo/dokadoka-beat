@@ -4,10 +4,10 @@
 (async function () {
   const app = document.getElementById('app'), $ = s => app.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
   const ph = p => { document.body.dataset.ph = p; };
-  const [D, JA] = await Promise.all(['data.json?v=137', 'ja.json?v=4'].map(async u => (await fetch(u)).json())), Q = new URLSearchParams(location.search);
+  const [D, JA] = await Promise.all(['data.json?v=138', 'ja.json?v=4'].map(async u => (await fetch(u)).json())), Q = new URLSearchParams(location.search);
   /* 이어 외우기(?b=3): 두 권의 글자를 다시 엮은 조합 · mix 의 say = 끝에 나오는 잇는 문장([글자낱말] · / = 줄바꿈) */
   const ALL = Object.fromEntries(D.books.flatMap(b => b.sets.flat()).map(c => [c.k, c]));
-  D.books.push({name: '이어 외우기', sets: D.mix.map(m => Object.assign([...m.k].map(k => ALL[k]), {key: 'm' + m.k, say: m.say}))});
+  D.books.push({name: '이어 외우기', sets: D.mix.map(m => Object.assign([...m.k].map(k => ALL[k]), {key: 'm' + m.k, say: m.say, sj: m.sj}))});
   /* 종류별(?b=4): 글자마다 t(상형 · 지사 · 회의 · 형성 · 가차) · jj = 전주(뜻이 번진 차례) · 4자씩, 끝이 1~2자면 앞에서 나눠 받음 */
   const KIND = [['상형', '모양을 그대로 본뜬 글자'], ['지사', '점과 선으로 가리킨 글자'], ['회의', '뜻 + 뜻'], ['형성', '뜻 + 소리'], ['가차', '소리만 빌린 글자'], ['전주', '뜻이 번진 글자']];
   const cut = a => { const n = Math.ceil(a.length / 4), q = Array.from({length: n}, () => []); a.forEach((c, i) => q[Math.floor(i * n / a.length)].push(c)); return q; };
@@ -124,7 +124,9 @@
   };
   const four = () => `<div class="four">${C.map(c => `<div><b class="k">${c.k}</b>${c.hun} ${c.eum}${h2(c)}</div>`).join('')}</div>`
     + (C.jj ? `<div class="jj">${C.map(c => `<div><b class="k">${c.k}</b>${c.jj.join(' → ')}</div>`).join('')}</div>` : '')
-    + (C.say ? `<p class="say">${C.say.replace('/', '<br>').replace(/\[(.)(.+?)\]/gu, '<ruby>$2<rt class="k">$1</rt></ruby>')}</p>` : '');
+    + (C.say ? `<p class="say">${C.say.replace('/', '<br>').replace(/\[(.)(.+?)\]/gu, '<ruby>$2<rt class="k">$1</rt></ruby>')}</p>` : '') + (C.sj ? `<button class="sj" lang="ja">${C.sj.replace('/', '<br>').replace(/\[(.+?)\|(.+?)\]/g, (_, w, y) => `<ruby>${[...w].map(x => C.some(c => (c.ja || c.k) === x) ? `<b>${x}</b>` : x).join('')}<rt>${y}</rt></ruby>`)}</button>` : '');
+  /* 일본어 문장 소리: 끝 화면에 나올 때 한 번 · 톡하면 다시 (hanja/audio/s/<글자 코드>.mp3) */
+  const sid = () => ({id: 's/' + C.map(c => c.k.codePointAt(0).toString(16)).join('_')}), tell = () => { const b = $('.sj'); if (!b) return; play(sid()); b.onclick = e => { e.stopPropagation(); play(sid()); }; };
 
   /* 쭉 보기: s 묶음의 n 째 글자부터 권 끝까지 저절로(문제 없음) · 보던 자리는 권마다 기억 */
   const RUN = 'hanjaOne.run', runs = () => { try { return JSON.parse(localStorage.getItem(RUN)) || {}; } catch (e) { return {}; } };
@@ -135,7 +137,7 @@
       if (C !== SETS[s]) await load(s);
       if (n < 0) n = C.length - 1;
       if (n < C.length) { mark([keyOf(C), n]); r = await letter(n, s + 1); }
-      else if (C.say || C.jj) { app.className = 'end'; app.innerHTML = '<button class="back" aria-label="뒤로">‹</button>' + four() + ctl(); ph('say'); r = await lull(6000) || 'next'; }   /* 묶음 끝: 잇는 문장 */
+      else if (C.say || C.jj) { app.className = 'end'; app.innerHTML = '<button class="back" aria-label="뒤로">‹</button>' + four() + ctl(); tell(); ph('say'); r = await lull(6000) || 'next'; }   /* 묶음 끝: 잇는 문장 */
       else r = 'next';
       if (r === 'back') break;
       if (r === 'next') { if (++n > C.length) { s++; n = 0; } } else if (--n < 0) { if (s) s--; else n = 0; }
@@ -154,7 +156,7 @@
     app.className = 'end';
     app.innerHTML = `<button class="back" data-v="-1" aria-label="묶음 고르기">‹</button><div class="ok">바로 맞힌 글자<b>${ok} / ${C.length}</b></div>` + four()
       + `<div class="bt">${SETS[s + 1] ? `<button class="re" data-v="${s + 1}">다음 묶음 ›</button>` : ''}<button class="re w" data-v="${s}">처음부터</button></div>`;
-    ph('end'); return +await choose('button');
+    tell(); ph('end'); return +await choose('button:not(.sj)');
   }
   /* 묶음 고르기: 맨 위에 다음에 할 묶음(안 끝낸 첫 묶음) 하나 크게 · 아래에 모든 묶음 2열 */
   let from = false;   /* 쭉 보기의 시작할 곳을 고르는 중(글자를 톡하면 그 글자부터) */
