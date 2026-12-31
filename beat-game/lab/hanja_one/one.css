@@ -139,6 +139,6 @@ h1{font-size:20px;font-weight:800;line-height:44px}
 .yo.many i{margin-right:2px}
 .yo.many button{height:30px;padding:0 9px;font-size:16px;line-height:26px}
 .yo.many button::before{inset:-2px}
-.yo.many button::after{display:none}
+.yo.many button::after,.yo .mute::after{display:none}
 .yo .hit{animation:yh .9s}
 @keyframes yh{0%,60%{background:var(--ink);color:var(--paper2);border-color:var(--ink)}}

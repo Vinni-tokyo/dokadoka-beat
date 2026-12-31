@@ -4,7 +4,7 @@
 (async function () {
   const app = document.getElementById('app'), $ = s => app.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
   const ph = p => { document.body.dataset.ph = p; };
-  const [D, JA] = await Promise.all(['data.json?v=137', 'ja.json?v=3'].map(async u => (await fetch(u)).json())), Q = new URLSearchParams(location.search);
+  const [D, JA] = await Promise.all(['data.json?v=137', 'ja.json?v=4'].map(async u => (await fetch(u)).json())), Q = new URLSearchParams(location.search);
   /* 이어 외우기(?b=3): 두 권의 글자를 다시 엮은 조합 · mix 의 say = 끝에 나오는 잇는 문장([글자낱말] · / = 줄바꿈) */
   const ALL = Object.fromEntries(D.books.flatMap(b => b.sets.flat()).map(c => [c.k, c]));
   D.books.push({name: '이어 외우기', sets: D.mix.map(m => Object.assign([...m.k].map(k => ALL[k]), {key: 'm' + m.k, say: m.say}))});
@@ -54,9 +54,9 @@
     const p = n === 1 ? 'a_' : 'b_'; return t.slice(t.indexOf('<svg')).replace(/\bid="/g, `id="${p}`).replace(/url\(#/g, `url(#${p}`).replace(/href="#/g, `href="#${p}`); }));
   const glyph = c => `<svg viewBox="0 0 360 360"><text x="${c.g[0]}" y="${c.g[1]}" font-size="${c.g[2]}">${c.k}</text></svg>`;
   const dots = (n, back, no) => `<div class="top">${back ? '<button class="back" aria-label="뒤로">‹</button>' : ''}${C.map((_, i) => `<i${i <= n ? ' class="on"' : ''}></i>`).join('')}${no ? `<span class="no">${no} / ${SETS.length}</span>` : ''}</div>`;
-  /* 일본어 읽기 줄: 음독 · 훈독 하나마다 톡하면 그 소리(카드는 안 넘어감) · 한 줄에 넘치면 음독 · 훈독을 줄로 나누고 그만큼 큰 그림을 줄임(fit) · 자료 ja.json(훈독 끝 글자 = 높낮이 번호) */
+  /* 일본어 읽기 줄: 음독 · 훈독 하나마다 톡하면 그 소리(카드는 안 넘어감) · 한 줄에 넘치면 음독 · 훈독을 줄로 나누고 그만큼 큰 그림을 줄임(fit) · 자료 ja.json(훈독 끝 글자 = 높낮이 번호 · 맨 끝 - = 아직 소리 없음) */
   const yf = s => 'y/' + [...s.replace(/[\dx]$/, '')].map(x => x.codePointAt(0).toString(16)).join('') + (/[\dx]$/.test(s) ? '_' + s.slice(-1) : '');
-  const yomi = c => { const y = JA[c.k] || [[], []]; return `<div class="yo" lang="ja">${y.map((L, i) => L.length ? `<span class="y${i}"><i lang="ko">${i ? '훈독' : '음독'}</i>${L.map(s => `<button data-y="${yf(s)}">${s.replace(/[\dx]$/, '')}</button>`).join('')}</span>` : '').join('')}</div>`; };
+  const yomi = c => { const y = JA[c.k] || [[], []]; return `<div class="yo" lang="ja">${y.map((L, i) => L.length ? `<span class="y${i}"><i lang="ko">${i ? '훈독' : '음독'}</i>${L.map(s => s.endsWith('-') ? `<button class="mute">${s.replace(/[\dx]?-$/, '')}</button>` : `<button data-y="${yf(s)}">${s.replace(/[\dx]$/, '')}</button>`).join('')}</span>` : '').join('')}</div>`; };
   app.addEventListener('click', e => { const b = e.target.closest('.yo'); if (!b) return; e.stopImmediatePropagation(); const y = e.target.closest('[data-y]'); if (y) { play({id: y.dataset.y}); y.classList.remove('hit'); void y.offsetWidth; y.classList.add('hit'); } }, true);
   const fit = () => { const y = $('.yo'); y && y.classList.remove('many'); if (y && y.lastElementChild.getBoundingClientRect().right - y.firstElementChild.getBoundingClientRect().left > y.clientWidth - 24) y.classList.add('many'); document.documentElement.style.setProperty('--Y', (y ? y.offsetHeight - 44 : 0) + 'px'); };
   addEventListener('resize', fit);
@@ -84,7 +84,7 @@
       + `<div class="hd"><b class="k">${c.k}</b><div><div class="hn">${c.hun} ${c.eum}</div>${h2(c)}<span class="tag">${c.t}${c.q && !(c.hun2 && c.ja) ? ' · ' + c.q : ''}</span></div>${c.ja ? `<div class="jp">일본<b class="k" lang="ja">${c.ja}</b></div>` : ''}</div>` + yomi(c) + await stage(c)
       + `<div class="parts">${c.parts.map((p, i) => `<div>${i ? '+' : ''}<span${p[2] ? ' class="snd"' : ''} style="--c:${c.col && c.col[i] || `var(--p${i + 1})`}"><svg></svg>${p[1]}</span></div>`).join('')}</div>`
       + `<p class="line">${c.line.join('<br>')}</p>`
-      + (no ? ctl() : `<div class="row"><div class="c"><img alt="" src="${url(c, 1)}"></div><u>→</u><div class="c"><img alt="" src="${url(c, 2)}"></div><u>→</u><div class="c">${glyph(c)}</div></div><div class="hint">톡</div>`); fit();
+      + (no ? ctl() : `<div class="row"><div class="c"><img alt="" src="${url(c, 1)}"></div><u>→</u><div class="c"><img alt="" src="${url(c, 2)}"></div><u>→</u><div class="c">${glyph(c)}</div></div><div class="hint">톡</div>`); app.className = ''; fit();
     ids(c).forEach(id => toShape(id, false)); see($('.stage').lastElementChild, false);   /* 자리를 재기 전에 감춰야 큰 글자가 비치지 않음 */
     await mini(c); app.className = $('.parts').offsetHeight > 40 ? 'two' : '';   /* 알약이 두 줄이면 그림을 그만큼 줄임 */
     const g = $('.stage').lastElementChild, row = [...app.querySelectorAll('.row>*')], chip = app.querySelectorAll('.parts span'), cell = k => row.slice(0, k * 2 + 1).forEach(e => e.classList.add('on'));
@@ -106,7 +106,7 @@
 
   /* 그림만 보고 고르기 → 바로 맞혔나 */
   async function quiz(c, n) {
-    app.innerHTML = dots(n) + '<div class="ask">어떤 글자?</div>' + await stage(c) + `<div class="pick">${shuffle(C).map(x => `<button class="k">${x.k}</button>`).join('')}</div>`; fit();
+    app.innerHTML = dots(n) + '<div class="ask">어떤 글자?</div>' + await stage(c) + `<div class="pick">${shuffle(C).map(x => `<button class="k">${x.k}</button>`).join('')}</div>`; app.className = ''; fit();
     ids(c).forEach(id => toShape(id, false)); see($('.stage').lastElementChild, false);
     document.body.dataset.want = c.k; ph('quiz'); let first = true;
     await new Promise(r => { for (const b of app.querySelectorAll('.pick button')) b.onclick = () => {
