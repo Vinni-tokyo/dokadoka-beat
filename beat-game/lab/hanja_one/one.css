@@ -149,3 +149,11 @@ h1{font-size:20px;font-weight:800;line-height:44px}
 .yo.many button::after,.yo .mute::after{display:none}
 .yo .hit{animation:yh .9s}
 @keyframes yh{0%,60%{background:var(--ink);color:var(--paper2);border-color:var(--ink)}}
+/* 예시 단어 한 줄 */
+.wd{height:36px}
+.wd button{display:flex;align-items:center;gap:8px;height:36px;margin:0 auto;padding:0 12px;border-radius:18px;font:600 16px/1 Pret,sans-serif}
+.wd b{font:700 19px/1 "Hiragino Sans","Noto Sans CJK JP","Noto Sans JP",Pret,sans-serif}
+.wd em{font-style:normal;color:var(--p1)}
+.wd i{font:600 14px/1 "Hiragino Sans","Noto Sans CJK JP","Noto Sans JP",Pret,sans-serif}
+.wd button::after{margin-left:0!important}
+@media (max-height:700px){:root{--C:58px;--S:min(100vw - 40px,100dvh - 374px - var(--Y,0px),380px)}.two{--S:min(100vw - 40px,100dvh - 410px - var(--Y,0px),380px)}}
