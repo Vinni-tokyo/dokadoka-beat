@@ -44,6 +44,7 @@ text{font-family:var(--hj);fill:var(--ink);text-anchor:middle}
 .parts svg [stroke]:not([stroke=none]){stroke:currentColor}
 .parts svg [fill]:not([fill=none]){fill:currentColor}
 .parts .on{color:#fff;background:var(--c);border-color:var(--c)}
+.tell{flex:none;height:18px;font-size:14px;line-height:18px;color:var(--ink2);white-space:nowrap}   /* 글자 유래 한 줄(감수에서 붙임) */
 .line{flex:none;font-size:20px;line-height:29px;word-break:keep-all}
 @media (min-height:760px){.line{font-size:23px;line-height:34px}}
 .line b{font-weight:800;background:linear-gradient(transparent 62%,#e9c76a 62%)}

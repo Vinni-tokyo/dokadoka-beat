@@ -4,7 +4,7 @@
 (async function () {
   const app = document.getElementById('app'), $ = s => app.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
   const ph = p => { document.body.dataset.ph = p; };
-  const [D, JA, WD] = await Promise.all(['data.json?v=218', 'ja.json?v=5', 'words.json?v=7'].map(async u => (await fetch(u)).json())), Q = new URLSearchParams(location.search);
+  const [D, JA, WD] = await Promise.all(['data.json?v=219', 'ja.json?v=5', 'words.json?v=7'].map(async u => (await fetch(u)).json())), Q = new URLSearchParams(location.search);
   /* 이어 외우기(?b=3): 두 권의 글자를 다시 엮은 조합 · mix 의 say = 끝에 나오는 잇는 문장([글자낱말] · / = 줄바꿈) */
   const ALL = Object.fromEntries(D.books.flatMap(b => b.sets.flat()).map(c => [c.k, c]));
   D.books.push({name: '이어 외우기', sets: D.mix.map(m => Object.assign([...m.k].map(k => ALL[k]), {key: 'm' + m.k, say: m.say, sj: m.sj}))});
@@ -61,7 +61,7 @@
   /* 예시 단어 한 줄: [일본 표기, 읽기, 한국어] · 이 글자를 붉게 · 톡하면 소리(hanja/audio/w/) · 자료 words.json(넷째 칸 = 소리 있음 · 다섯째 = 붉게 할 일본 글자) */
   const word = c => { const w = WD[c.k]; if (!w) return ''; const id = w[1] && w[3] ? `data-y="w/${[...w[0] + w[1]].map(x => x.codePointAt(0).toString(16)).join('')}"` : 'class="mute"';
     return `<div class="yo wd"><button ${id}><b lang="ja">${[...w[0]].map(x => x === c.k || x === w[4] ? `<em>${x}</em>` : x).join('')}</b>${w[1] ? `<i lang="ja">${w[1]}</i>` : ''}${w[2]}</button></div>`; };
-  const fit = () => { const y = $('.yo'); y && y.classList.remove('many'); if (y && y.lastElementChild && y.lastElementChild.getBoundingClientRect().right - y.firstElementChild.getBoundingClientRect().left > y.clientWidth - 24) y.classList.add('many'); document.documentElement.style.setProperty('--Y', (y ? y.offsetHeight - 44 : 0) + ($('.wd') ? 42 : 0) + 'px'); };
+  const fit = () => { const y = $('.yo'); y && y.classList.remove('many'); if (y && y.lastElementChild && y.lastElementChild.getBoundingClientRect().right - y.firstElementChild.getBoundingClientRect().left > y.clientWidth - 24) y.classList.add('many'); document.documentElement.style.setProperty('--Y', (y ? y.offsetHeight - 44 : 0) + ($('.wd') ? 42 : 0) + ($('.tell') ? 24 : 0) + 'px'); };
   addEventListener('resize', fit);
   const h2 = c => c.hun2 ? `<small class="h2">= ${c.hun2}</small>` : '';
   const stage = async c => `<div class="stage">${await svg(c, 1)}${await svg(c, 2)}${glyph(c)}</div>`;
@@ -85,7 +85,7 @@
     const c = C[n]; ahead(c); ahead(C[n + 1] || no && (SETS[no] || [])[0]);
     app.innerHTML = dots(n, true, no)
       + `<div class="hd"><b class="k">${c.k}</b><div><div class="hn">${c.hun} ${c.eum}</div>${h2(c)}<span class="tag">${c.t}${c.q && !(c.hun2 && c.ja) ? ' · ' + c.q : ''}</span></div>${c.ja ? `<div class="jp">일본<b class="k" lang="ja">${c.ja}</b></div>` : ''}</div>` + yomi(c) + await stage(c)
-      + `<div class="parts">${c.parts.map((p, i) => `<div>${i ? '+' : ''}<span${p[2] ? ' class="snd"' : ''} style="--c:${c.col && c.col[i] || `var(--p${i + 1})`}"><svg></svg>${p[1]}</span></div>`).join('')}</div>`
+      + `<div class="parts">${c.parts.map((p, i) => `<div>${i ? '+' : ''}<span${p[2] && !/뜻\+/.test(p[1]) ? ' class="snd"' : ''} style="--c:${c.col && c.col[i] || `var(--p${i + 1})`}"><svg></svg>${p[1]}</span></div>`).join('')}</div>` + (c.tell ? `<p class="tell">${c.tell}</p>` : '')
       + `<p class="line">${c.line.join('<br>')}</p>` + word(c)
       + (no ? ctl() : `<div class="row"><div class="c"><img alt="" src="${url(c, 1)}"></div><u>→</u><div class="c"><img alt="" src="${url(c, 2)}"></div><u>→</u><div class="c">${glyph(c)}</div></div><div class="hint">톡</div>`); app.className = ''; fit();
     ids(c).forEach(id => toShape(id, false)); see($('.stage').lastElementChild, false);   /* 자리를 재기 전에 감춰야 큰 글자가 비치지 않음 */
