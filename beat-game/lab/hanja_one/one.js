@@ -4,7 +4,7 @@
 (async function () {
   const app = document.getElementById('app'), $ = s => app.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
   const ph = p => { document.body.dataset.ph = p; };
-  const [D, JA, WD] = await Promise.all(['data.json?v=200', 'ja.json?v=5', 'words.json?v=4'].map(async u => (await fetch(u)).json())), Q = new URLSearchParams(location.search);
+  const [D, JA, WD] = await Promise.all(['data.json?v=200', 'ja.json?v=5', 'words.json?v=5'].map(async u => (await fetch(u)).json())), Q = new URLSearchParams(location.search);
   /* 이어 외우기(?b=3): 두 권의 글자를 다시 엮은 조합 · mix 의 say = 끝에 나오는 잇는 문장([글자낱말] · / = 줄바꿈) */
   const ALL = Object.fromEntries(D.books.flatMap(b => b.sets.flat()).map(c => [c.k, c]));
   D.books.push({name: '이어 외우기', sets: D.mix.map(m => Object.assign([...m.k].map(k => ALL[k]), {key: 'm' + m.k, say: m.say, sj: m.sj}))});
