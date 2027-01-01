@@ -85,7 +85,7 @@
     const c = C[n]; ahead(c); ahead(C[n + 1] || no && (SETS[no] || [])[0]);
     app.innerHTML = dots(n, true, no)
       + `<div class="hd"><b class="k">${c.k}</b><div><div class="hn">${c.hun} ${c.eum}</div>${h2(c)}<span class="tag">${c.t}${c.q && !(c.hun2 && c.ja) ? ' · ' + c.q : ''}</span></div>${c.ja ? `<div class="jp">일본<b class="k" lang="ja">${c.ja}</b></div>` : ''}</div>` + yomi(c) + await stage(c)
-      + `<div class="parts">${c.parts.map((p, i) => `<div>${i ? '+' : ''}<span${p[2] && !/뜻\+/.test(p[1]) ? ' class="snd"' : ''} style="--c:${c.col && c.col[i] || `var(--p${i + 1})`}"><svg></svg>${p[1].replace(/ · ((?:뜻\+)?소리 .+)$/, '<small>($1)</small>')}</span></div>`).join('')}</div>` + (c.tell ? `<p class="tell">${c.tell}</p>` : '')
+      + `<div class="parts">${c.parts.map((p, i) => `<div>${i ? '+' : ''}<span${p[2] && !/뜻\+/.test(p[1]) ? ' class="snd"' : ''} style="--c:${c.col && c.col[i] || `var(--p${i + 1})`}"><svg></svg>${p[1].replace(/ · (?:뜻\+)?소리 (.+?)(?:\(.*\))?$/, ' $1')}</span></div>`).join('')}</div>` + (c.tell ? `<p class="tell">${c.tell}</p>` : '')
       + `<p class="line">${c.line.join('<br>')}</p>` + word(c)
       + (no ? ctl() : `<div class="row"><div class="c"><img alt="" src="${url(c, 1)}"></div><u>→</u><div class="c"><img alt="" src="${url(c, 2)}"></div><u>→</u><div class="c">${glyph(c)}</div></div><div class="hint">톡</div>`); app.className = ''; fit();
     ids(c).forEach(id => toShape(id, false)); see($('.stage').lastElementChild, false);   /* 자리를 재기 전에 감춰야 큰 글자가 비치지 않음 */
