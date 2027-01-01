@@ -4,7 +4,7 @@
 (async function () {
   const app = document.getElementById('app'), $ = s => app.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
   const ph = p => { document.body.dataset.ph = p; };
-  const [D, JA, WD] = await Promise.all(['data.json?v=141', 'ja.json?v=4', 'words.json?v=3'].map(async u => (await fetch(u)).json())), Q = new URLSearchParams(location.search);
+  const [D, JA, WD] = await Promise.all(['data.json?v=200', 'ja.json?v=5', 'words.json?v=4'].map(async u => (await fetch(u)).json())), Q = new URLSearchParams(location.search);
   /* 이어 외우기(?b=3): 두 권의 글자를 다시 엮은 조합 · mix 의 say = 끝에 나오는 잇는 문장([글자낱말] · / = 줄바꿈) */
   const ALL = Object.fromEntries(D.books.flatMap(b => b.sets.flat()).map(c => [c.k, c]));
   D.books.push({name: '이어 외우기', sets: D.mix.map(m => Object.assign([...m.k].map(k => ALL[k]), {key: 'm' + m.k, say: m.say, sj: m.sj}))});
@@ -61,13 +61,13 @@
   /* 예시 단어 한 줄: [일본 표기, 읽기, 한국어] · 이 글자를 붉게 · 톡하면 소리(hanja/audio/w/) · 자료 words.json(넷째 칸 = 소리 있음 · 다섯째 = 붉게 할 일본 글자) */
   const word = c => { const w = WD[c.k]; if (!w) return ''; const id = w[1] && w[3] ? `data-y="w/${[...w[0] + w[1]].map(x => x.codePointAt(0).toString(16)).join('')}"` : 'class="mute"';
     return `<div class="yo wd"><button ${id}><b lang="ja">${[...w[0]].map(x => x === c.k || x === w[4] ? `<em>${x}</em>` : x).join('')}</b>${w[1] ? `<i lang="ja">${w[1]}</i>` : ''}${w[2]}</button></div>`; };
-  const fit = () => { const y = $('.yo'); y && y.classList.remove('many'); if (y && y.lastElementChild.getBoundingClientRect().right - y.firstElementChild.getBoundingClientRect().left > y.clientWidth - 24) y.classList.add('many'); document.documentElement.style.setProperty('--Y', (y ? y.offsetHeight - 44 : 0) + ($('.wd') ? 42 : 0) + 'px'); };
+  const fit = () => { const y = $('.yo'); y && y.classList.remove('many'); if (y && y.lastElementChild && y.lastElementChild.getBoundingClientRect().right - y.firstElementChild.getBoundingClientRect().left > y.clientWidth - 24) y.classList.add('many'); document.documentElement.style.setProperty('--Y', (y ? y.offsetHeight - 44 : 0) + ($('.wd') ? 42 : 0) + 'px'); };
   addEventListener('resize', fit);
   const h2 = c => c.hun2 ? `<small class="h2">= ${c.hun2}</small>` : '';
   const stage = async c => `<div class="stage">${await svg(c, 1)}${await svg(c, 2)}${glyph(c)}</div>`;
   const see = (el, on) => { if (el) { el.classList.add('f'); el.style.opacity = on ? '' : 0; } };
   /* 조각 id(bg · p1 …)를 꼴로 / 장면으로 */
-  const toShape = (id, on) => { see($('#a_' + id), !on); see($('#b_' + id), on); };
+  const toShape = (id, on) => { const a = $('#a_' + id); if (id === 'bg' && a) [...a.parentNode.children].forEach(e => /^a_p\d$/.test(e.id) || see(e, !on)); else see(a, !on); see($('#b_' + id), on); };   /* 조각 앞에 겹친 손 · 물건(fg 등)은 배경과 함께 */
   const ids = c => ['bg', ...c.parts.map((_, i) => 'p' + (i + 1))];
   /* 조각 알약의 그림: 희귀 조각은 글꼴에 없는 폰이 많아, 모든 조각을 꼴(_2.svg)의 그 조각으로 그림 */
   const mini = async c => {
