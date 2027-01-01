@@ -38,6 +38,7 @@ text{font-family:var(--hj);fill:var(--ink);text-anchor:middle}
 .parts:has(div:nth-child(4)){max-width:260px}
 .parts div{display:flex;align-items:center;gap:7px}
 .parts span{display:flex;align-items:center;gap:5px;height:32px;padding:0 11px;border:1.5px solid var(--line);border-radius:16px;color:var(--ink2);transition:background .3s,color .3s,border-color .3s}
+.parts small{margin-left:-2px;font-size:13px;opacity:.85}   /* 소리는 작게 괄호 안에 */
 .parts .snd{border-style:dashed}
 .parts svg{width:24px;height:22px}
 .parts svg *{vector-effect:non-scaling-stroke;stroke-width:2.2px}
