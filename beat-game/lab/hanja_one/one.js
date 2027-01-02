@@ -4,10 +4,10 @@
 (async function () {
   const app = document.getElementById('app'), $ = s => app.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
   const ph = p => { document.body.dataset.ph = p; };
-  const [D, JA, WD] = await Promise.all(['data.json?v=220', 'ja.json?v=5', 'words.json?v=7'].map(async u => (await fetch(u)).json())), Q = new URLSearchParams(location.search);
+  const [D, JA, WD] = await Promise.all(['data.json?v=221', 'ja.json?v=5', 'words.json?v=7'].map(async u => (await fetch(u)).json())), Q = new URLSearchParams(location.search);
   /* 이어 외우기(?b=3): 두 권의 글자를 다시 엮은 조합 · mix 의 say = 끝에 나오는 잇는 문장([글자낱말] · / = 줄바꿈) */
   const ALL = Object.fromEntries(D.books.flatMap(b => b.sets.flat()).map(c => [c.k, c]));
-  D.books.push({name: '이어 외우기', sets: D.mix.map(m => Object.assign([...m.k].map(k => ALL[k]), {key: 'm' + m.k, say: m.say, sj: m.sj}))});
+  D.books.push({name: '이어 외우기', sets: D.mix.map(m => Object.assign([...m.k].map(k => ALL[k]), {key: 'm' + m.k, say: m.say, sj: m.sj, sa: m.sa}))});
   /* 종류별(?b=4): 글자마다 t(상형 · 지사 · 회의 · 형성 · 가차) · jj = 전주(뜻이 번진 차례) · 4자씩, 끝이 1~2자면 앞에서 나눠 받음 */
   const KIND = [['상형', '모양을 그대로 본뜬 글자'], ['지사', '점과 선으로 가리킨 글자'], ['회의', '뜻 + 뜻'], ['형성', '뜻 + 소리'], ['가차', '소리만 빌린 글자'], ['전주', '뜻이 번진 글자']];
   const cut = a => { const n = Math.ceil(a.length / 4), q = Array.from({length: n}, () => []); a.forEach((c, i) => q[Math.floor(i * n / a.length)].push(c)); return q; };
@@ -131,7 +131,7 @@
     + (C.jj ? `<div class="jj">${C.map(c => `<div><b class="k">${c.k}</b>${c.jj.join(' → ')}</div>`).join('')}</div>` : '')
     + (C.say ? `<p class="say">${C.say.replace('/', '<br>').replace(/\[(.)(.+?)\]/gu, '<ruby>$2<rt class="k">$1</rt></ruby>')}</p>` : '') + (C.sj ? `<button class="sj" lang="ja">${C.sj.replace('/', '<br>').replace(/\[(.+?)\|(.+?)\]/g, (_, w, y) => `<ruby>${[...w].map(x => C.some(c => (c.ja || c.k) === x) ? `<b>${x}</b>` : x).join('')}<rt>${y}</rt></ruby>`)}</button>` : '');
   /* 일본어 문장 소리: 끝 화면에 나올 때 한 번 · 톡하면 다시 (hanja/audio/s/<글자 코드>.mp3) */
-  const sid = () => ({id: 's/' + C.map(c => c.k.codePointAt(0).toString(16)).join('_')}), tell = () => { const b = $('.sj'); if (!b) return; play(sid()); b.onclick = e => { e.stopPropagation(); play(sid()); }; };
+  const sid = () => ({id: 's/' + (C.sa || C.map(c => c.k.codePointAt(0).toString(16)).join('_'))}), tell = () => { const b = $('.sj'); if (!b) return; play(sid()); b.onclick = e => { e.stopPropagation(); play(sid()); }; };
 
   /* 쭉 보기: s 묶음의 n 째 글자부터 권 끝까지 저절로(문제 없음) · 보던 자리는 권마다 기억 */
   const RUN = 'hanjaOne.run', runs = () => { try { return JSON.parse(localStorage.getItem(RUN)) || {}; } catch (e) { return {}; } };
