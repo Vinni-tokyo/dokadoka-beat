@@ -173,11 +173,13 @@
     app.className = 'home';
     app.innerHTML = (from ? '<button class="back" data-v="x" aria-label="뒤로">‹</button><h1>어디부터 볼까요?</h1>' : `<h1>${D.title}</h1>`)
       + (D.books[1].sets.length ? `<div class="books">${[2, 3, 0, 1].map(i => `<button data-v="b${i}"${i === B ? ' class="on"' : ''}>${D.books[i].name}</button>`).join('')}</div>` : '')
+      + (from ? '' : '<button class="bk" data-v="k">글자 도둑맞은 책<span>하루 한 편 이야기</span></button>')   /* 이야기 책(story/ · 만드는 곳 = hanja_story/page.py web) */
       + (from ? ri < 0 ? '' : `<button class="nx" data-v="c"><span>보던 곳부터<i>${ri + 1}</i></span><div>${ks(SETS[ri], rn)}</div></button>` : '<button class="go" data-v="r">▶&#xFE0E; 쭉 보기</button>')
       + (from || nx < 0 ? '' : `<button class="nx" data-v="${nx}"><span>${ok.includes(true) ? '이어서' : '시작'}<i>${nx + 1}</i></span><div>${ks(SETS[nx])}</div></button>`)
       + `<div class="sets">${SETS.map((q, i) => `${q.head || ''}<button class="set${ok[i] ? ' ok1' : ''}" data-v="${i}"><i>${ok[i] ? '✓' : i + 1}</i><div>${ks(q)}</div></button>`).join('')}</div>`;
     app.scrollTop = 0; ph('home');
     const v = await choose('button');
+    if (v === 'k') { location.href = 'story/'; return new Promise(() => {}); }
     if (v === 'r' || v === 'x') { from = v === 'r'; return -1; }
     if (from && v[0] !== 'b') { if (await (v === 'c' ? run(ri, rn) : run(+v, at))) from = false; return -1; }
     if (v[0] !== 'b') return v;
