@@ -179,7 +179,7 @@
       + `<div class="sets">${SETS.map((q, i) => `${q.head || ''}<button class="set${ok[i] ? ' ok1' : ''}" data-v="${i}"><i>${ok[i] ? '✓' : i + 1}</i><div>${ks(q)}</div></button>`).join('')}</div>`;
     app.scrollTop = 0; ph('home');
     const v = await choose('button');
-    if (v === 'k') { location.href = 'story/'; return new Promise(() => {}); }
+    if (v === 'k') { location.href = 'story/?' + Date.now(); return new Promise(() => {}); }
     if (v === 'r' || v === 'x') { from = v === 'r'; return -1; }
     if (from && v[0] !== 'b') { if (await (v === 'c' ? run(ri, rn) : run(+v, at))) from = false; return -1; }
     if (v[0] !== 'b') return v;
